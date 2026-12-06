@@ -24,9 +24,7 @@ test("the home page tells what is coming and links to the Lite family", async ({
   await openPage(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Design system gratis untuk React dan Figma");
   await expect(page.getByText("Segera hadir", { exact: true })).toBeVisible();
-  for (const name of ["Design token", "Komponen", "Blok", "Tools", "Figma"]) {
-    await expect(page.getByRole("heading", { level: 3, name, exact: true })).toBeVisible();
-  }
+  await expect(page.locator("form")).toHaveCount(0);
   const liteIcons = page.getByRole("link", { name: /Lite Icons/ });
   await expect(liteIcons).toHaveAttribute("href", "https://liteicons.vercel.app");
   await expect(liteIcons).toHaveAttribute("target", "_blank");

@@ -12,7 +12,6 @@ designers, Figma plugins, and a Figma library that matches the code 1:1. Part of
 |---|---|
 | Framework | Next.js (App Router) + TypeScript |
 | Styling | Tailwind CSS v4, reading Lite UI tokens through `@theme` (no Tailwind default values) |
-| Storage | Upstash Redis ("Notify me" list) |
 | Testing | Vitest (unit), Playwright + axe-core (end-to-end, accessibility) |
 | Hosting | Vercel |
 | Design | Figma |
@@ -38,10 +37,10 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
 ## Project Structure
 
 ```
-src/app/         # Routes: home (coming soon), /api/notify, sitemap, robots, manifest, OG image, 404
-src/components/  # UI pieces (notify form, footer)
+src/app/         # Routes: home (coming soon), sitemap, robots, manifest, OG image, 404
+src/components/  # UI pieces (footer)
 src/content/     # Every visible string, per language (id.ts)
-src/lib/         # Site facts, SEO/JSON-LD, release date, "Notify me" server logic
+src/lib/         # Site facts, SEO/JSON-LD, release date
 src/styles/      # Lite UI tokens read by Tailwind (@theme)
 tests/e2e/       # Playwright end-to-end and accessibility tests
 docs/            # Release checklist, SEO notes, archived notes

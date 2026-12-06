@@ -9,7 +9,7 @@ family with Lite Icons and Lite Logos. Benchmark: shadcn/ui.
 - Styling: Tailwind CSS v4, used only as the engine that reads Lite UI tokens through `@theme` (Tailwind's default values are removed)
 - Theming: dark only for the Phase 0 coming-soon page; light and dark from Phase 1
 - Icons: Lite Icons (lite-icons-react)
-- Storage: Upstash Redis ("Notify me" list; every key starts with `liteui:`), LocalStorage for tool settings later
+- Storage: none in Phase 0; LocalStorage for tool settings later. If a server store is ever needed, every key starts with `liteui:`
 - Testing: Vitest (unit), Playwright + axe-core (end-to-end, accessibility)
 - Hosting: Vercel (project `liteui`)
 - Design: Figma

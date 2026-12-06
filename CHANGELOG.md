@@ -6,5 +6,4 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Features
 
-* Lite UI is coming: the first page is live with what's on the way (design tokens, React components, blocks, tools for designers and a Figma library that matches the code)
-* Leave your email with "Notify me" and get one message when Lite UI launches
+* Lite UI is coming: the first page is live, a free design system with design tokens, React components, blocks, tools for designers and a Figma library that matches the code

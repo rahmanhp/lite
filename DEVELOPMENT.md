@@ -127,13 +127,8 @@ node deploy.js preview [target-version]
 
 ## Environment variables (Vercel)
 
-| Variable | Used for |
-| -------- | -------- |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) | "Notify me" list in Upstash Redis. Without them the form says sign-ups are unavailable. |
-| `GOOGLE_SITE_VERIFICATION` (optional) | Overrides `SITE.googleSiteVerification` in `src/lib/site.ts` |
-
-`VERCEL_ENV` (set by Vercel) namespaces Redis keys (`liteui:production:…`, `liteui:preview:…`) and blocks
-indexing of previews in `robots.txt`.
+Phase 0 needs none. `GOOGLE_SITE_VERIFICATION` (optional) overrides `SITE.googleSiteVerification` in
+`src/lib/site.ts`. `VERCEL_ENV` (set by Vercel) blocks indexing of previews in `robots.txt`.
 
 ## Troubleshooting
 

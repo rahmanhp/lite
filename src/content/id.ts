@@ -27,49 +27,6 @@ export const id = {
     lead:
       "Design token, komponen React yang aksesibel, blok UI siap pakai, tools untuk desainer, dan library Figma yang sama persis dengan kodenya. Pasang komponennya lewat shadcn CLI, dan kodenya jadi milikmu sepenuhnya.",
   },
-  preview: {
-    title: "Yang sedang disiapkan",
-    items: [
-      {
-        name: "Design token",
-        text: "Warna, tipografi, spacing, radius, bayangan, dan motion, siap dipakai sebagai CSS variables, tema Tailwind, JSON, dan Figma Variables.",
-      },
-      {
-        name: "Komponen",
-        text: "Komponen React yang aksesibel sesuai WCAG 2.1 AA, dengan mode terang dan gelap, dipasang lewat shadcn CLI.",
-      },
-      {
-        name: "Blok",
-        text: "Halaman siap pakai: autentikasi, dashboard, pengaturan, tabel data, dan section marketing.",
-      },
-      {
-        name: "Tools",
-        text: "Palette generator, contrast checker, type scale, token converter, dan theme editor, gratis dan berjalan di browser.",
-      },
-      {
-        name: "Figma",
-        text: "Library dan plugin Figma dengan nama, varian, dan properti yang sama dengan kode.",
-      },
-    ],
-  },
-  notify: {
-    title: "Kabari aku saat rilis",
-    text: "Tinggalkan email, nanti kamu dapat satu kabar saat Lite UI rilis.",
-    label: "Email",
-    placeholder: "nama@contoh.com",
-    submit: "Kabari aku",
-    submitting: "Mengirim…",
-    privacy:
-      "Email kamu hanya dipakai untuk kabar rilis Lite UI, tidak dibagikan ke siapa pun, dan situs ini tidak memakai cookie pelacak.",
-    honeypot: "Jangan isi kolom ini",
-    messages: {
-      ok: "Sip, kamu akan dapat kabar saat Lite UI rilis.",
-      invalid: "Masukkan alamat email yang valid, misalnya nama@contoh.com.",
-      rate_limited: "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
-      unavailable: "Pendaftaran sedang tidak tersedia. Coba lagi nanti, ya.",
-      network: "Koneksi terputus. Periksa internetmu, lalu coba lagi.",
-    },
-  },
   footer: {
     family: "Keluarga Lite",
     soon: "segera hadir",

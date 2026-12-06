@@ -51,7 +51,7 @@ entry.
 
 ## Robots
 
-Production allows everything except `/api/` and points to the sitemap. Previews (`VERCEL_ENV` other than
+Production allows everything and points to the sitemap. Previews (`VERCEL_ENV` other than
 `production`) disallow everything, so `dev`/`staging` never compete with production.
 
 ## IndexNow
