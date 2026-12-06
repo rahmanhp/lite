@@ -118,8 +118,10 @@ node deploy.js preview [target-version]
   `main` the "Tag releases" workflow (`.github/workflows/tag.yml`) tags every `chore(release): X.Y.Z` commit
   since the newest tag as `vX.Y.Z`. If it fails or a tag is missing, the cloud session re-runs it
   (`gh api -X POST repos/rahmanhp/liteui/actions/workflows/tag.yml/dispatches -f ref=main`); tags are never made by hand. `main` content always equals `dev` right after a deploy.
-- `0.0.0` was the first release and was released as itself (`node deploy.js release "chore: release 0.0.0" 0.0.0`);
-  every later release bumps from there.
+- `0.0.0` was the first release and was released as itself. `commit-and-tag-version` can't commit a version that
+  doesn't change (there is nothing to commit), so its release commit was made by hand:
+  `git commit --allow-empty -m "chore(release): 0.0.0"`, then `git push origin dev` and `deploy`. The "Tag releases"
+  workflow tags it like any other release. Every later release uses `release` and bumps from `0.0.0`.
 - `deploy` checks the Vercel CLI login itself (`vercel whoami`). In a cloud session there is no Vercel login;
   that step fails without stopping `deploy`, and the push to `main` deploys through Vercel's Git integration.
 

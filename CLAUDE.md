@@ -53,7 +53,8 @@ checklist, SEO notes and archived notes: [docs/](docs).
   commit-and-tag-version. Commits since the last tag set the bump (`fix` → patch, `feat` → minor, `!` /
   `BREAKING CHANGE:` → major). To force a version, use `node deploy.js release "msg" <x.y.z|major|minor|patch>`
   (passed as `RELEASE_AS`). While Lite UI is in 0.0.x, pass the target version explicitly.
-- `0.0.0` is the starting release (the Phase 0 coming-soon page): it is released as `0.0.0` itself, not bumped.
+- `0.0.0` is the starting release (the Phase 0 coming-soon page): it was released as `0.0.0` itself, not bumped,
+  with a hand-made empty `chore(release): 0.0.0` commit (see DEVELOPMENT.md). Every later release uses `release`.
 - `npm run deploy` merges `staging` into `main` with a merge commit; `main` content should always equal `dev` right
   after a deploy.
 - TypeScript is pinned to `~6.0` because typescript-eslint (via eslint-config-next) does not support TypeScript 7
