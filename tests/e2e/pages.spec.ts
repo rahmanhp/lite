@@ -51,6 +51,12 @@ test("the IndexNow key file is served as plain text", async ({ request }) => {
   expect((await response.text()).trim()).toBe(INDEXNOW_KEY);
 });
 
+test("the Google Search Console verification file is served", async ({ request }) => {
+  const response = await request.get("/google15f00b94d0e2a82c.html");
+  expect(response.ok()).toBe(true);
+  expect((await response.text()).trim()).toBe("google-site-verification: google15f00b94d0e2a82c.html");
+});
+
 test("an unknown URL is a real 404 that is not indexed", async ({ page }) => {
   const response = await page.goto("/tidak-ada");
   expect(response?.status()).toBe(404);

@@ -38,9 +38,10 @@ Planned (each its own page, added with the full release): `/tools/palette`, `/to
 
 ## Search Console
 
-Google verification uses the meta tag's `content` value: set `googleSiteVerification` in `src/lib/site.ts`
-(or `GOOGLE_SITE_VERIFICATION` in Vercel, which wins). After it ships, verify in Search Console and submit
-`https://liteuidesign.vercel.app/sitemap.xml`.
+Verified with Google's HTML file: `public/google15f00b94d0e2a82c.html`, served at
+`https://liteuidesign.vercel.app/google15f00b94d0e2a82c.html` (an e2e test checks it). Keep the file even after
+verification succeeds: Google re-checks it. A meta tag also works: `googleSiteVerification` in `src/lib/site.ts`
+(or `GOOGLE_SITE_VERIFICATION` in Vercel). Once verified, submit `https://liteuidesign.vercel.app/sitemap.xml`.
 
 ## Sitemap `lastModified`
 
