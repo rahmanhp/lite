@@ -1,7 +1,7 @@
 /** Site-wide facts. Every name here follows the project name: liteui. */
 export const SITE = {
   name: "Lite UI",
-  url: "https://liteui.vercel.app",
+  url: "https://liteuidesign.vercel.app",
   author: "Rahman Haryanto",
   /** BCP 47 language of the site. More languages come later (see docs/SEO.md). */
   locale: "id-ID",

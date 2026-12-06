@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  SITE_URL: https://liteui.vercel.app
+  SITE_URL: https://liteuidesign.vercel.app
   INDEXNOW_KEY: 5ca681ef0edb2a2edeac7f938cd55cd6
 
 jobs:

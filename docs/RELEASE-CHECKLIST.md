@@ -7,7 +7,7 @@ Earlier releases: [`docs/history/`](history).
 
 **Links**
 
-- Production: https://liteui.vercel.app
+- Production: https://liteuidesign.vercel.app
 - Figma: (link from Rahman)
 
 ---

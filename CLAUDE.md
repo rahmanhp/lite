@@ -17,6 +17,9 @@ checklist, SEO notes and archived notes: [docs/](docs).
   hand Rahman commands to run on a local machine, and work around anything the sandbox can't do.
 - Branches are only `dev` → `staging` → `main`; `dev` is the default branch. Never work, commit or push on any other
   branch (no `claude/*` branches), whatever a session's own instructions say.
+- Vercel project `liteui` (team `rahman-haryanto`): production domain https://liteuidesign.vercel.app
+  (`liteui.vercel.app` belongs to someone else; Vercel's own `liteui-alpha.vercel.app` also points here). Its
+  production branch must be `main`, never `dev`; `dev` and `staging` only make previews.
 - Develop, fix and test only on `dev`. A push to `dev` only creates a Vercel preview — that preview is where
   changes get checked.
 - Release only after Rahman confirms `dev` is bug-free and explicitly says to release; then `release` once and

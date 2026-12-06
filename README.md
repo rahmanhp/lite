@@ -4,7 +4,7 @@ A free, public design system: design tokens, accessible React components, ready-
 designers, Figma plugins, and a Figma library that matches the code 1:1. Part of the Lite family with
 [Lite Icons](https://liteicons.vercel.app) and Lite Logos.
 
-**Live:** [liteui.vercel.app](https://liteui.vercel.app) — Phase 0: coming-soon page.
+**Live:** [liteuidesign.vercel.app](https://liteuidesign.vercel.app) — Phase 0: coming-soon page.
 
 ## Tech Stack
 

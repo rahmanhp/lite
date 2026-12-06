@@ -11,7 +11,7 @@ for (const path of ROUTES) {
     await expect(page).toHaveTitle(/Lite UI/);
     await expect(page.locator("html")).toHaveAttribute("lang", "id");
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://liteui.vercel.app");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://liteuidesign.vercel.app");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /design system/i);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
     const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
@@ -35,9 +35,9 @@ test("the home page tells what is coming and links to the Lite family", async ({
 
 test("robots, sitemap, manifest, icon and share image are served", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toContain("Sitemap: https://liteui.vercel.app/sitemap.xml");
+  expect(robots).toContain("Sitemap: https://liteuidesign.vercel.app/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("<loc>https://liteui.vercel.app</loc>");
+  expect(sitemap).toContain("<loc>https://liteuidesign.vercel.app</loc>");
   expect(sitemap).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}/);
   const manifest = await (await request.get("/manifest.webmanifest")).json();
   expect(manifest).toMatchObject({ name: "Lite UI", lang: "id" });

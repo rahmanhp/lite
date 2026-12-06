@@ -40,7 +40,7 @@ Planned (each its own page, added with the full release): `/tools/palette`, `/to
 
 Google verification uses the meta tag's `content` value: set `googleSiteVerification` in `src/lib/site.ts`
 (or `GOOGLE_SITE_VERIFICATION` in Vercel, which wins). After it ships, verify in Search Console and submit
-`https://liteui.vercel.app/sitemap.xml`.
+`https://liteuidesign.vercel.app/sitemap.xml`.
 
 ## Sitemap `lastModified`
 
@@ -57,7 +57,7 @@ Production allows everything except `/api/` and points to the sitemap. Previews 
 ## IndexNow
 
 - **Key**: `5ca681ef0edb2a2edeac7f938cd55cd6`, served as plain text at
-  `https://liteui.vercel.app/5ca681ef0edb2a2edeac7f938cd55cd6.txt`. Public by design, not a secret.
+  `https://liteuidesign.vercel.app/5ca681ef0edb2a2edeac7f938cd55cd6.txt`. Public by design, not a secret.
 - **When it runs**: `.github/workflows/indexnow.yml` runs on `deployment_status` when Vercel reports a successful
   Production deployment, and by hand: `gh api -X POST repos/rahmanhp/liteui/actions/workflows/indexnow.yml/dispatches -f ref=main`.
 - **What it does**: checks the key file is live, reads every `<loc>` from the production sitemap and POSTs them to

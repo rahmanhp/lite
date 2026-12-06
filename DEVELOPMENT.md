@@ -17,7 +17,7 @@ dev ──▶ staging ──▶ main
 | --------- | -------------------------- | ---------- |
 | `dev`     | Daily work, fixes, testing | Vercel preview |
 | `staging` | Release candidate buffer   | Vercel preview |
-| `main`    | Production                 | https://liteui.vercel.app |
+| `main`    | Production                 | https://liteuidesign.vercel.app |
 
 `dev` is the default branch, and these three are the only branches: no other branch is ever created or pushed.
 Develop, fix and test only on `dev`; a push there only creates a Vercel preview, and that preview is where

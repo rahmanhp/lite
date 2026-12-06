@@ -7,7 +7,7 @@ describe("sitemap", () => {
   it("lists the home page with the live release's date from CHANGELOG.md, not the build time", () => {
     const { isoDate } = getCurrentRelease();
     const entries = sitemap();
-    expect(entries.map((entry) => entry.url)).toEqual(["https://liteui.vercel.app"]);
+    expect(entries.map((entry) => entry.url)).toEqual(["https://liteuidesign.vercel.app"]);
     for (const entry of entries) {
       expect(new Date(entry.lastModified!).toISOString()).toBe(new Date(`${isoDate}T00:00:00Z`).toISOString());
     }
@@ -24,7 +24,7 @@ describe("robots", () => {
     process.env.VERCEL_ENV = "preview";
     expect(robots().rules).toEqual({ userAgent: "*", disallow: "/" });
     process.env.VERCEL_ENV = "production";
-    expect(robots()).toMatchObject({ sitemap: "https://liteui.vercel.app/sitemap.xml" });
+    expect(robots()).toMatchObject({ sitemap: "https://liteuidesign.vercel.app/sitemap.xml" });
     process.env.VERCEL_ENV = original;
   });
 });

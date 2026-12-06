@@ -19,7 +19,7 @@ family with Lite Icons and Lite Logos. Benchmark: shadcn/ui.
 # Project Instructions – Lite UI
 
 ## Project Context:
-- Lite UI, a free design system (tokens, components, blocks, tools, Figma library and plugins). Default repo/URL: liteui (liteui.vercel.app). Everything about this project uses the name `liteui` (Vercel project, Redis key prefix, workflow names).
+- Lite UI, a free design system (tokens, components, blocks, tools, Figma library and plugins). Default repo/URL: liteui (liteuidesign.vercel.app). Everything about this project uses the name `liteui` (Vercel project, Redis key prefix, workflow names).
 - Phase 0 (now): one coming-soon page at `/`, for SEO. Tool pages and full features come with the official release.
 - Site language: Bahasa Indonesia for now; more languages will be added later, so every visible string lives in `src/content/`.
 
