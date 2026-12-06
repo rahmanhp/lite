@@ -1,0 +1,60 @@
+/*
+ * Provisional tokens for the Phase 0 coming-soon page (dark only, black background, after Lite Icons' dark theme).
+ *
+ * Tailwind is only the engine that reads Lite UI tokens: `--*: initial` removes every Tailwind default (colors,
+ * spacing, type, radius, breakpoints…), so only the names below exist as utilities. Once the Figma foundations are
+ * approved, this file is replaced by the token pipeline's output (tokens/*.json → CSS variables + @theme).
+ */
+@theme {
+  --*: initial;
+
+  /* Color */
+  --color-bg: #0a0a0a;
+  --color-surface: #111111;
+  --color-line: #262626;
+  --color-line-strong: #3a3a3a;
+  --color-fg: #fafafa;
+  --color-fg-muted: #a3a3a3;
+  --color-fg-subtle: #8f8f8f;
+  --color-inverse: #0a0a0a;
+  --color-success: #7ee2a8;
+  --color-danger: #ff9b8f;
+
+  /* Spacing: 4px base (the 4/8 scale) */
+  --spacing: 0.25rem;
+
+  /* Type */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.625rem;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 4rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --tracking-tight: -0.02em;
+  --tracking-tighter: -0.04em;
+
+  /* Radius */
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  /* Breakpoints (PRD: 1440, 768, 375) */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  /* Motion */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}

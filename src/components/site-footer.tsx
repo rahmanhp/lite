@@ -1,0 +1,40 @@
+import { id as copy } from "@/content/id";
+import { SITE } from "@/lib/site";
+
+const FAMILY = [
+  { name: "Lite Icons", url: SITE.family.liteIcons },
+  { name: "Lite Logos", url: SITE.family.liteLogos },
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-line">
+      <div className="mx-auto flex w-full max-w-240 flex-col gap-4 px-5 py-8 text-sm text-fg-muted sm:px-8 md:flex-row md:items-center md:justify-between">
+        <nav aria-label={copy.footer.family} className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="text-fg-subtle">{copy.footer.family}</span>
+          {FAMILY.map((item) =>
+            item.url ? (
+              <a
+                key={item.name}
+                href={item.url}
+                target="_blank"
+                rel="noopener"
+                className="rounded-md text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg"
+              >
+                {item.name}
+                <span className="sr-only"> {copy.footer.newTab}</span>
+              </a>
+            ) : (
+              <span key={item.name}>
+                {item.name} <span className="text-fg-subtle">({copy.footer.soon})</span>
+              </span>
+            ),
+          )}
+        </nav>
+        <p className="text-fg-subtle">
+          © {new Date().getFullYear()} {SITE.name} · {copy.footer.credit} {SITE.author}
+        </p>
+      </div>
+    </footer>
+  );
+}

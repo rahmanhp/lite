@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import "@fontsource-variable/inter";
+import "./globals.css";
+
+import { id as copy } from "@/content/id";
+import { SITE } from "@/lib/site";
+
+const verification = process.env.GOOGLE_SITE_VERIFICATION || SITE.googleSiteVerification;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: { default: copy.meta.title, template: `%s · ${SITE.name}` },
+  description: copy.meta.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.author }],
+  creator: SITE.author,
+  keywords: [...copy.meta.keywords],
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: copy.meta.ogTitle,
+    description: copy.meta.ogDescription,
+    url: SITE.url,
+    siteName: SITE.name,
+    locale: SITE.locale.replace("-", "_"),
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: copy.meta.ogTitle, description: copy.meta.ogDescription },
+  verification: verification ? { google: verification } : undefined,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0a0a",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang={SITE.lang}>
+      <body className="min-h-dvh bg-bg text-fg antialiased">
+        {children}
+        {/* Cookieless, anonymous page views and Core Web Vitals (Vercel). */}
+        <Analytics />
+        <SpeedInsights />
+      </body>
+    </html>
+  );
+}
