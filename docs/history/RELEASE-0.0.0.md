@@ -31,4 +31,8 @@ Version: **0.0.0**, the starting release (Phase 0: coming-soon page). Released 6
 
 ## 4. Deploy
 
-- [ ] `npm run deploy`, Vercel production READY, tag `v0.0.0`, IndexNow green (ticked in the next release's notes)
+- [x] `npm run deploy`: `dev`, `staging` and `main` have the same content
+- [x] Vercel production deployment READY at https://liteuidesign.vercel.app
+- [x] "Tag releases" workflow green, tag `v0.0.0` on GitHub
+- [x] "IndexNow" run green (dispatched by hand: the `deployment_status` trigger did not fire for this first deploy)
+- [x] After the release: Google Search Console HTML file deployed (`public/google15f00b94d0e2a82c.html`), no version bump
