@@ -137,8 +137,11 @@ placeholder only), `inverse` white / n-950, `primary` blue-600 / blue-600, `prim
 **Breakpoints** `sm` 640, `md` 768, `lg` 1024, `xl` 1280. **Z-index** `dropdown`, `sticky`, `overlay`, `modal`,
 `toast`.
 
-**Tokens and Figma.** Two layers: collection *Primitives* (one mode, hidden from publishing) and *Semantic* (modes
-Light and Dark). Same name everywhere: Figma `color/fg-muted` → CSS `--color-fg-muted` → Tailwind `text-fg-muted`;
+**Tokens and Figma.** Two layers: collection *Primitives* (color scales, one mode, hidden from publishing) and
+*Semantic* (modes Light and Dark); sizes live in a third collection, *Dimension* (`space/*`, `radius/*`, `border/*`,
+one mode). Text styles (`Display/…`, `Heading/H1…H6`, `Body/…`, `Caption/…`, `Code/Default`) and effect styles
+(`Elevation/sm|md|lg`) sit beside them; `Code/Default` uses JetBrains Mono in Figma as a stand-in for the system mono
+stack. Same name everywhere: Figma `color/fg-muted` → CSS `--color-fg-muted` → Tailwind `text-fg-muted`;
 each Figma variable's code syntax is set to its CSS variable. Pages: Cover, Readme, Foundations (Color, Typography,
 Spacing & Layout, Radius & Elevation, Motion, Iconography, Logos), Components, Blocks, Changelog.
 
