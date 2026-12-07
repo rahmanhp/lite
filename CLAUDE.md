@@ -13,6 +13,10 @@ checklist, SEO notes and archived notes: [docs/](docs).
 
 ## Working rules
 
+- Lite UI, Lite Icons and Lite Logos are one ecosystem (see NOTES.md). Work on them runs side by side, Lite UI
+  first; each repo keeps its own rules, branches and releases. In a Lite UI session the other two repos are
+  references only unless Rahman says otherwise.
+
 - Cloud sessions are the single source of truth: development, releases, deploys and tags happen only here. Never
   hand Rahman commands to run on a local machine, and work around anything the sandbox can't do.
 - Branches are only `dev` → `staging` → `main`; `dev` is the default branch. Never work, commit or push on any other

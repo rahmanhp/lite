@@ -1,8 +1,11 @@
 # Project Description
 
 Lite UI is a free, public design system: design tokens, accessible React components, ready-made UI patterns
-(blocks), web tools for designers, Figma plugins, and a Figma library that matches the code 1:1. Part of the Lite
-family with Lite Icons and Lite Logos. Benchmark: shadcn/ui.
+(blocks), web tools for designers, Figma plugins, and a Figma library that matches the code 1:1. Benchmark: shadcn/ui.
+
+Lite UI, Lite Icons (`rahmanhp/liteicons`) and Lite Logos (`rahmanhp/litelogos`) are one ecosystem, the Lite
+ecosystem: same author, same tooling and standards, and they link to each other. They are developed side by side;
+Lite UI comes first until its full release. Lite Icons and Lite Logos adopt Lite UI tokens once they ship.
 
 ## Tech Stack:
 - Framework: Next.js (App Router) + TypeScript
