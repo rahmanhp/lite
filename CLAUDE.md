@@ -53,7 +53,8 @@ what Rahman still has to confirm. Until that plan is built, the rest of this fil
 - Figma files: remove nodes only by explicit IDs, never by position or area. Temporary work goes on a page named
   "__claude-temp (boleh dihapus)", deleted afterwards.
 - Figma frames: the first new frame on a page starts at x = −50000, y = −50000; each next frame goes to the right with
-  a 160px gap, ordered left to right. Designs that are no longer valid move to the **Trash** page instead of being
+  a 160px gap, ordered left to right. In the Layers panel the leftmost frame is on top (it is the page's last child),
+  then the rest in left-to-right order. Designs that are no longer valid move to the **Trash** page instead of being
   deleted. Figma copy is always English; languages are handled in the site's code.
 
 ## Commit authorship

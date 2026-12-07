@@ -175,9 +175,10 @@ Pages, top to bottom (`---` = separator):
 | Foundations | Color · Typography · Layout (4px spacing, breakpoints, grid, content width) · Shapes (radius, border, focus ring) · Elevation · Motion · Iconography (grid, sizes, stroke, use in components) |
 | Components | One frame per component, by PRD category (Actions → Forms → Feedback → Overlays → Navigation → Data display → Layout); the placeholder `Logo` lives here. Split per platform for the Lite Kits. |
 | Blocks | One frame per category: Authentication, Onboarding, Dashboard, Data & settings, Marketing, App patterns |
-| Icons, Logos | Main sources of Lite Icons and Lite Logos (overview + one frame per category) |
+| ⤷ Icons (Lite Icons), ⤷ Logos (Lite Logos) | Main sources of Lite Icons and Lite Logos (overview + one frame per category), plus the cover of each product's Community file |
+| ⤷ Kits (Lite Kits) | Kits / Web · iOS · Android · Windows: Community cover (1920×960), preview images and what each kit takes from Components. Built after Components. |
 | Trash | Designs that are no longer valid |
-| Cover | File thumbnail: logo, name, tagline, version |
+| Cover | Thumbnail of the `Lite` file only (other files' covers live on their own pages) |
 
 Frame names are `Page / Name` (e.g. `Foundations / Color`). Each docs frame has the header (Logo; Get started ·
 Language · Practices · Foundations · Components · Blocks), a sidebar listing the frames of its page, and an "On this
