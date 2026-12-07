@@ -200,5 +200,7 @@ platform; (3) Icons and Logos; (4) Application; (5) Cover.
 
 ## Still to confirm with Rahman
 
-- Weight variants of text styles: text set in Medium or Semi Bold is currently a manual override, which detaches it
-  from its text style. Proposal: add `Strong` variants (e.g. `Body/Small Strong`) so every text keeps a style.
+- Nothing open for part 1. Text weight variants were added as text styles (`Body/Default Medium`,
+  `Body/Small Medium`, `Body/Small Strong`, `Caption/Default Medium`, `Caption/Default Strong`), so no text overrides
+  its style. Grid (12/8/4 columns, gutters 24/16/16, margins 64/32/16) and content widths (680 reading, 760 docs,
+  1280 page) were set in Foundations / Layout and wait for Rahman's review.
