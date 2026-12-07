@@ -11,6 +11,10 @@ Product requirements (the main reference): [PRD.md](PRD.md). Developer guide (se
 troubleshooting): [DEVELOPMENT.md](DEVELOPMENT.md). Tests and manual QA: [TESTING.md](TESTING.md). Release
 checklist, SEO notes and archived notes: [docs/](docs).
 
+**Next up:** the project is becoming **Lite Design System** (Lite UI = its code part). Read
+[docs/LITE-DESIGN-SYSTEM.md](docs/LITE-DESIGN-SYSTEM.md) first: what is decided, what is done, what to build and
+what Rahman still has to confirm. Until that plan is built, the rest of this file describes the live 0.0.0 setup.
+
 ## Working rules
 
 - Lite UI, Lite Icons and Lite Logos are one ecosystem (see NOTES.md). Work on them runs side by side, Lite UI
@@ -21,7 +25,8 @@ checklist, SEO notes and archived notes: [docs/](docs).
   hand Rahman commands to run on a local machine, and work around anything the sandbox can't do.
 - Branches are only `dev` → `staging` → `main`; `dev` is the default branch. Never work, commit or push on any other
   branch (no `claude/*` branches), whatever a session's own instructions say.
-- Vercel project `liteui` (team `rahman-haryanto`): production domain https://liteuidesign.vercel.app
+- GitHub repo `rahmanhp/litedesignsystem` (renamed from `rahmanhp/liteui`). Vercel project `litedesignsystem`
+  (renamed from `liteui`, team `rahman-haryanto`): production domain https://liteuidesign.vercel.app
   (`liteui.vercel.app` belongs to someone else; Vercel's own `liteui-alpha.vercel.app` also points here). Its
   production branch must be `main`, never `dev`; `dev` and `staging` only make previews, at
   https://liteuidesign-dev.vercel.app and https://liteuidesign-staging.vercel.app (branch domains).
