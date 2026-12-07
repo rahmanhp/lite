@@ -11,7 +11,8 @@ Product requirements (the main reference): [PRD.md](PRD.md). Developer guide (se
 troubleshooting): [DEVELOPMENT.md](DEVELOPMENT.md). Tests and manual QA: [TESTING.md](TESTING.md). Release
 checklist, SEO notes and archived notes: [docs/](docs).
 
-**Next up:** the project is becoming **Lite Design System** (Lite UI = its code part). Read
+**Next up:** the project is becoming **Lite Design System** (short: Lite; prefix `liteds`, npm `@liteds/*`; the name
+"Lite UI" is retired). Read
 [docs/LITE-DESIGN-SYSTEM.md](docs/LITE-DESIGN-SYSTEM.md) first: what is decided, what is done, what to build and
 what Rahman still has to confirm. Until that plan is built, the rest of this file describes the live 0.0.0 setup.
 
