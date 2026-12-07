@@ -173,7 +173,7 @@ Pages, top to bottom (`---` = separator):
 | Language | Principles (Ringan, Jelas, Aksesibel sejak awal, Satu sumber) · Personality (character, high-level tone of voice) · Visual style (why neutral + one accent, why Manrope, soft corners, light elevation, calm motion; links to Foundations) · Brand assets (Lite logo rules; roles of Lite Icons and Lite Logos) |
 | Practices | Accessibility (WCAG 2.1 AA, keyboard, screen readers, checklist) · Writing (UI copy rules) · Handoff (Dev Mode, code syntax, Code Connect, checklist) · Patterns (onboarding, loading, empty states, errors; links to Blocks) · Design tokens (two layers, naming, Figma → JSON → CSS/Tailwind/Swift/Android) |
 | Foundations | Color · Typography · Layout (4px spacing, breakpoints, grid, content width) · Shapes (radius, border, focus ring) · Elevation · Motion · Iconography (grid, sizes, stroke, use in components) |
-| Components | One frame per component, by PRD category (Actions → Forms → Feedback → Overlays → Navigation → Data display → Layout); the placeholder `Logo` lives here. Split per platform for the Lite Kits. |
+| Components | Frames `Components / Overview` (docs page: categories, platform specs, which native control does each job) · `Shared` (the placeholder `Logo`) · `Web` · `iOS` · `Android` · `Windows`. Each kit frame uses the PRD categories in order (Actions → Forms → Feedback → Overlays → Navigation → Data display → Layout) and its platform's native controls, units and sizes; Web variants match React props. Built 7 Dec 2026. |
 | Blocks | One frame per category: Authentication, Onboarding, Dashboard, Data & settings, Marketing, App patterns |
 | ⤷ Icons (Lite Icons), ⤷ Logos (Lite Logos) | Main sources of Lite Icons and Lite Logos (overview + one frame per category), plus the cover of each product's Community file |
 | ⤷ Kits (Lite Kits) | Kits / Web · iOS · Android · Windows: Community cover (1920×960), preview images and what each kit takes from Components. Built after Components. |
@@ -183,6 +183,10 @@ Pages, top to bottom (`---` = separator):
 Frame names are `Page / Name` (e.g. `Foundations / Color`). Each docs frame has the header (Logo; Get started ·
 Language · Practices · Foundations · Components · Blocks), a sidebar listing the frames of its page, and an "On this
 page" list with no active item (a frame shows every section at once). Header and sidebar items link to their frames.
+
+**Wording.** Figma content names only Lite (Lite CLI, `@liteds/*`, Lite token build); it never names outside
+libraries or tools. Foundations frames end with an "Across platforms" section (Web, iOS, Android, Windows values),
+and examples such as motion and grid show every platform.
 
 **Order of work:** (1) Get started, Language, Practices, Foundations; (2) Components, complete and split per
 platform; (3) Icons and Logos; (4) Application; (5) Cover.
