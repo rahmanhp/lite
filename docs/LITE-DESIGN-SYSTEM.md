@@ -150,29 +150,41 @@ Spacing & Layout, Radius & Elevation, Motion, Iconography, Logos), Components, B
 **Language.** Everything in Figma is written in English. The website handles languages in code (Bahasa Indonesia
 and others from `src/content/`); designs are never duplicated per language.
 
-**Site structure.** English URLs, labels from the content files: `/`, `/getting-started`, `/principles`,
-`/foundations/<name>`, `/components/<name>`, `/blocks/<category>`, `/tools/<name>`, `/changelog`, `/r/<name>.json`.
+**Site structure.** Same groups as the Figma file; English URLs, labels from the content files: `/`,
+`/get-started/<name>`, `/language/<name>`, `/practices/<name>`, `/foundations/<name>`, `/components/<name>`,
+`/blocks/<category>`, `/tools/<name>`, `/changelog`, `/r/<name>.json`.
 Docs layout: left sidebar from 1024px, content about 720px wide, "Di halaman ini" on the right from 1280px; on
 mobile the full-screen menu and bottom section bar from Lite Icons. Component pages are one page of sections:
 Pratinjau, Penggunaan, Anatomi, Varian, Perilaku, Aksesibilitas, Kode, Do/Don't. Theme follows the system by default.
 
-## Figma files and pages (decided 7 Dec 2026)
+## Figma files and pages (final, 7 Dec 2026)
 
-**`Lite` is the root file** for the whole ecosystem. Pages, in order: Application (design of
-litedesignsystem.vercel.app), Get Started, About, Foundations, Components, Blocks, Trash (designs that are no longer
-valid), Cover. Icons and Logos pages are added to `Lite`: they hold the main icon and logo sources.
+**`Lite` is the root file** for the whole ecosystem. Like Fluent 2, the docs are split into clear groups; Lite's
+groups are **Get started → Language → Practices → Foundations**, then Components and Blocks. *Language* explains who
+Lite is and why (intent, character); *Practices* how to work with it; *Foundations* the technical specs (values,
+tokens). Language links to Foundations instead of repeating its numbers.
 
-- **Get Started**: how to use the root file: what's inside, using the library (modes, semantic tokens only), starting
-  a new project (subscribe vs duplicating a kit, what may change), managing icons and logos and syncing them to Lite
-  Icons and Lite Logos, Community files and plugins, naming and versioning, contribution (Figma first, then tokens
-  and code).
-- **About**: what Lite is and why it exists, mission and vision, principles, personality and tone of voice, visual
-  identity, the ecosystem.
-- **Foundations**: one docs-page frame per foundation (Color, Typography, Spacing, Radius, Elevation, Motion,
-  Iconography, Logos, Accessibility). The frame of 16:2 (Color), as tidied by Rahman, is the reference style: header
-  with Logo, About · Foundations · Components · Blocks; sidebar listing the frames; "On this page" on the right.
-  Header and sidebar items link to their frames.
-- **Components**: one section per component; the placeholder `Logo` component lives here.
+Pages, top to bottom (`---` = separator):
+
+| Page | Frames, left to right |
+| ---- | --------------------- |
+| Application | Home · Docs page · Component page · Tools · Search & menu (design of litedesignsystem.vercel.app) |
+| Get started | Overview (what Lite is, why, mission, vision, ecosystem) · What's new · Design (file map, using the library, modes, new projects: subscribe or duplicate a Lite Kit, syncing Icons and Logos, Community files and plugins) · Develop (install, tokens in code, shadcn registry, theming and dark mode) |
+| Language | Principles (Ringan, Jelas, Aksesibel sejak awal, Satu sumber) · Personality (character, high-level tone of voice) · Visual style (why neutral + one accent, why Manrope, soft corners, light elevation, calm motion; links to Foundations) · Brand assets (Lite logo rules; roles of Lite Icons and Lite Logos) |
+| Practices | Accessibility (WCAG 2.1 AA, keyboard, screen readers, checklist) · Writing (UI copy rules) · Handoff (Dev Mode, code syntax, Code Connect, checklist) · Patterns (onboarding, loading, empty states, errors; links to Blocks) · Design tokens (two layers, naming, Figma → JSON → CSS/Tailwind/Swift/Android) |
+| Foundations | Color · Typography · Layout (4px spacing, breakpoints, grid, content width) · Shapes (radius, border, focus ring) · Elevation · Motion · Iconography (grid, sizes, stroke, use in components) |
+| Components | One frame per component, by PRD category (Actions → Forms → Feedback → Overlays → Navigation → Data display → Layout); the placeholder `Logo` lives here. Split per platform for the Lite Kits. |
+| Blocks | One frame per category: Authentication, Onboarding, Dashboard, Data & settings, Marketing, App patterns |
+| Icons, Logos | Main sources of Lite Icons and Lite Logos (overview + one frame per category) |
+| Trash | Designs that are no longer valid |
+| Cover | File thumbnail: logo, name, tagline, version |
+
+Frame names are `Page / Name` (e.g. `Foundations / Color`). Each docs frame has the header (Logo; Get started ·
+Language · Practices · Foundations · Components · Blocks), a sidebar listing the frames of its page, and an "On this
+page" list with no active item (a frame shows every section at once). Header and sidebar items link to their frames.
+
+**Order of work:** (1) Get started, Language, Practices, Foundations; (2) Components, complete and split per
+platform; (3) Icons and Logos; (4) Application; (5) Cover.
 
 **Other files** take only the components that fit them from `Lite`:
 
