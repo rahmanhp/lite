@@ -11,7 +11,7 @@ of the Lite ecosystem. The umbrella is now **Lite Design System**.
 ## Structure
 
 ```
-Lite Design System            litedesignsystem.vercel.app (this repo)
+Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/lite)
 ├── Principles, Foundations   design tokens, color, type, spacing, motion, iconography, logos, accessibility, content
 ├── Components, Blocks        the code: React components, blocks, registry (shadcn CLI), npm packages @liteds/*
 ├── Tools                     palette, contrast checker, type scale, token converter, theme editor
@@ -26,7 +26,7 @@ Lite Design System            litedesignsystem.vercel.app (this repo)
   name. "Lite UI" survives only in the old domain `liteuidesign.vercel.app` (redirected) and the 0.0.0 history.
 - **Prefix `liteds` everywhere new**: npm scope `@liteds/*` (e.g. `@liteds/tokens`; no packages under it on npm
   as of 7 Dec 2026, create the npm org before the first publish), storage keys `liteds:`, registry names, CSS
-  prefixes if any. Repo and Vercel project stay `litedesignsystem`.
+  prefixes if any. Repo and Vercel project are both `lite`.
 - Sub-brands keep the "Lite" pattern: **Lite Icons**, **Lite Logos**.
 - **Lite Icons** and **Lite Logos** keep their own sites (standalone products with their own search terms, like
   Google Fonts for Material or IBM Plex for Carbon). The umbrella site has Foundations pages (*Iconography*,
@@ -38,8 +38,8 @@ Lite Design System            litedesignsystem.vercel.app (this repo)
 
 | What | State |
 | ---- | ----- |
-| GitHub repo | renamed to `rahmanhp/litedesignsystem` (default branch `dev`; `dev` → `staging` → `main`). Old URLs redirect. A session's local folder may still be called `liteui`. |
-| Vercel project | renamed to `litedesignsystem` (id `prj_OEU7Nh5qtHqBOL2izOwiuWEnFwCN`, team `rahman-haryanto`), production branch `main` |
+| GitHub repo | renamed to `rahmanhp/lite` (via `litedesignsystem`; default branch `dev`; `dev` → `staging` → `main`). Old URLs redirect. A session's local folder may still be called `liteui`. |
+| Vercel project | renamed to `lite` (via `litedesignsystem`; id `prj_OEU7Nh5qtHqBOL2izOwiuWEnFwCN`, team `rahman-haryanto`), production branch `main` |
 | Domain | `litedesignsystem.vercel.app` added to the project (verified). Production still serves `liteuidesign.vercel.app` as the site URL. |
 | Release | 0.0.0 (tag `v0.0.0`), coming-soon page in Bahasa Indonesia |
 
@@ -68,7 +68,7 @@ Lite Design System            litedesignsystem.vercel.app (this repo)
    workflow `SITE_URL`, e2e tests); `liteuidesign.vercel.app` becomes a 308 redirect to the new domain (Vercel
    project domain `redirect`); branch domains `litedesignsystem-dev.vercel.app` (dev) and
    `litedesignsystem-staging.vercel.app` (staging), old `liteuidesign-dev/-staging` removed or redirected; workflow
-   dispatch paths `repos/rahmanhp/litedesignsystem/...`.
+   dispatch paths `repos/rahmanhp/lite/...`.
 3. **Search Console**: Rahman adds a URL-prefix property for `https://litedesignsystem.vercel.app/` (the same HTML
    file `public/google15f00b94d0e2a82c.html` verifies it if the account is the same; otherwise he sends a new file),
    submits `sitemap.xml`, and uses Change of Address from the old property if offered.

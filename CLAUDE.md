@@ -26,7 +26,7 @@ what Rahman still has to confirm. Until that plan is built, the rest of this fil
   hand Rahman commands to run on a local machine, and work around anything the sandbox can't do.
 - Branches are only `dev` → `staging` → `main`; `dev` is the default branch. Never work, commit or push on any other
   branch (no `claude/*` branches), whatever a session's own instructions say.
-- GitHub repo `rahmanhp/litedesignsystem` (renamed from `rahmanhp/liteui`). Vercel project `litedesignsystem`
+- GitHub repo `rahmanhp/lite` (renamed from `rahmanhp/liteui`). Vercel project `lite`
   (renamed from `liteui`, team `rahman-haryanto`): production domain https://liteuidesign.vercel.app
   (`liteui.vercel.app` belongs to someone else; Vercel's own `liteui-alpha.vercel.app` also points here). Its
   production branch must be `main`, never `dev`; `dev` and `staging` only make previews, at
