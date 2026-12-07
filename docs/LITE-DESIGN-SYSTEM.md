@@ -117,7 +117,9 @@ placeholder only), `inverse` white / n-950, `primary` blue-600 / blue-600, `prim
 `primary-fg` white, `primary-subtle` blue-50 / blue-950, `link` and `ring` blue-600 / blue-400; `success`,
 `warning`, `danger`, `info` = 600 / 400, each with `-subtle` = 50 / 950.
 
-**Typography.** Inter Variable; mono = system stack; weights 400, 500, 600. Line heights on the 4px grid.
+**Typography.** **Manrope** for all text (chosen over Inter on 7 Dec 2026 after a side-by-side test); mono = system
+stack; weights 400, 500, 600. Line heights on the 4px grid. Lite Icons and Lite Logos move to Manrope when they adopt
+Lite tokens.
 
 | Style | Size / line height |
 | ----- | ------------------ |
@@ -145,12 +147,45 @@ stack. Same name everywhere: Figma `color/fg-muted` → CSS `--color-fg-muted` �
 each Figma variable's code syntax is set to its CSS variable. Pages: Cover, Readme, Foundations (Color, Typography,
 Spacing & Layout, Radius & Elevation, Motion, Iconography, Logos), Components, Blocks, Changelog.
 
-**Site structure.** English URLs, Indonesian labels: `/`, `/getting-started`, `/principles`,
+**Language.** Everything in Figma is written in English. The website handles languages in code (Bahasa Indonesia
+and others from `src/content/`); designs are never duplicated per language.
+
+**Site structure.** English URLs, labels from the content files: `/`, `/getting-started`, `/principles`,
 `/foundations/<name>`, `/components/<name>`, `/blocks/<category>`, `/tools/<name>`, `/changelog`, `/r/<name>.json`.
 Docs layout: left sidebar from 1024px, content about 720px wide, "Di halaman ini" on the right from 1280px; on
 mobile the full-screen menu and bottom section bar from Lite Icons. Component pages are one page of sections:
 Pratinjau, Penggunaan, Anatomi, Varian, Perilaku, Aksesibilitas, Kode, Do/Don't. Theme follows the system by default.
 
+## Figma files and pages (decided 7 Dec 2026)
+
+**`Lite` is the root file** for the whole ecosystem. Pages, in order: Application (design of
+litedesignsystem.vercel.app), Get Started, About, Foundations, Components, Blocks, Trash (designs that are no longer
+valid), Cover. Icons and Logos pages are added to `Lite`: they hold the main icon and logo sources.
+
+- **Get Started**: how to use the root file: what's inside, using the library (modes, semantic tokens only), starting
+  a new project (subscribe vs duplicating a kit, what may change), managing icons and logos and syncing them to Lite
+  Icons and Lite Logos, Community files and plugins, naming and versioning, contribution (Figma first, then tokens
+  and code).
+- **About**: what Lite is and why it exists, mission and vision, principles, personality and tone of voice, visual
+  identity, the ecosystem.
+- **Foundations**: one docs-page frame per foundation (Color, Typography, Spacing, Radius, Elevation, Motion,
+  Iconography, Logos, Accessibility). The frame of 16:2 (Color), as tidied by Rahman, is the reference style: header
+  with Logo, About · Foundations · Components · Blocks; sidebar listing the frames; "On this page" on the right.
+  Header and sidebar items link to their frames.
+- **Components**: one section per component; the placeholder `Logo` component lives here.
+
+**Other files** take only the components that fit them from `Lite`:
+
+- **Lite Kit for Web**, **Lite Kit for iOS**, **Lite Kit for Android**, **Lite Kit for Windows**: Figma Community
+  files. The iOS, Android and Windows kits are design only; coded components stay React for the web (PRD §8). No
+  Linux kit (no single native style; Linux apps built on web tech use the Web kit); revisit only on demand.
+- **Lite Icons** and **Lite Logos** files keep their own Application page, revamped with components from `Lite`, and
+  link to the Icons and Logos pages of `Lite` for the assets. Their Community files are maintained duplicates of
+  those pages.
+
+**Order of work:** Get Started and Foundations first, then Components, Blocks, Application and Cover.
+
 ## Still to confirm with Rahman
 
-- The visual style of the Figma foundation pages (three sample frames first: Color, Typography, Spacing & Radius).
+- Weight variants of text styles: text set in Medium or Semi Bold is currently a manual override, which detaches it
+  from its text style. Proposal: add `Strong` variants (e.g. `Body/Small Strong`) so every text keeps a style.
