@@ -1,7 +1,7 @@
 # Lite Design System — rename and structure plan
 
-Status: **agreed in chat on 7 Dec 2026, not built yet.** Work through it in a new session. Only the item under
-"Still to confirm" needs Rahman's answer; everything else is decided.
+Status: **agreed in chat on 7 Dec 2026, not built yet.** Design comes first: the foundations below are being drawn
+in Figma; the rename and code work start in a development session after Rahman approves the design.
 
 ## Why
 
@@ -82,6 +82,72 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
 - npm scope `@liteds/*`; storage key prefix `liteds:`; the `liteds` prefix is the default for any new name.
 - Internal and short name: **Lite** (a lightweight design system); sub-brands Lite Icons and Lite Logos.
 
+- Tagline (Bahasa Indonesia): **"Sistem desain yang ringan"**.
+- Principles: **Ringan**, **Jelas**, **Aksesibel sejak awal**, **Satu sumber** (Figma = token = code).
+- Branches: work only on `dev`; releases go to `staging` and `main` through `deploy`. No other branches.
+
+## Foundations (decided 7 Dec 2026, drawn in Figma first)
+
+Figma root file: **Lite** (`https://www.figma.com/design/VE35tJrO114xorqtjOaOwI/Lite`). It is the single source of
+the design; Lite Icons and Lite Logos files use it as a library instead of keeping their own tokens.
+
+**Identity.** Neutral base (as Lite Icons) plus one accent: **`#1955FF`** (`blue-600`). Placeholder logo until the
+real one: wordmark "Lite" (Inter Semibold) after a small rounded `#1955FF` square; favicon a blue square with a
+white "L".
+
+**Color.** Primitive scales 50–950 built in OKLCH: `neutral`, `blue` (brand, 600 = `#1955FF`), `cyan` (info, its
+own hue), `green` (success), `amber` (warning), `red` (danger).
+
+| Scale | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
+| ----- | -- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| neutral | FAFAFA | F2F2F2 | E8E8E8 | D4D4D4 | A3A3A3 | 737373 | 525252 | 333333 | 222222 | 141414 | 0A0A0A |
+| blue | F3F7FF | DFEAFF | C2D6FF | 9BBCFF | 6C9AFF | 3F78FF | 1955FF | 0D41DA | 0833AF | 052482 | 02165A |
+| cyan | ECF9FF | D2EFFC | A6E0F7 | 65CBF1 | 00AFDC | 0091B7 | 00799A | 00637E | 004E64 | 00394A | 002531 |
+| green | EEFBF0 | D7F2DB | B1E5BA | 7BD38F | 3BBA63 | 009E48 | 00843B | 006C2F | 005624 | 003F18 | 00290D |
+| amber | FFF5EC | FEE4CF | FBCBA3 | F4AA65 | E2840D | BD6C00 | 9F5A00 | 834900 | 683900 | 4D2900 | 331900 |
+| red | FFF4F2 | FFE2DE | FFC6BE | FF9E93 | FF645A | EC2C2C | CE0015 | AA0010 | 88000A | 660005 | 450002 |
+
+`#1955FF` is 5.55:1 on white (AA) but 3.57:1 on `#0A0A0A`, so dark mode uses `blue-400` for links, ring and accent
+text; the primary button stays `blue-600` with white text (5.55:1) in both modes. Every `600` passes AA on white and
+every `400` on the dark background.
+
+Semantic tokens (light / dark): `bg` white / n-950, `surface` n-50 / n-900, `muted` n-100 / n-800, `line` n-200 /
+n-800, `line-strong` n-300 / n-700, `fg` n-950 / n-50, `fg-muted` n-600 / n-400, `fg-subtle` n-500 (disabled and
+placeholder only), `inverse` white / n-950, `primary` blue-600 / blue-600, `primary-hover` blue-700 / blue-500,
+`primary-fg` white, `primary-subtle` blue-50 / blue-950, `link` and `ring` blue-600 / blue-400; `success`,
+`warning`, `danger`, `info` = 600 / 400, each with `-subtle` = 50 / 950.
+
+**Typography.** Inter Variable; mono = system stack; weights 400, 500, 600. Line heights on the 4px grid.
+
+| Style | Size / line height |
+| ----- | ------------------ |
+| display | 48/56 (mobile 36/44), tracking −0.03em |
+| h1 | 36/44 (mobile 30/38), −0.02em |
+| h2 · h3 · h4 | 30/38 · 24/32 · 20/28, −0.02em from 24px |
+| h5 · h6 | 18/28 · 16/24 (semibold) |
+| body-lg · body | 18/28 · 16/24 |
+| small · caption | 14/20 · 12/16 |
+| caption-sm · caption-xs | 10/12 · 8/12 (spare, only when needed) |
+| code | 14/20 mono |
+
+**Spacing** 4px base: 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96. **Radius** `sm` 4, `md` 8 (controls), `lg` 12
+(cards), `xl` 16 (dialogs), `full`. **Border** 1px; focus ring 2px `ring` + 2px offset. **Elevation** `sm` (card),
+`md` (popover), `lg` (dialog); dark mode leans on borders and `surface`. **Motion** `fast` 100ms, `normal` 150ms,
+`slow` 250ms; easing `out` (0.22, 1, 0.36, 1) and `in-out`; reduced motion = opacity only or instant.
+**Breakpoints** `sm` 640, `md` 768, `lg` 1024, `xl` 1280. **Z-index** `dropdown`, `sticky`, `overlay`, `modal`,
+`toast`.
+
+**Tokens and Figma.** Two layers: collection *Primitives* (one mode, hidden from publishing) and *Semantic* (modes
+Light and Dark). Same name everywhere: Figma `color/fg-muted` → CSS `--color-fg-muted` → Tailwind `text-fg-muted`;
+each Figma variable's code syntax is set to its CSS variable. Pages: Cover, Readme, Foundations (Color, Typography,
+Spacing & Layout, Radius & Elevation, Motion, Iconography, Logos), Components, Blocks, Changelog.
+
+**Site structure.** English URLs, Indonesian labels: `/`, `/getting-started`, `/principles`,
+`/foundations/<name>`, `/components/<name>`, `/blocks/<category>`, `/tools/<name>`, `/changelog`, `/r/<name>.json`.
+Docs layout: left sidebar from 1024px, content about 720px wide, "Di halaman ini" on the right from 1280px; on
+mobile the full-screen menu and bottom section bar from Lite Icons. Component pages are one page of sections:
+Pratinjau, Penggunaan, Anatomi, Varian, Perilaku, Aksesibilitas, Kode, Do/Don't. Theme follows the system by default.
+
 ## Still to confirm with Rahman
 
-- Wording of the short tagline in Bahasa Indonesia (e.g. "Design system yang ringan").
+- The visual style of the Figma foundation pages (three sample frames first: Color, Typography, Spacing & Radius).
