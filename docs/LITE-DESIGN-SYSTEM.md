@@ -43,7 +43,7 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
 | Domain | `litedesignsystem.vercel.app` added to the project (verified). Production still serves `liteuidesign.vercel.app` as the site URL. |
 | Release | 0.0.0 (tag `v0.0.0`), coming-soon page in Bahasa Indonesia |
 | Rename in code and docs (`dev`, 8 Dec 2026) | Site name "Lite Design System" (short "Lite"), tagline "Sistem desain yang ringan", `SITE.url` = `https://litedesignsystem.vercel.app`, JSON-LD, manifest, OG image (Manrope, Light), favicon (blue square, white "L"), footer, e2e tests, IndexNow `SITE_URL`, `package.json` name `liteds`, README, NOTES, CLAUDE, DEVELOPMENT, TESTING, PRD, docs/SEO, docs/RELEASE-CHECKLIST. |
-| Old domain redirect (`dev`) | `vercel.json`: every path on `liteuidesign.vercel.app` 308-redirects to the same path on the new domain, except `google15f00b94d0e2a82c.html` (the old Search Console property stays verified for Change of Address). Works once released to `main`. |
+| Old domain redirect (`dev`) | `vercel.json`: every path on `liteuidesign.vercel.app` 308-redirects to the same path on the new domain, except `google15f00b94d0e2a82c.html` (the old Search Console property stays verified for Change of Address). Works once released to `main` **and** the old domain is attached to the project again: on 8 Dec 2026 `liteuidesign.vercel.app` returned 404 (detached during the rename); adding it back (plain domain, no domain-level redirect) waits for Rahman's OK. Branch domains `litedesignsystem-dev` / `-staging` are already set. |
 | Token pipeline (`dev`) | `tokens/*.json` (W3C: primitives, semantic Light/Dark, dimension, typography, elevation, motion) → `npm run tokens` → `src/styles/tokens.css`. Values are the Figma ones (`Primitives`, `Semantic`, `Dimension`, text and effect styles). The coming-soon page uses them with Light and Dark following the system; Manrope replaces Inter. |
 
 ## Design direction (decided)
@@ -85,9 +85,9 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
    file `public/google15f00b94d0e2a82c.html` verifies it if the account is the same; otherwise he sends a new file),
    submits `sitemap.xml`, and uses Change of Address from the old property if offered.
 4. **PRD.md**: rename to Lite Design System (no "Lite UI"), packages `@liteds/*`, store prefix `liteds:`; features unchanged.
-5. Ship as **0.0.1** (CHANGELOG entry by hand) after Rahman says to release. Vercel: before or right after the
-   release, add the branch domains `litedesignsystem-dev.vercel.app` (dev) and `litedesignsystem-staging.vercel.app`
-   (staging) and make `litedesignsystem.vercel.app` the primary production domain. Check the IndexNow
+5. Ship as **0.0.1** (CHANGELOG entry by hand) after Rahman says to release. Vercel: branch domains
+   `litedesignsystem-dev.vercel.app` (dev) and `litedesignsystem-staging.vercel.app` (staging) and the production
+   `litedesignsystem.vercel.app` are set; re-attach `liteuidesign.vercel.app` so the redirect works. Check the IndexNow
    `deployment_status` trigger this time (it did not fire for 0.0.0; it was dispatched by hand).
 
 ## Decided on 7 Dec 2026 (answers to the open items)
