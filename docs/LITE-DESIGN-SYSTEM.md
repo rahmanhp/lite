@@ -53,8 +53,17 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
 - Design first: tokens and components are coded only from the Figma design Rahman approves (Figma page link still
   to come from Rahman).
 - Platforms and cost: tokens serve every OS (one W3C JSON → CSS, Tailwind, Swift, Android via Style Dictionary);
-  components are web/React only for now (native ports stay out of scope, PRD §8). Everything stays $0: Vercel
+  components are web/React first; other frameworks come later (see Packages). Everything stays $0: Vercel
   Hobby (non-commercial), public npm, GitHub Actions free minutes, Figma Community.
+- **Packages** (decided 8 Dec 2026), laid out like the Lite Icons packages list (card, version, install command,
+  Guide / npm, "Coming soon" badge shown from the start):
+  - `@liteds/tokens`: color, type, spacing tokens as CSS variables and JSON, plus Swift (iOS), Kotlin/Compose
+    (Android) and XAML (Windows) exports, all generated. v1.
+  - `@liteds/css`: base stylesheet with the Light and Dark themes, for any framework. v1.
+  - `@liteds/react`: the React components. v1.
+  - `@liteds/vue`, `@liteds/svelte`, `@liteds/angular`, `@liteds/react-native`: same component names and props.
+    Coming soon.
+  - In Figma: a Packages section in `Get started / Develop`, after Requirements (one card per package).
 - No public API: the registry is static JSON at `/r/<name>.json`; tools run in the browser. A small server store
   only if anonymous stats are ever wanted.
 
@@ -173,7 +182,7 @@ Pages, top to bottom (`---` = separator):
 | Language | Principles (Ringan, Jelas, Aksesibel sejak awal, Satu sumber) · Personality (character, high-level tone of voice) · Visual style (why neutral + one accent, why Manrope, soft corners, light elevation, calm motion; links to Foundations) · Brand assets (Lite logo rules; roles of Lite Icons and Lite Logos) |
 | Practices | Accessibility (WCAG 2.1 AA, keyboard, screen readers, checklist) · Writing (UI copy rules) · Handoff (Dev Mode, code syntax, Code Connect, checklist) · Patterns (onboarding, loading, empty states, errors; links to Blocks) · Design tokens (two layers, naming, Figma → JSON → CSS/Tailwind/Swift/Android) |
 | Foundations | Color · Typography · Layout (4px spacing, breakpoints, grid, content width) · Shapes (radius, border, focus ring) · Elevation · Motion · Iconography (grid, sizes, stroke, use in components) |
-| Components | One docs frame per component, `Components / <Platform> / <Name>` (Web 54, iOS 22, Android 23, Windows 24), plus `Components / Overview` (categories, platform specs, which native control does each job) and `Components / Shared` (the placeholder `Logo`). Each component frame has Overview (use it for / not for), Anatomy, Variants (the component set with every variant: type, size, state, booleans), Usage (rules, do / don't), Examples (a mockup in a browser, iPhone, Android phone or Windows window), Specs, Accessibility, Code (Web: snippet and props) or Handoff (native: SwiftUI, Compose, WinUI notes), Related. Composite components use instances of the smaller ones. Canvas rows: Overview and Shared first, then one row per platform (Web, iOS, Android, Windows) in PRD category order (Actions → Forms → Feedback → Overlays → Navigation → Data display → Layout). Native kits use their platform's controls, units and sizes; Web variants match React props. Rebuilt 8 Dec 2026; the old one-frame-per-platform kits are in Trash. |
+| Components | One docs frame per component, `Components / <Platform> / <Name>` (Web 54, iOS 22, Android 23, Windows 24), plus `Components / Overview` (categories, platform specs, which native control does each job) and `Components / Shared` (the placeholder `Logo`). Each component frame has Overview (use it for / not for), Anatomy, Variants (the component set with every variant: type, size, state, booleans), Usage (rules, do / don't), Examples (a mockup in a browser, iPhone, Android phone or Windows window), Specs, Accessibility, Code (Web: snippet and props) or Handoff (native: SwiftUI, Compose, WinUI notes), Related. Composite components use instances of the smaller ones. Canvas rows: Overview and Shared first, then one row per platform (Web, iOS, Android, Windows) in PRD category order (Actions → Forms → Feedback → Overlays → Navigation → Data display → Layout). Native kits use their platform's controls, units and sizes; Web variants match React props. Rebuilt 8 Dec 2026; the old one-frame-per-platform kits are in Trash. Variants show, per component set: a Properties table (Property, Type, Values, Default), strips that change one property at a time (the rest at default) in Light and Dark, and a labeled matrix of every variant. Examples show only the component being discussed for real; the rest of the screen is skeleton, in Light and Dark (`Semantic` collection modes). Do / Don't previews use real component instances, not text. Native text uses per-platform text styles (`iOS/…` Large Title to Caption 2, `Android/…` Material type scale, `Windows/…` Fluent type ramp), all in Manrope; every color is a token. `Components / Shared` has the same header, sidebar and On this page as the other frames. |
 | Blocks | One frame per category: Authentication, Onboarding, Dashboard, Data & settings, Marketing, App patterns |
 | ⤷ Icons (Lite Icons), ⤷ Logos (Lite Logos) | Main sources of Lite Icons and Lite Logos (overview + one frame per category), plus the cover of each product's Community file |
 | ⤷ Kits (Lite Kits) | Kits / Web · iOS · Android · Windows: Community cover (1920×960), preview images and what each kit takes from Components. Built after Components. |
@@ -194,7 +203,7 @@ platform; (3) Icons and Logos; (4) Application; (5) Cover.
 **Other files** take only the components that fit them from `Lite`:
 
 - **Lite Kit for Web**, **Lite Kit for iOS**, **Lite Kit for Android**, **Lite Kit for Windows**: Figma Community
-  files. The iOS, Android and Windows kits are design only; coded components stay React for the web (PRD §8). No
+  files. The iOS, Android and Windows kits are design only; native apps get the tokens from `@liteds/tokens`. No
   Linux kit (no single native style; Linux apps built on web tech use the Web kit); revisit only on demand.
 - **Lite Icons** and **Lite Logos** files keep their own Application page, revamped with components from `Lite`, and
   link to the Icons and Logos pages of `Lite` for the assets. Their Community files are maintained duplicates of

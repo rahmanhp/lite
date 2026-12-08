@@ -178,7 +178,9 @@ Small plugins (each easy to find on Figma Community), sharing logic with the web
 
 ## 8. Out of scope (for now)
 
-- Vue/Svelte/Angular ports, React Native, paid templates, user accounts, a public repo.
+- Vue, Svelte, Angular and React Native component packages: they are built later, but shown from the start as
+  "Coming soon" on the packages list (see docs/LITE-DESIGN-SYSTEM.md, Packages).
+- Paid templates, user accounts, a public repo.
 
 ## 9. Versioning
 
