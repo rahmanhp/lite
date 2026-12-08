@@ -201,14 +201,35 @@ and examples such as motion and grid show every platform.
 **Order of work:** (1) Get started, Language, Practices, Foundations; (2) Components, complete and split per
 platform; (3) Icons and Logos; (4) Application; (5) Cover.
 
-**Other files** take only the components that fit them from `Lite`:
+**Files (decided 8 Dec 2026).** Ten Figma files. Working files are the sources and are never published;
+Community files are self-contained (everything they need lives inside them), because a Community file cannot be
+used as a library: someone who duplicates a kit that points to another file's library gets broken links.
 
-- **Lite Kit for Web**, **Lite Kit for iOS**, **Lite Kit for Android**, **Lite Kit for Windows**: Figma Community
-  files. The iOS, Android and Windows kits are design only; native apps get the tokens from `@liteds/tokens`. No
-  Linux kit (no single native style; Linux apps built on web tech use the Web kit); revisit only on demand.
-- **Lite Icons** and **Lite Logos** files keep their own Application page, revamped with components from `Lite`, and
-  link to the Icons and Logos pages of `Lite` for the assets. Their Community files are maintained duplicates of
-  those pages.
+| File | Role | Holds | Public |
+| ---- | ---- | ----- | ------ |
+| [Lite](https://www.figma.com/design/VE35tJrO114xorqtjOaOwI/) | Root of the system | Cover, Get started, Language, Practices, Foundations (platform modes Web, iOS, Android, Windows, macOS), Components (`Components / <Platform> / <Name>`), Blocks, Application (the Lite site), short Icons, Logos and Kits pages linking out, Trash | No |
+| [Lite Web Kit (Community)](https://www.figma.com/design/4Bbp3TyuHRl7lqhtCvIJcM/) | Release of `Lite` | The Web parts of Lite: Foundations in the Web mode, components, blocks, templates | Yes |
+| [Lite iOS Kit (Community)](https://www.figma.com/design/Q6alLUWk7iUeXkP0MOsQdF/) | Release of `Lite` | Same for iOS (iPadOS included) | Yes |
+| [Lite macOS Kit (Community)](https://www.figma.com/design/JBSG4n3u59dBRvcmSMJphd/) | Release of `Lite` | Same for macOS | Yes |
+| [Lite Android Kit (Community)](https://www.figma.com/design/b1MfVoaKMKfuOcnNMVwLuJ/) | Release of `Lite` | Same for Android | Yes |
+| [Lite Windows Kit (Community)](https://www.figma.com/design/1IbFeScQoKoQ8xed0jkKKR/) | Release of `Lite` | Same for Windows | Yes |
+| [Lite Icons](https://www.figma.com/design/2CaiUgjZfrWBVwdn7pv0KG/) | Extension of `Lite` | Cover, Get started, Application (the Lite Icons site), Plugin (plugin UI and its Community assets), link to the Community file, Trash | No |
+| [Lite Icons (Community)](https://www.figma.com/design/oISPCPL7jCkO8ayiZ5PfQj/) | Root of the icons + public | Cover, Overview, the icon frames; colors local to the file | Yes |
+| [Lite Logos](https://www.figma.com/design/XsmjDsLgVj96kQJgCSDSUZ/) | Extension of `Lite` | Cover, Get started, Application (the Lite Logos site), Plugin if any, link to the Community file, Trash | No |
+| [Lite Logos (Community)](https://www.figma.com/design/TIDSrxh8JPtbFbaQ7eI5Ug/) | Root of the logos + public | Cover, Overview, one frame per category | Yes |
+
+- Kits use the same page and frame names as `Lite`, without the platform: `Components / Button`, not
+  `Components / iOS / Button`. Only `Lite` names the platform.
+- New versions are published as updates of the same Community file; no second copy to keep in sync by hand. Kits
+  are synced from `Lite` at each release.
+- Kits are design files: no npm package of their own. Web developers use `@liteds/react`; native apps get tokens
+  from `@liteds/tokens` for now. Native component libraries (SwiftUI for iOS and macOS, Compose, WinUI) are parked
+  until after the release.
+- Packages: everything under the `@liteds` npm org (owned by Rahman's account). `lite-icons` / `lite-icons-react`
+  (0.0.0) move to `@liteds/icons` / `@liteds/icons-react` and the old names are deprecated; Lite Logos starts as
+  `@liteds/logos` / `@liteds/logos-react`. `@liteds/react` depends on `@liteds/tokens`, `@liteds/css` and
+  `@liteds/icons-react`; logos stay optional.
+- No Linux kit (no single native style; Linux apps built on web tech use the Web kit); revisit only on demand.
 
 **Order of work:** Get Started and Foundations first, then Components, Blocks, Application and Cover.
 
