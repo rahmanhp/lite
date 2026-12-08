@@ -63,7 +63,7 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
   - `@liteds/react`: the React components. v1.
   - `@liteds/vue`, `@liteds/svelte`, `@liteds/angular`, `@liteds/react-native`: same component names and props.
     Coming soon.
-  - In Figma: a Packages section in `Get started / Develop`, after Requirements (one card per package).
+  - In Figma: a Packages section in `Get Started / Develop`, after Requirements (one card per package).
 - No public API: the registry is static JSON at `/r/<name>.json`; tools run in the browser. A small server store
   only if anonymous stats are ever wanted.
 
@@ -169,7 +169,7 @@ Pratinjau, Penggunaan, Anatomi, Varian, Perilaku, Aksesibilitas, Kode, Do/Don't.
 ## Figma files and pages (final, 7 Dec 2026)
 
 **`Lite` is the root file** for the whole ecosystem. Like Fluent 2, the docs are split into clear groups; Lite's
-groups are **Get started → Language → Practices → Foundations**, then Components and Blocks. *Language* explains who
+groups are **Get Started → Language → Practices → Foundations**, then Components and Blocks. *Language* explains who
 Lite is and why (intent, character); *Practices* how to work with it; *Foundations* the technical specs (values,
 tokens). Language links to Foundations instead of repeating its numbers.
 
@@ -178,19 +178,19 @@ Pages, top to bottom (`---` = separator):
 | Page | Frames, left to right |
 | ---- | --------------------- |
 | Application | Home · Docs page · Component page · Tools · Search & menu (design of litedesignsystem.vercel.app) |
-| Get started | Overview (what Lite is, why, mission, vision, ecosystem) · What's new · Design (file map, using the library, modes, new projects: subscribe or duplicate a Lite Kit, syncing Icons and Logos, Community files and plugins) · Develop (install, tokens in code, shadcn registry, theming and dark mode) |
+| Get Started | Overview (what Lite is, why, mission, vision, ecosystem) · What's new · Design (file map, using the library, modes, new projects: subscribe or duplicate a Lite Kit, syncing Icons and Logos, Community files and plugins) · Develop (install, tokens in code, shadcn registry, theming and dark mode) |
 | Language | Principles (Ringan, Jelas, Aksesibel sejak awal, Satu sumber) · Personality (character, high-level tone of voice) · Visual style (why neutral + one accent, why Manrope, soft corners, light elevation, calm motion; links to Foundations) · Brand assets (Lite logo rules; roles of Lite Icons and Lite Logos) |
 | Practices | Accessibility (WCAG 2.1 AA, keyboard, screen readers, checklist) · Writing (UI copy rules) · Handoff (Dev Mode, code syntax, Code Connect, checklist) · Patterns (onboarding, loading, empty states, errors; links to Blocks) · Design tokens (two layers, naming, Figma → JSON → CSS/Tailwind/Swift/Android) |
 | Foundations | Color · Typography · Layout (4px spacing, breakpoints, grid, content width) · Shapes (radius, border, focus ring) · Elevation · Motion · Iconography (grid, sizes, stroke, use in components) |
 | Components | One docs frame per component, `Components / <Platform> / <Name>` (Web 54, iOS 22, Android 23, Windows 24), plus `Components / Overview` (categories, platform specs, which native control does each job) and `Components / Shared` (the placeholder `Logo`). Each component frame has Overview (use it for / not for), Anatomy, Variants (the component set with every variant: type, size, state, booleans), Usage (rules, do / don't), Examples (a mockup in a browser, iPhone, Android phone or Windows window), Specs, Accessibility, Code (Web: snippet and props) or Handoff (native: SwiftUI, Compose, WinUI notes), Related. Composite components use instances of the smaller ones. Canvas rows: Overview and Shared first, then one row per platform (Web, iOS, Android, Windows) in PRD category order (Actions → Forms → Feedback → Overlays → Navigation → Data display → Layout). Native kits use their platform's controls, units and sizes; Web variants match React props. Rebuilt 8 Dec 2026; the old one-frame-per-platform kits are in Trash. Variants show, per component set: a Properties table (Property, Type, Values, Default), strips that change one property at a time (the rest at default) in Light and Dark, and a labeled matrix of every variant. Examples show only the component being discussed for real; the rest of the screen is skeleton, in Light and Dark (`Semantic` collection modes). Do / Don't previews use real component instances, not text. Native text uses per-platform text styles (`iOS/…` Large Title to Caption 2, `Android/…` Material type scale, `Windows/…` Fluent type ramp), all in Manrope; every color is a token. `Components / Shared` has the same header, sidebar and On this page as the other frames. Text, icons and outlines in the primary color use `color/link` (same blue-600 in Light, blue-400 in Dark) so they stay readable on dark surfaces; `color/primary` stays for filled backgrounds. |
 | Blocks | One frame per category: Authentication, Onboarding, Dashboard, Data & settings, Marketing, App patterns |
-| ⤷ Icons (Lite Icons) | Built 8 Dec 2026 from the Lite Icons repo SVGs (same icons as the original Figma page). `Icons / Overview` (Styles in Light and Dark, Properties, Sizes & color, Install, Usage, Categories), then one frame per category, `Icons / <Category>` (34, sidebar order), each with Icons (the `Solid`, `Stroke`, `Twotone` component sets in Light, instances in Dark; variant property `Name`) and Manifest (icon in three styles, name, class name, code names, search tags). 3,759 components, fills bound to `color/fg`, 1,253 manifest rows. Canvas: Overview at x −50000, the first category 800px to its right, the next ones 160px apart; leftmost frame on top in Layers. Install lists `lite-icons`, react, react-native, vue, svelte, astro, angular (only `lite-icons` and `lite-icons-react` released; the rest "Coming soon"). Code names always say the style: `HeartStrokeIcon`, `HeartSolidIcon`, `HeartTwotoneIcon` (camelCase `heartStrokeIcon` for `lite-icons` and Angular). The Lite Icons packages still export the Stroke style as `HeartIcon`; their build script has to add the `Stroke` suffix (with Rahman's OK in that repo). The style name stays **Twotone**; more styles are parked. The old Version / Icon List cards are in Trash. |
-| ⤷ Logos (Lite Logos) | Main source of Lite Logos, plus the cover of its Community file. One style only (decided 8 Dec 2026): the brand's own colors, no mono or dark versions; each logo is an **Icon** or a **Wordmark** and has one category. `Logos / Overview` (Types, Properties, Sizes, Install, Usage, Sources & licenses, Categories, Batches) at x −50000; one `Logos / <Category>` frame per category (Logos: component set per brand with property `Type` = Icon, Wordmark; Manifest: name, website, slug, code name, types, colors; the section lead credits source and license) is added when its first batch lands, with the same spacing as Icons. Sidebar lists the 20 PRD categories. Code: one component per brand, `GithubLogo` with a `type` prop (`icon` default, `wordmark`). Target about 15,000 logos counting icons and wordmarks, collected in batches; sources in order: the brand's press kit or guidelines page, then open logo sets with a clear license. Every source and license is recorded. Batch 1 built 8 Dec 2026: AI, Cloud, Database, Dev tools, Framework, Language (320 brands, 414 logos; Icons 48×48, Wordmarks 32 high) from the SVG Logos collection (CC0 1.0), skipping dark, mono and alternate files, files over 150 KB and logos with embedded bitmaps. Manifest columns: logo, name & website, slug & code, types, colors. Batch 2 (8 Dec 2026): Social, Messaging, Media, Productivity, Browser, OS (182 brands, 254 logos). Batch 3: Payments, Finance & Bank, E-commerce, Telco (52 brands, 63 logos). Batch 4: the rest of the same collection across the tech categories, plus new frames Design, Education and Gaming (965 brands, 1,286 logos). Total after batch 4: 1,519 brands, 2,017 logos in 19 category frames, all from the same CC0 source. Indonesian brands has no frame yet: no clean, clearly licensed source, so it waits for official press kits. Still to decide: single-color brands from a CC0 icon set, wordmarks for brands that only have an icon so far (later batches), and whether the logos move to a separate Figma file as the library grows. |
-| ⤷ Kits (Lite Kits) | `Kits / Overview` (built 8 Dec 2026, status Coming soon): what a kit is, the four kits (Web, iOS, Android, Windows), what's inside (Cover, Get started, Foundations, Components, Icons & Logos, Examples), starting a project (duplicate a kit or use the library), kits and code, updates. Sidebar: Overview, Web, iOS, Android, Windows. Per-kit frames (Community cover 1920×960, previews, what each kit takes from Components) come after the full release. |
+| ⤷ Icons (Lite Icons) | Short link page (8 Dec 2026): `Icons / Overview` with Files (links to Lite Icons (Community) and the Lite Icons working file) and Packages (`@liteds/icons`, `@liteds/icons-react`, Coming soon). The icons themselves moved to Lite Icons (Community); the old full overview is in Trash. Code names always say the style: `HeartStrokeIcon`, `HeartSolidIcon`, `HeartTwotoneIcon`. The style name stays **Twotone**; more styles are parked. |
+| ⤷ Logos (Lite Logos) | Short link page (8 Dec 2026): `Logos / Overview` with Files (links to Lite Logos (Community) and the Lite Logos working file) and Packages (`@liteds/logos`, `@liteds/logos-react`, Coming soon). The logos moved to Lite Logos (Community); the old full overview is in Trash. One style only: the brand's own colors; each logo is an **Icon** or a **Wordmark** with one category. Code: one component per brand, `GithubLogo` with a `type` prop. Target about 15,000 logos in batches; sources in order: the brand's press kit or guidelines page, then open logo sets with a clear license. Batches 1–4 (8 Dec 2026): 1,519 brands, 2,017 logos in 19 category frames, all CC0. Indonesian brands has no frame yet (waits for official press kits). Still to decide: single-color brands from a CC0 icon set, and wordmarks for brands that only have an icon. |
+| ⤷ Kits (Lite Kits) | `Kits / Overview` (status Coming soon): what a kit is (Lite is not published; kits are made from it), the five kits with links to their files (Lite Web, iOS, macOS, Android, Windows Kit), what's inside (Cover, Get Started, Foundations, Components named without the platform, Icons & Logos inside the kit, Examples), starting a project (duplicate a kit; get a new version after a release), kits and code, updates (each release publishes an update of every kit). Sidebar: Overview, Web, iOS, macOS, Android, Windows. |
 | Trash | Designs that are no longer valid |
 | Cover | Thumbnail of the `Lite` file only (other files' covers live on their own pages) |
 
-Frame names are `Page / Name` (e.g. `Foundations / Color`). Each docs frame has the header (Logo; Get started ·
+Frame names are `Page / Name` (e.g. `Foundations / Color`). Each docs frame has the header (Logo; Get Started ·
 Language · Practices · Foundations · Components · Blocks), a sidebar listing the frames of its page, and an "On this
 page" list with no active item (a frame shows every section at once). Header and sidebar items link to their frames.
 
@@ -198,7 +198,7 @@ page" list with no active item (a frame shows every section at once). Header and
 libraries or tools. Foundations frames end with an "Across platforms" section (Web, iOS, Android, Windows values),
 and examples such as motion and grid show every platform.
 
-**Order of work:** (1) Get started, Language, Practices, Foundations; (2) Components, complete and split per
+**Order of work:** (1) Get Started, Language, Practices, Foundations; (2) Components, complete and split per
 platform; (3) Icons and Logos; (4) Application; (5) Cover.
 
 **Files (decided 8 Dec 2026).** Ten Figma files. Working files are the sources and are never published;
@@ -207,16 +207,16 @@ used as a library: someone who duplicates a kit that points to another file's li
 
 | File | Role | Holds | Public |
 | ---- | ---- | ----- | ------ |
-| [Lite](https://www.figma.com/design/VE35tJrO114xorqtjOaOwI/) | Root of the system | Cover, Get started, Language, Practices, Foundations (platform modes Web, iOS, Android, Windows, macOS), Components (`Components / <Platform> / <Name>`), Blocks, Application (the Lite site), short Icons, Logos and Kits pages linking out, Trash | No |
+| [Lite](https://www.figma.com/design/VE35tJrO114xorqtjOaOwI/) | Root of the system | Cover, Get Started, Language, Practices, Foundations (platform modes Web, iOS, Android, Windows, macOS), Components (`Components / <Platform> / <Name>`), Blocks, Application (the Lite site), short Icons, Logos and Kits pages linking out, Trash | No |
 | [Lite Web Kit (Community)](https://www.figma.com/design/4Bbp3TyuHRl7lqhtCvIJcM/) | Release of `Lite` | The Web parts of Lite: Foundations in the Web mode, components, blocks, templates | Yes |
 | [Lite iOS Kit (Community)](https://www.figma.com/design/Q6alLUWk7iUeXkP0MOsQdF/) | Release of `Lite` | Same for iOS (iPadOS included) | Yes |
 | [Lite macOS Kit (Community)](https://www.figma.com/design/JBSG4n3u59dBRvcmSMJphd/) | Release of `Lite` | Same for macOS | Yes |
 | [Lite Android Kit (Community)](https://www.figma.com/design/b1MfVoaKMKfuOcnNMVwLuJ/) | Release of `Lite` | Same for Android | Yes |
 | [Lite Windows Kit (Community)](https://www.figma.com/design/1IbFeScQoKoQ8xed0jkKKR/) | Release of `Lite` | Same for Windows | Yes |
-| [Lite Icons](https://www.figma.com/design/2CaiUgjZfrWBVwdn7pv0KG/) | Extension of `Lite` | Cover, Get started, Application (the Lite Icons site), Plugin (plugin UI and its Community assets), link to the Community file, Trash | No |
-| [Lite Icons (Community)](https://www.figma.com/design/oISPCPL7jCkO8ayiZ5PfQj/) | Root of the icons + public | Cover, Overview, the icon frames; colors local to the file | Yes |
-| [Lite Logos](https://www.figma.com/design/XsmjDsLgVj96kQJgCSDSUZ/) | Extension of `Lite` | Cover, Get started, Application (the Lite Logos site), Plugin if any, link to the Community file, Trash | No |
-| [Lite Logos (Community)](https://www.figma.com/design/TIDSrxh8JPtbFbaQ7eI5Ug/) | Root of the logos + public | Cover, Overview, one frame per category | Yes |
+| [Lite Icons](https://www.figma.com/design/2CaiUgjZfrWBVwdn7pv0KG/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Icons site), Plugin (plugin UI and its Community assets), link to the Community file, Trash | No |
+| [Lite Icons (Community)](https://www.figma.com/design/oISPCPL7jCkO8ayiZ5PfQj/) | Root of the icons + public | Cover, Get Started, Icons (`Icons / Overview` plus 34 category frames), Trash; variables, text styles and components all local, header nav Get Started · Icons | Yes |
+| [Lite Logos](https://www.figma.com/design/XsmjDsLgVj96kQJgCSDSUZ/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Logos site), Plugin if any, link to the Community file, Trash | No |
+| [Lite Logos (Community)](https://www.figma.com/design/TIDSrxh8JPtbFbaQ7eI5Ug/) | Root of the logos + public | Cover, Get Started, Logos (`Logos / Overview` plus 19 category frames), Trash; all local, header nav Get Started · Logos | Yes |
 
 - Kits use the same page and frame names as `Lite`, without the platform: `Components / Button`, not
   `Components / iOS / Button`. Only `Lite` names the platform.
@@ -225,7 +225,7 @@ used as a library: someone who duplicates a kit that points to another file's li
 - Kits are design files: no npm package of their own. Web developers use `@liteds/react`; native apps get tokens
   from `@liteds/tokens` for now. Native component libraries (SwiftUI for iOS and macOS, Compose, WinUI) are parked
   until after the release.
-- Packages: everything under the `@liteds` npm org (owned by Rahman's account). `lite-icons` / `lite-icons-react`
+- Packages: everything under the `@liteds` npm org (owned by Rahman's account). `@lite` was considered (8 Dec 2026) but that npm scope already belongs to another account. Every package shows "Coming soon" in Figma until it is published. `lite-icons` / `lite-icons-react`
   (0.0.0) move to `@liteds/icons` / `@liteds/icons-react` and the old names are deprecated; Lite Logos starts as
   `@liteds/logos` / `@liteds/logos-react`. `@liteds/react` depends on `@liteds/tokens`, `@liteds/css` and
   `@liteds/icons-react`; logos stay optional.
