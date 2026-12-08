@@ -1,0 +1,235 @@
+{
+  "$description": "Semantic color tokens. Modes: light and dark (Figma collection Semantic).",
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.white}",
+          "dark": "{color.neutral.950}"
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{color.neutral.50}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.neutral.50}",
+          "dark": "{color.neutral.900}"
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.neutral.100}",
+          "dark": "{color.neutral.800}"
+        }
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{color.neutral.200}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.neutral.200}",
+          "dark": "{color.neutral.800}"
+        }
+      }
+    },
+    "line-strong": {
+      "$type": "color",
+      "$value": "{color.neutral.300}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.neutral.300}",
+          "dark": "{color.neutral.700}"
+        }
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.neutral.950}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.neutral.950}",
+          "dark": "{color.neutral.50}"
+        }
+      }
+    },
+    "fg-muted": {
+      "$type": "color",
+      "$value": "{color.neutral.600}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.neutral.600}",
+          "dark": "{color.neutral.400}"
+        }
+      }
+    },
+    "fg-subtle": {
+      "$type": "color",
+      "$value": "{color.neutral.500}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.neutral.500}",
+          "dark": "{color.neutral.500}"
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.white}",
+          "dark": "{color.neutral.950}"
+        }
+      }
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.blue.600}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.blue.600}",
+          "dark": "{color.blue.600}"
+        }
+      }
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{color.blue.700}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.blue.700}",
+          "dark": "{color.blue.500}"
+        }
+      }
+    },
+    "primary-fg": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.white}",
+          "dark": "{color.white}"
+        }
+      }
+    },
+    "primary-subtle": {
+      "$type": "color",
+      "$value": "{color.blue.50}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.blue.50}",
+          "dark": "{color.blue.950}"
+        }
+      }
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{color.blue.600}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.blue.600}",
+          "dark": "{color.blue.400}"
+        }
+      }
+    },
+    "ring": {
+      "$type": "color",
+      "$value": "{color.blue.600}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.blue.600}",
+          "dark": "{color.blue.400}"
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.green.600}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.green.600}",
+          "dark": "{color.green.400}"
+        }
+      }
+    },
+    "success-subtle": {
+      "$type": "color",
+      "$value": "{color.green.50}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.green.50}",
+          "dark": "{color.green.950}"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.amber.600}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.amber.600}",
+          "dark": "{color.amber.400}"
+        }
+      }
+    },
+    "warning-subtle": {
+      "$type": "color",
+      "$value": "{color.amber.50}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.amber.50}",
+          "dark": "{color.amber.950}"
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{color.red.600}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.red.600}",
+          "dark": "{color.red.400}"
+        }
+      }
+    },
+    "danger-subtle": {
+      "$type": "color",
+      "$value": "{color.red.50}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.red.50}",
+          "dark": "{color.red.950}"
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{color.cyan.600}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.cyan.600}",
+          "dark": "{color.cyan.400}"
+        }
+      }
+    },
+    "info-subtle": {
+      "$type": "color",
+      "$value": "{color.cyan.50}",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "{color.cyan.50}",
+          "dark": "{color.cyan.950}"
+        }
+      }
+    }
+  }
+}

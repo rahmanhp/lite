@@ -4,10 +4,17 @@
 html {
   background: var(--color-bg);
   color: var(--color-fg);
-  color-scheme: dark;
+  color-scheme: light dark;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  font-feature-settings: "cv11", "ss01";
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -15,12 +22,13 @@ body {
 }
 
 ::selection {
-  background: var(--color-fg);
-  color: var(--color-inverse);
+  background: var(--color-primary);
+  color: var(--color-primary-fg);
 }
 
+/* Focus ring: 2px `ring` + 2px offset (Foundations / Shapes). */
 :focus-visible {
-  outline: 2px solid var(--color-fg);
+  outline: 2px solid var(--color-ring);
   outline-offset: 2px;
 }
 

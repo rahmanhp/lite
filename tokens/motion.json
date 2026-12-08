@@ -1,0 +1,37 @@
+{
+  "$description": "Motion. Reduced motion = opacity only or instant.",
+  "duration": {
+    "fast": {
+      "$type": "duration",
+      "$value": "100ms"
+    },
+    "normal": {
+      "$type": "duration",
+      "$value": "150ms"
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": "250ms"
+    }
+  },
+  "easing": {
+    "out": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.22,
+        1,
+        0.36,
+        1
+      ]
+    },
+    "in-out": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.45,
+        0,
+        0.55,
+        1
+      ]
+    }
+  }
+}
