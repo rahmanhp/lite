@@ -4,5 +4,13 @@
     "deploymentEnabled": {
       "dependabot/**": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/:path((?!google15f00b94d0e2a82c\\.html$).*)",
+      "has": [{ "type": "host", "value": "liteuidesign.vercel.app" }],
+      "destination": "https://litedesignsystem.vercel.app/:path",
+      "permanent": true
+    }
+  ]
 }

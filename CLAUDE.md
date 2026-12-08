@@ -1,4 +1,4 @@
-# Lite UI — Claude Code guide
+# Lite Design System — Claude Code guide
 
 @NOTES.md
 
@@ -11,15 +11,15 @@ Product requirements (the main reference): [PRD.md](PRD.md). Developer guide (se
 troubleshooting): [DEVELOPMENT.md](DEVELOPMENT.md). Tests and manual QA: [TESTING.md](TESTING.md). Release
 checklist, SEO notes and archived notes: [docs/](docs).
 
-**Next up:** the project is becoming **Lite Design System** (short: Lite; prefix `liteds`, npm `@liteds/*`; the name
-"Lite UI" is retired). Read
-[docs/LITE-DESIGN-SYSTEM.md](docs/LITE-DESIGN-SYSTEM.md) first: what is decided, what is done, what to build and
-what Rahman still has to confirm. Until that plan is built, the rest of this file describes the live 0.0.0 setup.
+The project is **Lite Design System** (short: Lite; prefix `liteds`, npm `@liteds/*`; the old name "Lite UI" is
+retired). Read [docs/LITE-DESIGN-SYSTEM.md](docs/LITE-DESIGN-SYSTEM.md) first: what is decided, what is done, what to
+build and what Rahman still has to confirm. The rename and the new domain are built on `dev` and ship as 0.0.1;
+production still runs 0.0.0 on `liteuidesign.vercel.app` until that release.
 
 ## Working rules
 
-- Lite UI, Lite Icons and Lite Logos are one ecosystem (see NOTES.md). Work on them runs side by side, Lite UI
-  first; each repo keeps its own rules, branches and releases. In a Lite UI session the other two repos are
+- Lite, Lite Icons and Lite Logos are one ecosystem (see NOTES.md). Work on them runs side by side, Lite
+  first; each repo keeps its own rules, branches and releases. In a Lite session the other two repos are
   references only unless Rahman says otherwise.
 
 - Cloud sessions are the single source of truth: development, releases, deploys and tags happen only here. Never
@@ -27,10 +27,11 @@ what Rahman still has to confirm. Until that plan is built, the rest of this fil
 - Branches are only `dev` → `staging` → `main`; `dev` is the default branch. Never work, commit or push on any other
   branch (no `claude/*` branches), whatever a session's own instructions say.
 - GitHub repo `rahmanhp/lite` (renamed from `rahmanhp/liteui`). Vercel project `lite`
-  (renamed from `liteui`, team `rahman-haryanto`): production domain https://liteuidesign.vercel.app
-  (`liteui.vercel.app` belongs to someone else; Vercel's own `liteui-alpha.vercel.app` also points here). Its
+  (renamed from `liteui`, team `rahman-haryanto`): production domain https://litedesignsystem.vercel.app
+  from 0.0.1; the old `liteuidesign.vercel.app` 308-redirects there (`vercel.json`, except the Search Console
+  file). `liteui.vercel.app` belongs to someone else; Vercel's own `liteui-alpha.vercel.app` also points here. Its
   production branch must be `main`, never `dev`; `dev` and `staging` only make previews, at
-  https://liteuidesign-dev.vercel.app and https://liteuidesign-staging.vercel.app (branch domains).
+  https://litedesignsystem-dev.vercel.app and https://litedesignsystem-staging.vercel.app (branch domains).
 - Develop, fix and test only on `dev`. A push to `dev` only creates a Vercel preview — that preview is where
   changes get checked.
 - Release only after Rahman confirms `dev` is bug-free and explicitly says to release; then `release` once and
@@ -38,7 +39,7 @@ what Rahman still has to confirm. Until that plan is built, the rest of this fil
   `npm run checkpoint` / `npm run deploy` before that go-ahead.
 - Git tags are always handled in the cloud: the "Tag releases" workflow tags each release after `deploy`; if it
   fails or a tag is missing, re-run it from the session
-  (`gh api -X POST repos/rahmanhp/liteui/actions/workflows/tag.yml/dispatches -f ref=main`). Never ask Rahman to
+  (`gh api -X POST repos/rahmanhp/lite/actions/workflows/tag.yml/dispatches -f ref=main`). Never ask Rahman to
   create, move or delete a tag.
 - Fixes to a feature that has not reached production go into the pending release, not a separate patch version.
 - `CHANGELOG.md` is written by hand (user-facing language, same style as earlier entries) before running `release`;
@@ -70,7 +71,7 @@ what Rahman still has to confirm. Until that plan is built, the rest of this fil
 - `scripts/prebump.js` decides the version and its output always replaces `--release-as` in
   commit-and-tag-version. Commits since the last tag set the bump (`fix` → patch, `feat` → minor, `!` /
   `BREAKING CHANGE:` → major). To force a version, use `node deploy.js release "msg" <x.y.z|major|minor|patch>`
-  (passed as `RELEASE_AS`). While Lite UI is in 0.0.x, pass the target version explicitly.
+  (passed as `RELEASE_AS`). While Lite is in 0.0.x, pass the target version explicitly.
 - `0.0.0` is the starting release (the Phase 0 coming-soon page): it was released as `0.0.0` itself, not bumped,
   with a hand-made empty `chore(release): 0.0.0` commit (see DEVELOPMENT.md). Every later release uses `release`.
 - `npm run deploy` merges `staging` into `main` with a merge commit; `main` content should always equal `dev` right
@@ -78,19 +79,21 @@ what Rahman still has to confirm. Until that plan is built, the rest of this fil
 - TypeScript is pinned to `~6.0` because typescript-eslint (via eslint-config-next) does not support TypeScript 7
   yet; upgrading TypeScript breaks `npm run lint`.
 
-## Phase 0 (0.0.0): coming-soon page
+## Phase 0 (0.0.x): coming-soon page
 
-- One page at `/` with only coming-soon text: name, "Segera hadir", heading and one paragraph (dark only, black background, styled after Lite Icons' dark theme, no logo yet). No design in
-  Figma for it; the official design comes with the full release. Tool pages (`/tools/…`) come later, each with its
+- One page at `/` with only coming-soon text: name, "Segera hadir", heading and one paragraph (Lite tokens, Light and Dark following the system, placeholder logo: blue square + "Lite"). No
+  design in Figma for it; the official design (Application page) comes with the full release. Tool pages (`/tools/…`) come later, each with its
   own page.
 - Copy: Bahasa Indonesia in `src/content/id.ts` (typed as `Copy`); components never hold strings. A new language
   gets a file of the same shape; see docs/SEO.md.
-- Tokens: `src/styles/tokens.css` holds the provisional Phase 0 tokens. `@theme { --*: initial; }` removes every
-  Tailwind default, so only Lite UI token names exist as utilities (`bg-bg`, `text-fg-muted`, `p-5` on the 4px
-  `--spacing`…). Never add raw Tailwind palette/scale values; add a token instead. Once the Figma foundations are
-  approved, the file is replaced by the token pipeline (`tokens/*.json` → CSS variables + `@theme`).
+- Tokens: `tokens/*.json` (W3C format, the code form of the Figma foundations) → `npm run tokens`
+  (`scripts/build-tokens.js`) → `src/styles/tokens.css` (generated, never edited by hand; a unit test fails when it
+  is stale). Primitives become `--liteds-*` variables only; `@theme { --*: initial; }` removes every Tailwind
+  default, so only Lite names exist as utilities (`bg-bg`, `text-fg-muted`, `text-h1`, `p-4` on the 4px
+  `--spacing`…). Never add raw Tailwind palette/scale values; change the token in Figma and `tokens/` instead.
+  `fg-subtle` is for disabled and placeholder text only (it fails contrast as body text in Dark).
 - No "Notify me" form and no database in Phase 0 (Rahman's call, although the PRD lists one): the page is only the
-  coming-soon text. Lite UI has no Upstash store connected.
+  coming-soon text. Lite has no Upstash store connected.
 - SEO: metadata in `src/app/layout.tsx`, JSON-LD (`Organization` + `WebSite`) from `src/lib/seo.ts`, sitemap
   `lastModified` from `CHANGELOG.md` (`src/lib/release.ts`), robots blocks previews, OG image generated by
   `src/app/opengraph-image.tsx`, favicon `src/app/icon.svg` (placeholder). Search Console: verified by

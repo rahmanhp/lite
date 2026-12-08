@@ -1,28 +1,28 @@
 # Project Description
 
-Lite UI is a free, public design system: design tokens, accessible React components, ready-made UI patterns
+Lite Design System (short: Lite) is a free, public design system: design tokens, accessible React components, ready-made UI patterns
 (blocks), web tools for designers, Figma plugins, and a Figma library that matches the code 1:1. Benchmark: shadcn/ui.
 
-Lite UI, Lite Icons (`rahmanhp/liteicons`) and Lite Logos (`rahmanhp/litelogos`) are one ecosystem, the Lite
+Lite, Lite Icons (`rahmanhp/liteicons`) and Lite Logos (`rahmanhp/litelogos`) are one ecosystem, the Lite
 ecosystem: same author, same tooling and standards, and they link to each other. They are developed side by side;
-Lite UI comes first until its full release. Lite Icons and Lite Logos adopt Lite UI tokens once they ship.
+Lite comes first until its full release. Lite Icons and Lite Logos adopt Lite tokens once they ship.
 
 ## Tech Stack:
 - Framework: Next.js (App Router) + TypeScript
-- Styling: Tailwind CSS v4, used only as the engine that reads Lite UI tokens through `@theme` (Tailwind's default values are removed)
-- Theming: dark only for the Phase 0 coming-soon page; light and dark from Phase 1
-- Icons: Lite Icons (lite-icons-react)
-- Storage: none in Phase 0; LocalStorage for tool settings later. If a server store is ever needed, every key starts with `liteui:`
+- Styling: Tailwind CSS v4, used only as the engine that reads Lite tokens through `@theme` (Tailwind's default values are removed)
+- Theming: Light and Dark from the Lite tokens, following the system setting
+- Icons: Lite Icons (lite-icons-react, moving to @liteds/icons-react)
+- Storage: none in Phase 0; LocalStorage for tool settings later. If a server store is ever needed, every key starts with `liteds:`
 - Testing: Vitest (unit), Playwright + axe-core (end-to-end, accessibility)
-- Hosting: Vercel (project `liteui`)
+- Hosting: Vercel (project `lite`)
 - Design: Figma
 
 ---
 
-# Project Instructions – Lite UI
+# Project Instructions – Lite
 
 ## Project Context:
-- Lite UI, a free design system (tokens, components, blocks, tools, Figma library and plugins). Default repo/URL: liteui (liteuidesign.vercel.app). Everything about this project uses the name `liteui` (Vercel project, Redis key prefix, workflow names).
+- Lite, a free design system (tokens, components, blocks, tools, Figma library and plugins). Repo and Vercel project `lite`, site litedesignsystem.vercel.app. Every new name uses the prefix `liteds` (npm `@liteds/*`, storage keys `liteds:`).
 - Phase 0 (now): one coming-soon page at `/`, for SEO. Tool pages and full features come with the official release.
 - Site language: Bahasa Indonesia for now; more languages will be added later, so every visible string lives in `src/content/`.
 

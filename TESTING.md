@@ -1,4 +1,4 @@
-# Testing — Lite UI
+# Testing — Lite
 
 | Layer | Tool | Command | What it covers |
 |---|---|---|---|

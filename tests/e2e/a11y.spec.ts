@@ -30,10 +30,13 @@ async function newViolations(page: Page) {
 }
 
 for (const path of ROUTES) {
-  test(`${path} has no new WCAG 2.1 A/AA violations`, async ({ page }) => {
-    await openPage(page, path);
-    expect(await newViolations(page)).toEqual([]);
-  });
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`${path} has no new WCAG 2.1 A/AA violations (${colorScheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await openPage(page, path);
+      expect(await newViolations(page)).toEqual([]);
+    });
+  }
 }
 
 test("the 404 page has no new violations", async ({ page }) => {

@@ -1,14 +1,14 @@
-# Project Requirements Document — Lite UI
+# Project Requirements Document — Lite Design System
 
 ## 1. Overview
 
-Lite UI is a free, public design system: design tokens, accessible React components, ready-made UI patterns
+Lite Design System (short: Lite) is a free, public design system: design tokens, accessible React components, ready-made UI patterns
 (blocks), web tools for designers, Figma plugins, and a Figma library that matches the code 1:1. Its icons come from
 Lite Icons and its brand examples from Lite Logos; together they form the Lite family. Closed source repo, single
-author (Rahman HP); the published packages and component code are free to use under the Lite UI License.
+author (Rahman HP); the published packages and component code are free to use under the Lite License.
 
-Benchmark: https://ui.shadcn.com (copy-paste components, blocks, CLI, themes). Lite UI keeps that model (users own
-the component code, installed with the shadcn CLI through a Lite UI registry) and adds what shadcn lacks: an
+Benchmark: https://ui.shadcn.com (copy-paste components, blocks, CLI, themes). Lite keeps that model (users own
+the component code, installed with the shadcn CLI through a Lite registry) and adds what shadcn lacks: an
 official Figma library in sync with the code, a token pipeline, and designer tools built on the same tokens.
 
 ## 2. Tech Stack
@@ -22,12 +22,12 @@ Same stack and tooling as Calcsss / Lite Icons (copy the setup from `rahmanhp/ca
 | Components | React 19, accessible primitives (Radix Primitives or Base UI — decide in Phase 1, document why) |
 | Icons | Lite Icons (`lite-icons-react`) |
 | Tokens | Source JSON (W3C Design Tokens format) in `tokens/` → CSS variables, Tailwind theme, JSON, Figma Variables |
-| Distribution | Registry JSON served at `/r/<name>.json` (shadcn CLI compatible); npm: `@liteui/tokens` |
+| Distribution | Registry JSON served at `/r/<name>.json` (shadcn CLI compatible); npm: `@liteds/tokens` |
 | Storage | LocalStorage for tool settings; Upstash Redis (free) for waitlist and anonymous counts |
 | Testing | Vitest + Testing Library (unit), Playwright + axe-core (e2e, accessibility, visual checks) |
-| Hosting | Vercel (project `liteui`; vercel.app subdomain until a custom domain) |
+| Hosting | Vercel (project `lite`; vercel.app subdomain until a custom domain) |
 | Analytics | Vercel Web Analytics and Speed Insights |
-| Design | Figma (Lite UI library file + Community file) |
+| Design | Figma (Lite library file + Community file) |
 | Cost | $0: free tiers only |
 
 ## 3. Goals
@@ -48,7 +48,7 @@ Same stack and tooling as Calcsss / Lite Icons (copy the setup from `rahmanhp/ca
 
 ### Phase 0 — Coming soon (ship first, for SEO)
 
-- One page at `/`: Lite UI name and logo, value proposition, short description, preview of what is coming
+- One page at `/`: Lite name and logo, value proposition, short description, preview of what is coming
   (tokens, components, blocks, tools, Figma), "Notify me" form (Upstash, honeypot, rate limit, privacy note),
   links to Lite Icons and Lite Logos.
 - Separate coming-soon pages for each planned tool (`/tools/contrast-checker`, `/tools/type-scale`,
@@ -63,7 +63,7 @@ Same stack and tooling as Calcsss / Lite Icons (copy the setup from `rahmanhp/ca
 project setup and SEO. Code for foundations and components starts only from the approved Figma design: the
 Figma file is the source of the design, tokens are its code form.
 
-Lite Icons and Lite Logos adopt Lite UI tokens once they ship; their Figma "Design System" pages then point to Lite UI.
+Lite Icons and Lite Logos adopt Lite tokens once they ship; their Figma "Design System" pages then point to Lite.
 
 ### Phase 1 — Foundations + tools
 Tokens (6.1), docs site shell (6.6), tools (6.4). First real release.
@@ -85,7 +85,7 @@ Blocks (6.3), theme editor (6.4.5), Figma plugins (6.8), Figma Community file.
 - **Spacing** (4/8 scale), **radius**, **border widths**, **shadows/elevation**, **z-index**, **breakpoints**,
   **motion** (durations, easings, reduced-motion rules), **opacity**.
 - Token pipeline: `tokens/*.json` → `dist` CSS variables, Tailwind v4 theme, JSON, Figma Variables JSON; build
-  script + unit tests; published as `@liteui/tokens`.
+  script + unit tests; published as `@liteds/tokens`.
 - Docs pages for every foundation with live swatches and copy buttons.
 
 ### 6.2 Components (React)
@@ -106,7 +106,7 @@ Planned set:
 - **Layout:** Container, Stack, Grid, Aspect Ratio, Scroll Area, Resizable panels.
 
 ### 6.3 Blocks (UI patterns)
-Ready-made sections built only from Lite UI components, responsive, light/dark, each with preview + code +
+Ready-made sections built only from Lite components, responsive, light/dark, each with preview + code +
 install command:
 - Authentication (sign in, sign up, forgot password, OTP), Onboarding steps.
 - Dashboard shells (sidebar + header), stats cards, charts, activity feed.
@@ -123,7 +123,7 @@ install command:
    CSS/Tailwind/tokens.
 4. **Token converter** — paste/upload Figma Variables JSON or W3C tokens; convert to CSS variables, Tailwind
    theme, SCSS, JSON, Style Dictionary format; validate and show errors.
-5. **Theme editor** — tweak Lite UI tokens (colors, radius, fonts) with live component preview; copy the theme
+5. **Theme editor** — tweak Lite tokens (colors, radius, fonts) with live component preview; copy the theme
    CSS; shareable URL.
 All tools run in the browser (no server cost), keep settings in LocalStorage, have unique metadata, how-to text
 and FAQ for SEO, and link to each other.
@@ -158,10 +158,10 @@ Small plugins (each easy to find on Figma Community), sharing logic with the web
 ### 6.9 Site chrome
 - Header: logo, version chip, Docs, Components, Blocks, Tools, Figma (no repo link: the repo is private),
   Support, theme toggle, ⌘K search; menu on narrow screens.
-- Footer: Lite family links (Lite Icons, Lite Logos), legal, "© <year> Lite UI · Created by Rahman Haryanto".
+- Footer: Lite family links (Lite Icons, Lite Logos), legal, "© <year> Lite Design System · Created by Rahman Haryanto".
 
 ### 6.10 Legal and stats
-- Lite UI License (free for personal and commercial use, component code may be modified in user projects; the
+- Lite License (free for personal and commercial use, component code may be modified in user projects; the
   library itself may not be resold or republished as a competing kit), Terms, Privacy & cookies.
 - Private `/stats`: copies, installs (registry hits), tool usage, Notify me count. Anonymous; respects DNT/GPC.
 
@@ -184,5 +184,5 @@ Small plugins (each easy to find on Figma Community), sharing logic with the web
 
 ## 9. Versioning
 
-- One version for site, registry and `@liteui/tokens`; Conventional Commits; release/deploy as in Calcsss.
+- One version for site, registry and `@liteds/tokens`; Conventional Commits; release/deploy as in Calcsss.
 - First release: the coming-soon pages (Phase 0). See CHANGELOG.md.

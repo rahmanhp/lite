@@ -7,7 +7,7 @@ Earlier releases: [`docs/history/`](history).
 
 **Links**
 
-- Production: https://liteuidesign.vercel.app
+- Production: https://litedesignsystem.vercel.app
 - Figma: (link from Rahman)
 
 ---
@@ -41,4 +41,4 @@ Earlier releases: [`docs/history/`](history).
       re-run the workflow from the cloud session (never ask Rahman to tag)
 - [ ] Production: every route loads, sitemap shows the release date
 - [ ] "IndexNow" workflow run is green (HTTP 200/202); if it did not run, dispatch it from the cloud session
-      (`gh api -X POST repos/rahmanhp/liteui/actions/workflows/indexnow.yml/dispatches -f ref=main`)
+      (`gh api -X POST repos/rahmanhp/lite/actions/workflows/indexnow.yml/dispatches -f ref=main`)

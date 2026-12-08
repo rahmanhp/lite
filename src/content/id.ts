@@ -4,11 +4,11 @@
  */
 export const id = {
   meta: {
-    title: "Lite UI — Design system gratis untuk React dan Figma",
+    title: "Lite Design System — Sistem desain yang ringan",
     description:
-      "Lite UI adalah design system gratis: design token, komponen React yang aksesibel, blok UI siap pakai, tools untuk desainer, dan library Figma yang sama persis dengan kodenya. Segera hadir.",
-    ogTitle: "Lite UI — segera hadir",
-    ogDescription: "Design token, komponen React, blok UI, tools desain, dan library Figma yang selaras dengan kode.",
+      "Lite Design System adalah design system gratis yang ringan: design token, komponen React yang aksesibel, blok UI siap pakai, tools untuk desainer, dan kit Figma untuk web, iOS, macOS, Android, dan Windows yang sama persis dengan kodenya. Segera hadir.",
+    ogTitle: "Lite Design System — segera hadir",
+    ogDescription: "Sistem desain yang ringan: design token, komponen React, blok UI, tools desain, dan kit Figma yang selaras dengan kode.",
     keywords: [
       "design system",
       "design system gratis",
@@ -18,14 +18,15 @@ export const id = {
       "Tailwind CSS",
       "shadcn",
       "Figma library",
-      "Lite UI",
+      "Lite Design System",
+      "sistem desain",
     ],
   },
   hero: {
     badge: "Segera hadir",
-    title: "Design system gratis untuk React dan Figma",
+    title: "Sistem desain yang ringan",
     lead:
-      "Design token, komponen React yang aksesibel, blok UI siap pakai, tools untuk desainer, dan library Figma yang sama persis dengan kodenya. Pasang komponennya lewat shadcn CLI, dan kodenya jadi milikmu sepenuhnya.",
+      "Design system gratis untuk React dan Figma: design token, komponen yang aksesibel, blok UI siap pakai, tools untuk desainer, dan kit Figma untuk web, iOS, macOS, Android, dan Windows yang sama persis dengan kodenya. Pasang komponennya lewat CLI, dan kodenya jadi milikmu sepenuhnya.",
   },
   footer: {
     family: "Keluarga Lite",
@@ -36,7 +37,7 @@ export const id = {
   notFound: {
     eyebrow: "404",
     title: "Halaman ini tidak ditemukan",
-    text: "Lite UI masih disiapkan. Untuk sekarang, semua kabarnya ada di halaman utama.",
+    text: "Lite Design System masih disiapkan. Untuk sekarang, semua kabarnya ada di halaman utama.",
     back: "Ke halaman utama",
   },
 } as const;

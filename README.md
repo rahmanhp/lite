@@ -1,17 +1,17 @@
-# Lite UI
+# Lite Design System
 
-A free, public design system: design tokens, accessible React components, ready-made blocks, web tools for
+Lite is a free, public design system: design tokens, accessible React components, ready-made blocks, web tools for
 designers, Figma plugins, and a Figma library that matches the code 1:1. Part of the Lite family with
 [Lite Icons](https://liteicons.vercel.app) and Lite Logos.
 
-**Live:** [liteuidesign.vercel.app](https://liteuidesign.vercel.app) — Phase 0: coming-soon page.
+**Live:** [litedesignsystem.vercel.app](https://litedesignsystem.vercel.app) — Phase 0: coming-soon page.
 
 ## Tech Stack
 
 | Aspect | Choice |
 |---|---|
 | Framework | Next.js (App Router) + TypeScript |
-| Styling | Tailwind CSS v4, reading Lite UI tokens through `@theme` (no Tailwind default values) |
+| Styling | Tailwind CSS v4, reading Lite tokens through `@theme` (no Tailwind default values) |
 | Testing | Vitest (unit), Playwright + axe-core (end-to-end, accessibility) |
 | Hosting | Vercel |
 | Design | Figma |
@@ -41,7 +41,8 @@ src/app/         # Routes: home (coming soon), sitemap, robots, manifest, OG ima
 src/components/  # UI pieces (footer)
 src/content/     # Every visible string, per language (id.ts)
 src/lib/         # Site facts, SEO/JSON-LD, release date
-src/styles/      # Lite UI tokens read by Tailwind (@theme)
+tokens/          # Lite design tokens (W3C JSON), the code form of the Figma foundations
+src/styles/      # tokens.css, generated from tokens/ by `npm run tokens`, read by Tailwind (@theme)
 tests/e2e/       # Playwright end-to-end and accessibility tests
 docs/            # Release checklist, SEO notes, archived notes
 ```

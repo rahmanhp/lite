@@ -8,10 +8,10 @@ for (const path of ROUTES) {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await openPage(page, path);
-    await expect(page).toHaveTitle(/Lite UI/);
+    await expect(page).toHaveTitle(/Lite Design System/);
     await expect(page.locator("html")).toHaveAttribute("lang", "id");
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://liteuidesign.vercel.app");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://litedesignsystem.vercel.app");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /design system/i);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
     const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
@@ -22,23 +22,23 @@ for (const path of ROUTES) {
 
 test("the home page tells what is coming and links to the Lite family", async ({ page }) => {
   await openPage(page, "/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Design system gratis untuk React dan Figma");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Sistem desain yang ringan");
   await expect(page.getByText("Segera hadir", { exact: true })).toBeVisible();
   await expect(page.locator("form")).toHaveCount(0);
   const liteIcons = page.getByRole("link", { name: /Lite Icons/ });
   await expect(liteIcons).toHaveAttribute("href", "https://liteicons.vercel.app");
   await expect(liteIcons).toHaveAttribute("target", "_blank");
-  await expect(page.getByText(/© \d{4} Lite UI · Created by Rahman Haryanto/)).toBeVisible();
+  await expect(page.getByText(/© \d{4} Lite Design System · Created by Rahman Haryanto/)).toBeVisible();
 });
 
 test("robots, sitemap, manifest, icon and share image are served", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toContain("Sitemap: https://liteuidesign.vercel.app/sitemap.xml");
+  expect(robots).toContain("Sitemap: https://litedesignsystem.vercel.app/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("<loc>https://liteuidesign.vercel.app</loc>");
+  expect(sitemap).toContain("<loc>https://litedesignsystem.vercel.app</loc>");
   expect(sitemap).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}/);
   const manifest = await (await request.get("/manifest.webmanifest")).json();
-  expect(manifest).toMatchObject({ name: "Lite UI", lang: "id" });
+  expect(manifest).toMatchObject({ name: "Lite Design System", short_name: "Lite", lang: "id" });
   expect((await request.get("/icon.svg")).ok()).toBe(true);
   const og = await request.get("/opengraph-image");
   expect(og.headers()["content-type"]).toBe("image/png");

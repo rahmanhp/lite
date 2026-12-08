@@ -1,6 +1,6 @@
 # Development
 
-Lite UI is a closed-source project with a single author, Rahman (`rahmanhp`). Every commit is authored by
+Lite is a closed-source project with a single author, Rahman (`rahmanhp`). Every commit is authored by
 Rahman. Cloud sessions are the single source of truth: development, releases, deploys and tags run only in
 Claude Code cloud sessions on GitHub. A local clone is made by hand only as documentation during a pause in
 development. This file is the developer guide: setup, scripts, checks, branches, release, deploy and
@@ -15,9 +15,9 @@ dev ──▶ staging ──▶ main
 
 | Branch    | Purpose                    | Deploys to |
 | --------- | -------------------------- | ---------- |
-| `dev`     | Daily work, fixes, testing | Vercel preview, https://liteuidesign-dev.vercel.app |
-| `staging` | Release candidate buffer   | Vercel preview, https://liteuidesign-staging.vercel.app |
-| `main`    | Production                 | https://liteuidesign.vercel.app |
+| `dev`     | Daily work, fixes, testing | Vercel preview, https://litedesignsystem-dev.vercel.app |
+| `staging` | Release candidate buffer   | Vercel preview, https://litedesignsystem-staging.vercel.app |
+| `main`    | Production                 | https://litedesignsystem.vercel.app |
 
 `dev` is the default branch, and these three are the only branches: no other branch is ever created or pushed.
 Develop, fix and test only on `dev`; a push there only creates a Vercel preview, and that preview is where
@@ -117,7 +117,7 @@ node deploy.js preview [target-version]
 - Tags come from CI: cloud sessions can't push tags, so `release` pushes only `dev`, and after `deploy` pushes
   `main` the "Tag releases" workflow (`.github/workflows/tag.yml`) tags every `chore(release): X.Y.Z` commit
   since the newest tag as `vX.Y.Z`. If it fails or a tag is missing, the cloud session re-runs it
-  (`gh api -X POST repos/rahmanhp/liteui/actions/workflows/tag.yml/dispatches -f ref=main`); tags are never made by hand. `main` content always equals `dev` right after a deploy.
+  (`gh api -X POST repos/rahmanhp/lite/actions/workflows/tag.yml/dispatches -f ref=main`); tags are never made by hand. `main` content always equals `dev` right after a deploy.
 - `0.0.0` was the first release and was released as itself. `commit-and-tag-version` can't commit a version that
   doesn't change (there is nothing to commit), so its release commit was made by hand:
   `git commit --allow-empty -m "chore(release): 0.0.0"`, then `git push origin dev` and `deploy`. The "Tag releases"
@@ -164,7 +164,7 @@ sessions can't push tags:
 
 ```bash
 npm version 0.0.0 --no-git-tag-version
-gh api "repos/rahmanhp/liteui/git/matching-refs/tags/v" --jq '.[].ref' | xargs -I{} gh api -X DELETE "repos/rahmanhp/liteui/git/{}"
+gh api "repos/rahmanhp/lite/git/matching-refs/tags/v" --jq '.[].ref' | xargs -I{} gh api -X DELETE "repos/rahmanhp/lite/git/{}"
 git tag | xargs git tag -d
 node deploy.js deploy "chore: reset version to 0.0.0"
 ```
