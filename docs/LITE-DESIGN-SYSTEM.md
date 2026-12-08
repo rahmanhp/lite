@@ -218,3 +218,9 @@ platform; (3) Icons and Logos; (4) Application; (5) Cover.
   `Body/Small Medium`, `Body/Small Strong`, `Caption/Default Medium`, `Caption/Default Strong`), so no text overrides
   its style. Grid (12/8/4 columns, gutters 24/16/16, margins 64/32/16) and content widths (680 reading, 760 docs,
   1280 page) were set in Foundations / Layout and wait for Rahman's review.
+
+## Follow-ups in other repos (listed, not started)
+
+- **Lite Icons packages** (`rahmanhp/liteicons`): export the Stroke style as `XStrokeIcon` / `xStrokeIcon` instead
+  of `XIcon` / `xIcon` (`scripts/build-package.ts`, `SUFFIX.stroke` → `"Stroke"`), matching the names in Figma. Done in
+  a Lite Icons session, with its own release.
