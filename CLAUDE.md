@@ -57,6 +57,8 @@ production already answers on `litedesignsystem.vercel.app` (still the 0.0.0 pag
   a 160px gap, ordered left to right. In the Layers panel the leftmost frame is on top (it is the page's last child),
   then the rest in left-to-right order. Designs that are no longer valid move to the **Trash** page instead of being
   deleted. Figma copy is always English; languages are handled in the site's code.
+- Figma clip content: top-level design and docs frames keep clip content off (only Cover frames clip). Fix cut
+  text in the layout instead of hiding it with clipping.
 
 ## Commit authorship
 

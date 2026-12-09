@@ -212,11 +212,11 @@ used as a library: someone who duplicates a kit that points to another file's li
 | File | Role | Holds | Public |
 | ---- | ---- | ----- | ------ |
 | [Lite](https://www.figma.com/design/VE35tJrO114xorqtjOaOwI/) | Root of the system | Cover, Get Started, Language, Practices, Foundations (platform modes Web, iOS, Android, Windows, macOS), Components (`Components / <Platform> / <Name>`), Blocks, Application (the Lite site), short Icons, Logos and Kits pages linking out, Trash | No |
-| [Lite Web Kit (Community)](https://www.figma.com/design/4Bbp3TyuHRl7lqhtCvIJcM/) | Release of `Lite` | The Web parts of Lite: Foundations in the Web mode, components, blocks, templates | Yes |
-| [Lite iOS Kit (Community)](https://www.figma.com/design/Q6alLUWk7iUeXkP0MOsQdF/) | Release of `Lite` | Same for iOS (iPadOS included) | Yes |
-| [Lite macOS Kit (Community)](https://www.figma.com/design/JBSG4n3u59dBRvcmSMJphd/) | Release of `Lite` | Same for macOS | Yes |
-| [Lite Android Kit (Community)](https://www.figma.com/design/b1MfVoaKMKfuOcnNMVwLuJ/) | Release of `Lite` | Same for Android | Yes |
-| [Lite Windows Kit (Community)](https://www.figma.com/design/1IbFeScQoKoQ8xed0jkKKR/) | Release of `Lite` | Same for Windows | Yes |
+| [Lite Web Kit (Community)](https://www.figma.com/design/BF2DXYxPj8o2Y88wpSp6ND/) | Release of `Lite` | The Web parts of Lite: Foundations in the Web mode, components, blocks, templates | Yes |
+| [Lite iOS Kit (Community)](https://www.figma.com/design/Kxy6bKs11b8fVEIGtdI4WC/) | Release of `Lite` | Same for iOS (iPadOS included) | Yes |
+| [Lite macOS Kit (Community)](https://www.figma.com/design/EDOuUPLoNMIyv0YSqWOWZ5/) | Release of `Lite` | Same for macOS | Yes |
+| [Lite Android Kit (Community)](https://www.figma.com/design/1NhVAGks976RLvoTVzEXMi/) | Release of `Lite` | Same for Android | Yes |
+| [Lite Windows Kit (Community)](https://www.figma.com/design/BbuySbjZjJcTMgovyh5ATR/) | Release of `Lite` | Same for Windows | Yes |
 | [Lite Icons](https://www.figma.com/design/2CaiUgjZfrWBVwdn7pv0KG/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Icons site, empty for now), Plugin (registration data, plugin design, Community assets), link to the Community file, Trash | No |
 | [Lite Icons (Community)](https://www.figma.com/design/oISPCPL7jCkO8ayiZ5PfQj/) | Root of the icons + public | Cover, Get Started, Icons (`Icons / Overview` plus 34 category frames), Trash; variables, text styles and components all local, header nav Get Started · Icons | Yes |
 | [Lite Logos](https://www.figma.com/design/XsmjDsLgVj96kQJgCSDSUZ/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Logos site, empty for now), Plugin (planned: registration draft and design), link to the Community file, Trash | No |
@@ -257,6 +257,26 @@ listing icon, cover and carousel 01–07 from `liteicons/figma-plugin/assets`. L
 Community covers were redesigned in Lite style (headline, chips, a showcase card); the previous covers sit below as
 "Cover (old, delete when happy)" until Rahman removes them.
 
+**Kits, built 9 Dec 2026.** Rahman duplicated `Lite` five times ("Lite <Platform> Kit (Original for Community)");
+the `KIT` script ran stage 1 and 2 on each. Every kit keeps Get Started, Foundations (in its Platform mode), Components
+(its platform plus `Components / Shared`), Blocks for Web only, and a Cover named "Lite <Platform> Kit" with a "Figma
+kit" badge and only its own platform chip. Get Started copy no longer points at Language, Practices or Tools. The
+`Lite` Kits page links to the new files; the five older empty kit files can be deleted. Icons inside components are
+vector copies from Lite Icons, not instances linked to a library (see "Still to confirm").
+
+**Plugins, 9 Dec 2026.** Both plugin windows are 360 × 640 with the same parts: header (blue Lite mark, name, count),
+search, style or type switch, grid, a detail bar (code name such as `HeartStrokeIcon` / `GithubLogo` and Copy name)
+and the footer. Lite Icons is a new version: category menu, real icon artwork, Dark shows Twotone; the in-review
+windows are in Trash as "(old)". Lite Logos: in Dark, brands whose press kit has a light version (GitHub, Apple,
+Vercel, Instagram, TikTok, Linear, Medium) use it; the rest stay as drawn, and the background never changes. Each
+Plugin page has a new 128 listing icon, a listing cover and seven carousel slides (1920 × 1080, Lite style) built
+from a shared `SLIDE` helper (shared plugin data `lite`/`SLIDE`); the previous Icons images are in Trash as "(old)".
+
+**Clip content.** Top-level design and docs frames have clip content off in every file (Lite, the five kits, the
+four Icons and Logos files); only Cover frames keep it on (they are the thumbnails). Nested clipping stays where it
+is intended (motion stages, Do/Don't overflow examples, Scroll Area). Text that was cut was fixed instead: Toast
+descriptions now wrap, Input values truncate on one line.
+
 **Kits: how they are made.** A kit is a duplicate of `Lite`, pruned to one platform (the API cannot copy nodes
 between files, so the five empty kit files are replaced by duplicates). Steps: Rahman duplicates `Lite` five times
 and names them `Lite Web Kit`, `Lite iOS Kit`, `Lite macOS Kit`, `Lite Android Kit`, `Lite Windows Kit`; a session
@@ -274,6 +294,9 @@ are updated to the new files afterwards.
   `Body/Small Medium`, `Body/Small Strong`, `Caption/Default Medium`, `Caption/Default Strong`), so no text overrides
   its style. Grid (12/8/4 columns, gutters 24/16/16, margins 64/32/16) and content widths (680 reading, 760 docs,
   1280 page) were set in Foundations / Layout and wait for Rahman's review.
+- Linking icons and logos (9 Dec 2026): components in `Lite` and the kits draw icons as vector copies, not instances
+  of Lite Icons (Community) or Lite Logos (Community). Linking needs both Community files published as libraries and
+  enabled in `Lite`; then the copies can be swapped for instances. Waits for Rahman's decision.
 
 ## Follow-ups in other repos (listed, not started)
 
