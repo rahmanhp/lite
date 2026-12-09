@@ -145,7 +145,10 @@ and FAQ for SEO, and link to each other.
 - Community file with cover, getting started, changelog; published once components ship.
 
 ### 6.8 Figma plugins
-Small plugins (each easy to find on Figma Community), sharing logic with the web tools:
+Small plugins (each easy to find on Figma Community), sharing logic with the web tools. Eleven in total: nine Lite
+plugins below, plus the Lite Icons and Lite Logos plugins (built in their own repos).
+- **Theme Designer** — pick a brand color, get a full Light and Dark theme as Figma variables, contrast-checked
+  (the Figma side of the Theme editor, 6.4.5; modelled on Fluent 2's Theme Designer).
 - **Token export** — Figma Variables → CSS/Tailwind/JSON.
 - **Contrast check** — check selected layers against WCAG; list failing text.
 - **Layer renamer** — consistent names (`Button/Primary/Hover`), batch rules.

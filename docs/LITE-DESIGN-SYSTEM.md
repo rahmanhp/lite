@@ -273,6 +273,15 @@ the title "Lite <Platform> UI Kit" in Manrope ExtraBold (sized to fit 860 px), s
 "Theme published" pill, a slider card, a switch, and the main action with its menu. The previous covers are in each
 kit's Trash page as "Cover (old)".
 
+**Plugin roadmap (9 Dec 2026).** Eleven Figma plugins in total, all free, all under Design tools: the Lite family
+two (Lite Icons, in Figma review; Lite Logos, planned) and nine Lite plugins from PRD 6.8, planned for Phase 3:
+Theme Designer (added 9 Dec 2026, Fluent 2 style: brand color → Light and Dark variables, shares logic with the
+Theme editor tool), Token export, Contrast check, Detach audit, Spacing checker, File cleanup, Layer renamer, State
+generator and Content filler (ID). `Application / Resources / Figma plugins` shows them in four groups (Lite family,
+Theme and tokens, Quality checks, Faster work) with a status badge; the previous two-plugin page is in Trash as
+"(old)". Stale counts on the site were fixed: icons are "Stroke, Solid and Twotone", logos 2,516 (icons and
+wordmarks, not Color and Mono).
+
 **Plugins, 9 Dec 2026.** Both plugin windows are 360 × 640 with the same parts: header (blue Lite mark, name, count),
 search, style or type switch, grid, a detail bar (code name such as `HeartStrokeIcon` / `GithubLogo` and Copy name)
 and the footer. Lite Icons is a new version: category menu, real icon artwork, Dark shows Twotone; the in-review
