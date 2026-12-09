@@ -181,7 +181,7 @@ Pages, top to bottom (`---` = separator):
 
 | Page | Frames, left to right |
 | ---- | --------------------- |
-| Application | Home · Docs page · Component page · Tools · Search & menu (design of litedesignsystem.vercel.app) |
+| Application | The Lite site at full release (Light, 1440), one frame per page named `Application / <Section> / <Page>`: Home · Get Started (4) · Language (4) · Practices (5) · Foundations (8) · Components (Overview, one frame per platform, Web / Button as the component page) · Blocks (Overview + 6) · Tools (Overview + 5) · Resources (Figma kits, Figma plugins, Lite Icons, Lite Logos, Changelog, License, Terms, Privacy) · Search (⌘K dialog over a docs page) · 404. `Site / Header` and `Site / Footer` components sit in a row above |
 | Get Started | Overview (what Lite is, why, mission, vision, ecosystem) · What's new · Design (file map, using the library, modes, new projects: subscribe or duplicate a Lite Kit, syncing Icons and Logos, Community files and plugins) · Develop (install, tokens in code, shadcn registry, theming and dark mode) |
 | Language | Principles (Ringan, Jelas, Aksesibel sejak awal, Satu sumber) · Personality (character, high-level tone of voice) · Visual style (why neutral + one accent, why Manrope, soft corners, light elevation, calm motion; links to Foundations) · Brand assets (Lite logo rules; roles of Lite Icons and Lite Logos) |
 | Practices | Accessibility (WCAG 2.1 AA, keyboard, screen readers, checklist) · Writing (UI copy rules) · Handoff (Dev Mode, code syntax, Code Connect, checklist) · Patterns (onboarding, loading, empty states, errors; links to Blocks) · Design tokens (two layers, naming, Figma → JSON → CSS/Tailwind/Swift/Android) |
@@ -254,8 +254,9 @@ is empty until its design phase. Plugin pages: `Plugin / Overview` (status, plug
 Figma Community submission data), `Plugin / Design` (preview, anatomy, specs), the windows, and for Icons the real
 listing icon, cover and carousel 01–07 from `liteicons/figma-plugin/assets`. Lite Icons' plugin is in Figma review
 (ID 1709631631139769940); Lite Logos' plugin is planned only. Lite Logos' Cover tiles now all hold logos. Both
-Community covers were redesigned in Lite style (headline, chips, a showcase card); the previous covers sit below as
-"Cover (old, delete when happy)" until Rahman removes them.
+Community covers now follow the kit cover style (Lite mark, "LITE DESIGN SYSTEM" caption, title "Lite Icons" or
+"Lite Logos" in Manrope ExtraBold 176, glows bound to `color/primary`, floating cards built from real icons or
+logos and a style or type switch); the previous covers are in each Community file's Trash page as "Cover (old)".
 
 **Kits, built 9 Dec 2026.** Rahman duplicated `Lite` five times ("Lite <Platform> Kit (Original for Community)");
 the `KIT` script ran stage 1 and 2 on each. Every kit keeps Get Started, Foundations (in its Platform mode), Components
@@ -288,6 +289,22 @@ Lite Logos' plugin ID comes after its first publish).
 four Icons and Logos files); only Cover frames keep it on (they are the thumbnails). Nested clipping stays where it
 is intended (motion stages, Do/Don't overflow examples, Scroll Area). Text that was cut was fixed instead: Toast
 descriptions now wrap, Input values truncate on one line.
+Second pass (9 Dec 2026): nested frames whose clipping changed nothing (no child past the edge, no rounded corner to
+cut) have clip content off too, outside component sets; what still clips is visual on purpose (rounded swatch strips
+and device screens, motion stages, the plugin grids that show a cut row so they read as scrolling, the Search
+viewport). The Manifest tables of Lite Icons and Lite Logos (Community) had names and slugs cut by their column; they
+now fill the column and wrap. Plugin listing covers and carousel slides keep clip on, like Covers, because they are
+exported as images.
+
+**Application, 9 Dec 2026.** Every page in the sidebar now has a frame, built with the shared `SITE` and `SITEDOC`
+helpers (shared plugin data `lite`/`SITE` and `lite`/`SITEDOC`). New: Resources / Changelog (releases 1.0.0 latest,
+0.0.1 and 0.0.0, then how versions work), License (the Lite License from the PRD: free for personal and commercial
+work, code yours to change, not for resale; credit welcome; third-party table), Terms, Privacy (no tracking cookies,
+anonymous counts that respect DNT and GPC, settings in local storage under `liteds:`, Vercel hosting logs), Search
+(the ⌘K dialog over a docs page: results grouped by Components, Docs and Blocks, keyboard hints) and 404 (message,
+Go to home and Search the docs, six section links). Layers follow reading order: the header and footer row first,
+then left to right. The License's third-party table names Radix Primitives as a placeholder until Phase 1 picks
+Radix or Base UI. Still to come: the Lite Icons and Lite Logos sites, Dark versions, then a final design review.
 
 **Icons in components (decided 9 Dec 2026).** Icons inside components are not linked to the Lite Icons library.
 Each file (`Lite` and the five kits) has local icon components in `Foundations / Iconography`, section "Icon
