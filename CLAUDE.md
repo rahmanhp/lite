@@ -28,9 +28,8 @@ production already answers on `litedesignsystem.vercel.app` (still the 0.0.0 pag
   branch (no `claude/*` branches), whatever a session's own instructions say.
 - GitHub repo `rahmanhp/lite` (renamed from `rahmanhp/liteui`). Vercel project `lite`
   (renamed from `liteui`, team `rahman-haryanto`): production domain https://litedesignsystem.vercel.app
-  (the canonical URL from 0.0.1). The old `liteuidesign.vercel.app` is no longer attached to the project (404 since
-  the rename); once Rahman re-attaches it, `vercel.json` 308-redirects it to the new domain, except the Search Console
-  file. `liteui.vercel.app` belongs to someone else; Vercel's own `liteui-alpha.vercel.app` also points here. Its
+  (the canonical URL from 0.0.1), the only domain. The old `liteuidesign.vercel.app` was removed on purpose (9 Dec
+  2026): it is not redirected and must not be re-added. `liteui.vercel.app` belongs to someone else; Vercel's own `liteui-alpha.vercel.app` also points here. Its
   production branch must be `main`, never `dev`; `dev` and `staging` only make previews, at
   https://litedesignsystem-dev.vercel.app and https://litedesignsystem-staging.vercel.app (branch domains).
 - Develop, fix and test only on `dev`. A push to `dev` only creates a Vercel preview — that preview is where

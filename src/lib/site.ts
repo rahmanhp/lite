@@ -4,8 +4,6 @@ export const SITE = {
   /** Short name, used where space is tight (manifest, footer). */
   shortName: "Lite",
   url: "https://litedesignsystem.vercel.app",
-  /** Old production domain, redirected to `url` with a 308 (see vercel.json). */
-  legacyHost: "liteuidesign.vercel.app",
   author: "Rahman Haryanto",
   /** BCP 47 language of the site. More languages come later (see docs/SEO.md). */
   locale: "id-ID",

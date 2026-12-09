@@ -23,9 +23,9 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
   everything in it: principles, foundations, guidelines, components, blocks and tools. Decided 7 Dec 2026.
 - **"Lite UI" is retired as a name.** It was meant as a separate app (a design builder like v0); that is no longer
   needed, so the code is simply the Components / Blocks sections of the Lite Design System site, one site, one
-  name. "Lite UI" survives only in the old domain `liteuidesign.vercel.app` (redirected) and the 0.0.0 history.
-- **Prefix `liteds` everywhere new**: npm scope `@liteds/*` (e.g. `@liteds/tokens`; no packages under it on npm
-  as of 7 Dec 2026, create the npm org before the first publish), storage keys `liteds:`, registry names, CSS
+  name. "Lite UI" survives only in the 0.0.0 history; the old domain `liteuidesign.vercel.app` was removed on purpose (9 Dec 2026).
+- **Prefix `liteds` everywhere new**: npm scope `@liteds/*` (e.g. `@liteds/tokens`; the npm org `@liteds` exists
+  since 9 Dec 2026, no packages published yet), storage keys `liteds:`, registry names, CSS
   prefixes if any. Repo and Vercel project are both `lite`.
 - Sub-brands keep the "Lite" pattern: **Lite Icons**, **Lite Logos**.
 - **Lite Icons** and **Lite Logos** keep their own sites (standalone products with their own search terms, like
@@ -40,10 +40,10 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
 | ---- | ----- |
 | GitHub repo | renamed to `rahmanhp/lite` (via `litedesignsystem`; default branch `dev`; `dev` → `staging` → `main`). Old URLs redirect. A session's local folder may still be called `liteui`. |
 | Vercel project | renamed to `lite` (via `litedesignsystem`; id `prj_OEU7Nh5qtHqBOL2izOwiuWEnFwCN`, team `rahman-haryanto`), production branch `main` |
-| Domain | `litedesignsystem.vercel.app` added to the project (verified). Production still serves `liteuidesign.vercel.app` as the site URL. |
+| Domain | `litedesignsystem.vercel.app` added to the project (verified). It is the only domain; production serves the 0.0.0 page until 0.0.1 ships. |
 | Release | 0.0.0 (tag `v0.0.0`), coming-soon page in Bahasa Indonesia |
 | Rename in code and docs (`dev`, 8 Dec 2026) | Site name "Lite Design System" (short "Lite"), tagline "Sistem desain yang ringan", `SITE.url` = `https://litedesignsystem.vercel.app`, JSON-LD, manifest, OG image (Manrope, Light), favicon (blue square, white "L"), footer, e2e tests, IndexNow `SITE_URL`, `package.json` name `liteds`, README, NOTES, CLAUDE, DEVELOPMENT, TESTING, PRD, docs/SEO, docs/RELEASE-CHECKLIST. |
-| Old domain redirect (`dev`) | `vercel.json`: every path on `liteuidesign.vercel.app` 308-redirects to the same path on the new domain, except `google15f00b94d0e2a82c.html` (the old Search Console property stays verified for Change of Address). Works once released to `main` **and** the old domain is attached to the project again: on 8 Dec 2026 `liteuidesign.vercel.app` returned 404 (detached during the rename); adding it back (plain domain, no domain-level redirect) waits for Rahman's OK. Branch domains `litedesignsystem-dev` / `-staging` are already set. |
+| Old domain (`dev`) | Removed on purpose by Rahman (9 Dec 2026): `liteuidesign.vercel.app` is no longer attached and is not redirected (the `vercel.json` redirect was dropped). `litedesignsystem.vercel.app` is the only domain. Branch domains `litedesignsystem-dev` / `-staging` are set. |
 | Token pipeline (`dev`) | `tokens/*.json` (W3C: primitives, semantic Light/Dark, dimension, typography, elevation, motion) → `npm run tokens` → `src/styles/tokens.css`. Values are the Figma ones (`Primitives`, `Semantic`, `Dimension`, text and effect styles). The coming-soon page uses them with Light and Dark following the system; Manrope replaces Inter. |
 
 ## Design direction (decided)
@@ -77,17 +77,16 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
    DEVELOPMENT.md, TESTING.md, docs/SEO.md, docs/RELEASE-CHECKLIST.md, `.claude/launch.json`, `package.json` name.
    "Lite UI" goes away everywhere (copy, metadata, docs); the short name is "Lite". `package.json` name `liteds`.
 2. **Move the domain**: `SITE.url` → `https://litedesignsystem.vercel.app` (canonical, sitemap, robots, OG, IndexNow
-   workflow `SITE_URL`, e2e tests); `liteuidesign.vercel.app` becomes a 308 redirect to the new domain (Vercel
-   project domain `redirect`); branch domains `litedesignsystem-dev.vercel.app` (dev) and
-   `litedesignsystem-staging.vercel.app` (staging), old `liteuidesign-dev/-staging` removed or redirected; workflow
+   workflow `SITE_URL`, e2e tests); the old `liteuidesign.vercel.app` was removed on purpose (no redirect); branch domains `litedesignsystem-dev.vercel.app` (dev) and
+   `litedesignsystem-staging.vercel.app` (staging), old `liteuidesign-dev/-staging` removed; workflow
    dispatch paths `repos/rahmanhp/lite/...`.
 3. **Search Console**: Rahman adds a URL-prefix property for `https://litedesignsystem.vercel.app/` (the same HTML
    file `public/google15f00b94d0e2a82c.html` verifies it if the account is the same; otherwise he sends a new file),
-   submits `sitemap.xml`, and uses Change of Address from the old property if offered.
+   submits `sitemap.xml`, and keeps the old property only as history (no Change of Address: the old domain is gone).
 4. **PRD.md**: rename to Lite Design System (no "Lite UI"), packages `@liteds/*`, store prefix `liteds:`; features unchanged.
 5. Ship as **0.0.1** (CHANGELOG entry by hand) after Rahman says to release. Vercel: branch domains
    `litedesignsystem-dev.vercel.app` (dev) and `litedesignsystem-staging.vercel.app` (staging) and the production
-   `litedesignsystem.vercel.app` are set; re-attach `liteuidesign.vercel.app` so the redirect works. Check the IndexNow
+   `litedesignsystem.vercel.app` are set. Check the IndexNow
    `deployment_status` trigger this time (it did not fire for 0.0.0; it was dispatched by hand).
 
 ## Decided on 7 Dec 2026 (answers to the open items)
@@ -218,9 +217,9 @@ used as a library: someone who duplicates a kit that points to another file's li
 | [Lite macOS Kit (Community)](https://www.figma.com/design/JBSG4n3u59dBRvcmSMJphd/) | Release of `Lite` | Same for macOS | Yes |
 | [Lite Android Kit (Community)](https://www.figma.com/design/b1MfVoaKMKfuOcnNMVwLuJ/) | Release of `Lite` | Same for Android | Yes |
 | [Lite Windows Kit (Community)](https://www.figma.com/design/1IbFeScQoKoQ8xed0jkKKR/) | Release of `Lite` | Same for Windows | Yes |
-| [Lite Icons](https://www.figma.com/design/2CaiUgjZfrWBVwdn7pv0KG/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Icons site), Plugin (plugin UI and its Community assets), link to the Community file, Trash | No |
+| [Lite Icons](https://www.figma.com/design/2CaiUgjZfrWBVwdn7pv0KG/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Icons site, empty for now), Plugin (registration data, plugin design, Community assets), link to the Community file, Trash | No |
 | [Lite Icons (Community)](https://www.figma.com/design/oISPCPL7jCkO8ayiZ5PfQj/) | Root of the icons + public | Cover, Get Started, Icons (`Icons / Overview` plus 34 category frames), Trash; variables, text styles and components all local, header nav Get Started · Icons | Yes |
-| [Lite Logos](https://www.figma.com/design/XsmjDsLgVj96kQJgCSDSUZ/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Logos site), Plugin if any, link to the Community file, Trash | No |
+| [Lite Logos](https://www.figma.com/design/XsmjDsLgVj96kQJgCSDSUZ/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Logos site, empty for now), Plugin (planned: registration draft and design), link to the Community file, Trash | No |
 | [Lite Logos (Community)](https://www.figma.com/design/TIDSrxh8JPtbFbaQ7eI5Ug/) | Root of the logos + public | Cover, Get Started, Logos (`Logos / Overview` plus 19 category frames), Trash; all local, header nav Get Started · Logos | Yes |
 
 - Kits use the same page and frame names as `Lite`, without the platform: `Components / Button`, not
@@ -247,6 +246,16 @@ planned yet); each has its own local Semantic variables, text styles and Elevati
 Lite Logos (Community): `Get Started / Overview` (how to use, more from, license and credit) and Cover; both stay
 self-contained (no remote variables, styles or components). Covers are not set as file thumbnails: the API cannot,
 so Rahman sets each one by hand (right-click the Cover frame, Set as thumbnail).
+
+**State on 9 Dec 2026.** Lite Icons and Lite Logos working files: Get Started, Community and Plugin frames rebuilt
+with the same anatomy as Lite's docs frames (header, 256 sidebar, 760 content, "On this page"), built from a shared
+`DOC` helper stored in each file (shared plugin data `lite`/`DOC`); old frames are in Trash as "(old)"; Application
+is empty until its design phase. Plugin pages: `Plugin / Overview` (status, plugin ID), `Plugin / Listing` (the
+Figma Community submission data), `Plugin / Design` (preview, anatomy, specs), the windows, and for Icons the real
+listing icon, cover and carousel 01–07 from `liteicons/figma-plugin/assets`. Lite Icons' plugin is in Figma review
+(ID 1709631631139769940); Lite Logos' plugin is planned only. Lite Logos' Cover tiles now all hold logos. Both
+Community covers were redesigned in Lite style (headline, chips, a showcase card); the previous covers sit below as
+"Cover (old, delete when happy)" until Rahman removes them.
 
 **Kits: how they are made.** A kit is a duplicate of `Lite`, pruned to one platform (the API cannot copy nodes
 between files, so the five empty kit files are replaced by duplicates). Steps: Rahman duplicates `Lite` five times
