@@ -212,11 +212,11 @@ used as a library: someone who duplicates a kit that points to another file's li
 | File | Role | Holds | Public |
 | ---- | ---- | ----- | ------ |
 | [Lite](https://www.figma.com/design/VE35tJrO114xorqtjOaOwI/) | Root of the system | Cover, Get Started, Language, Practices, Foundations (platform modes Web, iOS, Android, Windows, macOS), Components (`Components / <Platform> / <Name>`), Blocks, Application (the Lite site), short Icons, Logos and Kits pages linking out, Trash | No |
-| [Lite Web Kit (Community)](https://www.figma.com/design/BF2DXYxPj8o2Y88wpSp6ND/) | Release of `Lite` | The Web parts of Lite: Foundations in the Web mode, components, blocks, templates | Yes |
-| [Lite iOS Kit (Community)](https://www.figma.com/design/Kxy6bKs11b8fVEIGtdI4WC/) | Release of `Lite` | Same for iOS (iPadOS included) | Yes |
-| [Lite macOS Kit (Community)](https://www.figma.com/design/EDOuUPLoNMIyv0YSqWOWZ5/) | Release of `Lite` | Same for macOS | Yes |
-| [Lite Android Kit (Community)](https://www.figma.com/design/1NhVAGks976RLvoTVzEXMi/) | Release of `Lite` | Same for Android | Yes |
-| [Lite Windows Kit (Community)](https://www.figma.com/design/BbuySbjZjJcTMgovyh5ATR/) | Release of `Lite` | Same for Windows | Yes |
+| [Lite Web UI Kit (Community)](https://www.figma.com/design/BF2DXYxPj8o2Y88wpSp6ND/) | Release of `Lite` | The Web parts of Lite: Foundations in the Web mode, components, blocks, templates | Yes |
+| [Lite iOS and iPadOS UI Kit (Community)](https://www.figma.com/design/Kxy6bKs11b8fVEIGtdI4WC/) | Release of `Lite` | Same for iOS and iPadOS | Yes |
+| [Lite macOS UI Kit (Community)](https://www.figma.com/design/EDOuUPLoNMIyv0YSqWOWZ5/) | Release of `Lite` | Same for macOS | Yes |
+| [Lite Android UI Kit (Community)](https://www.figma.com/design/1NhVAGks976RLvoTVzEXMi/) | Release of `Lite` | Same for Android | Yes |
+| [Lite Windows UI Kit (Community)](https://www.figma.com/design/BbuySbjZjJcTMgovyh5ATR/) | Release of `Lite` | Same for Windows | Yes |
 | [Lite Icons](https://www.figma.com/design/2CaiUgjZfrWBVwdn7pv0KG/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Icons site, empty for now), Plugin (registration data, plugin design, Community assets), link to the Community file, Trash | No |
 | [Lite Icons (Community)](https://www.figma.com/design/oISPCPL7jCkO8ayiZ5PfQj/) | Root of the icons + public | Cover, Get Started, Icons (`Icons / Overview` plus 34 category frames), Trash; variables, text styles and components all local, header nav Get Started · Icons | Yes |
 | [Lite Logos](https://www.figma.com/design/XsmjDsLgVj96kQJgCSDSUZ/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Logos site, empty for now), Plugin (registration data, plugin design, Community assets), link to the Community file, Trash | No |
@@ -261,11 +261,16 @@ Community covers were redesigned in Lite style (headline, chips, a showcase card
 the `KIT` script ran stage 1 and 2 on each. Every kit keeps Get Started, Foundations (in its Platform mode), Components
 (its platform plus `Components / Shared`), Blocks for Web only, and a Cover named "Lite <Platform> Kit" with a "Figma
 kit" badge and only its own platform chip. Get Started copy no longer points at Language, Practices or Tools. The
-`Lite` Kits page links to the new files; the five older empty kit files can be deleted. Each kit Cover was
-redesigned in the Lite Community style (9 Dec 2026): Lite mark and "Lite <Platform> Kit", headline "<N> components."
-with "Built for <platform>." under it (Web 59, iOS 22, macOS 24, Android 23, Windows 24), a short paragraph, chips
-(Figma kit, Light and Dark, Lite tokens, Free with credit) and a showcase card built from real kit components, all
-at one scale per kit (Web, iOS, Windows 1.5×, macOS 1.6×, Android 1.3×) so they keep their proportions.
+`Lite` Kits page links to the new files; the five older empty kit files can be deleted.
+
+**Kit names and covers (9 Dec 2026).** Kits are named `Lite <Platform> UI Kit`; the iOS kit is `Lite iOS and iPadOS
+UI Kit`, and every text that names the platform says "iOS and iPadOS" (device labels such as iPhone and iPad stay).
+The same names are used in every kit, in `Lite` (Application included) and here. Each kit Cover (1920 × 960) follows
+the Fluent 2 Community covers in Lite style: the Lite mark top left, "LITE DESIGN SYSTEM" set vertically bottom left,
+the title "Lite <Platform> UI Kit" in Manrope ExtraBold (sized to fit 860 px), soft glows bound to `color/primary` and
+`color/primary-subtle`, and floating real kit components on the right: a share card with the kit's own buttons, a
+"Theme published" pill, a slider card, a switch, and the main action with its menu. The previous covers are in each
+kit's Trash page as "Cover (old)".
 
 **Plugins, 9 Dec 2026.** Both plugin windows are 360 × 640 with the same parts: header (blue Lite mark, name, count),
 search, style or type switch, grid, a detail bar (code name such as `HeartStrokeIcon` / `GithubLogo` and Copy name)
@@ -294,7 +299,8 @@ so the Community files point at each other.
 
 **Kits: how they are made.** A kit is a duplicate of `Lite`, pruned to one platform (the API cannot copy nodes
 between files, so the five empty kit files are replaced by duplicates). Steps: Rahman duplicates `Lite` five times
-and names them `Lite Web Kit`, `Lite iOS Kit`, `Lite macOS Kit`, `Lite Android Kit`, `Lite Windows Kit`; a session
+and names them `Lite Web UI Kit`, `Lite iOS and iPadOS UI Kit`, `Lite macOS UI Kit`, `Lite Android UI Kit`,
+`Lite Windows UI Kit`; a session
 then runs the `KIT` script stored in the `Lite` file (shared plugin data `lite`/`KIT`, parameters `PLAT`, `STAGE`
 1 then 2, `DRY`; it refuses to change a file named `Lite`). Stage 1 removes Application, Language, Practices, the
 link pages, Trash and (for native kits) Blocks, plus every component frame of other platforms except frames the kept
