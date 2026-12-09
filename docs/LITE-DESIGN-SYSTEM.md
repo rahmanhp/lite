@@ -264,7 +264,8 @@ kit" badge and only its own platform chip. Get Started copy no longer points at 
 `Lite` Kits page links to the new files; the five older empty kit files can be deleted. Each kit Cover was
 redesigned in the Lite Community style (9 Dec 2026): Lite mark and "Lite <Platform> Kit", headline "<N> components."
 with "Built for <platform>." under it (Web 59, iOS 22, macOS 24, Android 23, Windows 24), a short paragraph, chips
-(Figma kit, Light and Dark, Lite tokens, Free with credit) and a showcase card built from real kit components.
+(Figma kit, Light and Dark, Lite tokens, Free with credit) and a showcase card built from real kit components, all
+at one scale per kit (Web, iOS, Windows 1.5×, macOS 1.6×, Android 1.3×) so they keep their proportions.
 
 **Plugins, 9 Dec 2026.** Both plugin windows are 360 × 640 with the same parts: header (blue Lite mark, name, count),
 search, style or type switch, grid, a detail bar (code name such as `HeartStrokeIcon` / `GithubLogo` and Copy name)
@@ -272,11 +273,11 @@ and the footer. Lite Icons is a new version: category menu, real icon artwork, D
 windows are in Trash as "(old)". Lite Logos: in Dark, brands whose press kit has a light version (GitHub, Apple,
 Vercel, Instagram, TikTok, Linear, Medium) use it; the rest stay as drawn, and the background never changes. Each
 Plugin page has a new 128 listing icon, a listing cover and seven carousel slides (1920 × 1080, Lite style) built
-from a shared `SLIDE` helper (shared plugin data `lite`/`SLIDE`); the previous Icons images are in Trash as "(old)". The window footers say "Drag icon or" / "Drag logo or" to the left of Insert. The listing icon frames are empty
+from a shared `SLIDE` helper (shared plugin data `lite`/`SLIDE`); the previous Icons images are in Trash as "(old)". The listing icon frames are empty
 until the Lite logo is final. `Plugin / Listing` in both files follows the Figma publish form page by page (Describe
 your resource, Images, Data security, Final details), then Network access, Carousel story and Reference, so every
-value can be copied when the plugin is submitted (taglines kept to 50 characters or fewer; Lite Logos' plugin ID
-comes after its first publish).
+value can be copied when the plugin is submitted (category Design tools; taglines kept to 50 characters or fewer;
+Lite Logos' plugin ID comes after its first publish).
 
 **Clip content.** Top-level design and docs frames have clip content off in every file (Lite, the five kits, the
 four Icons and Logos files); only Cover frames keep it on (they are the thumbnails). Nested clipping stays where it
