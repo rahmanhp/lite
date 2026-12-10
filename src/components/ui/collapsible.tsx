@@ -1,0 +1,34 @@
+"use client";
+
+import { ChevronDownIcon } from "lite-icons-react";
+import { Collapsible as CollapsiblePrimitive } from "radix-ui";
+import type { ComponentProps } from "react";
+import { cn } from "@/lib/cn";
+
+/** Figma `Web / Collapsible`: a text trigger with a chevron, content below with an 8px gap. */
+export function Collapsible({ className, ...props }: ComponentProps<typeof CollapsiblePrimitive.Root>) {
+  return <CollapsiblePrimitive.Root data-slot="collapsible" className={cn("flex flex-col gap-2", className)} {...props} />;
+}
+
+export function CollapsibleTrigger({ className, children, ...props }: ComponentProps<typeof CollapsiblePrimitive.Trigger>) {
+  return (
+    <CollapsiblePrimitive.Trigger
+      data-slot="collapsible-trigger"
+      className={cn(
+        "group inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-sm text-small font-semibold text-fg",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+      <ChevronDownIcon
+        aria-hidden="true"
+        className="size-3.5 shrink-0 text-fg-muted transition-transform group-data-[state=open]:rotate-180"
+      />
+    </CollapsiblePrimitive.Trigger>
+  );
+}
+
+export function CollapsibleContent(props: ComponentProps<typeof CollapsiblePrimitive.Content>) {
+  return <CollapsiblePrimitive.Content data-slot="collapsible-content" {...props} />;
+}

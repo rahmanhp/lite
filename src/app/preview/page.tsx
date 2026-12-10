@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { SiteLogo } from "@/components/site-logo";
 import { preview as copy } from "@/content/preview";
 import { ActionsPreview } from "./actions";
+import { DisplayPreview } from "./display";
+import { FeedbackPreview } from "./feedback";
+import { FormsPreview } from "./forms";
 
 /** Internal: never indexed, and a 404 on production (Vercel sets VERCEL_ENV at build time). */
 export const metadata: Metadata = {
@@ -19,6 +22,29 @@ const SECTIONS = [
   ["toggle", copy.sections.toggle.title],
   ["toggle-group", copy.sections.toggleGroup.title],
   ["button-group", copy.sections.buttonGroup.title],
+  ["label", copy.sections.label.title],
+  ["field", copy.sections.field.title],
+  ["input", copy.sections.input.title],
+  ["textarea", copy.sections.textarea.title],
+  ["checkbox", copy.sections.checkbox.title],
+  ["radio-group", copy.sections.radioGroup.title],
+  ["switch", copy.sections.switch.title],
+  ["alert", copy.sections.alert.title],
+  ["badge", copy.sections.badge.title],
+  ["progress", copy.sections.progress.title],
+  ["spinner", copy.sections.spinner.title],
+  ["skeleton", copy.sections.skeleton.title],
+  ["empty-state", copy.sections.emptyState.title],
+  ["toast", copy.sections.toast.title],
+  ["card", copy.sections.card.title],
+  ["avatar", copy.sections.avatar.title],
+  ["separator", copy.sections.separator.title],
+  ["kbd", copy.sections.kbd.title],
+  ["accordion", copy.sections.accordion.title],
+  ["collapsible", copy.sections.collapsible.title],
+  ["aspect-ratio", copy.sections.aspectRatio.title],
+  ["scroll-area", copy.sections.scrollArea.title],
+  ["resizable", copy.sections.resizable.title],
 ] as const;
 
 export default function PreviewPage() {
@@ -47,6 +73,9 @@ export default function PreviewPage() {
       </nav>
       <main className="flex flex-col gap-10 pb-16">
         <ActionsPreview />
+        <FormsPreview />
+        <FeedbackPreview />
+        <DisplayPreview />
       </main>
     </div>
   );
