@@ -73,7 +73,7 @@
 @theme {
   --*: initial;
 
-  /* Color (semantic, light; dark below) */
+  /* Color (semantic and materials, light; dark below) */
   --color-bg: var(--liteds-white);
   --color-surface: var(--liteds-neutral-50);
   --color-muted: var(--liteds-neutral-100);
@@ -97,13 +97,16 @@
   --color-danger-subtle: var(--liteds-red-50);
   --color-info: var(--liteds-cyan-600);
   --color-info-subtle: var(--liteds-cyan-50);
+  --color-material-bar: #ffffffbf;
+  --color-material-overlay: #ffffffd9;
+  --color-material-scrim: #00000066;
 
-  /* Spacing: 4px base, so p-1 = 4px, p-4 = 16px */
+  /* Spacing: 4px base, so p-1 = 4px, p-4 = 16px (Figma space/1, space/4) */
   --spacing: 0.25rem;
 
   /* Type */
   --font-sans: "Manrope Variable", Manrope, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -111,10 +114,66 @@
   --text-display--line-height: 3.5rem;
   --text-display--letter-spacing: -0.03em;
   --text-display--font-weight: 600;
+  --text-display-mobile: 2.25rem;
+  --text-display-mobile--line-height: 2.75rem;
+  --text-display-mobile--letter-spacing: -0.03em;
+  --text-display-mobile--font-weight: 600;
+  --text-display-hero: 6.5rem;
+  --text-display-hero--line-height: 7rem;
+  --text-display-hero--letter-spacing: -0.04em;
+  --text-display-hero--font-weight: 600;
+  --text-display-hero-laptop: 4.75rem;
+  --text-display-hero-laptop--line-height: 5.25rem;
+  --text-display-hero-laptop--letter-spacing: -0.04em;
+  --text-display-hero-laptop--font-weight: 600;
+  --text-display-hero-tablet: 4rem;
+  --text-display-hero-tablet--line-height: 4.5rem;
+  --text-display-hero-tablet--letter-spacing: -0.04em;
+  --text-display-hero-tablet--font-weight: 600;
+  --text-display-hero-mobile: 2.75rem;
+  --text-display-hero-mobile--line-height: 3rem;
+  --text-display-hero-mobile--letter-spacing: -0.04em;
+  --text-display-hero-mobile--font-weight: 600;
+  --text-display-section: 3.5rem;
+  --text-display-section--line-height: 4rem;
+  --text-display-section--letter-spacing: -0.03em;
+  --text-display-section--font-weight: 600;
+  --text-display-section-laptop: 2.75rem;
+  --text-display-section-laptop--line-height: 3.25rem;
+  --text-display-section-laptop--letter-spacing: -0.03em;
+  --text-display-section-laptop--font-weight: 600;
+  --text-display-section-tablet: 2.5rem;
+  --text-display-section-tablet--line-height: 3rem;
+  --text-display-section-tablet--letter-spacing: -0.03em;
+  --text-display-section-tablet--font-weight: 600;
+  --text-display-section-mobile: 2rem;
+  --text-display-section-mobile--line-height: 2.5rem;
+  --text-display-section-mobile--letter-spacing: -0.03em;
+  --text-display-section-mobile--font-weight: 600;
+  --text-display-cta: 4.5rem;
+  --text-display-cta--line-height: 5rem;
+  --text-display-cta--letter-spacing: -0.03em;
+  --text-display-cta--font-weight: 600;
+  --text-display-cta-laptop: 3.5rem;
+  --text-display-cta-laptop--line-height: 4rem;
+  --text-display-cta-laptop--letter-spacing: -0.03em;
+  --text-display-cta-laptop--font-weight: 600;
+  --text-display-cta-tablet: 3rem;
+  --text-display-cta-tablet--line-height: 3.5rem;
+  --text-display-cta-tablet--letter-spacing: -0.03em;
+  --text-display-cta-tablet--font-weight: 600;
+  --text-display-cta-mobile: 2.25rem;
+  --text-display-cta-mobile--line-height: 2.75rem;
+  --text-display-cta-mobile--letter-spacing: -0.03em;
+  --text-display-cta-mobile--font-weight: 600;
   --text-h1: 2.25rem;
   --text-h1--line-height: 2.75rem;
   --text-h1--letter-spacing: -0.02em;
   --text-h1--font-weight: 600;
+  --text-h1-mobile: 1.875rem;
+  --text-h1-mobile--line-height: 2.375rem;
+  --text-h1-mobile--letter-spacing: -0.02em;
+  --text-h1-mobile--font-weight: 600;
   --text-h2: 1.875rem;
   --text-h2--line-height: 2.375rem;
   --text-h2--letter-spacing: -0.02em;
@@ -148,6 +207,7 @@
   --text-code--line-height: 1.25rem;
 
   /* Radius */
+  --radius-none: 0;
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
@@ -158,6 +218,11 @@
   --shadow-sm: 0 1px 2px 0 #0000000d;
   --shadow-md: 0 1px 2px 0 #0000000a, 0 8px 24px -8px #0000001f;
   --shadow-lg: 0 2px 4px 0 #0000000a, 0 16px 40px -12px #00000033;
+
+  /* Material blur: use with bg-material-* (backdrop-blur-bar, backdrop-blur-overlay, backdrop-blur-scrim) */
+  --blur-bar: 8px;
+  --blur-overlay: 16px;
+  --blur-scrim: 4px;
 
   /* Breakpoints */
   --breakpoint-sm: 40rem;
@@ -200,6 +265,9 @@
     --color-danger-subtle: var(--liteds-red-950);
     --color-info: var(--liteds-cyan-400);
     --color-info-subtle: var(--liteds-cyan-950);
+    --color-material-bar: #0a0a0abf;
+    --color-material-overlay: #0a0a0ad9;
+    --color-material-scrim: #00000099;
   }
 }
 
@@ -227,4 +295,7 @@
   --color-danger-subtle: var(--liteds-red-950);
   --color-info: var(--liteds-cyan-400);
   --color-info-subtle: var(--liteds-cyan-950);
+  --color-material-bar: #0a0a0abf;
+  --color-material-overlay: #0a0a0ad9;
+  --color-material-scrim: #00000099;
 }

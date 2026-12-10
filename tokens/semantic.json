@@ -1,5 +1,5 @@
 {
-  "$description": "Semantic color tokens. Modes: light and dark (Figma collection Semantic).",
+  "$description": "Semantic tokens. Modes: light and dark (Figma collection Semantic). Materials are translucent fills used with a blur (elevation.json).",
   "color": {
     "bg": {
       "$type": "color",
@@ -228,6 +228,38 @@
         "liteds.modes": {
           "light": "{color.cyan.50}",
           "dark": "{color.cyan.950}"
+        }
+      }
+    }
+  },
+  "material": {
+    "bar": {
+      "$type": "color",
+      "$value": "#ffffffbf",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "#ffffffbf",
+          "dark": "#0a0a0abf"
+        }
+      }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "#ffffffd9",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "#ffffffd9",
+          "dark": "#0a0a0ad9"
+        }
+      }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "#00000066",
+      "$extensions": {
+        "liteds.modes": {
+          "light": "#00000066",
+          "dark": "#00000099"
         }
       }
     }

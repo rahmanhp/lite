@@ -43,6 +43,7 @@ src/content/     # Every visible string, per language (id.ts)
 src/lib/         # Site facts, SEO/JSON-LD, release date
 tokens/          # Lite design tokens (W3C JSON), the code form of the Figma foundations
 src/styles/      # tokens.css, generated from tokens/ by `npm run tokens`, read by Tailwind (@theme)
+native/          # Swift, Kotlin and XAML tokens for iOS/macOS, Android and Windows, generated from tokens/
 tests/e2e/       # Playwright end-to-end and accessibility tests
 docs/            # Release checklist, SEO notes, archived notes
 ```

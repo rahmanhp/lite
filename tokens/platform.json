@@ -1,0 +1,221 @@
+{
+  "$description": "Per-platform values (Figma collection Platform). Sizes in px (pt on Apple, dp on Android, epx on Windows), motion in ms. Web values match the web tokens; native outputs read their own column.",
+  "type": {
+    "display": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "48px",
+          "ios": "34px",
+          "macos": "26px",
+          "android": "36px",
+          "windows": "40px"
+        }
+      }
+    },
+    "h1": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "36px",
+          "ios": "28px",
+          "macos": "22px",
+          "android": "28px",
+          "windows": "28px"
+        }
+      }
+    },
+    "h2": {
+      "$type": "dimension",
+      "$value": "30px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "30px",
+          "ios": "22px",
+          "macos": "17px",
+          "android": "24px",
+          "windows": "20px"
+        }
+      }
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "16px",
+          "ios": "17px",
+          "macos": "13px",
+          "android": "16px",
+          "windows": "14px"
+        }
+      }
+    },
+    "body-sm": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "14px",
+          "ios": "15px",
+          "macos": "12px",
+          "android": "14px",
+          "windows": "12px"
+        }
+      }
+    },
+    "caption": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "12px",
+          "ios": "12px",
+          "macos": "10px",
+          "android": "12px",
+          "windows": "12px"
+        }
+      }
+    }
+  },
+  "icon": {
+    "inline": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "16px",
+          "ios": "17px",
+          "macos": "13px",
+          "android": "18px",
+          "windows": "16px"
+        }
+      }
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "20px",
+          "ios": "22px",
+          "macos": "16px",
+          "android": "20px",
+          "windows": "16px"
+        }
+      }
+    },
+    "nav": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "20px",
+          "ios": "24px",
+          "macos": "20px",
+          "android": "24px",
+          "windows": "20px"
+        }
+      }
+    }
+  },
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "8px",
+          "ios": "12px",
+          "macos": "8px",
+          "android": "4px",
+          "windows": "4px"
+        }
+      }
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "12px",
+          "ios": "12px",
+          "macos": "12px",
+          "android": "12px",
+          "windows": "8px"
+        }
+      }
+    },
+    "sheet": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "16px",
+          "ios": "16px",
+          "macos": "16px",
+          "android": "28px",
+          "windows": "8px"
+        }
+      }
+    }
+  },
+  "size": {
+    "target": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "24px",
+          "ios": "44px",
+          "macos": "28px",
+          "android": "48px",
+          "windows": "40px"
+        }
+      }
+    }
+  },
+  "motion": {
+    "fast": {
+      "$type": "duration",
+      "$value": "100ms",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "100ms",
+          "ios": "150ms",
+          "macos": "150ms",
+          "android": "100ms",
+          "windows": "167ms"
+        }
+      }
+    },
+    "normal": {
+      "$type": "duration",
+      "$value": "150ms",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "150ms",
+          "ios": "250ms",
+          "macos": "250ms",
+          "android": "200ms",
+          "windows": "250ms"
+        }
+      }
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": "250ms",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "250ms",
+          "ios": "350ms",
+          "macos": "350ms",
+          "android": "300ms",
+          "windows": "333ms"
+        }
+      }
+    }
+  }
+}

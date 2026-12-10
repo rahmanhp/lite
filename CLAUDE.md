@@ -88,11 +88,14 @@ production already answers on `litedesignsystem.vercel.app` (still the 0.0.0 pag
   own page.
 - Copy: Bahasa Indonesia in `src/content/id.ts` (typed as `Copy`); components never hold strings. A new language
   gets a file of the same shape; see docs/SEO.md.
-- Tokens: `tokens/*.json` (W3C format, the code form of the Figma foundations) → `npm run tokens`
-  (`scripts/build-tokens.js`) → `src/styles/tokens.css` (generated, never edited by hand; a unit test fails when it
-  is stale). Primitives become `--liteds-*` variables only; `@theme { --*: initial; }` removes every Tailwind
+- Tokens: `tokens/*.json` (W3C format, the code form of the foundations in the Lite Figma file, the only source)
+  → `npm run tokens` (`scripts/build-tokens.js`) → `src/styles/tokens.css` for the web, plus
+  `native/apple/LiteTokens.swift`, `native/android/LiteTokens.kt` and `native/windows/LiteTokens.xaml` (all
+  generated, never edited by hand; a unit test fails when one is stale). Native outputs read their own column of
+  `tokens/platform.json` (Figma collection Platform). Primitives become `--liteds-*` variables only; `@theme { --*: initial; }` removes every Tailwind
   default, so only Lite names exist as utilities (`bg-bg`, `text-fg-muted`, `text-h1`, `p-4` on the 4px
-  `--spacing`…). Never add raw Tailwind palette/scale values; change the token in Figma and `tokens/` instead.
+  `--spacing`, `text-display-hero` / `-laptop` / `-tablet` / `-mobile`, `bg-material-scrim` with
+  `backdrop-blur-scrim`…). Never add raw Tailwind palette/scale values; change the token in Figma and `tokens/` instead.
   `fg-subtle` is for disabled and placeholder text only (it fails contrast as body text in Dark).
 - No "Notify me" form and no database in Phase 0 (Rahman's call, although the PRD lists one): the page is only the
   coming-soon text. Lite has no Upstash store connected.

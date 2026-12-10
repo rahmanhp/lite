@@ -1,5 +1,5 @@
 {
-  "$description": "Type scale (Manrope; mono = system stack). Weights 400, 500, 600.",
+  "$description": "Type scale (Manrope; code in JetBrains Mono). Weights 400, 500, 600. Display/Hero, Section and CTA have one size per breakpoint (desktop, laptop, tablet, mobile).",
   "font": {
     "sans": {
       "$type": "fontFamily",
@@ -14,6 +14,8 @@
     "mono": {
       "$type": "fontFamily",
       "$value": [
+        "JetBrains Mono Variable",
+        "JetBrains Mono",
         "ui-monospace",
         "SF Mono",
         "Menlo",
@@ -47,12 +49,152 @@
         "letterSpacing": "-0.03em"
       }
     },
+    "display-mobile": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "36px",
+        "lineHeight": "44px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.03em"
+      }
+    },
+    "display-hero": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "104px",
+        "lineHeight": "112px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.04em"
+      }
+    },
+    "display-hero-laptop": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "76px",
+        "lineHeight": "84px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.04em"
+      }
+    },
+    "display-hero-tablet": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "64px",
+        "lineHeight": "72px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.04em"
+      }
+    },
+    "display-hero-mobile": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "44px",
+        "lineHeight": "48px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.04em"
+      }
+    },
+    "display-section": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "56px",
+        "lineHeight": "64px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.03em"
+      }
+    },
+    "display-section-laptop": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "44px",
+        "lineHeight": "52px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.03em"
+      }
+    },
+    "display-section-tablet": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "40px",
+        "lineHeight": "48px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.03em"
+      }
+    },
+    "display-section-mobile": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "32px",
+        "lineHeight": "40px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.03em"
+      }
+    },
+    "display-cta": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "72px",
+        "lineHeight": "80px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.03em"
+      }
+    },
+    "display-cta-laptop": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "56px",
+        "lineHeight": "64px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.03em"
+      }
+    },
+    "display-cta-tablet": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "48px",
+        "lineHeight": "56px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.03em"
+      }
+    },
+    "display-cta-mobile": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "36px",
+        "lineHeight": "44px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.03em"
+      }
+    },
     "h1": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.sans}",
         "fontSize": "36px",
         "lineHeight": "44px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.02em"
+      }
+    },
+    "h1-mobile": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "30px",
+        "lineHeight": "38px",
         "fontWeight": 600,
         "letterSpacing": "-0.02em"
       }
