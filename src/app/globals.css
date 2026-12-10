@@ -1,10 +1,21 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
-/* Component animations (Spinner, Skeleton). Motion tokens live in tokens.css; these only name the loops. */
+/* Component animations (Spinner, Skeleton, overlays). Motion tokens live in tokens.css; these only name the loops. */
 @theme {
   --animate-spin: spin 800ms linear infinite;
   --animate-pulse: pulse 1.6s var(--ease-in-out) infinite;
+  --animate-fade-in: fade-in var(--duration-normal) var(--ease-out);
+  --animate-fade-out: fade-out var(--duration-fast) var(--ease-in-out);
+  --animate-pop-in: pop-in var(--duration-normal) var(--ease-out);
+  --animate-pop-out: pop-out var(--duration-fast) var(--ease-in-out);
+  --animate-sheet-in-right: sheet-in-right var(--duration-slow) var(--ease-out);
+  --animate-sheet-out-right: sheet-out-right var(--duration-normal)
+    var(--ease-in-out);
+  --animate-sheet-in-bottom: sheet-in-bottom var(--duration-slow)
+    var(--ease-out);
+  --animate-sheet-out-bottom: sheet-out-bottom var(--duration-normal)
+    var(--ease-in-out);
 
   @keyframes spin {
     to {
@@ -15,6 +26,57 @@
   @keyframes pulse {
     50% {
       opacity: 0.5;
+    }
+  }
+
+  /* Overlays (Dialog, Sheet, Popover, Tooltip, menus): fade, or fade with a small scale, in and out. */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes sheet-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes sheet-out-right {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes sheet-in-bottom {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes sheet-out-bottom {
+    to {
+      transform: translateY(100%);
     }
   }
 }

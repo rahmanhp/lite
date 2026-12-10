@@ -7,6 +7,7 @@ import { ActionsPreview } from "./actions";
 import { DisplayPreview } from "./display";
 import { FeedbackPreview } from "./feedback";
 import { FormsPreview } from "./forms";
+import { OverlaysPreview } from "./overlays";
 
 /** Internal: never indexed, and a 404 on production (Vercel sets VERCEL_ENV at build time). */
 export const metadata: Metadata = {
@@ -36,6 +37,15 @@ const SECTIONS = [
   ["skeleton", copy.sections.skeleton.title],
   ["empty-state", copy.sections.emptyState.title],
   ["toast", copy.sections.toast.title],
+  ["dialog", copy.sections.dialog.title],
+  ["alert-dialog", copy.sections.alertDialog.title],
+  ["sheet", copy.sections.sheet.title],
+  ["popover", copy.sections.popover.title],
+  ["tooltip", copy.sections.tooltip.title],
+  ["hover-card", copy.sections.hoverCard.title],
+  ["dropdown-menu", copy.sections.dropdownMenu.title],
+  ["context-menu", copy.sections.contextMenu.title],
+  ["command", copy.sections.command.title],
   ["card", copy.sections.card.title],
   ["avatar", copy.sections.avatar.title],
   ["separator", copy.sections.separator.title],
@@ -75,6 +85,7 @@ export default function PreviewPage() {
         <ActionsPreview />
         <FormsPreview />
         <FeedbackPreview />
+        <OverlaysPreview />
         <DisplayPreview />
       </main>
     </div>
