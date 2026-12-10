@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
+/* Docs layout: wider than the lg breakpoint (64rem = 1024px). Up to and including 1024px the docs sidebar is a drawer
+   and "On this page" is a floating card; above it both sit inline. */
+@custom-variant wide (@media (width > 64rem));
+
 /* Component animations (Spinner, Skeleton, overlays). Motion tokens live in tokens.css; these only name the loops. */
 @theme {
   --animate-spin: spin 800ms linear infinite;
@@ -11,6 +15,9 @@
   --animate-pop-out: pop-out var(--duration-fast) var(--ease-in-out);
   --animate-sheet-in-right: sheet-in-right var(--duration-slow) var(--ease-out);
   --animate-sheet-out-right: sheet-out-right var(--duration-normal)
+    var(--ease-in-out);
+  --animate-sheet-in-left: sheet-in-left var(--duration-slow) var(--ease-out);
+  --animate-sheet-out-left: sheet-out-left var(--duration-normal)
     var(--ease-in-out);
   --animate-sheet-in-bottom: sheet-in-bottom var(--duration-slow)
     var(--ease-out);
@@ -65,6 +72,18 @@
   @keyframes sheet-out-right {
     to {
       transform: translateX(100%);
+    }
+  }
+
+  @keyframes sheet-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes sheet-out-left {
+    to {
+      transform: translateX(-100%);
     }
   }
 

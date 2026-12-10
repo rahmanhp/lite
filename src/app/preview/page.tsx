@@ -6,6 +6,7 @@ import { preview as copy } from "@/content/preview";
 import { ActionsPreview } from "./actions";
 import { DataPreview } from "./data";
 import { DisplayPreview } from "./display";
+import { DocsNavPreview } from "./docs-nav";
 import { FeedbackPreview } from "./feedback";
 import { FormsPreview } from "./forms";
 import { InputsPreview } from "./inputs";
@@ -62,6 +63,8 @@ const SECTIONS = [
   ["navigation-menu", copy.sections.navigationMenu.title],
   ["stepper", copy.sections.stepper.title],
   ["sidebar", copy.sections.sidebar.title],
+  ["page-nav", copy.sections.pageNav.title],
+  ["nav-drawer", copy.sections.navDrawer.title],
   ["card", copy.sections.card.title],
   ["avatar", copy.sections.avatar.title],
   ["separator", copy.sections.separator.title],
@@ -108,6 +111,7 @@ export default function PreviewPage() {
         <FeedbackPreview />
         <OverlaysPreview />
         <NavigationPreview />
+        <DocsNavPreview />
         <DisplayPreview />
         <DataPreview />
       </main>

@@ -1,7 +1,7 @@
 # Lite Design System
 
 Lite is a free, public design system: design tokens, accessible React components, ready-made blocks, web tools for
-designers, Figma plugins, and a Figma library that matches the code 1:1. Part of the Lite family with
+designers, Figma plugins, and a Figma library that matches the code 1:1. Part of the Lite ecosystem with
 [Lite Icons](https://liteicons.vercel.app) and Lite Logos.
 
 **Live:** [litedesignsystem.vercel.app](https://litedesignsystem.vercel.app) — Phase 0: coming-soon page.

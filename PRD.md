@@ -4,7 +4,7 @@
 
 Lite Design System (short: Lite) is a free, public design system: design tokens, accessible React components, ready-made UI patterns
 (blocks), web tools for designers, Figma plugins, and a Figma library that matches the code 1:1. Its icons come from
-Lite Icons and its brand examples from Lite Logos; together they form the Lite family. Closed source repo, single
+Lite Icons and its brand examples from Lite Logos; together they form the Lite ecosystem. Closed source repo, single
 author (Rahman HP); the published packages and component code are free to use under the Lite License.
 
 Benchmark: https://ui.shadcn.com (copy-paste components, blocks, CLI, themes). Lite keeps that model (users own
@@ -161,7 +161,7 @@ plugins below, plus the Lite Icons and Lite Logos plugins (built in their own re
 ### 6.9 Site chrome
 - Header: logo, version chip, Docs, Components, Blocks, Tools, Figma (no repo link: the repo is private),
   Support, theme toggle, ⌘K search; menu on narrow screens.
-- Footer: Lite family links (Lite Icons, Lite Logos), legal, "© <year> Lite Design System · Created by Rahman Haryanto".
+- Footer: Lite ecosystem links (Lite Icons, Lite Logos), legal, "© <year> Lite Design System · Created by Rahman Haryanto".
 
 ### 6.10 Legal and stats
 - Lite License (free for personal and commercial use, component code may be modified in user projects; the

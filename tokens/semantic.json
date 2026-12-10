@@ -1,5 +1,5 @@
 {
-  "$description": "Semantic tokens. Modes: light and dark (Figma collection Semantic). Materials are translucent fills used with a blur (elevation.json).",
+  "$description": "Semantic tokens. Modes: light and dark (Figma collection Semantic). Materials: material.bar is a translucent fill used with a blur on sticky bars (elevation.json); material.overlay is for native platforms only; material.scrim is the plain dim layer behind modals (no blur).",
   "color": {
     "bg": {
       "$type": "color",

@@ -8,8 +8,8 @@ export const SITE = {
   /** BCP 47 language of the site: English only for now (see docs/SEO.md). */
   locale: "en-US",
   lang: "en",
-  /** The other members of the Lite family. `null` until that site is live. */
-  family: {
+  /** The other members of the Lite ecosystem. `null` until that site is live. */
+  ecosystem: {
     liteIcons: "https://liteicons.vercel.app",
     liteLogos: null as string | null,
   },

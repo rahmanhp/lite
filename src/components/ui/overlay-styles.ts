@@ -3,9 +3,9 @@
  * Hover Card, Dropdown Menu, Context Menu and Command.
  */
 
-/** Translucent `material-overlay` panel with background blur, `line` border, Elevation/md; pops in and out. */
+/** Solid `bg` panel with a `line` border and Elevation/md (no blur: blur is only for sticky bars); pops in and out. */
 export const floatingPanel =
-  "z-50 rounded-lg border border-line bg-material-overlay text-fg shadow-md backdrop-blur-overlay outline-none data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out";
+  "z-50 rounded-lg border border-line bg-bg text-fg shadow-md outline-none data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out";
 
 /** Menu container: 4px padding, 2px gap, radius md. */
 export const menuPanel = `${floatingPanel} flex min-w-56 flex-col gap-0.5 rounded-md p-1`;

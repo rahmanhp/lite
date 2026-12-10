@@ -20,7 +20,7 @@ for (const path of ROUTES) {
   });
 }
 
-test("the home page tells what is coming and links to the Lite family", async ({ page }) => {
+test("the home page tells what is coming and links to the Lite ecosystem", async ({ page }) => {
   await openPage(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Design and build light, clear products for every screen.");
   await expect(page.getByText("Coming soon", { exact: true })).toBeVisible();

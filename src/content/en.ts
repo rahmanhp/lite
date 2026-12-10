@@ -30,7 +30,7 @@ export const en = {
       "Lite is a free design system: tokens, accessible components, blocks and tools that match one to one in Figma and in code, for Web, iOS and iPadOS, macOS, Android and Windows.",
   },
   footer: {
-    family: "Lite family",
+    ecosystem: "Lite ecosystem",
     soon: "coming soon",
     newTab: "(opens in a new tab)",
     credit: "Created by",

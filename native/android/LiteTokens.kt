@@ -206,7 +206,6 @@ object LiteBorder {
 object LiteBlur {
     val Bar = 8.dp
     val Overlay = 16.dp
-    val Scrim = 4.dp
 }
 
 /** Platform values for Android (Figma collection Platform). */

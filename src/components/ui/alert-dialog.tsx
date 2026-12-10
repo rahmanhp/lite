@@ -13,7 +13,7 @@ export const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 export function AlertDialogContent({ className, ...props }: ComponentProps<typeof AlertDialogPrimitive.Content>) {
   return (
     <AlertDialogPrimitive.Portal>
-      <AlertDialogPrimitive.Overlay className="fixed inset-0 z-50 bg-material-scrim backdrop-blur-scrim data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out" />
+      <AlertDialogPrimitive.Overlay className="fixed inset-0 z-50 bg-material-scrim data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out" />
       <AlertDialogPrimitive.Content
         data-slot="alert-dialog-content"
         className={cn(dialogVariants({ size: "sm" }), "gap-3", className)}

@@ -5,4 +5,4 @@ export const color = ["bg", "surface", "muted", "line", "line-strong", "fg", "fg
 export const text = ["display", "display-mobile", "display-hero", "display-hero-laptop", "display-hero-tablet", "display-hero-mobile", "display-section", "display-section-laptop", "display-section-tablet", "display-section-mobile", "display-cta", "display-cta-laptop", "display-cta-tablet", "display-cta-mobile", "h1", "h1-mobile", "h2", "h3", "h4", "h5", "h6", "body-lg", "body", "small", "caption", "caption-sm", "caption-xs", "code"] as const;
 export const radius = ["none", "sm", "md", "lg", "xl", "full"] as const;
 export const shadow = ["sm", "md", "lg"] as const;
-export const blur = ["bar", "overlay", "scrim"] as const;
+export const blur = ["bar", "overlay"] as const;

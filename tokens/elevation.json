@@ -1,5 +1,5 @@
 {
-  "$description": "Elevation and materials (Figma effect styles Elevation/sm|md|lg and Material/Bar|Overlay|Scrim). Dark mode leans on borders and surface.",
+  "$description": "Elevation and materials (Figma effect styles Elevation/sm|md|lg and Material/Bar|Overlay). Blur only on sticky bars; dialogs, sheets, popovers and menus are solid. Dark mode leans on borders and surface.",
   "shadow": {
     "sm": {
       "$type": "shadow",
@@ -56,17 +56,12 @@
     "bar": {
       "$type": "dimension",
       "$value": "8px",
-      "$description": "Material/Bar: with material.bar"
+      "$description": "Material/Bar: with material.bar, only on bars that stay sticky on scroll (header, sidebar)"
     },
     "overlay": {
       "$type": "dimension",
       "$value": "16px",
-      "$description": "Material/Overlay: with material.overlay and shadow.md"
-    },
-    "scrim": {
-      "$type": "dimension",
-      "$value": "4px",
-      "$description": "Material/Scrim: with material.scrim"
+      "$description": "Material/Overlay: native platforms only (iOS, macOS, Windows menus and popovers). Web overlays are solid bg with shadow.md"
     }
   }
 }

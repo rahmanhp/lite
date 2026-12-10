@@ -96,8 +96,9 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
   generated, never edited by hand; a unit test fails when one is stale). Native outputs read their own column of
   `tokens/platform.json` (Figma collection Platform). Primitives become `--liteds-*` variables only; `@theme { --*: initial; }` removes every Tailwind
   default, so only Lite names exist as utilities (`bg-bg`, `text-fg-muted`, `text-h1`, `p-4` on the 4px
-  `--spacing`, `text-display-hero` / `-laptop` / `-tablet` / `-mobile`, `bg-material-scrim` with
-  `backdrop-blur-scrim`…). Never add raw Tailwind palette/scale values; change the token in Figma and `tokens/` instead.
+  `--spacing`, `text-display-hero` / `-laptop` / `-tablet` / `-mobile`, `bg-material-bar` with
+  `backdrop-blur-bar`…). Blur is only for bars that stay sticky on scroll (header, sidebar); dialogs, sheets,
+  popovers, menus and Command are solid (`bg-bg` + `shadow-md`, modals on a plain `bg-material-scrim`). Never add raw Tailwind palette/scale values; change the token in Figma and `tokens/` instead.
   `fg-subtle` is for disabled and placeholder text only (it fails contrast as body text in Dark). Filled danger
   surfaces with white text use `danger-solid`, not `danger`.
 - Components (Phase 3): `src/components/ui/<name>.tsx`, built from the approved `Components / Web / <Name>` frame;

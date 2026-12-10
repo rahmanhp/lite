@@ -12,7 +12,7 @@ export function Command({ className, ...props }: ComponentProps<typeof CommandPr
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex w-full flex-col overflow-hidden rounded-lg border border-line bg-material-overlay text-fg shadow-md backdrop-blur-overlay",
+        "flex w-full flex-col overflow-hidden rounded-lg border border-line bg-bg text-fg shadow-md",
         className,
       )}
       {...props}

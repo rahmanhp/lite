@@ -13,7 +13,7 @@ test("the component preview lists the components and is not indexed", async ({ p
     ...["Select", "Combobox", "Slider", "Input OTP", "Calendar", "Date Picker", "File Upload"],
     ...["Alert", "Badge", "Progress", "Spinner", "Skeleton", "Empty State", "Toast"],
     ...["Dialog", "Alert Dialog", "Sheet", "Popover", "Tooltip", "Hover Card", "Dropdown Menu", "Context Menu", "Command"],
-    ...["Tabs", "Breadcrumb", "Pagination", "Navigation Menu", "Stepper", "Sidebar"],
+    ...["Tabs", "Breadcrumb", "Pagination", "Navigation Menu", "Stepper", "Sidebar", "Page Nav", "Nav Drawer"],
     ...["Card", "Avatar", "Separator", "Kbd", "Accordion", "Collapsible", "Aspect Ratio", "Scroll Area", "Resizable"],
     ...["Table", "Data Table", "Code Block", "Chart"],
   ];
@@ -102,6 +102,24 @@ test("the preview's pickers and navigation respond", async ({ page }) => {
   await expect(dataTable.getByRole("columnheader", { name: "Amount" })).toHaveAttribute("aria-sort", "ascending");
   await dataTable.getByRole("checkbox", { name: "Select INV-1025" }).check();
   await expect(dataTable.getByRole("status")).toHaveText("1 of 5 selected");
+
+  const pageNav = page.locator("[data-slot=page-nav-bar]");
+  const toggle = pageNav.getByRole("button", { name: /On this page/ });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toBeFocused();
+
+  await page.locator("#stepper").scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.getElementById("stepper")?.scrollIntoView({ block: "start" }));
+  await expect(page.locator("[data-slot=page-nav] [aria-current=location]")).toHaveText("Stepper");
+
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const drawer = page.getByRole("dialog", { name: "Docs" });
+  await expect(drawer).toBeVisible();
+  await drawer.getByRole("link", { name: "Team" }).click();
+  await expect(drawer).toBeHidden();
 });
 
 for (const colorScheme of ["light", "dark"] as const) {
@@ -120,6 +138,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       ["Delete project", "alertdialog"],
       ["Options", "menu"],
       [/Trip dates/, "dialog"],
+      ["Open menu", "dialog"],
     ] as const) {
       await page.getByRole("button", { name: open }).click();
       await expect(page.getByRole(role)).toBeVisible();

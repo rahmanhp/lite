@@ -219,7 +219,6 @@
   <!-- Material blur radius (Figma Material/* effect styles). Mica and Acrylic handle blur on Windows. -->
   <x:Double x:Key="LiteBlurBar">8</x:Double>
   <x:Double x:Key="LiteBlurOverlay">16</x:Double>
-  <x:Double x:Key="LiteBlurScrim">4</x:Double>
 
   <!-- Platform values for Windows (Figma collection Platform). -->
   <x:Double x:Key="LitePlatformTypeDisplay">40</x:Double>

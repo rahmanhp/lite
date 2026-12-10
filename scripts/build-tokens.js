@@ -7,7 +7,7 @@
  *   - Primitives become plain CSS variables (`--liteds-blue-600`); they are not Tailwind utilities.
  *   - Semantic colors, materials, type, spacing, radius, shadows, blur, motion and breakpoints go into `@theme`, so
  *     Tailwind makes utilities only from Lite names (`bg-bg`, `text-fg-muted`, `text-h1`, `p-4`,
- *     `bg-material-scrim`, `backdrop-blur-scrim`…). `--*: initial` drops every default.
+ *     `bg-material-bar`, `backdrop-blur-bar`…). `--*: initial` drops every default.
  *   - Light is the default; dark comes from `prefers-color-scheme` or `data-theme="dark"` on <html>.
  * - iOS, iPadOS and macOS: native/apple/LiteTokens.swift (SwiftUI)
  * - Android: native/android/LiteTokens.kt (Jetpack Compose)
@@ -111,7 +111,7 @@ function buildCss(t = load()) {
     theme.push(`  --radius-${name}: ${name === "full" ? "9999px" : px(tk.$value) === 0 ? "0" : rem(tk.$value)};`);
   theme.push("", "  /* Elevation */");
   for (const [name, tk] of Object.entries(elevation.shadow)) theme.push(`  --shadow-${name}: ${shadow(tk.$value)};`);
-  theme.push("", "  /* Material blur: use with bg-material-* (backdrop-blur-bar, backdrop-blur-overlay, backdrop-blur-scrim) */");
+  theme.push("", "  /* Material blur: use with bg-material-* (backdrop-blur-bar on sticky bars; overlay for native-style panels) */");
   for (const [name, tk] of Object.entries(elevation.blur)) theme.push(`  --blur-${name}: ${tk.$value};`);
   theme.push("", "  /* Breakpoints */");
   for (const [name, tk] of Object.entries(dimension.breakpoint)) theme.push(`  --breakpoint-${name}: ${rem(tk.$value)};`);

@@ -148,7 +148,6 @@ public enum LiteTokens {
   public enum Blur {
     public static let bar: CGFloat = 8
     public static let overlay: CGFloat = 16
-    public static let scrim: CGFloat = 4
   }
 
   /// Platform values (Figma collection Platform): iOS and iPadOS, or macOS.

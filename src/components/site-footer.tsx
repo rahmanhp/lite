@@ -2,16 +2,16 @@ import { en as copy } from "@/content/en";
 import { SITE } from "@/lib/site";
 
 const FAMILY = [
-  { name: "Lite Icons", url: SITE.family.liteIcons },
-  { name: "Lite Logos", url: SITE.family.liteLogos },
+  { name: "Lite Icons", url: SITE.ecosystem.liteIcons },
+  { name: "Lite Logos", url: SITE.ecosystem.liteLogos },
 ];
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex w-full max-w-360 flex-col gap-4 px-5 py-8 text-small text-fg-muted sm:px-8 xl:px-20 md:flex-row md:items-center md:justify-between">
-        <nav aria-label={copy.footer.family} className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="text-fg-muted">{copy.footer.family}</span>
+        <nav aria-label={copy.footer.ecosystem} className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="text-fg-muted">{copy.footer.ecosystem}</span>
           {FAMILY.map((item) =>
             item.url ? (
               <a

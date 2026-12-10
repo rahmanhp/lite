@@ -249,6 +249,19 @@ export const preview = {
       types: { expanded: "Expanded", collapsed: "Collapsed" },
       items: { home: "Home", projects: "Projects", team: "Team", settings: "Settings" },
     },
+    pageNav: {
+      title: "Page Nav",
+      label: "On this page",
+      lead: "Lists the sections of the Navigation group. Scroll the page: the current section is marked. Up to 1024px it is a card floating at the bottom of the screen; here both forms are shown in place.",
+      types: { inline: "Inline (above 1024px)", floating: "Floating (up to 1024px)" },
+    },
+    navDrawer: {
+      title: "Nav Drawer",
+      open: "Open menu",
+      close: "Close menu",
+      label: "Docs",
+      lead: "Up to 1024px the docs sidebar slides in from the left under the header, over a plain scrim.",
+    },
     table: {
       title: "Table",
       caption: "Recent invoices",

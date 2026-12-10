@@ -27,7 +27,8 @@ describe("token build", () => {
     expect(css).toContain("--text-h1-mobile: 1.875rem;");
     expect(css).toContain("--color-material-scrim: #00000066;");
     expect(css).toMatch(/prefers-color-scheme: dark[\s\S]*--color-material-scrim: #00000099;/);
-    expect(css).toContain("--blur-scrim: 4px;");
+    expect(css).toContain("--blur-bar: 8px;");
+    expect(css).not.toContain("--blur-scrim");
   });
 
   it("writes the native outputs from the same tokens and each platform's column", () => {
