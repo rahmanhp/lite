@@ -10,8 +10,10 @@ test("the component preview lists the components and is not indexed", async ({ p
   const components = [
     ...["Button", "Icon Button", "Link", "Toggle", "Toggle Group", "Button Group"],
     ...["Label", "Field", "Input", "Textarea", "Checkbox", "Radio Group", "Switch"],
+    ...["Select", "Combobox", "Slider", "Input OTP", "Calendar", "Date Picker", "File Upload"],
     ...["Alert", "Badge", "Progress", "Spinner", "Skeleton", "Empty State", "Toast"],
     ...["Dialog", "Alert Dialog", "Sheet", "Popover", "Tooltip", "Hover Card", "Dropdown Menu", "Context Menu", "Command"],
+    ...["Tabs", "Breadcrumb", "Pagination", "Navigation Menu", "Stepper", "Sidebar"],
     ...["Card", "Avatar", "Separator", "Kbd", "Accordion", "Collapsible", "Aspect Ratio", "Scroll Area", "Resizable"],
   ];
   for (const name of components) {
@@ -66,6 +68,34 @@ test("the preview's overlays open, trap focus and close with Escape", async ({ p
   await expect(page.locator("[data-slot=command-item]")).toHaveCount(1);
 });
 
+test("the preview's pickers and navigation respond", async ({ page }) => {
+  await openPage(page, "/preview");
+  await page.getByRole("combobox", { name: "Theme" }).nth(1).click();
+  await page.getByRole("option", { name: "Dark" }).click();
+  await expect(page.getByRole("combobox", { name: "Theme" }).nth(1)).toHaveText("Dark");
+
+  const country = page.getByRole("combobox", { name: "Country" });
+  await country.fill("ja");
+  await page.getByRole("option", { name: "Japan" }).click();
+  await expect(country).toHaveValue("Japan");
+
+  const volume = page.getByRole("slider", { name: "Volume" }).first();
+  await volume.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(volume).toHaveAttribute("aria-valuenow", "61");
+
+  await page.getByRole("button", { name: /Due date/ }).first().click();
+  await expect(page.getByRole("dialog").getByRole("grid")).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  const tabs = page.getByRole("tablist", { name: "Project sections (Line)" });
+  await tabs.getByRole("tab", { name: "Activity" }).click();
+  await expect(page.getByText("Everything that happened in the project, newest first.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Product" }).click();
+  await expect(page.getByRole("link", { name: /Tokens/ })).toBeVisible();
+});
+
 for (const colorScheme of ["light", "dark"] as const) {
   test(`the component preview has no WCAG 2.1 A/AA violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
@@ -81,6 +111,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       ["Medium (480)", "dialog"],
       ["Delete project", "alertdialog"],
       ["Options", "menu"],
+      [/Trip dates/, "dialog"],
     ] as const) {
       await page.getByRole("button", { name: open }).click();
       await expect(page.getByRole(role)).toBeVisible();

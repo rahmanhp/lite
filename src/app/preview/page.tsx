@@ -7,6 +7,8 @@ import { ActionsPreview } from "./actions";
 import { DisplayPreview } from "./display";
 import { FeedbackPreview } from "./feedback";
 import { FormsPreview } from "./forms";
+import { InputsPreview } from "./inputs";
+import { NavigationPreview } from "./navigation";
 import { OverlaysPreview } from "./overlays";
 
 /** Internal: never indexed, and a 404 on production (Vercel sets VERCEL_ENV at build time). */
@@ -30,6 +32,13 @@ const SECTIONS = [
   ["checkbox", copy.sections.checkbox.title],
   ["radio-group", copy.sections.radioGroup.title],
   ["switch", copy.sections.switch.title],
+  ["select", copy.sections.select.title],
+  ["combobox", copy.sections.combobox.title],
+  ["slider", copy.sections.slider.title],
+  ["input-otp", copy.sections.inputOtp.title],
+  ["calendar", copy.sections.calendar.title],
+  ["date-picker", copy.sections.datePicker.title],
+  ["file-upload", copy.sections.fileUpload.title],
   ["alert", copy.sections.alert.title],
   ["badge", copy.sections.badge.title],
   ["progress", copy.sections.progress.title],
@@ -46,6 +55,12 @@ const SECTIONS = [
   ["dropdown-menu", copy.sections.dropdownMenu.title],
   ["context-menu", copy.sections.contextMenu.title],
   ["command", copy.sections.command.title],
+  ["tabs", copy.sections.tabs.title],
+  ["breadcrumb", copy.sections.breadcrumb.title],
+  ["pagination", copy.sections.pagination.title],
+  ["navigation-menu", copy.sections.navigationMenu.title],
+  ["stepper", copy.sections.stepper.title],
+  ["sidebar", copy.sections.sidebar.title],
   ["card", copy.sections.card.title],
   ["avatar", copy.sections.avatar.title],
   ["separator", copy.sections.separator.title],
@@ -84,8 +99,10 @@ export default function PreviewPage() {
       <main className="flex flex-col gap-10 pb-16">
         <ActionsPreview />
         <FormsPreview />
+        <InputsPreview />
         <FeedbackPreview />
         <OverlaysPreview />
+        <NavigationPreview />
         <DisplayPreview />
       </main>
     </div>
