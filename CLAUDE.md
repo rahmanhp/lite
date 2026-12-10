@@ -98,7 +98,13 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
   default, so only Lite names exist as utilities (`bg-bg`, `text-fg-muted`, `text-h1`, `p-4` on the 4px
   `--spacing`, `text-display-hero` / `-laptop` / `-tablet` / `-mobile`, `bg-material-scrim` with
   `backdrop-blur-scrim`…). Never add raw Tailwind palette/scale values; change the token in Figma and `tokens/` instead.
-  `fg-subtle` is for disabled and placeholder text only (it fails contrast as body text in Dark).
+  `fg-subtle` is for disabled and placeholder text only (it fails contrast as body text in Dark). Filled danger
+  surfaces with white text use `danger-solid`, not `danger`.
+- Components (Phase 3): `src/components/ui/<name>.tsx`, built from the approved `Components / Web / <Name>` frame;
+  variants with `cva`, classes merged with `cn` (`src/lib/cn.ts`, which reads the generated `src/lib/token-names.ts`),
+  Radix (`radix-ui`) only for interactive or complex parts. Each component gets a section in `/preview`
+  (`src/app/preview/`, strings in `src/content/preview.ts`), a jsdom unit test and the preview e2e/axe test.
+  `/preview` is `noindex` and returns 404 on production.
 - No "Notify me" form and no database in Phase 0 (Rahman's call, although the PRD lists one): the page is only the
   coming-soon text. Lite has no Upstash store connected.
 - SEO: metadata in `src/app/layout.tsx`, JSON-LD (`Organization` + `WebSite`) from `src/lib/seo.ts`, sitemap

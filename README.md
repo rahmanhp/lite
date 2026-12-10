@@ -37,10 +37,10 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
 ## Project Structure
 
 ```
-src/app/         # Routes: home (coming soon), sitemap, robots, manifest, OG image, 404
-src/components/  # UI pieces (footer)
+src/app/         # Routes: home (coming soon), /preview (components, dev/staging only), sitemap, robots, manifest, OG image, 404
+src/components/  # Site pieces (logo, footer); ui/ holds the Lite web components
 src/content/     # Every visible string (en.ts, English)
-src/lib/         # Site facts, SEO/JSON-LD, release date
+src/lib/         # Site facts, SEO/JSON-LD, release date, cn(), token-names.ts (generated)
 tokens/          # Lite design tokens (W3C JSON), the code form of the Figma foundations
 src/styles/      # tokens.css, generated from tokens/ by `npm run tokens`, read by Tailwind (@theme)
 native/          # Swift, Kotlin and XAML tokens for iOS/macOS, Android and Windows, generated from tokens/

@@ -94,6 +94,7 @@
   --color-warning: var(--liteds-amber-600);
   --color-warning-subtle: var(--liteds-amber-50);
   --color-danger: var(--liteds-red-600);
+  --color-danger-solid: var(--liteds-red-600);
   --color-danger-subtle: var(--liteds-red-50);
   --color-info: var(--liteds-cyan-600);
   --color-info-subtle: var(--liteds-cyan-50);
@@ -262,6 +263,7 @@
     --color-warning: var(--liteds-amber-400);
     --color-warning-subtle: var(--liteds-amber-950);
     --color-danger: var(--liteds-red-400);
+    --color-danger-solid: var(--liteds-red-600);
     --color-danger-subtle: var(--liteds-red-950);
     --color-info: var(--liteds-cyan-400);
     --color-info-subtle: var(--liteds-cyan-950);
@@ -292,6 +294,7 @@
   --color-warning: var(--liteds-amber-400);
   --color-warning-subtle: var(--liteds-amber-950);
   --color-danger: var(--liteds-red-400);
+  --color-danger-solid: var(--liteds-red-600);
   --color-danger-subtle: var(--liteds-red-950);
   --color-info: var(--liteds-cyan-400);
   --color-info-subtle: var(--liteds-cyan-950);

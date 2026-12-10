@@ -12,6 +12,7 @@
  * - iOS, iPadOS and macOS: native/apple/LiteTokens.swift (SwiftUI)
  * - Android: native/android/LiteTokens.kt (Jetpack Compose)
  * - Windows: native/windows/LiteTokens.xaml (WinUI resource dictionary)
+ * - src/lib/token-names.ts: token names for `cn` (tailwind-merge)
  *
  * Native outputs take the platform's own column of tokens/platform.json (Figma collection Platform) for type, icon,
  * radius, target and motion values. Run `npm run tokens` after editing tokens/*.json; a unit test fails when any
@@ -299,18 +300,39 @@ function buildXaml(t = load()) {
   return L.join("\n");
 }
 
+// ─── Token names (for tailwind-merge in `cn`) ────────────────────────────────
+
+function buildNames(t = load()) {
+  const list = (arr) => `[${arr.map((n) => JSON.stringify(n)).join(", ")}]`;
+  const names = {
+    color: semanticModes(t.semantic).map((c) => c.name),
+    text: Object.keys(t.typography.text),
+    radius: Object.keys(t.dimension.radius),
+    shadow: Object.keys(t.elevation.shadow),
+    blur: Object.keys(t.elevation.blur),
+  };
+  return [
+    `// ${HEADER}`,
+    "// Lite token names, so `cn` (tailwind-merge) knows which classes are colors, type sizes, radii, shadows and blurs.",
+    "",
+    ...Object.entries(names).map(([k, v]) => `export const ${k} = ${list(v)} as const;`),
+    "",
+  ].join("\n");
+}
+
 const OUTPUTS = [
   { path: "src/styles/tokens.css", build: buildCss },
   { path: "native/apple/LiteTokens.swift", build: buildSwift },
   { path: "native/android/LiteTokens.kt", build: buildKotlin },
   { path: "native/windows/LiteTokens.xaml", build: buildXaml },
+  { path: "src/lib/token-names.ts", build: buildNames },
 ];
 
 /** Kept for the web build and its test. */
 const OUT = join(ROOT, OUTPUTS[0].path);
 const build = () => buildCss();
 
-module.exports = { ROOT, OUT, OUTPUTS, build, buildCss, buildSwift, buildKotlin, buildXaml };
+module.exports = { ROOT, OUT, OUTPUTS, build, buildCss, buildSwift, buildKotlin, buildXaml, buildNames };
 
 if (require.main === module) {
   const tokens = load();

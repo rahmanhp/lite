@@ -102,6 +102,7 @@ public enum LiteTokens {
     public static let warning = SwiftUI.Color(liteLight: 0x9F5A00FF, dark: 0xE2840DFF)
     public static let warningSubtle = SwiftUI.Color(liteLight: 0xFFF5ECFF, dark: 0x331900FF)
     public static let danger = SwiftUI.Color(liteLight: 0xCE0015FF, dark: 0xFF645AFF)
+    public static let dangerSolid = SwiftUI.Color(liteLight: 0xCE0015FF, dark: 0xCE0015FF)
     public static let dangerSubtle = SwiftUI.Color(liteLight: 0xFFF4F2FF, dark: 0x450002FF)
     public static let info = SwiftUI.Color(liteLight: 0x00799AFF, dark: 0x00AFDCFF)
     public static let infoSubtle = SwiftUI.Color(liteLight: 0xECF9FFFF, dark: 0x002531FF)

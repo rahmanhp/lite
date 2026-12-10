@@ -27,6 +27,7 @@
       <Color x:Key="LiteWarningColor">#FF9F5A00</Color>
       <Color x:Key="LiteWarningSubtleColor">#FFFFF5EC</Color>
       <Color x:Key="LiteDangerColor">#FFCE0015</Color>
+      <Color x:Key="LiteDangerSolidColor">#FFCE0015</Color>
       <Color x:Key="LiteDangerSubtleColor">#FFFFF4F2</Color>
       <Color x:Key="LiteInfoColor">#FF00799A</Color>
       <Color x:Key="LiteInfoSubtleColor">#FFECF9FF</Color>
@@ -53,6 +54,7 @@
       <SolidColorBrush x:Key="LiteWarningBrush" Color="#FF9F5A00" />
       <SolidColorBrush x:Key="LiteWarningSubtleBrush" Color="#FFFFF5EC" />
       <SolidColorBrush x:Key="LiteDangerBrush" Color="#FFCE0015" />
+      <SolidColorBrush x:Key="LiteDangerSolidBrush" Color="#FFCE0015" />
       <SolidColorBrush x:Key="LiteDangerSubtleBrush" Color="#FFFFF4F2" />
       <SolidColorBrush x:Key="LiteInfoBrush" Color="#FF00799A" />
       <SolidColorBrush x:Key="LiteInfoSubtleBrush" Color="#FFECF9FF" />
@@ -81,6 +83,7 @@
       <Color x:Key="LiteWarningColor">#FFE2840D</Color>
       <Color x:Key="LiteWarningSubtleColor">#FF331900</Color>
       <Color x:Key="LiteDangerColor">#FFFF645A</Color>
+      <Color x:Key="LiteDangerSolidColor">#FFCE0015</Color>
       <Color x:Key="LiteDangerSubtleColor">#FF450002</Color>
       <Color x:Key="LiteInfoColor">#FF00AFDC</Color>
       <Color x:Key="LiteInfoSubtleColor">#FF002531</Color>
@@ -107,6 +110,7 @@
       <SolidColorBrush x:Key="LiteWarningBrush" Color="#FFE2840D" />
       <SolidColorBrush x:Key="LiteWarningSubtleBrush" Color="#FF331900" />
       <SolidColorBrush x:Key="LiteDangerBrush" Color="#FFFF645A" />
+      <SolidColorBrush x:Key="LiteDangerSolidBrush" Color="#FFCE0015" />
       <SolidColorBrush x:Key="LiteDangerSubtleBrush" Color="#FF450002" />
       <SolidColorBrush x:Key="LiteInfoBrush" Color="#FF00AFDC" />
       <SolidColorBrush x:Key="LiteInfoSubtleBrush" Color="#FF002531" />
