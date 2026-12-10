@@ -42,7 +42,7 @@ Version: **0.0.0**, the starting release (Phase 0: coming-soon page). Released 6
 # Re-release — 0.0.0 (10 December 2026)
 
 Released again as **0.0.0** through "Reset version" (DEVELOPMENT.md), at Rahman's request, instead of shipping 0.0.1.
-The old tag `v0.0.0` was deleted and made again on the new release commit.
+The tag `v0.0.0` moves from the old release commit to the new one.
 
 **Links**
 
@@ -70,8 +70,8 @@ The old tag `v0.0.0` was deleted and made again on the new release commit.
 
 - [x] `CHANGELOG.md` 0.0.0 entry rewritten by hand, dated 10 December 2026
 - [x] Release commit `chore(release): 0.0.0` made by hand as an empty commit
-- [x] Old tag `v0.0.0` deleted through the GitHub API and made again on the new release commit (the "Tag releases"
-      workflow tags the oldest untagged release commit, which would have been the old 0.0.0)
+- [ ] Tag `v0.0.0` moved to the new release commit by the "Tag releases" workflow's `retag` input (the GitHub API
+      refuses tag writes from cloud sessions; Rahman approved adding `retag`)
 
 ## 4. Deploy
 

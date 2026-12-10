@@ -159,12 +159,17 @@ rmdir /s /q .next     # Windows
 
 ## Reset version
 
-Runs in a cloud session, only when Rahman asks for it. Remote tags are deleted through the GitHub API, since cloud
-sessions can't push tags:
+Runs in a cloud session, only when Rahman asks for it. Cloud sessions can't push, delete or create tags (the GitHub
+API refuses tag writes too), so the "Tag releases" workflow moves the tag with its `retag` input:
 
 ```bash
-npm version 0.0.0 --no-git-tag-version
-gh api "repos/rahmanhp/lite/git/matching-refs/tags/v" --jq '.[].ref' | xargs -I{} gh api -X DELETE "repos/rahmanhp/lite/git/{}"
-git tag | xargs git tag -d
-node deploy.js deploy "chore: reset version to 0.0.0"
+npm version 0.0.0 --no-git-tag-version        # only if package.json is not 0.0.0 already
+# rewrite the CHANGELOG 0.0.0 entry by hand and commit it, then:
+git commit --allow-empty -m "chore(release): 0.0.0"
+git push origin dev
+npm run deploy
+gh api -X POST repos/rahmanhp/lite/actions/workflows/tag.yml/dispatches -f ref=main -f "inputs[retag]=0.0.0"
 ```
+
+`retag` deletes `v0.0.0` and makes it again on the newest `chore(release): 0.0.0` commit; without it the old tag
+stays on the old release commit. Tags of versions above 0.0.0 are not removed by it.
