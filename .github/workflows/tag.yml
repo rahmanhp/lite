@@ -45,6 +45,7 @@ jobs:
           gh api "repos/$REPO/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$tag" --jq .ref
           echo "Moved v$VERSION to $sha"
       - name: Create missing tags
+        if: ${{ !inputs.retag }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
