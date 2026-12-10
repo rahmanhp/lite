@@ -36,3 +36,47 @@ Version: **0.0.0**, the starting release (Phase 0: coming-soon page). Released 6
 - [x] "Tag releases" workflow green, tag `v0.0.0` on GitHub
 - [x] "IndexNow" run green (dispatched by hand: the `deployment_status` trigger did not fire for this first deploy)
 - [x] After the release: Google Search Console HTML file deployed (`public/google15f00b94d0e2a82c.html`), no version bump
+
+---
+
+# Re-release — 0.0.0 (10 December 2026)
+
+Released again as **0.0.0** through "Reset version" (DEVELOPMENT.md), at Rahman's request, instead of shipping 0.0.1.
+The old tag `v0.0.0` was deleted and made again on the new release commit.
+
+**Links**
+
+- Production: https://litedesignsystem.vercel.app
+- Figma: https://www.figma.com/design/VE35tJrO114xorqtjOaOwI/Lite
+
+## 1. Scope
+
+- [x] Every change for this version is on `dev` and listed below
+  - Rename to Lite Design System and the new domain `litedesignsystem.vercel.app` (old domain removed, not redirected)
+  - Every foundation from the Lite Figma file as tokens (Display Hero/Section/CTA per breakpoint, materials with
+    blur, Platform values, JetBrains Mono for code), plus SwiftUI, Compose and WinUI outputs in `native/`
+  - Lite logo (Auto) in the header and 404, favicon (Auto mark), Apple icon, manifest PNGs, new share image
+  - Hero in Display/Hero with the Figma Application Home copy; site copy in English only (`src/content/en.ts`)
+- [x] `KNOWN_ISSUES` in `tests/e2e/a11y.spec.ts` is empty
+
+## 2. Checks on `dev`
+
+- [x] CI is green on the latest `dev` push (check job and e2e job)
+- [x] In the cloud session: lint, typecheck, unit tests, build, e2e
+- [x] Checked at 1440, 1024, 768 and 375px, Light and Dark
+- [x] Rahman said to release
+
+## 3. Release
+
+- [x] `CHANGELOG.md` 0.0.0 entry rewritten by hand, dated 10 December 2026
+- [x] Release commit `chore(release): 0.0.0` made by hand as an empty commit
+- [x] Old tag `v0.0.0` deleted through the GitHub API and made again on the new release commit (the "Tag releases"
+      workflow tags the oldest untagged release commit, which would have been the old 0.0.0)
+
+## 4. Deploy
+
+- [ ] `npm run deploy`: `dev`, `staging` and `main` have the same content
+- [ ] Vercel production deployment READY at https://litedesignsystem.vercel.app
+- [ ] "Tag releases" workflow green, tag `v0.0.0` on the new release commit
+- [ ] Production: every route loads, sitemap shows 2026-12-10
+- [ ] "IndexNow" run green
