@@ -77,7 +77,6 @@ export function CommandItem({ className, ...props }: ComponentProps<typeof Comma
 export function CommandSeparator({ className, ...props }: ComponentProps<typeof CommandPrimitive.Separator>) {
   return (
     <CommandPrimitive.Separator
-      role="none"
       aria-hidden="true"
       className={cn(menuSeparator, "mx-0 my-1", className)}
       {...props}
