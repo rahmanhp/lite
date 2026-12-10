@@ -36,7 +36,7 @@ locale `en-US`.
 | `pages.spec.ts` | Every route: title, `lang="en"`, one H1, canonical, description, OG image, JSON-LD, no page errors; home page text (no form) and Lite ecosystem links; robots, sitemap, manifest, icon, OG image; IndexNow key file; real 404 with `noindex` |
 | `layout.spec.ts` | No horizontal scroll at 1440, 1024, 768 and 375px on every route |
 | `a11y.spec.ts` | axe WCAG 2.1 A/AA on every route and the 404 page |
-| `preview.spec.ts` | `/preview`: every component section, `noindex`; Toggle, Field error, Checkbox, Switch, Accordion, Toast, Dialog focus and Escape, Alert Dialog, menu and Command filtering; Select, Combobox, Slider, Date Picker, Tabs, Navigation Menu and Data Table sort and selection; axe in Light and Dark on the page and on open Dialog, Alert Dialog, menu and Date Picker |
+| `preview.spec.ts` | `/preview`: every component section, `noindex`; Toggle, Field error, Checkbox, Switch, Accordion, Toast, Dialog focus and Escape, Alert Dialog, menu and Command filtering; Select, Combobox, Slider, Date Picker, Tabs, Navigation Menu and Data Table sort and selection; Page Nav open, Escape and scroll-spy; Nav Drawer open and close on a link; axe in Light and Dark on the page and on open Dialog, Alert Dialog, menu, Date Picker and Nav Drawer |
 
 `a11y.spec.ts` keeps a `KNOWN_ISSUES` list of violations waiting for a design decision (only with Rahman's OK).
 Anything else fails the test; remove an entry once it is fixed.
