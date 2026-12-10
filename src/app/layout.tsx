@@ -5,7 +5,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
-import { id as copy } from "@/content/id";
+import { en as copy } from "@/content/en";
 import { SITE } from "@/lib/site";
 
 const verification = process.env.GOOGLE_SITE_VERIFICATION || SITE.googleSiteVerification;

@@ -15,7 +15,7 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "off",
-    locale: "id-ID",
+    locale: "en-US",
     timezoneId: "Asia/Jakarta",
     // Lets a machine with its own Chromium (e.g. a sandbox) run the suite without `playwright install`.
     launchOptions: process.env.PLAYWRIGHT_CHROMIUM_PATH

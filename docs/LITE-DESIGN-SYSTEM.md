@@ -1,7 +1,8 @@
 # Lite Design System — rename and structure plan
 
 Status (8 Dec 2026): **design drawn in Figma; rename, new domain and the token pipeline built on `dev`**, waiting for
-Rahman's review before the 0.0.1 release. Kits wait for Rahman to duplicate the `Lite` file (see Kits below).
+Rahman's review. Update (10 Dec 2026): it ships as a re-released **0.0.0** (not 0.0.1) through "Reset version" in
+DEVELOPMENT.md, with the Lite logo, English copy and every token synced from the Lite Figma file.
 
 ## Why
 
@@ -40,8 +41,8 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
 | ---- | ----- |
 | GitHub repo | renamed to `rahmanhp/lite` (via `litedesignsystem`; default branch `dev`; `dev` → `staging` → `main`). Old URLs redirect. A session's local folder may still be called `liteui`. |
 | Vercel project | renamed to `lite` (via `litedesignsystem`; id `prj_OEU7Nh5qtHqBOL2izOwiuWEnFwCN`, team `rahman-haryanto`), production branch `main` |
-| Domain | `litedesignsystem.vercel.app` added to the project (verified). It is the only domain; production serves the 0.0.0 page until 0.0.1 ships. |
-| Release | 0.0.0 (tag `v0.0.0`), coming-soon page in Bahasa Indonesia |
+| Domain | `litedesignsystem.vercel.app` added to the project (verified). It is the only domain; production serves the old 0.0.0 page until the re-released 0.0.0 ships. |
+| Release | 0.0.0 (tag `v0.0.0`), coming-soon page in Bahasa Indonesia; to be re-released as 0.0.0 with the logo, English copy and synced tokens (see below) |
 | Rename in code and docs (`dev`, 8 Dec 2026) | Site name "Lite Design System" (short "Lite"), tagline "Sistem desain yang ringan", `SITE.url` = `https://litedesignsystem.vercel.app`, JSON-LD, manifest, OG image (Manrope, Light), favicon (blue square, white "L"), footer, e2e tests, IndexNow `SITE_URL`, `package.json` name `liteds`, README, NOTES, CLAUDE, DEVELOPMENT, TESTING, PRD, docs/SEO, docs/RELEASE-CHECKLIST. |
 | Old domain (`dev`) | Removed on purpose by Rahman (9 Dec 2026): `liteuidesign.vercel.app` is no longer attached and is not redirected (the `vercel.json` redirect was dropped). `litedesignsystem.vercel.app` is the only domain. Branch domains `litedesignsystem-dev` / `-staging` are set. |
 | Token pipeline (`dev`) | `tokens/*.json` (W3C: primitives, semantic Light/Dark with materials, dimension, typography with Display Hero/Section/CTA per breakpoint, elevation with material blur, motion, platform) → `npm run tokens` → `src/styles/tokens.css` and native outputs in `native/` (SwiftUI, Compose, WinUI). Values are the Lite Figma file's (`Primitives`, `Semantic`, `Dimension`, `Platform`, text and effect styles); code text uses JetBrains Mono. The coming-soon page uses them with Light and Dark following the system; Manrope replaces Inter. |
@@ -84,7 +85,7 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
    file `public/google15f00b94d0e2a82c.html` verifies it if the account is the same; otherwise he sends a new file),
    submits `sitemap.xml`, and keeps the old property only as history (no Change of Address: the old domain is gone).
 4. **PRD.md**: rename to Lite Design System (no "Lite UI"), packages `@liteds/*`, store prefix `liteds:`; features unchanged.
-5. Ship as **0.0.1** (CHANGELOG entry by hand) after Rahman says to release. Vercel: branch domains
+5. Ship as a re-released **0.0.0** (Reset version in DEVELOPMENT.md, CHANGELOG 0.0.0 entry rewritten by hand) after Rahman says to release. Vercel: branch domains
    `litedesignsystem-dev.vercel.app` (dev) and `litedesignsystem-staging.vercel.app` (staging) and the production
    `litedesignsystem.vercel.app` are set. Check the IndexNow
    `deployment_status` trigger this time (it did not fire for 0.0.0; it was dispatched by hand).
@@ -95,7 +96,7 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
 - npm scope `@liteds/*`; storage key prefix `liteds:`; the `liteds` prefix is the default for any new name.
 - Internal and short name: **Lite** (a lightweight design system); sub-brands Lite Icons and Lite Logos.
 
-- Tagline (Bahasa Indonesia): **"Sistem desain yang ringan"**.
+- Hero line (English, from the Figma Application Home): **"Design and build light, clear products for every screen."** (The old Indonesian tagline "Sistem desain yang ringan" is retired.)
 - Principles: **Ringan**, **Jelas**, **Aksesibel sejak awal**, **Satu sumber** (Figma = token = code).
 - Branches: work only on `dev`; releases go to `staging` and `main` through `deploy`. No other branches.
 
@@ -104,9 +105,9 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
 Figma root file: **Lite** (`https://www.figma.com/design/VE35tJrO114xorqtjOaOwI/Lite`). It is the single source of
 the design; Lite Icons and Lite Logos files use it as a library instead of keeping their own tokens.
 
-**Identity.** Neutral base (as Lite Icons) plus one accent: **`#1955FF`** (`blue-600`). Placeholder logo until the
-real one: wordmark "Lite" (Inter Semibold) after a small rounded `#1955FF` square; favicon a blue square with a
-white "L".
+**Identity.** Neutral base (as Lite Icons) plus one accent: **`#1955FF`** (`blue-600`). Logo: the Figma `Logo`
+components (Lite, Lite Icons, Lite Logos × Auto, Black, White, Mono Black, Mono White) and `Logo Mark`; the site
+uses color Auto (mark `fg`, L `bg` with a `primary` foot, wordmark `fg`), and the favicon is the Auto mark.
 
 **Color.** Primitive scales 50–950 built in OKLCH: `neutral`, `blue` (brand, 600 = `#1955FF`), `cyan` (info, its
 own hue), `green` (success), `amber` (warning), `red` (danger).
@@ -160,8 +161,8 @@ stack. Same name everywhere: Figma `color/fg-muted` → CSS `--color-fg-muted` �
 each Figma variable's code syntax is set to its CSS variable. Pages: Cover, Readme, Foundations (Color, Typography,
 Spacing & Layout, Radius & Elevation, Motion, Iconography, Logos), Components, Blocks, Changelog.
 
-**Language.** Everything in Figma is written in English. The website handles languages in code (Bahasa Indonesia
-and others from `src/content/`); designs are never duplicated per language.
+**Language.** Everything in Figma is written in English. The website is English only for now (copy in
+`src/content/en.ts`); designs are never duplicated per language.
 
 **Site structure.** Same groups as the Figma file; English URLs, labels from the content files: `/`,
 `/get-started/<name>`, `/language/<name>`, `/practices/<name>`, `/foundations/<name>`, `/components/<name>`,

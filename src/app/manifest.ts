@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { id as copy } from "@/content/id";
+import { en as copy } from "@/content/en";
 import { SITE } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
@@ -11,7 +11,13 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#1955ff",
-    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
+    theme_color: "#ffffff",
+    // The Lite mark, color Auto (Light), from the Figma `Logo Mark` component.
+    icons: [
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
   };
 }

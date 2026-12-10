@@ -24,7 +24,7 @@ Lite comes first until its full release. Lite Icons and Lite Logos adopt Lite to
 ## Project Context:
 - Lite, a free design system (tokens, components, blocks, tools, Figma library and plugins). Repo and Vercel project `lite`, site litedesignsystem.vercel.app. Every new name uses the prefix `liteds` (npm `@liteds/*`, storage keys `liteds:`).
 - Phase 0 (now): one coming-soon page at `/`, for SEO. Tool pages and full features come with the official release.
-- Site language: Bahasa Indonesia for now; more languages will be added later, so every visible string lives in `src/content/`.
+- Site language: English only for now (no other languages planned yet); every visible string still lives in `src/content/` (`en.ts`).
 
 ## Language & Communication Style:
 - Always respond in Bahasa Indonesia, casual "aku-kamu" style. Claude calls itself "aku" (or "cla"), never "saya".

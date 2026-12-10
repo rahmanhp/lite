@@ -39,7 +39,7 @@ CI runs all of them on every push and pull request to `dev`, `staging` and `main
 ```
 src/app/         # Routes: home (coming soon), sitemap, robots, manifest, OG image, 404
 src/components/  # UI pieces (footer)
-src/content/     # Every visible string, per language (id.ts)
+src/content/     # Every visible string (en.ts, English)
 src/lib/         # Site facts, SEO/JSON-LD, release date
 tokens/          # Lite design tokens (W3C JSON), the code form of the Figma foundations
 src/styles/      # tokens.css, generated from tokens/ by `npm run tokens`, read by Tailwind (@theme)

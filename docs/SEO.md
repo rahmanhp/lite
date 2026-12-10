@@ -1,14 +1,14 @@
 # SEO
 
 How Lite is set up for search, and what to update when something changes. Phase 0 ships one coming-soon page so
-the domain and the "Lite Design System" name start aging in search before the full release. Copy is in Bahasa Indonesia for
-now.
+the domain and the "Lite Design System" name start aging in search before the full release. Copy is in English only; no
+other language is planned for now.
 
 ## Pages
 
 | Route | Page | Aimed at |
 | ----- | ---- | -------- |
-| `/` | Coming soon | "Lite Design System", "sistem desain", "design system gratis", "komponen React", "UI kit Figma" |
+| `/` | Coming soon | "Lite Design System", "free design system", "React components", "design tokens", "Figma UI kit" |
 
 Planned (each its own page, added with the full release): `/tools/palette`, `/tools/contrast-checker`,
 `/tools/type-scale`, `/tools/token-converter`, `/tools/theme-editor`, then docs, components and blocks.
@@ -17,14 +17,14 @@ Planned (each its own page, added with the full release): `/tools/palette`, `/to
 
 | What | File |
 | ---- | ---- |
-| Title, description, keywords, every visible string | `src/content/id.ts` |
+| Title, description, keywords, every visible string | `src/content/en.ts` |
 | Site name, URL, author, language, family links, Search Console token, IndexNow key | `src/lib/site.ts` |
 | Site-wide metadata (`metadataBase`, canonical, Open Graph, Twitter, verification, `<html lang>`) | `src/app/layout.tsx` |
 | JSON-LD builders | `src/lib/seo.ts` |
 | Sitemap / robots / manifest | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/manifest.ts` |
 | Release date (sitemap `lastModified`) | `CHANGELOG.md` via `src/lib/release.ts` |
 | Open Graph image (1200×630, generated) | `src/app/opengraph-image.tsx` |
-| Favicon (placeholder until the logo exists) | `src/app/icon.svg` |
+| Favicon (Lite mark, Auto) / Apple icon / manifest icons | `src/app/icon.svg`, `src/app/apple-icon.png`, `public/icon-*.png` |
 | IndexNow key / submission | `public/5ca681ef0edb2a2edeac7f938cd55cd6.txt`, `.github/workflows/indexnow.yml` |
 | 404 page (`noindex`, added by Next.js) | `src/app/not-found.tsx` |
 
@@ -74,6 +74,6 @@ Production allows everything and points to the sitemap. Previews (`VERCEL_ENV` o
 
 ## Adding a language
 
-1. Add `src/content/<code>.ts` with the same shape as `id.ts` (`Copy`).
+1. Add `src/content/<code>.ts` with the same shape as `en.ts` (`Copy`).
 2. Decide the URL scheme (Calcsss uses `/<code>/…` with `hreflang` alternates and `src/proxy.ts`) and update
    `sitemap.ts`, metadata alternates and the e2e tests.

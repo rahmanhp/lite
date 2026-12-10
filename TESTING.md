@@ -27,7 +27,7 @@ npm run test:watch
 ## End-to-end tests (Playwright) — `tests/e2e`
 
 Run against the production build in two projects: **desktop** (Chrome, 1440×900) and **mobile** (Pixel 7), with
-locale `id-ID`.
+locale `en-US`.
 
 | File | What it covers |
 |---|---|

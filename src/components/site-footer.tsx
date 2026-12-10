@@ -1,4 +1,4 @@
-import { id as copy } from "@/content/id";
+import { en as copy } from "@/content/en";
 import { SITE } from "@/lib/site";
 
 const FAMILY = [
@@ -9,7 +9,7 @@ const FAMILY = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex w-full max-w-240 flex-col gap-4 px-5 py-8 text-small text-fg-muted sm:px-8 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex w-full max-w-360 flex-col gap-4 px-5 py-8 text-small text-fg-muted sm:px-8 xl:px-20 md:flex-row md:items-center md:justify-between">
         <nav aria-label={copy.footer.family} className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="text-fg-muted">{copy.footer.family}</span>
           {FAMILY.map((item) =>

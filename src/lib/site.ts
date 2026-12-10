@@ -5,9 +5,9 @@ export const SITE = {
   shortName: "Lite",
   url: "https://litedesignsystem.vercel.app",
   author: "Rahman Haryanto",
-  /** BCP 47 language of the site. More languages come later (see docs/SEO.md). */
-  locale: "id-ID",
-  lang: "id",
+  /** BCP 47 language of the site: English only for now (see docs/SEO.md). */
+  locale: "en-US",
+  lang: "en",
   /** The other members of the Lite family. `null` until that site is live. */
   family: {
     liteIcons: "https://liteicons.vercel.app",
