@@ -29,18 +29,20 @@ jobs:
           fetch-depth: 0
       - name: Move a tag to its newest release commit
         if: ${{ inputs.retag != '' }}
+        # Through the REST API: a `git push` of the tag is refused without the `workflows` permission.
         env:
           VERSION: ${{ inputs.retag }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "Not a version: $VERSION"; exit 1; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           sha=$(git log -1 --format=%H --fixed-strings --grep="chore(release): $VERSION" HEAD)
           if [ -z "$sha" ]; then echo "No release commit for $VERSION"; exit 1; fi
-          git push origin ":refs/tags/v$VERSION" || true
-          git tag -d "v$VERSION" 2>/dev/null || true
-          git tag -a "v$VERSION" -m "chore(release): $VERSION" "$sha"
-          git push origin "v$VERSION"
+          gh api -X DELETE "repos/$REPO/git/refs/tags/v$VERSION" || true
+          tag=$(gh api "repos/$REPO/git/tags" -f tag="v$VERSION" -f message="chore(release): $VERSION" \
+            -f object="$sha" -f type=commit -f "tagger[name]=github-actions[bot]" \
+            -f "tagger[email]=41898282+github-actions[bot]@users.noreply.github.com" --jq .sha)
+          gh api "repos/$REPO/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$tag" --jq .ref
           echo "Moved v$VERSION to $sha"
       - name: Create missing tags
         run: |
