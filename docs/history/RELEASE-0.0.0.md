@@ -70,6 +70,8 @@ The tag `v0.0.0` moves from the old release commit to the new one.
 
 - [x] `CHANGELOG.md` 0.0.0 entry rewritten by hand, dated 10 December 2026
 - [x] Release commit `chore(release): 0.0.0` made by hand as an empty commit
+- [x] Release commit `chore(release): 0.0.0` made again after the `tag.yml` changes (the first one, `263a1be`, came
+      before them, and GitHub refuses a workflow token that tags a commit whose workflow files differ from `dev`)
 - [ ] Tag `v0.0.0` moved to the new release commit by the "Tag releases" workflow's `retag` input (the GitHub API
       refuses tag writes from cloud sessions; Rahman approved adding `retag`)
 

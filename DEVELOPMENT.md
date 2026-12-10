@@ -172,4 +172,6 @@ gh api -X POST repos/rahmanhp/lite/actions/workflows/tag.yml/dispatches -f ref=m
 ```
 
 `retag` deletes `v0.0.0` and makes it again on the newest `chore(release): 0.0.0` commit; without it the old tag
-stays on the old release commit. Tags of versions above 0.0.0 are not removed by it.
+stays on the old release commit. Tags of versions above 0.0.0 are not removed by it. The release commit must come
+after any change to `.github/workflows/`: GitHub refuses (403) a workflow token that tags a commit whose workflow
+files differ from `dev`, so after such a change make the empty release commit again and re-run `retag`.
