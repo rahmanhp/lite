@@ -72,13 +72,13 @@ The tag `v0.0.0` moves from the old release commit to the new one.
 - [x] Release commit `chore(release): 0.0.0` made by hand as an empty commit
 - [x] Release commit `chore(release): 0.0.0` made again after the `tag.yml` changes (the first one, `263a1be`, came
       before them, and GitHub refuses a workflow token that tags a commit whose workflow files differ from `dev`)
-- [ ] Tag `v0.0.0` moved to the new release commit by the "Tag releases" workflow's `retag` input (the GitHub API
-      refuses tag writes from cloud sessions; Rahman approved adding `retag`)
+- [x] Tag `v0.0.0` moved to the new release commit `368c59c` by the "Tag releases" workflow's `retag` input (the
+      GitHub API refuses tag writes from cloud sessions; Rahman approved adding `retag`)
 
 ## 4. Deploy
 
-- [ ] `npm run deploy`: `dev`, `staging` and `main` have the same content
-- [ ] Vercel production deployment READY at https://litedesignsystem.vercel.app
-- [ ] "Tag releases" workflow green, tag `v0.0.0` on the new release commit
-- [ ] Production: every route loads, sitemap shows 2026-12-10
-- [ ] "IndexNow" run green
+- [x] `npm run deploy`: `dev`, `staging` and `main` are the same commit (`5677fed`)
+- [x] Vercel production deployment READY at https://litedesignsystem.vercel.app (English title, `lang="en"`)
+- [x] "Tag releases" workflow green on the `main` push, tag `v0.0.0` on `368c59c`
+- [x] Production: home, icons, manifest, share image and robots load, an unknown URL is a 404, sitemap shows 2026-12-10
+- [x] "IndexNow" run green (dispatched by hand again: the `deployment_status` trigger did not fire)
