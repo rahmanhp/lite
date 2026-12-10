@@ -19,7 +19,7 @@ CI runs lint, typecheck, unit tests, build and end-to-end tests on every push an
 | Release date of the `package.json` version from `CHANGELOG.md` | `src/lib/__tests__/release.test.ts` |
 | Sitemap `lastModified` = release date, robots blocks previews | `src/app/__tests__/sitemap.test.ts` |
 | Every token output is fresh (CSS, Swift, Kotlin, XAML, token names) | `scripts/__tests__/build-tokens.test.ts` |
-| Web components (jsdom): `cn` merge and the actions (`actions.test.tsx`), form controls and Field wiring (`forms.test.tsx`), feedback roles (`feedback.test.tsx`), display and disclosure (`display.test.tsx`), overlays, menus and Command (`overlays.test.tsx`), advanced inputs and navigation (`navigation.test.tsx`) | `src/components/ui/__tests__/*.test.tsx` |
+| Web components (jsdom): `cn` merge and the actions (`actions.test.tsx`), form controls and Field wiring (`forms.test.tsx`), feedback roles (`feedback.test.tsx`), display and disclosure (`display.test.tsx`), overlays, menus and Command (`overlays.test.tsx`), advanced inputs and navigation (`navigation.test.tsx`), Data Table, Code Block and Chart (`data.test.tsx`) | `src/components/ui/__tests__/*.test.tsx` |
 
 ```bash
 npm test
@@ -36,7 +36,7 @@ locale `en-US`.
 | `pages.spec.ts` | Every route: title, `lang="en"`, one H1, canonical, description, OG image, JSON-LD, no page errors; home page text (no form) and Lite family links; robots, sitemap, manifest, icon, OG image; IndexNow key file; real 404 with `noindex` |
 | `layout.spec.ts` | No horizontal scroll at 1440, 1024, 768 and 375px on every route |
 | `a11y.spec.ts` | axe WCAG 2.1 A/AA on every route and the 404 page |
-| `preview.spec.ts` | `/preview`: every component section, `noindex`; Toggle, Field error, Checkbox, Switch, Accordion, Toast, Dialog focus and Escape, Alert Dialog, menu and Command filtering; Select, Combobox, Slider, Date Picker, Tabs and Navigation Menu; axe in Light and Dark on the page and on open Dialog, Alert Dialog, menu and Date Picker |
+| `preview.spec.ts` | `/preview`: every component section, `noindex`; Toggle, Field error, Checkbox, Switch, Accordion, Toast, Dialog focus and Escape, Alert Dialog, menu and Command filtering; Select, Combobox, Slider, Date Picker, Tabs, Navigation Menu and Data Table sort and selection; axe in Light and Dark on the page and on open Dialog, Alert Dialog, menu and Date Picker |
 
 `a11y.spec.ts` keeps a `KNOWN_ISSUES` list of violations waiting for a design decision (only with Rahman's OK).
 Anything else fails the test; remove an entry once it is fixed.

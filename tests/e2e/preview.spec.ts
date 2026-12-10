@@ -15,6 +15,7 @@ test("the component preview lists the components and is not indexed", async ({ p
     ...["Dialog", "Alert Dialog", "Sheet", "Popover", "Tooltip", "Hover Card", "Dropdown Menu", "Context Menu", "Command"],
     ...["Tabs", "Breadcrumb", "Pagination", "Navigation Menu", "Stepper", "Sidebar"],
     ...["Card", "Avatar", "Separator", "Kbd", "Accordion", "Collapsible", "Aspect Ratio", "Scroll Area", "Resizable"],
+    ...["Table", "Data Table", "Code Block", "Chart"],
   ];
   for (const name of components) {
     await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
@@ -94,6 +95,13 @@ test("the preview's pickers and navigation respond", async ({ page }) => {
 
   await page.getByRole("button", { name: "Product" }).click();
   await expect(page.getByRole("link", { name: /Tokens/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  const dataTable = page.locator("[data-slot=data-table]");
+  await dataTable.getByRole("button", { name: "Amount" }).click();
+  await expect(dataTable.getByRole("columnheader", { name: "Amount" })).toHaveAttribute("aria-sort", "ascending");
+  await dataTable.getByRole("checkbox", { name: "Select INV-1025" }).check();
+  await expect(dataTable.getByRole("status")).toHaveText("1 of 5 selected");
 });
 
 for (const colorScheme of ["light", "dark"] as const) {

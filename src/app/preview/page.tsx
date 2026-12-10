@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteLogo } from "@/components/site-logo";
 import { preview as copy } from "@/content/preview";
 import { ActionsPreview } from "./actions";
+import { DataPreview } from "./data";
 import { DisplayPreview } from "./display";
 import { FeedbackPreview } from "./feedback";
 import { FormsPreview } from "./forms";
@@ -70,6 +71,10 @@ const SECTIONS = [
   ["aspect-ratio", copy.sections.aspectRatio.title],
   ["scroll-area", copy.sections.scrollArea.title],
   ["resizable", copy.sections.resizable.title],
+  ["table", copy.sections.table.title],
+  ["data-table", copy.sections.dataTable.title],
+  ["code-block", copy.sections.codeBlock.title],
+  ["chart", copy.sections.chart.title],
 ] as const;
 
 export default function PreviewPage() {
@@ -104,6 +109,7 @@ export default function PreviewPage() {
         <OverlaysPreview />
         <NavigationPreview />
         <DisplayPreview />
+        <DataPreview />
       </main>
     </div>
   );
