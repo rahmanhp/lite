@@ -7,6 +7,12 @@ Lite, Lite Icons (`rahmanhp/liteicons`) and Lite Logos (`rahmanhp/litelogos`) ar
 ecosystem: same author, same tooling and standards, and they link to each other. They are developed side by side;
 Lite comes first until its full release. Lite Icons and Lite Logos adopt Lite tokens once they ship.
 
+Content pages across the ecosystem (docs, guides, legal, catalog pages) are built the same way, for speed: MDX
+compiled at build time (`@next/mdx`, no runtime MDX), every page static (`generateStaticParams` +
+`dynamicParams = false`), one typed nav tree with a `ready` flag that drives the sidebar, search, pager, footer
+and sitemap (pages not ready are never linked), and client JS only for interactive islands (search, theme, menus,
+live demos). Lite Icons and Lite Logos follow this when their sites grow (see docs/LITE-DESIGN-SYSTEM.md, "Site").
+
 ## Tech Stack:
 - Framework: Next.js (App Router) + TypeScript
 - Styling: Tailwind CSS v4, used only as the engine that reads Lite tokens through `@theme` (Tailwind's default values are removed)

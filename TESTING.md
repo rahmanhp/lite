@@ -17,7 +17,9 @@ CI runs lint, typecheck, unit tests, build and end-to-end tests on every push an
 |---|---|
 | Version bump from commit types, `RELEASE_AS` override | `scripts/__tests__/prebump.test.ts` |
 | Release date of the `package.json` version from `CHANGELOG.md` | `src/lib/__tests__/release.test.ts` |
-| Sitemap `lastModified` = release date, robots blocks previews | `src/app/__tests__/sitemap.test.ts` |
+| Sitemap `lastModified` = release date (only `/` on production, ready docs pages elsewhere), robots blocks previews | `src/app/__tests__/sitemap.test.ts` |
+| Docs nav: registry, `ready` flags and MDX files agree; links, labels, pager, headings; production gate | `src/lib/__tests__/docs-nav.test.ts` |
+| Site shell (jsdom): coming-soon page, docs sidebar filter and `/`, theme toggle | `src/components/site/__tests__/site.test.tsx` |
 | Every token output is fresh (CSS, Swift, Kotlin, XAML, token names) | `scripts/__tests__/build-tokens.test.ts` |
 | Web components (jsdom): `cn` merge and the actions (`actions.test.tsx`), form controls and Field wiring (`forms.test.tsx`), feedback roles (`feedback.test.tsx`), display and disclosure (`display.test.tsx`), overlays, menus and Command (`overlays.test.tsx`), advanced inputs and navigation (`navigation.test.tsx`), Data Table, Code Block and Chart (`data.test.tsx`) | `src/components/ui/__tests__/*.test.tsx` |
 
@@ -33,9 +35,10 @@ locale `en-US`.
 
 | File | What it covers |
 |---|---|
-| `pages.spec.ts` | Every route: title, `lang="en"`, one H1, canonical, description, OG image, JSON-LD, no page errors; home page text (no form) and Lite ecosystem links; robots, sitemap, manifest, icon, OG image; IndexNow key file; real 404 with `noindex` |
+| `pages.spec.ts` | Every route: title, `lang="en"`, one H1, canonical, description, OG image, JSON-LD, no page errors; the full Home (hero, Lite Icons link, footer, Get started link); robots, sitemap, manifest, icon, OG image; IndexNow key file; real 404 with `noindex` |
+| `site.spec.ts` | Section redirect, 404 for a page not ready, breadcrumb, current page in the sidebar (drawer on mobile) and On this page; ⌘K and button search; theme switch remembered after reload |
 | `layout.spec.ts` | No horizontal scroll at 1440, 1024, 768 and 375px on every route |
-| `a11y.spec.ts` | axe WCAG 2.1 A/AA on every route and the 404 page |
+| `a11y.spec.ts` | axe WCAG 2.1 A/AA on every route and the 404 page; open search, Nav Drawer and Dark theme at 768px |
 | `preview.spec.ts` | `/preview`: every component section, `noindex`; Toggle, Field error, Checkbox, Switch, Accordion, Toast, Dialog focus and Escape, Alert Dialog, menu and Command filtering; Select, Combobox, Slider, Date Picker, Tabs, Navigation Menu and Data Table sort and selection; Page Nav open, Escape and scroll-spy; Nav Drawer open and close on a link; axe in Light and Dark on the page and on open Dialog, Alert Dialog, menu, Date Picker and Nav Drawer |
 
 `a11y.spec.ts` keeps a `KNOWN_ISSUES` list of violations waiting for a design decision (only with Rahman's OK).
@@ -52,7 +55,13 @@ In the cloud sandbox: `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium npm ru
 
 ## Manual
 
-### Coming-soon page (0.0.0)
+### Site (previews: Home and docs)
+- [ ] 1440, 1024, 768 and 375px in Light and Dark: header switches to compact below 1024, sidebar becomes the menu drawer, nothing cut off
+- [ ] Theme button overrides the system and survives reload with no flash
+- [ ] ⌘K and `/` open search and Find a page; Escape closes; links to pages not ready never appear
+- [ ] Production build (`VERCEL_ENV=production`): `/` is coming soon, `/get-started` and docs pages are 404
+
+### Coming-soon page (0.0.0, production)
 - [ ] 1440, 1024, 768 and 375px: nothing cut off or overlapping, the text sits centred in the screen height
 - [ ] Keyboard: Tab reaches the Lite Icons link with a visible focus ring
 - [ ] View source: `<title>`, description, canonical, `og:*`, one `<h1>`, one `application/ld+json`

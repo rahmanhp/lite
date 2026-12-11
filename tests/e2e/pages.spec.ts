@@ -4,32 +4,42 @@ import { ROUTES, openPage } from "./helpers";
 const INDEXNOW_KEY = "5ca681ef0edb2a2edeac7f938cd55cd6";
 
 for (const path of ROUTES) {
-  test(`${path} has a title, one H1, canonical, JSON-LD, English lang and no page errors`, async ({ page }) => {
+  test(`${path} has a title, one H1, canonical, English lang and no page errors`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await openPage(page, path);
     await expect(page).toHaveTitle(/Lite Design System/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://litedesignsystem.vercel.app");
+    const canonical = `https://litedesignsystem.vercel.app${path === "/" ? "" : path}`;
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /design system/i);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
-    const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
-    expect(jsonLd["@graph"].map((node: { "@type": string }) => node["@type"])).toEqual(["Organization", "WebSite"]);
     expect(errors).toEqual([]);
   });
 }
 
-test("the home page tells what is coming and links to the Lite ecosystem", async ({ page }) => {
+test("the home page has Organization and WebSite JSON-LD", async ({ page }) => {
+  await openPage(page, "/");
+  const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
+  expect(jsonLd["@graph"].map((node: { "@type": string }) => node["@type"])).toEqual(["Organization", "WebSite"]);
+});
+
+// Production keeps the coming-soon page (unit-tested in src/components/site); every other build, including this
+// one, shows the full home page.
+test("the home page leads into the docs and the Lite ecosystem", async ({ page }) => {
   await openPage(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Design and build light, clear products for every screen.");
-  await expect(page.getByText("Coming soon", { exact: true })).toBeVisible();
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.getByRole("img", { name: "Lite" }).first()).toBeVisible();
-  const liteIcons = page.getByRole("link", { name: /Lite Icons/ });
+  const liteIcons = page.getByRole("link", { name: /Visit Lite Icons/ });
   await expect(liteIcons).toHaveAttribute("href", "https://liteicons.vercel.app");
   await expect(liteIcons).toHaveAttribute("target", "_blank");
   await expect(page.getByText(/© \d{4} Lite Design System · Created by Rahman Haryanto/)).toBeVisible();
+  await page.getByRole("main").getByRole("link", { name: "Get started", exact: true }).first().click();
+  await expect(page).toHaveURL("/get-started/overview");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Get started with Lite");
 });
 
 test("robots, sitemap, manifest, icon and share image are served", async ({ request }) => {

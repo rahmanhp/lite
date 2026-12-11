@@ -5,6 +5,19 @@
    and "On this page" is a floating card; above it both sit inline. */
 @custom-variant wide (@media (width > 64rem));
 
+/* Dark theme: chosen in the header (`data-theme="dark"`) or, with no choice saved, the system setting. Mirrors the
+   selectors that switch the color tokens in tokens.css. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
 /* Component animations (Spinner, Skeleton, overlays). Motion tokens live in tokens.css; these only name the loops. */
 @theme {
   --animate-spin: spin 800ms linear infinite;

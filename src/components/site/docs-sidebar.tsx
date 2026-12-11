@@ -1,0 +1,156 @@
+"use client";
+
+import { ChevronDownIcon, ChevronRightIcon, MagnifyingIcon } from "lite-icons-react";
+import NextLink from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { Kbd } from "@/components/ui/kbd";
+import { en as copy } from "@/content/en";
+import { cn } from "@/lib/cn";
+import type { NavGroup, NavItem } from "@/lib/docs-nav";
+
+const t = copy.site.findPage;
+
+function contains(item: NavItem, pathname: string): boolean {
+  return item.href === pathname || item.items.some((child) => contains(child, pathname));
+}
+
+/** Keeps items whose label (or a child's) matches the query. */
+function filterItems(items: NavItem[], query: string): NavItem[] {
+  return items.flatMap((item) => {
+    if (item.label.toLowerCase().includes(query)) return [item];
+    const items = filterItems(item.items, query);
+    return items.length > 0 ? [{ ...item, items }] : [];
+  });
+}
+
+/** Figma `Site / Sidebar Item`: 36px, Level 1 inset 20px; Active is `primary-subtle` with `link` text. */
+function ItemLink({ item, pathname, level }: { item: NavItem; pathname: string; level: number }) {
+  const active = item.href === pathname;
+  return (
+    <NextLink
+      href={item.href!}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "flex min-h-9 items-center rounded-md py-2 pr-3 text-small text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current=page]:bg-primary-subtle aria-[current=page]:text-link",
+        level === 0 ? "pl-3" : level === 1 ? "pl-5" : "pl-9",
+      )}
+    >
+      {item.label}
+    </NextLink>
+  );
+}
+
+/** Figma `Site / Sidebar Group`: a 36px toggle with a chevron (down when open), then its items. */
+function Group({
+  label,
+  items,
+  pathname,
+  level,
+  forceOpen,
+}: {
+  label: string;
+  items: NavItem[];
+  pathname: string;
+  level: number;
+  forceOpen: boolean;
+}) {
+  const id = useId();
+  const holdsCurrent = items.some((item) => contains(item, pathname));
+  const [open, setOpen] = useState(holdsCurrent);
+  // A new page in another section opens that section (the sidebar stays mounted between docs pages).
+  const [seenPath, setSeenPath] = useState(pathname);
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    if (holdsCurrent) setOpen(true);
+  }
+  const expanded = forceOpen || open;
+  const Chevron = expanded ? ChevronDownIcon : ChevronRightIcon;
+  return (
+    <li>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={id}
+        onClick={() => setOpen(!expanded)}
+        className={cn(
+          "flex min-h-9 w-full items-center gap-2 rounded-md py-2 pr-3 text-left text-small transition-colors hover:bg-muted",
+          level === 0 ? "pl-3 font-medium text-fg" : "pl-5 text-fg-muted hover:text-fg",
+        )}
+      >
+        <span className="flex-1">{label}</span>
+        <Chevron aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
+      </button>
+      <ul id={id} hidden={!expanded} className="mt-0.5 flex flex-col gap-0.5">
+        {items.map((item) => (
+          <Item key={item.label} item={item} pathname={pathname} level={level + 1} forceOpen={forceOpen} />
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+function Item({ item, pathname, level, forceOpen }: { item: NavItem; pathname: string; level: number; forceOpen: boolean }) {
+  if (item.items.length === 0) {
+    return (
+      <li>
+        <ItemLink item={item} pathname={pathname} level={level} />
+      </li>
+    );
+  }
+  return <Group label={item.label} items={item.items} pathname={pathname} level={level} forceOpen={forceOpen} />;
+}
+
+/**
+ * Figma `Site / Sidebar`: "Find a page" (focus with /), then one collapsible group per docs section. The section of
+ * the current page starts open. Used inline above 1024px and inside the Nav Drawer up to 1024px.
+ */
+export function DocsSidebar({ groups, className }: { groups: NavGroup[]; className?: string }) {
+  const pathname = usePathname();
+  const [query, setQuery] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const q = query.trim().toLowerCase();
+  const shown = q ? groups.map((group) => ({ ...group, items: filterItems(group.items, q) })).filter((group) => group.items.length > 0) : groups;
+
+  // "/" focuses the visible copy of the field (the inline sidebar or the drawer, never a hidden one).
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (event.key !== "/" || target.closest("input, textarea, select, [contenteditable=true]")) return;
+      if (!input.current || input.current.offsetParent === null) return;
+      event.preventDefault();
+      input.current.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <nav aria-label={copy.site.docsNav} className={cn("flex flex-col gap-3", className)}>
+      <div className="relative">
+        <MagnifyingIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-muted" />
+        <input
+          ref={input}
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t.placeholder}
+          aria-label={t.label}
+          className="h-9 w-full rounded-md border border-line bg-bg pr-10 pl-9 text-small text-fg transition-colors placeholder:text-fg-subtle hover:border-line-strong focus-visible:border-link focus-visible:ring-1 focus-visible:ring-link focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+        />
+        <Kbd aria-hidden="true" className="absolute top-1/2 right-2 -translate-y-1/2">
+          /
+        </Kbd>
+      </div>
+      {shown.length === 0 ? (
+        <p className="px-3 py-2 text-small text-fg-muted">{t.empty}</p>
+      ) : (
+        <ul className="flex flex-col gap-1">
+          {shown.map((group) => (
+            <Group key={group.slug} label={group.label} items={group.items} pathname={pathname} level={0} forceOpen={q.length > 0} />
+          ))}
+        </ul>
+      )}
+    </nav>
+  );
+}

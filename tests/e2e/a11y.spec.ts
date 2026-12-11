@@ -43,3 +43,18 @@ test("the 404 page has no new violations", async ({ page }) => {
   await openPage(page, "/tidak-ada");
   expect(await newViolations(page)).toEqual([]);
 });
+
+test("search, the docs drawer and the picked Dark theme have no new violations", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await openPage(page, "/get-started/overview");
+  await page.getByRole("button", { name: "Search the docs" }).click();
+  await expect(page.getByRole("dialog", { name: "Search" })).toBeVisible();
+  expect(await newViolations(page)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("dialog", { name: "Docs" })).toBeVisible();
+  expect(await newViolations(page)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  expect(await newViolations(page)).toEqual([]);
+});

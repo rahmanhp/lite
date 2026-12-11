@@ -1,0 +1,147 @@
+import { ArrowLeftIcon, ArrowRightIcon } from "lite-icons-react";
+import type { Metadata } from "next";
+import NextLink from "next/link";
+import { notFound } from "next/navigation";
+import { Fragment } from "react";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { PageNav } from "@/components/ui/page-nav";
+import { DOC_CONTENT } from "@/content/docs";
+import { en as copy } from "@/content/en";
+import { getHeadings } from "@/lib/docs";
+import { type DocEntry, getDoc, getPager, isFullSite, READY_DOCS, sectionHref } from "@/lib/docs-nav";
+import { pageSocial } from "@/lib/seo";
+import { SITE } from "@/lib/site";
+
+type Params = { section: string; slug: string[] };
+
+// Every docs page is prerendered at build time; any other path is a 404. Production builds none until the full release.
+export const dynamicParams = false;
+
+export function generateStaticParams(): Params[] {
+  if (!isFullSite()) return [];
+  return READY_DOCS.map((entry) => {
+    const [section, ...slug] = entry.key.split("/");
+    return { section, slug };
+  });
+}
+
+function entryFor({ section, slug }: Params) {
+  return getDoc([section, ...slug].join("/"));
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const entry = entryFor(await params);
+  if (!entry) return {};
+  const title = entry.page.title ?? entry.page.label;
+  const description = entry.page.description;
+  return {
+    title,
+    description,
+    alternates: { canonical: entry.href },
+    ...pageSocial(`${title} · ${SITE.name}`, description, entry.href),
+  };
+}
+
+/** Figma docs Pager: a 76px `line` card per direction with a caption and the page name in `link`. */
+function PagerLink({ entry, direction }: { entry: DocEntry; direction: "prev" | "next" }) {
+  const Icon = direction === "prev" ? ArrowLeftIcon : ArrowRightIcon;
+  return (
+    <NextLink
+      href={entry.href}
+      rel={direction}
+      className={`group flex flex-1 items-center gap-3 rounded-lg border border-line px-5 py-4 transition-colors hover:border-line-strong hover:bg-surface ${direction === "next" ? "flex-row-reverse text-right" : ""}`}
+    >
+      <Icon aria-hidden="true" className="size-5 shrink-0 text-fg-subtle transition-colors group-hover:text-fg-muted" />
+      <span className="flex flex-1 flex-col gap-0.5">
+        <span className="text-caption text-fg-muted">{direction === "prev" ? copy.docs.pager.prev : copy.docs.pager.next}</span>
+        <span className="text-body font-medium text-link">{entry.page.label}</span>
+      </span>
+    </NextLink>
+  );
+}
+
+export default async function DocsPage({ params }: { params: Promise<Params> }) {
+  const entry = entryFor(await params);
+  const load = entry && DOC_CONTENT[entry.key];
+  if (!entry || !load) notFound();
+
+  const { default: Content } = await load();
+  const headings = getHeadings(entry.key);
+  const { prev, next } = getPager(entry.key);
+  const sectionLink = sectionHref(entry.section.slug);
+
+  return (
+    <div className="flex justify-center gap-16 px-5 pt-8 pb-32 md:px-8 wide:px-16 wide:pt-12 wide:pb-24">
+      <main id="content" className="w-full max-w-190 min-w-0">
+        <header className="flex flex-col gap-4">
+          <Breadcrumb aria-label={copy.docs.breadcrumb}>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <NextLink href="/">{copy.docs.home}</NextLink>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                {sectionLink ? (
+                  <BreadcrumbLink asChild>
+                    <NextLink href={sectionLink}>{entry.section.label}</NextLink>
+                  </BreadcrumbLink>
+                ) : (
+                  entry.section.label
+                )}
+              </BreadcrumbItem>
+              {entry.parents.map((label) => (
+                <Fragment key={label}>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>{label}</BreadcrumbItem>
+                </Fragment>
+              ))}
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>{entry.page.label}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <h1 className="text-display-mobile text-balance text-fg md:text-display">{entry.page.title ?? entry.page.label}</h1>
+          {entry.page.description && <p className="text-body-lg text-pretty text-fg-muted">{entry.page.description}</p>}
+        </header>
+
+        <div className="mt-12">
+          <Content />
+        </div>
+
+        {(prev || next) && (
+          <nav aria-label={copy.docs.pager.label} className="mt-12 flex flex-col gap-4 sm:flex-row">
+            {prev && <PagerLink entry={prev} direction="prev" />}
+            {next && <PagerLink entry={next} direction="next" />}
+          </nav>
+        )}
+      </main>
+
+      {headings.length > 0 && (
+        <div className="contents wide:block wide:w-50 wide:shrink-0">
+          <div className="wide:sticky wide:top-28 wide:flex wide:flex-col wide:gap-4">
+            <PageNav items={headings} label={copy.docs.onThisPage} />
+            <a
+              href={SITE.feedback}
+              target="_blank"
+              rel="noopener"
+              className="hidden self-start rounded-sm text-small text-link hover:underline wide:inline"
+            >
+              {copy.docs.feedback}
+              <span className="sr-only"> {copy.footer.newTab}</span>
+            </a>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

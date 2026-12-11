@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { READY_DOCS, isFullSite } from "@/lib/docs-nav";
 import { getCurrentRelease } from "@/lib/release";
 import { absoluteUrl } from "@/lib/site";
 
@@ -9,5 +10,9 @@ import { absoluteUrl } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const { isoDate } = getCurrentRelease();
   const lastModified = isoDate ? new Date(`${isoDate}T00:00:00Z`) : undefined;
-  return [{ url: absoluteUrl("/"), ...(lastModified && { lastModified }), changeFrequency: "weekly", priority: 1 }];
+  const home = { url: absoluteUrl("/"), ...(lastModified && { lastModified }), changeFrequency: "weekly" as const, priority: 1 };
+  if (!isFullSite()) return [home];
+  // Docs pages exist only off production until the full release (see `isFullSite`).
+  const docs = READY_DOCS.map((entry) => ({ url: absoluteUrl(entry.href), ...(lastModified && { lastModified }), changeFrequency: "weekly" as const, priority: 0.8 }));
+  return [home, ...docs];
 }

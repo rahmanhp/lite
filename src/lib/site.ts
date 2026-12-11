@@ -8,6 +8,12 @@ export const SITE = {
   /** BCP 47 language of the site: English only for now (see docs/SEO.md). */
   locale: "en-US",
   lang: "en",
+  /** Source code (linked from the docs header). */
+  repo: "https://github.com/rahmanhp/lite",
+  /** Where "Give feedback" on a docs page goes. */
+  feedback: "https://github.com/rahmanhp/lite/issues/new",
+  /** The Lite profile on Figma Community. `null` until the kits are published. */
+  figmaCommunity: null as string | null,
   /** The other members of the Lite ecosystem. `null` until that site is live. */
   ecosystem: {
     liteIcons: "https://liteicons.vercel.app",

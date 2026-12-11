@@ -86,7 +86,9 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
 
 - One page at `/` with only coming-soon text: the Lite logo (`SiteLogo`, color Auto), "Coming soon", the hero
   line from the Figma Application Home in Display/Hero (one size per breakpoint) and its lead (Lite tokens, Light
-  and Dark following the system). The full design (Application page) comes with the full release. Tool pages (`/tools/…`) come later, each with its
+  and Dark following the system). The full design (Application page) comes with the full release. The full site is built in waves on `dev` behind
+  `isFullSite()` (production keeps coming soon; see "Site" in docs/LITE-DESIGN-SYSTEM.md): docs are build-time MDX,
+  static routes, one `ready`-flagged nav tree. Tool pages (`/tools/…`) come later, each with its
   own page.
 - Copy: English only, in `src/content/en.ts` (typed as `Copy`); components never hold strings. No other language
   is planned for now; if one comes, it gets a file of the same shape (see docs/SEO.md).

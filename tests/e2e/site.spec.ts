@@ -1,0 +1,67 @@
+import { expect, test } from "@playwright/test";
+import { openPage } from "./helpers";
+
+test("a section URL redirects to its first page", async ({ page }) => {
+  await page.goto("/get-started");
+  await expect(page).toHaveURL("/get-started/overview");
+});
+
+test("a docs page that does not exist yet is a 404", async ({ page }) => {
+  const response = await page.goto("/foundations/color");
+  expect(response?.status()).toBe(404);
+});
+
+test("the docs page has a breadcrumb, the current page in the sidebar and On this page", async ({ page, isMobile }) => {
+  await openPage(page, "/get-started/overview");
+  const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
+  await expect(breadcrumb.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText("Overview");
+
+  if (isMobile) {
+    // Up to 1024px the sidebar is in the drawer and On this page is the floating card.
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const drawer = page.getByRole("dialog", { name: "Docs" });
+    await expect(drawer.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await page.getByRole("button", { name: /On this page/ }).click();
+    await page.getByRole("link", { name: "Why Lite" }).click();
+    await expect(page).toHaveURL(/#why-lite$/);
+  } else {
+    const sidebar = page.getByRole("navigation", { name: "Docs" });
+    await expect(sidebar.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
+    const toc = page.getByRole("navigation", { name: "On this page" }).first();
+    await toc.getByRole("link", { name: "The Lite ecosystem" }).click();
+    await expect(page).toHaveURL(/#the-lite-ecosystem$/);
+    await expect(page.getByRole("heading", { name: "The Lite ecosystem", level: 2 })).toBeInViewport();
+  }
+});
+
+test("search opens with the keyboard and goes to a page", async ({ page }) => {
+  await openPage(page, "/");
+  await page.keyboard.press("ControlOrMeta+k");
+  const dialog = page.getByRole("dialog", { name: "Search" });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("combobox", { name: "Search pages" }).fill("overview");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/get-started/overview");
+  await expect(dialog).toBeHidden();
+});
+
+test("the search button opens the same palette", async ({ page }) => {
+  await openPage(page, "/get-started/overview");
+  await page.getByRole("button", { name: "Search the docs" }).click();
+  await expect(page.getByRole("dialog", { name: "Search" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Search" })).toBeHidden();
+});
+
+test("the theme switch overrides the system and is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await openPage(page, "/");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
+});

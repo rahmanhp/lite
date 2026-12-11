@@ -339,6 +339,33 @@ ones depend on (only `Components / Shared`). Stage 2 sets the Platform mode on e
 the Cover "Lite <Platform> Kit". Dry runs on 8 Dec 2026: iOS keeps 24 component frames, Web 56. The Kits page links
 are updated to the new files afterwards.
 
+## Site (wave 1 built 11 Dec 2026, on `dev` only)
+
+The full site from the Figma Application frames is built in waves. Production keeps the coming-soon page until the
+full release: `isFullSite()` (`src/lib/docs-nav.ts`) is false when `VERCEL_ENV` is `production`, so there `/`
+renders `ComingSoon`, docs routes have no static params (404) and the section redirects and sitemap entries are
+empty. Previews (`dev`, `staging`) and local builds show the full site.
+
+- **Content, decided for the whole ecosystem (Lite, Lite Icons, Lite Logos):** pages are MDX in
+  `src/content/docs/<section>/<page>.mdx`, compiled at build time by `@next/mdx` (`remark-gfm` for tables); every
+  route is static (`src/app/(docs)/[section]/[...slug]/page.tsx`, `dynamicParams = false`). Elements are styled in
+  `src/mdx-components.tsx`; MDX can use `CardGrid` / `DocCard`. Client JS only for islands (search, theme, sidebar,
+  menu, demos).
+- **Nav tree:** `src/content/docs/nav.ts` (`DOCS`) holds every section and page in Figma order with a `ready` flag.
+  A page goes live by writing its MDX, adding it to `DOC_CONTENT` (`src/content/docs/index.ts`) and setting
+  `ready: true`; a unit test fails if the three disagree. Only ready pages are linked (sidebar, search, pager,
+  footer, Home links, sitemap); `/<section>` redirects to its first ready page; anything else is 404.
+- **Shell:** `src/components/site/` — `SiteHeader` (Home and Docs variants, compact below `wide`), `DocsSidebar`
+  (Find a page with `/`), `SiteSearch` (⌘K, page titles for now), `SiteMenu` (Nav Drawer), `ThemeToggle` (saved in
+  `liteds:theme`, applied before paint by an inline script, `dark:` variant follows it), `Footer`. Docs pages get a
+  breadcrumb, pager, On this page (from `##` headings) and Give feedback.
+- **Home:** `src/components/site/home/` from Figma Home (`231:13`), strings in `src/content/en.ts` (`home`).
+- **Waves left:** 2 Get started and Language, 3 Practices and Foundations, 4 Components, 5 Blocks and Tools,
+  6 Resources and legal.
+- **Notes for Rahman:** the GitHub repo is private, so the header GitHub link and Give feedback 404 for the public
+  until it opens; motion values follow the tokens (100/150/250 ms) rather than the Figma Home card (100/200/300);
+  the Materials card copy says menus are solid (Figma card still says blur); card radii use tokens.
+
 ## Still to confirm with Rahman
 
 - Nothing open for part 1. Text weight variants were added as text styles (`Body/Default Medium`,

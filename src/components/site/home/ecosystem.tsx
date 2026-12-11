@@ -1,0 +1,81 @@
+import {
+  BellIcon,
+  CalendarIcon,
+  CheckCircleIcon,
+  CodeIcon,
+  ColorPaletteIcon,
+  CopyIcon,
+  CubeIcon,
+  FileIcon,
+  GridFourIcon,
+  HeartIcon,
+  HomeIcon,
+  InfoIcon,
+  LayoutIcon,
+  MagnifyingIcon,
+  MenuIcon,
+  MoonIcon,
+  SparkleIcon,
+  StarIcon,
+  UploadIcon,
+  WarningCircleIcon,
+} from "lite-icons-react";
+import { Badge } from "@/components/ui/badge";
+import { en as copy } from "@/content/en";
+import { SITE } from "@/lib/site";
+import { ArrowLink, HomeSection } from "./section";
+
+const t = copy.home.ecosystem;
+
+const ICONS = [
+  HomeIcon, MagnifyingIcon, BellIcon, HeartIcon, StarIcon, CalendarIcon, FileIcon, UploadIcon, CopyIcon, InfoIcon,
+  WarningCircleIcon, CheckCircleIcon, ColorPaletteIcon, CodeIcon, LayoutIcon, SparkleIcon, CubeIcon, GridFourIcon, MoonIcon, MenuIcon,
+];
+
+/** Figma `Section / Lite ecosystem`: Lite Icons and Lite Logos, each with a sample and a link to its site. */
+export function Ecosystem() {
+  return (
+    <HomeSection id="ecosystem" eyebrow={t.eyebrow} title={t.title} lead={t.lead}>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 md:p-10">
+          <div aria-hidden="true" className="grid grid-cols-5 gap-y-6 rounded-xl border border-line bg-bg p-6 text-fg sm:grid-cols-10 [&_svg]:size-5">
+            {ICONS.map((Icon, i) => (
+              <Icon key={i} />
+            ))}
+          </div>
+          <h3 className="mt-4 text-h2 text-fg">{t.icons.title}</h3>
+          <p className="text-body text-fg-muted">{t.icons.text}</p>
+          <ArrowLink href={SITE.ecosystem.liteIcons} external className="mt-auto pt-6">
+            {t.icons.link}
+          </ArrowLink>
+        </div>
+        <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 md:p-10">
+          <div className="flex flex-col gap-2 rounded-xl border border-line bg-bg p-6">
+            <p className="flex flex-col gap-1">
+              <span className="text-display-section-mobile text-fg md:text-display-section-laptop">{t.logos.count}</span>
+              <span className="text-body text-fg-muted">{t.logos.countLabel}</span>
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {t.logos.tags.map((tag) => (
+                <li key={tag}>
+                  <Badge variant="outline" size="md" className="font-normal">
+                    {tag}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <h3 className="mt-4 text-h2 text-fg">{t.logos.title}</h3>
+          <p className="text-body text-fg-muted">{t.logos.text}</p>
+          {SITE.ecosystem.liteLogos ? (
+            <ArrowLink href={SITE.ecosystem.liteLogos} external className="mt-auto pt-6">
+              {t.logos.link}
+            </ArrowLink>
+          ) : (
+            <p className="mt-auto pt-6 text-body font-medium text-fg-muted">{t.logos.soon}</p>
+          )}
+        </div>
+      </div>
+    </HomeSection>
+  );
+}

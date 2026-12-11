@@ -30,11 +30,11 @@ describe("Button", () => {
   it("renders its child with the button style when asChild", () => {
     render(
       <Button asChild variant="secondary" size="lg">
-        <a href="/docs">Docs</a>
+        <a href="https://example.com/docs">Docs</a>
       </Button>,
     );
     const link = screen.getByRole("link", { name: "Docs" });
-    expect(link).toHaveAttribute("href", "/docs");
+    expect(link).toHaveAttribute("href", "https://example.com/docs");
     expect(link).not.toHaveAttribute("type");
     expect(link.className).toContain("border-line");
     expect(link.className).toContain("h-11");
