@@ -1,7 +1,17 @@
 import type { Page } from "@playwright/test";
 
 /** Every public route. Add new pages here so the page, layout and accessibility tests cover them. */
-export const ROUTES = ["/", "/get-started/overview"] as const;
+export const ROUTES = [
+  "/",
+  "/get-started/overview",
+  "/get-started/whats-new",
+  "/get-started/design",
+  "/get-started/develop",
+  "/language/principles",
+  "/language/personality",
+  "/language/visual-style",
+  "/language/brand-assets",
+] as const;
 
 /** Opens a page with Vercel's scripts stubbed (they only exist on Vercel) and waits for it to hydrate. */
 export async function openPage(page: Page, path: string) {

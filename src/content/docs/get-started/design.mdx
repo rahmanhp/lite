@@ -1,0 +1,52 @@
+## Pick a kit
+
+Each kit is free on Figma Community. Duplicate the one for your platform.
+
+| Kit                        | Components | Best for                          |
+| -------------------------- | ---------- | --------------------------------- |
+| Lite Web UI Kit            | 59         | Websites, web apps and dashboards |
+| Lite iOS and iPadOS UI Kit | 22         | iPhone and iPad apps              |
+| Lite macOS UI Kit          | 24         | Mac apps                          |
+| Lite Android UI Kit        | 23         | Android phones and tablets        |
+| Lite Windows UI Kit        | 24         | Windows apps                      |
+
+## Start a project
+
+<Steps>
+  <Step title="Duplicate the kit">Open the kit on Figma Community and choose Open in Figma. The copy lands in your drafts.</Step>
+  <Step title="Publish it as a library">Publish the copy so every file in your team can use its components and variables.</Step>
+  <Step title="Set the theme">Switch the Semantic collection between Light and Dark on any frame.</Step>
+  <Step title="Build with components">Use instances and change them with properties, not by detaching.</Step>
+</Steps>
+
+## Variables and styles
+
+| Collection | What it holds                | Use it for                |
+| ---------- | ---------------------------- | ------------------------- |
+| Primitives | The raw palette and scales   | Never on designs directly |
+| Semantic   | Color roles in Light and Dark | Every fill and stroke     |
+| Dimension  | Space, radius and size       | Padding, gaps and corners |
+| Platform   | Values per platform          | Native kits               |
+
+<Callout title="Use roles, not colors">
+  Pick color/primary or color/fg instead of a blue or gray. Roles switch with the theme; raw colors do not.
+</Callout>
+
+## Icons and logos
+
+Kits use local copies of Lite Icons. Add more icons and brand logos with the Lite plugins.
+
+<CardGrid cols={2}>
+  <DocCard icon="star" title="Lite Icons plugin" to="resources/figma-plugins" link="Get the plugin">
+    1,253 icons in Stroke, Solid and Twotone, ready to drop in.
+  </DocCard>
+  <DocCard icon="grid" title="Lite Logos plugin" to="resources/figma-plugins" link="Get the plugin">
+    Over 2,500 brand logos in each brand’s own colors.
+  </DocCard>
+</CardGrid>
+
+## Hand off
+
+- Keep components as instances so developers can read their properties.
+- Name layers after what they are, not how they look.
+- Mark spacing with Dimension variables, so it maps to tokens in code.

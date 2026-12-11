@@ -339,7 +339,7 @@ ones depend on (only `Components / Shared`). Stage 2 sets the Platform mode on e
 the Cover "Lite <Platform> Kit". Dry runs on 8 Dec 2026: iOS keeps 24 component frames, Web 56. The Kits page links
 are updated to the new files afterwards.
 
-## Site (wave 1 built 11 Dec 2026, on `dev` only)
+## Site (waves 1–2 built 11 Dec 2026, on `dev` only)
 
 The full site from the Figma Application frames is built in waves. Production keeps the coming-soon page until the
 full release: `isFullSite()` (`src/lib/docs-nav.ts`) is false when `VERCEL_ENV` is `production`, so there `/`
@@ -360,11 +360,20 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   `liteds:theme`, applied before paint by an inline script, `dark:` variant follows it), `Footer`. Docs pages get a
   breadcrumb, pager, On this page (from `##` headings) and Give feedback.
 - **Home:** `src/components/site/home/` from Figma Home (`231:13`), strings in `src/content/en.ts` (`home`).
-- **Waves left:** 2 Get started and Language, 3 Practices and Foundations, 4 Components, 5 Blocks and Tools,
+- **Docs blocks** for MDX (`src/components/docs/`): `CardGrid` / `DocCard` (`to` a docs page or `href` outside),
+  `Steps` / `Step`, `Callout` (Alert read as a note), `Preview` (inert stage with a label and optional caption),
+  `DoDont` / `Do` / `Dont`, `Swatches` / `Swatch`, `TypeSample`, `ElevationCard`; fenced code renders as Code Block
+  with the language as its header. A page can show a `badge` above its H1 (`nav.ts`).
+- **Wave 2 (done):** Get started (Overview, What's new, Design, Develop) and Language (Principles, Personality,
+  Visual style, Brand assets), copy as in Figma.
+- **Waves left:** 3 Practices and Foundations, 4 Components, 5 Blocks and Tools,
   6 Resources and legal.
 - **Notes for Rahman:** the GitHub repo is private, so the header GitHub link and Give feedback 404 for the public
   until it opens; motion values follow the tokens (100/150/250 ms) rather than the Figma Home card (100/200/300);
-  the Materials card copy says menus are solid (Figma card still says blur); card radii use tokens.
+  the Materials card copy says menus are solid (Figma card still says blur); card radii use tokens. Wave 2: What's
+  new describes the kits on Figma Community (9 Dec) and the 0.0.0 rename release (8 Dec) as done, although neither is
+  public yet; Personality "In the interface" is empty in Figma, so the code shows a success message there; links to
+  pages or sites that do not exist yet (Changelog, Figma Community, the plugins) stay hidden.
 
 ## Still to confirm with Rahman
 

@@ -1,0 +1,82 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { Callout } from "@/components/docs/callout";
+import { DocCard } from "@/components/docs/cards";
+import { DocCode } from "@/components/docs/code";
+import { Do, DoDont, Dont, Preview } from "@/components/docs/demo";
+import { Step, Steps } from "@/components/docs/steps";
+
+afterEach(cleanup);
+
+describe("docs blocks", () => {
+  it("numbers steps in an ordered list", () => {
+    render(
+      <Steps>
+        <Step title="Install">Add the packages.</Step>
+        <Step title="Build">Add components.</Step>
+      </Steps>,
+    );
+    const items = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(items).toHaveLength(2);
+    expect(items[1]).toHaveTextContent("2Build");
+  });
+
+  it("reads a callout as a note, not a live message", () => {
+    render(<Callout title="Use roles">Pick color/primary.</Callout>);
+    expect(screen.getByRole("note")).toHaveTextContent("Use roles");
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("names a code block after its language", () => {
+    render(
+      <DocCode>
+        <code className="language-bash">{"npm install\n"}</code>
+      </DocCode>,
+    );
+    expect(screen.getByText("Terminal")).toBeInTheDocument();
+    expect(screen.getByText("npm install")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy code" })).toBeInTheDocument();
+  });
+
+  it("hides preview stages from assistive tech and labels them", () => {
+    render(
+      <Preview label="Two buttons.">
+        <button type="button">Save</button>
+      </Preview>,
+    );
+    expect(screen.getByRole("figure", { name: "Two buttons." })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+  });
+
+  it("captions Do and Don't examples", () => {
+    render(
+      <DoDont>
+        <Do caption="One primary action.">x</Do>
+        <Dont caption="Every action primary.">y</Dont>
+      </DoDont>,
+    );
+    expect(screen.getByText("Do")).toBeInTheDocument();
+    expect(screen.getByText("Don't")).toBeInTheDocument();
+    expect(screen.getByText("Every action primary.")).toBeInTheDocument();
+  });
+
+  it("shows a card link only when its target exists", () => {
+    render(
+      <>
+        <DocCard icon="bell" title="Changelog" to="resources/changelog" link="Read the changelog">
+          Every change.
+        </DocCard>
+        <DocCard icon="star" title="Community" href={null} link="Follow">
+          Follow.
+        </DocCard>
+        <DocCard icon="code" title="Develop" to="get-started/develop" link="Start developing">
+          Build.
+        </DocCard>
+      </>,
+    );
+    expect(screen.queryByRole("link", { name: "Read the changelog" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Follow/ })).toBeNull();
+    expect(screen.getByRole("link", { name: "Start developing" })).toHaveAttribute("href", "/get-started/develop");
+  });
+});

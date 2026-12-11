@@ -46,7 +46,8 @@ export function CodeBlock({ code, title, copyLabel, copiedLabel, className, ...p
         </figcaption>
       )}
       {!title && copy}
-      <pre className={cn("overflow-x-auto p-4 font-mono text-code text-fg", !title && "pr-12")}>
+      {/* Focusable so keyboard users can scroll a long line sideways. */}
+      <pre tabIndex={0} className={cn("overflow-x-auto p-4 focus-visible:-outline-offset-2 font-mono text-code text-fg", !title && "pr-12")}>
         <code>{code}</code>
       </pre>
       <span role="status" className="sr-only">

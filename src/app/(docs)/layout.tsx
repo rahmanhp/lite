@@ -12,9 +12,12 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
     <>
       <SiteHeader variant="docs" />
       <div className="flex">
-        <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-68 shrink-0 overflow-y-auto overscroll-contain border-r border-line bg-material-bar px-5 pt-6 pb-8 backdrop-blur-bar wide:block">
-          <DocsSidebar groups={getNavTree()} />
-        </aside>
+        {/* The rail runs the page's full height (its line reaches the footer); the sidebar sticks inside it. */}
+        <div className="hidden w-68 shrink-0 border-r border-line wide:block">
+          <aside className="sticky top-16 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-material-bar px-5 pt-6 pb-8 backdrop-blur-bar">
+            <DocsSidebar groups={getNavTree()} />
+          </aside>
+        </div>
         <div className="min-w-0 flex-1">{children}</div>
       </div>
       <Footer />

@@ -14,7 +14,7 @@ for (const path of ROUTES) {
     const canonical = `https://litedesignsystem.vercel.app${path === "/" ? "" : path}`;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /design system/i);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /\S.{40,}/);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
     expect(errors).toEqual([]);
   });

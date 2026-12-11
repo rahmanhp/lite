@@ -11,6 +11,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import { Badge } from "@/components/ui/badge";
 import { PageNav } from "@/components/ui/page-nav";
 import { DOC_CONTENT } from "@/content/docs";
 import { en as copy } from "@/content/en";
@@ -110,6 +111,11 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
+          {entry.page.badge && (
+            <Badge variant="secondary" size="md" className="self-start">
+              {entry.page.badge}
+            </Badge>
+          )}
           <h1 className="text-display-mobile text-balance text-fg md:text-display">{entry.page.title ?? entry.page.label}</h1>
           {entry.page.description && <p className="text-body-lg text-pretty text-fg-muted">{entry.page.description}</p>}
         </header>

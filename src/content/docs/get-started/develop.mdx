@@ -1,0 +1,58 @@
+## Requirements
+
+- React 19 and TypeScript
+- Tailwind CSS v4
+- Node.js 22 or later
+
+## Install
+
+<Steps>
+  <Step title="Install the packages">Tokens and base styles for Light and Dark.</Step>
+  <Step title="Set up the project">Adds the Lite theme to your CSS and a components folder.</Step>
+  <Step title="Add components">Copies the component source into your project.</Step>
+</Steps>
+
+```bash
+npm install @liteds/tokens @liteds/css
+npx liteds init
+npx liteds add button dialog
+```
+
+## Use a component
+
+```tsx
+import { Button } from '@/components/ui/button'
+
+export function Save() {
+  return <Button variant="primary">Save changes</Button>
+}
+```
+
+<Preview label="A primary and a secondary button." caption="Result: a primary and a secondary button.">
+  <Button>Save changes</Button>
+  <Button variant="secondary">Cancel</Button>
+</Preview>
+
+## Theming and dark mode
+
+Every role is a CSS variable. Lite follows the system setting; change a role once and every component follows.
+
+```css
+:root {
+  --color-primary: var(--liteds-blue-600);
+  --color-bg: var(--liteds-white);
+}
+```
+
+## Packages
+
+| Package             | What it is                    | Status      |
+| ------------------- | ----------------------------- | ----------- |
+| @liteds/tokens      | Design tokens as JSON         | Coming soon |
+| @liteds/css         | CSS variables and base styles | Coming soon |
+| @liteds/react       | React components              | Coming soon |
+| @liteds/icons-react | Lite Icons for React          | Coming soon |
+
+<Callout tone="warning" title="Not published yet">
+  The packages arrive with the full release. Until then, use the Figma kits and follow What’s new.
+</Callout>

@@ -1,0 +1,46 @@
+## Color
+
+Most of the screen is neutral. Blue marks what you can act on; status colors only carry meaning.
+
+<Swatches>
+  <Swatch name="Background" role="bg" />
+  <Swatch name="Surface" role="surface" />
+  <Swatch name="Foreground" role="fg" />
+  <Swatch name="Primary" role="primary" />
+  <Swatch name="Primary subtle" role="primary-subtle" />
+  <Swatch name="Success" role="success" />
+  <Swatch name="Warning" role="warning" />
+  <Swatch name="Danger" role="danger" />
+</Swatches>
+
+## Type
+
+Manrope for everything, from 12px captions to 48px display. Tight headings, relaxed body.
+
+<TypeSample
+  display="Light and clear"
+  heading="Build calm interfaces"
+  body="Body text sits at 16px with a 24px line height for easy reading."
+  caption="Caption · 12px"
+/>
+
+## Shape
+
+Soft corners: 8px for controls, 12px for cards, 16px and up for large surfaces. Pills for badges and toggles.
+
+<Preview label="A button, an input, a badge and a switch, each with its corner radius.">
+  <Button variant="secondary">Button</Button>
+  <Input size="sm" placeholder="Input" aria-label="Input" className="w-60" />
+  <Badge size="md">Badge</Badge>
+  <Switch size="sm" defaultChecked aria-label="Switch" />
+</Preview>
+
+## Depth
+
+Lines first, shadows second. Elevation is for things that float: menus, dialogs and toasts.
+
+<div className="mt-5 grid gap-4 sm:grid-cols-3">
+  <ElevationCard level="sm" title="Elevation/sm">Cards on hover</ElevationCard>
+  <ElevationCard level="md" title="Elevation/md">Menus and popovers</ElevationCard>
+  <ElevationCard level="lg" title="Elevation/lg">Dialogs and toasts</ElevationCard>
+</div>

@@ -9,6 +9,8 @@ export type DocPage = {
   title?: string;
   description?: string;
   ready?: boolean;
+  /** A Badge above the H1, such as "Coming soon" for a page about something not released yet. */
+  badge?: string;
   /** Child pages (for example Components / Web / Button), shown as a nested group in the sidebar. */
   pages?: DocPage[];
 };
@@ -28,19 +30,59 @@ export const DOCS: DocSection[] = [
           "Lite is a free, open design system: tokens, accessible React components, ready-made blocks, web tools and Figma kits that match the code one to one.",
         ready: true,
       },
-      { slug: "whats-new", label: "What's new" },
-      { slug: "design", label: "Design" },
-      { slug: "develop", label: "Develop" },
+      {
+        slug: "whats-new",
+        label: "What's new",
+        description: "Releases, new kits and updates to Lite, newest first.",
+        ready: true,
+      },
+      {
+        slug: "design",
+        label: "Design",
+        title: "Design with Lite",
+        description:
+          "Start from a Lite kit in Figma. Variables, text styles and components are ready, and they share names with the code.",
+        ready: true,
+      },
+      {
+        slug: "develop",
+        label: "Develop",
+        title: "Develop with Lite",
+        description: "Add Lite to a React project. Tokens come as CSS variables, and components are yours to copy and change.",
+        badge: "Coming soon",
+        ready: true,
+      },
     ],
   },
   {
     slug: "language",
     label: "Language",
     pages: [
-      { slug: "principles", label: "Principles" },
-      { slug: "personality", label: "Personality" },
-      { slug: "visual-style", label: "Visual style" },
-      { slug: "brand-assets", label: "Brand assets" },
+      {
+        slug: "principles",
+        label: "Principles",
+        title: "Design principles",
+        description: "Four ideas guide every token, component and page in Lite. Use them to make calls the docs do not cover.",
+        ready: true,
+      },
+      {
+        slug: "personality",
+        label: "Personality",
+        description: "Lite is calm, helpful and honest. It feels like a good tool: quiet until you need it, then clear about what it does.",
+        ready: true,
+      },
+      {
+        slug: "visual-style",
+        label: "Visual style",
+        description: "Neutral surfaces, one blue accent, Manrope type and soft corners. A small palette of choices that stays consistent across every screen.",
+        ready: true,
+      },
+      {
+        slug: "brand-assets",
+        label: "Brand assets",
+        description: "The Lite logo, name and colors. Use them to point to Lite, not to make your product look like part of it.",
+        ready: true,
+      },
     ],
   },
   {

@@ -67,6 +67,14 @@ export const en = {
     onThisPage: "On this page",
     feedback: "Give feedback",
     pager: { label: "Pages", prev: "Previous", next: "Next" },
+    do: "Do",
+    dont: "Don't",
+    code: {
+      copy: "Copy code",
+      copied: "Copied",
+      /** Header of a fenced code block, by its language. */
+      languages: { bash: "Terminal", tsx: "TSX", css: "CSS" },
+    },
   },
   home: {
     meta: {

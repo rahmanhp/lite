@@ -1,0 +1,48 @@
+## Light
+
+Carry only what the task needs.
+
+- Start with fewer components and fewer variants.
+- Remove a border, a color or a line before adding one.
+- Let white space group content instead of boxes.
+
+## Clear
+
+People should know what to do in a second.
+
+- One primary action per view.
+- Readable type: 16px body, 1.5 line height.
+- Plain words that say what happens.
+
+<DoDont>
+  <Do caption="Show one primary action and keep the rest quiet.">
+    <Button>Save changes</Button>
+    <Button variant="ghost">Cancel</Button>
+  </Do>
+  <Dont caption="Make every action primary. Nothing stands out.">
+    <Button>Save</Button>
+    <Button>Publish</Button>
+    <Button>Share</Button>
+  </Dont>
+</DoDont>
+
+## Accessible
+
+Built for everyone from the first pixel.
+
+- Text and controls meet WCAG 2.1 AA contrast.
+- Everything works with a keyboard and shows focus.
+- Color is never the only signal.
+
+## One source
+
+Design and code speak the same language.
+
+<CardGrid cols={2}>
+  <DocCard icon="grid" title="Same names">
+    `color/primary` in Figma is `--color-primary` in code.
+  </DocCard>
+  <DocCard icon="code" title="Same values">
+    Tokens are generated from the Figma variables.
+  </DocCard>
+</CardGrid>

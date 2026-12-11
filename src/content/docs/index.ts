@@ -6,4 +6,11 @@ import type { MDXContent } from "mdx/types";
  */
 export const DOC_CONTENT: Record<string, () => Promise<{ default: MDXContent }>> = {
   "get-started/overview": () => import("./get-started/overview.mdx"),
+  "get-started/whats-new": () => import("./get-started/whats-new.mdx"),
+  "get-started/design": () => import("./get-started/design.mdx"),
+  "get-started/develop": () => import("./get-started/develop.mdx"),
+  "language/principles": () => import("./language/principles.mdx"),
+  "language/personality": () => import("./language/personality.mdx"),
+  "language/visual-style": () => import("./language/visual-style.mdx"),
+  "language/brand-assets": () => import("./language/brand-assets.mdx"),
 };
