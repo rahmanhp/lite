@@ -54,7 +54,7 @@ export const en = {
     keys: { mac: "⌘", ctrl: "Ctrl" },
     figmaKit: "Figma kit",
     version: "Version",
-    lastUpdated: (date: string) => `Last updated ${date}`,
+    lastUpdated: (date: string, ago?: string | null) => (ago ? `Last updated ${date} · ${ago}` : `Last updated ${date}`),
     footer: {
       tagline: "A free design system for every screen: tokens, components, blocks and tools that match in Figma and in code.",
       columns: { docs: "Docs", resources: "Resources", ecosystem: "Lite ecosystem", legal: "Legal" },

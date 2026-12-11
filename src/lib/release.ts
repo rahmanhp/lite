@@ -16,3 +16,4 @@ export function getCurrentRelease() {
   const entry = parseReleases(changelog).find((release) => release.version === packageJson.version);
   return { version: packageJson.version, isoDate: entry?.isoDate ?? null };
 }
+

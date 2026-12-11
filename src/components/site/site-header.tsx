@@ -35,7 +35,7 @@ export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
           <NextLink href="/" className="inline-flex rounded-sm">
             <SiteLogo />
           </NextLink>
-          <VersionBadge version={release.version} updated={formatDate(release.isoDate)} />
+          <VersionBadge version={release.version} updated={formatDate(release.isoDate)} isoDate={release.isoDate} />
         </div>
 
         {variant === "home" && (
