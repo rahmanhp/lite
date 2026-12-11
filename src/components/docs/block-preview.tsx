@@ -40,7 +40,7 @@ export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
             <CopyButton text={code} label={t.copyBlock(title)} copiedLabel={t.copied} />
           </div>
         </header>
-        <TabsContent value="preview" className="mt-0">
+        <TabsContent value="preview" className="pt-0">
           <div
             role="group"
             aria-label={t.canvas(title)}
@@ -55,7 +55,7 @@ export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
             </div>
           </div>
         </TabsContent>
-        <TabsContent value="code" className="mt-0">
+        <TabsContent value="code" className="pt-0">
           <CodeBlock code={code} title={t.file(id)} copyLabel={t.copy} copiedLabel={t.copied} copyButton={false} className="rounded-none border-0 [&_pre]:max-h-120">
             {await highlight(code, "tsx")}
           </CodeBlock>

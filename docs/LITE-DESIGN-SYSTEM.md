@@ -413,7 +413,7 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   `liteds:tools:<tool>` (`useToolState`, no server). Copy that described features the tools do not have was made
   true on the site: Palette step 2 is "Check the scale" (no curve sliders), Token converter aliases become
   `var(--blue-600)` (no `liteds` prefix added), Theme editor edits five roles (no radius or font) and has no link to
-  Figma plugins until that page is ready. The Figma frames still show the old copy.
+  Figma plugins until that page is ready. Figma now shows the same copy (review fixes, 11 Dec 2026).
 - **Wave 7, Resources (done, 11 Dec 2026):** Figma kits, Figma plugins, Lite Icons, Lite Logos, Changelog, License,
   Terms and Privacy (Figma `Application / Resources / …`). `src/components/docs/resources.tsx` holds the kit cards
   (inert previews from tokens), the Lite Logos stats and the release notes, read from `CHANGELOG.md` at build time
@@ -422,7 +422,13 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   1.0.0 sample, no registry "Update in one step" callout); License has no shadcn CLI row and Terms no registry; Figma
   kit, plugin and Lite Logos links stay hidden ("Coming soon to Figma Community", "In review", "Planned", "Coming
   soon") until they are live (`SITE` in `src/lib/site.ts`); Lite Icons links to its site and the npm package
-  `lite-icons-react` (moves to `@liteds/icons-react`). The Figma frames still show the old copy.
+  `lite-icons-react` (moves to `@liteds/icons-react`). Figma now shows the same copy (review fixes, 11 Dec 2026).
+- **Review fixes (11 Dec 2026):** Tools / Overview (Figma Light and Dark, and the site) lists all tools without the
+  Palette generator demo; tool frames lost their "Coming soon" badges. Site: the pager follows Figma `Pager` (arrow on
+  the outer edge, Previous right-aligned, one card keeps half width); the docs sidebar is as tall as its list, so it
+  stays put until the footer reaches it; theme changes (button or system) swap colors with transitions off; copy from
+  the Palette export menu and the theme download show a success toast; DocCard status badges sit on the icon row as in
+  Figma; the block frame has no gap above the canvas; the Theme editor export cards use two columns.
 - **Stage 1 audit (11 Dec 2026):** `color/inverse` is now the opposite of `bg` (neutral-950 Light, neutral-50 Dark) in
   Figma and `tokens/`; `ease/standard` and `radius/2xl` moved to Trash as "(old)"; the Home motion card uses
   100/150/250 ms; the Lite ecosystem cards have equal visual blocks (Figma and code); the version chip shows in both

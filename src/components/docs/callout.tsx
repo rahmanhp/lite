@@ -6,7 +6,7 @@ export function Callout({ tone = "info", title, children }: { tone?: "info" | "s
   return (
     <Alert tone={tone} role="note" className="mt-5 rounded-lg px-5 py-4">
       <AlertTitle>{title}</AlertTitle>
-      <AlertDescription className="[&>p]:mt-0 [&>p]:text-small">{children}</AlertDescription>
+      <AlertDescription className="mt-0.5 [&>p]:mt-0 [&>p]:text-small">{children}</AlertDescription>
     </Alert>
   );
 }

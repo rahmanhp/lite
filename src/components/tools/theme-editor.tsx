@@ -13,6 +13,7 @@ import { tools } from "@/content/tools";
 import { contrast, formatRatio, level, parseHex, semanticColors, shift, toHex, type Mode } from "@/lib/tools/color";
 import { ToolFrame } from "./tool-frame";
 import { useToolState } from "./use-tool-state";
+import { useToolToast } from "./use-tool-toast";
 
 const t = tools.theme;
 const ROLES = ["primary", "bg", "surface", "fg", "line"] as const;
@@ -45,6 +46,7 @@ const cssVars = (colors: Record<string, string>) => Object.fromEntries(Object.en
 /** Figma `Tool / Theme editor`: change Lite roles per mode, preview real components, export CSS or a Figma variables file. */
 export function ThemeEditor() {
   const [state, setState] = useToolState("theme-editor", DEFAULTS);
+  const { notify, toast } = useToolToast();
   const mode: Mode = state.dark ? "dark" : "light";
   const colors = themeColors(mode, state.edits);
   const ratio = (a: string, b: string) => {
@@ -77,6 +79,7 @@ export function ThemeEditor() {
     const a = Object.assign(document.createElement("a"), { href: url, download: "liteds-theme.json" });
     a.click();
     URL.revokeObjectURL(url);
+    notify(tools.toast.downloaded, "liteds-theme.json");
   };
 
   return (
@@ -147,6 +150,7 @@ export function ThemeEditor() {
           </ul>
         </div>
       </div>
+      {toast}
     </ToolFrame>
   );
 }

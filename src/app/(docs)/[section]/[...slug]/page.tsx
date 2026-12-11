@@ -52,16 +52,18 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 /** Figma docs Pager: a 76px `line` card per direction with a caption and the page name in `link`. */
 function PagerLink({ entry, direction }: { entry: DocEntry; direction: "prev" | "next" }) {
-  const Icon = direction === "prev" ? ArrowLeftIcon : ArrowRightIcon;
+  const prev = direction === "prev";
+  const Icon = prev ? ArrowLeftIcon : ArrowRightIcon;
+  // Figma `Pager`: the arrow sits on the outer edge and the text on the inner one (Previous reads right-aligned).
   return (
     <NextLink
       href={entry.href}
       rel={direction}
-      className={`group flex flex-1 items-center gap-3 rounded-lg border border-line px-5 py-4 transition-colors hover:border-line-strong hover:bg-surface ${direction === "next" ? "flex-row-reverse text-right" : ""}`}
+      className={`group flex items-center justify-between gap-3 rounded-lg border border-line px-5 py-4 transition-colors hover:border-line-strong hover:bg-surface ${prev ? "" : "flex-row-reverse sm:col-start-2"}`}
     >
       <Icon aria-hidden="true" className="size-5 shrink-0 text-fg-subtle transition-colors group-hover:text-fg-muted" />
-      <span className="flex flex-1 flex-col gap-0.5">
-        <span className="text-caption text-fg-muted">{direction === "prev" ? copy.docs.pager.prev : copy.docs.pager.next}</span>
+      <span className={`flex flex-col gap-0.5 ${prev ? "items-end text-right" : "items-start text-left"}`}>
+        <span className="text-caption text-fg-muted">{prev ? copy.docs.pager.prev : copy.docs.pager.next}</span>
         <span className="text-body font-medium text-link">{entry.page.label}</span>
       </span>
     </NextLink>
@@ -126,7 +128,7 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
         </div>
 
         {(prev || next) && (
-          <nav aria-label={copy.docs.pager.label} className="mt-12 flex flex-col gap-4 sm:flex-row">
+          <nav aria-label={copy.docs.pager.label} className="mt-12 grid gap-4 sm:grid-cols-2">
             {prev && <PagerLink entry={prev} direction="prev" />}
             {next && <PagerLink entry={next} direction="next" />}
           </nav>

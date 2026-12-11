@@ -63,7 +63,7 @@ describe("DocsSidebar", () => {
 
 describe("ThemeToggle", () => {
   it("switches the theme and remembers it", async () => {
-    window.matchMedia = vi.fn().mockReturnValue({ matches: false }) as unknown as typeof window.matchMedia;
+    window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }) as unknown as typeof window.matchMedia;
     const user = userEvent.setup();
     render(<ThemeToggle />);
     await user.click(screen.getByRole("button"));

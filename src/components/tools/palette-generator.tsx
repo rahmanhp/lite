@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -13,6 +12,7 @@ import { contrast, formatRatio, generateScale, level, parseHex, type Level, type
 import { ColorField } from "./color-field";
 import { ToolFrame } from "./tool-frame";
 import { useToolState } from "./use-tool-state";
+import { useToolToast } from "./use-tool-toast";
 
 const t = tools.palette;
 const WHITE = { r: 1, g: 1, b: 1 };
@@ -24,7 +24,7 @@ type Format = keyof typeof t.formats;
 /** Figma `Tool / Palette generator`: a base color becomes step 600 of an even OKLCH scale, with contrast checks. */
 export function PaletteGenerator() {
   const [state, setState] = useToolState("palette", DEFAULTS);
-  const [copied, setCopied] = useState<Format | null>(null);
+  const { notify, toast } = useToolToast();
   const base = parseHex(state.base);
   const nameOk = /^[a-z][a-z0-9-]*$/i.test(state.name);
   const name = nameOk ? state.name.toLowerCase() : DEFAULTS.name;
@@ -45,8 +45,7 @@ export function PaletteGenerator() {
         ? JSON.stringify({ color: { [name]: Object.fromEntries(scale.map((s) => [s.step, { $type: "color", $value: s.hex }])) } }, null, 2)
         : `${format === "css" ? ":root" : "@theme"} {\n${scale.map((s) => `  --${format === "css" ? "" : "color-"}${name}-${s.step}: ${s.hex};`).join("\n")}\n}`;
     await navigator.clipboard?.writeText(text);
-    setCopied(format);
-    setTimeout(() => setCopied(null), 2000);
+    notify(tools.toast.copied, t.formats[format]);
   };
 
   return (
@@ -90,9 +89,7 @@ export function PaletteGenerator() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <span role="status" className="sr-only">
-            {copied ? tools.copied : ""}
-          </span>
+          {toast}
         </div>
         <div className="flex min-w-0 flex-col gap-3">
           <ol aria-label={t.scale(name)} className="grid" style={{ gridTemplateColumns: `repeat(${scale.length}, minmax(0, 1fr))` }}>

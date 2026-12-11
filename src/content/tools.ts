@@ -1,6 +1,7 @@
 /** Copy of the tools (`src/components/tools/`), from the Figma Application pages `Tools / …`. */
 export const tools = {
   copied: "Copied",
+  toast: { region: "Notifications", copied: "Copied to clipboard", downloaded: "Downloaded" },
 
   palette: {
     title: "Palette generator",

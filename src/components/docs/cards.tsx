@@ -80,7 +80,7 @@ export function DocCard({
   /** A site-wide link from `SITE` (`src/lib/site.ts`), so outside URLs live in one place; `null` there hides the link. */
   site?: SiteLink;
   link?: string;
-  /** A status badge beside the title, such as "In review" (default tone) or "Planned" (`badgeTone="secondary"`). */
+  /** A status badge on the icon row, such as "In review" (default tone) or "Planned" (`badgeTone="secondary"`). */
   badge?: string;
   badgeTone?: "default" | "secondary";
   children: ReactNode;
@@ -91,13 +91,14 @@ export function DocCard({
   const linkClass = "mt-auto inline-flex items-center gap-1.5 self-start rounded-sm pt-4 text-small font-medium text-link hover:underline";
   return (
     <div className="flex flex-col gap-2.5 rounded-xl border border-line bg-surface p-6">
-      <span className="mb-2.5 flex size-10 items-center justify-center rounded-lg border border-line bg-bg text-link">
-        <Icon aria-hidden="true" className="size-4.5" />
-      </span>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-body font-semibold text-fg">{title}</h3>
+      {/* Figma plugin cards: the status badge sits on the icon's row, at the right. */}
+      <div className="mb-2.5 flex items-center justify-between gap-2">
+        <span className="flex size-10 items-center justify-center rounded-lg border border-line bg-bg text-link">
+          <Icon aria-hidden="true" className="size-4.5" />
+        </span>
         {badge && <Badge variant={badgeTone}>{badge}</Badge>}
       </div>
+      <h3 className="text-body font-semibold text-fg">{title}</h3>
       <div className="text-small text-fg-muted [&_code]:text-caption [&>p]:mt-0 [&>p]:text-small">{children}</div>
       {link && internal && (
         <NextLink href={internal} className={linkClass}>

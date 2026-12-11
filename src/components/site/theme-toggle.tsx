@@ -1,10 +1,11 @@
 "use client";
 
 import { MoonIcon, SunIcon } from "lite-icons-react";
+import { useEffect } from "react";
 import { iconButtonVariants } from "@/components/ui/icon-button";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
-import { THEME_KEY } from "@/lib/theme";
+import { THEME_KEY, withoutTransitions } from "@/lib/theme";
 
 function currentTheme() {
   const saved = document.documentElement.dataset.theme;
@@ -17,9 +18,19 @@ function currentTheme() {
  * variant), so the server render is right for both themes and nothing flashes on hydration.
  */
 export function ThemeToggle({ className }: { className?: string }) {
+  // Following the system: when it switches, the swap is instant too.
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => withoutTransitions(() => {});
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
   const toggle = () => {
     const next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    withoutTransitions(() => {
+      document.documentElement.dataset.theme = next;
+    });
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {
