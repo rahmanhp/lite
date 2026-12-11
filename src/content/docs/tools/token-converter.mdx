@@ -1,0 +1,14 @@
+<TokenConverter />
+
+## Formats
+
+| From                   | To                     |
+| ---------------------- | ---------------------- |
+| W3C design tokens      | CSS variables          |
+| Figma variables export | Tailwind CSS v4 @theme |
+| Style Dictionary       | Flat JSON              |
+|                        | TypeScript constants   |
+
+## Aliases
+
+References like `{blue.600}` stay as `var(--blue-600)` in CSS and Tailwind, so themes keep working after conversion. Flat JSON and TypeScript get the resolved value.

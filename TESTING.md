@@ -20,6 +20,7 @@ CI runs lint, typecheck, unit tests, build and end-to-end tests on every push an
 | Sitemap `lastModified` = release date (only `/` on production, ready docs pages elsewhere), robots blocks previews | `src/app/__tests__/sitemap.test.ts` |
 | Docs nav: registry, `ready` flags and MDX files agree; links, labels, pager, headings; production gate | `src/lib/__tests__/docs-nav.test.ts` |
 | Blocks (jsdom): every block in the registry has its file and frame header, renders, and the adaptive block shows its detail view with a link back | `src/components/blocks/__tests__/blocks.test.tsx` |
+| Tools logic: hex, WCAG contrast and levels, OKLCH scale (base = 600, darker each step), nearest passing Lite color, semantic colors per mode, type scale on the 4px grid, token conversion (aliases, formats, Style Dictionary, bad input) | `src/lib/tools/__tests__/tools.test.ts` |
 | Docs blocks (jsdom): Steps numbering, Callout as a note, code block header, labeled live preview stages, Do and Don't, card links only to pages that exist, foundation samples (no nested paragraphs, icon grid labeled, material stage decorative) | `src/components/docs/__tests__/docs.test.tsx` |
 | Site shell (jsdom): coming-soon page, docs sidebar filter and `/`, theme toggle | `src/components/site/__tests__/site.test.tsx` |
 | Build-time code highlighting: Lite token variables, text kept, supported languages | `src/lib/__tests__/highlight.test.tsx` |
@@ -43,6 +44,7 @@ locale `en-US`.
 | `layout.spec.ts` | No horizontal scroll at 1440, 1024, 768 and 375px on every route |
 | `a11y.spec.ts` | axe WCAG 2.1 A/AA on every route and the 404 page; open search, Nav Drawer and Dark theme at 768px |
 | `blocks.spec.ts` | Block frame: preview, Code tab with the block's own self-contained file, copy button in the header; the adaptive block shows list only at 375 and list with detail at 768 |
+| `tools.spec.ts` | Palette generator (error, base as 600, kept after reload, export menu), Contrast checker (ratio, fix a failing pair, swap), Type scale (base and ratio), Token converter (formats, bad JSON), Theme editor (new primary in the preview, Dark preview) |
 | `preview.spec.ts` | `/preview`: every component section, `noindex`; Toggle, Field error, Checkbox, Switch, Accordion, Toast, Dialog focus and Escape, Alert Dialog, menu and Command filtering; Select, Combobox, Slider, Date Picker, Tabs, Navigation Menu and Data Table sort and selection; Page Nav open, Escape and scroll-spy; Nav Drawer open and close on a link; axe in Light and Dark on the page and on open Dialog, Alert Dialog, menu, Date Picker and Nav Drawer |
 
 `a11y.spec.ts` keeps a `KNOWN_ISSUES` list of violations waiting for a design decision (only with Rahman's OK).

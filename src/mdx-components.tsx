@@ -28,6 +28,11 @@ import { Step, Steps } from "@/components/docs/steps";
 import { MenuDemo, ToastDemo } from "@/components/docs/live";
 import { ElevationCard, Swatch, Swatches, TypeSample } from "@/components/docs/tokens";
 import { SiteLogo } from "@/components/site-logo";
+import { ContrastChecker } from "@/components/tools/contrast-checker";
+import { PaletteGenerator } from "@/components/tools/palette-generator";
+import { ThemeEditor } from "@/components/tools/theme-editor";
+import { TokenConverter } from "@/components/tools/token-converter";
+import { TypeScaleTool } from "@/components/tools/type-scale";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -121,6 +126,12 @@ const components: MDXComponents = {
   ComponentGroup,
   ComponentTile,
   BlockPreview,
+  // Tools (src/components/tools)
+  PaletteGenerator,
+  ContrastChecker,
+  TypeScaleTool,
+  TokenConverter,
+  ThemeEditor,
   Callout,
   Steps,
   Step,

@@ -404,6 +404,16 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   Preview and Code tabs and a copy button (as in Figma), the block's own file colored at build time. Blocks size with container queries (`@container`, `@sm`/`@md`/`@lg` = the breakpoint
   tokens), so they work in a page, a panel or a dialog; the Adaptive list-detail shows Compact (375), Medium (768,
   collapsed sidebar) and Expanded (1280, full sidebar) in fixed-width canvases that scroll sideways.
+- **Wave 6, Tools (done, 11 Dec 2026):** Tools: Overview, Palette generator, Contrast checker, Type scale, Token
+  converter and Theme editor, all working in the browser (Figma `Application / Tools / …`, without the "Coming soon"
+  badges). Components in `src/components/tools/`, logic with unit tests in `src/lib/tools/` (`color.ts`: WCAG
+  contrast, OKLCH scales with the base as step 600, the nearest Lite color that passes, Lite semantic colors per mode
+  read from `tokens/`; `type-scale.ts`; `tokens.ts`: W3C, Figma export and Style Dictionary in, CSS, Tailwind v4
+  `@theme`, flat JSON or TypeScript out, aliases kept as `var(--…)` in CSS). Settings stay in local storage under
+  `liteds:tools:<tool>` (`useToolState`, no server). Copy that described features the tools do not have was made
+  true on the site: Palette step 2 is "Check the scale" (no curve sliders), Token converter aliases become
+  `var(--blue-600)` (no `liteds` prefix added), Theme editor edits five roles (no radius or font) and has no link to
+  Figma plugins until that page is ready. The Figma frames still show the old copy.
 - **Stage 1 audit (11 Dec 2026):** `color/inverse` is now the opposite of `bg` (neutral-950 Light, neutral-50 Dark) in
   Figma and `tokens/`; `ease/standard` and `radius/2xl` moved to Trash as "(old)"; the Home motion card uses
   100/150/250 ms; the Lite ecosystem cards have equal visual blocks (Figma and code); the version chip shows in both

@@ -40,6 +40,12 @@ export const ROUTES = [
   "/blocks/marketing",
   "/blocks/app-patterns",
   "/blocks/adaptive",
+  "/tools/overview",
+  "/tools/palette-generator",
+  "/tools/contrast-checker",
+  "/tools/type-scale",
+  "/tools/token-converter",
+  "/tools/theme-editor",
 ] as const;
 
 /** Opens a page with Vercel's scripts stubbed (they only exist on Vercel) and waits for it to hydrate. */

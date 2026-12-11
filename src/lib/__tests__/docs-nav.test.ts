@@ -25,9 +25,10 @@ describe("docs registry", () => {
     expect(docHref("get-started/overview")).toBe("/get-started/overview");
     expect(docHref("foundations/color")).toBe("/foundations/color");
     expect(docHref("blocks/dashboard")).toBe("/blocks/dashboard");
-    expect(docHref("tools/type-scale")).toBeNull();
+    expect(docHref("resources/changelog")).toBeNull();
     expect(sectionHref("get-started")).toBe("/get-started/overview");
-    expect(sectionHref("tools")).toBeNull();
+    expect(sectionHref("tools")).toBe("/tools/overview");
+    expect(sectionHref("resources")).toBeNull();
     expect(getNavTree().every((group) => group.href && group.items.length > 0)).toBe(true);
   });
 

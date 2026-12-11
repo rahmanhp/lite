@@ -42,4 +42,10 @@ export const DOC_CONTENT: Record<string, () => Promise<{ default: MDXContent }>>
   "blocks/marketing": () => import("./blocks/marketing.mdx"),
   "blocks/app-patterns": () => import("./blocks/app-patterns.mdx"),
   "blocks/adaptive": () => import("./blocks/adaptive.mdx"),
+  "tools/overview": () => import("./tools/overview.mdx"),
+  "tools/palette-generator": () => import("./tools/palette-generator.mdx"),
+  "tools/contrast-checker": () => import("./tools/contrast-checker.mdx"),
+  "tools/type-scale": () => import("./tools/type-scale.mdx"),
+  "tools/token-converter": () => import("./tools/token-converter.mdx"),
+  "tools/theme-editor": () => import("./tools/theme-editor.mdx"),
 };
