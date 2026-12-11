@@ -19,6 +19,10 @@ export const SITE = {
     liteIcons: "https://liteicons.vercel.app",
     liteLogos: null as string | null,
   },
+  /** Packages on npm that the docs link to. Lite Icons moves to `@liteds/icons-react` with the 0.0.0 release. */
+  packages: {
+    iconsReact: "https://www.npmjs.com/package/lite-icons-react",
+  },
   /**
    * Google Search Console verification token (the `content` value of its meta tag). `null` until Rahman sends it;
    * the `GOOGLE_SITE_VERIFICATION` environment variable overrides it.

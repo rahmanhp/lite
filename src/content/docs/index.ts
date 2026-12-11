@@ -48,4 +48,12 @@ export const DOC_CONTENT: Record<string, () => Promise<{ default: MDXContent }>>
   "tools/type-scale": () => import("./tools/type-scale.mdx"),
   "tools/token-converter": () => import("./tools/token-converter.mdx"),
   "tools/theme-editor": () => import("./tools/theme-editor.mdx"),
+  "resources/figma-kits": () => import("./resources/figma-kits.mdx"),
+  "resources/figma-plugins": () => import("./resources/figma-plugins.mdx"),
+  "resources/lite-icons": () => import("./resources/lite-icons.mdx"),
+  "resources/lite-logos": () => import("./resources/lite-logos.mdx"),
+  "resources/changelog": () => import("./resources/changelog.mdx"),
+  "resources/license": () => import("./resources/license.mdx"),
+  "resources/terms": () => import("./resources/terms.mdx"),
+  "resources/privacy": () => import("./resources/privacy.mdx"),
 };

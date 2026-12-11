@@ -18,9 +18,11 @@ import {
 } from "lite-icons-react";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { Badge } from "@/components/ui/badge";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import { docHref } from "@/lib/docs-nav";
+import { SITE } from "@/lib/site";
 
 const ICONS = {
   palette: ColorPaletteIcon,
@@ -40,6 +42,14 @@ const ICONS = {
   warning: WarningIcon,
 } as const;
 
+const SITE_LINKS = {
+  liteIcons: SITE.ecosystem.liteIcons,
+  liteLogos: SITE.ecosystem.liteLogos,
+  figmaCommunity: SITE.figmaCommunity,
+  iconsNpm: SITE.packages.iconsReact,
+} as const;
+type SiteLink = keyof typeof SITE_LINKS;
+
 /** Cards in a responsive grid: one column on phones, two from 640px, `cols` (2 or 3) from 1024px in the content column. */
 export function CardGrid({ cols = 3, children }: { cols?: 2 | 3; children: ReactNode }) {
   return <div className={cn("mt-5 grid gap-4 sm:grid-cols-2", cols === 3 && "lg:grid-cols-3")}>{children}</div>;
@@ -55,7 +65,10 @@ export function DocCard({
   title,
   to,
   href,
+  site,
   link,
+  badge,
+  badgeTone = "default",
   children,
 }: {
   icon: keyof typeof ICONS;
@@ -64,18 +77,27 @@ export function DocCard({
   to?: string;
   /** Outside URL; opens in a new tab. */
   href?: string | null;
+  /** A site-wide link from `SITE` (`src/lib/site.ts`), so outside URLs live in one place; `null` there hides the link. */
+  site?: SiteLink;
   link?: string;
+  /** A status badge beside the title, such as "In review" (default tone) or "Planned" (`badgeTone="secondary"`). */
+  badge?: string;
+  badgeTone?: "default" | "secondary";
   children: ReactNode;
 }) {
   const Icon = ICONS[icon];
   const internal = to ? docHref(to) : null;
+  const outside = href ?? (site ? SITE_LINKS[site] : null);
   const linkClass = "mt-auto inline-flex items-center gap-1.5 self-start rounded-sm pt-4 text-small font-medium text-link hover:underline";
   return (
     <div className="flex flex-col gap-2.5 rounded-xl border border-line bg-surface p-6">
       <span className="mb-2.5 flex size-10 items-center justify-center rounded-lg border border-line bg-bg text-link">
         <Icon aria-hidden="true" className="size-4.5" />
       </span>
-      <h3 className="text-body font-semibold text-fg">{title}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-body font-semibold text-fg">{title}</h3>
+        {badge && <Badge variant={badgeTone}>{badge}</Badge>}
+      </div>
       <div className="text-small text-fg-muted [&_code]:text-caption [&>p]:mt-0 [&>p]:text-small">{children}</div>
       {link && internal && (
         <NextLink href={internal} className={linkClass}>
@@ -83,8 +105,8 @@ export function DocCard({
           <ArrowRightIcon aria-hidden="true" className="size-4" />
         </NextLink>
       )}
-      {link && !internal && href && (
-        <a href={href} target="_blank" rel="noopener" className={linkClass}>
+      {link && !internal && outside && (
+        <a href={outside} target="_blank" rel="noopener" className={linkClass}>
           {link}
           <ArrowRightIcon aria-hidden="true" className="size-4" />
           <span className="sr-only"> {copy.footer.newTab}</span>

@@ -46,6 +46,14 @@ export const ROUTES = [
   "/tools/type-scale",
   "/tools/token-converter",
   "/tools/theme-editor",
+  "/resources/figma-kits",
+  "/resources/figma-plugins",
+  "/resources/lite-icons",
+  "/resources/lite-logos",
+  "/resources/changelog",
+  "/resources/license",
+  "/resources/terms",
+  "/resources/privacy",
 ] as const;
 
 /** Opens a page with Vercel's scripts stubbed (they only exist on Vercel) and waits for it to hydrate. */

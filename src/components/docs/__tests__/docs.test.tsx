@@ -63,7 +63,7 @@ describe("docs blocks", () => {
   it("shows a card link only when its target exists", () => {
     render(
       <>
-        <DocCard icon="bell" title="Changelog" to="resources/changelog" link="Read the changelog">
+        <DocCard icon="bell" title="Changelog" to="resources/not-a-page" link="Read the changelog">
           Every change.
         </DocCard>
         <DocCard icon="star" title="Community" href={null} link="Follow">

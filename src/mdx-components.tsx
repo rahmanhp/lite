@@ -4,6 +4,7 @@ import NextLink from "next/link";
 import type { ComponentProps } from "react";
 import { BlockPreview } from "@/components/docs/block-preview";
 import { Callout } from "@/components/docs/callout";
+import { FigmaKits, LogoStats, ReleaseNotes } from "@/components/docs/resources";
 import { CardGrid, DocCard } from "@/components/docs/cards";
 import { ComponentGroup, ComponentTile } from "@/components/docs/catalog";
 import { DocCode } from "@/components/docs/code";
@@ -126,6 +127,9 @@ const components: MDXComponents = {
   ComponentGroup,
   ComponentTile,
   BlockPreview,
+  FigmaKits,
+  LogoStats,
+  ReleaseNotes,
   // Tools (src/components/tools)
   PaletteGenerator,
   ContrastChecker,

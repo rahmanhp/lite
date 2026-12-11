@@ -45,6 +45,7 @@ locale `en-US`.
 | `a11y.spec.ts` | axe WCAG 2.1 A/AA on every route and the 404 page; open search, Nav Drawer and Dark theme at 768px |
 | `blocks.spec.ts` | Block frame: preview, Code tab with the block's own self-contained file, copy button in the header; the adaptive block shows list only at 375 and list with detail at 768 |
 | `tools.spec.ts` | Palette generator (error, base as 600, kept after reload, export menu), Contrast checker (ratio, fix a failing pair, swap), Type scale (base and ratio), Token converter (formats, bad JSON), Theme editor (new primary in the preview, Dark preview) |
+| `resources.spec.ts` | Changelog built from `CHANGELOG.md` with the newest release marked Latest; Figma kits say "Coming soon to Figma Community" with no Figma link; Lite Icons links to its live site |
 | `preview.spec.ts` | `/preview`: every component section, `noindex`; Toggle, Field error, Checkbox, Switch, Accordion, Toast, Dialog focus and Escape, Alert Dialog, menu and Command filtering; Select, Combobox, Slider, Date Picker, Tabs, Navigation Menu and Data Table sort and selection; Page Nav open, Escape and scroll-spy; Nav Drawer open and close on a link; axe in Light and Dark on the page and on open Dialog, Alert Dialog, menu, Date Picker and Nav Drawer |
 
 `a11y.spec.ts` keeps a `KNOWN_ISSUES` list of violations waiting for a design decision (only with Rahman's OK).

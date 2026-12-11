@@ -25,10 +25,11 @@ describe("docs registry", () => {
     expect(docHref("get-started/overview")).toBe("/get-started/overview");
     expect(docHref("foundations/color")).toBe("/foundations/color");
     expect(docHref("blocks/dashboard")).toBe("/blocks/dashboard");
-    expect(docHref("resources/changelog")).toBeNull();
+    expect(docHref("resources/changelog")).toBe("/resources/changelog");
+    expect(docHref("resources/not-a-page")).toBeNull();
     expect(sectionHref("get-started")).toBe("/get-started/overview");
     expect(sectionHref("tools")).toBe("/tools/overview");
-    expect(sectionHref("resources")).toBeNull();
+    expect(sectionHref("resources")).toBe("/resources/figma-kits");
     expect(getNavTree().every((group) => group.href && group.items.length > 0)).toBe(true);
   });
 

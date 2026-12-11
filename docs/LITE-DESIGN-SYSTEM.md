@@ -414,6 +414,15 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   true on the site: Palette step 2 is "Check the scale" (no curve sliders), Token converter aliases become
   `var(--blue-600)` (no `liteds` prefix added), Theme editor edits five roles (no radius or font) and has no link to
   Figma plugins until that page is ready. The Figma frames still show the old copy.
+- **Wave 7, Resources (done, 11 Dec 2026):** Figma kits, Figma plugins, Lite Icons, Lite Logos, Changelog, License,
+  Terms and Privacy (Figma `Application / Resources / …`). `src/components/docs/resources.tsx` holds the kit cards
+  (inert previews from tokens), the Lite Logos stats and the release notes, read from `CHANGELOG.md` at build time
+  (newest release marked "Latest"). Copy now matches what is real: Privacy lists only page views and page speed
+  (Vercel Web Analytics and Speed Insights, no cookies, no Do Not Track line); Changelog shows only real releases (no
+  1.0.0 sample, no registry "Update in one step" callout); License has no shadcn CLI row and Terms no registry; Figma
+  kit, plugin and Lite Logos links stay hidden ("Coming soon to Figma Community", "In review", "Planned", "Coming
+  soon") until they are live (`SITE` in `src/lib/site.ts`); Lite Icons links to its site and the npm package
+  `lite-icons-react` (moves to `@liteds/icons-react`). The Figma frames still show the old copy.
 - **Stage 1 audit (11 Dec 2026):** `color/inverse` is now the opposite of `bg` (neutral-950 Light, neutral-50 Dark) in
   Figma and `tokens/`; `ease/standard` and `radius/2xl` moved to Trash as "(old)"; the Home motion card uses
   100/150/250 ms; the Lite ecosystem cards have equal visual blocks (Figma and code); the version chip shows in both
