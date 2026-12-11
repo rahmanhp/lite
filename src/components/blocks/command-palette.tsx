@@ -11,38 +11,47 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
-import { blocks } from "@/content/blocks";
 
-const t = blocks.commandPalette;
+/** Example content: replace it with your own. */
+const content = {
+  label: "Command palette",
+  placeholder: "Type a command or search…",
+  results: "Results",
+  empty: "No results found.",
+  suggestions: "Suggestions",
+  settings: "Settings",
+  items: { calendar: "Calendar", search: "Search files", profile: "Profile", notifications: "Notifications" },
+  shortcuts: { profile: "⌘P", notifications: "⌘N" },
+} as const;
 
 /** Search everything from one field, grouped results and shortcuts on the right. */
 export function CommandPalette() {
   return (
-    <Command label={t.label} className="w-full max-w-120 border border-line shadow-md">
-      <CommandInput aria-label={t.label} placeholder={t.placeholder} />
-      <CommandList label={t.results}>
-        <CommandEmpty>{t.empty}</CommandEmpty>
-        <CommandGroup heading={t.suggestions}>
+    <Command label={content.label} className="w-full max-w-120 border border-line shadow-md">
+      <CommandInput aria-label={content.label} placeholder={content.placeholder} />
+      <CommandList label={content.results}>
+        <CommandEmpty>{content.empty}</CommandEmpty>
+        <CommandGroup heading={content.suggestions}>
           <CommandItem>
             <CalendarIcon />
-            {t.items.calendar}
+            {content.items.calendar}
           </CommandItem>
           <CommandItem>
             <FileIcon />
-            {t.items.search}
+            {content.items.search}
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading={t.settings}>
+        <CommandGroup heading={content.settings}>
           <CommandItem>
             <PersonIcon />
-            {t.items.profile}
-            <CommandShortcut>{t.shortcuts.profile}</CommandShortcut>
+            {content.items.profile}
+            <CommandShortcut>{content.shortcuts.profile}</CommandShortcut>
           </CommandItem>
           <CommandItem>
             <BellIcon />
-            {t.items.notifications}
-            <CommandShortcut>{t.shortcuts.notifications}</CommandShortcut>
+            {content.items.notifications}
+            <CommandShortcut>{content.shortcuts.notifications}</CommandShortcut>
           </CommandItem>
         </CommandGroup>
       </CommandList>

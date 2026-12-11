@@ -30,6 +30,6 @@ describe("blocks", () => {
   it("shows the list or the detail of the adaptive block", () => {
     const ListDetail = BLOCKS["list-detail"];
     render(<ListDetail view="detail" />);
-    expect(screen.getByRole("link", { name: `← ${blocks.listDetail.back}` })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "← Projects" })).toBeInTheDocument();
   });
 });

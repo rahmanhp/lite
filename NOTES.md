@@ -33,7 +33,7 @@ live demos). Lite Icons and Lite Logos follow this when their sites grow (see do
 - Repos: `rahmanhp/lite`, `rahmanhp/liteicons` and `rahmanhp/litelogos` stay private forever; only `rahmanhp/litefeedback` is public (Discussions and Issues for the whole ecosystem). Never link to the private repos from any site; feedback always goes to `litefeedback`.
 - Versions: Lite, Lite Icons and Lite Logos all start at 0.0.0, then each moves on its own. A major change in Lite means Lite Icons and Lite Logos adapt. Every major, minor or patch bump is discussed with Rahman first. Before 0.0.0, Lite Icons and Lite Logos install Lite packages from npm prereleases (`0.0.0-next.N`, dist-tag `next`) and switch to `0.0.0` at the release.
 - Figma kits are called **Lite UI Kits** (one kit: "Lite Web UI Kit", "Lite iOS and iPadOS UI Kit"…).
-- Site language: English only for now (no other languages planned yet); every visible string still lives in `src/content/` (`en.ts`).
+- Site language: English only for now (no other languages planned yet); every visible string still lives in `src/content/` (`en.ts`), except the example text of blocks, which stays in each block file so a copied block works on its own (as in shadcn).
 
 ## Language & Communication Style:
 - Always respond in Bahasa Indonesia, casual "aku-kamu" style. Claude calls itself "aku" (or "cla"), never "saya".

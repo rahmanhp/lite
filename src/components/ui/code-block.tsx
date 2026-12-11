@@ -14,29 +14,48 @@ export type CodeBlockProps = Omit<ComponentProps<"figure">, "children"> & {
   copiedLabel: string;
   /** Highlighted code (colored spans made at build time); the plain `code` is shown when it is left out. */
   children?: ReactNode;
+  /** Set to false when a copy button for the same code sits elsewhere, such as the header of a block frame. */
+  copyButton?: boolean;
 };
 
-/** Figma `Web / Code Block`: an r8 `surface` frame, a 40px header with a Ghost copy button, JetBrains Mono (Code) body. */
-export function CodeBlock({ code, title, copyLabel, copiedLabel, className, children, ...props }: CodeBlockProps) {
+type CopyButtonProps = Omit<ComponentProps<typeof IconButton>, "onClick" | "children" | "aria-label"> & {
+  text: string;
+  label: string;
+  copiedLabel: string;
+};
+
+/** A Ghost icon button that copies `text`, shows a check for 2 seconds and announces it to screen readers. */
+export function CopyButton({ text, label, copiedLabel, size = "sm", ...props }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
     const timer = setTimeout(() => setCopied(false), 2000);
     return () => clearTimeout(timer);
   }, [copied]);
+  return (
+    <>
+      <IconButton
+        size={size}
+        aria-label={copied ? copiedLabel : label}
+        onClick={async () => {
+          await navigator.clipboard?.writeText(text);
+          setCopied(true);
+        }}
+        {...props}
+      >
+        {copied ? <CheckIcon /> : <CopyIcon />}
+      </IconButton>
+      <span role="status" className="sr-only">
+        {copied ? copiedLabel : ""}
+      </span>
+    </>
+  );
+}
 
-  const copy = (
-    <IconButton
-      size="sm"
-      aria-label={copied ? copiedLabel : copyLabel}
-      onClick={async () => {
-        await navigator.clipboard?.writeText(code);
-        setCopied(true);
-      }}
-      className={cn(!title && "absolute top-2 right-2")}
-    >
-      {copied ? <CheckIcon /> : <CopyIcon />}
-    </IconButton>
+/** Figma `Web / Code Block`: an r8 `surface` frame, a 40px header with a Ghost copy button, JetBrains Mono (Code) body. */
+export function CodeBlock({ code, title, copyLabel, copiedLabel, copyButton = true, className, children, ...props }: CodeBlockProps) {
+  const copy = copyButton && (
+    <CopyButton text={code} label={copyLabel} copiedLabel={copiedLabel} className={cn(!title && "absolute top-2 right-2")} />
   );
 
   return (
@@ -49,12 +68,9 @@ export function CodeBlock({ code, title, copyLabel, copiedLabel, className, chil
       )}
       {!title && copy}
       {/* Focusable so keyboard users can scroll a long line sideways. */}
-      <pre tabIndex={0} className={cn("overflow-x-auto p-4 focus-visible:-outline-offset-2 font-mono text-code text-fg", !title && "pr-12")}>
+      <pre tabIndex={0} className={cn("overflow-x-auto p-4 focus-visible:-outline-offset-2 font-mono text-code text-fg", !title && copyButton && "pr-12")}>
         <code>{children ?? code}</code>
       </pre>
-      <span role="status" className="sr-only">
-        {copied ? copiedLabel : ""}
-      </span>
     </figure>
   );
 }

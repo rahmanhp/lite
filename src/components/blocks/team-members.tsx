@@ -8,9 +8,22 @@ import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { blocks } from "@/content/blocks";
 
-const t = blocks.members;
+/** Example content: replace it with your own. */
+const content = {
+  search: "Search members",
+  role: "Role",
+  roles: { all: "All roles", owner: "Owner", designer: "Designer", developer: "Developer" },
+  invite: "Invite member",
+  columns: { name: "Name", role: "Role", status: "Status", actions: "Actions" },
+  statuses: { active: "Active", invited: "Invited" },
+  more: (name: string) => `More actions for ${name}`,
+  people: [
+    { initials: "RH", name: "Rahman Haryanto", role: "owner", status: "active" },
+    { initials: "AP", name: "Ana Putri", role: "designer", status: "active" },
+    { initials: "DK", name: "Dina Kusuma", role: "developer", status: "invited" },
+  ],
+} as const;
 
 /** A searchable, filterable list of people with role, status and row actions. */
 export function TeamMembers() {
@@ -19,35 +32,35 @@ export function TeamMembers() {
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-48 flex-1">
           <MagnifyingIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-muted" />
-          <Input type="search" aria-label={t.search} placeholder={t.search} className="pl-9" />
+          <Input type="search" aria-label={content.search} placeholder={content.search} className="pl-9" />
         </div>
         <Select defaultValue="all">
-          <SelectTrigger aria-label={t.role} className="w-40">
+          <SelectTrigger aria-label={content.role} className="w-40">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {Object.entries(t.roles).map(([value, label]) => (
+            {Object.entries(content.roles).map(([value, label]) => (
               <SelectItem key={value} value={value}>
                 {label}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
-        <Button>{t.invite}</Button>
+        <Button>{content.invite}</Button>
       </div>
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>{t.columns.name}</TableHead>
-            <TableHead>{t.columns.role}</TableHead>
-            <TableHead>{t.columns.status}</TableHead>
+            <TableHead>{content.columns.name}</TableHead>
+            <TableHead>{content.columns.role}</TableHead>
+            <TableHead>{content.columns.status}</TableHead>
             <TableHead className="w-12">
-              <span className="sr-only">{t.columns.actions}</span>
+              <span className="sr-only">{content.columns.actions}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {t.people.map((person) => (
+          {content.people.map((person) => (
             <TableRow key={person.name}>
               <TableCell>
                 <span className="flex items-center gap-3 font-medium">
@@ -57,12 +70,12 @@ export function TeamMembers() {
                   {person.name}
                 </span>
               </TableCell>
-              <TableCell className="text-fg-muted">{t.roles[person.role]}</TableCell>
+              <TableCell className="text-fg-muted">{content.roles[person.role]}</TableCell>
               <TableCell>
-                <Badge variant={person.status === "active" ? "success" : "warning"}>{t.statuses[person.status]}</Badge>
+                <Badge variant={person.status === "active" ? "success" : "warning"}>{content.statuses[person.status]}</Badge>
               </TableCell>
               <TableCell>
-                <IconButton variant="ghost" size="sm" aria-label={t.more(person.name)}>
+                <IconButton variant="ghost" size="sm" aria-label={content.more(person.name)}>
                   <DotsThreeHorizontalIcon />
                 </IconButton>
               </TableCell>

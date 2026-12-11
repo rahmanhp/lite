@@ -90,7 +90,9 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
   `isFullSite()` (production keeps coming soon; see "Site" in docs/LITE-DESIGN-SYSTEM.md): docs are build-time MDX,
   static routes, one `ready`-flagged nav tree. Tool pages (`/tools/…`) come later, each with its
   own page.
-- Copy: English only, in `src/content/en.ts` (typed as `Copy`); components never hold strings. No other language
+- Copy: English only, in `src/content/en.ts` (typed as `Copy`); components never hold strings. One exception, like shadcn: blocks
+  (`src/components/blocks/`) keep their example text in a `content` object in their own file, so a copied block works
+  on its own; the text of their docs frames stays in `src/content/blocks.ts`. No other language
   is planned for now; if one comes, it gets a file of the same shape (see docs/SEO.md).
 - Tokens: `tokens/*.json` (W3C format, the code form of the foundations in the Lite Figma file, the only source)
   → `npm run tokens` (`scripts/build-tokens.js`) → `src/styles/tokens.css` for the web, plus

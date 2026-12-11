@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { BLOCKS, type BlockId } from "@/components/blocks";
-import { CodeBlock } from "@/components/ui/code-block";
+import { CodeBlock, CopyButton } from "@/components/ui/code-block";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { blocks } from "@/content/blocks";
 import { highlight } from "@/lib/highlight";
@@ -32,10 +32,13 @@ export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
             <h3 className="text-small font-semibold text-fg">{title}</h3>
             <p className="text-caption text-fg-muted">{subtitle}</p>
           </div>
-          <TabsList variant="pill" aria-label={t.views}>
-            <TabsTrigger value="preview">{t.preview}</TabsTrigger>
-            <TabsTrigger value="code">{t.code}</TabsTrigger>
-          </TabsList>
+          <div className="flex items-center gap-2">
+            <TabsList variant="pill" aria-label={t.views}>
+              <TabsTrigger value="preview">{t.preview}</TabsTrigger>
+              <TabsTrigger value="code">{t.code}</TabsTrigger>
+            </TabsList>
+            <CopyButton text={code} label={t.copyBlock(title)} copiedLabel={t.copied} />
+          </div>
         </header>
         <TabsContent value="preview" className="mt-0">
           <div
@@ -53,7 +56,7 @@ export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
           </div>
         </TabsContent>
         <TabsContent value="code" className="mt-0">
-          <CodeBlock code={code} title={t.file(id)} copyLabel={t.copy} copiedLabel={t.copied} className="rounded-none border-0 [&_pre]:max-h-120">
+          <CodeBlock code={code} title={t.file(id)} copyLabel={t.copy} copiedLabel={t.copied} copyButton={false} className="rounded-none border-0 [&_pre]:max-h-120">
             {await highlight(code, "tsx")}
           </CodeBlock>
         </TabsContent>

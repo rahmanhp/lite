@@ -1,28 +1,38 @@
 import { CheckCircleIcon, ChevronRightIcon, PlusIcon } from "lite-icons-react";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { blocks } from "@/content/blocks";
 
-const t = blocks.checklist;
-const done = t.items.filter((item) => item.done).length;
+/** Example content: replace it with your own. */
+const content = {
+  title: "Finish setting up",
+  progress: (done: number, total: number) => `${done} of ${total} done`,
+  done: "Done",
+  items: [
+    { title: "Create your account", text: "Done", done: true },
+    { title: "Duplicate a Figma kit", text: "Done", done: true },
+    { title: "Invite your team", text: "Share a link or send emails", done: false },
+    { title: "Publish your library", text: "Make components available to every file", done: false },
+  ],
+} as const;
+const done = content.items.filter((item) => item.done).length;
 
 /** What is done and what is next, with progress at the top and the open steps as links. */
 export function Checklist() {
   return (
     <Card className="w-full max-w-130 gap-5 p-6">
       <div className="flex flex-col gap-3">
-        <h2 className="text-h5 font-semibold">{t.title}</h2>
-        <Progress value={(done / t.items.length) * 100} aria-label={t.progress(done, t.items.length)} className="max-w-60" />
-        <p className="text-small text-fg-muted">{t.progress(done, t.items.length)}</p>
+        <h2 className="text-h5 font-semibold">{content.title}</h2>
+        <Progress value={(done / content.items.length) * 100} aria-label={content.progress(done, content.items.length)} className="max-w-60" />
+        <p className="text-small text-fg-muted">{content.progress(done, content.items.length)}</p>
       </div>
       <ul className="flex flex-col gap-2">
-        {t.items.map((item) =>
+        {content.items.map((item) =>
           item.done ? (
             <li key={item.title} className="flex items-start gap-3 px-3 py-2">
               <CheckCircleIcon aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-success" />
               <div>
                 <p className="text-small font-medium">{item.title}</p>
-                <p className="text-caption text-fg-muted">{t.done}</p>
+                <p className="text-caption text-fg-muted">{content.done}</p>
               </div>
             </li>
           ) : (

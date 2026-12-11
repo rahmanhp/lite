@@ -12,9 +12,15 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { blocks } from "@/content/blocks";
 
-const t = blocks.confirmDelete;
+/** Example content: replace it with your own. */
+const content = {
+  open: "Delete project",
+  title: "Delete “Website redesign”?",
+  text: "This removes the project and its 24 files for everyone. You cannot undo this.",
+  cancel: "Cancel",
+  action: "Delete project",
+} as const;
 
 /** Asks before a change that cannot be undone, and names what it affects. */
 export function ConfirmDelete() {
@@ -23,15 +29,15 @@ export function ConfirmDelete() {
       <AlertDialogTrigger asChild>
         <Button variant="danger">
           <TrashIcon aria-hidden="true" />
-          {t.open}
+          {content.open}
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
-        <AlertDialogTitle>{t.title}</AlertDialogTitle>
-        <AlertDialogDescription>{t.text}</AlertDialogDescription>
+        <AlertDialogTitle>{content.title}</AlertDialogTitle>
+        <AlertDialogDescription>{content.text}</AlertDialogDescription>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
-          <AlertDialogAction tone="destructive">{t.action}</AlertDialogAction>
+          <AlertDialogCancel>{content.cancel}</AlertDialogCancel>
+          <AlertDialogAction tone="destructive">{content.action}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

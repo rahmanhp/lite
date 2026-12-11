@@ -398,9 +398,10 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
 - **Wave 5, Blocks (done, 11 Dec 2026):** Blocks: Overview, Authentication, Onboarding, Dashboard, Data and settings,
   Marketing, App patterns and the new Adaptive page (Figma `Application / Blocks / Adaptive`, plus the kit frames
   `Blocks / Web / Adaptive`, `Blocks / iOS and iPadOS / Adaptive` and `Blocks / Android / Foldable`). 20 blocks, one
-  file each in `src/components/blocks/<id>.tsx` (registry `BLOCKS` in `index.ts`, copy in `src/content/blocks.ts`),
-  shown by `BlockPreview` (`src/components/docs/block-preview.tsx`): header, Preview and Code tabs, the block's own
-  file colored at build time. Blocks size with container queries (`@container`, `@sm`/`@md`/`@lg` = the breakpoint
+  file each in `src/components/blocks/<id>.tsx` (registry `BLOCKS` in `index.ts`). Like shadcn, each block holds its
+  example text in a `content` object in its own file, so a copied block needs only the Lite components; the frame copy
+  is in `src/content/blocks.ts`. Shown by `BlockPreview` (`src/components/docs/block-preview.tsx`): header with title,
+  Preview and Code tabs and a copy button (as in Figma), the block's own file colored at build time. Blocks size with container queries (`@container`, `@sm`/`@md`/`@lg` = the breakpoint
   tokens), so they work in a page, a panel or a dialog; the Adaptive list-detail shows Compact (375), Medium (768,
   collapsed sidebar) and Expanded (1280, full sidebar) in fixed-width canvases that scroll sideways.
 - **Stage 1 audit (11 Dec 2026):** `color/inverse` is now the opposite of `bg` (neutral-950 Light, neutral-50 Dark) in

@@ -8,27 +8,40 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Link } from "@/components/ui/link";
 import { Separator, SeparatorLabel } from "@/components/ui/separator";
-import { blocks } from "@/content/blocks";
 
-const t = blocks.signIn;
+/** Example content: replace it with your own. */
+const content = {
+  title: "Sign in to Lite",
+  lead: "Welcome back. Enter your details to continue.",
+  email: "Email",
+  emailPlaceholder: "you@example.com",
+  password: "Password",
+  remember: "Remember me",
+  forgot: "Forgot password?",
+  submit: "Sign in",
+  google: "Continue with Google",
+  or: "or",
+  newHere: "New to Lite?",
+  create: "Create an account",
+} as const;
 
 /** Email and password with SSO: the main action last and full width, errors next to their field. */
 export function SignIn() {
   return (
     <Card className="w-full max-w-100 gap-5 p-6">
       <div className="flex flex-col gap-1">
-        <h2 className="text-h4 font-semibold">{t.title}</h2>
-        <p className="text-small text-fg-muted">{t.lead}</p>
+        <h2 className="text-h4 font-semibold">{content.title}</h2>
+        <p className="text-small text-fg-muted">{content.lead}</p>
       </div>
       <form className="flex flex-col gap-4" onSubmit={(event) => event.preventDefault()}>
         <Field>
-          <FieldLabel>{t.email}</FieldLabel>
+          <FieldLabel>{content.email}</FieldLabel>
           <FieldControl>
-            <Input type="email" autoComplete="email" placeholder={t.emailPlaceholder} />
+            <Input type="email" autoComplete="email" placeholder={content.emailPlaceholder} />
           </FieldControl>
         </Field>
         <Field>
-          <FieldLabel>{t.password}</FieldLabel>
+          <FieldLabel>{content.password}</FieldLabel>
           <FieldControl>
             <Input type="password" autoComplete="current-password" />
           </FieldControl>
@@ -37,25 +50,25 @@ export function SignIn() {
           <div className="flex items-center gap-2">
             <Checkbox id="sign-in-remember" defaultChecked />
             <Label htmlFor="sign-in-remember" className="font-normal">
-              {t.remember}
+              {content.remember}
             </Label>
           </div>
           <Link href="#" className="text-small">
-            {t.forgot}
+            {content.forgot}
           </Link>
         </div>
         <Button type="submit" className="w-full">
-          {t.submit}
+          {content.submit}
         </Button>
       </form>
       <Separator>
-        <SeparatorLabel>{t.or}</SeparatorLabel>
+        <SeparatorLabel>{content.or}</SeparatorLabel>
       </Separator>
       <Button variant="secondary" className="w-full">
-        {t.google}
+        {content.google}
       </Button>
       <p className="text-center text-small text-fg-muted">
-        {t.newHere} <Link href="#">{t.create}</Link>
+        {content.newHere} <Link href="#">{content.create}</Link>
       </p>
     </Card>
   );
