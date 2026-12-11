@@ -27,4 +27,11 @@ export const DOC_CONTENT: Record<string, () => Promise<{ default: MDXContent }>>
   "foundations/materials": () => import("./foundations/materials.mdx"),
   "foundations/motion": () => import("./foundations/motion.mdx"),
   "foundations/iconography": () => import("./foundations/iconography.mdx"),
+  "components/overview": () => import("./components/overview.mdx"),
+  "components/web": () => import("./components/web.mdx"),
+  "components/web/button": () => import("./components/web/button.mdx"),
+  "components/ios": () => import("./components/ios.mdx"),
+  "components/macos": () => import("./components/macos.mdx"),
+  "components/android": () => import("./components/android.mdx"),
+  "components/windows": () => import("./components/windows.mdx"),
 };

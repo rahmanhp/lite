@@ -23,7 +23,7 @@ export function Preview({ label, caption, className, children }: { label: string
 function Example({ kind, caption, children }: { kind: "do" | "dont"; caption: string; children: ReactNode }) {
   const Icon = kind === "do" ? CheckCircleIcon : CancelIcon;
   return (
-    <figure className="flex flex-col">
+    <figure className="flex min-w-0 flex-col">
       <div
         className="flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-xl border border-line bg-surface p-6"
       >

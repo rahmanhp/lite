@@ -36,6 +36,8 @@ export const en = {
     credit: "Created by",
   },
   /** Site chrome (header, drawer, search, theme, footer) of the full site. */
+  /** Short labels inside the decorative component previews on the Components pages. */
+  catalog: { save: "Save", email: "Email", newBadge: "New", saved: "Changes saved" },
   site: {
     skip: "Skip to content",
     mainNav: "Main",

@@ -4,6 +4,7 @@ import NextLink from "next/link";
 import type { ComponentProps } from "react";
 import { Callout } from "@/components/docs/callout";
 import { CardGrid, DocCard } from "@/components/docs/cards";
+import { ComponentGroup, ComponentTile } from "@/components/docs/catalog";
 import { DocCode } from "@/components/docs/code";
 import { Do, DoDont, Dont, Preview } from "@/components/docs/demo";
 import {
@@ -116,6 +117,8 @@ const components: MDXComponents = {
   // Docs blocks (src/components/docs)
   CardGrid,
   DocCard,
+  ComponentGroup,
+  ComponentTile,
   Callout,
   Steps,
   Step,

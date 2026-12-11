@@ -389,6 +389,12 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   `Durations` / `Duration`, `IconGrid`, `IconSizes`); live demos in `src/components/docs/live.tsx` (`MenuDemo`, a real
   Dropdown Menu; `ToastDemo`, a real Toast). Patterns and Accessibility use real components (Field, Progress,
   Skeleton, Spinner, Empty State, Checkbox, Avatar). `Swatch` covers every color role.
+- **Wave 4 (done, 11 Dec 2026):** Components: Overview, Web, iOS and iPadOS, macOS, Android, Windows, plus the
+  first component page, Web / Button (`components/web/button`, a nested page). Copy as in Figma; Button sizes follow
+  the code (32/36/44px, `asChild`, no `icon` prop). Catalog blocks in `src/components/docs/catalog.tsx`
+  (`ComponentGroup`, `ComponentTile`): Web tiles show a small inert preview of the real component (keys in
+  `PREVIEWS`, three Skeleton lines for the rest) and link once that component's page is ready; native tiles are
+  names only (Figma only, no native code). The other Web component pages follow the Button page one by one.
 - **Stage 1 audit (11 Dec 2026):** `color/inverse` is now the opposite of `bg` (neutral-950 Light, neutral-50 Dark) in
   Figma and `tokens/`; `ease/standard` and `radius/2xl` moved to Trash as "(old)"; the Home motion card uses
   100/150/250 ms; the Lite ecosystem cards have equal visual blocks (Figma and code); the version chip shows in both

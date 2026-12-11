@@ -25,6 +25,13 @@ export const ROUTES = [
   "/foundations/materials",
   "/foundations/motion",
   "/foundations/iconography",
+  "/components/overview",
+  "/components/web",
+  "/components/web/button",
+  "/components/ios",
+  "/components/macos",
+  "/components/android",
+  "/components/windows",
 ] as const;
 
 /** Opens a page with Vercel's scripts stubbed (they only exist on Vercel) and waits for it to hydrate. */

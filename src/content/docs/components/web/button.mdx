@@ -1,0 +1,88 @@
+<Preview label="A secondary Cancel button next to a primary Save changes button.">
+  <Button variant="secondary">Cancel</Button>
+  <Button>Save changes</Button>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+Pick the variant by importance, not by looks.
+
+<Preview label="The four button variants: Primary, Secondary, Ghost and Danger.">
+  <Button>Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="danger">Danger</Button>
+</Preview>
+
+| Variant   | Use for                                         |
+| --------- | ----------------------------------------------- |
+| Primary   | The main action of a view. One per view.        |
+| Secondary | Other actions next to a primary one.            |
+| Ghost     | Low-priority actions, toolbars and dense areas. |
+| Danger    | Actions that delete or cannot be undone.        |
+
+## Sizes
+
+<Preview label="Small, medium and large buttons.">
+  <Button size="sm">sm · 32px</Button>
+  <Button>md · 36px</Button>
+  <Button size="lg">lg · 44px</Button>
+</Preview>
+
+Use md by default. Use sm in tables and toolbars, lg for the main call to action on a page.
+
+## States
+
+<Preview label="A default button and a disabled button. Hover and focus the first one to see those states.">
+  <Button>Default</Button>
+  <Button disabled>Disabled</Button>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Put the primary action last, on the right, in dialogs and forms.">
+    <Button variant="secondary">Cancel</Button>
+    <Button>Save</Button>
+  </Do>
+  <Dont caption="Place two primary buttons side by side.">
+    <Button>Save</Button>
+    <Button>Publish</Button>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Start with a verb and keep it to two or three words.">
+    <Button>Save changes</Button>
+  </Do>
+  <Dont caption="Write long labels or use Click here.">
+    <Button>Click here to save</Button>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Use a real button element; it works with Enter and Space.
+- Icon-only buttons need an accessible name.
+- Focus shows a 2px ring in `color/ring`.
+- Disabled buttons explain why nearby, or stay enabled and show an error.
+
+## Code
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+<Button variant="secondary">Cancel</Button>
+<Button variant="primary">Save changes</Button>
+```
+
+| Prop     | Type                                              | Default     |
+| -------- | ------------------------------------------------- | ----------- |
+| variant  | `"primary" \| "secondary" \| "ghost" \| "danger"` | `"primary"` |
+| size     | `"sm" \| "md" \| "lg"`                            | `"md"`      |
+| asChild  | `boolean`                                         | `false`     |
+| disabled | `boolean`                                         | `false`     |
