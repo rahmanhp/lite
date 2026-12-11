@@ -1,9 +1,10 @@
-import { CalendarIcon, ChevronDownIcon, CaretUpDownIcon, MinusIcon, PlusIcon } from "lite-icons-react";
+import { CalendarIcon, ChevronDownIcon, MinusIcon, PlusIcon } from "lite-icons-react";
 import type { ReactNode } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Spinner } from "@/components/ui/spinner";
@@ -12,6 +13,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import { docHref } from "@/lib/docs-nav";
+import { DemoSelect, WindowsToggle } from "./demo-controls";
 import { ArrowLink, HomeSection } from "./section";
 
 const t = copy.home.platforms;
@@ -21,9 +23,9 @@ type KitId = (typeof t.kits)[number]["id"];
 
 function Segmented({ items, className }: { items: string[]; className?: string }) {
   return (
-    <ToggleGroup type="single" defaultValue={items[0]} className={className}>
+    <ToggleGroup type="single" defaultValue={items[0]} aria-label={d.period} className={className}>
       {items.map((item) => (
-        <ToggleGroupItem key={item} value={item} tabIndex={-1}>
+        <ToggleGroupItem key={item} value={item}>
           {item}
         </ToggleGroupItem>
       ))}
@@ -31,31 +33,26 @@ function Segmented({ items, className }: { items: string[]; className?: string }
   );
 }
 
-function Picker({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span className={cn("inline-flex h-9 items-center justify-between gap-3 rounded-md border border-line bg-bg px-3 text-small text-fg", className)}>
-      {children}
-    </span>
-  );
+/** A control with its visible text as its label (Switch and Checkbox are buttons, so a wrapping label names them). */
+function Labeled({ children, className }: { children: ReactNode; className?: string }) {
+  return <label className={cn("flex cursor-pointer items-center gap-2 text-small text-fg", className)}>{children}</label>;
 }
 
 /**
- * Each kit's controls, drawn with Lite web components shaped like the platform (pills on Android, compact Mac
- * controls, Fluent underlines on Windows). They are pictures: inert and hidden from screen readers.
+ * Each kit's controls, built with Lite web components shaped like the platform (pills on Android, compact Mac
+ * controls, Fluent underlines on Windows). They are live: every control works and has a name, but changes nothing
+ * outside the demo.
  */
 const DEMOS: Record<KitId, ReactNode> = {
   web: (
     <>
       <Button size="lg">{d.saveChanges}</Button>
-      <Input size="lg" placeholder={d.email} className="w-56" />
-      <Picker className="h-11 w-56">
-        {d.plan}
-        <ChevronDownIcon className="size-4 text-fg-muted" />
-      </Picker>
-      <span className="flex items-center gap-2 text-small text-fg">
+      <Input size="lg" type="email" placeholder={d.email} aria-label={d.email} className="w-56" />
+      <DemoSelect label={d.plan} options={d.plans} size="lg" className="w-56" />
+      <Labeled>
         <Switch defaultChecked />
         {d.notifications}
-      </span>
+      </Labeled>
       <Badge>{d.beta}</Badge>
       <Avatar>
         <AvatarFallback>AP</AvatarFallback>
@@ -65,29 +62,33 @@ const DEMOS: Record<KitId, ReactNode> = {
   ios: (
     <>
       <Button className="rounded-lg">{d.continue}</Button>
-      <Switch defaultChecked={false} className="h-8 w-13 [&>span]:size-7 [&>span]:data-[state=checked]:translate-x-5" />
+      <Switch aria-label={d.airplane} className="h-8 w-13 [&>span]:size-7 [&>span]:data-[state=checked]:translate-x-5" />
       <Segmented items={[d.day, d.week]} className="w-64 rounded-lg [&>*]:flex-1" />
-      <span className="inline-flex h-8 items-center rounded-lg bg-muted px-1 text-fg">
-        <MinusIcon className="mx-2 size-4" />
-        <span className="h-4 w-px bg-line-strong" />
-        <PlusIcon className="mx-2 size-4" />
+      <span className="inline-flex h-8 items-center rounded-lg bg-muted text-fg">
+        <IconButton variant="ghost" size="sm" aria-label={d.decrease} className="mx-0.5 rounded-md">
+          <MinusIcon />
+        </IconButton>
+        <span aria-hidden="true" className="h-4 w-px bg-line-strong" />
+        <IconButton variant="ghost" size="sm" aria-label={d.increase} className="mx-0.5 rounded-md">
+          <PlusIcon />
+        </IconButton>
       </span>
-      <span className="flex size-6 items-center justify-center rounded-full bg-danger-solid text-caption font-medium text-primary-fg">3</span>
-      <Spinner />
+      <span className="flex size-6 items-center justify-center rounded-full bg-danger-solid text-caption font-medium text-primary-fg">
+        <span aria-hidden="true">3</span>
+        <span className="sr-only">{d.unread}</span>
+      </span>
+      <Spinner label={d.loading} />
     </>
   ),
   macos: (
     <>
       <Button size="sm">{d.save}</Button>
-      <Picker className="h-8 w-48">
-        {d.automatic}
-        <CaretUpDownIcon className="size-3.5 text-fg-muted" />
-      </Picker>
-      <Switch size="sm" />
-      <span className="flex items-center gap-2 text-small text-fg">
+      <DemoSelect label={d.automatic} options={d.appearance} size="sm" className="w-48" />
+      <Switch size="sm" aria-label={d.wifi} />
+      <Labeled>
         <Checkbox size="sm" />
         {d.hidden}
-      </span>
+      </Labeled>
       <Segmented items={[d.day, d.week, d.month]} />
       <Slider defaultValue={[20]} thumbLabels={[d.volume]} className="w-60" />
     </>
@@ -97,18 +98,28 @@ const DEMOS: Record<KitId, ReactNode> = {
       <Button size="lg" className="rounded-full">
         {d.continue}
       </Button>
-      <span className="flex size-12 items-center justify-center rounded-lg bg-primary-subtle text-link shadow-md">
-        <PlusIcon className="size-6" />
-      </span>
-      <Switch className="h-8 w-13 border-2 border-fg-muted bg-transparent [&>span]:size-5 [&>span]:bg-fg-muted" />
-      <span className="inline-flex h-9 items-center gap-2 rounded-md border border-line-strong px-4 text-small text-fg">
-        <CalendarIcon className="size-4.5 text-link" />
+      <button
+        type="button"
+        aria-label={d.add}
+        className="flex size-12 cursor-pointer items-center justify-center rounded-lg bg-primary-subtle text-link shadow-md transition-shadow hover:shadow-lg"
+      >
+        <PlusIcon aria-hidden="true" className="size-6" />
+      </button>
+      <Switch
+        aria-label={d.darkTheme}
+        className="h-8 w-13 border-2 border-fg-muted bg-transparent data-[state=checked]:border-primary [&>span]:size-5 [&>span]:bg-fg-muted data-[state=checked]:[&>span]:bg-primary-fg"
+      />
+      <button
+        type="button"
+        className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-line-strong px-4 text-small text-fg transition-colors hover:bg-surface"
+      >
+        <CalendarIcon aria-hidden="true" className="size-4.5 text-link" />
         {d.calendar}
-      </span>
-      <span className="flex items-center gap-4 text-body text-fg">
+      </button>
+      <Labeled className="gap-4 text-body">
         <Checkbox size="lg" />
         {d.updates}
-      </span>
+      </Labeled>
     </>
   ),
   windows: (
@@ -116,29 +127,26 @@ const DEMOS: Record<KitId, ReactNode> = {
       <Button size="sm" className="rounded-sm">
         {d.save}
       </Button>
-      <span className="inline-flex h-8 items-center rounded-sm border border-line bg-bg text-small text-fg">
-        <span className="px-3">{d.newNote}</span>
-        <span className="flex h-full items-center border-l border-line px-2">
-          <ChevronDownIcon className="size-3.5" />
-        </span>
+      <span className="inline-flex h-8 items-stretch rounded-sm border border-line bg-bg text-small text-fg">
+        <button type="button" className="cursor-pointer px-3 hover:bg-surface">
+          {d.newNote}
+        </button>
+        <button type="button" aria-label={d.moreOptions} className="flex cursor-pointer items-center border-l border-line px-2 hover:bg-surface">
+          <ChevronDownIcon aria-hidden="true" className="size-3.5" />
+        </button>
       </span>
-      <span className="flex flex-col gap-1 text-small text-fg">
-        {d.sync}
-        <span className="flex items-center gap-2">
-          <Switch />
-          {d.off}
-        </span>
-      </span>
-      <span className="flex items-center gap-2 text-small text-fg">
+      <WindowsToggle label={d.sync} on={d.on} off={d.off} />
+      <Labeled>
         <Checkbox className="rounded-sm" />
         {d.startup}
-      </span>
+      </Labeled>
       <span className="flex w-60 flex-col gap-1.5 text-small text-fg">
-        {d.language}
-        <Picker className="rounded-sm border-0 border-b-2 border-b-line-strong">
-          {d.english}
-          <ChevronDownIcon className="size-3.5 text-fg-muted" />
-        </Picker>
+        <span aria-hidden="true">{d.language}</span>
+        <DemoSelect
+          label={d.language}
+          options={d.languages}
+          className="rounded-sm border-0 border-b-2 border-b-line-strong"
+        />
       </span>
     </>
   ),
@@ -188,8 +196,8 @@ export function Platforms() {
               <ArrowLink href={docHref(kit.page)}>{kit.link}</ArrowLink>
             </div>
             <div
-              inert
-              aria-hidden="true"
+              role="group"
+              aria-labelledby={`kit-${kit.id}-title`}
               className="flex min-h-40 flex-wrap content-center items-center gap-x-5 gap-y-6 overflow-hidden rounded-xl border border-line bg-bg p-6 md:p-10"
             >
               {DEMOS[kit.id]}

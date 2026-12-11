@@ -76,6 +76,7 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
   const { default: Content } = await load();
   const headings = getHeadings(entry.key);
   const { prev, next } = getPager(entry.key);
+  const figmaHref = SITE.figmaFile && entry.page.figma ? `${SITE.figmaFile}?node-id=${entry.page.figma.replace(":", "-")}` : null;
   const sectionLink = sectionHref(entry.section.slug);
 
   return (
@@ -136,15 +137,19 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
         <div className="contents wide:block wide:w-50 wide:shrink-0">
           <div className="wide:sticky wide:top-28 wide:flex wide:flex-col wide:gap-4">
             <PageNav items={headings} label={copy.docs.onThisPage} />
-            <a
-              href={SITE.feedback}
-              target="_blank"
-              rel="noopener"
-              className="hidden self-start rounded-sm text-small text-link hover:underline wide:inline"
-            >
-              {copy.docs.feedback}
-              <span className="sr-only"> {copy.footer.newTab}</span>
-            </a>
+            {/* Figma `Page actions`: the page's frame in the Lite file (once the file is public), then feedback. */}
+            <div className="hidden flex-col items-start gap-2 wide:flex">
+              {figmaHref && (
+                <a href={figmaHref} target="_blank" rel="noopener" className="rounded-sm text-small text-link hover:underline">
+                  {copy.docs.openInFigma}
+                  <span className="sr-only"> {copy.footer.newTab}</span>
+                </a>
+              )}
+              <a href={SITE.feedback} target="_blank" rel="noopener" className="rounded-sm text-small text-link hover:underline">
+                {copy.docs.feedback}
+                <span className="sr-only"> {copy.footer.newTab}</span>
+              </a>
+            </div>
           </div>
         </div>
       )}

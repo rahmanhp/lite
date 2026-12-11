@@ -19,10 +19,11 @@ CI runs lint, typecheck, unit tests, build and end-to-end tests on every push an
 | Release date of the `package.json` version from `CHANGELOG.md` | `src/lib/__tests__/release.test.ts` |
 | Sitemap `lastModified` = release date (only `/` on production, ready docs pages elsewhere), robots blocks previews | `src/app/__tests__/sitemap.test.ts` |
 | Docs nav: registry, `ready` flags and MDX files agree; links, labels, pager, headings; production gate | `src/lib/__tests__/docs-nav.test.ts` |
-| Docs blocks (jsdom): Steps numbering, Callout as a note, code block header, hidden preview stages, Do and Don't, card links only to pages that exist | `src/components/docs/__tests__/docs.test.tsx` |
+| Docs blocks (jsdom): Steps numbering, Callout as a note, code block header, labeled live preview stages, Do and Don't, card links only to pages that exist | `src/components/docs/__tests__/docs.test.tsx` |
 | Site shell (jsdom): coming-soon page, docs sidebar filter and `/`, theme toggle | `src/components/site/__tests__/site.test.tsx` |
+| Build-time code highlighting: Lite token variables, text kept, supported languages | `src/lib/__tests__/highlight.test.tsx` |
 | Every token output is fresh (CSS, Swift, Kotlin, XAML, token names) | `scripts/__tests__/build-tokens.test.ts` |
-| Web components (jsdom): `cn` merge and the actions (`actions.test.tsx`), form controls and Field wiring (`forms.test.tsx`), feedback roles (`feedback.test.tsx`), display and disclosure (`display.test.tsx`), overlays, menus and Command (`overlays.test.tsx`), advanced inputs and navigation (`navigation.test.tsx`), Data Table, Code Block and Chart (`data.test.tsx`) | `src/components/ui/__tests__/*.test.tsx` |
+| Web components (jsdom): `cn` merge and the actions (`actions.test.tsx`), form controls, Field wiring and Calendar month and year dropdowns (`forms.test.tsx`), feedback roles (`feedback.test.tsx`), display and disclosure (`display.test.tsx`), overlays, menus and Command (`overlays.test.tsx`), advanced inputs and navigation (`navigation.test.tsx`), Data Table, Code Block and Chart (`data.test.tsx`) | `src/components/ui/__tests__/*.test.tsx` |
 
 ```bash
 npm test
@@ -37,7 +38,7 @@ locale `en-US`.
 | File | What it covers |
 |---|---|
 | `pages.spec.ts` | Every route: title, `lang="en"`, one H1, canonical, description, OG image, JSON-LD, no page errors; the full Home (hero, Lite Icons link, footer, Get started link); robots, sitemap, manifest, icon, OG image; IndexNow key file; real 404 with `noindex` |
-| `site.spec.ts` | Section redirect, 404 for a page not ready, breadcrumb, current page in the sidebar (drawer on mobile) and On this page; ⌘K and button search; theme switch remembered after reload |
+| `site.spec.ts` | Section redirect, 404 for a page not ready, breadcrumb, current page in the sidebar (drawer on mobile) and On this page; ⌘K and button search, section results that open at the heading; heading link icons and highlighted code; theme switch remembered after reload; keyboard hints only with a keyboard (none on phones, ⌘ or Ctrl by OS) |
 | `layout.spec.ts` | No horizontal scroll at 1440, 1024, 768 and 375px on every route |
 | `a11y.spec.ts` | axe WCAG 2.1 A/AA on every route and the 404 page; open search, Nav Drawer and Dark theme at 768px |
 | `preview.spec.ts` | `/preview`: every component section, `noindex`; Toggle, Field error, Checkbox, Switch, Accordion, Toast, Dialog focus and Escape, Alert Dialog, menu and Command filtering; Select, Combobox, Slider, Date Picker, Tabs, Navigation Menu and Data Table sort and selection; Page Nav open, Escape and scroll-spy; Nav Drawer open and close on a link; axe in Light and Dark on the page and on open Dialog, Alert Dialog, menu, Date Picker and Nav Drawer |

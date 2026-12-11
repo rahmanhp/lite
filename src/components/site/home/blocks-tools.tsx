@@ -27,7 +27,7 @@ export function BlocksAndTools() {
             <h3 className="text-h2 text-fg">{t.blocks.title}</h3>
             <p className="text-body text-fg-muted">{t.blocks.text}</p>
           </div>
-          <div inert aria-hidden="true" className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             {t.blocks.plans.map((plan, i) => (
               <div key={plan.name} className={cn("flex flex-col gap-4 rounded-lg bg-bg p-6", i === 1 ? "border-2 border-primary" : "border border-line")}>
                 <div className="flex items-center justify-between">
@@ -41,7 +41,7 @@ export function BlocksAndTools() {
                 <ul className="flex flex-col gap-2.5">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-2.5 text-small text-fg">
-                      <CheckIcon className="size-4 text-success" />
+                      <CheckIcon aria-hidden="true" className="size-4 text-success" />
                       {feature}
                     </li>
                   ))}

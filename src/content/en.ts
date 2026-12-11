@@ -50,8 +50,9 @@ export const en = {
     findPage: { placeholder: "Find a page", label: "Find a page", empty: "No pages match." },
     theme: { toLight: "Switch to light theme", toDark: "Switch to dark theme", label: "Switch theme" },
     menu: { open: "Open menu", close: "Close menu" },
+    /** How the platform modifier key is written in shortcut hints. */
+    keys: { mac: "⌘", ctrl: "Ctrl" },
     figmaKit: "Figma kit",
-    github: "GitHub",
     version: "Version",
     footer: {
       tagline: "A free design system for every screen: tokens, components, blocks and tools that match in Figma and in code.",
@@ -66,6 +67,9 @@ export const en = {
     breadcrumb: "Breadcrumb",
     onThisPage: "On this page",
     feedback: "Give feedback",
+    openInFigma: "Open in Figma",
+    /** Accessible name of the link icon next to a section heading, followed by the heading. */
+    anchor: "Link to section",
     pager: { label: "Pages", prev: "Previous", next: "Next" },
     do: "Do",
     dont: "Don't",
@@ -73,7 +77,7 @@ export const en = {
       copy: "Copy code",
       copied: "Copied",
       /** Header of a fenced code block, by its language. */
-      languages: { bash: "Terminal", tsx: "TSX", css: "CSS" },
+      languages: { bash: "Terminal", tsx: "TSX", ts: "TypeScript", css: "CSS", json: "JSON" },
     },
   },
   home: {
@@ -82,7 +86,7 @@ export const en = {
       description:
         "A free design system: design tokens, accessible React components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
     },
-    announcement: { badge: "New", text: "Five Lite kits are now on Figma Community" },
+    announcement: { badge: "Soon", text: "Five Lite kits are coming to Figma Community" },
     /**
      * The hero line in parts, as the Figma lines break at 1440px: "Design ▢ and build light," / "▢ clear products for" /
      * "every ▢ screen." (▢ = an icon tile).
@@ -178,6 +182,20 @@ export const en = {
         language: "Language",
         english: "English",
         volume: "Volume",
+        on: "On",
+        period: "Period",
+        decrease: "Decrease",
+        increase: "Increase",
+        add: "Add",
+        moreOptions: "More options",
+        airplane: "Airplane mode",
+        wifi: "Wi-Fi",
+        darkTheme: "Dark theme",
+        unread: "3 unread",
+        loading: "Loading",
+        plans: ["Free", "Pro", "Team"],
+        appearance: ["Automatic", "Light", "Dark"],
+        languages: ["English", "Indonesian", "Japanese"],
       },
     },
     foundations: {
@@ -231,9 +249,9 @@ export const en = {
       title: "Fresh from the changelog.",
       link: "Read the changelog",
       items: [
-        { tag: "Figma", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Five Lite kits on Figma Community", text: "Web, iOS and iPadOS, macOS, Android and Windows, each with its own Foundations and components." },
+        { tag: "Figma", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Five Lite kits, almost ready", text: "Web, iOS and iPadOS, macOS, Android and Windows, each with its own Foundations and components. Coming to Figma Community." },
         { tag: "Icons", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Icons you can swap in seconds", text: "Every icon in a component is a local component in Iconography. Swap in any of 1,253 Lite Icons." },
-        { tag: "Release", date: "8 Dec 2026", isoDate: "2026-12-08", title: "Lite Design System 0.0.0", text: "A new name, a new home and the first Lite tokens in code." },
+        { tag: "Release", date: "8 Dec 2026", isoDate: "2026-12-08", title: "Lite Design System 0.0.0 is on its way", text: "A new name, a new home and the first Lite tokens in code, in the next release." },
       ],
     },
     ecosystem: {
@@ -256,6 +274,8 @@ export const en = {
       text: "Free for personal and commercial work, with credit. Pick a kit or add a component.",
       primary: "Get started",
       secondary: "Open the Figma kits",
+      /** Decorative floating components around the band (hidden from assistive tech). */
+      floating: { avatar: "AP", badge: "New" },
     },
   },
   notFound: {

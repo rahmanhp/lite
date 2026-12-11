@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckIcon, CopyIcon } from "lite-icons-react";
-import { useEffect, useState, type ComponentProps } from "react";
+import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { IconButton } from "./icon-button";
 
@@ -12,10 +12,12 @@ export type CodeBlockProps = Omit<ComponentProps<"figure">, "children"> & {
   copyLabel: string;
   /** Announced and shown on the button for a moment after copying. */
   copiedLabel: string;
+  /** Highlighted code (colored spans made at build time); the plain `code` is shown when it is left out. */
+  children?: ReactNode;
 };
 
 /** Figma `Web / Code Block`: an r8 `surface` frame, a 40px header with a Ghost copy button, JetBrains Mono (Code) body. */
-export function CodeBlock({ code, title, copyLabel, copiedLabel, className, ...props }: CodeBlockProps) {
+export function CodeBlock({ code, title, copyLabel, copiedLabel, className, children, ...props }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -48,7 +50,7 @@ export function CodeBlock({ code, title, copyLabel, copiedLabel, className, ...p
       {!title && copy}
       {/* Focusable so keyboard users can scroll a long line sideways. */}
       <pre tabIndex={0} className={cn("overflow-x-auto p-4 focus-visible:-outline-offset-2 font-mono text-code text-fg", !title && "pr-12")}>
-        <code>{code}</code>
+        <code>{children ?? code}</code>
       </pre>
       <span role="status" className="sr-only">
         {copied ? copiedLabel : ""}

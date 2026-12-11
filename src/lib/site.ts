@@ -8,10 +8,10 @@ export const SITE = {
   /** BCP 47 language of the site: English only for now (see docs/SEO.md). */
   locale: "en-US",
   lang: "en",
-  /** Source code (linked from the docs header). */
-  repo: "https://github.com/rahmanhp/lite",
-  /** Where "Give feedback" on a docs page goes. */
-  feedback: "https://github.com/rahmanhp/lite/issues/new",
+  /** Where "Give feedback" on a docs page goes: the public feedback repo (the code repo is private). */
+  feedback: "https://github.com/rahmanhp/litefeedback/issues/new",
+  /** The Lite Figma file (library), for "Open in Figma" on docs pages. `null` until it is public. */
+  figmaFile: null as string | null,
   /** The Lite profile on Figma Community. `null` until the kits are published. */
   figmaCommunity: null as string | null,
   /** The other members of the Lite ecosystem. `null` until that site is live. */

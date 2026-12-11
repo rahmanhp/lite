@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon } from "lite-icons-react";
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lite-icons-react";
 import type { ComponentProps } from "react";
 import { DayPicker } from "react-day-picker";
 import { cn } from "@/lib/cn";
@@ -8,7 +8,8 @@ import { iconButtonVariants } from "./icon-button";
 
 /**
  * Figma `Web / Date Picker` calendar: 36px days, `primary` for the chosen day and range ends, `primary-subtle`
- * between them, muted days outside the month.
+ * between them, muted days outside the month. `captionLayout="dropdown"` is the `Caption=Dropdown` variant: month and
+ * year dropdowns (native selects under a ghost label, so keyboard and screen readers get the platform picker).
  */
 export function Calendar({ className, classNames, showOutsideDays = true, ...props }: ComponentProps<typeof DayPicker>) {
   return (
@@ -30,7 +31,11 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
         months: "relative flex flex-col gap-4 sm:flex-row",
         month: "flex flex-col gap-0.5",
         month_caption: "flex h-9 items-center justify-center",
-        caption_label: "text-small font-semibold",
+        caption_label: "inline-flex items-center gap-1 text-small font-semibold",
+        dropdowns: "relative z-10 flex items-center gap-1",
+        dropdown_root:
+          "relative inline-flex h-7 items-center rounded-sm pr-1.5 pl-2 transition-colors hover:bg-muted has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
+        dropdown: "absolute inset-0 cursor-pointer appearance-none bg-bg text-fg opacity-0",
         nav: "absolute inset-x-0 top-0 flex h-9 items-center justify-between",
         button_previous: cn(iconButtonVariants({ variant: "ghost", size: "sm" }), "text-fg-muted"),
         button_next: cn(iconButtonVariants({ variant: "ghost", size: "sm" }), "text-fg-muted"),
@@ -55,6 +60,8 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
         Chevron: ({ orientation }) =>
           orientation === "left" ? (
             <ChevronLeftIcon aria-hidden="true" className="size-4" />
+          ) : orientation === "down" ? (
+            <ChevronDownIcon aria-hidden="true" className="size-3 text-fg-muted" />
           ) : (
             <ChevronRightIcon aria-hidden="true" className="size-4" />
           ),

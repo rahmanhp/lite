@@ -1,4 +1,5 @@
 import type { MDXComponents } from "mdx/types";
+import { LinkIcon } from "lite-icons-react";
 import NextLink from "next/link";
 import type { ComponentProps } from "react";
 import { Callout } from "@/components/docs/callout";
@@ -37,15 +38,25 @@ function A({ href = "", children, className, ...props }: ComponentProps<"a">) {
 
 /** Typography of docs pages (Figma Application docs frames), applied to the Markdown in every MDX file. */
 const components: MDXComponents = {
-  h2: ({ children, className, ...props }) => (
-    <h2
-      id={headingId(textOf(children))}
-      className={cn("mt-12 scroll-mt-24 border-t border-line pt-8 text-h2 text-fg first:mt-0", className)}
-      {...props}
-    >
-      {children}
-    </h2>
-  ),
+  h2: ({ children, className, ...props }) => {
+    const text = textOf(children);
+    const id = headingId(text);
+    // The link sits beside the heading (not inside it), so the heading's accessible name stays just its text.
+    return (
+      <div className="group mt-12 flex items-center gap-2 border-t border-line pt-8 first:mt-0">
+        <h2 id={id} className={cn("scroll-mt-24 text-h2 text-fg", className)} {...props}>
+          {children}
+        </h2>
+        <a
+          href={`#${id}`}
+          aria-label={`${copy.docs.anchor}: ${text}`}
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-sm text-fg-muted opacity-0 transition-opacity group-hover:opacity-100 pointer-coarse:opacity-100 hover:text-link focus-visible:opacity-100"
+        >
+          <LinkIcon aria-hidden="true" className="size-5" />
+        </a>
+      </div>
+    );
+  },
   h3: ({ className, ...props }) => <h3 className={cn("mt-6 text-h5 font-semibold text-fg", className)} {...props} />,
   p: ({ className, ...props }) => <p className={cn("mt-5 text-body text-fg-muted", className)} {...props} />,
   ul: ({ className, ...props }) => <ul className={cn("mt-5 flex flex-col gap-2.5", className)} {...props} />,

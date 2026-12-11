@@ -5,6 +5,11 @@
    and "On this page" is a floating card; above it both sit inline. */
 @custom-variant wide (@media (width > 64rem));
 
+/* Keyboard shortcut hints (`data-kbd` on <html>, set by KEYBOARD_SCRIPT): shown only with a keyboard, ⌘ on Apple
+   devices and Ctrl elsewhere. */
+@custom-variant kbd (&:where([data-kbd="mac"] *, [data-kbd="ctrl"] *));
+@custom-variant kbd-ctrl (&:where([data-kbd="ctrl"] *));
+
 /* Dark theme: chosen in the header (`data-theme="dark"`) or, with no choice saved, the system setting. Mirrors the
    selectors that switch the color tokens in tokens.css. */
 @custom-variant dark {
@@ -136,6 +141,23 @@ body {
 ::selection {
   background: var(--color-primary);
   color: var(--color-primary-fg);
+}
+
+/* Code highlighting (build time, `src/lib/highlight.tsx`): every token color is a Lite color token. */
+:root {
+  --liteds-code-foreground: var(--color-fg);
+  --liteds-code-background: transparent;
+  --liteds-code-token-keyword: var(--color-link);
+  --liteds-code-token-string: var(--color-success);
+  --liteds-code-token-string-expression: var(--color-success);
+  --liteds-code-token-constant: var(--color-warning);
+  --liteds-code-token-function: var(--color-info);
+  --liteds-code-token-parameter: var(--color-fg);
+  --liteds-code-token-comment: var(--color-fg-muted);
+  --liteds-code-token-punctuation: var(--color-fg-muted);
+  --liteds-code-token-link: var(--color-link);
+  --liteds-code-token-inserted: var(--color-success);
+  --liteds-code-token-deleted: var(--color-danger);
 }
 
 /* Focus ring: 2px `ring` + 2px offset (Foundations / Shapes). */

@@ -25,7 +25,7 @@ test("the docs page has a breadcrumb, the current page in the sidebar and On thi
     await page.keyboard.press("Escape");
     await expect(drawer).toBeHidden();
     await page.getByRole("button", { name: /On this page/ }).click();
-    await page.getByRole("link", { name: "Why Lite" }).click();
+    await page.getByRole("link", { name: "Why Lite", exact: true }).click();
     await expect(page).toHaveURL(/#why-lite$/);
   } else {
     const sidebar = page.getByRole("navigation", { name: "Docs" });
@@ -48,6 +48,25 @@ test("search opens with the keyboard and goes to a page", async ({ page }) => {
   await expect(dialog).toBeHidden();
 });
 
+test("search finds a section of a page and opens it at that heading", async ({ page }) => {
+  await openPage(page, "/");
+  await page.keyboard.press("ControlOrMeta+k");
+  const dialog = page.getByRole("dialog", { name: "Search" });
+  await dialog.getByRole("combobox", { name: "Search pages" }).fill("is and is not");
+  await expect(dialog.getByRole("option", { name: /Personality \/ Is and is not/ })).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/language/personality#is-and-is-not");
+});
+
+test("section headings link to themselves and code is highlighted", async ({ page }) => {
+  await openPage(page, "/get-started/develop");
+  const heading = page.locator("main h2").first();
+  const id = await heading.getAttribute("id");
+  const name = (await heading.textContent())?.trim();
+  await expect(page.getByRole("link", { name: `Link to section: ${name}` })).toHaveAttribute("href", `#${id}`);
+  await expect(page.locator('figure[data-slot="code-block"] code span[style*="--liteds-code-"]').first()).toBeAttached();
+});
+
 test("the search button opens the same palette", async ({ page }) => {
   await openPage(page, "/get-started/overview");
   await page.getByRole("button", { name: "Search the docs" }).click();
@@ -64,4 +83,18 @@ test("the theme switch overrides the system and is remembered", async ({ page })
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
+});
+
+test("shortcut hints show only with a keyboard", async ({ page, isMobile }) => {
+  await openPage(page, "/get-started/overview");
+  const html = page.locator("html");
+  if (isMobile) {
+    // A touch-only phone: no hints until a hardware key (Tab, a modifier) is pressed.
+    await expect(html).toHaveAttribute("data-kbd", "none");
+    await page.keyboard.press("Tab");
+    await expect(html).toHaveAttribute("data-kbd", /^(mac|ctrl)$/);
+  } else {
+    await expect(html).toHaveAttribute("data-kbd", /^(mac|ctrl)$/);
+    await expect(page.getByRole("button", { name: "Search the docs" }).locator("kbd")).toBeVisible();
+  }
 });

@@ -4,15 +4,13 @@ import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 
 /**
- * Figma docs `Preview`: real components on a `surface` stage. The stage is a picture (inert and hidden from assistive
- * tech), so `label` describes it; `caption` shows under it.
+ * Figma docs `Preview`: live components on a `surface` stage (they work but change nothing outside it). `label` names
+ * the figure for screen readers; `caption` shows under it and names it instead.
  */
 export function Preview({ label, caption, className, children }: { label: string; caption?: string; className?: string; children: ReactNode }) {
   return (
     <figure className="mt-5" aria-label={caption ? undefined : label}>
       <div
-        inert
-        aria-hidden="true"
         className={cn("flex min-h-28 flex-wrap items-center justify-center gap-4 rounded-xl border border-line bg-surface px-6 py-10", className)}
       >
         {children}
@@ -27,8 +25,6 @@ function Example({ kind, caption, children }: { kind: "do" | "dont"; caption: st
   return (
     <figure className="flex flex-col">
       <div
-        inert
-        aria-hidden="true"
         className="flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-xl border border-line bg-surface p-6"
       >
         {children}

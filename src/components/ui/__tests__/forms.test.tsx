@@ -2,6 +2,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { Calendar } from "../calendar";
 import { Checkbox } from "../checkbox";
 import { Field, FieldControl, FieldLabel, FieldMessage } from "../field";
 import { Input } from "../input";
@@ -91,5 +92,18 @@ describe("Checkbox, Radio Group and Switch", () => {
     await userEvent.click(control);
     expect(control).toBeChecked();
     expect(control.className).toContain("w-7");
+  });
+});
+
+describe("Calendar", () => {
+  it("offers month and year dropdowns with the dropdown caption", async () => {
+    render(
+      <Calendar mode="single" captionLayout="dropdown" startMonth={new Date(2020, 0)} endMonth={new Date(2030, 11)} defaultMonth={new Date(2026, 2)} />,
+    );
+    const [month, year] = screen.getAllByRole("combobox");
+    expect(month).toHaveValue("2");
+    expect(year).toHaveValue("2026");
+    await userEvent.selectOptions(year, "2028");
+    expect(screen.getByRole("grid")).toHaveAccessibleName(/March 2028/);
   });
 });

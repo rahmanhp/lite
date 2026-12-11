@@ -180,7 +180,7 @@ export const preview = {
     },
     slider: { title: "Slider", types: { single: "Single", range: "Range" }, volume: "Volume", min: "Minimum price", max: "Maximum price" },
     inputOtp: { title: "Input OTP", label: "Verification code", types: { empty: "Empty", filled: "Filled", error: "Error" } },
-    calendar: { title: "Calendar", types: { single: "Single", range: "Range" } },
+    calendar: { title: "Calendar", types: { single: "Single", range: "Range", dropdown: "Month and year" } },
     datePicker: {
       title: "Date Picker",
       types: { single: "Single", range: "Range" },

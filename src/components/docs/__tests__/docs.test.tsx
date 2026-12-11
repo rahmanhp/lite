@@ -39,14 +39,14 @@ describe("docs blocks", () => {
     expect(screen.getByRole("button", { name: "Copy code" })).toBeInTheDocument();
   });
 
-  it("hides preview stages from assistive tech and labels them", () => {
+  it("labels preview stages and keeps their components usable", () => {
     render(
       <Preview label="Two buttons.">
         <button type="button">Save</button>
       </Preview>,
     );
     expect(screen.getByRole("figure", { name: "Two buttons." })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
   });
 
   it("captions Do and Don't examples", () => {

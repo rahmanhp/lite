@@ -5,7 +5,8 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
-import { THEME_SCRIPT } from "@/components/site/theme-toggle";
+import { KEYBOARD_SCRIPT } from "@/lib/keyboard";
+import { THEME_SCRIPT } from "@/lib/theme";
 import { en as copy } from "@/content/en";
 import { SITE } from "@/lib/site";
 
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // The theme script may set `data-theme` before React hydrates, hence suppressHydrationWarning on <html> only.
     <html lang={SITE.lang} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + KEYBOARD_SCRIPT }} />
       </head>
       <body className="min-h-dvh bg-bg text-body text-fg antialiased">
         {children}

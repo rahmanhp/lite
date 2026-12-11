@@ -4,7 +4,7 @@ import { ChevronDownIcon, ChevronRightIcon, MagnifyingIcon } from "lite-icons-re
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { Kbd } from "@/components/ui/kbd";
+import { Shortcut } from "./shortcut";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import type { NavGroup, NavItem } from "@/lib/docs-nav";
@@ -136,11 +136,10 @@ export function DocsSidebar({ groups, className }: { groups: NavGroup[]; classNa
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t.placeholder}
           aria-label={t.label}
+          aria-keyshortcuts="/"
           className="h-9 w-full rounded-md border border-line bg-bg pr-10 pl-9 text-small text-fg transition-colors placeholder:text-fg-subtle hover:border-line-strong focus-visible:border-link focus-visible:ring-1 focus-visible:ring-link focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
-        <Kbd aria-hidden="true" className="absolute top-1/2 right-2 -translate-y-1/2">
-          /
-        </Kbd>
+        <Shortcut keys="/" className="absolute top-1/2 right-2 -translate-y-1/2" />
       </div>
       {shown.length === 0 ? (
         <p className="px-3 py-2 text-small text-fg-muted">{t.empty}</p>

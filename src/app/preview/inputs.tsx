@@ -141,6 +141,17 @@ export function InputsPreview() {
               className="rounded-lg border border-line p-3"
             />
           </div>
+          <div className="flex flex-col gap-3">
+            <p className="text-caption text-fg-muted">{s.calendar.types.dropdown}</p>
+            <Calendar
+              mode="single"
+              captionLayout="dropdown"
+              startMonth={new Date(1950, 0)}
+              endMonth={new Date(2035, 11)}
+              defaultMonth={MONTH}
+              className="rounded-lg border border-line p-3"
+            />
+          </div>
         </div>
       </PreviewSection>
 
