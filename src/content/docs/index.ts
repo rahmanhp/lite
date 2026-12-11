@@ -34,4 +34,12 @@ export const DOC_CONTENT: Record<string, () => Promise<{ default: MDXContent }>>
   "components/macos": () => import("./components/macos.mdx"),
   "components/android": () => import("./components/android.mdx"),
   "components/windows": () => import("./components/windows.mdx"),
+  "blocks/overview": () => import("./blocks/overview.mdx"),
+  "blocks/authentication": () => import("./blocks/authentication.mdx"),
+  "blocks/onboarding": () => import("./blocks/onboarding.mdx"),
+  "blocks/dashboard": () => import("./blocks/dashboard.mdx"),
+  "blocks/data-and-settings": () => import("./blocks/data-and-settings.mdx"),
+  "blocks/marketing": () => import("./blocks/marketing.mdx"),
+  "blocks/app-patterns": () => import("./blocks/app-patterns.mdx"),
+  "blocks/adaptive": () => import("./blocks/adaptive.mdx"),
 };

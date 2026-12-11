@@ -32,6 +32,14 @@ export const ROUTES = [
   "/components/macos",
   "/components/android",
   "/components/windows",
+  "/blocks/overview",
+  "/blocks/authentication",
+  "/blocks/onboarding",
+  "/blocks/dashboard",
+  "/blocks/data-and-settings",
+  "/blocks/marketing",
+  "/blocks/app-patterns",
+  "/blocks/adaptive",
 ] as const;
 
 /** Opens a page with Vercel's scripts stubbed (they only exist on Vercel) and waits for it to hydrate. */

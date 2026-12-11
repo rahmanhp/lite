@@ -2,6 +2,7 @@ import type { MDXComponents } from "mdx/types";
 import { LinkIcon } from "lite-icons-react";
 import NextLink from "next/link";
 import type { ComponentProps } from "react";
+import { BlockPreview } from "@/components/docs/block-preview";
 import { Callout } from "@/components/docs/callout";
 import { CardGrid, DocCard } from "@/components/docs/cards";
 import { ComponentGroup, ComponentTile } from "@/components/docs/catalog";
@@ -119,6 +120,7 @@ const components: MDXComponents = {
   DocCard,
   ComponentGroup,
   ComponentTile,
+  BlockPreview,
   Callout,
   Steps,
   Step,

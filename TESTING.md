@@ -19,6 +19,7 @@ CI runs lint, typecheck, unit tests, build and end-to-end tests on every push an
 | Release date of the `package.json` version from `CHANGELOG.md` | `src/lib/__tests__/release.test.ts` |
 | Sitemap `lastModified` = release date (only `/` on production, ready docs pages elsewhere), robots blocks previews | `src/app/__tests__/sitemap.test.ts` |
 | Docs nav: registry, `ready` flags and MDX files agree; links, labels, pager, headings; production gate | `src/lib/__tests__/docs-nav.test.ts` |
+| Blocks (jsdom): every block in the registry has its file and frame header, renders, and the adaptive block shows its detail view with a link back | `src/components/blocks/__tests__/blocks.test.tsx` |
 | Docs blocks (jsdom): Steps numbering, Callout as a note, code block header, labeled live preview stages, Do and Don't, card links only to pages that exist, foundation samples (no nested paragraphs, icon grid labeled, material stage decorative) | `src/components/docs/__tests__/docs.test.tsx` |
 | Site shell (jsdom): coming-soon page, docs sidebar filter and `/`, theme toggle | `src/components/site/__tests__/site.test.tsx` |
 | Build-time code highlighting: Lite token variables, text kept, supported languages | `src/lib/__tests__/highlight.test.tsx` |

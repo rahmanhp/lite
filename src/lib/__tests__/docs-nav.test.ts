@@ -24,7 +24,8 @@ describe("docs registry", () => {
   it("links only ready pages", () => {
     expect(docHref("get-started/overview")).toBe("/get-started/overview");
     expect(docHref("foundations/color")).toBe("/foundations/color");
-    expect(docHref("blocks/dashboard")).toBeNull();
+    expect(docHref("blocks/dashboard")).toBe("/blocks/dashboard");
+    expect(docHref("tools/type-scale")).toBeNull();
     expect(sectionHref("get-started")).toBe("/get-started/overview");
     expect(sectionHref("tools")).toBeNull();
     expect(getNavTree().every((group) => group.href && group.items.length > 0)).toBe(true);

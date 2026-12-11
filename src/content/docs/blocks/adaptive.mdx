@@ -1,0 +1,21 @@
+One block, three layouts. It reads the width of its container, not the screen, so it works in a page, a panel or a dialog.
+
+## Compact
+
+Below 768px there is one column: the list, then the detail with a link back.
+
+<BlockPreview id="list-detail" width={375} />
+
+<BlockPreview id="list-detail" width={375} props={{ view: "detail" }} />
+
+## Medium
+
+From 768px the sidebar folds into icons and the list sits beside the detail.
+
+<BlockPreview id="list-detail" width={768} />
+
+## Expanded
+
+From 1024px the full sidebar, the list and the detail are all visible.
+
+<BlockPreview id="list-detail" width={1280} />

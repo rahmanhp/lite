@@ -1,0 +1,63 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { BLOCKS, type BlockId } from "@/components/blocks";
+import { CodeBlock } from "@/components/ui/code-block";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { blocks } from "@/content/blocks";
+import { highlight } from "@/lib/highlight";
+
+type BlockPreviewProps = {
+  id: BlockId;
+  /** A fixed canvas width in px (the Adaptive page shows one block at 375, 768 and 1280); the canvas scrolls sideways. */
+  width?: number;
+  /** Props for the block, such as `{ view: "detail" }`. */
+  props?: Record<string, unknown>;
+};
+
+/**
+ * One block on its docs page (Figma `BlockPreview`): a header with title and subtitle, Preview and Code tabs, and the
+ * block on a surface canvas. The Code tab shows the block's own file, read and colored at build time.
+ */
+export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
+  const Block = BLOCKS[id] as React.ComponentType<Record<string, unknown>>;
+  const [title, subtitle] = blocks.headers[id];
+  const source = await readFile(path.join(process.cwd(), "src/components/blocks", `${id}.tsx`), "utf8");
+  const code = source.replace(/\n$/, "");
+  const t = blocks.frame;
+  return (
+    <section aria-label={title} className="mt-6 overflow-hidden rounded-lg border border-line">
+      <Tabs defaultValue="preview">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
+          <div className="min-w-0">
+            <h3 className="text-small font-semibold text-fg">{title}</h3>
+            <p className="text-caption text-fg-muted">{subtitle}</p>
+          </div>
+          <TabsList variant="pill" aria-label={t.views}>
+            <TabsTrigger value="preview">{t.preview}</TabsTrigger>
+            <TabsTrigger value="code">{t.code}</TabsTrigger>
+          </TabsList>
+        </header>
+        <TabsContent value="preview" className="mt-0">
+          <div
+            role="group"
+            aria-label={t.canvas(title)}
+            tabIndex={width ? 0 : undefined}
+            className="relative overflow-x-auto bg-surface @container focus-visible:-outline-offset-2"
+          >
+            <div
+              className={width ? "mx-auto box-content border-x border-line bg-bg" : "flex min-h-60 items-center justify-center p-4 *:min-w-0 sm:p-10"}
+              style={width ? { width } : undefined}
+            >
+              <Block {...props} />
+            </div>
+          </div>
+        </TabsContent>
+        <TabsContent value="code" className="mt-0">
+          <CodeBlock code={code} title={t.file(id)} copyLabel={t.copy} copiedLabel={t.copied} className="rounded-none border-0 [&_pre]:max-h-120">
+            {await highlight(code, "tsx")}
+          </CodeBlock>
+        </TabsContent>
+      </Tabs>
+    </section>
+  );
+}

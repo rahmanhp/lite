@@ -5,6 +5,14 @@
    and "On this page" is a floating card; above it both sit inline. */
 @custom-variant wide (@media (width > 64rem));
 
+/* Container sizes for blocks (`@container` + `@sm:` / `@md:` / `@lg:`), equal to the breakpoint tokens, so a block
+   lays out by the space it gets: the same at a given width in a page or in a docs preview. */
+@theme {
+  --container-sm: 40rem;
+  --container-md: 48rem;
+  --container-lg: 64rem;
+}
+
 /* Keyboard shortcut hints (`data-kbd` on <html>, set by KEYBOARD_SCRIPT): shown only with a keyboard, ⌘ on Apple
    devices and Ctrl elsewhere. */
 @custom-variant kbd (&:where([data-kbd="mac"] *, [data-kbd="ctrl"] *));
