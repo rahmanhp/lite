@@ -30,6 +30,9 @@ live demos). Lite Icons and Lite Logos follow this when their sites grow (see do
 ## Project Context:
 - Lite, a free design system (tokens, components, blocks, tools, Figma library and plugins). Repo and Vercel project `lite`, site litedesignsystem.vercel.app. Every new name uses the prefix `liteds` (npm `@liteds/*`, storage keys `liteds:`).
 - Phase 0 (now): one coming-soon page at `/`, for SEO. Tool pages and full features come with the official release.
+- Repos: `rahmanhp/lite`, `rahmanhp/liteicons` and `rahmanhp/litelogos` stay private forever; only `rahmanhp/litefeedback` is public (Discussions and Issues for the whole ecosystem). Never link to the private repos from any site; feedback always goes to `litefeedback`.
+- Versions: Lite, Lite Icons and Lite Logos all start at 0.0.0, then each moves on its own. A major change in Lite means Lite Icons and Lite Logos adapt. Every major, minor or patch bump is discussed with Rahman first. Before 0.0.0, Lite Icons and Lite Logos install Lite packages from npm prereleases (`0.0.0-next.N`, dist-tag `next`) and switch to `0.0.0` at the release.
+- Figma kits are called **Lite UI Kits** (one kit: "Lite Web UI Kit", "Lite iOS and iPadOS UI Kit"…).
 - Site language: English only for now (no other languages planned yet); every visible string still lives in `src/content/` (`en.ts`).
 
 ## Language & Communication Style:

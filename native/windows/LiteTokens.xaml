@@ -15,7 +15,7 @@
       <Color x:Key="LiteFgColor">#FF0A0A0A</Color>
       <Color x:Key="LiteFgMutedColor">#FF525252</Color>
       <Color x:Key="LiteFgSubtleColor">#FF737373</Color>
-      <Color x:Key="LiteInverseColor">#FFFFFFFF</Color>
+      <Color x:Key="LiteInverseColor">#FF0A0A0A</Color>
       <Color x:Key="LitePrimaryColor">#FF1955FF</Color>
       <Color x:Key="LitePrimaryHoverColor">#FF0D41DA</Color>
       <Color x:Key="LitePrimaryFgColor">#FFFFFFFF</Color>
@@ -42,7 +42,7 @@
       <SolidColorBrush x:Key="LiteFgBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="LiteFgMutedBrush" Color="#FF525252" />
       <SolidColorBrush x:Key="LiteFgSubtleBrush" Color="#FF737373" />
-      <SolidColorBrush x:Key="LiteInverseBrush" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="LiteInverseBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="LitePrimaryBrush" Color="#FF1955FF" />
       <SolidColorBrush x:Key="LitePrimaryHoverBrush" Color="#FF0D41DA" />
       <SolidColorBrush x:Key="LitePrimaryFgBrush" Color="#FFFFFFFF" />
@@ -71,7 +71,7 @@
       <Color x:Key="LiteFgColor">#FFFAFAFA</Color>
       <Color x:Key="LiteFgMutedColor">#FFA3A3A3</Color>
       <Color x:Key="LiteFgSubtleColor">#FF737373</Color>
-      <Color x:Key="LiteInverseColor">#FF0A0A0A</Color>
+      <Color x:Key="LiteInverseColor">#FFFAFAFA</Color>
       <Color x:Key="LitePrimaryColor">#FF1955FF</Color>
       <Color x:Key="LitePrimaryHoverColor">#FF3F78FF</Color>
       <Color x:Key="LitePrimaryFgColor">#FFFFFFFF</Color>
@@ -98,7 +98,7 @@
       <SolidColorBrush x:Key="LiteFgBrush" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="LiteFgMutedBrush" Color="#FFA3A3A3" />
       <SolidColorBrush x:Key="LiteFgSubtleBrush" Color="#FF737373" />
-      <SolidColorBrush x:Key="LiteInverseBrush" Color="#FF0A0A0A" />
+      <SolidColorBrush x:Key="LiteInverseBrush" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="LitePrimaryBrush" Color="#FF1955FF" />
       <SolidColorBrush x:Key="LitePrimaryHoverBrush" Color="#FF3F78FF" />
       <SolidColorBrush x:Key="LitePrimaryFgBrush" Color="#FFFFFFFF" />

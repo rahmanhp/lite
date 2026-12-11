@@ -54,6 +54,7 @@ export const en = {
     keys: { mac: "⌘", ctrl: "Ctrl" },
     figmaKit: "Figma kit",
     version: "Version",
+    lastUpdated: (date: string) => `Last updated ${date}`,
     footer: {
       tagline: "A free design system for every screen: tokens, components, blocks and tools that match in Figma and in code.",
       columns: { docs: "Docs", resources: "Resources", ecosystem: "Lite ecosystem", legal: "Legal" },
@@ -86,7 +87,7 @@ export const en = {
       description:
         "A free design system: design tokens, accessible React components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
     },
-    announcement: { badge: "Soon", text: "Five Lite kits are coming to Figma Community" },
+    announcement: { badge: "Soon", text: "Five Lite UI Kits are coming to Figma Community" },
     /**
      * The hero line in parts, as the Figma lines break at 1440px: "Design ▢ and build light," / "▢ clear products for" /
      * "every ▢ screen." (▢ = an icon tile).
@@ -130,7 +131,7 @@ export const en = {
       design: {
         title: "Design",
         text: "Duplicate a Lite kit for your platform. Variables, text styles and components are ready, in Light and Dark.",
-        link: "Open the Figma kits",
+        link: "Open the Lite UI Kits",
         layers: "Layers",
         tree: ["Sign in", "Header", "Field", "Button", "Footer"],
         primary: "Get started",
@@ -249,7 +250,7 @@ export const en = {
       title: "Fresh from the changelog.",
       link: "Read the changelog",
       items: [
-        { tag: "Figma", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Five Lite kits, almost ready", text: "Web, iOS and iPadOS, macOS, Android and Windows, each with its own Foundations and components. Coming to Figma Community." },
+        { tag: "Figma", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Five Lite UI Kits, almost ready", text: "Web, iOS and iPadOS, macOS, Android and Windows, each with its own Foundations and components. Coming to Figma Community." },
         { tag: "Icons", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Icons you can swap in seconds", text: "Every icon in a component is a local component in Iconography. Swap in any of 1,253 Lite Icons." },
         { tag: "Release", date: "8 Dec 2026", isoDate: "2026-12-08", title: "Lite Design System 0.0.0 is on its way", text: "A new name, a new home and the first Lite tokens in code, in the next release." },
       ],
@@ -273,7 +274,7 @@ export const en = {
       title: "Start building with Lite.",
       text: "Free for personal and commercial work, with credit. Pick a kit or add a component.",
       primary: "Get started",
-      secondary: "Open the Figma kits",
+      secondary: "Open the Lite UI Kits",
       /** Decorative floating components around the band (hidden from assistive tech). */
       floating: { avatar: "AP", badge: "New" },
     },

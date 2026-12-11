@@ -90,7 +90,7 @@ public enum LiteTokens {
     public static let fg = SwiftUI.Color(liteLight: 0x0A0A0AFF, dark: 0xFAFAFAFF)
     public static let fgMuted = SwiftUI.Color(liteLight: 0x525252FF, dark: 0xA3A3A3FF)
     public static let fgSubtle = SwiftUI.Color(liteLight: 0x737373FF, dark: 0x737373FF)
-    public static let inverse = SwiftUI.Color(liteLight: 0xFFFFFFFF, dark: 0x0A0A0AFF)
+    public static let inverse = SwiftUI.Color(liteLight: 0x0A0A0AFF, dark: 0xFAFAFAFF)
     public static let primary = SwiftUI.Color(liteLight: 0x1955FFFF, dark: 0x1955FFFF)
     public static let primaryHover = SwiftUI.Color(liteLight: 0x0D41DAFF, dark: 0x3F78FFFF)
     public static let primaryFg = SwiftUI.Color(liteLight: 0xFFFFFFFF, dark: 0xFFFFFFFF)

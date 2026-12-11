@@ -83,11 +83,11 @@
     },
     "inverse": {
       "$type": "color",
-      "$value": "{color.white}",
+      "$value": "{color.neutral.950}",
       "$extensions": {
         "liteds.modes": {
-          "light": "{color.white}",
-          "dark": "{color.neutral.950}"
+          "light": "{color.neutral.950}",
+          "dark": "{color.neutral.50}"
         }
       }
     },

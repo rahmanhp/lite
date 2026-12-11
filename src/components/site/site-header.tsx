@@ -4,14 +4,15 @@ import { Button } from "@/components/ui/button";
 import { en as copy } from "@/content/en";
 import { getHeadings } from "@/lib/docs";
 import { READY_DOCS, docHref, getNavTree } from "@/lib/docs-nav";
-import packageJson from "../../../package.json";
+import { getCurrentRelease } from "@/lib/release";
 import { SiteMenu } from "./site-menu";
 import { SiteSearch } from "./site-search";
 import { ThemeToggle } from "./theme-toggle";
+import { VersionBadge } from "./version-badge";
 
 /**
  * Figma `Site / Header`: a 64px sticky bar on `material/bar` with the bar blur and a `line` bottom border.
- * Home shows the section links and the Figma kit button; Docs shows the version (no GitHub link while the repo is private). Up to 1024px both become
+ * Both show the version (hover or focus shows the last release date); Home adds the section links and the Figma kit button. No GitHub link: the repo stays private. Up to 1024px both become
  * Compact: the logo, then search, theme and the menu button that opens the docs sidebar in a drawer.
  */
 export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
@@ -19,6 +20,7 @@ export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
   // Built at build time from each ready page's `## ` headings, so search also finds sections without a request.
   const sections = Object.fromEntries(READY_DOCS.map((entry) => [entry.href, getHeadings(entry.key)]));
   const figmaKits = docHref("resources/figma-kits");
+  const release = getCurrentRelease();
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-line bg-material-bar backdrop-blur-bar">
@@ -33,11 +35,7 @@ export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
           <NextLink href="/" className="inline-flex rounded-sm">
             <SiteLogo />
           </NextLink>
-          {variant === "docs" && (
-            <span className="rounded-full bg-muted px-2 py-0.5 text-caption font-medium text-fg-muted">
-              <span className="sr-only">{copy.site.version} </span>v{packageJson.version}
-            </span>
-          )}
+          <VersionBadge version={release.version} updated={formatDate(release.isoDate)} />
         </div>
 
         {variant === "home" && (
@@ -67,4 +65,10 @@ export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
       </div>
     </header>
   );
+}
+
+/** "2026-12-10" → "10 Dec 2026", in UTC so the build machine's time zone never shifts the day. */
+function formatDate(isoDate: string | null) {
+  if (!isoDate) return null;
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(isoDate));
 }

@@ -38,7 +38,7 @@ export function Ecosystem() {
     <HomeSection id="ecosystem" eyebrow={t.eyebrow} title={t.title} lead={t.lead}>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 md:p-10">
-          <div aria-hidden="true" className="grid grid-cols-5 gap-y-6 rounded-xl border border-line bg-bg p-6 text-fg sm:grid-cols-10 [&_svg]:size-5">
+          <div aria-hidden="true" className="grid grid-cols-5 content-center gap-y-6 rounded-xl border border-line bg-bg p-6 text-fg sm:grid-cols-10 lg:min-h-52 [&_svg]:size-5">
             {ICONS.map((Icon, i) => (
               <Icon key={i} />
             ))}
@@ -50,7 +50,7 @@ export function Ecosystem() {
           </ArrowLink>
         </div>
         <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 md:p-10">
-          <div className="flex flex-col gap-2 rounded-xl border border-line bg-bg p-6">
+          <div className="flex flex-col justify-center gap-2 rounded-xl border border-line bg-bg p-6 lg:min-h-52">
             <p className="flex flex-col gap-1">
               <span className="text-display-section-mobile text-fg md:text-display-section-laptop">{t.logos.count}</span>
               <span className="text-body text-fg-muted">{t.logos.countLabel}</span>

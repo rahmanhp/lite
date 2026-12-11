@@ -389,7 +389,15 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   `Durations` / `Duration`, `IconGrid`, `IconSizes`); live demos in `src/components/docs/live.tsx` (`MenuDemo`, a real
   Dropdown Menu; `ToastDemo`, a real Toast). Patterns and Accessibility use real components (Field, Progress,
   Skeleton, Spinner, Empty State, Checkbox, Avatar). `Swatch` covers every color role.
-- **Waves left:** 4 Components, 5 Blocks and Tools, 6 Resources and legal.
+- **Stage 1 audit (11 Dec 2026):** `color/inverse` is now the opposite of `bg` (neutral-950 Light, neutral-50 Dark) in
+  Figma and `tokens/`; `ease/standard` and `radius/2xl` moved to Trash as "(old)"; the Home motion card uses
+  100/150/250 ms; the Lite ecosystem cards have equal visual blocks (Figma and code); the version chip shows in both
+  headers with a "Last updated" tooltip from `CHANGELOG.md` (Figma `Site / Header / Version (hover)` on Local
+  Components); "Kits" is now **Lite UI Kits** (Figma page `⤷ Lite UI Kits`, Home section, copy). Foundations already
+  matched the tokens (per-platform columns stay as they are).
+- **Plan to 0.0.0:** 2 Components, 3 Blocks (with adaptive and foldable), 4 Tools (working), 5 Resources and the
+  `@liteds/*` packages as `0.0.0-next.N`, 6 design and listing drafts for the nine Lite plugins, 7 sync the five Lite UI
+  Kits, 8 Lite Icons, 9 Lite Logos, 10 release. Plugins are submitted after 0.0.0.
 - **Notes for Rahman:** motion values follow the tokens (100/150/250 ms) rather than the Figma Home card
   (100/200/300); card radii use tokens. What's new, the Home announcement and Home news say the 0.0.0 rename release
   and the five kits are in progress (not yet public), so the code copy differs from the Figma stand-in; update both
