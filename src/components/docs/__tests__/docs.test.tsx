@@ -28,14 +28,12 @@ describe("docs blocks", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
-  it("names a code block after its language", () => {
-    render(
-      <DocCode>
-        <code className="language-bash">{"npm install\n"}</code>
-      </DocCode>,
-    );
+  it("names a code block after its language and highlights it at build time", async () => {
+    // DocCode is an async Server Component: await it, then render what it returns.
+    const { container } = render(await DocCode({ children: <code className="language-bash">{"npm install\n"}</code> }));
     expect(screen.getByText("Terminal")).toBeInTheDocument();
-    expect(screen.getByText("npm install")).toBeInTheDocument();
+    expect(container.querySelector("pre code")).toHaveTextContent("npm install");
+    expect(container.querySelector('pre code span[style*="--liteds-code-"]')).not.toBeNull();
     expect(screen.getByRole("button", { name: "Copy code" })).toBeInTheDocument();
   });
 
