@@ -1,16 +1,31 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Fill class per color role shown on the Visual style page (static, so Tailwind sees every class). */
+/** Fill class per color role shown on the Visual style and Color pages (static, so Tailwind sees every class). */
 const SWATCH = {
   bg: "bg-bg",
   surface: "bg-surface",
+  muted: "bg-muted",
+  inverse: "bg-inverse",
   fg: "bg-fg",
+  "fg-muted": "bg-fg-muted",
+  "fg-subtle": "bg-fg-subtle",
+  line: "bg-line",
+  "line-strong": "bg-line-strong",
+  link: "bg-link",
+  ring: "bg-ring",
   primary: "bg-primary",
+  "primary-hover": "bg-primary-hover",
+  "primary-fg": "bg-primary-fg",
   "primary-subtle": "bg-primary-subtle",
   success: "bg-success",
   warning: "bg-warning",
   danger: "bg-danger",
+  info: "bg-info",
+  "success-subtle": "bg-success-subtle",
+  "warning-subtle": "bg-warning-subtle",
+  "danger-subtle": "bg-danger-subtle",
+  "info-subtle": "bg-info-subtle",
 } as const;
 
 /** Figma docs `Swatches`: four per row (two on phones). */

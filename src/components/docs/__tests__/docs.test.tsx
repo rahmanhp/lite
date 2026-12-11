@@ -5,6 +5,7 @@ import { Callout } from "@/components/docs/callout";
 import { DocCard } from "@/components/docs/cards";
 import { DocCode } from "@/components/docs/code";
 import { Do, DoDont, Dont, Preview } from "@/components/docs/demo";
+import { IconGrid, MaterialStage, Specimen } from "@/components/docs/foundations";
 import { Step, Steps } from "@/components/docs/steps";
 
 afterEach(cleanup);
@@ -76,5 +77,19 @@ describe("docs blocks", () => {
     expect(screen.queryByRole("link", { name: "Read the changelog" })).toBeNull();
     expect(screen.queryByRole("link", { name: /Follow/ })).toBeNull();
     expect(screen.getByRole("link", { name: "Start developing" })).toHaveAttribute("href", "/get-started/develop");
+  });
+  it("keeps foundation samples valid and decorative where they only illustrate", () => {
+    const { container } = render(
+      <>
+        <Specimen family="Manrope" weights="Regular">
+          <p>Sample text</p>
+        </Specimen>
+        <IconGrid label="Lite Icons on a 24px grid" />
+        <MaterialStage brand="Lite" nav={["Docs"]} title="Getting started" text="Body" menu={["Copy link"]} />
+      </>,
+    );
+    expect(container.querySelector("p p")).toBeNull();
+    expect(screen.getByRole("img", { name: "Lite Icons on a 24px grid" })).toBeInTheDocument();
+    expect(screen.getByText("Getting started").closest("[aria-hidden='true']")).not.toBeNull();
   });
 });

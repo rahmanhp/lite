@@ -1,0 +1,37 @@
+## Spacing
+
+Use steps of 4px. Smaller gaps group items; larger gaps separate sections.
+
+<SpacingScale>
+  <SpaceRow step={1} />
+  <SpaceRow step={2} />
+  <SpaceRow step={3} />
+  <SpaceRow step={4} />
+  <SpaceRow step={6} />
+  <SpaceRow step={8} />
+  <SpaceRow step={12} />
+  <SpaceRow step={16} />
+  <SpaceRow step={24} />
+</SpacingScale>
+
+## Breakpoints
+
+| Token | Min width | Prefix | Typical screen |
+| ----- | --------- | ------ | -------------- |
+| sm    | 640px     | `sm:`  | Large phones   |
+| md    | 768px     | `md:`  | Tablets        |
+| lg    | 1024px    | `lg:`  | Laptops        |
+| xl    | 1280px    | `xl:`  | Desktops       |
+
+## Containers
+
+- Text: 760px wide, for docs and articles.
+- Content: 1200px, for marketing pages.
+- Full: edge to edge, for dashboards and apps.
+
+## Touch targets
+
+<Callout title="44px on touch screens">
+  Controls can look smaller, but their hit area is at least 44 by 44px on touch
+  devices.
+</Callout>

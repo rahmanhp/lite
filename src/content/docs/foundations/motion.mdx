@@ -1,0 +1,27 @@
+## Duration
+
+<Durations>
+  <Duration name="duration/fast" ms={100}>Hover, press and focus</Duration>
+  <Duration name="duration/normal" ms={150}>Menus, tooltips and toggles</Duration>
+  <Duration name="duration/slow" ms={250}>Dialogs, drawers and pages</Duration>
+</Durations>
+
+## Easing
+
+| Token         | Curve                            | Use for                              |
+| ------------- | -------------------------------- | ------------------------------------ |
+| `ease/out`    | `cubic-bezier(0.22, 1, 0.36, 1)` | Things that enter or move            |
+| `ease/in-out` | `cubic-bezier(0.45, 0, 0.55, 1)` | Things that change in place or leave |
+
+## What can move
+
+- Animate opacity and transform only. They stay smooth on every device.
+- Never animate layout: width, height or position in the flow.
+- Keep decorative motion out of the interface.
+
+## Reduced motion
+
+<Callout tone="success" title="Respects prefers-reduced-motion">
+  When reduced motion is on, Lite swaps movement for a quick fade or no
+  animation at all.
+</Callout>

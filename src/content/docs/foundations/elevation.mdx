@@ -1,0 +1,36 @@
+## Levels
+
+<Levels>
+  <Level level="line">Flat with line</Level>
+  <Level level="sm">Elevation/sm</Level>
+  <Level level="md">Elevation/md</Level>
+  <Level level="lg">Elevation/lg</Level>
+</Levels>
+
+## When to use
+
+| Level | Use for                                  |
+| ----- | ---------------------------------------- |
+| Line  | Cards, tables, inputs and sections       |
+| sm    | Cards that lift on hover, sticky headers |
+| md    | Menus, popovers, tooltips, select lists  |
+| lg    | Dialogs, toasts and command palettes     |
+
+<Preview label="A button that opens a menu (Elevation/md) and one that shows a toast (Elevation/lg).">
+  <MenuDemo
+    label="Open menu"
+    items={[["Edit", "⌘E"], ["Duplicate", "⌘D"], ["Share"]]}
+  />
+  <ToastDemo
+    button="Archive message"
+    title="Message archived"
+    text="You can find it in Archive."
+    action="Undo"
+    actionAlt="Undo archiving the message"
+    close="Close"
+  />
+</Preview>
+
+## In Dark
+
+Shadows are hard to see on dark surfaces, so floating layers keep a `color/line` border in both themes. In Dark, the line carries the edge.

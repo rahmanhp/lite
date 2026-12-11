@@ -7,7 +7,7 @@ test("a section URL redirects to its first page", async ({ page }) => {
 });
 
 test("a docs page that does not exist yet is a 404", async ({ page }) => {
-  const response = await page.goto("/foundations/color");
+  const response = await page.goto("/blocks/dashboard");
   expect(response?.status()).toBe(404);
 });
 

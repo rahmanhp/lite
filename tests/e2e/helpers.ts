@@ -11,6 +11,20 @@ export const ROUTES = [
   "/language/personality",
   "/language/visual-style",
   "/language/brand-assets",
+  "/practices/accessibility",
+  "/practices/writing",
+  "/practices/handoff",
+  "/practices/patterns",
+  "/practices/design-tokens",
+  "/foundations/overview",
+  "/foundations/color",
+  "/foundations/typography",
+  "/foundations/layout",
+  "/foundations/shapes",
+  "/foundations/elevation",
+  "/foundations/materials",
+  "/foundations/motion",
+  "/foundations/iconography",
 ] as const;
 
 /** Opens a page with Vercel's scripts stubbed (they only exist on Vercel) and waits for it to hydrate. */

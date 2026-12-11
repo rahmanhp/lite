@@ -7,9 +7,13 @@ import {
   CubeIcon,
   GridFourIcon,
   HeartIcon,
+  InfoIcon,
   LayoutIcon,
+  MoonIcon,
   SparkleIcon,
   StarIcon,
+  TextAaIcon,
+  WarningIcon,
 } from "lite-icons-react";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
@@ -28,6 +32,10 @@ const ICONS = {
   star: StarIcon,
   heart: HeartIcon,
   check: CheckIcon,
+  text: TextAaIcon,
+  moon: MoonIcon,
+  info: InfoIcon,
+  warning: WarningIcon,
 } as const;
 
 /** Cards in a responsive grid: one column on phones, two from 640px, `cols` (2 or 3) from 1024px in the content column. */

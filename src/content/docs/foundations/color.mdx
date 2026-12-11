@@ -1,0 +1,57 @@
+## Surfaces
+
+<Swatches>
+  <Swatch name="Background" role="bg" />
+  <Swatch name="Surface" role="surface" />
+  <Swatch name="Muted" role="muted" />
+  <Swatch name="Inverse" role="inverse" />
+</Swatches>
+
+## Text and lines
+
+<Swatches>
+  <Swatch name="Foreground" role="fg" />
+  <Swatch name="Muted text" role="fg-muted" />
+  <Swatch name="Subtle text" role="fg-subtle" />
+  <Swatch name="Line" role="line" />
+  <Swatch name="Strong line" role="line-strong" />
+  <Swatch name="Link" role="link" />
+  <Swatch name="Focus ring" role="ring" />
+</Swatches>
+
+## Primary
+
+Blue is for actions and selection. Keep it to about 10% of the screen.
+
+<Swatches>
+  <Swatch name="Primary" role="primary" />
+  <Swatch name="Primary hover" role="primary-hover" />
+  <Swatch name="On primary" role="primary-fg" />
+  <Swatch name="Primary subtle" role="primary-subtle" />
+</Swatches>
+
+## Status
+
+<Swatches>
+  <Swatch name="Success" role="success" />
+  <Swatch name="Warning" role="warning" />
+  <Swatch name="Danger" role="danger" />
+  <Swatch name="Info" role="info" />
+  <Swatch name="Success subtle" role="success-subtle" />
+  <Swatch name="Warning subtle" role="warning-subtle" />
+  <Swatch name="Danger subtle" role="danger-subtle" />
+  <Swatch name="Info subtle" role="info-subtle" />
+</Swatches>
+
+<Preview label="Three status badges: Active, Pending and Failed.">
+  <Badge variant="success" size="md" dot>Active</Badge>
+  <Badge variant="warning" size="md" dot>Pending</Badge>
+  <Badge variant="danger" size="md" dot>Failed</Badge>
+</Preview>
+
+## Usage
+
+<DoDont>
+  <Do caption="Use danger for actions that remove data."> <Button variant="danger">Delete</Button></Do>
+  <Dont caption="Use status colors for decoration or brand."> <Button className="bg-success-subtle text-success hover:bg-success-subtle">Continue</Button></Dont>
+</DoDont>

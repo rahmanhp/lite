@@ -1,0 +1,43 @@
+## Contrast
+
+| Content                  | Minimum | Lite roles                        |
+| ------------------------ | ------- | --------------------------------- |
+| Body text                | 4.5 : 1 | `color/fg`, `color/fg-muted`      |
+| Large text and icons     | 3 : 1   | `color/fg-muted`, `color/primary` |
+| Controls and borders     | 3 : 1   | `color/line-strong`               |
+| Disabled and placeholder | None    | `color/fg-subtle` only            |
+
+<Callout tone="warning" title="fg-subtle is not for body text">
+  It fails contrast as body text in Dark. Use it for disabled and placeholder
+  text only.
+</Callout>
+
+## Keyboard and focus
+
+- Every control is reachable with Tab and works with Enter or Space.
+- Focus shows a 2px ring in `color/ring`. Never remove it.
+- Dialogs trap focus and return it when they close.
+
+<Preview label="A button showing its focus ring, and a checkbox labeled Remember me.">
+  <Button className="outline-2 outline-offset-2 outline-ring">Focused</Button>
+  <label className="flex items-center gap-2 text-small text-fg">
+    <Checkbox defaultChecked />
+    Remember me
+  </label>
+</Preview>
+
+## Not color alone
+
+<DoDont>
+  <Do caption="Pair color with a word or an icon."> <Badge variant="danger" size="md" dot>Failed</Badge></Do>
+  <Dont caption="Rely on red alone to say something failed."> <Badge variant="danger" size="md" className="w-12" aria-hidden="true" /></Dont>
+</DoDont>
+
+## Checklist
+
+<Steps>
+  <Step title="Check contrast">Use the Contrast checker on every text and icon color.</Step>
+  <Step title="Tab through the page">Order follows reading order and focus is always visible.</Step>
+  <Step title="Name everything">Icon buttons have labels; images have alt text.</Step>
+  <Step title="Zoom to 200%">Content reflows without hiding or overlapping.</Step>
+</Steps>

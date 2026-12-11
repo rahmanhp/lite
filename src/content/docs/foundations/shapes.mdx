@@ -1,0 +1,36 @@
+## Radius scale
+
+<RadiusScale>
+  <RadiusTile radius="sm" value="4px" />
+  <RadiusTile radius="md" value="8px" />
+  <RadiusTile radius="lg" value="12px" />
+  <RadiusTile radius="xl" value="16px" />
+  <RadiusTile radius="full" value="9999px" />
+</RadiusScale>
+
+## Where to use
+
+| Radius    | Use for                               |
+| --------- | ------------------------------------- |
+| sm · 4px  | Checkboxes, small tags, keyboard keys |
+| md · 8px  | Buttons, inputs, menus                |
+| lg · 12px | Cards, alerts, code blocks            |
+| xl · 16px | Dialogs and large cards               |
+| full      | Badges, avatars, switches             |
+
+<Preview label="A checkbox, a button, a badge and an avatar, each with its radius.">
+  <label className="flex items-center gap-2 text-small text-fg">
+    <Checkbox defaultChecked />
+    Checkbox
+  </label>
+  <Button variant="secondary">Button</Button>
+  <Badge size="md">Badge</Badge>
+  <Avatar> <AvatarFallback>AP</AvatarFallback></Avatar>
+</Preview>
+
+## Nesting
+
+<Callout title="Inner radius = outer radius − padding">
+  A 16px card with 8px padding holds elements with an 8px radius, so the corners
+  stay parallel.
+</Callout>

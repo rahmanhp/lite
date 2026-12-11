@@ -6,13 +6,38 @@ import { Callout } from "@/components/docs/callout";
 import { CardGrid, DocCard } from "@/components/docs/cards";
 import { DocCode } from "@/components/docs/code";
 import { Do, DoDont, Dont, Preview } from "@/components/docs/demo";
+import {
+  Duration,
+  Durations,
+  IconGrid,
+  IconSizes,
+  Level,
+  Levels,
+  MaterialStage,
+  RadiusScale,
+  RadiusTile,
+  SpaceRow,
+  SpacingScale,
+  Specimen,
+  TypeRow,
+  TypeScale,
+} from "@/components/docs/foundations";
 import { Step, Steps } from "@/components/docs/steps";
+import { MenuDemo, ToastDemo } from "@/components/docs/live";
 import { ElevationCard, Swatch, Swatches, TypeSample } from "@/components/docs/tokens";
 import { SiteLogo } from "@/components/site-logo";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state";
+import { Field, FieldControl, FieldLabel, FieldMessage } from "@/components/ui/field";
+import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
+import { Progress } from "@/components/ui/progress";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
@@ -102,6 +127,22 @@ const components: MDXComponents = {
   Swatch,
   TypeSample,
   ElevationCard,
+  Specimen,
+  TypeScale,
+  TypeRow,
+  SpacingScale,
+  SpaceRow,
+  RadiusScale,
+  RadiusTile,
+  Levels,
+  Level,
+  MaterialStage,
+  Durations,
+  Duration,
+  IconGrid,
+  IconSizes,
+  MenuDemo,
+  ToastDemo,
   // Components shown in previews
   Alert,
   AlertTitle,
@@ -111,6 +152,21 @@ const components: MDXComponents = {
   Input,
   Switch,
   SiteLogo,
+  Avatar,
+  AvatarFallback,
+  Checkbox,
+  EmptyState,
+  EmptyStateIcon,
+  EmptyStateTitle,
+  EmptyStateDescription,
+  Field,
+  FieldLabel,
+  FieldControl,
+  FieldMessage,
+  IconButton,
+  Progress,
+  Skeleton,
+  Spinner,
 };
 
 export function useMDXComponents(): MDXComponents {

@@ -1,0 +1,59 @@
+import { FileIcon } from "lite-icons-react";
+
+## Forms
+
+Visible labels, one column, and errors that appear when a field loses focus.
+
+<Preview label="Two email fields: one with a hint, one with an error message.">
+  <div className="grid w-full max-w-md gap-5">
+    <Field>
+      <FieldLabel>Email</FieldLabel>
+      <FieldControl> <Input type="email" placeholder="you@example.com" /></FieldControl>
+      <FieldMessage>We only use it to sign you in.</FieldMessage>
+    </Field>
+    <Field invalid>
+      <FieldLabel>Email</FieldLabel>
+      <FieldControl> <Input type="email" defaultValue="you@example" /></FieldControl>
+      <FieldMessage>{"Enter an email like name@example.com"}</FieldMessage>
+    </Field>
+  </div>
+</Preview>
+
+## Loading
+
+| Wait           | Show                                  |
+| -------------- | ------------------------------------- |
+| Under 100 ms   | Nothing                               |
+| Up to 1 second | A spinner in the control              |
+| Longer         | Skeletons in the shape of the content |
+| Known length   | A progress bar with a label           |
+
+<Preview label="A spinner, a progress bar at 60 percent and a skeleton.">
+  <Spinner size={24} label="Loading" />
+  <Progress value={60} label="Uploading" className="w-48" />
+  <div className="flex w-48 flex-col gap-2">
+    <Skeleton className="h-4 w-3/4" />
+    <Skeleton className="h-4 w-full" />
+  </div>
+</Preview>
+
+## Empty states
+
+Say why it is empty and offer the next step.
+
+<Preview label="An empty state: No projects yet. Create a project to start adding pages.">
+  <EmptyState className="max-w-90">
+    <EmptyStateIcon> <FileIcon /></EmptyStateIcon>
+    <EmptyStateTitle>No projects yet</EmptyStateTitle>
+    <EmptyStateDescription>Create a project to start adding pages.</EmptyStateDescription>
+    <Button size="sm">Create project</Button>
+  </EmptyState>
+</Preview>
+
+## Feedback
+
+<CardGrid>
+  <DocCard icon="info" title="Alert">Stays on the page until the problem is solved.</DocCard>
+  <DocCard icon="bell" title="Toast">Confirms an action, then leaves after 5 seconds.</DocCard>
+  <DocCard icon="warning" title="Dialog">Asks before a change that cannot be undone.</DocCard>
+</CardGrid>

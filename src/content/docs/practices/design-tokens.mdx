@@ -1,0 +1,40 @@
+## Three layers
+
+<Steps>
+  <Step title="Primitives">
+    Raw values: `--liteds-blue-600`, `--liteds-space-4`. Never used on screens
+    directly.
+  </Step>
+  <Step title="Semantic">
+    Roles that point to primitives: `--color-primary`, `--color-bg`. They change
+    with the theme.
+  </Step>
+  <Step title="Component">Optional overrides for one component, such as a button height.</Step>
+</Steps>
+
+## Naming
+
+| Figma variable   | CSS variable       | Utility         |
+| ---------------- | ------------------ | --------------- |
+| `color/primary`  | `--color-primary`  | `bg-primary`    |
+| `color/fg-muted` | `--color-fg-muted` | `text-fg-muted` |
+| `space/4`        | `--spacing` × 4    | `p-4`           |
+| `radius/md`      | `--radius-md`      | `rounded-md`    |
+
+## Format
+
+Tokens are stored in the W3C design tokens format and turned into CSS.
+
+```json
+{
+  "color": {
+    "primary": { "$type": "color", "$value": "{blue.600}" }
+  }
+}
+```
+
+## Rules
+
+- Change a value in Figma first, then export it to tokens.
+- Never write raw hex or pixel values in components.
+- Add a new role only when no existing role fits.

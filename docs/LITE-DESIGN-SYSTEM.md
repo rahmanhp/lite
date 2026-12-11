@@ -339,7 +339,7 @@ ones depend on (only `Components / Shared`). Stage 2 sets the Platform mode on e
 the Cover "Lite <Platform> Kit". Dry runs on 8 Dec 2026: iOS keeps 24 component frames, Web 56. The Kits page links
 are updated to the new files afterwards.
 
-## Site (waves 1–2 and the A–D fixes built 11 Dec 2026, on `dev` only)
+## Site (waves 1–3 and the A–D fixes built 11 Dec 2026, on `dev` only)
 
 The full site from the Figma Application frames is built in waves. Production keeps the coming-soon page until the
 full release: `isFullSite()` (`src/lib/docs-nav.ts`) is false when `VERCEL_ENV` is `production`, so there `/`
@@ -382,14 +382,26 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   with the language as its header. A page can show a `badge` above its H1 (`nav.ts`).
 - **Wave 2 (done):** Get started (Overview, What's new, Design, Develop) and Language (Principles, Personality,
   Visual style, Brand assets), copy as in Figma.
-- **Waves left:** 3 Practices and Foundations, 4 Components, 5 Blocks and Tools,
-  6 Resources and legal.
+- **Wave 3 (done):** Practices (Accessibility, Writing, Handoff, Patterns, Design tokens) and Foundations (Overview,
+  Color, Typography, Layout, Shapes, Elevation, Materials, Motion, Iconography), copy as in Figma, values from the
+  tokens. Foundation blocks in `src/components/docs/foundations.tsx` (`Specimen`, `TypeScale` / `TypeRow`,
+  `SpacingScale` / `SpaceRow`, `RadiusScale` / `RadiusTile`, `Levels` / `Level`, `MaterialStage` (decorative),
+  `Durations` / `Duration`, `IconGrid`, `IconSizes`); live demos in `src/components/docs/live.tsx` (`MenuDemo`, a real
+  Dropdown Menu; `ToastDemo`, a real Toast). Patterns and Accessibility use real components (Field, Progress,
+  Skeleton, Spinner, Empty State, Checkbox, Avatar). `Swatch` covers every color role.
+- **Waves left:** 4 Components, 5 Blocks and Tools, 6 Resources and legal.
 - **Notes for Rahman:** motion values follow the tokens (100/150/250 ms) rather than the Figma Home card
   (100/200/300); card radii use tokens. What's new, the Home announcement and Home news say the 0.0.0 rename release
   and the five kits are in progress (not yet public), so the code copy differs from the Figma stand-in; update both
   when they ship. The Figma Materials copy now says menus are solid, and Personality "In the interface" shows the
   success Alert. CTA tiles have no layer blur (Lite Icons uses one): blur is kept for sticky bars only. Links to
-  pages or sites that do not exist yet (Changelog, Figma Community, the plugins, the Lite Figma file) stay hidden.
+  pages or sites that do not exist yet (Changelog, Figma Community, the plugins, the Lite Figma file) stay hidden. Wave 3
+  Figma corrections (text only, Light and Dark): Motion durations normal 150 / slow 250 ms and easing out / in-out
+  with the real curves, Layout breakpoints sm 640 · md 768 · lg 1024 · xl 1280, Materials Overlay row, Elevation
+  "In Dark", Foundations Overview Dark card, Writing Errors preview now an Alert Danger. Still in Figma and waiting for
+  Rahman's OK to delete or move to Trash: the `ease/standard` row (Motion) and the `radius/2xl` tile (Shapes), which
+  have no token. `color/inverse` is white in Light and neutral-950 in Dark (it follows `bg`), so its swatch looks
+  like Background; check the intent in Figma.
 
 ## Still to confirm with Rahman
 

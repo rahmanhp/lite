@@ -1,0 +1,24 @@
+## Before you hand off
+
+<Steps>
+  <Step title="Use instances">Components stay linked so their properties read as props.</Step>
+  <Step title="Bind every value">Colors, space and radius come from variables.</Step>
+  <Step title="Show every state">Hover, focus, disabled, loading, empty and error.</Step>
+  <Step title="Write the edge cases">Long text, no data and small screens.</Step>
+</Steps>
+
+## What developers read
+
+| In Figma                           | In code                                |
+| ---------------------------------- | -------------------------------------- |
+| Button · Variant=Primary · Size=md | `<Button variant="primary" size="md">` |
+| `color/primary`                    | `var(--color-primary)`                 |
+| `space/4`                          | `p-4` (16px)                           |
+| Heading/H2                         | `text-h2`                              |
+
+## Dev Mode
+
+<Callout title="Inspect with variables">
+  In Dev Mode, every fill and gap shows its token name, so developers copy names
+  instead of hex codes.
+</Callout>

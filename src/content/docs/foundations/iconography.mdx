@@ -1,0 +1,40 @@
+import { InfoIcon, UploadIcon } from "lite-icons-react";
+import { SITE } from "@/lib/site";
+
+## The set
+
+<IconGrid label="A sample of 24 Lite Icons, from home and search to grid." />
+
+<CardGrid cols={2}>
+  <DocCard
+    icon="star"
+    title="Lite Icons"
+    href={SITE.ecosystem.liteIcons}
+    link="Open Lite Icons"
+  >
+    Browse and download every icon.
+  </DocCard>
+  <DocCard icon="grid" title="Figma plugin" href={null} link="Get the plugin">Search and drop icons into your designs.</DocCard>
+</CardGrid>
+
+## Sizes
+
+<IconSizes />
+
+Use 20px next to body text, 16px in small controls and 24px on its own.
+
+## Usage
+
+<DoDont>
+  <Do caption="Pair icons with a label, or give icon buttons an accessible name.">
+    <Button variant="secondary">
+      <UploadIcon aria-hidden="true" />
+      Upload file
+    </Button>
+  </Do>
+  <Dont caption="Use an icon alone when its meaning is not obvious."> <IconButton variant="secondary" aria-label="More information"> <InfoIcon /></IconButton></Dont>
+</DoDont>
+
+## Color
+
+Icons inherit the text color. Use `color/fg-muted` for secondary icons and status colors only when the icon carries that status.
