@@ -3,9 +3,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * The sticky docs sidebar (above 1024px), always from the header down to the bottom of the screen, like Notion's: the
- * search stays at the top and only the list scrolls. When the footer comes into view the sidebar gets shorter by the
- * part the footer covers (`--footer-cut`), so it ends at the footer instead of being pushed up with the page.
+ * The docs sidebar (above 1024px), fixed from the header down to the bottom of the screen, like Notion's: it never
+ * moves, the search stays at the top and only the list scrolls. The footer slides over it (Footer sits above it), and
+ * `--footer-cut` pads the bottom by the part the footer covers so the last links stay reachable. Fixed rather than
+ * sticky: a sticky rail is pushed up by its column the moment the footer arrives, a frame before any script can react.
  */
 export function DocsRail({ children }: { children: ReactNode }) {
   const rail = useRef<HTMLElement>(null);
@@ -36,7 +37,7 @@ export function DocsRail({ children }: { children: ReactNode }) {
   return (
     <aside
       ref={rail}
-      className="sticky top-16 flex h-[calc(100dvh-4rem-var(--footer-cut,0px))] flex-col bg-material-bar backdrop-blur-bar"
+      className="fixed top-16 bottom-0 left-0 flex w-68 flex-col border-r border-line bg-material-bar pb-(--footer-cut) backdrop-blur-bar"
     >
       {children}
     </aside>

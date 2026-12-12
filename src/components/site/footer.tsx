@@ -55,7 +55,7 @@ const LINK = "rounded-sm text-small text-fg-muted transition-colors hover:text-f
 /** Figma `Site / Footer`: `surface` with a `line` top border; brand and tagline, link columns, then the credit row. */
 export function Footer() {
   return (
-    <footer data-site-footer className="border-t border-line bg-surface">
+    <footer data-site-footer className="relative z-10 border-t border-line bg-surface">
       <div className="mx-auto flex w-full max-w-360 flex-col gap-12 px-5 pt-16 pb-10 md:px-8 xl:px-20">
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
           <div className="flex max-w-90 flex-col gap-4">

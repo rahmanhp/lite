@@ -13,7 +13,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
     <>
       <SiteHeader variant="docs" />
       <div className="flex">
-        {/* The rail runs the page's full height (its line reaches the footer); the sidebar sticks inside it (DocsRail). */}
+        {/* The column keeps the sidebar's width and line down to the footer; the sidebar itself is fixed (DocsRail). */}
         <div className="hidden w-68 shrink-0 border-r border-line wide:block">
           <DocsRail>
             <DocsSidebar groups={getNavTree()} />
