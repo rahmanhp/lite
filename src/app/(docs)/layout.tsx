@@ -1,3 +1,4 @@
+import { DocsRail } from "@/components/site/docs-rail";
 import { DocsSidebar } from "@/components/site/docs-sidebar";
 import { Footer } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -12,12 +13,11 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
     <>
       <SiteHeader variant="docs" />
       <div className="flex">
-        {/* The rail runs the page's full height (its line reaches the footer); the sidebar is as tall as its list (at most the
-            viewport), so it stays put until the footer reaches its last item. */}
+        {/* The rail runs the page's full height (its line reaches the footer); the sidebar sticks inside it (DocsRail). */}
         <div className="hidden w-68 shrink-0 border-r border-line wide:block">
-          <aside className="sticky top-16 flex max-h-[calc(100dvh-4rem)] flex-col bg-material-bar backdrop-blur-bar">
+          <DocsRail>
             <DocsSidebar groups={getNavTree()} />
-          </aside>
+          </DocsRail>
         </div>
         <div className="min-w-0 flex-1">{children}</div>
       </div>
