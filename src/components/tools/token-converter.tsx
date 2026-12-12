@@ -30,8 +30,9 @@ export function TokenConverter() {
 
   return (
     <ToolFrame title={t.title}>
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-3">
+      {/* Both columns share rows (subgrid), so the labels and the two boxes line up and match in height. */}
+      <div className="grid gap-x-4 gap-y-3 md:grid-cols-2">
+        <div className="row-span-4 grid min-w-0 grid-rows-subgrid gap-y-3">
           <Select value={state.from} onValueChange={(from) => setState((s) => ({ ...s, from: from as typeof s.from }))}>
             <SelectTrigger aria-label={t.from}>
               <span className="text-fg-muted">{t.from}:</span>
@@ -45,21 +46,20 @@ export function TokenConverter() {
               ))}
             </SelectContent>
           </Select>
-          <Field invalid={!result.ok}>
-            <FieldLabel>{t.input}</FieldLabel>
+          <Field invalid={!result.ok} className="contents">
+            <FieldLabel className="self-end">{t.input}</FieldLabel>
             <FieldControl>
               <Textarea
-                rows={12}
                 spellCheck={false}
                 value={state.input}
                 onChange={(e) => setState((s) => ({ ...s, input: e.target.value }))}
-                className="font-mono text-code"
+                className="h-72 resize-none font-mono text-code"
               />
             </FieldControl>
-            {!result.ok && <FieldMessage>{t.errors[result.error]}</FieldMessage>}
+            {result.ok ? <span aria-hidden="true" /> : <FieldMessage>{t.errors[result.error]}</FieldMessage>}
           </Field>
         </div>
-        <div className="flex min-w-0 flex-col gap-3">
+        <div className="row-span-4 grid min-w-0 grid-rows-subgrid gap-y-3">
           <Select value={state.to} onValueChange={(to) => setState((s) => ({ ...s, to: to as Output }))}>
             <SelectTrigger aria-label={t.to}>
               <span className="text-fg-muted">{t.to}:</span>
@@ -73,13 +73,13 @@ export function TokenConverter() {
               ))}
             </SelectContent>
           </Select>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex items-end justify-between gap-2">
             <p className="text-small font-medium text-fg">{t.output}</p>
             <p className="text-caption text-fg-muted" aria-live="polite">
               {result.ok ? t.count(result.count) : ""}
             </p>
           </div>
-          <CodeBlock code={result.ok ? result.output : ""} title={t.files[state.to]} copyLabel={t.copy} copiedLabel={tools.copied} className="[&_pre]:max-h-72" />
+          <CodeBlock code={result.ok ? result.output : ""} title={t.files[state.to]} copyLabel={t.copy} copiedLabel={tools.copied} className="flex h-72 flex-col [&_pre]:min-h-0 [&_pre]:flex-1 [&_pre]:overflow-auto" />
         </div>
       </div>
     </ToolFrame>

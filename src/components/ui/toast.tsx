@@ -25,7 +25,7 @@ export function ToastViewport({ className, ...props }: ComponentProps<typeof Toa
 
 /** Figma `Web / Toast`: Default, Success, Danger; `bg` card with `line` border and Elevation/lg. */
 export const toastVariants = cva(
-  "flex w-full items-start gap-3 rounded-lg border border-line bg-bg px-4 py-3 shadow-lg [&>svg]:size-5 [&>svg]:shrink-0",
+  "flex w-full items-start gap-3 rounded-lg border border-line bg-bg px-4 py-3 shadow-lg data-[state=closed]:animate-toast-out data-[state=open]:animate-toast-in data-[swipe=end]:animate-toast-out [&>svg]:size-5 [&>svg]:shrink-0",
   {
     variants: {
       tone: {

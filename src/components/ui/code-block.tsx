@@ -4,6 +4,7 @@ import { CheckIcon, CopyIcon } from "lite-icons-react";
 import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { IconButton } from "./icon-button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";
 
 export type CodeBlockProps = Omit<ComponentProps<"figure">, "children"> & {
   code: string;
@@ -24,9 +25,13 @@ type CopyButtonProps = Omit<ComponentProps<typeof IconButton>, "onClick" | "chil
   copiedLabel: string;
 };
 
-/** A Ghost icon button that copies `text`, shows a check for 2 seconds and announces it to screen readers. */
+/**
+ * A Ghost icon button that copies `text`. Its tooltip names the action on hover and says "Copied" for 2 seconds after a
+ * click (the icon turns into a check), and the result is announced to screen readers.
+ */
 export function CopyButton({ text, label, copiedLabel, size = "sm", ...props }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const [hover, setHover] = useState(false);
   useEffect(() => {
     if (!copied) return;
     const timer = setTimeout(() => setCopied(false), 2000);
@@ -34,17 +39,24 @@ export function CopyButton({ text, label, copiedLabel, size = "sm", ...props }: 
   }, [copied]);
   return (
     <>
-      <IconButton
-        size={size}
-        aria-label={copied ? copiedLabel : label}
-        onClick={async () => {
-          await navigator.clipboard?.writeText(text);
-          setCopied(true);
-        }}
-        {...props}
-      >
-        {copied ? <CheckIcon /> : <CopyIcon />}
-      </IconButton>
+      <TooltipProvider>
+        <Tooltip open={copied || hover} onOpenChange={setHover}>
+          <TooltipTrigger asChild>
+            <IconButton
+              size={size}
+              aria-label={copied ? copiedLabel : label}
+              onClick={async () => {
+                await navigator.clipboard?.writeText(text);
+                setCopied(true);
+              }}
+              {...props}
+            >
+              {copied ? <CheckIcon /> : <CopyIcon />}
+            </IconButton>
+          </TooltipTrigger>
+          <TooltipContent aria-hidden="true">{copied ? copiedLabel : label}</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
       <span role="status" className="sr-only">
         {copied ? copiedLabel : ""}
       </span>

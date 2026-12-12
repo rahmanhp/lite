@@ -44,7 +44,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // The theme script may set `data-theme` before React hydrates, hence suppressHydrationWarning on <html> only.
-    <html lang={SITE.lang} suppressHydrationWarning>
+    // data-scroll-behavior: Next.js turns the CSS smooth scroll off while it changes routes, so a new page opens at the top.
+    <html lang={SITE.lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + KEYBOARD_SCRIPT }} />
       </head>

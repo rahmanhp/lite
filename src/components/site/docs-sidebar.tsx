@@ -126,8 +126,9 @@ export function DocsSidebar({ groups, className }: { groups: NavGroup[]; classNa
   }, []);
 
   return (
-    <nav aria-label={copy.site.docsNav} className={cn("flex flex-col gap-3", className)}>
-      <div className="relative">
+    <nav aria-label={copy.site.docsNav} className={cn("flex min-h-0 flex-1 flex-col", className)}>
+      {/* The search stays put; only the list below it scrolls. */}
+      <div className="relative mx-5 mt-6 mb-3 shrink-0">
         <MagnifyingIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-muted" />
         <input
           ref={input}
@@ -141,15 +142,17 @@ export function DocsSidebar({ groups, className }: { groups: NavGroup[]; classNa
         />
         <Shortcut keys="/" className="absolute top-1/2 right-2 -translate-y-1/2" />
       </div>
-      {shown.length === 0 ? (
-        <p className="px-3 py-2 text-small text-fg-muted">{t.empty}</p>
-      ) : (
-        <ul className="flex flex-col gap-1">
-          {shown.map((group) => (
-            <Group key={group.slug} label={group.label} items={group.items} pathname={pathname} level={0} forceOpen={q.length > 0} />
-          ))}
-        </ul>
-      )}
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-8">
+        {shown.length === 0 ? (
+          <p className="px-3 py-2 text-small text-fg-muted">{t.empty}</p>
+        ) : (
+          <ul className="flex flex-col gap-1">
+            {shown.map((group) => (
+              <Group key={group.slug} label={group.label} items={group.items} pathname={pathname} level={0} forceOpen={q.length > 0} />
+            ))}
+          </ul>
+        )}
+      </div>
     </nav>
   );
 }

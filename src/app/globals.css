@@ -49,6 +49,8 @@
     var(--ease-out);
   --animate-sheet-out-bottom: sheet-out-bottom var(--duration-normal)
     var(--ease-in-out);
+  --animate-toast-in: toast-in var(--duration-slow) var(--ease-out);
+  --animate-toast-out: fade-out var(--duration-normal) var(--ease-in-out);
 
   @keyframes spin {
     to {
@@ -124,10 +126,18 @@
       transform: translateY(100%);
     }
   }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
 }
 
 html {
   background: var(--color-bg);
+  scroll-behavior: smooth;
   color: var(--color-fg);
   color-scheme: light dark;
   -webkit-font-smoothing: antialiased;
@@ -181,5 +191,6 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+    scroll-behavior: auto !important;
   }
 }

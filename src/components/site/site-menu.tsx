@@ -16,7 +16,6 @@ export function SiteMenu({ groups }: { groups: NavGroup[] }) {
       open={open}
       onOpenChange={setOpen}
       title={copy.site.docsNav}
-      className="px-5 pt-6 pb-8"
       trigger={
         <NavDrawerTrigger asChild>
           <IconButton aria-label={open ? copy.site.menu.close : copy.site.menu.open} className="wide:hidden [&_svg]:size-5">

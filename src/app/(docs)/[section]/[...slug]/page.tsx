@@ -51,15 +51,16 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 /** Figma docs Pager: a 76px `line` card per direction with a caption and the page name in `link`. */
-function PagerLink({ entry, direction }: { entry: DocEntry; direction: "prev" | "next" }) {
+function PagerLink({ entry, direction, alone }: { entry: DocEntry; direction: "prev" | "next"; alone: boolean }) {
   const prev = direction === "prev";
   const Icon = prev ? ArrowLeftIcon : ArrowRightIcon;
-  // Figma `Pager`: the arrow sits on the outer edge and the text on the inner one (Previous reads right-aligned).
+  // Figma `Pager`: the arrow sits on the outer edge and the text on the inner one (Previous reads right-aligned); on the
+  // first and last page the one card fills the row.
   return (
     <NextLink
       href={entry.href}
       rel={direction}
-      className={`group flex items-center justify-between gap-3 rounded-lg border border-line px-5 py-4 transition-colors hover:border-line-strong hover:bg-surface ${prev ? "" : "flex-row-reverse sm:col-start-2"}`}
+      className={`group flex items-center justify-between gap-3 rounded-lg border border-line px-5 py-4 transition-colors hover:border-line-strong hover:bg-surface ${prev ? "" : "flex-row-reverse"} ${alone ? "sm:col-span-2" : ""}`}
     >
       <Icon aria-hidden="true" className="size-5 shrink-0 text-fg-subtle transition-colors group-hover:text-fg-muted" />
       <span className={`flex flex-col gap-0.5 ${prev ? "items-end text-right" : "items-start text-left"}`}>
@@ -82,8 +83,8 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
   const sectionLink = sectionHref(entry.section.slug);
 
   return (
-    <div className="flex justify-center gap-16 px-5 pt-8 pb-32 md:px-8 wide:px-16 wide:pt-12 wide:pb-24">
-      <main id="content" className="w-full max-w-190 min-w-0">
+    <div className="flex justify-center px-5 pt-8 pb-32 md:px-8 wide:gap-16 wide:px-16 wide:pt-12 wide:pb-24">
+      <main id="content" className="w-full min-w-0 wide:max-w-190">
         <header className="flex flex-col gap-4">
           <Breadcrumb aria-label={copy.docs.breadcrumb}>
             <BreadcrumbList>
@@ -129,8 +130,8 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
 
         {(prev || next) && (
           <nav aria-label={copy.docs.pager.label} className="mt-12 grid gap-4 sm:grid-cols-2">
-            {prev && <PagerLink entry={prev} direction="prev" />}
-            {next && <PagerLink entry={next} direction="next" />}
+            {prev && <PagerLink entry={prev} direction="prev" alone={!next} />}
+            {next && <PagerLink entry={next} direction="next" alone={!prev} />}
           </nav>
         )}
       </main>
