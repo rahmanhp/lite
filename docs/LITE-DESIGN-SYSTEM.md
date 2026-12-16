@@ -444,8 +444,8 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   `/schema/registry.json`; 404 on production until 0.0.0): `cn`, every component and every block (`block-<name>`).
   `@liteds/cli` (`packages/cli/index.mjs`, no dependencies) has `init` (writes `lite.json`, adds `@liteds/css`),
   `add` (copies items and their Lite dependencies, maps aliases, installs npm packages; keeps existing files unless
-  `--overwrite`) and `list`. All share one version, `0.0.0-next.0`, dist-tag `next`; publishing waits for Rahman's go
-  and an npm token. Figma `Get Started / Develop` still shows `npx liteds`; the code uses `npx @liteds/cli`.
+  `--overwrite`) and `list`. All share one version, `0.0.0-next.0`, dist-tag `next`; published by the "Publish npm packages"
+  workflow (as in Lite Icons). Figma `Get Started / Develop` still shows `npx liteds`; the code uses `npx @liteds/cli`.
 - **Plan to 0.0.0:** 2 Components, 3 Blocks (with adaptive and foldable), 4 Tools (working), 5 Resources and the
   `@liteds/*` packages as `0.0.0-next.N`, 6 design and listing drafts for the nine Lite plugins, 7 sync the five Lite UI
   Kits, 8 Lite Icons, 9 Lite Logos, 10 release. Plugins are submitted after 0.0.0.
