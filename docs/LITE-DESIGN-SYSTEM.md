@@ -214,11 +214,11 @@ used as a library: someone who duplicates a kit that points to another file's li
 | File | Role | Holds | Public |
 | ---- | ---- | ----- | ------ |
 | [Lite](https://www.figma.com/design/VE35tJrO114xorqtjOaOwI/) | Root of the system | Cover, Get Started, Language, Practices, Foundations (platform modes Web, iOS, Android, Windows, macOS), Components (`Components / <Platform> / <Name>`), Blocks, Application (the Lite site), short Icons, Logos and Kits pages linking out, Trash | No |
-| [Lite Web UI Kit (Community)](https://www.figma.com/design/BF2DXYxPj8o2Y88wpSp6ND/) | Release of `Lite` | The Web parts of Lite: Foundations in the Web mode, components, blocks, templates | Yes |
-| [Lite iOS and iPadOS UI Kit (Community)](https://www.figma.com/design/Kxy6bKs11b8fVEIGtdI4WC/) | Release of `Lite` | Same for iOS and iPadOS | Yes |
-| [Lite macOS UI Kit (Community)](https://www.figma.com/design/EDOuUPLoNMIyv0YSqWOWZ5/) | Release of `Lite` | Same for macOS | Yes |
-| [Lite Android UI Kit (Community)](https://www.figma.com/design/1NhVAGks976RLvoTVzEXMi/) | Release of `Lite` | Same for Android | Yes |
-| [Lite Windows UI Kit (Community)](https://www.figma.com/design/BbuySbjZjJcTMgovyh5ATR/) | Release of `Lite` | Same for Windows | Yes |
+| [Lite Web UI Kit (Community)](https://www.figma.com/design/x0Guhd1EqCq81Oobl4nDMf/) | Release of `Lite` | The Web parts of Lite: Foundations in the Web mode, components, blocks, templates | Yes |
+| [Lite iOS and iPadOS UI Kit (Community)](https://www.figma.com/design/S6m78nr9FYi2C6kO13kxXP/) | Release of `Lite` | Same for iOS and iPadOS | Yes |
+| [Lite macOS UI Kit (Community)](https://www.figma.com/design/yyAlE5BlPcqfLCHalP8Dgy/) | Release of `Lite` | Same for macOS | Yes |
+| [Lite Android UI Kit (Community)](https://www.figma.com/design/17wZt12iWOZOPTGCc2w1yD/) | Release of `Lite` | Same for Android | Yes |
+| [Lite Windows UI Kit (Community)](https://www.figma.com/design/BpsnJkp79QPgzkAnEiGS9e/) | Release of `Lite` | Same for Windows | Yes |
 | [Lite Icons](https://www.figma.com/design/2CaiUgjZfrWBVwdn7pv0KG/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Icons site, empty for now), Plugin (registration data, plugin design, Community assets), link to the Community file, Trash | No |
 | [Lite Icons (Community)](https://www.figma.com/design/oISPCPL7jCkO8ayiZ5PfQj/) | Root of the icons + public | Cover, Get Started, Icons (`Icons / Overview` plus 34 category frames), Trash; variables, text styles and components all local, header nav Get Started · Icons | Yes |
 | [Lite Logos](https://www.figma.com/design/XsmjDsLgVj96kQJgCSDSUZ/) | Extension of `Lite` | Cover, Get Started, Application (the Lite Logos site, empty for now), Plugin (registration data, plugin design, Community assets), link to the Community file, Trash | No |
@@ -333,11 +333,19 @@ and names them `Lite Web UI Kit`, `Lite iOS and iPadOS UI Kit`, `Lite macOS UI K
 `Lite Windows UI Kit`; a session
 then runs the `KIT` script stored in the `Lite` file (shared plugin data `lite`/`KIT`, parameters `PLAT`, `STAGE`
 1 then 2, `DRY`; it refuses to change a file named `Lite`). Stage 1 removes Application, Language, Practices, the
-link pages, Trash and (for native kits) Blocks, plus every component frame of other platforms except frames the kept
-ones depend on (only `Components / Shared`). Stage 2 sets the Platform mode on every page, renames
-`Components / <Platform> / X` to `Components / X`, lays the row out again, drops links to removed frames and names
-the Cover "Lite <Platform> Kit". Dry runs on 8 Dec 2026: iOS keeps 24 component frames, Web 56. The Kits page links
-are updated to the new files afterwards.
+link pages and Trash, plus every component frame and Blocks frame of other platforms except frames the kept ones
+depend on (only `Components / Shared`). Stage 2 sets the Platform mode on every page, renames
+`Components / <Platform> / X` to `Components / X` and `Blocks / <Platform> / X` to `Blocks / X`, lays the rows out
+again (Overview, then Shared), drops nav items and links to removed frames. The kit Covers are kept from the previous
+kits and relinked to the kit's own components and variables. The UI Kits page links are updated to the new files
+afterwards.
+
+**Kits, rebuilt 16 Dec 2026 (stage 7).** Rahman duplicated `Lite` again for each kit and deleted the pages the kit
+does not need; the `KIT` script (stage 2) then curated each file: Platform mode, frame names and order, nav without
+Language and Practices, the Overview and Shared sidebars filled with the platform's component groups, the
+`Section / Plugin icons` removed from `Components / Shared`, kit copy on Get Started, Iconography, Materials and the
+Blocks Overview (iOS and iPadOS and Android also keep Adaptive), and the Cover from the previous kit relinked to local
+components, variables and styles. The new files replace the old kits (their file keys are in the table above).
 
 ## Site (waves 1–3 and the A–D fixes built 11 Dec 2026, on `dev` only)
 
@@ -447,12 +455,14 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   `--overwrite`) and `list`. All share one version, `0.0.0-next.0`, dist-tag `next`; published on npm on 16 Dec 2026 by the "Publish npm
   packages" workflow (as in Lite Icons).
 - **Stage 6, Lite Plugins (16 Dec 2026, Figma only):** page `⤷ Plugins (Lite Plugins)` in the Lite file:
-  `Lite Plugins / Overview` (three groups, how they work, status), then for each of the nine plugins
-  `Lite Plugins / <Name> / Design` (window 360 × 640 in Light and Dark, Empty and Error states, anatomy) and
-  `Lite Plugins / <Name> / Listing` (same structure as `Plugin / Listing` in Lite Icons: Describe your resource,
+  `Plugins / Overview` (title "Lite Plugins"; three groups, how they work, status), then for each of the nine plugins
+  `Plugins / <Name> / Design` (window 360 × 640 in Light and Dark, Empty and Error states, anatomy) and
+  `Plugins / <Name> / Listing` (same structure as `Plugin / Listing` in Lite Icons: Describe your resource,
   Images, Data security, Final details, Network access, Carousel story, Reference) and
-  `Lite Plugins / <Name> / Carousel` (listing icon 128, cover and Carousel 01–05 at 1920 × 1080, built from the
-  plugin's own windows). Frames run Overview, then Design, Listing, Carousel per plugin, left to right. Data lives in
+  `Plugins / <Name> / Carousel` (listing icon 128, cover and Carousel 01–05 at 1920 × 1080, built from the
+  plugin's own windows). Each plugin has its own icon, the `Plugin Icon` component set in
+  `Components / Shared` (`Section / Plugin icons`, styled like the Logo Mark), used in the listings, carousels and
+  plugin windows. Frames run Overview, then Design, Listing, Carousel per plugin, left to right. Data lives in
   shared plugin data `lite`/`PLGDATA`, built by `PLG` (Design) and `PLGC` (Carousel) on top of `P`. Develop in Figma and the site
   now show `npx @liteds/cli` (and the `@liteds/cli` package card). In the Lite Icons and Lite Logos files the plugin
   page is now `⤷ Plugin`, between two dividers above Trash; the Lite file's kit page is `⤷ UI Kits (Lite UI Kits)`.
