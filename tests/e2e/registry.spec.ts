@@ -1,0 +1,12 @@
+import { expect, test } from "@playwright/test";
+
+test("registry serves the index and items as JSON", async ({ request }) => {
+  const index = await request.get("/r/index.json");
+  expect(index.ok()).toBe(true);
+  const { items } = await index.json();
+  expect(items.some((i: { name: string }) => i.name === "button")).toBe(true);
+  const button = await (await request.get("/r/button.json")).json();
+  expect(button.files[0].path).toBe("ui/button.tsx");
+  expect(button.registryDependencies).toContain("cn");
+  expect((await request.get("/r/not-a-component.json")).status()).toBe(404);
+});

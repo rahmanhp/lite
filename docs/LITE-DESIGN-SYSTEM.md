@@ -425,8 +425,8 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   `lite-icons-react` (moves to `@liteds/icons-react`). Figma now shows the same copy (review fixes, 11 Dec 2026).
 - **Review fixes (11 Dec 2026):** Tools / Overview (Figma Light and Dark, and the site) lists all tools without the
   Palette generator demo; tool frames lost their "Coming soon" badges. Site: the pager follows Figma `Pager` (arrow on
-  the outer edge, Previous right-aligned, one card keeps half width); the docs sidebar is as tall as its list, so it
-  stays put until the footer reaches it; theme changes (button or system) swap colors with transitions off; copy from
+  the outer edge, Previous right-aligned, one card keeps half width); the docs sidebar is fixed under the header (search on top, only
+  the list scrolls) and the footer slides over it; theme changes (button or system) swap colors with transitions off; copy from
   the Palette export menu and the theme download show a success toast; DocCard status badges sit on the icon row as in
   Figma; the block frame has no gap above the canvas; the Theme editor export cards use two columns.
 - **Stage 1 audit (11 Dec 2026):** `color/inverse` is now the opposite of `bg` (neutral-950 Light, neutral-50 Dark) in
@@ -435,6 +435,17 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   headers with a "Last updated" tooltip from `CHANGELOG.md` (Figma `Site / Header / Version (hover)` on Local
   Components); "Kits" is now **Lite UI Kits** (Figma page `⤷ Lite UI Kits`, Home section, copy). Foundations already
   matched the tokens (per-platform columns stay as they are).
+- **Stage 5.2, packages, registry and CLI (16 Dec 2026, on `dev`, not published):** Lite has its own ecosystem
+  (shadcn is only the benchmark; Radix stays for the hard primitives). `npm run packages`
+  (`scripts/build-packages.js`) builds `packages/*/dist`: `@liteds/tokens` (plain CSS variables, the Tailwind theme,
+  W3C JSON, Swift, Kotlin, XAML), `@liteds/css` (`src/styles/lite.css`, the Tailwind v4 theme shared with the site)
+  and `@liteds/react` (`src/components/ui` compiled with tsc, plus `styles.css` for Tailwind's `@source`). The Lite
+  registry is static JSON at `/r/index.json` and `/r/<name>.json` (`src/lib/registry.ts`, its own schema at
+  `/schema/registry.json`; 404 on production until 0.0.0): `cn`, every component and every block (`block-<name>`).
+  `@liteds/cli` (`packages/cli/index.mjs`, no dependencies) has `init` (writes `lite.json`, adds `@liteds/css`),
+  `add` (copies items and their Lite dependencies, maps aliases, installs npm packages; keeps existing files unless
+  `--overwrite`) and `list`. All share one version, `0.0.0-next.0`, dist-tag `next`; publishing waits for Rahman's go
+  and an npm token. Figma `Get Started / Develop` still shows `npx liteds`; the code uses `npx @liteds/cli`.
 - **Plan to 0.0.0:** 2 Components, 3 Blocks (with adaptive and foldable), 4 Tools (working), 5 Resources and the
   `@liteds/*` packages as `0.0.0-next.N`, 6 design and listing drafts for the nine Lite plugins, 7 sync the five Lite UI
   Kits, 8 Lite Icons, 9 Lite Logos, 10 release. Plugins are submitted after 0.0.0.

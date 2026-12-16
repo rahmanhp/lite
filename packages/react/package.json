@@ -1,0 +1,53 @@
+{
+  "name": "@liteds/react",
+  "version": "0.0.0-next.0",
+  "license": "MIT",
+  "homepage": "https://litedesignsystem.vercel.app",
+  "author": "Rahman Haryanto",
+  "publishConfig": {
+    "access": "public",
+    "tag": "next"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "description": "Lite Design System React components, accessible and built on Lite tokens.",
+  "keywords": [
+    "lite",
+    "design-system",
+    "react",
+    "components"
+  ],
+  "type": "module",
+  "files": [
+    "dist",
+    "styles.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "dependencies": {
+    "@liteds/css": "0.0.0-next.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "input-otp": "^1.5.0",
+    "lite-icons-react": "^0.0.0",
+    "radix-ui": "^1.8.4",
+    "react-day-picker": "^10.0.2",
+    "react-resizable-panels": "^4.27.2",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

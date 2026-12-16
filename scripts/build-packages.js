@@ -1,0 +1,98 @@
+/**
+ * Builds the @liteds/* packages into packages/<name>/dist (git-ignored): tokens and css from tokens/*.json and
+ * src/styles/, react from src/components/ui (compiled with tsc). The CLI needs no build. Publish with
+ * `npm publish packages/<name>` (dist-tag `next`).
+ */
+const { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } = require("node:fs");
+const { join } = require("node:path");
+const { execFileSync } = require("node:child_process");
+const { ROOT, buildCss, buildSwift, buildKotlin, buildXaml } = require("./build-tokens.js");
+
+const P = (...p) => join(ROOT, "packages", ...p);
+const fresh = (dir) => {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+};
+const write = (file, text) => {
+  mkdirSync(join(file, ".."), { recursive: true });
+  writeFileSync(file, text);
+};
+
+/** Plain CSS variables: the Tailwind `@theme` block becomes `:root`, without Tailwind's reset line. */
+function plainCss(tailwindCss) {
+  return tailwindCss.replace(/@theme \{\n {2}--\*: initial;\n\n?/, ":root {\n");
+}
+
+function tokens() {
+  const dist = P("tokens", "dist");
+  fresh(dist);
+  const css = buildCss();
+  write(join(dist, "tailwind.css"), css);
+  write(join(dist, "tokens.css"), plainCss(css));
+  const all = {};
+  for (const f of readdirSync(join(ROOT, "tokens")).filter((f) => f.endsWith(".json"))) {
+    cpSync(join(ROOT, "tokens", f), join(dist, "json", f));
+    all[f.replace(/\.json$/, "")] = JSON.parse(readFileSync(join(ROOT, "tokens", f), "utf8"));
+  }
+  write(join(dist, "tokens.json"), `${JSON.stringify(all, null, 2)}\n`);
+  write(join(dist, "native", "LiteTokens.swift"), buildSwift());
+  write(join(dist, "native", "LiteTokens.kt"), buildKotlin());
+  write(join(dist, "native", "LiteTokens.xaml"), buildXaml());
+}
+
+function css() {
+  const dist = P("css", "dist");
+  fresh(dist);
+  const lite = readFileSync(join(ROOT, "src/styles/lite.css"), "utf8");
+  write(join(dist, "index.css"), lite.replace('@import "./tokens.css";', '@import "@liteds/tokens/tailwind.css";'));
+}
+
+function react() {
+  const stage = P("react", ".stage");
+  const dist = P("react", "dist");
+  fresh(stage);
+  fresh(dist);
+  const ui = join(ROOT, "src/components/ui");
+  const files = readdirSync(ui).filter((f) => /\.tsx?$/.test(f));
+  const fix = (text) =>
+    text
+      .replace(/from "@\/lib\/cn"/g, 'from "./cn.js"')
+      .replace(/from "@\/components\/ui\/([^"]+)"/g, 'from "./$1.js"')
+      .replace(/from "\.\/([^".]+)"/g, 'from "./$1.js"');
+  for (const f of files) write(join(stage, f), fix(readFileSync(join(ui, f), "utf8")));
+  write(join(stage, "cn.ts"), fix(readFileSync(join(ROOT, "src/lib/cn.ts"), "utf8")));
+  write(join(stage, "token-names.ts"), readFileSync(join(ROOT, "src/lib/token-names.ts"), "utf8"));
+  const names = [...files.map((f) => f.replace(/\.tsx?$/, "")), "cn"].sort();
+  write(join(stage, "index.ts"), names.map((n) => `export * from "./${n}.js";`).join("\n") + "\n");
+  write(
+    join(stage, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        target: "ES2020",
+        lib: ["dom", "dom.iterable", "esnext"],
+        module: "esnext",
+        moduleResolution: "bundler",
+        jsx: "react-jsx",
+        strict: true,
+        skipLibCheck: true,
+        declaration: true,
+        outDir: dist,
+        rootDir: stage,
+        types: [],
+        typeRoots: [join(ROOT, "node_modules/@types")],
+      },
+      include: [join(stage, "*.ts"), join(stage, "*.tsx")],
+    }),
+  );
+  execFileSync(join(ROOT, "node_modules/.bin/tsc"), ["-p", join(stage, "tsconfig.json")], { stdio: "inherit" });
+  rmSync(stage, { recursive: true, force: true });
+}
+
+module.exports = { plainCss, tokens, css, react };
+
+if (require.main === module) {
+  tokens();
+  css();
+  react();
+  console.log("Built @liteds/tokens, @liteds/css and @liteds/react into packages/*/dist");
+}

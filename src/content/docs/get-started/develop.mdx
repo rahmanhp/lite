@@ -7,16 +7,16 @@
 ## Install
 
 <Steps>
-  <Step title="Install the packages">Tokens and base styles for Light and Dark.</Step>
-  <Step title="Set up the project">Adds the Lite theme to your CSS and a components folder.</Step>
-  <Step title="Add components">Copies the component source into your project.</Step>
+  <Step title="Set up the project">Writes `lite.json`, installs `@liteds/css` and adds the Lite theme to your CSS.</Step>
+  <Step title="Add components">Copies the component source, and the Lite parts it uses, into your project.</Step>
 </Steps>
 
 ```bash
-npm install @liteds/tokens @liteds/css
-npx liteds init
-npx liteds add button dialog
+npx @liteds/cli init
+npx @liteds/cli add button dialog
 ```
+
+Prefer a package? `npm install @liteds/react`, then import `@liteds/react/styles.css` after `@liteds/css`.
 
 ## Use a component
 
@@ -46,12 +46,13 @@ Every role is a CSS variable. Lite follows the system setting; change a role onc
 
 ## Packages
 
-| Package             | What it is                    | Status      |
-| ------------------- | ----------------------------- | ----------- |
-| @liteds/tokens      | Design tokens as JSON         | Coming soon |
-| @liteds/css         | CSS variables and base styles | Coming soon |
-| @liteds/react       | React components              | Coming soon |
-| @liteds/icons-react | Lite Icons for React          | Coming soon |
+| Package             | What it is                                       | Status      |
+| ------------------- | ------------------------------------------------ | ----------- |
+| @liteds/cli         | Sets a project up and adds components and blocks | Coming soon |
+| @liteds/tokens      | Tokens as CSS, JSON, Swift, Kotlin and XAML      | Coming soon |
+| @liteds/css         | Light and Dark themes for Tailwind CSS v4        | Coming soon |
+| @liteds/react       | React components                                 | Coming soon |
+| @liteds/icons-react | Lite Icons for React                             | Coming soon |
 
 <Callout tone="warning" title="Not published yet">
   The packages arrive with the full release. Until then, use the Figma kits and follow What’s new.

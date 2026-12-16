@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://litedesignsystem.vercel.app/schema/registry.json",
+  "title": "Lite registry item",
+  "type": "object",
+  "required": ["name", "type", "dependencies", "registryDependencies", "files"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "type": { "enum": ["lib", "component", "block"] },
+    "dependencies": { "type": "array", "items": { "type": "string" }, "description": "npm packages, name@range" },
+    "registryDependencies": { "type": "array", "items": { "type": "string" }, "description": "Other Lite items" },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "content"],
+        "properties": { "path": { "type": "string", "pattern": "^(lib|ui|blocks)/" }, "content": { "type": "string" } }
+      }
+    }
+  }
+}

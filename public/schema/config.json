@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://litedesignsystem.vercel.app/schema/config.json",
+  "title": "Lite project config (lite.json)",
+  "type": "object",
+  "required": ["registry", "dirs", "aliases"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "registry": { "type": "string", "description": "Registry URL or folder" },
+    "css": { "type": ["string", "null"], "description": "Stylesheet that imports Tailwind and @liteds/css" },
+    "dirs": {
+      "type": "object",
+      "required": ["ui", "blocks", "lib"],
+      "properties": { "ui": { "type": "string" }, "blocks": { "type": "string" }, "lib": { "type": "string" } }
+    },
+    "aliases": {
+      "type": "object",
+      "required": ["ui", "blocks", "lib"],
+      "properties": { "ui": { "type": "string" }, "blocks": { "type": "string" }, "lib": { "type": "string" } }
+    }
+  }
+}

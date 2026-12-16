@@ -83,6 +83,13 @@ There is no `pre-commit` hook; lint and tests run in CI on every push. The type 
 | `feat!:` or a `BREAKING CHANGE:` footer | major | Big changes, such as a redesign |
 | `chore:`, `ci:`, `docs:`, `test:`, `refactor:`, `style:` | patch | Internal work |
 
+## Packages (`@liteds/*`)
+
+`npm run packages` builds `@liteds/tokens`, `@liteds/css` and `@liteds/react` into `packages/*/dist` (git-ignored);
+`@liteds/cli` is `packages/cli/index.mjs` as is. Every package has the same version (`packages/*/package.json`,
+`0.0.0-next.N` with dist-tag `next` until 0.0.0). Publish only after Rahman's go, from the cloud session, in order:
+`npm publish packages/tokens`, then `css`, `react`, `cli`.
+
 ## Release and deploy
 
 `release` and `deploy` are separate: `release` only bumps the version and commits it to `dev`; `deploy` only syncs
