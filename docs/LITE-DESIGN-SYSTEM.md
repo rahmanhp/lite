@@ -445,7 +445,15 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   `@liteds/cli` (`packages/cli/index.mjs`, no dependencies) has `init` (writes `lite.json`, adds `@liteds/css`),
   `add` (copies items and their Lite dependencies, maps aliases, installs npm packages; keeps existing files unless
   `--overwrite`) and `list`. All share one version, `0.0.0-next.0`, dist-tag `next`; published on npm on 16 Dec 2026 by the "Publish npm
-  packages" workflow (as in Lite Icons). Figma `Get Started / Develop` still shows `npx liteds`; the code uses `npx @liteds/cli`.
+  packages" workflow (as in Lite Icons).
+- **Stage 6, Lite Plugins (16 Dec 2026, Figma only):** page `⤷ Plugins (Lite Plugins)` in the Lite file:
+  `Lite Plugins / Overview` (three groups, how they work, status), then for each of the nine plugins
+  `Lite Plugins / <Name> / Design` (window 360 × 640 in Light and Dark, Empty and Error states, anatomy) and
+  `Lite Plugins / <Name> / Listing` (the Figma publish form: name, tagline of 50 characters or fewer, description,
+  Design tools, tags, data security, final details, image sizes). Built by the `PLG` helper (shared plugin data
+  `lite`/`PLG`) on top of `P`. Icon, cover and carousel art come with the 0.0.0 release. Develop in Figma and the site
+  now show `npx @liteds/cli` (and the `@liteds/cli` package card). In the Lite Icons and Lite Logos files the plugin
+  page is now `⤷ Plugin`, between two dividers above Trash; the Lite file's kit page is `⤷ UI Kits (Lite UI Kits)`.
 - **Plan to 0.0.0:** 2 Components, 3 Blocks (with adaptive and foldable), 4 Tools (working), 5 Resources and the
   `@liteds/*` packages as `0.0.0-next.N`, 6 design and listing drafts for the nine Lite plugins, 7 sync the five Lite UI
   Kits, 8 Lite Icons, 9 Lite Logos, 10 release. Plugins are submitted after 0.0.0.
@@ -457,9 +465,8 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   pages or sites that do not exist yet (Changelog, Figma Community, the plugins, the Lite Figma file) stay hidden. Wave 3
   Figma corrections (text only, Light and Dark): Motion durations normal 150 / slow 250 ms and easing out / in-out
   with the real curves, Layout breakpoints sm 640 · md 768 · lg 1024 · xl 1280, Materials Overlay row, Elevation
-  "In Dark", Foundations Overview Dark card, Writing Errors preview now an Alert Danger. Still in Figma and waiting for
-  Rahman's OK to delete or move to Trash: the `ease/standard` row (Motion) and the `radius/2xl` tile (Shapes), which
-  have no token. `color/inverse` is white in Light and neutral-950 in Dark (it follows `bg`), so its swatch looks
+  "In Dark", Foundations Overview Dark card, Writing Errors preview now an Alert Danger. The `ease/standard` row (Motion) and the `radius/2xl` tile (Shapes), which have no
+  token, are in Trash as "(old)" (Rahman's OK, 16 Dec 2026). `color/inverse` is white in Light and neutral-950 in Dark (it follows `bg`), so its swatch looks
   like Background; check the intent in Figma.
 
 ## Still to confirm with Rahman
@@ -467,7 +474,7 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
 - Nothing open for part 1. Text weight variants were added as text styles (`Body/Default Medium`,
   `Body/Small Medium`, `Body/Small Strong`, `Caption/Default Medium`, `Caption/Default Strong`), so no text overrides
   its style. Grid (12/8/4 columns, gutters 24/16/16, margins 64/32/16) and content widths (680 reading, 760 docs,
-  1280 page) were set in Foundations / Layout and wait for Rahman's review.
+  1280 page) in Foundations / Layout are approved (16 Dec 2026).
 
 ## Follow-ups in other repos (listed, not started)
 

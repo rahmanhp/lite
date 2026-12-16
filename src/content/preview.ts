@@ -284,7 +284,7 @@ export const preview = {
       title: "Code Block",
       types: { header: "Header", plain: "No header" },
       file: "terminal",
-      code: "npx liteds add button\nnpx liteds add dialog",
+      code: "npx @liteds/cli add button\nnpx @liteds/cli add dialog",
       copy: "Copy code",
       copied: "Copied",
     },

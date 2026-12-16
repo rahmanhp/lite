@@ -54,9 +54,9 @@ describe("Code Block and Chart", () => {
   it("copies the code and announces it", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
-    render(<CodeBlock title="terminal" code="npx liteds add button" copyLabel="Copy code" copiedLabel="Copied" />);
+    render(<CodeBlock title="terminal" code="npx @liteds/cli add button" copyLabel="Copy code" copiedLabel="Copied" />);
     await userEvent.click(screen.getByRole("button", { name: "Copy code" }));
-    expect(writeText).toHaveBeenCalledWith("npx liteds add button");
+    expect(writeText).toHaveBeenCalledWith("npx @liteds/cli add button");
     expect(screen.getByRole("status")).toHaveTextContent("Copied");
   });
 

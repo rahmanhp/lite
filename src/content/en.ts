@@ -145,7 +145,7 @@ export const en = {
         text: "Add components and blocks to your project with the Lite CLI. You own the code, and every prop matches the Figma kit.",
         link: "Read the install guide",
         terminal: "terminal",
-        commands: ["npx liteds add button", "npx liteds add dialog"],
+        commands: ["npx @liteds/cli add button", "npx @liteds/cli add dialog"],
         save: "Save",
         code: '<Button variant="primary">Save</Button>',
         tags: ["TypeScript", "Tailwind CSS v4", "Light and Dark", "WCAG 2.1 AA"],
