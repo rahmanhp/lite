@@ -57,10 +57,10 @@ jobs:
       - name: Pack (dry run)
         if: ${{ inputs.dry_run }}
         run: |
-          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --dry-run); done
+          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --dry-run --tag "$(node -p "require('./package.json').publishConfig.tag")"); done
       - name: Publish
         if: ${{ !inputs.dry_run }}
         run: |
-          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish); done
+          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --tag "$(node -p "require('./package.json').publishConfig.tag")"); done
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
