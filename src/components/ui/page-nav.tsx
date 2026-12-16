@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon } from "lite-icons-react";
+import { ChevronDownIcon } from "@liteds/icons-react";
 import { type ComponentProps, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 

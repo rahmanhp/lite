@@ -1,4 +1,4 @@
-import { CalendarIcon, FolderIcon, HomeIcon, StarIcon, TrayIcon } from "lite-icons-react";
+import { CalendarIcon, FolderIcon, HomeIcon, StarIcon, TrayIcon } from "@liteds/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/ui/link";

@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { CheckCircleIcon, InfoIcon, WarningIcon } from "lite-icons-react";
+import { CheckCircleIcon, InfoIcon, WarningIcon } from "@liteds/icons-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 

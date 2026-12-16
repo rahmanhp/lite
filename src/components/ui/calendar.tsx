@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lite-icons-react";
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "@liteds/icons-react";
 import type { ComponentProps } from "react";
 import { DayPicker } from "react-day-picker";
 import { cn } from "@/lib/cn";

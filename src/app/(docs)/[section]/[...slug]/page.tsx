@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ArrowRightIcon } from "lite-icons-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "@liteds/icons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";

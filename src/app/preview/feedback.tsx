@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon, FileIcon, MagnifyingIcon } from "lite-icons-react";
+import { CancelIcon, FileIcon, MagnifyingIcon } from "@liteds/icons-react";
 import { useState } from "react";
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";

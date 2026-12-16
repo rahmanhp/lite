@@ -1,5 +1,5 @@
 import NextLink from "next/link";
-import { ArrowRightIcon, HeartIcon, HeartSolidIcon, PlusIcon, StarIcon } from "lite-icons-react";
+import { ArrowRightIcon, HeartIcon, HeartSolidIcon, PlusIcon, StarIcon } from "@liteds/icons-react";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
 import { IconButton } from "@/components/ui/icon-button";

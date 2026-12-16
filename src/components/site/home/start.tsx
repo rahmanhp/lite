@@ -1,4 +1,4 @@
-import { CodeIcon, ColorPaletteIcon, CubeIcon, LayoutIcon, StarIcon } from "lite-icons-react";
+import { CodeIcon, ColorPaletteIcon, CubeIcon, LayoutIcon, StarIcon } from "@liteds/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { en as copy } from "@/content/en";

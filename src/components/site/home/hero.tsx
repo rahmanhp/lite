@@ -1,4 +1,4 @@
-import { ArrowRightIcon, ColorPaletteIcon, GridFourIcon, SparkleIcon } from "lite-icons-react";
+import { ArrowRightIcon, ColorPaletteIcon, GridFourIcon, SparkleIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import { Button } from "@/components/ui/button";
 import { en as copy } from "@/content/en";

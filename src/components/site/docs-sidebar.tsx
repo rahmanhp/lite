@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon, ChevronRightIcon, MagnifyingIcon } from "lite-icons-react";
+import { ChevronDownIcon, ChevronRightIcon, MagnifyingIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";

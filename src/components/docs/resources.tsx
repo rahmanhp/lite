@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ArrowRightIcon, PlusIcon } from "lite-icons-react";
+import { ArrowRightIcon, PlusIcon } from "@liteds/icons-react";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { en as copy } from "@/content/en";

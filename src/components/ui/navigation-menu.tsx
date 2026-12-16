@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon } from "lite-icons-react";
+import { ChevronDownIcon } from "@liteds/icons-react";
 import { NavigationMenu as NavPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";

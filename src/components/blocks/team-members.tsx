@@ -1,6 +1,6 @@
 "use client";
 
-import { DotsThreeHorizontalIcon, MagnifyingIcon } from "lite-icons-react";
+import { DotsThreeHorizontalIcon, MagnifyingIcon } from "@liteds/icons-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

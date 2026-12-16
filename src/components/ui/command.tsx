@@ -1,7 +1,7 @@
 "use client";
 
 import { Command as CommandPrimitive } from "cmdk";
-import { MagnifyingIcon } from "lite-icons-react";
+import { MagnifyingIcon } from "@liteds/icons-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 import { menuItem, menuSeparator } from "./overlay-styles";

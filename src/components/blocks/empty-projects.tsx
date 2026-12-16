@@ -1,4 +1,4 @@
-import { FileIcon } from "lite-icons-react";
+import { FileIcon } from "@liteds/icons-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state";
 

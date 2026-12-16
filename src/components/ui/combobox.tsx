@@ -1,7 +1,7 @@
 "use client";
 
 import { Command as CommandPrimitive } from "cmdk";
-import { CheckIcon, MagnifyingIcon } from "lite-icons-react";
+import { CheckIcon, MagnifyingIcon } from "@liteds/icons-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";

@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarIcon } from "lite-icons-react";
+import { CalendarIcon } from "@liteds/icons-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { useId, useState, type ReactNode } from "react";
 import type { DateRange } from "react-day-picker";

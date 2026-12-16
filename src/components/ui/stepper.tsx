@@ -1,4 +1,4 @@
-import { CheckIcon } from "lite-icons-react";
+import { CheckIcon } from "@liteds/icons-react";
 import { Children, Fragment, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 

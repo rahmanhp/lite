@@ -1,6 +1,6 @@
 "use client";
 
-import { TrashIcon } from "lite-icons-react";
+import { TrashIcon } from "@liteds/icons-react";
 import {
   AlertDialog,
   AlertDialogAction,

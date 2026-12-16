@@ -17,7 +17,7 @@ live demos). Lite Icons and Lite Logos follow this when their sites grow (see do
 - Framework: Next.js (App Router) + TypeScript
 - Styling: Tailwind CSS v4, used only as the engine that reads Lite tokens through `@theme` (Tailwind's default values are removed)
 - Theming: Light and Dark from the Lite tokens, following the system setting
-- Icons: Lite Icons (lite-icons-react, moving to @liteds/icons-react)
+- Icons: Lite Icons (@liteds/icons-react)
 - Storage: none in Phase 0; LocalStorage for tool settings later. If a server store is ever needed, every key starts with `liteds:`
 - Testing: Vitest (unit), Playwright + axe-core (end-to-end, accessibility)
 - Hosting: Vercel (project `lite`)

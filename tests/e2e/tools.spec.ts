@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openPage } from "./helpers";
 
 test("palette generator keeps the base as step 600 and remembers it", async ({ page }) => {
   await page.goto("/tools/palette-generator");
@@ -49,7 +50,8 @@ test("token converter switches formats and reports bad JSON", async ({ page }) =
 });
 
 test("theme editor previews a new primary in Light and Dark", async ({ page }) => {
-  await page.goto("/tools/theme-editor");
+  // Waits for hydration: a color filled before it would never reach the preview.
+  await openPage(page, "/tools/theme-editor");
   const tool = page.getByRole("region", { name: "Theme editor" });
   const preview = tool.getByRole("group", { name: "Theme preview" });
   await tool.getByLabel("Primary color").fill("#c2410c");

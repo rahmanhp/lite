@@ -1,4 +1,4 @@
-import { ChevronLeftIcon, ChevronRightIcon } from "lite-icons-react";
+import { ChevronLeftIcon, ChevronRightIcon } from "@liteds/icons-react";
 import { Slot } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";

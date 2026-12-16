@@ -19,7 +19,7 @@ import {
   StarIcon,
   UploadIcon,
   WarningCircleIcon,
-} from "lite-icons-react";
+} from "@liteds/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { en as copy } from "@/content/en";
 import { SITE } from "@/lib/site";

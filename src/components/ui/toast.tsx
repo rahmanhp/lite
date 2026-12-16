@@ -1,7 +1,7 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { CancelIcon, CheckCircleIcon, WarningIcon } from "lite-icons-react";
+import { CancelIcon, CheckCircleIcon, WarningIcon } from "@liteds/icons-react";
 import { Toast as ToastPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";

@@ -1,6 +1,6 @@
 "use client";
 
-import { BellIcon, CalendarIcon, FileIcon, PersonIcon } from "lite-icons-react";
+import { BellIcon, CalendarIcon, FileIcon, PersonIcon } from "@liteds/icons-react";
 import {
   Command,
   CommandEmpty,

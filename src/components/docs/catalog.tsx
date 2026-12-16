@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { GridFourIcon, ListIcon, PlusIcon, StarIcon } from "lite-icons-react";
+import { GridFourIcon, ListIcon, PlusIcon, StarIcon } from "@liteds/icons-react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";

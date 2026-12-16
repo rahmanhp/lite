@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowsChangeVerticalIcon } from "lite-icons-react";
+import { ArrowsChangeVerticalIcon } from "@liteds/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { tools } from "@/content/tools";

@@ -1,4 +1,4 @@
-import { SparkleIcon } from "lite-icons-react";
+import { SparkleIcon } from "@liteds/icons-react";
 import type { ReactNode } from "react";
 
 /** Figma `Tool / …` frame: a surface header with a sparkle and the tool name, an action slot and the tool below. */

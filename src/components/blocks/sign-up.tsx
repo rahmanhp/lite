@@ -1,6 +1,6 @@
 "use client";
 
-import { SparkleIcon } from "lite-icons-react";
+import { SparkleIcon } from "@liteds/icons-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";

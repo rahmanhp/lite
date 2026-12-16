@@ -1,4 +1,4 @@
-import { CheckCircleIcon, ChevronRightIcon, PlusIcon } from "lite-icons-react";
+import { CheckCircleIcon, ChevronRightIcon, PlusIcon } from "@liteds/icons-react";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 

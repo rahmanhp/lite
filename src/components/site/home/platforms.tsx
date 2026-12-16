@@ -1,4 +1,4 @@
-import { CalendarIcon, ChevronDownIcon, MinusIcon, PlusIcon } from "lite-icons-react";
+import { CalendarIcon, ChevronDownIcon, MinusIcon, PlusIcon } from "@liteds/icons-react";
 import type { ReactNode } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";

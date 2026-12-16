@@ -6,7 +6,7 @@ import {
   HomeIcon,
   MagnifyingIcon,
   StarIcon,
-} from "lite-icons-react";
+} from "@liteds/icons-react";
 import type { ReactNode } from "react";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";

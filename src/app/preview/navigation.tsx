@@ -1,4 +1,4 @@
-import { ChevronLeftIcon, ChevronRightIcon, FolderIcon, GearIcon, HomeIcon, UsersIcon } from "lite-icons-react";
+import { ChevronLeftIcon, ChevronRightIcon, FolderIcon, GearIcon, HomeIcon, UsersIcon } from "@liteds/icons-react";
 import {
   Breadcrumb,
   BreadcrumbEllipsis,

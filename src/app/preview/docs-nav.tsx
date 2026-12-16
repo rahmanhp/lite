@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon, FolderIcon, GearIcon, HomeIcon, MenuIcon, UsersIcon } from "lite-icons-react";
+import { CancelIcon, FolderIcon, GearIcon, HomeIcon, MenuIcon, UsersIcon } from "@liteds/icons-react";
 import { useState } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { NavDrawer, NavDrawerTrigger } from "@/components/ui/nav-drawer";

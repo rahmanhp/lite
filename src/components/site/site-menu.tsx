@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon, MenuIcon } from "lite-icons-react";
+import { CancelIcon, MenuIcon } from "@liteds/icons-react";
 import { useState } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { NavDrawer, NavDrawerTrigger } from "@/components/ui/nav-drawer";

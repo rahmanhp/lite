@@ -15,7 +15,7 @@ import {
   StarIcon,
   TextAaIcon,
   WarningIcon,
-} from "lite-icons-react";
+} from "@liteds/icons-react";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";

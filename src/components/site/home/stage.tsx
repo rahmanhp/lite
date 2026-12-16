@@ -1,4 +1,4 @@
-import { CheckCircleIcon, CancelIcon } from "lite-icons-react";
+import { CheckCircleIcon, CancelIcon } from "@liteds/icons-react";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

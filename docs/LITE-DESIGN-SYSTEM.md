@@ -430,7 +430,7 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   1.0.0 sample, no registry "Update in one step" callout); License has no shadcn CLI row and Terms no registry; Figma
   kit, plugin and Lite Logos links stay hidden ("Coming soon to Figma Community", "In review", "Planned", "Coming
   soon") until they are live (`SITE` in `src/lib/site.ts`); Lite Icons links to its site and the npm package
-  `lite-icons-react` (moves to `@liteds/icons-react`). Figma now shows the same copy (review fixes, 11 Dec 2026).
+  `@liteds/icons-react` (formerly `lite-icons-react`). Figma now shows the same copy (review fixes, 11 Dec 2026).
 - **Review fixes (11 Dec 2026):** Tools / Overview (Figma Light and Dark, and the site) lists all tools without the
   Palette generator demo; tool frames lost their "Coming soon" badges. Site: the pager follows Figma `Pager` (arrow on
   the outer edge, Previous right-aligned, one card keeps half width); the docs sidebar is fixed under the header (search on top, only
@@ -466,6 +466,11 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   shared plugin data `lite`/`PLGDATA`, built by `PLG` (Design) and `PLGC` (Carousel) on top of `P`. Develop in Figma and the site
   now show `npx @liteds/cli` (and the `@liteds/cli` package card). In the Lite Icons and Lite Logos files the plugin
   page is now `⤷ Plugin`, between two dividers above Trash; the Lite file's kit page is `⤷ UI Kits (Lite UI Kits)`.
+- **Stage 8, `@liteds/icons*` (16 Dec 2026):** the seven Lite Icons packages moved from `lite-icons*` to
+  `@liteds/icons`, `-react`, `-vue`, `-react-native`, `-svelte`, `-astro` and `-angular` (liteicons repo, folders
+  `packages/icons*`), published from its `dev` as `0.0.0-next.0` (dist-tag `next`). Lite now uses
+  `@liteds/icons-react` everywhere (site, `@liteds/react`, Figma copy in Lite and the five kits), and every `@liteds/*`
+  package of Lite moved to `0.0.0-next.1`. The old `lite-icons` and `lite-icons-react` on npm are deprecated.
 - **Plan to 0.0.0:** 2 Components, 3 Blocks (with adaptive and foldable), 4 Tools (working), 5 Resources and the
   `@liteds/*` packages as `0.0.0-next.N`, 6 design and listing drafts for the nine Lite plugins, 7 sync the five Lite UI
   Kits, 8 Lite Icons, 9 Lite Logos, 10 release. Plugins are submitted after 0.0.0.

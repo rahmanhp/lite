@@ -1,6 +1,6 @@
 "use client";
 
-import { WarningIcon } from "lite-icons-react";
+import { WarningIcon } from "@liteds/icons-react";
 import { Slot } from "radix-ui";
 import { createContext, useContext, useId, type ComponentProps } from "react";
 import { cn } from "@/lib/cn";

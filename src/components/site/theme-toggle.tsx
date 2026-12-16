@@ -1,6 +1,6 @@
 "use client";
 
-import { MoonIcon, SunIcon } from "lite-icons-react";
+import { MoonIcon, SunIcon } from "@liteds/icons-react";
 import { useEffect } from "react";
 import { iconButtonVariants } from "@/components/ui/icon-button";
 import { en as copy } from "@/content/en";

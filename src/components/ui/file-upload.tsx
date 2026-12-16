@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon, FileIcon, UploadIcon } from "lite-icons-react";
+import { CancelIcon, FileIcon, UploadIcon } from "@liteds/icons-react";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 

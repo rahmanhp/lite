@@ -1,4 +1,4 @@
-import { CheckIcon, CodeIcon, ColorPaletteIcon, ContrastIcon, SparkleIcon, TextAaIcon } from "lite-icons-react";
+import { CheckIcon, CodeIcon, ColorPaletteIcon, ContrastIcon, SparkleIcon, TextAaIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

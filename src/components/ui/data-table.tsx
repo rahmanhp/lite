@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownIcon, ArrowUpIcon, CaretUpDownIcon, MagnifyingIcon } from "lite-icons-react";
+import { ArrowDownIcon, ArrowUpIcon, CaretUpDownIcon, MagnifyingIcon } from "@liteds/icons-react";
 import { useMemo, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Button } from "./button";

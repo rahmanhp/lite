@@ -12,7 +12,7 @@ import {
   ShareIcon,
   TrashIcon,
   PersonIcon,
-} from "lite-icons-react";
+} from "@liteds/icons-react";
 import {
   AlertDialog,
   AlertDialogAction,

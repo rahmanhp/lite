@@ -1,4 +1,4 @@
-import { CheckIcon } from "lite-icons-react";
+import { CheckIcon } from "@liteds/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

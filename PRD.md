@@ -20,7 +20,7 @@ Same stack and tooling as Calcsss / Lite Icons (copy the setup from `rahmanhp/ca
 | Framework | Next.js (App Router) + TypeScript — docs site, tools and registry in one app |
 | Styling | Tailwind CSS v4; tokens as CSS variables |
 | Components | React 19, accessible primitives (Radix Primitives or Base UI — decide in Phase 1, document why) |
-| Icons | Lite Icons (`lite-icons-react`) |
+| Icons | Lite Icons (`@liteds/icons-react`) |
 | Tokens | Source JSON (W3C Design Tokens format) in `tokens/` → CSS variables, Tailwind theme, JSON, Figma Variables |
 | Distribution | Registry JSON served at `/r/<name>.json` (shadcn CLI compatible); npm: `@liteds/tokens` |
 | Storage | LocalStorage for tool settings; Upstash Redis (free) for waitlist and anonymous counts |

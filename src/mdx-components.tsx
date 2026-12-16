@@ -1,5 +1,5 @@
 import type { MDXComponents } from "mdx/types";
-import { LinkIcon } from "lite-icons-react";
+import { LinkIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import type { ComponentProps } from "react";
 import { BlockPreview } from "@/components/docs/block-preview";

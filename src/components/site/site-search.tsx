@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { ArrowRightIcon, HashtagIcon, MagnifyingIcon } from "lite-icons-react";
+import { ArrowRightIcon, HashtagIcon, MagnifyingIcon } from "@liteds/icons-react";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { defaultFilter } from "cmdk";

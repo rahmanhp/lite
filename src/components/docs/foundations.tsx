@@ -23,7 +23,7 @@ import {
   TextAaIcon,
   UploadIcon,
   WarningIcon,
-} from "lite-icons-react";
+} from "@liteds/icons-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 

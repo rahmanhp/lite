@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "lite-icons-react";
+import { ArrowRightIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { en as copy } from "@/content/en";

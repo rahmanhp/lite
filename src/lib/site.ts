@@ -21,7 +21,7 @@ export const SITE = {
   },
   /** Packages on npm that the docs link to. Lite Icons moves to `@liteds/icons-react` with the 0.0.0 release. */
   packages: {
-    iconsReact: "https://www.npmjs.com/package/lite-icons-react",
+    iconsReact: "https://www.npmjs.com/package/@liteds/icons-react",
   },
   /**
    * Google Search Console verification token (the `content` value of its meta tag). `null` until Rahman sends it;

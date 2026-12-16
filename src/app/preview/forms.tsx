@@ -1,4 +1,4 @@
-import { MagnifyingIcon } from "lite-icons-react";
+import { MagnifyingIcon } from "@liteds/icons-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldControl, FieldLabel, FieldMessage } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";

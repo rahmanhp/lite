@@ -1,4 +1,4 @@
-import { CodeIcon, ColorPaletteIcon, WheelchairIcon } from "lite-icons-react";
+import { CodeIcon, ColorPaletteIcon, WheelchairIcon } from "@liteds/icons-react";
 import { Card } from "@/components/ui/card";
 
 /** Example content: replace it with your own. */
