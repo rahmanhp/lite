@@ -90,8 +90,10 @@ There is no `pre-commit` hook; lint and tests run in CI on every push. The type 
 `0.0.0-next.N` with dist-tag `next` until 0.0.0). Publish only after Rahman's go, from the cloud session, by dispatching the
 "Publish npm packages" workflow (`.github/workflows/publish-npm.yml`, dry run first):
 `gh api -X POST repos/rahmanhp/lite/actions/workflows/publish-npm.yml/dispatches -f ref=dev -f 'inputs[dry_run]=false'`.
-The first publish uses the `NPM_TOKEN` repository secret; after it, add this workflow as each package's trusted
-publisher on npmjs.com.
+The first publish (0.0.0-next.0, 16 Dec 2026) used the `NPM_TOKEN` repository secret; every package now lists
+`rahmanhp/lite` · `publish-npm.yml` as its trusted publisher (publish and dist-tag allowed), pending its first use.
+Once a publish succeeds through it, set each package's Publishing access to "disallow bypass 2fa tokens" and delete
+the `lite-publish` npm token and the `NPM_TOKEN` secret.
 
 ## Release and deploy
 
