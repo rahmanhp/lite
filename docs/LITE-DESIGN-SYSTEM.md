@@ -449,9 +449,11 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
 - **Stage 6, Lite Plugins (16 Dec 2026, Figma only):** page `⤷ Plugins (Lite Plugins)` in the Lite file:
   `Lite Plugins / Overview` (three groups, how they work, status), then for each of the nine plugins
   `Lite Plugins / <Name> / Design` (window 360 × 640 in Light and Dark, Empty and Error states, anatomy) and
-  `Lite Plugins / <Name> / Listing` (the Figma publish form: name, tagline of 50 characters or fewer, description,
-  Design tools, tags, data security, final details, image sizes). Built by the `PLG` helper (shared plugin data
-  `lite`/`PLG`) on top of `P`. Icon, cover and carousel art come with the 0.0.0 release. Develop in Figma and the site
+  `Lite Plugins / <Name> / Listing` (same structure as `Plugin / Listing` in Lite Icons: Describe your resource,
+  Images, Data security, Final details, Network access, Carousel story, Reference) and
+  `Lite Plugins / <Name> / Carousel` (listing icon 128, cover and Carousel 01–05 at 1920 × 1080, built from the
+  plugin's own windows). Frames run Overview, then Design, Listing, Carousel per plugin, left to right. Data lives in
+  shared plugin data `lite`/`PLGDATA`, built by `PLG` (Design) and `PLGC` (Carousel) on top of `P`. Develop in Figma and the site
   now show `npx @liteds/cli` (and the `@liteds/cli` package card). In the Lite Icons and Lite Logos files the plugin
   page is now `⤷ Plugin`, between two dividers above Trash; the Lite file's kit page is `⤷ UI Kits (Lite UI Kits)`.
 - **Plan to 0.0.0:** 2 Components, 3 Blocks (with adaptive and foldable), 4 Tools (working), 5 Resources and the
