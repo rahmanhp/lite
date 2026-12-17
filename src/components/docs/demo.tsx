@@ -1,4 +1,4 @@
-import { CancelIcon, CheckCircleIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon, CheckCircleStrokeIcon } from "@liteds/icons-react";
 import type { ReactNode } from "react";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
@@ -21,7 +21,7 @@ export function Preview({ label, caption, className, children }: { label: string
 }
 
 function Example({ kind, caption, children }: { kind: "do" | "dont"; caption: string; children: ReactNode }) {
-  const Icon = kind === "do" ? CheckCircleIcon : CancelIcon;
+  const Icon = kind === "do" ? CheckCircleStrokeIcon : CancelStrokeIcon;
   return (
     <figure className="flex min-w-0 flex-col">
       <div

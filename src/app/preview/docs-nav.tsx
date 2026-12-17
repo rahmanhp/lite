@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon, FolderIcon, GearIcon, HomeIcon, MenuIcon, UsersIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon, FolderStrokeIcon, GearStrokeIcon, HomeStrokeIcon, MenuStrokeIcon, UsersStrokeIcon } from "@liteds/icons-react";
 import { useState } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { NavDrawer, NavDrawerTrigger } from "@/components/ui/nav-drawer";
@@ -25,10 +25,10 @@ const PAGE_ITEMS = [
 const PAGE_IDS = PAGE_ITEMS.map((item) => item.id);
 
 const DRAWER_ITEMS = [
-  ["home", HomeIcon],
-  ["projects", FolderIcon],
-  ["team", UsersIcon],
-  ["settings", GearIcon],
+  ["home", HomeStrokeIcon],
+  ["projects", FolderStrokeIcon],
+  ["team", UsersStrokeIcon],
+  ["settings", GearStrokeIcon],
 ] as const;
 
 /** Docs navigation (Figma `Site / Page Nav` and the `Menu open` frames): Page Nav and Nav Drawer. */
@@ -68,7 +68,7 @@ export function DocsNavPreview() {
           trigger={
             <NavDrawerTrigger asChild>
               <IconButton variant="secondary" aria-label={open ? s.navDrawer.close : s.navDrawer.open}>
-                {open ? <CancelIcon /> : <MenuIcon />}
+                {open ? <CancelStrokeIcon /> : <MenuStrokeIcon />}
               </IconButton>
             </NavDrawerTrigger>
           }

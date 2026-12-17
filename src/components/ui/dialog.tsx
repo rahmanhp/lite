@@ -1,7 +1,7 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { CancelIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon } from "@liteds/icons-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
@@ -62,7 +62,7 @@ export function DialogContent({ className, size, closeLabel, children, ...props 
             aria-label={closeLabel}
             className={cn(iconButtonVariants({ variant: "ghost", size: "sm" }), "absolute top-6 right-6")}
           >
-            <CancelIcon aria-hidden="true" />
+            <CancelStrokeIcon aria-hidden="true" />
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>

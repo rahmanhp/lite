@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon } from "@liteds/icons-react";
+import { ChevronDownStrokeIcon } from "@liteds/icons-react";
 import { type ComponentProps, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 
@@ -186,7 +186,7 @@ export function PageNavBar({ items, label, active, className, ...props }: PageNa
       >
         <span className="shrink-0 text-caption font-medium text-fg-muted">{label}</span>
         <span className="min-w-0 flex-1 truncate text-small font-medium">{activeLabel}</span>
-        <ChevronDownIcon
+        <ChevronDownStrokeIcon
           aria-hidden
           className={cn(
             "size-4 shrink-0 text-fg-muted transition-transform duration-slow ease-in-out",

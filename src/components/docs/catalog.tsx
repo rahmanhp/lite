@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { GridFourIcon, ListIcon, PlusIcon, StarIcon } from "@liteds/icons-react";
+import { GridFourStrokeIcon, ListStrokeIcon, PlusStrokeIcon, StarStrokeIcon } from "@liteds/icons-react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -30,21 +30,21 @@ const PREVIEWS: Record<string, ReactNode> = {
   button: <Button size="sm">{c.save}</Button>,
   "icon-button": (
     <IconButton variant="secondary" size="sm" aria-label="">
-      <PlusIcon />
+      <PlusStrokeIcon />
     </IconButton>
   ),
   toggle: (
     <Toggle size="sm" defaultPressed>
-      <GridFourIcon />
+      <GridFourStrokeIcon />
     </Toggle>
   ),
   "toggle-group": (
     <div className="flex gap-1">
       <Toggle size="sm" defaultPressed>
-        <GridFourIcon />
+        <GridFourStrokeIcon />
       </Toggle>
       <Toggle size="sm">
-        <ListIcon />
+        <ListStrokeIcon />
       </Toggle>
     </div>
   ),
@@ -71,7 +71,7 @@ const PREVIEWS: Record<string, ReactNode> = {
       </Avatar>
     </AvatarGroup>
   ),
-  star: <StarIcon className="size-6 text-fg-muted" />,
+  star: <StarStrokeIcon className="size-6 text-fg-muted" />,
 };
 
 /** Figma `Components / <Platform>` group: a heading and a grid of tiles. */

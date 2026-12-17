@@ -1,6 +1,6 @@
 {
   "name": "@liteds/react",
-  "version": "0.0.0-next.1",
+  "version": "0.0.0-next.2",
   "license": "MIT",
   "homepage": "https://litedesignsystem.vercel.app",
   "author": "Rahman Haryanto",
@@ -35,12 +35,12 @@
     }
   },
   "dependencies": {
-    "@liteds/css": "0.0.0-next.1",
+    "@liteds/css": "0.0.0-next.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "input-otp": "^1.5.0",
-    "@liteds/icons-react": "0.0.0-next.0",
+    "@liteds/icons-react": "0.0.0-next.1",
     "radix-ui": "^1.8.4",
     "react-day-picker": "^10.0.2",
     "react-resizable-panels": "^4.27.2",

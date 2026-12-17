@@ -1,4 +1,4 @@
-import { CalendarIcon, ChevronDownIcon, MinusIcon, PlusIcon } from "@liteds/icons-react";
+import { CalendarStrokeIcon, ChevronDownStrokeIcon, MinusStrokeIcon, PlusStrokeIcon } from "@liteds/icons-react";
 import type { ReactNode } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -66,11 +66,11 @@ const DEMOS: Record<KitId, ReactNode> = {
       <Segmented items={[d.day, d.week]} className="w-64 rounded-lg [&>*]:flex-1" />
       <span className="inline-flex h-8 items-center rounded-lg bg-muted text-fg">
         <IconButton variant="ghost" size="sm" aria-label={d.decrease} className="mx-0.5 rounded-md">
-          <MinusIcon />
+          <MinusStrokeIcon />
         </IconButton>
         <span aria-hidden="true" className="h-4 w-px bg-line-strong" />
         <IconButton variant="ghost" size="sm" aria-label={d.increase} className="mx-0.5 rounded-md">
-          <PlusIcon />
+          <PlusStrokeIcon />
         </IconButton>
       </span>
       <span className="flex size-6 items-center justify-center rounded-full bg-danger-solid text-caption font-medium text-primary-fg">
@@ -103,7 +103,7 @@ const DEMOS: Record<KitId, ReactNode> = {
         aria-label={d.add}
         className="flex size-12 cursor-pointer items-center justify-center rounded-lg bg-primary-subtle text-link shadow-md transition-shadow hover:shadow-lg"
       >
-        <PlusIcon aria-hidden="true" className="size-6" />
+        <PlusStrokeIcon aria-hidden="true" className="size-6" />
       </button>
       <Switch
         aria-label={d.darkTheme}
@@ -113,7 +113,7 @@ const DEMOS: Record<KitId, ReactNode> = {
         type="button"
         className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-line-strong px-4 text-small text-fg transition-colors hover:bg-surface"
       >
-        <CalendarIcon aria-hidden="true" className="size-4.5 text-link" />
+        <CalendarStrokeIcon aria-hidden="true" className="size-4.5 text-link" />
         {d.calendar}
       </button>
       <Labeled className="gap-4 text-body">
@@ -132,7 +132,7 @@ const DEMOS: Record<KitId, ReactNode> = {
           {d.newNote}
         </button>
         <button type="button" aria-label={d.moreOptions} className="flex cursor-pointer items-center border-l border-line px-2 hover:bg-surface">
-          <ChevronDownIcon aria-hidden="true" className="size-3.5" />
+          <ChevronDownStrokeIcon aria-hidden="true" className="size-3.5" />
         </button>
       </span>
       <WindowsToggle label={d.sync} on={d.on} off={d.off} />

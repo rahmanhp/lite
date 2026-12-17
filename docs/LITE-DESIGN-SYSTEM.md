@@ -495,9 +495,9 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
 
 ## Follow-ups in other repos (listed, not started)
 
-- **Lite Icons packages** (`rahmanhp/liteicons`): export the Stroke style as `XStrokeIcon` / `xStrokeIcon` instead
-  of `XIcon` / `xIcon` (`scripts/build-package.ts`, `SUFFIX.stroke` → `"Stroke"`), matching the names in Figma. Done in
-  a Lite Icons session, with its own release.
+- **Lite Icons packages** (`rahmanhp/liteicons`): done (17 Dec 2026). The Stroke style is exported as `XStrokeIcon` /
+  `xStrokeIcon` from `@liteds/icons*@0.0.0-next.1`; Lite (site and `@liteds/react`, 0.0.0-next.2) pins that version and
+  uses the Stroke names.
 - **Lite Logos PRD** (`rahmanhp/litelogos`): one style only. Variants become two types, `icon` and `wordmark`
   (`logos/<slug>/icon.svg`, `wordmark.svg`); drop mono recolor and the `-mono` / `-dark` files; `lite-logos-react`
   takes a `type` prop instead of `variant`; Figma components have one property, `Type`. Done in a Lite Logos session.

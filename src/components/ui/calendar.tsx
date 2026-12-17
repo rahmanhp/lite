@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "@liteds/icons-react";
+import { ChevronDownStrokeIcon, ChevronLeftStrokeIcon, ChevronRightStrokeIcon } from "@liteds/icons-react";
 import type { ComponentProps } from "react";
 import { DayPicker } from "react-day-picker";
 import { cn } from "@/lib/cn";
@@ -59,11 +59,11 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
       components={{
         Chevron: ({ orientation }) =>
           orientation === "left" ? (
-            <ChevronLeftIcon aria-hidden="true" className="size-4" />
+            <ChevronLeftStrokeIcon aria-hidden="true" className="size-4" />
           ) : orientation === "down" ? (
-            <ChevronDownIcon aria-hidden="true" className="size-3 text-fg-muted" />
+            <ChevronDownStrokeIcon aria-hidden="true" className="size-3 text-fg-muted" />
           ) : (
-            <ChevronRightIcon aria-hidden="true" className="size-4" />
+            <ChevronRightStrokeIcon aria-hidden="true" className="size-4" />
           ),
       }}
       {...props}

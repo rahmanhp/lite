@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ArrowRightIcon, PlusIcon } from "@liteds/icons-react";
+import { ArrowRightStrokeIcon, PlusStrokeIcon } from "@liteds/icons-react";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { en as copy } from "@/content/en";
@@ -30,7 +30,7 @@ const PREVIEWS: Record<(typeof t.items)[number]["preview"], ReactNode> = {
   macos: <span className="w-28 rounded-sm border border-line bg-bg px-2 py-0.5 text-caption text-fg shadow-sm">{t.previews.macos}</span>,
   android: (
     <span className="flex size-10 items-center justify-center rounded-lg bg-bg text-link shadow-md">
-      <PlusIcon className="size-5" />
+      <PlusStrokeIcon className="size-5" />
     </span>
   ),
   windows: <span className="w-24 rounded-sm border border-line bg-bg px-2 py-1 text-caption text-fg">{t.previews.windows}</span>,
@@ -55,7 +55,7 @@ export function FigmaKits() {
             {href && (
               <a href={href} target="_blank" rel="noopener" className="mt-1 inline-flex items-center gap-1 self-start text-small font-medium text-link hover:underline">
                 {t.open}
-                <ArrowRightIcon aria-hidden="true" className="size-4" />
+                <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
                 <span className="sr-only">
                   {" "}
                   {kit.name}, {copy.footer.newTab}

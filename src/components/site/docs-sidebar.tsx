@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon, ChevronRightIcon, MagnifyingIcon } from "@liteds/icons-react";
+import { ChevronDownStrokeIcon, ChevronRightStrokeIcon, MagnifyingStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -65,7 +65,7 @@ function Group({
     if (holdsCurrent) setOpen(true);
   }
   const expanded = forceOpen || open;
-  const Chevron = expanded ? ChevronDownIcon : ChevronRightIcon;
+  const Chevron = expanded ? ChevronDownStrokeIcon : ChevronRightStrokeIcon;
   return (
     <li>
       <button
@@ -129,7 +129,7 @@ export function DocsSidebar({ groups, className }: { groups: NavGroup[]; classNa
     <nav aria-label={copy.site.docsNav} className={cn("flex min-h-0 flex-1 flex-col", className)}>
       {/* The search stays put; only the list below it scrolls. */}
       <div className="relative mx-5 mt-6 mb-3 shrink-0">
-        <MagnifyingIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-muted" />
+        <MagnifyingStrokeIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-muted" />
         <input
           ref={input}
           type="search"

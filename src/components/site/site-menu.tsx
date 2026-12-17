@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon, MenuIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon, MenuStrokeIcon } from "@liteds/icons-react";
 import { useState } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { NavDrawer, NavDrawerTrigger } from "@/components/ui/nav-drawer";
@@ -19,7 +19,7 @@ export function SiteMenu({ groups }: { groups: NavGroup[] }) {
       trigger={
         <NavDrawerTrigger asChild>
           <IconButton aria-label={open ? copy.site.menu.close : copy.site.menu.open} className="wide:hidden [&_svg]:size-5">
-            {open ? <CancelIcon aria-hidden="true" /> : <MenuIcon aria-hidden="true" />}
+            {open ? <CancelStrokeIcon aria-hidden="true" /> : <MenuStrokeIcon aria-hidden="true" />}
           </IconButton>
         </NavDrawerTrigger>
       }

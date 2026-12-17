@@ -1,4 +1,4 @@
-import { CalendarIcon, FolderIcon, HomeIcon, StarIcon, TrayIcon } from "@liteds/icons-react";
+import { CalendarStrokeIcon, FolderStrokeIcon, HomeStrokeIcon, StarStrokeIcon, TrayStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/ui/link";
@@ -29,7 +29,7 @@ const content = {
     share: "Share",
   },
 } as const;
-const ICONS = [HomeIcon, FolderIcon, CalendarIcon, TrayIcon, StarIcon];
+const ICONS = [HomeStrokeIcon, FolderStrokeIcon, CalendarStrokeIcon, TrayStrokeIcon, StarStrokeIcon];
 
 /**
  * A list and its detail that follow the space they get. Compact (below 768px): one column, the list or the detail

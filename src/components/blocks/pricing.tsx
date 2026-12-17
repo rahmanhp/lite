@@ -1,4 +1,4 @@
-import { CheckIcon } from "@liteds/icons-react";
+import { CheckStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -37,7 +37,7 @@ export function Pricing() {
                 <ul className="flex flex-1 flex-col gap-2">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-2 text-small">
-                      <CheckIcon aria-hidden="true" className="size-4 shrink-0 text-success" />
+                      <CheckStrokeIcon aria-hidden="true" className="size-4 shrink-0 text-success" />
                       {feature}
                     </li>
                   ))}

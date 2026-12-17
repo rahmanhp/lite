@@ -1,7 +1,7 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { CancelIcon, CheckCircleIcon, WarningIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon, CheckCircleStrokeIcon, WarningStrokeIcon } from "@liteds/icons-react";
 import { Toast as ToastPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
@@ -38,7 +38,7 @@ export const toastVariants = cva(
   },
 );
 
-const ICONS = { default: null, success: CheckCircleIcon, danger: WarningIcon } as const;
+const ICONS = { default: null, success: CheckCircleStrokeIcon, danger: WarningStrokeIcon } as const;
 
 export type ToastProps = ComponentProps<typeof ToastPrimitive.Root> & VariantProps<typeof toastVariants>;
 
@@ -87,7 +87,7 @@ export function ToastClose({ className, ...props }: ComponentProps<typeof ToastP
       )}
       {...props}
     >
-      <CancelIcon aria-hidden="true" />
+      <CancelStrokeIcon aria-hidden="true" />
     </ToastPrimitive.Close>
   );
 }

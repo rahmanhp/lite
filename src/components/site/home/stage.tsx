@@ -1,4 +1,4 @@
-import { CheckCircleIcon, CancelIcon } from "@liteds/icons-react";
+import { CheckCircleStrokeIcon, CancelStrokeIcon } from "@liteds/icons-react";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -80,9 +80,9 @@ export function Stage() {
           </div>
           <Progress value={60} label={t.settings.upload} />
           <div className="flex items-center gap-2.5 rounded-md bg-success-subtle px-3 py-2.5 text-small font-medium text-fg">
-            <CheckCircleIcon aria-hidden="true" className="size-4.5 text-success" />
+            <CheckCircleStrokeIcon aria-hidden="true" className="size-4.5 text-success" />
             <span className="flex-1">{t.settings.saved}</span>
-            <CancelIcon aria-hidden="true" className="size-4 text-fg-muted" />
+            <CancelStrokeIcon aria-hidden="true" className="size-4 text-fg-muted" />
           </div>
         </Card>
       </div>

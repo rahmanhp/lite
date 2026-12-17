@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarIcon } from "@liteds/icons-react";
+import { CalendarStrokeIcon } from "@liteds/icons-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { useId, useState, type ReactNode } from "react";
 import type { DateRange } from "react-day-picker";
@@ -86,7 +86,7 @@ export function DatePicker(props: DatePickerProps) {
         disabled={disabled}
         className={cn(triggerClass, className)}
       >
-        <CalendarIcon aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
+        <CalendarStrokeIcon aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
         {/* The name is the field name plus what is shown, so a spoken "click Due date" still matches. */}
         {props["aria-label"] && !props["aria-labelledby"] && <span className="sr-only">{props["aria-label"]}, </span>}
         <span id={valueId} className="truncate">

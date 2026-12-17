@@ -1,24 +1,24 @@
 import {
-  BellIcon,
-  CalendarIcon,
-  CheckCircleIcon,
-  CodeIcon,
-  ColorPaletteIcon,
-  CopyIcon,
-  CubeIcon,
-  FileIcon,
-  GridFourIcon,
-  HeartIcon,
-  HomeIcon,
-  InfoIcon,
-  LayoutIcon,
-  MagnifyingIcon,
-  MenuIcon,
-  MoonIcon,
-  SparkleIcon,
-  StarIcon,
-  UploadIcon,
-  WarningCircleIcon,
+  BellStrokeIcon,
+  CalendarStrokeIcon,
+  CheckCircleStrokeIcon,
+  CodeStrokeIcon,
+  ColorPaletteStrokeIcon,
+  CopyStrokeIcon,
+  CubeStrokeIcon,
+  FileStrokeIcon,
+  GridFourStrokeIcon,
+  HeartStrokeIcon,
+  HomeStrokeIcon,
+  InfoStrokeIcon,
+  LayoutStrokeIcon,
+  MagnifyingStrokeIcon,
+  MenuStrokeIcon,
+  MoonStrokeIcon,
+  SparkleStrokeIcon,
+  StarStrokeIcon,
+  UploadStrokeIcon,
+  WarningCircleStrokeIcon,
 } from "@liteds/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { en as copy } from "@/content/en";
@@ -28,8 +28,8 @@ import { ArrowLink, HomeSection } from "./section";
 const t = copy.home.ecosystem;
 
 const ICONS = [
-  HomeIcon, MagnifyingIcon, BellIcon, HeartIcon, StarIcon, CalendarIcon, FileIcon, UploadIcon, CopyIcon, InfoIcon,
-  WarningCircleIcon, CheckCircleIcon, ColorPaletteIcon, CodeIcon, LayoutIcon, SparkleIcon, CubeIcon, GridFourIcon, MoonIcon, MenuIcon,
+  HomeStrokeIcon, MagnifyingStrokeIcon, BellStrokeIcon, HeartStrokeIcon, StarStrokeIcon, CalendarStrokeIcon, FileStrokeIcon, UploadStrokeIcon, CopyStrokeIcon, InfoStrokeIcon,
+  WarningCircleStrokeIcon, CheckCircleStrokeIcon, ColorPaletteStrokeIcon, CodeStrokeIcon, LayoutStrokeIcon, SparkleStrokeIcon, CubeStrokeIcon, GridFourStrokeIcon, MoonStrokeIcon, MenuStrokeIcon,
 ];
 
 /** Figma `Section / Lite ecosystem`: Lite Icons and Lite Logos, each with a sample and a link to its site. */

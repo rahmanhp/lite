@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownIcon, ArrowUpIcon, CaretUpDownIcon, MagnifyingIcon } from "@liteds/icons-react";
+import { ArrowDownStrokeIcon, ArrowUpStrokeIcon, CaretUpDownStrokeIcon, MagnifyingStrokeIcon } from "@liteds/icons-react";
 import { useMemo, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Button } from "./button";
@@ -106,7 +106,7 @@ export function DataTable<Row>({
           type="search"
           aria-label={labels.search}
           placeholder={labels.search}
-          leadingIcon={<MagnifyingIcon />}
+          leadingIcon={<MagnifyingStrokeIcon />}
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -129,7 +129,7 @@ export function DataTable<Row>({
             </TableHead>
             {columns.map((column) => {
               const active = sort?.key === column.key ? sort.dir : undefined;
-              const SortIcon = active === "ascending" ? ArrowUpIcon : active === "descending" ? ArrowDownIcon : CaretUpDownIcon;
+              const SortIcon = active === "ascending" ? ArrowUpStrokeIcon : active === "descending" ? ArrowDownStrokeIcon : CaretUpDownStrokeIcon;
               return (
                 <TableHead
                   key={column.key}

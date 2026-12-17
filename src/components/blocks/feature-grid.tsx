@@ -1,4 +1,4 @@
-import { CodeIcon, ColorPaletteIcon, WheelchairIcon } from "@liteds/icons-react";
+import { CodeStrokeIcon, ColorPaletteStrokeIcon, WheelchairStrokeIcon } from "@liteds/icons-react";
 import { Card } from "@/components/ui/card";
 
 /** Example content: replace it with your own. */
@@ -9,7 +9,7 @@ const content = {
     { title: "Copy the code", text: "Own every component you use." },
   ],
 } as const;
-const ICONS = [ColorPaletteIcon, WheelchairIcon, CodeIcon];
+const ICONS = [ColorPaletteStrokeIcon, WheelchairStrokeIcon, CodeStrokeIcon];
 
 /** Three features with an icon each: one column on phones, three side by side when there is room. */
 export function FeatureGrid() {

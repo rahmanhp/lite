@@ -1,4 +1,4 @@
-import { CodeIcon, ColorPaletteIcon, CubeIcon, LayoutIcon, StarIcon } from "@liteds/icons-react";
+import { CodeStrokeIcon, ColorPaletteStrokeIcon, CubeStrokeIcon, LayoutStrokeIcon, StarStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { en as copy } from "@/content/en";
@@ -17,7 +17,7 @@ export function StartHere() {
       <div className="grid gap-6 lg:grid-cols-2">
         <div className={CARD}>
           <IconTile>
-            <ColorPaletteIcon />
+            <ColorPaletteStrokeIcon />
           </IconTile>
           <h3 className="mt-2 text-h2 text-fg">{t.design.title}</h3>
           <p className="text-body text-fg-muted">{t.design.text}</p>
@@ -28,7 +28,7 @@ export function StartHere() {
               <p className="mb-2 text-caption text-fg">{t.design.layers}</p>
               {t.design.tree.map((layer, i) => (
                 <p key={layer} className={cn("flex items-center gap-2 rounded-sm px-1.5 py-1.5", i > 0 && "pl-6", layer === "Button" && "bg-primary-subtle text-fg")}>
-                  {i === 0 ? <LayoutIcon className="size-3.5" /> : <CubeIcon className="size-3.5 text-link" />}
+                  {i === 0 ? <LayoutStrokeIcon className="size-3.5" /> : <CubeStrokeIcon className="size-3.5 text-link" />}
                   {layer}
                 </p>
               ))}
@@ -47,7 +47,7 @@ export function StartHere() {
 
         <div className={CARD}>
           <IconTile>
-            <CodeIcon />
+            <CodeStrokeIcon />
           </IconTile>
           <h3 className="mt-2 text-h2 text-fg">{t.develop.title}</h3>
           <p className="text-body text-fg-muted">{t.develop.text}</p>
@@ -56,7 +56,7 @@ export function StartHere() {
             <figure className="m-0 overflow-hidden rounded-lg border border-line bg-surface">
               <figcaption className="flex items-center justify-between border-b border-line px-3 py-2.5 text-caption text-fg-muted">
                 {t.develop.terminal}
-                <StarIcon aria-hidden="true" className="size-4 text-fg-muted" />
+                <StarStrokeIcon aria-hidden="true" className="size-4 text-fg-muted" />
               </figcaption>
               <pre className="overflow-x-auto p-4 font-mono text-code text-fg">{t.develop.commands.join("\n")}</pre>
             </figure>

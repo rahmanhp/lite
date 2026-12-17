@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "@liteds/icons-react";
+import { ArrowRightStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import { en as copy } from "@/content/en";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -72,7 +72,7 @@ export function CallToAction() {
             {kits && (
               <NextLink href={kits} className="inline-flex items-center gap-1.5 rounded-sm text-body font-medium hover:underline">
                 {t.secondary}
-                <ArrowRightIcon aria-hidden="true" className="size-4" />
+                <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
               </NextLink>
             )}
           </div>

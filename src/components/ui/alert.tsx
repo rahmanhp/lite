@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { CheckCircleIcon, InfoIcon, WarningIcon } from "@liteds/icons-react";
+import { CheckCircleStrokeIcon, InfoStrokeIcon, WarningStrokeIcon } from "@liteds/icons-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -16,7 +16,7 @@ export const alertVariants = cva("flex w-full items-start gap-3 rounded-md px-4 
   defaultVariants: { tone: "info" },
 });
 
-const ICONS = { info: InfoIcon, success: CheckCircleIcon, warning: WarningIcon, danger: WarningIcon } as const;
+const ICONS = { info: InfoStrokeIcon, success: CheckCircleStrokeIcon, warning: WarningStrokeIcon, danger: WarningStrokeIcon } as const;
 
 export type AlertProps = ComponentProps<"div"> &
   VariantProps<typeof alertVariants> & {

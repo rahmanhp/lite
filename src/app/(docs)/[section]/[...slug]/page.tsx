@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ArrowRightIcon } from "@liteds/icons-react";
+import { ArrowLeftStrokeIcon, ArrowRightStrokeIcon } from "@liteds/icons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 /** Figma docs Pager: a 76px `line` card per direction with a caption and the page name in `link`. */
 function PagerLink({ entry, direction, alone }: { entry: DocEntry; direction: "prev" | "next"; alone: boolean }) {
   const prev = direction === "prev";
-  const Icon = prev ? ArrowLeftIcon : ArrowRightIcon;
+  const Icon = prev ? ArrowLeftStrokeIcon : ArrowRightStrokeIcon;
   // Figma `Pager`: the arrow sits on the outer edge and the text on the inner one (Previous reads right-aligned); on the
   // first and last page the one card fills the row.
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { SparkleIcon } from "@liteds/icons-react";
+import { SparkleStrokeIcon } from "@liteds/icons-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -30,7 +30,7 @@ export function SignUp() {
     <div className="w-full max-w-180 @container">
       <Card className="gap-0 overflow-hidden p-0 @sm:grid @sm:grid-cols-2">
         <div className="hidden flex-col justify-end gap-3 bg-primary p-8 text-primary-fg @sm:flex">
-          <SparkleIcon aria-hidden="true" className="size-6" />
+          <SparkleStrokeIcon aria-hidden="true" className="size-6" />
           <p className="text-h4 font-semibold">{content.message}</p>
           <p className="text-small">{content.note}</p>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon } from "@liteds/icons-react";
+import { ChevronDownStrokeIcon } from "@liteds/icons-react";
 import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
@@ -21,7 +21,7 @@ export function CollapsibleTrigger({ className, children, ...props }: ComponentP
       {...props}
     >
       {children}
-      <ChevronDownIcon
+      <ChevronDownStrokeIcon
         aria-hidden="true"
         className="size-3.5 shrink-0 text-fg-muted transition-transform group-data-[state=open]:rotate-180"
       />

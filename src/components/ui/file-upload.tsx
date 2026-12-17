@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon, FileIcon, UploadIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon, FileStrokeIcon, UploadStrokeIcon } from "@liteds/icons-react";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -44,7 +44,7 @@ export function FileUpload({ title, hint, onFiles, children, className, disabled
         )}
       >
         <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-muted text-fg">
-          <UploadIcon className="size-5" />
+          <UploadStrokeIcon className="size-5" />
         </span>
         <span className="text-small font-medium text-fg">{title}</span>
         {hint && <span className="text-caption text-fg-muted">{hint}</span>}
@@ -83,7 +83,7 @@ export function FileUploadItem({ name, detail, progress, onRemove, removeLabel, 
       className={cn("flex items-center gap-2.5 rounded-md border border-line px-3 py-2.5", className)}
       {...props}
     >
-      <FileIcon aria-hidden="true" className="size-4.5 shrink-0 text-fg-muted" />
+      <FileStrokeIcon aria-hidden="true" className="size-4.5 shrink-0 text-fg-muted" />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <p className="truncate text-caption font-medium text-fg">
           {name}
@@ -109,7 +109,7 @@ export function FileUploadItem({ name, detail, progress, onRemove, removeLabel, 
           onClick={onRemove}
           className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-fg-muted hover:bg-muted hover:text-fg"
         >
-          <CancelIcon aria-hidden="true" className="size-4" />
+          <CancelStrokeIcon aria-hidden="true" className="size-4" />
         </button>
       )}
     </div>

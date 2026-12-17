@@ -1,6 +1,6 @@
 "use client";
 
-import { WarningIcon } from "@liteds/icons-react";
+import { WarningStrokeIcon } from "@liteds/icons-react";
 import { Slot } from "radix-ui";
 import { createContext, useContext, useId, type ComponentProps } from "react";
 import { cn } from "@/lib/cn";
@@ -63,7 +63,7 @@ export function FieldMessage({ className, children, ...props }: ComponentProps<"
       )}
       {...props}
     >
-      {invalid && <WarningIcon aria-hidden="true" />}
+      {invalid && <WarningStrokeIcon aria-hidden="true" />}
       {children}
     </p>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { Command as CommandPrimitive } from "cmdk";
-import { MagnifyingIcon } from "@liteds/icons-react";
+import { MagnifyingStrokeIcon } from "@liteds/icons-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 import { menuItem, menuSeparator } from "./overlay-styles";
@@ -24,7 +24,7 @@ export function Command({ className, ...props }: ComponentProps<typeof CommandPr
 export function CommandInput({ className, ...props }: ComponentProps<typeof CommandPrimitive.Input>) {
   return (
     <div data-slot="command-input" className="flex h-12 items-center gap-2.5 border-b border-line px-4">
-      <MagnifyingIcon aria-hidden="true" className="size-4.5 shrink-0 text-fg-muted" />
+      <MagnifyingStrokeIcon aria-hidden="true" className="size-4.5 shrink-0 text-fg-muted" />
       <CommandPrimitive.Input
         className={cn(
           "h-full w-full min-w-0 bg-transparent text-body outline-none placeholder:text-fg-subtle",

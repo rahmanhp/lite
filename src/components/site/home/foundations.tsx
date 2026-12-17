@@ -1,11 +1,11 @@
 import {
-  BellIcon,
-  CalendarIcon,
-  CodeIcon,
-  HeartIcon,
-  HomeIcon,
-  MagnifyingIcon,
-  StarIcon,
+  BellStrokeIcon,
+  CalendarStrokeIcon,
+  CodeStrokeIcon,
+  HeartStrokeIcon,
+  HomeStrokeIcon,
+  MagnifyingStrokeIcon,
+  StarStrokeIcon,
 } from "@liteds/icons-react";
 import type { ReactNode } from "react";
 import { en as copy } from "@/content/en";
@@ -82,13 +82,13 @@ const PICTURES: Record<FoundationId, ReactNode> = {
   ),
   iconography: (
     <div className="flex gap-6 text-fg [&_svg]:size-5">
-      <HomeIcon />
-      <MagnifyingIcon />
-      <HeartIcon />
-      <BellIcon />
-      <CalendarIcon />
-      <StarIcon />
-      <CodeIcon />
+      <HomeStrokeIcon />
+      <MagnifyingStrokeIcon />
+      <HeartStrokeIcon />
+      <BellStrokeIcon />
+      <CalendarStrokeIcon />
+      <StarStrokeIcon />
+      <CodeStrokeIcon />
     </div>
   ),
 };

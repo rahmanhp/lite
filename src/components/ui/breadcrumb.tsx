@@ -1,4 +1,4 @@
-import { ChevronRightIcon, DotsThreeHorizontalIcon } from "@liteds/icons-react";
+import { ChevronRightStrokeIcon, DotsThreeHorizontalStrokeIcon } from "@liteds/icons-react";
 import { Slot } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
@@ -35,7 +35,7 @@ export function BreadcrumbPage({ className, ...props }: ComponentProps<"span">) 
 export function BreadcrumbSeparator({ className, children, ...props }: ComponentProps<"li">) {
   return (
     <li role="presentation" aria-hidden="true" className={cn("text-fg-subtle [&_svg]:size-3.5", className)} {...props}>
-      {children ?? <ChevronRightIcon />}
+      {children ?? <ChevronRightStrokeIcon />}
     </li>
   );
 }
@@ -44,7 +44,7 @@ export function BreadcrumbSeparator({ className, children, ...props }: Component
 export function BreadcrumbEllipsis({ className, ...props }: ComponentProps<"span">) {
   return (
     <span data-slot="breadcrumb-ellipsis" className={cn("flex items-center [&_svg]:size-4", className)} {...props}>
-      <DotsThreeHorizontalIcon aria-hidden="true" />
+      <DotsThreeHorizontalStrokeIcon aria-hidden="true" />
     </span>
   );
 }

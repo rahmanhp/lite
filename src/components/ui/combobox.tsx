@@ -1,7 +1,7 @@
 "use client";
 
 import { Command as CommandPrimitive } from "cmdk";
-import { CheckIcon, MagnifyingIcon } from "@liteds/icons-react";
+import { CheckStrokeIcon, MagnifyingStrokeIcon } from "@liteds/icons-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -80,7 +80,7 @@ export function Combobox({
               disabled && "pointer-events-none bg-muted",
             )}
           >
-            <MagnifyingIcon aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
+            <MagnifyingStrokeIcon aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
             <CommandPrimitive.Input
               ref={inputRef}
               value={query}
@@ -120,7 +120,7 @@ export function Combobox({
                   className={cn(menuItem, "justify-between")}
                 >
                   {option.label}
-                  {option.value === value && <CheckIcon aria-hidden="true" className="text-fg!" />}
+                  {option.value === value && <CheckStrokeIcon aria-hidden="true" className="text-fg!" />}
                 </CommandPrimitive.Item>
               ))}
             </CommandPrimitive.List>

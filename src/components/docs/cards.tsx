@@ -1,20 +1,20 @@
 import {
-  ArrowRightIcon,
-  BellIcon,
-  CheckIcon,
-  CodeIcon,
-  ColorPaletteIcon,
-  CubeIcon,
-  GridFourIcon,
-  HeartIcon,
-  InfoIcon,
-  LayoutIcon,
-  LockIcon,
-  MoonIcon,
-  SparkleIcon,
-  StarIcon,
-  TextAaIcon,
-  WarningIcon,
+  ArrowRightStrokeIcon,
+  BellStrokeIcon,
+  CheckStrokeIcon,
+  CodeStrokeIcon,
+  ColorPaletteStrokeIcon,
+  CubeStrokeIcon,
+  GridFourStrokeIcon,
+  HeartStrokeIcon,
+  InfoStrokeIcon,
+  LayoutStrokeIcon,
+  LockStrokeIcon,
+  MoonStrokeIcon,
+  SparkleStrokeIcon,
+  StarStrokeIcon,
+  TextAaStrokeIcon,
+  WarningStrokeIcon,
 } from "@liteds/icons-react";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
@@ -25,21 +25,21 @@ import { docHref } from "@/lib/docs-nav";
 import { SITE } from "@/lib/site";
 
 const ICONS = {
-  palette: ColorPaletteIcon,
-  cube: CubeIcon,
-  layout: LayoutIcon,
-  sparkle: SparkleIcon,
-  grid: GridFourIcon,
-  code: CodeIcon,
-  bell: BellIcon,
-  star: StarIcon,
-  heart: HeartIcon,
-  check: CheckIcon,
-  lock: LockIcon,
-  text: TextAaIcon,
-  moon: MoonIcon,
-  info: InfoIcon,
-  warning: WarningIcon,
+  palette: ColorPaletteStrokeIcon,
+  cube: CubeStrokeIcon,
+  layout: LayoutStrokeIcon,
+  sparkle: SparkleStrokeIcon,
+  grid: GridFourStrokeIcon,
+  code: CodeStrokeIcon,
+  bell: BellStrokeIcon,
+  star: StarStrokeIcon,
+  heart: HeartStrokeIcon,
+  check: CheckStrokeIcon,
+  lock: LockStrokeIcon,
+  text: TextAaStrokeIcon,
+  moon: MoonStrokeIcon,
+  info: InfoStrokeIcon,
+  warning: WarningStrokeIcon,
 } as const;
 
 const SITE_LINKS = {
@@ -103,13 +103,13 @@ export function DocCard({
       {link && internal && (
         <NextLink href={internal} className={linkClass}>
           {link}
-          <ArrowRightIcon aria-hidden="true" className="size-4" />
+          <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
         </NextLink>
       )}
       {link && !internal && outside && (
         <a href={outside} target="_blank" rel="noopener" className={linkClass}>
           {link}
-          <ArrowRightIcon aria-hidden="true" className="size-4" />
+          <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
           <span className="sr-only"> {copy.footer.newTab}</span>
         </a>
       )}

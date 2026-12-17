@@ -1,4 +1,4 @@
-import { HomeIcon } from "@liteds/icons-react";
+import { HomeStrokeIcon } from "@liteds/icons-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar";
@@ -58,7 +58,7 @@ export function DisplayPreview() {
           {AVATAR_SIZES.map((size) => (
             <Avatar key={size} size={size}>
               <AvatarFallback>
-                <HomeIcon aria-hidden="true" />
+                <HomeStrokeIcon aria-hidden="true" />
               </AvatarFallback>
             </Avatar>
           ))}
@@ -74,7 +74,7 @@ export function DisplayPreview() {
             </Avatar>
             <Avatar>
               <AvatarFallback>
-                <HomeIcon aria-hidden="true" />
+                <HomeStrokeIcon aria-hidden="true" />
               </AvatarFallback>
             </Avatar>
             <AvatarGroupCount aria-label={s.avatar.moreLabel}>{s.avatar.more}</AvatarGroupCount>

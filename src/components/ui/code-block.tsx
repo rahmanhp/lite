@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, CopyIcon } from "@liteds/icons-react";
+import { CheckStrokeIcon, CopyStrokeIcon } from "@liteds/icons-react";
 import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { IconButton } from "./icon-button";
@@ -51,7 +51,7 @@ export function CopyButton({ text, label, copiedLabel, size = "sm", ...props }: 
               }}
               {...props}
             >
-              {copied ? <CheckIcon /> : <CopyIcon />}
+              {copied ? <CheckStrokeIcon /> : <CopyStrokeIcon />}
             </IconButton>
           </TooltipTrigger>
           <TooltipContent aria-hidden="true">{copied ? copiedLabel : label}</TooltipContent>

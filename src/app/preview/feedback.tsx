@@ -1,6 +1,6 @@
 "use client";
 
-import { CancelIcon, FileIcon, MagnifyingIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon, FileStrokeIcon, MagnifyingStrokeIcon } from "@liteds/icons-react";
 import { useState } from "react";
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -45,7 +45,7 @@ export function FeedbackPreview() {
               tone={tone}
               action={
                 <IconButton size="sm" aria-label={s.alert.close} className="-my-1.5 -mr-2 size-8">
-                  <CancelIcon />
+                  <CancelStrokeIcon />
                 </IconButton>
               }
             >
@@ -123,7 +123,7 @@ export function FeedbackPreview() {
         <div className="grid gap-6 md:grid-cols-2">
           <EmptyState className="max-w-90">
             <EmptyStateIcon>
-              <FileIcon />
+              <FileStrokeIcon />
             </EmptyStateIcon>
             <EmptyStateTitle>{s.emptyState.firstUse.title}</EmptyStateTitle>
             <EmptyStateDescription>{s.emptyState.firstUse.description}</EmptyStateDescription>
@@ -131,7 +131,7 @@ export function FeedbackPreview() {
           </EmptyState>
           <EmptyState className="max-w-90">
             <EmptyStateIcon>
-              <MagnifyingIcon />
+              <MagnifyingStrokeIcon />
             </EmptyStateIcon>
             <EmptyStateTitle>{s.emptyState.noResults.title}</EmptyStateTitle>
             <EmptyStateDescription>{s.emptyState.noResults.description}</EmptyStateDescription>

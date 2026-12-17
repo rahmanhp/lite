@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowsChangeVerticalIcon } from "@liteds/icons-react";
+import { ArrowsChangeVerticalStrokeIcon } from "@liteds/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { tools } from "@/content/tools";
@@ -33,7 +33,7 @@ export function ContrastChecker() {
           <ColorField label={t.text} pickerLabel={t.textPicker} error={t.invalid} value={state.fg} onChange={(v) => setState((s) => ({ ...s, fg: v }))} />
           <ColorField label={t.background} pickerLabel={t.backgroundPicker} error={t.invalid} value={state.bg} onChange={(v) => setState((s) => ({ ...s, bg: v }))} />
           <Button variant="secondary" onClick={() => setState((s) => ({ fg: s.bg, bg: s.fg }))}>
-            <ArrowsChangeVerticalIcon aria-hidden="true" />
+            <ArrowsChangeVerticalStrokeIcon aria-hidden="true" />
             {t.swap}
           </Button>
         </div>

@@ -1,4 +1,4 @@
-import { CheckIcon, CodeIcon, ColorPaletteIcon, ContrastIcon, SparkleIcon, TextAaIcon } from "@liteds/icons-react";
+import { CheckStrokeIcon, CodeStrokeIcon, ColorPaletteStrokeIcon, ContrastStrokeIcon, SparkleStrokeIcon, TextAaStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,11 +10,11 @@ import { ArrowLink, HomeSection, IconTile } from "./section";
 const t = copy.home.blocksTools;
 
 const TOOL_ICONS = {
-  "palette-generator": ColorPaletteIcon,
-  "contrast-checker": ContrastIcon,
-  "type-scale": TextAaIcon,
-  "token-converter": CodeIcon,
-  "theme-editor": SparkleIcon,
+  "palette-generator": ColorPaletteStrokeIcon,
+  "contrast-checker": ContrastStrokeIcon,
+  "type-scale": TextAaStrokeIcon,
+  "token-converter": CodeStrokeIcon,
+  "theme-editor": SparkleStrokeIcon,
 } as const;
 
 /** Figma `Section / Blocks and tools`: a pricing block as a sample, and the list of tools. */
@@ -41,7 +41,7 @@ export function BlocksAndTools() {
                 <ul className="flex flex-col gap-2.5">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-2.5 text-small text-fg">
-                      <CheckIcon aria-hidden="true" className="size-4 text-success" />
+                      <CheckStrokeIcon aria-hidden="true" className="size-4 text-success" />
                       {feature}
                     </li>
                   ))}

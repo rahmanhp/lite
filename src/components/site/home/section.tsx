@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "@liteds/icons-react";
+import { ArrowRightStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { en as copy } from "@/content/en";
@@ -54,7 +54,7 @@ export function ArrowLink({ href, children, external, className }: { href: strin
   const content = (
     <>
       {children}
-      <ArrowRightIcon aria-hidden="true" />
+      <ArrowRightStrokeIcon aria-hidden="true" />
     </>
   );
   return external ? (

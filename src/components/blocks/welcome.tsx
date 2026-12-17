@@ -1,4 +1,4 @@
-import { SparkleIcon } from "@liteds/icons-react";
+import { SparkleStrokeIcon } from "@liteds/icons-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -15,7 +15,7 @@ export function Welcome() {
   return (
     <Card className="w-full max-w-120 items-center gap-5 p-8 text-center">
       <span className="flex size-12 items-center justify-center rounded-lg bg-muted text-link">
-        <SparkleIcon aria-hidden="true" className="size-6" />
+        <SparkleStrokeIcon aria-hidden="true" className="size-6" />
       </span>
       <div className="flex flex-col gap-2">
         <h2 className="text-h4 font-semibold">{content.title}</h2>

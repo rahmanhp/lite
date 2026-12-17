@@ -1,4 +1,4 @@
-import { ChevronLeftIcon, ChevronRightIcon, FolderIcon, GearIcon, HomeIcon, UsersIcon } from "@liteds/icons-react";
+import { ChevronLeftStrokeIcon, ChevronRightStrokeIcon, FolderStrokeIcon, GearStrokeIcon, HomeStrokeIcon, UsersStrokeIcon } from "@liteds/icons-react";
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -37,10 +37,10 @@ const s = copy.sections;
 const TAB_KEYS = ["overview", "activity", "settings"] as const;
 const STEP_KEYS = ["account", "shipping", "payment", "review"] as const;
 const SIDEBAR = [
-  ["home", HomeIcon],
-  ["projects", FolderIcon],
-  ["team", UsersIcon],
-  ["settings", GearIcon],
+  ["home", HomeStrokeIcon],
+  ["projects", FolderStrokeIcon],
+  ["team", UsersStrokeIcon],
+  ["settings", GearStrokeIcon],
 ] as const;
 
 function PreviewTabs({ variant }: { variant: "line" | "pill" }) {
@@ -167,11 +167,11 @@ export function NavigationPreview() {
             className="flex items-center gap-3"
           >
             <IconButton variant="secondary" size="sm" aria-label={s.pagination.previousPage}>
-              <ChevronLeftIcon />
+              <ChevronLeftStrokeIcon />
             </IconButton>
             <span className="text-small text-fg-muted">{s.pagination.page}</span>
             <IconButton variant="secondary" size="sm" aria-label={s.pagination.nextPage}>
-              <ChevronRightIcon />
+              <ChevronRightStrokeIcon />
             </IconButton>
           </Pagination>
         </PreviewRow>

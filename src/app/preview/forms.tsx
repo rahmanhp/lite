@@ -1,4 +1,4 @@
-import { MagnifyingIcon } from "@liteds/icons-react";
+import { MagnifyingStrokeIcon } from "@liteds/icons-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldControl, FieldLabel, FieldMessage } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -54,7 +54,7 @@ export function FormsPreview() {
             type="search"
             aria-label={s.input.label}
             placeholder={s.input.label}
-            leadingIcon={<MagnifyingIcon />}
+            leadingIcon={<MagnifyingStrokeIcon />}
             className="w-60"
           />
         </PreviewRow>

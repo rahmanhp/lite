@@ -1,7 +1,7 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { CheckIcon, MinusIcon } from "@liteds/icons-react";
+import { CheckStrokeIcon, MinusStrokeIcon } from "@liteds/icons-react";
 import { Checkbox as CheckboxPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
@@ -27,8 +27,8 @@ export function Checkbox({ className, size, ...props }: CheckboxProps) {
   return (
     <CheckboxPrimitive.Root data-slot="checkbox" className={cn(checkboxVariants({ size }), className)} {...props}>
       <CheckboxPrimitive.Indicator className="group flex items-center justify-center">
-        <CheckIcon aria-hidden="true" className="group-data-[state=indeterminate]:hidden" />
-        <MinusIcon aria-hidden="true" className="hidden group-data-[state=indeterminate]:block" />
+        <CheckStrokeIcon aria-hidden="true" className="group-data-[state=indeterminate]:hidden" />
+        <MinusStrokeIcon aria-hidden="true" className="hidden group-data-[state=indeterminate]:block" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

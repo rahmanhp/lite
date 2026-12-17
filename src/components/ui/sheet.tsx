@@ -1,7 +1,7 @@
 "use client";
 
 import { cva, type VariantProps } from "class-variance-authority";
-import { CancelIcon } from "@liteds/icons-react";
+import { CancelStrokeIcon } from "@liteds/icons-react";
 import { Dialog as SheetPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
@@ -52,7 +52,7 @@ export function SheetContent({ className, side, closeLabel, children, ...props }
               side === "bottom" ? "top-7" : "top-6",
             )}
           >
-            <CancelIcon aria-hidden="true" />
+            <CancelStrokeIcon aria-hidden="true" />
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Content>

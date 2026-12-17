@@ -1,4 +1,4 @@
-import { FileIcon } from "@liteds/icons-react";
+import { FileStrokeIcon } from "@liteds/icons-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state";
 
@@ -10,7 +10,7 @@ export function EmptyProjects() {
   return (
     <EmptyState className="w-full max-w-120">
       <EmptyStateIcon>
-        <FileIcon />
+        <FileStrokeIcon />
       </EmptyStateIcon>
       <EmptyStateTitle>{content.title}</EmptyStateTitle>
       <EmptyStateDescription>{content.text}</EmptyStateDescription>

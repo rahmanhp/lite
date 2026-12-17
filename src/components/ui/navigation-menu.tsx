@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon } from "@liteds/icons-react";
+import { ChevronDownStrokeIcon } from "@liteds/icons-react";
 import { NavigationMenu as NavPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
@@ -36,7 +36,7 @@ export function NavigationMenuTrigger({ className, children, ...props }: Compone
   return (
     <NavPrimitive.Trigger data-slot="navigation-menu-trigger" className={cn(itemClass, "group", className)} {...props}>
       {children}
-      <ChevronDownIcon aria-hidden="true" className="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
+      <ChevronDownStrokeIcon aria-hidden="true" className="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
     </NavPrimitive.Trigger>
   );
 }

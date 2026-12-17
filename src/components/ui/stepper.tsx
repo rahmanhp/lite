@@ -1,4 +1,4 @@
-import { CheckIcon } from "@liteds/icons-react";
+import { CheckStrokeIcon } from "@liteds/icons-react";
 import { Children, Fragment, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -60,7 +60,7 @@ export function Step({ className, status, index, children, statusLabel, ...props
           status === "upcoming" && "border border-line-strong text-fg-muted",
         )}
       >
-        {status === "done" ? <CheckIcon className="size-3.5" /> : index}
+        {status === "done" ? <CheckStrokeIcon className="size-3.5" /> : index}
       </span>
       {children}
       {statusLabel && <span className="sr-only">({statusLabel})</span>}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { ArrowRightIcon, HashtagIcon, MagnifyingIcon } from "@liteds/icons-react";
+import { ArrowRightStrokeIcon, HashtagStrokeIcon, MagnifyingStrokeIcon } from "@liteds/icons-react";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { defaultFilter } from "cmdk";
@@ -66,7 +66,7 @@ export function SiteSearch({ groups, sections = {} }: { groups: NavGroup[]; sect
           "[&_svg]:size-5 wide:w-64 wide:justify-start wide:gap-2 wide:rounded-lg wide:border wide:border-line wide:bg-surface wide:pr-1.5 wide:pl-3 wide:text-small wide:text-fg-muted wide:hover:border-line-strong wide:hover:bg-surface wide:[&_svg]:size-4",
         )}
       >
-        <MagnifyingIcon aria-hidden="true" />
+        <MagnifyingStrokeIcon aria-hidden="true" />
         <span className="sr-only wide:not-sr-only wide:flex-1 wide:text-left">{t.open}</span>
         <span className="hidden wide:contents">
           <Shortcut keys="mod+K" />
@@ -92,7 +92,7 @@ export function SiteSearch({ groups, sections = {} }: { groups: NavGroup[]; sect
                           {result.trail && <span className="text-fg-muted">{result.trail} / </span>}
                           {result.label}
                         </span>
-                        <ArrowRightIcon aria-hidden="true" className="size-4 text-fg-subtle" />
+                        <ArrowRightStrokeIcon aria-hidden="true" className="size-4 text-fg-subtle" />
                       </CommandItem>
                       {query.trim() &&
                         (sections[result.href] ?? []).map((section) => (
@@ -101,7 +101,7 @@ export function SiteSearch({ groups, sections = {} }: { groups: NavGroup[]; sect
                             value={`${SECTION}${section.label} ${result.label}`}
                             onSelect={() => go(`${result.href}#${section.id}`)}
                           >
-                            <HashtagIcon aria-hidden="true" className="size-4 text-fg-muted" />
+                            <HashtagStrokeIcon aria-hidden="true" className="size-4 text-fg-muted" />
                             <span className="flex-1">
                               <span className="text-fg-muted">{result.label} / </span>
                               {section.label}

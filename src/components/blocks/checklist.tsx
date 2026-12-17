@@ -1,4 +1,4 @@
-import { CheckCircleIcon, ChevronRightIcon, PlusIcon } from "@liteds/icons-react";
+import { CheckCircleStrokeIcon, ChevronRightStrokeIcon, PlusStrokeIcon } from "@liteds/icons-react";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 
@@ -29,7 +29,7 @@ export function Checklist() {
         {content.items.map((item) =>
           item.done ? (
             <li key={item.title} className="flex items-start gap-3 px-3 py-2">
-              <CheckCircleIcon aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-success" />
+              <CheckCircleStrokeIcon aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-success" />
               <div>
                 <p className="text-small font-medium">{item.title}</p>
                 <p className="text-caption text-fg-muted">{content.done}</p>
@@ -38,12 +38,12 @@ export function Checklist() {
           ) : (
             <li key={item.title}>
               <a href="#" className="flex items-center gap-3 rounded-md border border-line px-3 py-2.5 transition-colors hover:bg-muted">
-                <PlusIcon aria-hidden="true" className="size-4.5 shrink-0 text-fg-muted" />
+                <PlusStrokeIcon aria-hidden="true" className="size-4.5 shrink-0 text-fg-muted" />
                 <span className="flex-1">
                   <span className="block text-small font-medium">{item.title}</span>
                   <span className="block text-caption text-fg-muted">{item.text}</span>
                 </span>
-                <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
+                <ChevronRightStrokeIcon aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
               </a>
             </li>
           ),

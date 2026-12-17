@@ -1,17 +1,17 @@
 "use client";
 
 import {
-  ArchiveIcon,
-  CopyIcon,
-  EditIcon,
-  FileIcon,
-  FolderIcon,
-  LinkIcon,
-  DotsThreeHorizontalIcon,
-  GearIcon,
-  ShareIcon,
-  TrashIcon,
-  PersonIcon,
+  ArchiveStrokeIcon,
+  CopyStrokeIcon,
+  EditStrokeIcon,
+  FileStrokeIcon,
+  FolderStrokeIcon,
+  LinkStrokeIcon,
+  DotsThreeHorizontalStrokeIcon,
+  GearStrokeIcon,
+  ShareStrokeIcon,
+  TrashStrokeIcon,
+  PersonStrokeIcon,
 } from "@liteds/icons-react";
 import {
   AlertDialog,
@@ -211,7 +211,7 @@ export function OverlaysPreview() {
             <Tooltip key={side}>
               <TooltipTrigger asChild>
                 <IconButton variant="secondary" aria-label={`${s.tooltip.label} (${s.tooltip.sides[side]})`}>
-                  <LinkIcon />
+                  <LinkStrokeIcon />
                 </IconButton>
               </TooltipTrigger>
               <TooltipContent side={side}>{s.tooltip.label}</TooltipContent>
@@ -248,31 +248,31 @@ export function OverlaysPreview() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <IconButton variant="secondary" aria-label={s.dropdownMenu.open}>
-                <DotsThreeHorizontalIcon />
+                <DotsThreeHorizontalStrokeIcon />
               </IconButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuItem>
-                <EditIcon />
+                <EditStrokeIcon />
                 {s.dropdownMenu.items.edit}
                 <DropdownMenuShortcut>{s.dropdownMenu.shortcuts.edit}</DropdownMenuShortcut>
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <CopyIcon />
+                <CopyStrokeIcon />
                 {s.dropdownMenu.items.duplicate}
                 <DropdownMenuShortcut>{s.dropdownMenu.shortcuts.duplicate}</DropdownMenuShortcut>
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <ShareIcon />
+                <ShareStrokeIcon />
                 {s.dropdownMenu.items.share}
               </DropdownMenuItem>
               <DropdownMenuItem disabled>
-                <ArchiveIcon />
+                <ArchiveStrokeIcon />
                 {s.dropdownMenu.items.archive}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem tone="danger">
-                <TrashIcon />
+                <TrashStrokeIcon />
                 {s.dropdownMenu.items.delete}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -310,24 +310,24 @@ export function OverlaysPreview() {
             <CommandEmpty>{s.command.empty}</CommandEmpty>
             <CommandGroup heading={s.command.groups.suggestions}>
               <CommandItem>
-                <FolderIcon />
+                <FolderStrokeIcon />
                 {s.command.items.project}
                 <CommandShortcut>{s.command.shortcuts.project}</CommandShortcut>
               </CommandItem>
               <CommandItem>
-                <FileIcon />
+                <FileStrokeIcon />
                 {s.command.items.search}
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading={s.command.groups.settings}>
               <CommandItem>
-                <PersonIcon />
+                <PersonStrokeIcon />
                 {s.command.items.profile}
                 <CommandShortcut>{s.command.shortcuts.profile}</CommandShortcut>
               </CommandItem>
               <CommandItem>
-                <GearIcon />
+                <GearStrokeIcon />
                 {s.command.items.theme}
               </CommandItem>
             </CommandGroup>

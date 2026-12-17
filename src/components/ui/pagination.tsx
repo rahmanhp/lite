@@ -1,4 +1,4 @@
-import { ChevronLeftIcon, ChevronRightIcon } from "@liteds/icons-react";
+import { ChevronLeftStrokeIcon, ChevronRightStrokeIcon } from "@liteds/icons-react";
 import { Slot } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
@@ -39,7 +39,7 @@ export function PaginationLink({ className, isActive, asChild, ...props }: Pagin
 export function PaginationPrevious({ className, children, ...props }: ComponentProps<"a">) {
   return (
     <a className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "gap-1 px-2.5", className)} {...props}>
-      <ChevronLeftIcon aria-hidden="true" />
+      <ChevronLeftStrokeIcon aria-hidden="true" />
       {children}
     </a>
   );
@@ -49,7 +49,7 @@ export function PaginationNext({ className, children, ...props }: ComponentProps
   return (
     <a className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "gap-1 px-2.5", className)} {...props}>
       {children}
-      <ChevronRightIcon aria-hidden="true" />
+      <ChevronRightStrokeIcon aria-hidden="true" />
     </a>
   );
 }

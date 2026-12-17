@@ -1,4 +1,4 @@
-import { ArrowRightIcon, ColorPaletteIcon, GridFourIcon, SparkleIcon } from "@liteds/icons-react";
+import { ArrowRightStrokeIcon, ColorPaletteStrokeIcon, GridFourStrokeIcon, SparkleStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import { Button } from "@/components/ui/button";
 import { en as copy } from "@/content/en";
@@ -49,7 +49,7 @@ export function Hero() {
           >
             <span className="rounded-full bg-primary px-2.5 py-0.5 text-caption text-primary-fg">{t.announcement.badge}</span>
             {t.announcement.text}
-            <ArrowRightIcon aria-hidden="true" className="size-4" />
+            <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
           </NextLink>
         ) : (
           <p className="inline-flex items-center gap-2.5 self-start rounded-full bg-primary-subtle py-1 pr-3.5 pl-1 text-small font-medium text-link">
@@ -62,16 +62,16 @@ export function Hero() {
           <span className="sr-only">{SITE.name}: </span>
           {design}{" "}
           <Tile tone="primary">
-            <SparkleIcon />
+            <SparkleStrokeIcon />
           </Tile>{" "}
           {build} <br className="hidden xl:inline" />
           <Tile tone="subtle">
-            <ColorPaletteIcon />
+            <ColorPaletteStrokeIcon />
           </Tile>{" "}
           {clear} <br className="hidden xl:inline" />
           {every}{" "}
           <Tile tone="muted">
-            <GridFourIcon />
+            <GridFourStrokeIcon />
           </Tile>{" "}
           <span className="text-fg-muted">{screen}</span>
         </h1>

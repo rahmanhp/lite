@@ -1,6 +1,6 @@
 "use client";
 
-import { TrashIcon } from "@liteds/icons-react";
+import { TrashStrokeIcon } from "@liteds/icons-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -28,7 +28,7 @@ export function ConfirmDelete() {
     <AlertDialog>
       <AlertDialogTrigger asChild>
         <Button variant="danger">
-          <TrashIcon aria-hidden="true" />
+          <TrashStrokeIcon aria-hidden="true" />
           {content.open}
         </Button>
       </AlertDialogTrigger>

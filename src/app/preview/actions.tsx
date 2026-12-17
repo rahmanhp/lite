@@ -1,5 +1,5 @@
 import NextLink from "next/link";
-import { ArrowRightIcon, HeartIcon, HeartSolidIcon, PlusIcon, StarIcon } from "@liteds/icons-react";
+import { ArrowRightStrokeIcon, HeartStrokeIcon, HeartSolidIcon, PlusStrokeIcon, StarStrokeIcon } from "@liteds/icons-react";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
 import { IconButton } from "@/components/ui/icon-button";
@@ -25,7 +25,7 @@ export function ActionsPreview() {
               </Button>
             ))}
             <Button variant={variant}>
-              <PlusIcon />
+              <PlusStrokeIcon />
               {s.button.withIcon}
             </Button>
             <Button variant={variant} disabled>
@@ -37,7 +37,7 @@ export function ActionsPreview() {
           <Button asChild variant="secondary">
             <NextLink href="/">
               {s.button.asLink}
-              <ArrowRightIcon />
+              <ArrowRightStrokeIcon />
             </NextLink>
           </Button>
         </PreviewRow>
@@ -48,11 +48,11 @@ export function ActionsPreview() {
           <PreviewRow key={variant} label={s.iconButton.variants[variant]}>
             {SIZES.map((size) => (
               <IconButton key={size} variant={variant} size={size} aria-label={s.iconButton.label}>
-                <StarIcon />
+                <StarStrokeIcon />
               </IconButton>
             ))}
             <IconButton variant={variant} aria-label={s.iconButton.label} disabled>
-              <StarIcon />
+              <StarStrokeIcon />
             </IconButton>
           </PreviewRow>
         ))}
@@ -67,7 +67,7 @@ export function ActionsPreview() {
             <Link tone={tone} asChild>
               <NextLink href="/">
                 {s.link.label}
-                <ArrowRightIcon />
+                <ArrowRightStrokeIcon />
               </NextLink>
             </Link>
           </PreviewRow>
@@ -78,7 +78,7 @@ export function ActionsPreview() {
         {SIZES.map((size) => (
           <PreviewRow key={size} label={copy.sizes[size]}>
             <Toggle size={size}>
-              <HeartIcon />
+              <HeartStrokeIcon />
               {s.toggle.label}
             </Toggle>
             <Toggle size={size} defaultPressed>
@@ -86,7 +86,7 @@ export function ActionsPreview() {
               {s.toggle.label}
             </Toggle>
             <Toggle size={size} disabled>
-              <HeartIcon />
+              <HeartStrokeIcon />
               {copy.states.disabled}
             </Toggle>
           </PreviewRow>

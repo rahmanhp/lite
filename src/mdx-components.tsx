@@ -1,5 +1,5 @@
 import type { MDXComponents } from "mdx/types";
-import { LinkIcon } from "@liteds/icons-react";
+import { LinkStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import type { ComponentProps } from "react";
 import { BlockPreview } from "@/components/docs/block-preview";
@@ -85,7 +85,7 @@ const components: MDXComponents = {
           aria-label={`${copy.docs.anchor}: ${text}`}
           className="inline-flex size-8 shrink-0 items-center justify-center rounded-sm text-fg-muted opacity-0 transition-opacity group-hover:opacity-100 pointer-coarse:opacity-100 hover:text-link focus-visible:opacity-100"
         >
-          <LinkIcon aria-hidden="true" className="size-5" />
+          <LinkStrokeIcon aria-hidden="true" className="size-5" />
         </a>
       </div>
     );

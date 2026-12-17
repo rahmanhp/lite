@@ -1,6 +1,6 @@
 "use client";
 
-import { DotsThreeHorizontalIcon, MagnifyingIcon } from "@liteds/icons-react";
+import { DotsThreeHorizontalStrokeIcon, MagnifyingStrokeIcon } from "@liteds/icons-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,7 @@ export function TeamMembers() {
     <div className="flex w-full flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-48 flex-1">
-          <MagnifyingIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-muted" />
+          <MagnifyingStrokeIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-muted" />
           <Input type="search" aria-label={content.search} placeholder={content.search} className="pl-9" />
         </div>
         <Select defaultValue="all">
@@ -76,7 +76,7 @@ export function TeamMembers() {
               </TableCell>
               <TableCell>
                 <IconButton variant="ghost" size="sm" aria-label={content.more(person.name)}>
-                  <DotsThreeHorizontalIcon />
+                  <DotsThreeHorizontalStrokeIcon />
                 </IconButton>
               </TableCell>
             </TableRow>

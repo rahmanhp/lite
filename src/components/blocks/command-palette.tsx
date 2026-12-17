@@ -1,6 +1,6 @@
 "use client";
 
-import { BellIcon, CalendarIcon, FileIcon, PersonIcon } from "@liteds/icons-react";
+import { BellStrokeIcon, CalendarStrokeIcon, FileStrokeIcon, PersonStrokeIcon } from "@liteds/icons-react";
 import {
   Command,
   CommandEmpty,
@@ -33,23 +33,23 @@ export function CommandPalette() {
         <CommandEmpty>{content.empty}</CommandEmpty>
         <CommandGroup heading={content.suggestions}>
           <CommandItem>
-            <CalendarIcon />
+            <CalendarStrokeIcon />
             {content.items.calendar}
           </CommandItem>
           <CommandItem>
-            <FileIcon />
+            <FileStrokeIcon />
             {content.items.search}
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading={content.settings}>
           <CommandItem>
-            <PersonIcon />
+            <PersonStrokeIcon />
             {content.items.profile}
             <CommandShortcut>{content.shortcuts.profile}</CommandShortcut>
           </CommandItem>
           <CommandItem>
-            <BellIcon />
+            <BellStrokeIcon />
             {content.items.notifications}
             <CommandShortcut>{content.shortcuts.notifications}</CommandShortcut>
           </CommandItem>
