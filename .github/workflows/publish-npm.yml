@@ -1,7 +1,8 @@
 name: Publish npm packages
 
 # Manual only: Actions → "Publish npm packages" → Run workflow (or dispatched from a cloud session). Publishes the
-# @liteds/* packages in dependency order with the dist-tag from each package.json (`next` until 0.0.0).
+# @liteds/* packages in dependency order with the dist-tag from each package.json (`latest` when it sets none), then
+# makes sure that dist-tag points at the version in package.json (fixing a publish that went out on the wrong tag).
 # Uses npm Trusted Publishing (OIDC), no token: each package lists this repo and this workflow file (publish-npm.yml) as
 # its trusted publisher on npmjs.com (package → Settings → Trusted publishing).
 # A brand-new package can only get a trusted publisher once it exists on npm: see DEVELOPMENT.md for its first publish.
@@ -51,14 +52,25 @@ jobs:
               todo="$todo $dir"
             fi
           done
-          if [ -z "$todo" ]; then echo "::error::Every package is already published at this version. Bump the versions first."; exit 1; fi
+          if [ -z "$todo" ]; then echo "::notice::Every package is already published at this version; only the dist-tags are checked."; fi
           echo "Will publish:$todo"
           echo "packages=$todo" >> "$GITHUB_OUTPUT"
       - name: Pack (dry run)
-        if: ${{ inputs.dry_run }}
+        if: ${{ inputs.dry_run && steps.todo.outputs.packages != '' }}
         run: |
-          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --dry-run --tag "$(node -p "require('./package.json').publishConfig.tag")"); done
+          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --dry-run --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")"); done
       - name: Publish
+        if: ${{ !inputs.dry_run && steps.todo.outputs.packages != '' }}
+        run: |
+          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")"); done
+      # The dist-tag from package.json must point at this version, and no stray tag (such as `undefined`) may remain.
+      - name: Check the dist-tags
         if: ${{ !inputs.dry_run }}
         run: |
-          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --tag "$(node -p "require('./package.json').publishConfig.tag")"); done
+          for dir in $PACKAGES; do
+            name=$(node -p "require('./packages/$dir/package.json').name")
+            version=$(node -p "require('./packages/$dir/package.json').version")
+            tag=$(node -p "require('./packages/$dir/package.json').publishConfig.tag || 'latest'")
+            if [ "$(npm view "$name" "dist-tags.$tag")" != "$version" ]; then npm dist-tag add "$name@$version" "$tag"; fi
+            if [ -n "$(npm view "$name" dist-tags.undefined)" ]; then npm dist-tag rm "$name" undefined; fi
+          done
