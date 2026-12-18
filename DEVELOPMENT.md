@@ -71,6 +71,9 @@ tests and build; a push to `staging` (every release) also runs the full Playwrig
 run (same content as `staging`); docs-only changes start no run. The full e2e suite runs in the cloud session before
 every push to `dev`, and can be run in CI by hand (Actions → CI → Run workflow). CI must pass on `dev` before a release.
 
+Vercel skips a preview build when the commits since the branch's last deployment change only `*.md` files or
+`docs/` (`ignoreCommand` in `vercel.json`); production always builds. This keeps Deployment Storage (a Hobby limit) low.
+
 ## Commits
 
 Conventional Commits, checked by commitlint in the husky `commit-msg` hook (`.husky/commit-msg`, rules in
