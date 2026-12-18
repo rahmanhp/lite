@@ -17,7 +17,7 @@ export const SITE = {
   /** The other members of the Lite ecosystem. `null` until that site is live. */
   ecosystem: {
     liteIcons: "https://liteicons.vercel.app",
-    liteLogos: null as string | null,
+    liteLogos: "https://litelogos.vercel.app" as string | null,
   },
   /** Packages on npm that the docs link to. Lite Icons moves to `@liteds/icons-react` with the 0.0.0 release. */
   packages: {

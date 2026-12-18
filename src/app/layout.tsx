@@ -6,7 +6,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 import { KEYBOARD_SCRIPT } from "@/lib/keyboard";
-import { THEME_SCRIPT } from "@/lib/theme";
+import { FAVICON_SCRIPT, THEME_SCRIPT } from "@/lib/theme";
 import { en as copy } from "@/content/en";
 import { SITE } from "@/lib/site";
 
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // data-scroll-behavior: Next.js turns the CSS smooth scroll off while it changes routes, so a new page opens at the top.
     <html lang={SITE.lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + KEYBOARD_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + KEYBOARD_SCRIPT + ";" + FAVICON_SCRIPT }} />
       </head>
       <body className="min-h-dvh bg-bg text-body text-fg antialiased">
         {children}

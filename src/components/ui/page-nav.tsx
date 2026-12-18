@@ -168,7 +168,7 @@ export function PageNavBar({ items, label, active, className, ...props }: PageNa
                   onClick={() => setOpen(false)}
                   className="group flex h-10 items-center gap-3 rounded-lg px-3 text-small text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current=location]:bg-muted aria-[current=location]:font-medium aria-[current=location]:text-fg"
                 >
-                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-fg-subtle group-aria-[current=location]:bg-fg" />
+                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-transparent group-aria-[current=location]:bg-fg" />
                   {item.label}
                 </a>
               </li>

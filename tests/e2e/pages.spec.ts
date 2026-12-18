@@ -42,6 +42,19 @@ test("the home page leads into the docs and the Lite ecosystem", async ({ page }
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Get started with Lite");
 });
 
+test("the favicon follows the site theme, picked or from the system", async ({ page }) => {
+  // Every SVG icon link (Next can render the metadata link more than once) points at the same mark.
+  const icons = () => page.$$eval('link[rel~="icon"][type="image/svg+xml"]', (links) => [...new Set(links.map((l) => l.getAttribute("href")))]);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await openPage(page, "/");
+  await expect.poll(icons).toEqual(["/favicon-dark.svg"]);
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await expect.poll(icons).toEqual(["/favicon-light.svg"]);
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect.poll(icons).toEqual(["/favicon-dark.svg"]);
+  for (const path of ["/favicon-light.svg", "/favicon-dark.svg"]) expect((await page.request.get(path)).ok(), path).toBe(true);
+});
+
 test("robots, sitemap, manifest, icon and share image are served", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap: https://litedesignsystem.vercel.app/sitemap.xml");
