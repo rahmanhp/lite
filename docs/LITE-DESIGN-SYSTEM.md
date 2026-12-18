@@ -41,8 +41,8 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
 | ---- | ----- |
 | GitHub repo | renamed to `rahmanhp/lite` (via `litedesignsystem`; default branch `dev`; `dev` → `staging` → `main`). Old URLs redirect. A session's local folder may still be called `liteui`. |
 | Vercel project | renamed to `lite` (via `litedesignsystem`; id `prj_OEU7Nh5qtHqBOL2izOwiuWEnFwCN`, team `rahman-haryanto`), production branch `main` |
-| Domain | `litedesignsystem.vercel.app` added to the project (verified). It is the only domain; production serves the old 0.0.0 page until the re-released 0.0.0 ships. |
-| Release | 0.0.0 (tag `v0.0.0`), re-released 10 Dec 2026: coming-soon page with the Lite logo, English copy and every token synced from the Lite Figma file (see `docs/history/RELEASE-0.0.0.md`) |
+| Domain | `litedesignsystem.vercel.app` added to the project (verified). It is the only domain. |
+| Release | 0.0.0 (tag `v0.0.0`), the full release on 18 Dec 2026: the full site (Home, docs, tools), the `@liteds` packages on npm and the registry, together with Lite Icons and Lite Logos 0.0.0. Earlier 0.0.0 coming-soon pages: `docs/history/RELEASE-0.0.0.md`. |
 | Rename in code and docs (`dev`, 8 Dec 2026) | Site name "Lite Design System" (short "Lite"), tagline "Sistem desain yang ringan", `SITE.url` = `https://litedesignsystem.vercel.app`, JSON-LD, manifest, OG image (Manrope, Light), favicon (blue square, white "L"), footer, e2e tests, IndexNow `SITE_URL`, `package.json` name `liteds`, README, NOTES, CLAUDE, DEVELOPMENT, TESTING, PRD, docs/SEO, docs/RELEASE-CHECKLIST. |
 | Old domain (`dev`) | Removed on purpose by Rahman (9 Dec 2026): `liteuidesign.vercel.app` is no longer attached and is not redirected (the `vercel.json` redirect was dropped). `litedesignsystem.vercel.app` is the only domain. Branch domains `litedesignsystem-dev` / `-staging` are set. |
 | Token pipeline (`dev`) | `tokens/*.json` (W3C: primitives, semantic Light/Dark with materials, dimension, typography with Display Hero/Section/CTA per breakpoint, elevation with material blur, motion, platform) → `npm run tokens` → `src/styles/tokens.css` and native outputs in `native/` (SwiftUI, Compose, WinUI). Values are the Lite Figma file's (`Primitives`, `Semantic`, `Dimension`, `Platform`, text and effect styles); code text uses JetBrains Mono. The coming-soon page uses them with Light and Dark following the system; Manrope replaces Inter. |
@@ -349,10 +349,8 @@ components, variables and styles. The new files replace the old kits (their file
 
 ## Site (waves 1–3 and the A–D fixes built 11 Dec 2026, on `dev` only)
 
-The full site from the Figma Application frames is built in waves. Production keeps the coming-soon page until the
-full release: `isFullSite()` (`src/lib/docs-nav.ts`) is false when `VERCEL_ENV` is `production`, so there `/`
-renders `ComingSoon`, docs routes have no static params (404) and the section redirects and sitemap entries are
-empty. Previews (`dev`, `staging`) and local builds show the full site.
+The full site from the Figma Application frames was built in waves behind a production gate (`isFullSite()`), which
+was removed with the 0.0.0 full release (18 Dec 2026): every build, production included, shows the full site.
 
 - **Content, decided for the whole ecosystem (Lite, Lite Icons, Lite Logos):** pages are MDX in
   `src/content/docs/<section>/<page>.mdx`, compiled at build time by `@next/mdx` (`remark-gfm` for tables); every
@@ -449,7 +447,7 @@ empty. Previews (`dev`, `staging`) and local builds show the full site.
   W3C JSON, Swift, Kotlin, XAML), `@liteds/css` (`src/styles/lite.css`, the Tailwind v4 theme shared with the site)
   and `@liteds/react` (`src/components/ui` compiled with tsc, plus `styles.css` for Tailwind's `@source`). The Lite
   registry is static JSON at `/r/index.json` and `/r/<name>.json` (`src/lib/registry.ts`, its own schema at
-  `/schema/registry.json`; 404 on production until 0.0.0): `cn`, every component and every block (`block-<name>`).
+  `/schema/registry.json`): `cn`, every component and every block (`block-<name>`).
   `@liteds/cli` (`packages/cli/index.mjs`, no dependencies) has `init` (writes `lite.json`, adds `@liteds/css`),
   `add` (copies items and their Lite dependencies, maps aliases, installs npm packages; keeps existing files unless
   `--overwrite`) and `list`. All share one version, `0.0.0-next.0`, dist-tag `next`; published on npm on 16 Dec 2026 by the "Publish npm

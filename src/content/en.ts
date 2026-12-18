@@ -6,8 +6,8 @@ export const en = {
   meta: {
     title: "Lite Design System — A free design system for every screen",
     description:
-      "Lite Design System is a free design system: design tokens, accessible React components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one. Coming soon.",
-    ogTitle: "Lite Design System — coming soon",
+      "Lite Design System is a free design system: design tokens, accessible React components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
+    ogTitle: "Lite Design System — A free design system for every screen",
     ogDescription: "Tokens, accessible components, blocks and tools that match one to one in Figma and in code.",
     keywords: [
       "design system",
@@ -23,11 +23,10 @@ export const en = {
     ],
   },
   logo: "Lite",
-  hero: {
-    badge: "Coming soon",
+  /** The share image (`src/app/opengraph-image.tsx`). */
+  og: {
+    badge: "Free",
     title: "Design and build light, clear products for every screen.",
-    lead:
-      "Lite is a free design system: tokens, accessible components, blocks and tools that match one to one in Figma and in code, for Web, iOS and iPadOS, macOS, Android and Windows.",
   },
   footer: {
     ecosystem: "Lite ecosystem",
@@ -252,9 +251,9 @@ export const en = {
       title: "Fresh from the changelog.",
       link: "Read the changelog",
       items: [
+        { tag: "Release", date: "18 Dec 2026", isoDate: "2026-12-18", title: "Lite Design System 0.0.0 is out", text: "Docs, web components, 20 blocks, five tools and the @liteds packages on npm." },
         { tag: "Figma", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Five Lite UI Kits, almost ready", text: "Web, iOS and iPadOS, macOS, Android and Windows, each with its own Foundations and components. Coming to Figma Community." },
         { tag: "Icons", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Icons you can swap in seconds", text: "Every icon in a component is a local component in Iconography. Swap in any of 1,253 Lite Icons." },
-        { tag: "Release", date: "8 Dec 2026", isoDate: "2026-12-08", title: "Lite Design System 0.0.0 is on its way", text: "A new name, a new home and the first Lite tokens in code, in the next release." },
       ],
     },
     ecosystem: {

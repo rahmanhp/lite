@@ -35,10 +35,10 @@ export default async function OpengraphImage() {
           <Mark size={72} />
           <div style={{ display: "flex", fontSize: 44, fontWeight: 600 }}>{SITE.name}</div>
           <div style={{ display: "flex", fontSize: 24, fontWeight: 600, color: C.primary, background: C.subtle, borderRadius: 999, padding: "8px 20px", marginLeft: 8 }}>
-            {copy.hero.badge}
+            {copy.og.badge}
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 72, fontWeight: 600, lineHeight: 1.1, letterSpacing: -2.2 }}>{copy.hero.title}</div>
+        <div style={{ display: "flex", fontSize: 72, fontWeight: 600, lineHeight: 1.1, letterSpacing: -2.2 }}>{copy.og.title}</div>
         <div style={{ display: "flex", fontSize: 28, color: C.muted }}>{SITE.url.replace("https://", "")}</div>
       </div>
     ),

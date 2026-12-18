@@ -26,8 +26,6 @@ test("the home page has Organization and WebSite JSON-LD", async ({ page }) => {
   expect(jsonLd["@graph"].map((node: { "@type": string }) => node["@type"])).toEqual(["Organization", "WebSite"]);
 });
 
-// Production keeps the coming-soon page (unit-tested in src/components/site); every other build, including this
-// one, shows the full home page.
 test("the home page leads into the docs and the Lite ecosystem", async ({ page }) => {
   await openPage(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Design and build light, clear products for every screen.");

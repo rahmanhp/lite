@@ -68,7 +68,7 @@ describe("@liteds/cli", () => {
 
   it("init writes lite.json and adds @liteds/css to the stylesheet", () => {
     const out = cli("init", "--registry", registry);
-    expect(out).toContain("Skipped: npm install @liteds/css@next");
+    expect(out).toContain("Skipped: npm install @liteds/css");
     expect(readFileSync(join(dir, "src/app/globals.css"), "utf8")).toBe(
       '@import "tailwindcss";\n@import "@liteds/css";\n\nbody {}\n',
     );

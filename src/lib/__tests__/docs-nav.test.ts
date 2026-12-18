@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { DOC_CONTENT } from "@/content/docs";
 import { getHeadings } from "@/lib/docs";
-import { docHref, docLabel, getNavTree, getPager, isFullSite, READY_DOCS, sectionHref, sectionRedirects } from "@/lib/docs-nav";
+import { docHref, docLabel, getNavTree, getPager, READY_DOCS, sectionHref, sectionRedirects } from "@/lib/docs-nav";
 
 const DOCS_DIR = path.join(process.cwd(), "src/content/docs");
 
@@ -54,18 +54,8 @@ describe("docs registry", () => {
   });
 });
 
-describe("the Phase 0 gate", () => {
-  const original = process.env.VERCEL_ENV;
-  afterEach(() => {
-    process.env.VERCEL_ENV = original;
-  });
-
-  it("builds the full site everywhere but production", () => {
-    process.env.VERCEL_ENV = "preview";
-    expect(isFullSite()).toBe(true);
+describe("section redirects", () => {
+  it("sends each section to its first ready page", () => {
     expect(sectionRedirects()).toContainEqual({ source: "/get-started", destination: "/get-started/overview", permanent: false });
-    process.env.VERCEL_ENV = "production";
-    expect(isFullSite()).toBe(false);
-    expect(sectionRedirects()).toEqual([]);
   });
 });

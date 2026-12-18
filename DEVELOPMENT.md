@@ -91,7 +91,7 @@ There is no `pre-commit` hook; lint and tests run in CI on every push. The type 
 
 `npm run packages` builds `@liteds/tokens`, `@liteds/css` and `@liteds/react` into `packages/*/dist` (git-ignored);
 `@liteds/cli` is `packages/cli/index.mjs` as is. Every package has the same version (`packages/*/package.json`,
-`0.0.0-next.N` with dist-tag `next` until 0.0.0). Publish only after Rahman's go, from the cloud session, by dispatching the
+dist-tag `latest`; the workflow publishes only versions not on npm yet). Publish only after Rahman's go, from the cloud session, by dispatching the
 "Publish npm packages" workflow (`.github/workflows/publish-npm.yml`, dry run first):
 `gh api -X POST repos/rahmanhp/lite/actions/workflows/publish-npm.yml/dispatches -f ref=dev -f 'inputs[dry_run]=false'`.
 Publishing uses npm Trusted Publishing (OIDC) only: every package lists GitHub Actions · `rahmanhp/lite` ·

@@ -16,17 +16,16 @@ import { PageNav } from "@/components/ui/page-nav";
 import { DOC_CONTENT } from "@/content/docs";
 import { en as copy } from "@/content/en";
 import { getHeadings } from "@/lib/docs";
-import { type DocEntry, getDoc, getPager, isFullSite, READY_DOCS, sectionHref } from "@/lib/docs-nav";
+import { type DocEntry, getDoc, getPager, READY_DOCS, sectionHref } from "@/lib/docs-nav";
 import { pageSocial } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 type Params = { section: string; slug: string[] };
 
-// Every docs page is prerendered at build time; any other path is a 404. Production builds none until the full release.
+// Every docs page is prerendered at build time; any other path is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams(): Params[] {
-  if (!isFullSite()) return [];
   return READY_DOCS.map((entry) => {
     const [section, ...slug] = entry.key.split("/");
     return { section, slug };

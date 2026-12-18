@@ -55,7 +55,6 @@ export const DOCS: DocSection[] = [
         label: "Develop",
         title: "Develop with Lite",
         description: "Add Lite to a React project. Tokens come as CSS variables, and components are yours to copy and change.",
-        badge: "Coming soon",
         ready: true,
       },
     ],

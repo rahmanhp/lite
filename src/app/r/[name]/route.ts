@@ -1,10 +1,9 @@
 import { getRegistry, getRegistryIndex } from "@/lib/registry";
 
-/** The Lite registry as static JSON (`/r/index.json`, `/r/<name>.json`); a 404 on production until 0.0.0. */
+/** The Lite registry as static JSON (`/r/index.json`, `/r/<name>.json`). */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  if (process.env.VERCEL_ENV === "production") return [];
   return ["index", ...getRegistry().map((i) => i.name)].map((n) => ({ name: `${n}.json` }));
 }
 

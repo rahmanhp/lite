@@ -1,13 +1,5 @@
 import { DOCS, type DocPage, type DocSection } from "../content/docs/nav";
 
-/**
- * Phase 0 gate: the full site (new Home, docs, tools) is built on every deployment except production, which keeps the
- * coming-soon page until the full release. Vercel sets VERCEL_ENV at build time; locally it is unset (full site).
- */
-export function isFullSite() {
-  return process.env.VERCEL_ENV !== "production";
-}
-
 /** One page with its full path, e.g. `{ key: "components/web/button", section, page, crumbs }`. */
 export type DocEntry = {
   /** Path without the leading slash, also the MDX file path under `src/content/docs/`. */
@@ -96,7 +88,6 @@ export function getNavTree(): NavGroup[] {
 
 /** `/section` → its first page, for next.config.ts (none on production, where the docs are not built yet). */
 export function sectionRedirects() {
-  if (!isFullSite()) return [];
   return DOCS.flatMap((section) => {
     const destination = sectionHref(section.slug);
     return destination ? [{ source: `/${section.slug}`, destination, permanent: false }] : [];

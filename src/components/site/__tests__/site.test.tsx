@@ -2,7 +2,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ComingSoon } from "@/components/site/coming-soon";
 import { DocsSidebar } from "@/components/site/docs-sidebar";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import type { NavGroup } from "@/lib/docs-nav";
@@ -23,15 +22,6 @@ const GROUPS: NavGroup[] = [
   },
   { slug: "foundations", label: "Foundations", href: "/foundations/color", items: [{ label: "Color", href: "/foundations/color", items: [] }] },
 ];
-
-describe("ComingSoon (production until the full release)", () => {
-  it("shows the hero line and the coming-soon badge, with no form", () => {
-    const { container } = render(<ComingSoon />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Design and build light, clear products for every screen.");
-    expect(screen.getByText("Coming soon")).toBeInTheDocument();
-    expect(container.querySelector("form")).toBeNull();
-  });
-});
 
 describe("DocsSidebar", () => {
   it("opens the current section, marks the page and filters by name", async () => {

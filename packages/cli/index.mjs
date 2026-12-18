@@ -91,7 +91,7 @@ function init(cwd, opts) {
       log(`Added Lite to ${css}`);
     }
   } else log('No stylesheet found: add @import "tailwindcss"; and @import "@liteds/css"; to yours.');
-  install(cwd, ["@liteds/css@next"], opts);
+  install(cwd, ["@liteds/css"], opts);
   log("Lite is ready. Add components with `npx @liteds/cli add button`.");
 }
 

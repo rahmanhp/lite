@@ -87,14 +87,11 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
 - TypeScript is pinned to `~6.0` because typescript-eslint (via eslint-config-next) does not support TypeScript 7
   yet; upgrading TypeScript breaks `npm run lint`.
 
-## Phase 0 (0.0.x): coming-soon page
+## Site (0.0.0 full release, 18 Dec 2026)
 
-- One page at `/` with only coming-soon text: the Lite logo (`SiteLogo`, color Auto), "Coming soon", the hero
-  line from the Figma Application Home in Display/Hero (one size per breakpoint) and its lead (Lite tokens, Light
-  and Dark following the system). The full design (Application page) comes with the full release. The full site is built in waves on `dev` behind
-  `isFullSite()` (production keeps coming soon; see "Site" in docs/LITE-DESIGN-SYSTEM.md): docs are build-time MDX,
-  static routes, one `ready`-flagged nav tree. Tool pages (`/tools/…`) come later, each with its
-  own page.
+- The full site from the Figma Application frames is live everywhere (the coming-soon page and its `isFullSite()`
+  gate are gone; see "Site" in docs/LITE-DESIGN-SYSTEM.md): new Home, docs as build-time MDX, static routes, one
+  `ready`-flagged nav tree, and the tools under `/tools/…`.
 - Copy: English only, in `src/content/en.ts` (typed as `Copy`); components never hold strings. One exception, like shadcn: blocks
   (`src/components/blocks/`) keep their example text in a `content` object in their own file, so a copied block works
   on its own; the text of their docs frames stays in `src/content/blocks.ts`. No other language
