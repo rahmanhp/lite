@@ -90,10 +90,14 @@ There is no `pre-commit` hook; lint and tests run in CI on every push. The type 
 `0.0.0-next.N` with dist-tag `next` until 0.0.0). Publish only after Rahman's go, from the cloud session, by dispatching the
 "Publish npm packages" workflow (`.github/workflows/publish-npm.yml`, dry run first):
 `gh api -X POST repos/rahmanhp/lite/actions/workflows/publish-npm.yml/dispatches -f ref=dev -f 'inputs[dry_run]=false'`.
-The first publish (0.0.0-next.0, 16 Dec 2026) used the `NPM_TOKEN` repository secret; every package now lists
-`rahmanhp/lite` · `publish-npm.yml` as its trusted publisher (publish and dist-tag allowed), pending its first use.
-Once a publish succeeds through it, set each package's Publishing access to "disallow bypass 2fa tokens" and delete
-the `lite-publish` npm token and the `NPM_TOKEN` secret.
+Publishing uses npm Trusted Publishing (OIDC) only: every package lists GitHub Actions · `rahmanhp/lite` ·
+`publish-npm.yml` as its trusted publisher (publish and dist-tag allowed), and its Publishing access is "disallow
+bypass 2fa tokens". There is no npm token and no `NPM_TOKEN` secret (removed 18 Dec 2026). A brand-new package can
+only get a trusted publisher once it exists on npm: for its first publish, Rahman creates a short-lived granular token
+and saves it as the `NPM_TOKEN` secret, the Publish step gets `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` for that one
+run, then the trusted publisher is added and the token, the secret and the env line are removed. npm may hold a
+brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is private, so
+packages are published without provenance.
 
 ## Release and deploy
 
