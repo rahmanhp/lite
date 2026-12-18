@@ -4,11 +4,11 @@ updates:
     directory: /
     target-branch: dev
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       minor-and-patch:
         update-types: [minor, patch]
-    # Major upgrades (Next.js, TypeScript, Vitest…) are planned as their own task, not proposed weekly.
+    # Major upgrades (Next.js, TypeScript, Vitest…) are planned as their own task, not proposed monthly.
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]

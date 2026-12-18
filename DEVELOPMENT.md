@@ -66,9 +66,10 @@ npm run build && npm run test:e2e
 Then check the change in the browser at 1440, 1024, 768 and 375px. The e2e suite already checks every route at
 those widths for horizontal scroll; the browser check is for how it looks and moves.
 
-CI (`.github/workflows/ci.yml`) runs the same checks on every push and pull request to `dev`, `staging` and
-`main`: lint, typecheck, unit tests and build in one job, then Playwright on that build. CI must pass on `dev`
-before a release.
+CI (`.github/workflows/ci.yml`) saves Actions minutes: pushes and pull requests to `dev` run lint, typecheck, unit
+tests and build; a push to `staging` (every release) also runs the full Playwright suite on that build; `main` gets no
+run (same content as `staging`); docs-only changes start no run. The full e2e suite runs in the cloud session before
+every push to `dev`, and can be run in CI by hand (Actions → CI → Run workflow). CI must pass on `dev` before a release.
 
 ## Commits
 

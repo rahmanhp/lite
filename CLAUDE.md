@@ -52,6 +52,9 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
   Accessibility issues found by axe go in `KNOWN_ISSUES` in `tests/e2e/a11y.spec.ts` only with Rahman's OK, and
   come out once fixed.
 - After a push, wait for CI to be green before reporting the work as done.
+- Actions minutes are limited (private repos): CI runs e2e only on `staging`, so always run the full e2e suite in
+  the sandbox before pushing `dev`; bundle commits into one push when no preview is needed right away; docs-only
+  pushes start no CI.
 - Figma files: remove nodes only by explicit IDs, never by position or area. Temporary work goes on a page named
   "__claude-temp (boleh dihapus)", deleted afterwards.
 - Figma frames: the first new frame on a page starts at x = −50000, y = −50000; each next frame goes to the right with
