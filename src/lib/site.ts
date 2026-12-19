@@ -8,8 +8,14 @@ export const SITE = {
   /** BCP 47 language of the site: English only for now (see docs/SEO.md). */
   locale: "en-US",
   lang: "en",
-  /** Where "Give feedback" on a docs page goes: the public feedback repo (the code repo is private). */
-  feedback: "https://github.com/rahmanhp/litefeedback/issues/new",
+  /**
+   * Lite Feedback, the public feedback repo for the whole ecosystem (the code repo is private). `issues` opens the
+   * form picker (bug, suggestion, requests); `discussions` is for questions and ideas.
+   */
+  feedback: {
+    issues: "https://github.com/rahmanhp/litefeedback/issues/new/choose",
+    discussions: "https://github.com/rahmanhp/litefeedback/discussions",
+  },
   /** The Lite Figma file (library), for "Open in Figma" on docs pages. `null` until it is public. */
   figmaFile: null as string | null,
   /** Rahman's profile on Figma Community, where the Lite files are published. */

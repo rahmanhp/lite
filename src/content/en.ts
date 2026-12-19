@@ -68,6 +68,7 @@ export const en = {
     breadcrumb: "Breadcrumb",
     onThisPage: "On this page",
     feedback: "Give feedback",
+    discussions: "Ask in Discussions",
     openInFigma: "Open in Figma",
     /** The platform tabs on the Components kit pages. */
     platforms: "Platforms",
