@@ -485,6 +485,42 @@ was removed with the 0.0.0 full release (18 Dec 2026): every build, production i
   token, are in Trash as "(old)" (Rahman's OK, 16 Dec 2026). `color/inverse` is white in Light and neutral-950 in Dark (it follows `bg`), so its swatch looks
   like Background; check the intent in Figma.
 
+## Versions (ecosystem map, checked 19 Dec 2026)
+
+One place for every version in the ecosystem, so it can be checked against real data. Re-check before each release
+and update the table and the date above.
+
+| Product | Repo (`dev` · `staging` · `main`) | Git tags | Production | npm `latest` · `next` |
+| --- | --- | --- | --- | --- |
+| Lite (`rahmanhp/lite`) | 0.0.1 · 0.0.1 · 0.0.1 (`dev` 1 commit ahead, CI only) | v0.0.0, v0.0.1 | v0.0.1, 19 Dec 2026 | — |
+| `@liteds/tokens`, `css`, `react`, `cli` | 0.0.0 in `packages/*` (not bumped by `release`) | — | — | 0.0.0 · 0.0.0-next.3 |
+| Lite Icons (`rahmanhp/liteicons`) | 0.0.1 · 0.0.1 · 0.0.1 | v0.0.0 (**v0.0.1 missing**) | v0.0.1, 19 Dec 2026 | — |
+| `@liteds/icons*` (7 packages) | 0.0.1 in `packages/*` | — | — | 0.0.0 · 0.0.0-next.1 |
+| Lite Logos (`rahmanhp/litelogos`) | 0.0.1 · 0.0.1 · 0.0.1 (`dev` has unreleased `fix`) | v0.0.0, v0.0.1 | v0.0.1, 19 Dec 2026 | — |
+| `@liteds/logos*` (7 packages) | 0.0.1 in `packages/*` | — | — | 0.0.0 · 0.0.0-next.0 |
+| Lite Fonts (`rahmanhp/litefonts`) | empty repo, no commits | — | — | `@liteds/fonts` not published |
+
+Native tokens (`native/apple`, `android`, `windows`) carry no version yet; they get one when SPM / Maven / NuGet
+publishing lands.
+
+Cross-dependencies (pinned exact): the Lite site uses `@liteds/icons-react` 0.0.0; the Lite Icons and Lite Logos sites
+use `@liteds/css`, `@liteds/react` and `@liteds/icons-react` 0.0.0.
+
+Gaps to close (not decided here):
+
+- Tag `v0.0.1` in Lite Icons: re-run its "Tag releases" workflow.
+- npm is one release behind the sites: `@liteds/icons*` and `@liteds/logos*` are 0.0.1 in the repos but 0.0.0 on npm.
+- Lite's `@liteds/*` packages stay at 0.0.0 while the site is 0.0.1: `.versionrc.js` does not bump them (unlike Lite
+  Icons and Lite Logos). Decide whether they follow the site version or move on their own.
+
+Where each number comes from:
+
+- Repo: `version` in `package.json` on each branch (`git show origin/<branch>:package.json`); Icons and Logos also
+  `src/lib/site.ts` (`version`, `releaseDate`), Lite from `package.json` + `CHANGELOG.md` (`src/lib/release.ts`).
+- Tags: `git ls-remote --tags origin`.
+- Production: the version button in the site header (`v0.0.1`) and the sitemap `lastmod` (equals the release date).
+- npm: `npm view @liteds/<name> dist-tags`.
+
 ## Still to confirm with Rahman
 
 - Nothing open for part 1. Text weight variants were added as text styles (`Body/Default Medium`,
