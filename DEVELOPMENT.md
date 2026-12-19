@@ -55,6 +55,7 @@ npx playwright install chromium
 | `npm test`           | Unit tests (Vitest) |
 | `npm run test:watch` | Unit tests in watch mode |
 | `npm run test:e2e`   | End-to-end tests (Playwright) against the production build — run `npm run build` first |
+| `npm run plugins:build` | Builds the nine Lite Figma plugins (`figma-plugins/*/code.js` and `ui.html`); `-- --assets` also renders each `assets/icon.png` |
 
 ## Before pushing
 
@@ -102,6 +103,21 @@ and saves it as the `NPM_TOKEN` secret, the Publish step gets `NODE_AUTH_TOKEN: 
 run, then the trusted publisher is added and the token, the secret and the env line are removed. npm may hold a
 brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is private, so
 packages are published without provenance.
+
+## Figma plugins
+
+Nine Lite plugins live in `figma-plugins/<plugin>/` (Theme Designer, Token export, Contrast check, Detach audit,
+Spacing checker, File cleanup, Layer renamer, State generator, Content filler (ID)), built from the approved
+`Plugins / <Name> / Design` frames in the Lite Figma file. Each has `manifest.json`, `icon.svg`, `src/` (`code.ts`
+for the Figma main thread, `ui.ts` and `ui.html` for the window, plus pure logic files) and the generated
+`code.js` and `ui.html`, which are committed because Figma loads them as they are. `figma-plugins/shared/` holds the
+window shell (`ui.css`, `ui.ts`) and main-thread helpers (`main.ts`). `npm run plugins:build` bundles them with
+esbuild and inlines Lite tokens (Dark on `html.figma-dark`), Manrope, JetBrains Mono and the plugin icon, so the
+windows need no network access. Never edit `code.js` or `ui.html` by hand: a unit test fails when they are stale.
+`figma-plugins/tsconfig.json` type-checks the plugins against `@figma/plugin-typings` (part of `npm run typecheck`).
+`assets/` holds the Community listing images: `icon.png` (128, from `icon.svg`), `cover.png` and
+`carousel-01..05.png` (1920 × 1080), exported from `Plugins / <Name> / Carousel`. Plugin IDs stay empty until each
+plugin is first published to Figma Community (only on Rahman's say). See `figma-plugins/README.md`.
 
 ## Release and deploy
 

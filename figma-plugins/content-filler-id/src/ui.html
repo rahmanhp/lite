@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+  </head>
+  <body>
+    <header>
+      <!-- @icon -->
+      <div>
+        <h1>Content filler (ID)</h1>
+        <p>Realistic Indonesian content</p>
+      </div>
+    </header>
+    <main>
+      <div class="seg" id="kind" role="group" aria-label="Content">
+        <button type="button" data-value="names" aria-pressed="true">Names</button>
+        <button type="button" data-value="addresses" aria-pressed="false">Addresses</button>
+        <button type="button" data-value="phones" aria-pressed="false">Phones</button>
+        <button type="button" data-value="prices" aria-pressed="false">Prices</button>
+      </div>
+      <div class="stack" id="result" hidden>
+        <p class="label" id="selected-label">Selected</p>
+        <div class="field"><input id="selected" readonly aria-labelledby="selected-label" /></div>
+        <p class="label">Sample</p>
+        <ul class="list" id="list"></ul>
+      </div>
+      <div class="empty" id="empty">
+        <strong>Select text layers to fill</strong>
+        <span>Pick text layers or a frame. Each text gets its own value, never repeated.</span>
+      </div>
+      <div id="notes"></div>
+    </main>
+    <footer>
+      <button type="button" class="btn" id="shuffle">Shuffle</button>
+      <button type="button" class="btn btn-primary" id="fill" disabled>Fill layers</button>
+    </footer>
+    <!-- @script -->
+  </body>
+</html>

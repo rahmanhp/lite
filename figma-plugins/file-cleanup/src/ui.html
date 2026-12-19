@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+  </head>
+  <body>
+    <header>
+      <!-- @icon -->
+      <div>
+        <h1>File cleanup</h1>
+        <p>Hidden, empty and unused</p>
+      </div>
+    </header>
+    <main>
+      <div class="stack" id="result" hidden>
+        <p class="label">Found in this file</p>
+        <ul class="list" id="list"></ul>
+        <p class="note">Nothing is removed until you choose Clean up. Undo restores it.</p>
+        <div id="notes"></div>
+      </div>
+      <div class="empty" id="loading">
+        <strong>Looking through the file…</strong>
+        <span>Every page, style and variable is checked.</span>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <strong>This file is clean</strong>
+        <span>No hidden layers, empty groups or unused local styles and variables.</span>
+      </div>
+    </main>
+    <footer>
+      <button type="button" class="btn" id="preview" disabled>Preview</button>
+      <button type="button" class="btn btn-primary" id="clean" disabled>Clean up</button>
+    </footer>
+    <!-- @script -->
+  </body>
+</html>

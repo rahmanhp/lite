@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+  </head>
+  <body>
+    <header>
+      <!-- @icon -->
+      <div>
+        <h1>Theme Designer</h1>
+        <p>Brand color to Light and Dark</p>
+      </div>
+    </header>
+    <main>
+      <p class="label" id="brand-label">Brand color</p>
+      <label class="field">
+        <input type="color" id="picker" value="#1955ff" aria-label="Pick a brand color" />
+        <input class="mono" id="brand" placeholder="#1955FF" aria-labelledby="brand-label" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="stack" id="result" hidden>
+        <div class="seg" id="mode" role="group" aria-label="Mode">
+          <button type="button" data-value="light" aria-pressed="true">Light</button>
+          <button type="button" data-value="dark" aria-pressed="false">Dark</button>
+        </div>
+        <p class="label">Roles</p>
+        <div class="swatches" id="swatches"></div>
+        <ul class="list" id="checks"></ul>
+        <div id="notes"></div>
+      </div>
+      <div class="empty" id="empty">
+        <strong>Pick a brand color to start</strong>
+        <span>Lite builds the Light and Dark roles from it and checks each one for contrast.</span>
+      </div>
+    </main>
+    <footer>
+      <button type="button" class="btn" id="reset">Reset</button>
+      <button type="button" class="btn btn-primary" id="create" disabled>Create variables</button>
+    </footer>
+    <!-- @script -->
+  </body>
+</html>

@@ -10,36 +10,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { tools } from "@/content/tools";
-import { contrast, formatRatio, level, parseHex, semanticColors, shift, toHex, type Mode } from "@/lib/tools/color";
+import { contrast, formatRatio, level, parseHex, type Mode } from "@/lib/tools/color";
+import { BASE_THEME, THEME_ROLES, themeColors, type ThemeEdits } from "@/lib/tools/theme";
 import { ToolFrame } from "./tool-frame";
 import { useToolState } from "./use-tool-state";
 import { useToolToast } from "./use-tool-toast";
 
 const t = tools.theme;
-const ROLES = ["primary", "bg", "surface", "fg", "line"] as const;
-type Role = (typeof ROLES)[number];
-type Edits = Record<Mode, Partial<Record<Role, string>>>;
-
-const BASE: Record<Mode, Record<string, string>> = { light: semanticColors("light"), dark: semanticColors("dark") };
+const ROLES = THEME_ROLES;
+type Edits = ThemeEdits;
+const BASE = BASE_THEME;
 const DEFAULTS = { dark: false, edits: { light: {}, dark: {} } as Edits };
-
-/** Every semantic color of one mode with the edits applied; primary also sets its hover, link, ring and text color. */
-function themeColors(mode: Mode, edits: Edits): Record<string, string> {
-  const colors = { ...BASE[mode], ...edits[mode] };
-  const primary = edits[mode].primary && parseHex(edits[mode].primary);
-  if (primary) {
-    const hex = toHex(primary);
-    const white = { r: 1, g: 1, b: 1 };
-    const black = parseHex(BASE.light.fg)!;
-    Object.assign(colors, {
-      "primary-hover": toHex(shift(primary, mode === "light" ? -0.07 : 0.07)),
-      "primary-fg": contrast(white, primary) >= contrast(black, primary) ? "#FFFFFF" : toHex(black),
-      link: hex,
-      ring: hex,
-    });
-  }
-  return colors;
-}
 
 const cssVars = (colors: Record<string, string>) => Object.fromEntries(Object.entries(colors).map(([k, v]) => [`--color-${k}`, v])) as CSSProperties;
 

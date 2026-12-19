@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+  </head>
+  <body>
+    <header>
+      <!-- @icon -->
+      <div>
+        <h1>Spacing checker</h1>
+        <p>Gaps and paddings on the 4px scale</p>
+      </div>
+    </header>
+    <main>
+      <div class="stack" id="result" hidden>
+        <p class="summary" id="summary"></p>
+        <ul class="list" id="list"></ul>
+        <p class="note" id="scale"></p>
+        <div id="notes"></div>
+      </div>
+      <div class="empty" id="empty">
+        <strong>Select a frame to check</strong>
+        <span>Auto layout gaps and paddings inside it are compared with the 4px scale.</span>
+      </div>
+    </main>
+    <footer>
+      <button type="button" class="btn" id="select" disabled>Select layers</button>
+      <button type="button" class="btn btn-primary" id="fix" disabled>Fix to nearest</button>
+    </footer>
+    <!-- @script -->
+  </body>
+</html>

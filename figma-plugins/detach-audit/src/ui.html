@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+  </head>
+  <body>
+    <header>
+      <!-- @icon -->
+      <div>
+        <h1>Detach audit</h1>
+        <p>Detached instances and loose colors</p>
+      </div>
+    </header>
+    <main>
+      <div class="stack" id="result" hidden>
+        <p class="summary" id="summary"></p>
+        <div class="seg" id="filter" role="group" aria-label="Show">
+          <button type="button" data-value="all" aria-pressed="true">All</button>
+          <button type="button" data-value="instance" aria-pressed="false">Instances</button>
+          <button type="button" data-value="color" aria-pressed="false">Colors</button>
+        </div>
+        <ul class="list" id="list"></ul>
+        <div id="notes"></div>
+      </div>
+      <div class="empty" id="empty">
+        <strong>Nothing to report</strong>
+        <span>Every instance is linked to its component and every color uses a Lite variable.</span>
+      </div>
+    </main>
+    <footer>
+      <button type="button" class="btn" id="select" disabled>Select layers</button>
+      <button type="button" class="btn btn-primary" id="check">Check again</button>
+    </footer>
+    <!-- @script -->
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+  </head>
+  <body>
+    <header>
+      <!-- @icon -->
+      <div>
+        <h1>Token export</h1>
+        <p>Figma variables to code</p>
+      </div>
+    </header>
+    <main>
+      <div class="stack" id="result" hidden>
+        <div class="seg" id="format" role="group" aria-label="Format">
+          <button type="button" data-value="css" aria-pressed="true">CSS</button>
+          <button type="button" data-value="tailwind" aria-pressed="false">Tailwind</button>
+          <button type="button" data-value="json" aria-pressed="false">JSON</button>
+        </div>
+        <p class="label" id="collection-label">Collection</p>
+        <label class="field">
+          <select id="collection" aria-labelledby="collection-label"></select>
+          <!-- @chevron -->
+        </label>
+        <pre class="code" id="code" tabindex="0" aria-label="Output"></pre>
+        <div id="notes"></div>
+      </div>
+      <div class="empty" id="empty">
+        <strong>No variables in this file</strong>
+        <span>Create variables or use Theme Designer first, then export them here.</span>
+      </div>
+    </main>
+    <footer>
+      <button type="button" class="btn" id="copy" disabled>Copy</button>
+      <button type="button" class="btn btn-primary" id="download" disabled>Download</button>
+    </footer>
+    <!-- @script -->
+  </body>
+</html>

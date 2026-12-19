@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+  </head>
+  <body>
+    <header>
+      <!-- @icon -->
+      <div>
+        <h1>Layer renamer</h1>
+        <p>Consistent names with rules</p>
+      </div>
+    </header>
+    <main>
+      <div class="stack" id="result" hidden>
+        <p class="label" id="rule-label">Rule</p>
+        <label class="field">
+          <input class="mono" id="rule" value="{component}/{variant}/{state}" aria-labelledby="rule-label" autocomplete="off" spellcheck="false" />
+        </label>
+        <p class="label" id="preview-label"></p>
+        <ul class="list" id="list"></ul>
+        <div id="notes"></div>
+      </div>
+      <div class="empty" id="empty">
+        <strong>Select layers to rename</strong>
+        <span>Pick the layers, then write a rule. You see every new name before it is applied.</span>
+      </div>
+    </main>
+    <footer>
+      <button type="button" class="btn" id="cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="rename" disabled>Rename layers</button>
+    </footer>
+    <!-- @script -->
+  </body>
+</html>

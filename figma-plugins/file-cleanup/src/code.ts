@@ -1,0 +1,102 @@
+import { openWindow, post, route, selectNodes } from "../../shared/main";
+
+openWindow();
+
+type Group = "hidden" | "empty" | "styles" | "variables";
+type Scan = Record<Group, { ids: string[]; pages: number }>;
+
+const insideInstance = (node: BaseNode) => {
+  for (let n = node.parent; n && n.type !== "PAGE"; n = n.parent) if (n.type === "INSTANCE" || n.type === "COMPONENT") return true;
+  return false;
+};
+
+const hasPaint = (node: SceneNode) =>
+  ["fills", "strokes"].some((k) => {
+    const paints = (node as GeometryMixin)[k as "fills"];
+    return paints === figma.mixed || (Array.isArray(paints) && paints.some((p) => p.visible !== false));
+  });
+
+/** Adds every variable id a `boundVariables` object refers to. */
+function collect(bound: unknown, used: Set<string>) {
+  if (!bound || typeof bound !== "object") return;
+  if ("type" in bound && (bound as VariableAlias).type === "VARIABLE_ALIAS") {
+    used.add((bound as VariableAlias).id);
+    return;
+  }
+  for (const value of Object.values(bound)) collect(value, used);
+}
+
+async function scan(): Promise<Scan> {
+  await figma.loadAllPagesAsync();
+  const result: Scan = { hidden: { ids: [], pages: 0 }, empty: { ids: [], pages: 0 }, styles: { ids: [], pages: 0 }, variables: { ids: [], pages: 0 } };
+  const usedVariables = new Set<string>();
+  for (const page of figma.root.children) {
+    let hiddenHere = false;
+    let emptyHere = false;
+    const visit = (node: SceneNode, hiddenParent: boolean) => {
+      collect(node.boundVariables, usedVariables);
+      if ("fills" in node) collect(node.fills, usedVariables);
+      if ("strokes" in node) collect(node.strokes, usedVariables);
+      const inside = insideInstance(node);
+      if (!node.visible && !hiddenParent && !inside) {
+        result.hidden.ids.push(node.id);
+        hiddenHere = true;
+      }
+      if (node.type === "FRAME" && node.children.length === 0 && !hasPaint(node) && !inside) {
+        result.empty.ids.push(node.id);
+        emptyHere = true;
+      }
+      if ("children" in node && node.type !== "INSTANCE") for (const child of node.children) visit(child, hiddenParent || !node.visible);
+    };
+    for (const node of page.children) visit(node, false);
+    if (hiddenHere) result.hidden.pages++;
+    if (emptyHere) result.empty.pages++;
+  }
+  const styles = [
+    ...(await figma.getLocalPaintStylesAsync()),
+    ...(await figma.getLocalTextStylesAsync()),
+    ...(await figma.getLocalEffectStylesAsync()),
+    ...(await figma.getLocalGridStylesAsync()),
+  ];
+  for (const style of styles) {
+    collect(style.boundVariables, usedVariables);
+    if (style.type === "PAINT") collect(style.paints, usedVariables);
+    if ((await style.getStyleConsumersAsync()).length === 0) result.styles.ids.push(style.id);
+  }
+  const variables = await figma.variables.getLocalVariablesAsync();
+  for (const v of variables) for (const value of Object.values(v.valuesByMode)) collect(value, usedVariables);
+  result.variables.ids = variables.filter((v) => !usedVariables.has(v.id)).map((v) => v.id);
+  return result;
+}
+
+async function check() {
+  post("results", { scan: await scan() });
+}
+
+route({
+  check,
+  async preview(msg) {
+    const scanned = await scan();
+    const ids = (msg.groups as Group[]).filter((g) => g === "hidden" || g === "empty").flatMap((g) => scanned[g].ids);
+    const shown = await selectNodes(ids);
+    figma.notify(shown ? `Selected ${shown} layer${shown === 1 ? "" : "s"} on this page` : "Styles and variables have no layers to show");
+  },
+  async clean(msg) {
+    const scanned = await scan();
+    let removed = 0;
+    for (const group of msg.groups as Group[]) {
+      for (const id of scanned[group].ids) {
+        const item =
+          group === "styles" ? await figma.getStyleByIdAsync(id) : group === "variables" ? await figma.variables.getVariableByIdAsync(id) : await figma.getNodeByIdAsync(id);
+        if (item) {
+          item.remove();
+          removed++;
+        }
+      }
+    }
+    figma.commitUndo();
+    figma.notify(`Removed ${removed} item${removed === 1 ? "" : "s"}. Undo brings ${removed === 1 ? "it" : "them"} back.`);
+    await check();
+  },
+});
+check();

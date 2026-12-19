@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+  </head>
+  <body>
+    <header>
+      <!-- @icon -->
+      <div>
+        <h1>Contrast check</h1>
+        <p>WCAG for selected layers</p>
+      </div>
+    </header>
+    <main>
+      <div class="stack" id="result" hidden>
+        <p class="summary" id="summary"></p>
+        <ul class="list" id="list"></ul>
+        <div id="notes"></div>
+      </div>
+      <div class="empty" id="empty">
+        <strong>Select layers to check</strong>
+        <span>Pick a frame or some layers. Every text inside is checked against WCAG AA.</span>
+      </div>
+    </main>
+    <footer>
+      <button type="button" class="btn" id="select" disabled>Select failing</button>
+      <button type="button" class="btn btn-primary" id="check">Check again</button>
+    </footer>
+    <!-- @script -->
+  </body>
+</html>

@@ -298,6 +298,11 @@ your resource, Images, Data security, Final details), then Network access, Carou
 value can be copied when the plugin is submitted (category Design tools; taglines kept to 50 characters or fewer;
 Lite Logos' plugin ID comes after its first publish).
 
+**Plugins built, 20 Dec 2026.** Lite Icons' and Lite Logos' plugins were rebuilt in their own repos from the new
+window designs. The nine Lite plugins are built in `figma-plugins/` from the `Plugins / <Name> / Design` frames
+(page "Plugins (Lite Plugins)"), with the listing cover and carousel exported to each `assets/`. None is published
+yet: Figma Community submission waits for Rahman's go-ahead (see DEVELOPMENT.md, "Figma plugins").
+
 **Clip content.** Top-level design and docs frames have clip content off in every file (Lite, the five kits, the
 four Icons and Logos files); only Cover frames keep it on (they are the thumbnails). Nested clipping stays where it
 is intended (motion stages, Do/Don't overflow examples, Scroll Area). Text that was cut was fixed instead: Toast

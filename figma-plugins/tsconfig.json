@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "types": ["@figma/plugin-typings"],
+    "plugins": []
+  },
+  "include": ["**/*.ts", "../src/lib/tools/*.ts", "../tokens/*.json"]
+}
