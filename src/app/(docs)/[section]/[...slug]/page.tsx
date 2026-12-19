@@ -83,7 +83,7 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
 
   return (
     <div className="flex justify-center px-5 pt-8 pb-32 md:px-8 wide:gap-16 wide:px-16 wide:pt-12 wide:pb-24">
-      <main id="content" className="w-full min-w-0 wide:max-w-190">
+      <main id="main" className="w-full min-w-0 wide:max-w-190">
         <header className="flex flex-col gap-4">
           <Breadcrumb aria-label={copy.docs.breadcrumb}>
             <BreadcrumbList>

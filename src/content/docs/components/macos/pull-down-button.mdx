@@ -1,0 +1,58 @@
+<NativePreview of="macos/pull-down-button" label="A drawing of the pull-down button from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Menu` |
+| AppKit | `NSPopUpButton` with `pullsDown = true` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Menu | A title and a chevron (default). |
+| Split | A main action with a menu of related ones, with `Menu(primaryAction:)`. |
+
+## Usage
+
+- Use it for related actions that don't fit in the toolbar.
+- Keep the title fixed; it doesn't change with the choice.
+- Group actions with dividers.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the group and list its actions."><Sample kind="text">{"Share ▾  Copy Link · Email · Messages"}</Sample></Do>
+  <Dont caption="Use it to pick a value; use a pop-up button."><Sample kind="text">{"Light · Dark ▾"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the title and "menu button".
+- Every menu item is reachable with the arrow keys.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Menu | `LiteTokens.Color.materialOverlay` |
+| Corner | `LiteTokens.Platform.radiusControl` |
+
+## Code
+
+```swift
+Menu("Share") {
+  Button("Copy Link") { copyLink() }
+  Button("Email") { email() }
+}
+```

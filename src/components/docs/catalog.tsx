@@ -109,3 +109,39 @@ export function ComponentTile({ name, preview, to }: { name: string; preview: st
 export function PlatformCard({ name, preview, to }: { name: string; preview: keyof typeof OVERVIEW; to: string }) {
   return <Tile name={name} href={docHref(to)} preview={OVERVIEW[preview]} tall />;
 }
+
+/**
+ * The lead preview of a native component page: the component's tile drawing, drawn larger on the docs `Preview`
+ * stage. It is a picture (the native control can't run on the web), so the drawing is hidden and `label` names it.
+ */
+export function NativePreview({ of, label }: { of: string; label: string }) {
+  return (
+    <figure className="mt-5" aria-label={label}>
+      <div className="flex min-h-56 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface px-6 py-10">
+        <div aria-hidden="true" inert className="flex scale-150 items-center justify-center">
+          {PREVIEWS[of]}
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+/**
+ * Example text inside a native Do or Don't: a label drawn as the control would show it (`button`, `field`, `title`) or
+ * as plain text. Only the words matter, so the drawing stays simple.
+ */
+export function Sample({ kind = "text", children }: { kind?: "text" | "button" | "field" | "title"; children: ReactNode }) {
+  return (
+    <span
+      className={cn(
+        "max-w-full text-center",
+        kind === "text" && "text-small text-fg",
+        kind === "title" && "text-h5 text-fg",
+        kind === "button" && "rounded-md bg-primary px-4 py-2 text-small font-medium text-primary-fg",
+        kind === "field" && "w-full max-w-60 rounded-md border border-line bg-bg px-3 py-2 text-left text-small text-fg",
+      )}
+    >
+      {children}
+    </span>
+  );
+}

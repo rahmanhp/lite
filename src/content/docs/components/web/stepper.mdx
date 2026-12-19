@@ -1,0 +1,82 @@
+<Preview label="A checkout stepper: Account done, Shipping current, Payment and Review upcoming.">
+  <Stepper aria-label="Checkout steps">
+    <StepperStep index={1} status="done" statusLabel="completed">Account</StepperStep>
+    <StepperStep index={2} status="current">Shipping</StepperStep>
+    <StepperStep index={3} status="upcoming">Payment</StepperStep>
+    <StepperStep index={4} status="upcoming">Review</StepperStep>
+  </Stepper>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A vertical stepper.">
+  <Stepper orientation="vertical" aria-label="Setup steps">
+    <StepperStep index={1} status="done" statusLabel="completed">Create account</StepperStep>
+    <StepperStep index={2} status="done" statusLabel="completed">Invite team</StepperStep>
+    <StepperStep index={3} status="current">Connect domain</StepperStep>
+    <StepperStep index={4} status="upcoming">Publish</StepperStep>
+  </Stepper>
+</Preview>
+
+| Orientation | Use for                                                   |
+| ----------- | --------------------------------------------------------- |
+| Horizontal  | Three to five short steps above a form on wide screens.   |
+| Vertical    | Longer labels, setup checklists and narrow screens.       |
+
+## States
+
+Done steps fill with `color/primary` and a check, the current step has a `color/link` ring, and upcoming steps are muted.
+
+## Layout
+
+<DoDont>
+  <Do caption="Keep three to five steps, and show the stepper above the step's content.">
+    <Stepper aria-label="Short flow">
+      <StepperStep index={1} status="current">Details</StepperStep>
+      <StepperStep index={2} status="upcoming">Payment</StepperStep>
+      <StepperStep index={3} status="upcoming">Done</StepperStep>
+    </Stepper>
+  </Do>
+  <Dont caption="Split a short form into many tiny steps.">
+    <Stepper aria-label="Too many steps" orientation="vertical">
+      <StepperStep index={1} status="current">Name</StepperStep>
+      <StepperStep index={2} status="upcoming">Email</StepperStep>
+      <StepperStep index={3} status="upcoming">Phone</StepperStep>
+      <StepperStep index={4} status="upcoming">City</StepperStep>
+      <StepperStep index={5} status="upcoming">Postal code</StepperStep>
+      <StepperStep index={6} status="upcoming">Country</StepperStep>
+    </Stepper>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Name each step with a noun or a short verb phrase: "Shipping", "Review order".
+- Keep the names the same as the headings of the steps.
+
+## Accessibility
+
+- It is an ordered list; the current step has `aria-current="step"`.
+- Done steps add a hidden "(completed)" with `statusLabel`, since the check alone is visual.
+- Give the list an `aria-label`, such as "Checkout steps".
+
+## Code
+
+```tsx
+import { Step, Stepper } from "@/components/ui/stepper";
+
+<Stepper aria-label="Checkout steps">
+  <Step index={1} status="done" statusLabel="completed">Account</Step>
+  <Step index={2} status="current">Shipping</Step>
+  <Step index={3} status="upcoming">Payment</Step>
+</Stepper>
+```
+
+| Prop                 | Type                                  | Default        |
+| -------------------- | ------------------------------------- | -------------- |
+| orientation          | `"horizontal" \| "vertical"`          | `"horizontal"` |
+| status (step)        | `"done" \| "current" \| "upcoming"`   | required       |
+| index (step)         | `number`                              | required       |
+| statusLabel (step)   | `string`                              | —              |

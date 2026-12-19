@@ -1,0 +1,59 @@
+<NativePreview of="ios/text-field" label="A drawing of the text field from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `TextField`, `SecureField` |
+| UIKit | `UITextField` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Plain | Fields inside lists and forms. |
+| Rounded border | Fields on their own, with `.textFieldStyle(.roundedBorder)`. |
+| Secure | Passwords; the text is hidden. |
+
+## Usage
+
+- Set the content type, such as `.emailAddress`, so the keyboard and AutoFill fit.
+- Show a label or a prompt that stays clear while people type.
+- Show errors under the field, in words.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the prompt for an example of the answer."><Sample kind="field">{"name@example.com"}</Sample></Do>
+  <Dont caption="Put the only instructions in the prompt."><Sample kind="field">{"Enter your email address here please"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label, the value and "text field"; give it a label even when a prompt is shown.
+- Text grows with Dynamic Type; let the field grow taller instead of cutting text.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Text | `LiteTokens.Color.fg` |
+| Prompt | `LiteTokens.Color.fgSubtle` |
+| Corner | `LiteTokens.Platform.radiusControl` |
+
+## Code
+
+```swift
+TextField("Email", text: $email, prompt: Text("name@example.com"))
+  .textContentType(.emailAddress)
+  .keyboardType(.emailAddress)
+```

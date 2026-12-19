@@ -1,0 +1,74 @@
+<Preview label="A breadcrumb from Home to the current Settings page.">
+  <Breadcrumb aria-label="Breadcrumb example">
+    <BreadcrumbList>
+      <BreadcrumbItem><BreadcrumbLink href="#breadcrumb">Home</BreadcrumbLink></BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem><BreadcrumbLink href="#breadcrumb">Projects</BreadcrumbLink></BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem><BreadcrumbLink href="#breadcrumb">Website</BreadcrumbLink></BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem><BreadcrumbPage>Settings</BreadcrumbPage></BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A collapsed breadcrumb with an ellipsis for the pages in between.">
+  <Breadcrumb aria-label="Collapsed breadcrumb example">
+    <BreadcrumbList>
+      <BreadcrumbItem><BreadcrumbLink href="#variants">Home</BreadcrumbLink></BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem><BreadcrumbLink href="#variants" aria-label="Show more pages"><BreadcrumbEllipsis /></BreadcrumbLink></BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem><BreadcrumbPage>Settings</BreadcrumbPage></BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
+</Preview>
+
+Collapse the middle when the path is long or the screen is narrow; keep the first and the current page.
+
+## Layout
+
+- Place the breadcrumb at the top of the page, above the title, as on this page.
+- Use it on sites with more than two levels; a flat site doesn't need one.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the page titles people see, short and in order.">
+    <span className="text-small text-fg-muted">Docs › Components › Tabs</span>
+  </Do>
+  <Dont caption="Show the history of where people clicked.">
+    <span className="text-small text-fg-muted">Search › Results › Back › Tabs</span>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- It is a `nav` with an `aria-label` ("Breadcrumb") holding an ordered list.
+- The current page is plain text with `aria-current="page"`.
+- Separators are decorative and hidden from screen readers.
+
+## Code
+
+```tsx
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+
+<Breadcrumb aria-label="Breadcrumb">
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>Settings</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+| Part                | Element                              |
+| ------------------- | ------------------------------------ |
+| Breadcrumb          | `nav`                                |
+| BreadcrumbLink      | `a`, takes `asChild` for router links |
+| BreadcrumbPage      | `span` with `aria-current="page"`    |
+| BreadcrumbEllipsis  | Hidden pages, inside a link or menu  |

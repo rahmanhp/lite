@@ -1,0 +1,57 @@
+<NativePreview of="macos/popover" label="A drawing of the popover from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `.popover` |
+| AppKit | `NSPopover` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Transient | Closes when people click elsewhere (default). |
+| Detachable | Can be dragged into its own window. |
+
+## Usage
+
+- Use popovers for a few controls related to one item.
+- Point the arrow at the control that opened it.
+- Don't put a popover on top of another popover.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep it to a few related controls."><Sample kind="text">{"Font size · Color · Spacing"}</Sample></Do>
+  <Dont caption="Put a whole task in a popover."><Sample kind="text">{"A full settings window"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Focus moves into the popover; Escape closes it and returns focus.
+- VoiceOver reads it as a popover with its content.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.materialOverlay` |
+| Corner | `LiteTokens.Platform.radiusCard` |
+| Padding | `LiteTokens.Space.s4` |
+
+## Code
+
+```swift
+Button("Format") { showFormat = true }
+  .popover(isPresented: $showFormat) {
+    FormatOptions().padding()
+  }
+```

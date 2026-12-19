@@ -1,0 +1,62 @@
+<NativePreview of="windows/content-dialog" label="A drawing of the content dialog from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `ContentDialog` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Two buttons | A choice (default). |
+| Three buttons | Save, Don't save and Cancel. |
+
+## Usage
+
+- Use dialogs for decisions people must make now.
+- Set `DefaultButton` to the safe or main action.
+- Name the actions, such as Delete and Cancel.
+
+## Content
+
+<DoDont>
+  <Do caption="Ask a short question about the action."><Sample kind="title">{"Delete this file?"}</Sample></Do>
+  <Dont caption="Write a vague title."><Sample kind="title">{"Warning"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the title and content; focus moves into the dialog.
+- Escape chooses the close button.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Smoke | `{ThemeResource LiteMaterialScrimBrush}` |
+| Primary button | `{ThemeResource LitePrimaryBrush}` |
+| Corner | `LitePlatformRadiusSheet` |
+
+## Code
+
+```csharp
+var dialog = new ContentDialog {
+  Title = "Delete this file?",
+  Content = "You can’t undo this action.",
+  PrimaryButtonText = "Delete",
+  CloseButtonText = "Cancel",
+  DefaultButton = ContentDialogButton.Close,
+  XamlRoot = Content.XamlRoot,
+};
+await dialog.ShowAsync();
+```

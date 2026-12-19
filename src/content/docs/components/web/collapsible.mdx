@@ -1,0 +1,59 @@
+<Preview label="A collapsible list of starred files, open.">
+  <Collapsible defaultOpen className="w-full max-w-90">
+    <CollapsibleTrigger>3 starred files</CollapsibleTrigger>
+    <CollapsibleContent className="flex flex-col gap-1 rounded-md bg-surface p-3 text-small text-fg-muted">
+      <p>report.pdf</p>
+      <p>photo.png</p>
+      <p>notes.md</p>
+    </CollapsibleContent>
+  </Collapsible>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A closed collapsible with advanced settings.">
+  <Collapsible className="w-full max-w-90">
+    <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
+    <CollapsibleContent className="flex flex-col gap-3 rounded-md bg-surface p-3">
+      <div className="flex items-center gap-2">
+        <Switch id="collapsible-cache" size="sm" />
+        <Label htmlFor="collapsible-cache" className="text-caption font-regular">Clear cache on deploy</Label>
+      </div>
+    </CollapsibleContent>
+  </Collapsible>
+</Preview>
+
+A collapsible shows and hides one block. For a list of sections, use an Accordion.
+
+## Layout
+
+- Put the trigger right above what it hides, and keep the chevron at the end of the row.
+- Use it for extra details most people can skip, such as advanced settings.
+
+## Content
+
+- Say what is inside and how much: "3 starred files", "Advanced settings".
+
+## Accessibility
+
+- The trigger is a button with `aria-expanded` and `aria-controls`.
+- Enter and Space toggle it; hidden content is removed from the page for everyone.
+
+## Code
+
+```tsx
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+
+<Collapsible>
+  <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
+  <CollapsibleContent>…</CollapsibleContent>
+</Collapsible>
+```
+
+| Prop                 | Type                                  | Default |
+| -------------------- | ------------------------------------- | ------- |
+| open / onOpenChange  | `boolean` / `(open: boolean) => void` | —       |
+| defaultOpen          | `boolean`                             | `false` |
+| disabled             | `boolean`                             | `false` |

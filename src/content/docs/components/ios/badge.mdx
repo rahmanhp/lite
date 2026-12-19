@@ -1,0 +1,57 @@
+<NativePreview of="ios/badge" label="A drawing of the badge from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `.badge(_:)` on tab items and list rows |
+| UIKit | `UITabBarItem.badgeValue` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Count | A number, such as 3 (default). |
+| Text | A short word, such as New. |
+
+## Usage
+
+- Use badges for things that need attention, and clear them once seen.
+- Show numbers up to 99, then 99+.
+- Don't badge everything; a badge on every tab means nothing.
+
+## Content
+
+<DoDont>
+  <Do caption="Show a count that people can act on."><Sample kind="text">{"Inbox  3"}</Sample></Do>
+  <Dont caption="Use a badge to advertise."><Sample kind="text">{"Settings  New"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the badge after the item, such as "Inbox, 3 items".
+- Badges keep their size with Dynamic Type so they stay readable.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Fill | `LiteTokens.Color.dangerSolid` |
+| Text | `LiteTokens.Color.primaryFg` |
+
+## Code
+
+```swift
+TabView {
+  InboxView()
+    .tabItem { Label("Inbox", systemImage: "tray") }
+    .badge(3)
+}
+```

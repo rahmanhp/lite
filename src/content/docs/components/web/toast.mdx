@@ -1,0 +1,73 @@
+<Preview label="A button that shows a toast with an Undo action.">
+  <ToastDemo
+    button="Archive message"
+    title="Message archived"
+    text="You can find it in Archive."
+    action="Undo"
+    actionAlt="Undo archiving the message"
+    close="Close"
+    region="Notifications"
+  />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Buttons that show a default, a success and a danger toast.">
+  <ToastDemo button="Show default" title="Link copied" text="Paste it anywhere to share." close="Close" region="Notifications, default" />
+  <ToastDemo tone="success" button="Show success" title="Invite sent" text="Ayu will get an email in a minute." close="Close" region="Notifications, success" />
+  <ToastDemo tone="danger" button="Show danger" title="Couldn't save" text="Check your connection and try again." action="Retry" actionAlt="Retry saving" close="Close" region="Notifications, danger" />
+</Preview>
+
+## States
+
+A toast slides in at the bottom right (full width on phones), stays for about five seconds, and pauses while it is hovered or focused. People can swipe it away or close it.
+
+## Layout
+
+- Show one toast at a time; newer ones stack on top.
+- Keep toasts for short confirmations. Errors that block people belong in an Alert or a Dialog.
+
+## Content
+
+<DoDont>
+  <Do caption="Confirm what happened in a few words, and offer Undo when you can.">
+    <ToastDemo button="Delete file" title="File deleted" text="report.pdf is in Trash." action="Undo" actionAlt="Undo deleting report.pdf" close="Close" region="Notifications, do" />
+  </Do>
+  <Dont caption="Put long text or a needed link in a toast that disappears.">
+    <ToastDemo button="Save settings" title="Settings" text="Your settings have been saved successfully and will be applied the next time you sign in from any device." close="Close" region="Notifications, dont" />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Toasts live in a labeled region (`F8` moves focus there) and are announced politely.
+- The action has an `altText` that explains it without the toast, such as "Undo archiving the message".
+- Never put the only way to do something in a toast; it can disappear before people reach it.
+- The close button needs an `aria-label`.
+
+## Code
+
+```tsx
+import { Toast, ToastAction, ToastBody, ToastClose, ToastDescription, ToastProvider, ToastTitle, ToastViewport } from "@/components/ui/toast";
+
+<ToastProvider label="Notifications">
+  <Toast open={open} onOpenChange={setOpen}>
+    <ToastBody>
+      <ToastTitle>Message archived</ToastTitle>
+      <ToastDescription>You can find it in Archive.</ToastDescription>
+    </ToastBody>
+    <ToastAction altText="Undo archiving the message">Undo</ToastAction>
+    <ToastClose aria-label="Close" />
+  </Toast>
+  <ToastViewport />
+</ToastProvider>
+```
+
+| Prop                 | Type                                  | Default     |
+| -------------------- | ------------------------------------- | ----------- |
+| tone                 | `"default" \| "success" \| "danger"`  | `"default"` |
+| open / onOpenChange  | `boolean` / `(open: boolean) => void` | —           |
+| duration             | `number` (ms)                         | `5000`      |
+| altText (action)     | `string`                              | required    |

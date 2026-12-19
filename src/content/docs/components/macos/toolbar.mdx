@@ -1,0 +1,58 @@
+<NativePreview of="macos/toolbar" label="A drawing of the toolbar from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `.toolbar` with `ToolbarItem` |
+| AppKit | `NSToolbar` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Unified | The title and toolbar share one bar (default). |
+| Expanded | A larger title above the toolbar items. |
+
+## Usage
+
+- Put the most used commands in the toolbar; all of them stay in the menu bar.
+- Let people customize the toolbar in document apps.
+- Use icon buttons with tooltips.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep a few common commands."><Sample kind="text">{"◀ ▶   Title   + ⌕"}</Sample></Do>
+  <Dont caption="Crowd the toolbar."><Sample kind="text">{"Every command of the app"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the toolbar as a group; every item has a label.
+- Full Keyboard Access reaches every item.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bar | `LiteTokens.Color.materialBar` |
+| Symbols | `LiteTokens.Color.fgMuted` |
+| Icon size | `LiteTokens.Platform.iconNav` |
+
+## Code
+
+```swift
+.toolbar {
+  ToolbarItem(placement: .primaryAction) {
+    Button("New", systemImage: "plus") { create() }
+  }
+}
+```

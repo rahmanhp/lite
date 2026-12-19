@@ -1,0 +1,59 @@
+<NativePreview of="macos/pop-up-button" label="A drawing of the pop-up button from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Picker` with `.pickerStyle(.menu)` |
+| AppKit | `NSPopUpButton` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Bordered | In forms and settings (default). |
+| Borderless | Inside toolbars and compact rows. |
+
+## Usage
+
+- Use it for a list of mutually exclusive options.
+- Show the current value as the button title.
+- For actions, use a pull-down button instead.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the label and the current value."><Sample kind="text">{"Sort by: Date Modified ▾"}</Sample></Do>
+  <Dont caption="Hide the current value."><Sample kind="text">{"Options ▾"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label, the current value and "pop-up button".
+- People open it with Space and choose with the arrow keys.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Text | `LiteTokens.Color.fg` |
+| Corner | `LiteTokens.Platform.radiusControl` |
+
+## Code
+
+```swift
+Picker("Sort by", selection: $sort) {
+  Text("Date Modified").tag(Sort.modified)
+  Text("Name").tag(Sort.name)
+}
+.pickerStyle(.menu)
+```

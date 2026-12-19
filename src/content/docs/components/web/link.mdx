@@ -1,0 +1,73 @@
+<Preview label="A sentence with an inline link, and a link with an arrow.">
+  <p className="text-body text-fg">Read the <Link href="#accessibility">accessibility notes</Link> before you start.</p>
+  <Link href="#code">See the code<ArrowRightIcon /></Link>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A default link in color/link and a muted link.">
+  <Link href="#variants">Default link</Link>
+  <Link href="#variants" tone="muted">Muted link</Link>
+</Preview>
+
+| Tone    | Use for                                                    |
+| ------- | ---------------------------------------------------------- |
+| Default | Links in text and on their own.                            |
+| Muted   | Secondary links, such as in footers, captions and metadata. |
+
+## States
+
+<Preview label="Hover or focus the links to see their states.">
+  <Link href="#states">Hover me</Link>
+  <Link href="#states" tone="muted">Hover me too</Link>
+</Preview>
+
+A default link shows an underline on hover; a muted link turns `color/fg`. Focus shows the ring.
+
+## Layout
+
+<DoDont>
+  <Do caption="Use a link to go somewhere.">
+    <Link href="#layout">View all projects<ArrowRightIcon /></Link>
+  </Do>
+  <Dont caption="Use a link for an action that changes data. Use a Button.">
+    <Link href="#layout">Delete project</Link>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Say where the link goes.">
+    <p className="text-small text-fg">Read the <Link href="#content">pricing guide</Link>.</p>
+  </Do>
+  <Dont caption="Write Click here or Read more on its own.">
+    <p className="text-small text-fg">For pricing, <Link href="#content">click here</Link>.</p>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- A link is a real `<a>` with an `href`; Enter opens it.
+- The text alone says where it goes, because screen readers can list links out of context.
+- A link that opens a new tab says so to screen readers.
+- Inside text, links are told apart by color and underline on hover, and `color/link` passes contrast in both themes.
+
+## Code
+
+```tsx
+import NextLink from "next/link";
+import { Link } from "@/components/ui/link";
+
+<Link asChild>
+  <NextLink href="/pricing">Pricing guide</NextLink>
+</Link>
+```
+
+| Prop    | Type                    | Default     |
+| ------- | ----------------------- | ----------- |
+| tone    | `"default" \| "muted"`  | `"default"` |
+| href    | `string`                | —           |
+| asChild | `boolean`               | `false`     |

@@ -1,0 +1,67 @@
+<Preview label="A file upload area with one uploaded file and one in progress.">
+  <FileUploadDemo
+    id="file-upload-preview"
+    label="Attachments"
+    title="Drop files here or browse"
+    hint="PNG, JPG or PDF, up to 10 MB each"
+    remove="Remove"
+    files={[
+      { name: "report.pdf", detail: "1.2 MB" },
+      { name: "photo.png", detail: "3.4 MB", progress: 64 },
+    ]}
+  />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="An empty file upload area and a disabled one.">
+  <FileUploadDemo id="file-upload-empty" label="Logo" title="Drop an image here or browse" hint="SVG or PNG" remove="Remove" />
+  <FileUploadDemo id="file-upload-disabled" label="Logo, disabled" title="Uploads are turned off" remove="Remove" disabled />
+</Preview>
+
+Each file shows its name and size; while it uploads, a Progress bar shows how far it is.
+
+## Layout
+
+- Put the list of files under the drop area, newest last.
+- Let people remove any file, and say clearly when one failed and why.
+- On phones there is no drag and drop: the whole area opens the file picker.
+
+## Content
+
+<DoDont>
+  <Do caption="Say which files are allowed and how big they can be.">
+    <FileUploadDemo id="file-upload-do" label="Resume" title="Drop a file here or browse" hint="PDF or DOCX, up to 5 MB" remove="Remove" />
+  </Do>
+  <Dont caption="Leave out the limits, so uploads fail with no warning.">
+    <FileUploadDemo id="file-upload-dont" label="Resume, no limits" title="Upload" remove="Remove" />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The area is a real file input with a visible label, reachable with Tab and opened with Enter or Space.
+- Each remove button has a name that includes the file, such as "Remove report.pdf".
+- Upload progress uses Progress, so it is announced; errors are shown in text.
+
+## Code
+
+```tsx
+import { FileUpload, FileUploadItem } from "@/components/ui/file-upload";
+
+<FileUpload id="files" multiple title="Drop files here or browse" onFiles={(files) => upload(files)}>
+  <FileUploadItem name="report.pdf" detail="1.2 MB" removeLabel="Remove report.pdf" onRemove={remove} />
+</FileUpload>
+```
+
+| Prop (FileUpload)     | Type                       | Default |
+| --------------------- | -------------------------- | ------- |
+| title                 | `ReactNode`                | required |
+| hint                  | `ReactNode`                | —       |
+| onFiles               | `(files: File[]) => void`  | —       |
+| multiple / accept     | `boolean` / `string`       | —       |
+| disabled              | `boolean`                  | `false` |
+| progress (item)       | `number`                   | —       |
+| removeLabel (item)    | `string`                   | —       |

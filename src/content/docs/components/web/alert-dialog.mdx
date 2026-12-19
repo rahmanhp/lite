@@ -1,0 +1,106 @@
+<Preview label="A button that opens a Delete project confirmation.">
+  <AlertDialog>
+    <AlertDialogTrigger asChild><Button variant="danger">Delete project</Button></AlertDialogTrigger>
+    <AlertDialogContent>
+      <AlertDialogTitle>Delete “Website redesign”?</AlertDialogTitle>
+      <AlertDialogDescription>The project and its 24 pages will be deleted for everyone. This can’t be undone.</AlertDialogDescription>
+      <AlertDialogFooter>
+        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogAction tone="destructive">Delete project</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A default confirmation and a destructive confirmation.">
+  <AlertDialog>
+    <AlertDialogTrigger asChild><Button variant="secondary">Leave page</Button></AlertDialogTrigger>
+    <AlertDialogContent>
+      <AlertDialogTitle>Leave without saving?</AlertDialogTitle>
+      <AlertDialogDescription>Your changes to this page will be lost.</AlertDialogDescription>
+      <AlertDialogFooter>
+        <AlertDialogCancel>Stay</AlertDialogCancel>
+        <AlertDialogAction>Leave page</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialogTrigger asChild><Button variant="danger">Remove member</Button></AlertDialogTrigger>
+    <AlertDialogContent>
+      <AlertDialogTitle>Remove Ayu from the team?</AlertDialogTitle>
+      <AlertDialogDescription>Ayu will lose access to all team projects.</AlertDialogDescription>
+      <AlertDialogFooter>
+        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogAction tone="destructive">Remove member</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+</Preview>
+
+| Tone        | Use for                                         |
+| ----------- | ----------------------------------------------- |
+| Default     | Confirming a choice that is not destructive.    |
+| Destructive | Deleting, removing or anything that can't be undone. |
+
+## Layout
+
+- Ask only when the action is hard to undo. For anything that can be undone, act right away and offer Undo in a Toast.
+- Cancel comes first, the action last.
+
+## Content
+
+<DoDont>
+  <Do caption="Ask a clear question and repeat the action on the button.">
+    <div className="flex w-full flex-col gap-2 rounded-lg border border-line bg-bg p-4 shadow-md">
+      <p className="text-small font-semibold">Delete 3 files?</p>
+      <div className="flex justify-end gap-2">
+        <Button size="sm" variant="secondary">Cancel</Button>
+        <Button size="sm" variant="danger">Delete files</Button>
+      </div>
+    </div>
+  </Do>
+  <Dont caption="Write Are you sure? with Yes and No.">
+    <div className="flex w-full flex-col gap-2 rounded-lg border border-line bg-bg p-4 shadow-md">
+      <p className="text-small font-semibold">Are you sure?</p>
+      <div className="flex justify-end gap-2">
+        <Button size="sm" variant="secondary">No</Button>
+        <Button size="sm">Yes</Button>
+      </div>
+    </div>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- It has `role="alertdialog"`; the title and description are read when it opens.
+- Focus starts on Cancel, the safe choice, so Enter never deletes by accident.
+- Clicking outside does not close it; people must choose. Escape cancels.
+
+## Code
+
+```tsx
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="danger">Delete project</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogTitle>Delete project?</AlertDialogTitle>
+    <AlertDialogDescription>This can’t be undone.</AlertDialogDescription>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction tone="destructive" onClick={remove}>Delete project</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+| Prop                 | Type                                  | Default     |
+| -------------------- | ------------------------------------- | ----------- |
+| open / onOpenChange  | `boolean` / `(open: boolean) => void` | —           |
+| tone (action)        | `"default" \| "destructive"`          | `"default"` |

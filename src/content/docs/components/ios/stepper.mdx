@@ -1,0 +1,54 @@
+<NativePreview of="ios/stepper" label="A drawing of the stepper from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Stepper` |
+| UIKit | `UIStepper` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| With value | The number is shown in the label (default). |
+| Bare | The value is shown elsewhere on the screen. |
+
+## Usage
+
+- Use it for small changes, about up to 10 steps; for larger ranges use a text field or a slider.
+- Show the current value next to the stepper.
+- Set a minimum and maximum so the buttons dim at the ends.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the value with its label."><Sample kind="text">{"Guests: 2"}</Sample></Do>
+  <Dont caption="Leave people to guess what the number is."><Sample kind="text">{"+ / −"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label and value, and people swipe up or down to change it.
+- Give the stepper a label even when the value is shown elsewhere.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.muted` |
+| Symbols | `LiteTokens.Color.fg` |
+| Corner | `LiteTokens.Platform.radiusControl` |
+
+## Code
+
+```swift
+Stepper("Guests: \(guests)", value: $guests, in: 1...10)
+```

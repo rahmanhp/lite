@@ -1,0 +1,56 @@
+<NativePreview of="macos/date-picker" label="A drawing of the date picker from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `DatePicker` with `.datePickerStyle(.field)` or `.graphical` |
+| AppKit | `NSDatePicker` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Field | Dates in forms, with a stepper (default). |
+| Graphical | A calendar and a clock, for planning. |
+
+## Usage
+
+- Use the field style in forms and the graphical style in a popover.
+- Limit the range so impossible dates can't be picked.
+- Let the system format the date for the person's locale.
+
+## Content
+
+<DoDont>
+  <Do caption="Let the system format dates."><Sample kind="text">{"Due: 8 Dec 2026"}</Sample></Do>
+  <Dont caption="Pick a format that some people misread."><Sample kind="text">{"Due: 12/08/26"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads each part of the date; people change it with the arrow keys.
+- The graphical calendar can be used with the keyboard.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Selected day | `LiteTokens.Color.primary` |
+| Selected text | `LiteTokens.Color.primaryFg` |
+| Field | `LiteTokens.Color.bg` |
+| Corner | `LiteTokens.Platform.radiusControl` |
+
+## Code
+
+```swift
+DatePicker("Due", selection: $due, displayedComponents: .date)
+  .datePickerStyle(.field)
+```

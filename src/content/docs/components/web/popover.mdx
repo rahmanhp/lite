@@ -1,0 +1,79 @@
+<Preview label="A Dimensions button that opens a popover with width and height fields.">
+  <Popover>
+    <PopoverTrigger asChild><Button variant="secondary" size="sm">Dimensions</Button></PopoverTrigger>
+    <PopoverContent>
+      <p className="text-small font-semibold">Dimensions</p>
+      <div className="flex items-center gap-3">
+        <Label htmlFor="popover-width" className="w-14 shrink-0 font-regular text-fg-muted">Width</Label>
+        <Input id="popover-width" size="sm" defaultValue="100%" />
+      </div>
+      <div className="flex items-center gap-3">
+        <Label htmlFor="popover-height" className="w-14 shrink-0 font-regular text-fg-muted">Height</Label>
+        <Input id="popover-height" size="sm" defaultValue="25px" />
+      </div>
+    </PopoverContent>
+  </Popover>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A popover with a short explanation and a link.">
+  <Popover>
+    <PopoverTrigger asChild><Button variant="ghost" size="sm">What is a seat?</Button></PopoverTrigger>
+    <PopoverContent>
+      <p className="text-small">A seat is one person who can sign in. You can add or remove seats at any time.</p>
+      <Link href="#variants" className="text-small">See pricing</Link>
+    </PopoverContent>
+  </Popover>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Keep a popover small: a few controls or a short note.">
+    <div className="flex w-full flex-col gap-2 rounded-md border border-line bg-bg p-3 shadow-md">
+      <p className="text-caption font-semibold">Share link</p>
+      <Input size="sm" aria-label="Link" defaultValue="lite.app/p/42" />
+    </div>
+  </Do>
+  <Dont caption="Put a long form in a popover. Use a Dialog or a Sheet.">
+    <div className="flex w-full flex-col gap-2 rounded-md border border-line bg-bg p-3 shadow-md">
+      <Input size="sm" aria-label="Name" placeholder="Name" />
+      <Input size="sm" aria-label="Email" placeholder="Email" />
+      <Input size="sm" aria-label="Company" placeholder="Company" />
+      <Input size="sm" aria-label="Role" placeholder="Role" />
+    </div>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Give it a short heading when it holds controls.
+- Changes in a popover usually apply right away; if not, add a small Apply button.
+
+## Accessibility
+
+- The trigger has `aria-expanded` and opens with Enter or Space; focus moves into the popover.
+- Escape or a click outside closes it, and focus returns to the trigger.
+- For text that only names a control, use a Tooltip instead.
+
+## Code
+
+```tsx
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="secondary">Dimensions</Button>
+  </PopoverTrigger>
+  <PopoverContent>…</PopoverContent>
+</Popover>
+```
+
+| Prop                  | Type                                       | Default    |
+| --------------------- | ------------------------------------------ | ---------- |
+| open / onOpenChange   | `boolean` / `(open: boolean) => void`      | —          |
+| side (content)        | `"top" \| "right" \| "bottom" \| "left"`   | `"bottom"` |
+| align (content)       | `"start" \| "center" \| "end"`             | `"start"`  |

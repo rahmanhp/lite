@@ -1,0 +1,56 @@
+<NativePreview of="macos/disclosure-group" label="A drawing of the disclosure group from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `DisclosureGroup`, `OutlineGroup` |
+| AppKit | `NSOutlineView`, disclosure triangle `NSButton` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Group | Hides advanced settings (default). |
+| Outline | Nested rows, such as folders. |
+
+## Usage
+
+- Hide advanced options that most people don't need.
+- Keep the label clear about what is inside.
+- Remember whether a group was open.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what is hidden."><Sample kind="text">{"▸ Advanced options"}</Sample></Do>
+  <Dont caption="Use a vague label."><Sample kind="text">{"▸ More"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label and "collapsed" or "expanded".
+- People open it with the arrow keys or Space.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Chevron | `LiteTokens.Color.fgMuted` |
+| Label | `LiteTokens.Color.fg` |
+| Indent | `LiteTokens.Space.s4` |
+
+## Code
+
+```swift
+DisclosureGroup("Advanced options", isExpanded: $showAdvanced) {
+  Toggle("Use hardware acceleration", isOn: $hardware)
+}
+```

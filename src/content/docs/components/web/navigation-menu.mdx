@@ -1,0 +1,72 @@
+<Preview label="A site navigation with a Product menu that opens a panel, and Docs and Pricing links.">
+  <NavigationMenu aria-label="Navigation menu example">
+    <NavigationMenuList>
+      <NavigationMenuItem>
+        <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+        <NavigationMenuContent>
+          <ul className="flex flex-col gap-1">
+            <li><NavigationMenuCard href="#navigation-menu" title="Components" description="Accessible React components." /></li>
+            <li><NavigationMenuCard href="#navigation-menu" title="Blocks" description="Ready-made screens to copy." /></li>
+            <li><NavigationMenuCard href="#navigation-menu" title="Tools" description="Palettes, contrast and type scales." /></li>
+          </ul>
+        </NavigationMenuContent>
+      </NavigationMenuItem>
+      <NavigationMenuItem><NavigationMenuLink href="#navigation-menu" active>Docs</NavigationMenuLink></NavigationMenuItem>
+      <NavigationMenuItem><NavigationMenuLink href="#navigation-menu">Pricing</NavigationMenuLink></NavigationMenuItem>
+    </NavigationMenuList>
+  </NavigationMenu>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A navigation menu with plain links only.">
+  <NavigationMenu aria-label="Links only example">
+    <NavigationMenuList>
+      <NavigationMenuItem><NavigationMenuLink href="#variants" active>Home</NavigationMenuLink></NavigationMenuItem>
+      <NavigationMenuItem><NavigationMenuLink href="#variants">Blog</NavigationMenuLink></NavigationMenuItem>
+      <NavigationMenuItem><NavigationMenuLink href="#variants">About</NavigationMenuLink></NavigationMenuItem>
+    </NavigationMenuList>
+  </NavigationMenu>
+</Preview>
+
+## Layout
+
+- Use it in the site header on wide screens; on phones, move the same links into a menu drawer.
+- Keep to five to seven top items, and open panels only for real groups of pages.
+
+## Content
+
+- Name top items with one word where you can: Product, Docs, Pricing.
+- In panels, give each link a title and a one-line description.
+
+## Accessibility
+
+- It is a `nav` with an `aria-label`; the current page link has `aria-current="page"`.
+- Triggers open their panel on click, Enter or Space; Escape closes it and returns focus.
+- Tab moves through the top items and into an open panel.
+
+## Code
+
+```tsx
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
+
+<NavigationMenu aria-label="Main">
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+      <NavigationMenuContent>…</NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/docs" active>Docs</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+| Prop                        | Type      | Default |
+| --------------------------- | --------- | ------- |
+| active (link)               | `boolean` | `false` |
+| title, description (card)   | `string`  | —       |
+| href (link, card)           | `string`  | —       |

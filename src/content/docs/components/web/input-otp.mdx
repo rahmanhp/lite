@@ -1,0 +1,95 @@
+<Preview label="A six digit verification code with three digits typed.">
+  <InputOTP maxLength={6} defaultValue="482" aria-label="Verification code">
+    <InputOTPGroup>
+      <InputOTPSlot index={0} />
+      <InputOTPSlot index={1} />
+      <InputOTPSlot index={2} />
+    </InputOTPGroup>
+    <InputOTPSeparator />
+    <InputOTPGroup>
+      <InputOTPSlot index={3} />
+      <InputOTPSlot index={4} />
+      <InputOTPSlot index={5} />
+    </InputOTPGroup>
+  </InputOTP>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A four digit code in one group.">
+  <InputOTP maxLength={4} aria-label="PIN">
+    <InputOTPGroup>
+      <InputOTPSlot index={0} />
+      <InputOTPSlot index={1} />
+      <InputOTPSlot index={2} />
+      <InputOTPSlot index={3} />
+    </InputOTPGroup>
+  </InputOTP>
+</Preview>
+
+Split six digits into two groups of three; keep four digits in one group.
+
+## States
+
+<Preview label="A filled code and a code with an error.">
+  <InputOTP maxLength={6} defaultValue="482913" aria-label="Filled code">
+    <InputOTPGroup>
+      <InputOTPSlot index={0} />
+      <InputOTPSlot index={1} />
+      <InputOTPSlot index={2} />
+      <InputOTPSlot index={3} />
+      <InputOTPSlot index={4} />
+      <InputOTPSlot index={5} />
+    </InputOTPGroup>
+  </InputOTP>
+  <InputOTP maxLength={6} defaultValue="48291" aria-label="Code with an error" aria-invalid>
+    <InputOTPGroup>
+      <InputOTPSlot index={0} />
+      <InputOTPSlot index={1} />
+      <InputOTPSlot index={2} />
+      <InputOTPSlot index={3} />
+      <InputOTPSlot index={4} />
+      <InputOTPSlot index={5} />
+    </InputOTPGroup>
+  </InputOTP>
+</Preview>
+
+## Layout
+
+- Put the code field alone on its screen, with a short line that says where the code was sent.
+- Add a "Send a new code" link under it, with a timer if you limit how often it can be sent.
+- Submit as soon as the last digit is typed, so people don't need a button.
+
+## Content
+
+- Say where the code went: "Enter the 6-digit code we sent to a•••@example.com."
+- On an error, say what to do next: "That code didn't work. Check it, or send a new one."
+
+## Accessibility
+
+- It is one real input under the boxes, so paste, autofill from SMS (`autocomplete="one-time-code"`) and screen readers work.
+- Give it a label with `aria-label` or a Label.
+- Errors set `aria-invalid` and are explained in text near the field.
+
+## Code
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+
+<InputOTP maxLength={6} aria-label="Verification code">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    {/* … slots 1 to 5 */}
+  </InputOTPGroup>
+</InputOTP>
+```
+
+| Prop       | Type                      | Default  |
+| ---------- | ------------------------- | -------- |
+| maxLength  | `number`                  | required |
+| value      | `string`                  | —        |
+| onChange   | `(value: string) => void` | —        |
+| onComplete | `(value: string) => void` | —        |
+| disabled   | `boolean`                 | `false`  |

@@ -1,0 +1,54 @@
+<NativePreview of="windows/title-bar" label="A drawing of the title bar from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `TitleBar`, `Window.ExtendsContentIntoTitleBar` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Standard | The app name and icon (default). |
+| With search | A search box in the middle, for apps with search. |
+
+## Usage
+
+- Extend content into the title bar for a modern look, and keep a drag area.
+- Show the app name, and the document name when there is one.
+- Keep the back button on the left when the app has one.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the app and the document."><Sample kind="text">{"Lite Notes — Meeting notes"}</Sample></Do>
+  <Dont caption="Fill it with controls."><Sample kind="text">{"A title bar with no drag area"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The caption buttons keep their names and keyboard access.
+- Controls in the title bar stay in the Tab order.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteSurfaceBrush}` |
+| Title | `{ThemeResource LiteFgBrush}` |
+| Inactive title | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+```csharp
+ExtendsContentIntoTitleBar = true;
+SetTitleBar(AppTitleBar);
+```

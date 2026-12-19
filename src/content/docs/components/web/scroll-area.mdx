@@ -1,0 +1,63 @@
+<Preview label="A scroll area with a list of releases.">
+  <ScrollArea className="h-50 w-60 rounded-md border border-line" aria-label="Releases">
+    <ul className="flex flex-col gap-3 p-4 text-small">
+      <li>Release 0.0.9</li>
+      <li>Release 0.0.8</li>
+      <li>Release 0.0.7</li>
+      <li>Release 0.0.6</li>
+      <li>Release 0.0.5</li>
+      <li>Release 0.0.4</li>
+      <li>Release 0.0.3</li>
+      <li>Release 0.0.2</li>
+      <li>Release 0.0.1</li>
+      <li>Release 0.0.0</li>
+    </ul>
+  </ScrollArea>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A scroll area that scrolls sideways.">
+  <ScrollArea className="w-80 max-w-full rounded-md border border-line" aria-label="Thumbnails">
+    <div className="flex w-max gap-3 p-5">
+      <div className="h-14 w-24 shrink-0 rounded-md bg-muted" />
+      <div className="h-14 w-24 shrink-0 rounded-md bg-muted" />
+      <div className="h-14 w-24 shrink-0 rounded-md bg-muted" />
+      <div className="h-14 w-24 shrink-0 rounded-md bg-muted" />
+      <div className="h-14 w-24 shrink-0 rounded-md bg-muted" />
+      <div className="h-14 w-24 shrink-0 rounded-md bg-muted" />
+    </div>
+  </ScrollArea>
+</Preview>
+
+## Layout
+
+- Give the area a fixed height or width so it knows when to scroll.
+- Avoid scroll areas inside scroll areas; prefer letting the page scroll.
+- Show part of the next item, so people can tell there is more.
+
+## Content
+
+- Keep what people must see first at the top, outside the scrolled part if needed.
+
+## Accessibility
+
+- The area can take focus and scrolls with the arrow keys; give it an `aria-label` that says what is inside.
+- It keeps native scrolling, so touch, wheel and screen readers all work.
+
+## Code
+
+```tsx
+import { ScrollArea } from "@/components/ui/scroll-area";
+
+<ScrollArea className="h-50 w-60" aria-label="Releases">
+  …
+</ScrollArea>
+```
+
+| Prop       | Type     | Default |
+| ---------- | -------- | ------- |
+| className  | `string` | —       |
+| aria-label | `string` | —       |

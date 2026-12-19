@@ -1,0 +1,57 @@
+<NativePreview of="ios/page-control" label="A drawing of the page control from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `TabView` with `.tabViewStyle(.page)` |
+| UIKit | `UIPageControl` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Dots | Up to about ten pages (default). |
+| With background | Over images, with `.indexViewStyle(.page(backgroundDisplayMode: .always))`. |
+
+## Usage
+
+- Use it for a few pages of the same kind that people swipe through.
+- Put it at the bottom, centered.
+- For more than ten pages, use another way to navigate.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the pages few and similar."><Sample kind="text">{"● ○ ○"}</Sample></Do>
+  <Dont caption="Use it for long lists."><Sample kind="text">{"● ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads "page 1 of 3"; people swipe up or down to change pages.
+- The current page also changes when people swipe the content.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Current dot | `LiteTokens.Color.fg` |
+| Other dots | `LiteTokens.Color.lineStrong` |
+
+## Code
+
+```swift
+TabView {
+  WelcomePage()
+  SyncPage()
+}
+.tabViewStyle(.page)
+```

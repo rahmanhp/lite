@@ -1,0 +1,61 @@
+<NativePreview of="macos/alert" label="A drawing of the alert from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `.alert(_:isPresented:actions:message:)` |
+| AppKit | `NSAlert` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Two buttons | A choice, with Cancel and the action (default). |
+| Destructive | A delete action, with `role: .destructive`. |
+| Suppression | A checkbox such as Don't ask again. |
+
+## Usage
+
+- Use alerts rarely, for things people must decide now.
+- Name the action on its button and keep Cancel.
+- Show the app icon; the system adds it.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what the action affects."><Sample kind="title">{"Delete “Report.pdf”?"}</Sample></Do>
+  <Dont caption="Write a vague title."><Sample kind="title">{"Warning!"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the title and message when the alert opens.
+- Return chooses the default button and Escape chooses Cancel.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.materialOverlay` |
+| Default button | `LiteTokens.Color.primary` |
+| Destructive | `LiteTokens.Color.danger` |
+| Corner | `LiteTokens.Platform.radiusSheet` |
+
+## Code
+
+```swift
+.alert("Delete “Report.pdf”?", isPresented: $confirm) {
+  Button("Delete", role: .destructive) { delete() }
+  Button("Cancel", role: .cancel) {}
+} message: {
+  Text("You can’t undo this action.")
+}
+```

@@ -1,0 +1,66 @@
+<Preview label="A skeleton of a profile row: a circle and two lines.">
+  <div className="flex w-full max-w-70 items-center gap-3">
+    <Skeleton className="size-10 rounded-full" />
+    <div className="flex flex-1 flex-col gap-2">
+      <Skeleton className="h-3 w-40" />
+      <Skeleton className="h-3 w-25" />
+    </div>
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Skeletons for a paragraph and for a card.">
+  <div className="flex w-full max-w-60 flex-col gap-2">
+    <Skeleton className="h-3 w-full" />
+    <Skeleton className="h-3 w-[86%]" />
+    <Skeleton className="h-3 w-[64%]" />
+  </div>
+  <div className="flex w-full max-w-60 flex-col gap-3">
+    <Skeleton className="h-28 w-full rounded-lg" />
+    <Skeleton className="h-3.5 w-40" />
+    <Skeleton className="h-3 w-28" />
+  </div>
+</Preview>
+
+Build the skeleton from the same shapes as the content, with the same sizes, so nothing moves when it loads.
+
+## Layout
+
+<DoDont>
+  <Do caption="Match the layout of the content that will replace it.">
+    <div className="flex w-full items-center gap-3">
+      <Skeleton className="size-8 rounded-full" />
+      <Skeleton className="h-3 w-32" />
+    </div>
+  </Do>
+  <Dont caption="Show one big block for a whole page of different content.">
+    <Skeleton className="h-28 w-full rounded-lg" />
+  </Dont>
+</DoDont>
+
+## Content
+
+- Use skeletons for content that takes longer than about a second; under that, show nothing.
+- Keep the real headings and buttons visible when you already know them; skeleton only what loads.
+
+## Accessibility
+
+- Skeletons are decorative and hidden from screen readers.
+- Mark the loading area with `aria-busy="true"` and announce when the content is ready, if it matters.
+- The pulse stops when people ask for reduced motion.
+
+## Code
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton";
+
+<Skeleton className="size-10 rounded-full" />
+<Skeleton className="h-3 w-40" />
+```
+
+| Prop      | Type     | Default |
+| --------- | -------- | ------- |
+| className | `string` | —       |

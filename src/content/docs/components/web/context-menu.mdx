@@ -1,0 +1,64 @@
+<Preview label="An area that opens a context menu with a right-click or a long press.">
+  <ContextMenu>
+    <ContextMenuTrigger className="flex h-36 w-full max-w-90 items-center justify-center rounded-lg border border-dashed border-line-strong text-small text-fg-muted">Right-click here</ContextMenuTrigger>
+    <ContextMenuContent>
+      <ContextMenuItem>Back<ContextMenuShortcut>⌘[</ContextMenuShortcut></ContextMenuItem>
+      <ContextMenuItem>Reload<ContextMenuShortcut>⌘R</ContextMenuShortcut></ContextMenuItem>
+      <ContextMenuItem>Copy link</ContextMenuItem>
+      <ContextMenuSeparator />
+      <ContextMenuItem tone="danger">Delete</ContextMenuItem>
+    </ContextMenuContent>
+  </ContextMenu>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A file row with a context menu that has a label and groups.">
+  <ContextMenu>
+    <ContextMenuTrigger className="flex w-full max-w-80 items-center gap-2 rounded-md border border-line px-3 py-2 text-small text-fg"><FileIcon />report.pdf</ContextMenuTrigger>
+    <ContextMenuContent>
+      <ContextMenuLabel>report.pdf</ContextMenuLabel>
+      <ContextMenuItem><DownloadIcon />Download</ContextMenuItem>
+      <ContextMenuItem><EditIcon />Rename</ContextMenuItem>
+      <ContextMenuSeparator />
+      <ContextMenuItem tone="danger"><TrashIcon />Delete</ContextMenuItem>
+    </ContextMenuContent>
+  </ContextMenu>
+</Preview>
+
+## Layout
+
+- Use a context menu as a shortcut, never as the only way to an action: show the same actions in a visible menu or toolbar too.
+- Keep the items in the same order as in the visible menu.
+
+## Content
+
+- Start items with a verb, keep them short, and put Delete last.
+
+## Accessibility
+
+- It opens with a right-click, a long press, or Shift + F10 and the Menu key on a focused trigger.
+- The arrow keys move between items and Escape closes it.
+- Since keyboard and touch users may not find it, every action also lives somewhere visible.
+
+## Code
+
+```tsx
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu";
+
+<ContextMenu>
+  <ContextMenuTrigger>…</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem onSelect={rename}>Rename</ContextMenuItem>
+    <ContextMenuItem tone="danger" onSelect={remove}>Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+| Prop            | Type                    | Default     |
+| --------------- | ----------------------- | ----------- |
+| tone (item)     | `"default" \| "danger"` | `"default"` |
+| onSelect (item) | `(event) => void`       | —           |
+| disabled (item) | `boolean`               | `false`     |

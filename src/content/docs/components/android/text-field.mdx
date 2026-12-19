@@ -1,0 +1,61 @@
+<NativePreview of="android/text-field" label="A drawing of the text field from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| Compose | `OutlinedTextField`, `TextField` |
+| Views | `TextInputLayout` with `TextInputEditText` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Outlined | Most forms (default). |
+| Filled | Fields with more emphasis, such as in dialogs. |
+
+## Usage
+
+- Always show a label; it floats above the value.
+- Use supporting text for hints and errors.
+- Set the keyboard type, such as email or number.
+
+## Content
+
+<DoDont>
+  <Do caption="Use supporting text for help."><Sample kind="text">{"Email — We'll send the receipt here."}</Sample></Do>
+  <Dont caption="Rely on a placeholder as the label."><Sample kind="field">{"Enter email"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the label, the value and the supporting text.
+- Errors are announced with `isError` and `supportingText`.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteLightColors` or `LiteDarkColors`, picked with `isSystemInDarkTheme()`. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Outline | `colors.lineStrong` |
+| Focused outline | `colors.primary` |
+| Error | `colors.danger` |
+| Shape | `LitePlatform.RadiusControl` |
+
+## Code
+
+```kotlin
+OutlinedTextField(
+  value = email,
+  onValueChange = { email = it },
+  label = { Text("Email") },
+  supportingText = { Text("We’ll send the receipt here.") },
+  keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+)
+```

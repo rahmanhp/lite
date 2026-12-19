@@ -1,0 +1,57 @@
+<NativePreview of="windows/combo-box" label="A drawing of the combo box from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `ComboBox` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Read-only | Pick from the list (default). |
+| Editable | Type a value too, with `IsEditable="True"`. |
+
+## Usage
+
+- Use it for more than about five options.
+- Set a header and a sensible default.
+- Sort options in an order that helps, such as A to Z.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the label and the current value."><Sample kind="text">{"Language: English ▾"}</Sample></Do>
+  <Dont caption="Leave the value empty when a default exists."><Sample kind="text">{"Select… ▾"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the header, the selected item and "combo box".
+- Alt+Down opens it; arrow keys move between items.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Selected item | `{ThemeResource LiteMutedBrush}` |
+| Corner | `LitePlatformRadiusControl` |
+
+## Code
+
+```xml
+<ComboBox Header="Language" SelectedIndex="0" Width="240">
+  <x:String>English</x:String>
+  <x:String>Bahasa Indonesia</x:String>
+</ComboBox>
+```

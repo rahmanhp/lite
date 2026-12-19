@@ -1,5 +1,11 @@
 import {
+  ArrowRightStrokeIcon,
   CalendarStrokeIcon,
+  FileStrokeIcon,
+  GearStrokeIcon,
+  HomeStrokeIcon,
+  UploadStrokeIcon,
+  UsersStrokeIcon,
   CheckStrokeIcon,
   ChevronDownStrokeIcon,
   ChevronRightStrokeIcon,
@@ -65,7 +71,7 @@ export const WEB_PREVIEWS: Record<string, ReactNode> = {
       {c.checkbox}
     </span>
   ),
-  "web/radio": (
+  "web/radio-group": (
     <span className="flex items-center gap-2 text-small text-fg">
       <span className="size-4 rounded-full border border-line-strong bg-bg" />
       {c.monthly}
@@ -178,7 +184,7 @@ export const WEB_PREVIEWS: Record<string, ReactNode> = {
       ))}
     </span>
   ),
-  "web/menu": (
+  "web/dropdown-menu": (
     <Panel className="w-28 py-1">
       {c.menu.map((item, i) => (
         <Row
@@ -253,13 +259,223 @@ export const WEB_PREVIEWS: Record<string, ReactNode> = {
       ))}
     </span>
   ),
-  "web/avatar-group": (
+  "web/avatar": (
     <span className="flex -space-x-1.5">
       {[...c.avatars, c.more].map((initials) => (
         <span key={initials} className="flex size-7 items-center justify-center rounded-full border-2 border-bg bg-primary-subtle text-caption-sm font-medium text-link">
           {initials}
         </span>
       ))}
+    </span>
+  ),
+  "web/button-group": (
+    <span className="flex overflow-hidden rounded-md border border-line text-caption text-fg">
+      {c.buttonGroup.map((item, i) => (
+        <span key={item} className={cn("px-2.5 py-1", i > 0 && "border-l border-line", i === 1 && "bg-muted")}>
+          {item}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/link": (
+    <span className="flex items-center gap-1 text-small text-link underline decoration-link/40 underline-offset-4">
+      {c.link}
+      <ArrowRightStrokeIcon aria-hidden="true" className="size-3.5" />
+    </span>
+  ),
+  "web/combobox": (
+    <span className="flex w-full max-w-36 flex-col gap-1">
+      <FieldBox className="justify-between border-primary text-fg">
+        {c.combobox.value}
+        <ChevronDownStrokeIcon aria-hidden="true" className="size-2.5 text-fg-muted" />
+      </FieldBox>
+      <Panel className="py-1">
+        {c.combobox.options.map((option, i) => (
+          <Row key={option} label={option} className={cn("h-4", i === 0 && "bg-muted")} trail={i === 0 ? <CheckStrokeIcon aria-hidden="true" className="size-2.5" /> : undefined} />
+        ))}
+      </Panel>
+    </span>
+  ),
+  "web/input-otp": (
+    <span className="flex items-center gap-1">
+      {c.otp.map((digit, i) => (
+        <span key={i} className={cn("flex size-6 items-center justify-center rounded-sm border bg-bg text-caption text-fg", i === 3 ? "border-primary" : "border-line", i === 3 && "ml-1.5")}>
+          {digit}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/file-upload": (
+    <span className="flex w-full max-w-40 flex-col items-center gap-0.5 rounded-md border border-dashed border-line-strong bg-bg px-2 py-2.5 text-center">
+      <UploadStrokeIcon aria-hidden="true" className="size-3.5 text-fg-muted" />
+      <Tiny className="font-medium">{c.upload.title}</Tiny>
+      <Tiny className="text-fg-muted">{c.upload.hint}</Tiny>
+    </span>
+  ),
+  "web/label": (
+    <span className="flex items-center gap-0.5 text-small font-medium text-fg">
+      {c.label}
+      <span className="text-danger">*</span>
+    </span>
+  ),
+  "web/dialog": (
+    <Panel className="flex w-36 flex-col gap-0.5 p-2">
+      <Tiny className="font-medium">{c.dialog.title}</Tiny>
+      <Tiny className="text-fg-muted">{c.dialog.text}</Tiny>
+      <FieldBox className="mt-1 h-4" />
+      <span className="mt-1.5 flex justify-end gap-1">
+        <span className="rounded-sm border border-line px-1.5 py-0.5 text-caption-xs text-fg">{c.dialog.cancel}</span>
+        <span className="rounded-sm bg-primary px-1.5 py-0.5 text-caption-xs text-primary-fg">{c.dialog.action}</span>
+      </span>
+    </Panel>
+  ),
+  "web/alert-dialog": (
+    <Panel className="flex w-36 flex-col gap-0.5 p-2">
+      <Tiny className="font-medium">{c.alertDialog.title}</Tiny>
+      <Tiny className="text-fg-muted">{c.alertDialog.text}</Tiny>
+      <span className="mt-1.5 flex justify-end gap-1">
+        <span className="rounded-sm border border-line px-1.5 py-0.5 text-caption-xs text-fg">{c.alertDialog.cancel}</span>
+        <span className="rounded-sm bg-danger-solid px-1.5 py-0.5 text-caption-xs text-primary-fg">{c.alertDialog.action}</span>
+      </span>
+    </Panel>
+  ),
+  "web/sheet": (
+    <span className="flex h-20 w-40 justify-end overflow-hidden rounded-md border border-line bg-muted">
+      <span className="flex w-20 flex-col gap-1 border-l border-line bg-bg p-2 shadow-md">
+        <Tiny className="font-medium">{c.sheet.title}</Tiny>
+        {c.sheet.options.map((option, i) => (
+          <span key={option} className="flex items-center gap-1">
+            <span className={cn("size-2 shrink-0 rounded-sm", i === 0 ? "bg-primary" : "border border-line-strong")} />
+            <Tiny>{option}</Tiny>
+          </span>
+        ))}
+      </span>
+    </span>
+  ),
+  "web/popover": (
+    <span className="flex flex-col items-center gap-1">
+      <span className="rounded-sm border border-line bg-bg px-2 py-0.5 text-caption-xs text-fg">{c.popover.title}</span>
+      <Panel className="flex w-32 flex-col gap-1 p-2">
+        {c.popover.rows.map(([key, value]) => (
+          <span key={key} className="flex items-center gap-1">
+            <Tiny className="w-8 shrink-0 text-fg-muted">{key}</Tiny>
+            <FieldBox className="h-4 text-fg">{value}</FieldBox>
+          </span>
+        ))}
+      </Panel>
+    </span>
+  ),
+  "web/hover-card": (
+    <Panel className="flex w-36 flex-col gap-1 p-2">
+      <span className="flex items-center gap-1.5">
+        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-caption-xs font-medium text-link">{c.hoverCard.initials}</span>
+        <span className="min-w-0">
+          <Tiny className="font-medium">{c.hoverCard.name}</Tiny>
+          <Tiny className="text-fg-muted">{c.hoverCard.handle}</Tiny>
+        </span>
+      </span>
+      <Tiny>{c.hoverCard.text}</Tiny>
+    </Panel>
+  ),
+  "web/context-menu": (
+    <span className="relative flex h-20 w-40 items-start justify-start rounded-md border border-dashed border-line-strong p-2">
+      <Tiny className="text-fg-muted">{c.contextMenu.area}</Tiny>
+      <Panel className="absolute top-6 left-12 w-20 py-1">
+        {c.contextMenu.items.map((item, i) => (
+          <Row key={item} label={item} className={cn("h-4", i === 0 && "bg-muted")} />
+        ))}
+      </Panel>
+    </span>
+  ),
+  "web/navigation-menu": (
+    <span className="flex items-center gap-1 text-caption-xs text-fg">
+      {c.navigationMenu.map((item, i) => (
+        <span key={item} className={cn("flex items-center gap-0.5 rounded-sm px-1.5 py-1", i === 0 && "bg-muted")}>
+          {item}
+          {i === 0 && <ChevronDownStrokeIcon aria-hidden="true" className="size-2" />}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/sidebar": (
+    <span className="flex h-20 w-28 flex-col gap-0.5 rounded-md border border-line bg-surface p-1.5">
+      {c.sidebar.map((item, i) => {
+        const Icon = [HomeStrokeIcon, FolderStrokeIcon, UsersStrokeIcon, GearStrokeIcon][i];
+        return <Row key={item} icon={Icon} label={item} className={cn("h-4 rounded-sm", i === 1 && "bg-muted font-medium")} />;
+      })}
+    </span>
+  ),
+  "web/table": (
+    <span className="w-full max-w-40 text-caption-xs">
+      {[c.table.head, ...c.table.rows].map((row, r) => (
+        <span key={row[0]} className={cn("grid grid-cols-3 gap-1 border-b border-line py-0.5", r === 0 ? "text-fg-muted" : "text-fg")}>
+          {row.map((cell, i) => (
+            <span key={cell} className={cn("truncate", i === 2 && "text-right")}>
+              {cell}
+            </span>
+          ))}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/collapsible": (
+    <span className="flex w-full max-w-36 flex-col gap-1">
+      <span className="flex items-center justify-between">
+        <Tiny className="font-medium">{c.collapsible.title}</Tiny>
+        <ChevronDownStrokeIcon aria-hidden="true" className="size-2.5 rotate-180 text-fg-muted" />
+      </span>
+      {c.collapsible.rows.map((row) => (
+        <span key={row} className="flex items-center gap-1 rounded-sm border border-line px-1.5 py-0.5">
+          <FileStrokeIcon aria-hidden="true" className="size-2.5 text-fg-muted" />
+          <Tiny>{row}</Tiny>
+        </span>
+      ))}
+    </span>
+  ),
+  "web/kbd": (
+    <span className="flex items-center gap-1">
+      {c.kbd.map((key) => (
+        <span key={key} className="flex h-6 min-w-6 items-center justify-center rounded-sm border border-line bg-surface px-1.5 font-mono text-caption text-fg shadow-sm">
+          {key}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/separator": (
+    <span className="flex flex-col items-center gap-2">
+      <span className="h-px w-32 bg-line" />
+      <span className="flex h-4 items-center gap-2 text-caption-xs text-fg">
+        {c.separator.map((item, i) => (
+          <span key={item} className="flex h-full items-center gap-2">
+            {i > 0 && <span className="h-full w-px bg-line" />}
+            {item}
+          </span>
+        ))}
+      </span>
+    </span>
+  ),
+  "web/aspect-ratio": (
+    <span className="flex aspect-video w-32 items-center justify-center rounded-md bg-primary-subtle text-caption font-semibold text-link">{c.ratio}</span>
+  ),
+  "web/scroll-area": (
+    <span className="flex h-20 w-36 gap-1 rounded-md border border-line p-1.5">
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        {c.scroll.map((item) => (
+          <Tiny key={item}>{item}</Tiny>
+        ))}
+      </span>
+      <span className="flex w-1 flex-col rounded-full bg-muted">
+        <span className="h-1/2 rounded-full bg-line-strong" />
+      </span>
+    </span>
+  ),
+  "web/resizable": (
+    <span className="flex h-16 w-40 overflow-hidden rounded-md border border-line text-caption-xs text-fg-muted">
+      <span className="flex w-3/5 items-center justify-center">{c.resizable[0]}</span>
+      <span className="relative w-px bg-line">
+        <span className="absolute top-1/2 left-1/2 h-3 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line bg-bg" />
+      </span>
+      <span className="flex flex-1 items-center justify-center">{c.resizable[1]}</span>
     </span>
   ),
 };

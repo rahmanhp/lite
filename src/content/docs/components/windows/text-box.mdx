@@ -1,0 +1,57 @@
+<NativePreview of="windows/text-box" label="A drawing of the text box from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `TextBox`, `PasswordBox`, `RichEditBox` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Single line | Names and short answers (default). |
+| Multi-line | Notes, with `AcceptsReturn="True"`. |
+| Password | Secrets, with `PasswordBox`. |
+
+## Usage
+
+- Always set a `Header`; it is the field's label.
+- Use `PlaceholderText` for an example, not instructions.
+- Set `InputScope` so touch keyboards fit the answer.
+
+## Content
+
+<DoDont>
+  <Do caption="Give an example in the placeholder."><Sample kind="field">{"name@example.com"}</Sample></Do>
+  <Dont caption="Use the placeholder as the only label."><Sample kind="field">{"Please enter your email address"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the header as the field's name.
+- The clear button appears on focus and is reachable with the keyboard.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Focus underline | `{ThemeResource LitePrimaryBrush}` |
+| Corner | `LitePlatformRadiusControl` |
+
+## Code
+
+```xml
+<TextBox Header="Email"
+         PlaceholderText="name@example.com"
+         InputScope="EmailSmtpAddress" />
+```

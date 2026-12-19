@@ -1,0 +1,55 @@
+<NativePreview of="ios/toggle" label="A drawing of the toggle from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Toggle` |
+| UIKit | `UISwitch` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Switch | Settings in lists (default). |
+| Button | A toggle shown as a button with `.toggleStyle(.button)`, such as Favorite. |
+
+## Usage
+
+- Put the label first and the switch at the trailing edge of the row.
+- The change applies right away; don't add a Save button.
+- Use a checkmark row instead when people pick one option from a list.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the setting; the switch shows the state."><Sample kind="text">{"Notifications"}</Sample></Do>
+  <Dont caption="Write a question or On and Off."><Sample kind="text">{"Turn notifications off?"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label, the state ("on" or "off") and "switch button".
+- With On/Off Labels turned on in Settings, the switch shows I and O for people who don't rely on color.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| On track | `LiteTokens.Color.primary` |
+| Off track | `LiteTokens.Color.muted` |
+| Thumb | `LiteTokens.Color.bg` |
+
+## Code
+
+```swift
+Toggle("Notifications", isOn: $notifications)
+  .tint(LiteTokens.Color.primary)
+```

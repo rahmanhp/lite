@@ -80,7 +80,7 @@ export const en = {
       copy: "Copy code",
       copied: "Copied",
       /** Header of a fenced code block, by its language. */
-      languages: { bash: "Terminal", tsx: "TSX", ts: "TypeScript", css: "CSS", json: "JSON" },
+      languages: { bash: "Terminal", tsx: "TSX", ts: "TypeScript", css: "CSS", json: "JSON", swift: "Swift", kotlin: "Kotlin", xml: "XAML", csharp: "C#" },
     },
   },
   home: {

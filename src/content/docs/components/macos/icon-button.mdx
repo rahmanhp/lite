@@ -1,0 +1,58 @@
+<NativePreview of="macos/icon-button" label="A drawing of the icon button from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Button` with `Label`, `.labelStyle(.iconOnly)` and `.help` |
+| AppKit | `NSButton` with an image and `toolTip` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Toolbar | Inside a toolbar, borderless (default). |
+| Bordered | Next to fields, such as an add button under a list. |
+
+## Usage
+
+- Use SF Symbols that people know from other Mac apps.
+- Always add a tooltip with `.help`, which also names the button.
+- Keep icon buttons for actions people use often.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the add and remove pair under lists."><Sample kind="text">{"+ · − under a list"}</Sample></Do>
+  <Dont caption="Leave people to guess."><Sample kind="text">{"A symbol with no tooltip"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Build it from a `Label`, so VoiceOver reads the title.
+- The tooltip text from `.help` is also read as the help text.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Symbol | `LiteTokens.Color.fg` |
+| Symbol size | `LiteTokens.Platform.iconControl` |
+| Corner | `LiteTokens.Platform.radiusControl` |
+
+## Code
+
+```swift
+Button { add() } label: {
+  Label("Add", systemImage: "plus")
+}
+.labelStyle(.iconOnly)
+.help("Add item")
+```

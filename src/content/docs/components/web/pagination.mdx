@@ -1,0 +1,63 @@
+<Preview label="Pagination with Previous, pages 1 to 3, an ellipsis, page 10 and Next. Page 2 is current.">
+  <Pagination aria-label="Pagination example">
+    <PaginationContent>
+      <PaginationItem><PaginationPrevious href="#pagination">Previous</PaginationPrevious></PaginationItem>
+      <PaginationItem><PaginationLink href="#pagination">1</PaginationLink></PaginationItem>
+      <PaginationItem><PaginationLink href="#pagination" isActive>2</PaginationLink></PaginationItem>
+      <PaginationItem><PaginationLink href="#pagination">3</PaginationLink></PaginationItem>
+      <PaginationItem><PaginationEllipsis /></PaginationItem>
+      <PaginationItem><PaginationLink href="#pagination">10</PaginationLink></PaginationItem>
+      <PaginationItem><PaginationNext href="#pagination">Next</PaginationNext></PaginationItem>
+    </PaginationContent>
+  </Pagination>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Simple pagination with previous and next buttons and the page count.">
+  <Pagination aria-label="Simple pagination example" className="flex items-center gap-3">
+    <IconButton variant="secondary" size="sm" aria-label="Previous page"><ChevronLeftIcon /></IconButton>
+    <span className="text-small text-fg-muted">Page 2 of 10</span>
+    <IconButton variant="secondary" size="sm" aria-label="Next page"><ChevronRightIcon /></IconButton>
+  </Pagination>
+</Preview>
+
+Use the full version under long lists and tables, and the simple one in cards and on phones.
+
+## Layout
+
+- Put pagination under the list it controls, centered or aligned to the end.
+- Keep the first and last page visible, and show up to two pages around the current one.
+
+## Content
+
+- Use numbers for pages and "Previous" and "Next" for the arrows.
+- Show the total when it helps: "Page 2 of 10" or "21–40 of 200".
+
+## Accessibility
+
+- It is a `nav` with an `aria-label`, such as "Pagination".
+- The current page has `aria-current="page"`.
+- Previous and Next have text or an `aria-label`, so they make sense out of context.
+- After a page change, move focus to the top of the list or announce the new page.
+
+## Code
+
+```tsx
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
+
+<Pagination aria-label="Pagination">
+  <PaginationContent>
+    <PaginationItem><PaginationPrevious href="?page=1">Previous</PaginationPrevious></PaginationItem>
+    <PaginationItem><PaginationLink href="?page=2" isActive>2</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationNext href="?page=3">Next</PaginationNext></PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+| Prop              | Type      | Default |
+| ----------------- | --------- | ------- |
+| isActive (link)   | `boolean` | `false` |
+| href (link)       | `string`  | —       |

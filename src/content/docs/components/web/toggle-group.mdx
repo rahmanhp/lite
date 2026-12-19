@@ -1,0 +1,121 @@
+<Preview label="A view switcher with List, Board and Calendar, with List selected.">
+  <ToggleGroup type="single" defaultValue="list" aria-label="View">
+    <ToggleGroupItem value="list">List</ToggleGroupItem>
+    <ToggleGroupItem value="board">Board</ToggleGroupItem>
+    <ToggleGroupItem value="calendar">Calendar</ToggleGroupItem>
+  </ToggleGroup>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A single choice group for text alignment, and a multiple choice group for text style.">
+  <ToggleGroup type="single" defaultValue="left" aria-label="Text alignment">
+    <ToggleGroupItem value="left" aria-label="Align left"><AlignLeftIcon /></ToggleGroupItem>
+    <ToggleGroupItem value="center" aria-label="Align center"><AlignCenterIcon /></ToggleGroupItem>
+    <ToggleGroupItem value="right" aria-label="Align right"><AlignRightIcon /></ToggleGroupItem>
+  </ToggleGroup>
+  <ToggleGroup type="multiple" defaultValue={["bold"]} aria-label="Text style">
+    <ToggleGroupItem value="bold" aria-label="Bold"><BoldIcon /></ToggleGroupItem>
+    <ToggleGroupItem value="italic" aria-label="Italic"><ItalicIcon /></ToggleGroupItem>
+  </ToggleGroup>
+</Preview>
+
+| Type     | Use for                                              |
+| -------- | ---------------------------------------------------- |
+| single   | One option at a time, such as a view or an alignment. |
+| multiple | Options that combine, such as Bold and Italic.        |
+
+## Sizes
+
+<Preview label="Small, medium and large toggle groups.">
+  <ToggleGroup type="single" size="sm" defaultValue="day" aria-label="Range, small">
+    <ToggleGroupItem value="day">Day</ToggleGroupItem>
+    <ToggleGroupItem value="week">Week</ToggleGroupItem>
+  </ToggleGroup>
+  <ToggleGroup type="single" size="md" defaultValue="day" aria-label="Range, medium">
+    <ToggleGroupItem value="day">Day</ToggleGroupItem>
+    <ToggleGroupItem value="week">Week</ToggleGroupItem>
+  </ToggleGroup>
+  <ToggleGroup type="single" size="lg" defaultValue="day" aria-label="Range, large">
+    <ToggleGroupItem value="day">Day</ToggleGroupItem>
+    <ToggleGroupItem value="week">Week</ToggleGroupItem>
+  </ToggleGroup>
+</Preview>
+
+## States
+
+<Preview label="A toggle group with one disabled option.">
+  <ToggleGroup type="single" defaultValue="list" aria-label="View with a disabled option">
+    <ToggleGroupItem value="list">List</ToggleGroupItem>
+    <ToggleGroupItem value="board">Board</ToggleGroupItem>
+    <ToggleGroupItem value="calendar" disabled>Calendar</ToggleGroupItem>
+  </ToggleGroup>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Keep two to five short options in one group.">
+    <ToggleGroup type="single" defaultValue="list" aria-label="View, short">
+      <ToggleGroupItem value="list">List</ToggleGroupItem>
+      <ToggleGroupItem value="board">Board</ToggleGroupItem>
+    </ToggleGroup>
+  </Do>
+  <Dont caption="Put long lists in a toggle group. Use a Select.">
+    <ToggleGroup type="single" defaultValue="jan" aria-label="Month">
+      <ToggleGroupItem value="jan">Jan</ToggleGroupItem>
+      <ToggleGroupItem value="feb">Feb</ToggleGroupItem>
+      <ToggleGroupItem value="mar">Mar</ToggleGroupItem>
+      <ToggleGroupItem value="apr">Apr</ToggleGroupItem>
+      <ToggleGroupItem value="may">May</ToggleGroupItem>
+      <ToggleGroupItem value="jun">Jun</ToggleGroupItem>
+    </ToggleGroup>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Use labels of the same kind and length.">
+    <ToggleGroup type="single" defaultValue="day" aria-label="Range, same kind">
+      <ToggleGroupItem value="day">Day</ToggleGroupItem>
+      <ToggleGroupItem value="week">Week</ToggleGroupItem>
+      <ToggleGroupItem value="month">Month</ToggleGroupItem>
+    </ToggleGroup>
+  </Do>
+  <Dont caption="Mix icons and text in one group.">
+    <ToggleGroup type="single" defaultValue="day" aria-label="Range, mixed">
+      <ToggleGroupItem value="day">Day</ToggleGroupItem>
+      <ToggleGroupItem value="week" aria-label="Week"><CalendarIcon /></ToggleGroupItem>
+    </ToggleGroup>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Give the group an `aria-label` that names the choice, such as "View".
+- Tab moves into the group, and the arrow keys move between options.
+- Icon-only items need their own `aria-label`.
+- Single groups behave like radio buttons; multiple groups like a set of toggles.
+
+## Code
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+
+<ToggleGroup type="single" defaultValue="list" aria-label="View">
+  <ToggleGroupItem value="list">List</ToggleGroupItem>
+  <ToggleGroupItem value="board">Board</ToggleGroupItem>
+</ToggleGroup>
+```
+
+| Prop          | Type                                   | Default |
+| ------------- | -------------------------------------- | ------- |
+| type          | `"single" \| "multiple"`               | required |
+| value         | `string \| string[]`                   | —       |
+| defaultValue  | `string \| string[]`                   | —       |
+| onValueChange | `(value) => void`                      | —       |
+| size          | `"sm" \| "md" \| "lg"`                 | `"md"`  |
+| disabled      | `boolean`                              | `false` |

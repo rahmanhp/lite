@@ -1,0 +1,316 @@
+/**
+ * Every Lite web component, for the live examples on the Components / Web pages. Kept as explicit named imports (not
+ * a namespace spread), so client components stay client references. Parts that need functions as props (Data Table,
+ * File Upload, Calendar) get a small demo in `live.tsx` instead.
+ */
+import {
+  ArchiveStrokeIcon,
+  ArrowRightStrokeIcon,
+  BellStrokeIcon,
+  CalendarStrokeIcon,
+  CancelStrokeIcon,
+  ChevronLeftStrokeIcon,
+  ChevronRightStrokeIcon,
+  CopyStrokeIcon,
+  DotsThreeHorizontalStrokeIcon,
+  DownloadStrokeIcon,
+  EditStrokeIcon,
+  FileStrokeIcon,
+  FilterStrokeIcon,
+  FolderStrokeIcon,
+  GearStrokeIcon,
+  GridFourStrokeIcon,
+  HeartSolidIcon,
+  HeartStrokeIcon,
+  HomeStrokeIcon,
+  LinkStrokeIcon,
+  ListStrokeIcon,
+  MagnifyingStrokeIcon,
+  PersonStrokeIcon,
+  PlusStrokeIcon,
+  ShareStrokeIcon,
+  StarStrokeIcon,
+  TextAlignCenterStrokeIcon,
+  TextAlignLeftStrokeIcon,
+  TextAlignRightStrokeIcon,
+  TextBoldStrokeIcon,
+  TextItalicStrokeIcon,
+  TrashStrokeIcon,
+  UsersStrokeIcon,
+} from "@liteds/icons-react";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
+import { Alert, AlertTitle, AlertDescription, AlertActions } from "@/components/ui/alert";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "@/components/ui/breadcrumb";
+import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Chart } from "@/components/ui/chart";
+import { Checkbox } from "@/components/ui/checkbox";
+import { CopyButton, CodeBlock } from "@/components/ui/code-block";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
+import { Combobox } from "@/components/ui/combobox";
+import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, CommandShortcut } from "@/components/ui/command";
+import { ContextMenu, ContextMenuTrigger, ContextMenuGroup, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut } from "@/components/ui/context-menu";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Dialog, DialogTrigger, DialogClose, DialogPortal, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuGroup, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut } from "@/components/ui/dropdown-menu";
+import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription } from "@/components/ui/empty-state";
+import { Field, FieldLabel, FieldControl, FieldMessage } from "@/components/ui/field";
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card";
+import { IconButton } from "@/components/ui/icon-button";
+import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@/components/ui/input-otp";
+import { Input } from "@/components/ui/input";
+import { Kbd } from "@/components/ui/kbd";
+import { Label } from "@/components/ui/label";
+import { Link } from "@/components/ui/link";
+import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuCard } from "@/components/ui/navigation-menu";
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@/components/ui/pagination";
+import { Popover, PopoverTrigger, PopoverAnchor, PopoverClose, PopoverContent } from "@/components/ui/popover";
+import { Progress } from "@/components/ui/progress";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { Select, SelectGroup, SelectValue, SelectTrigger, SelectContent, SelectItem, SelectLabel, SelectSeparator } from "@/components/ui/select";
+import { Separator, SeparatorLabel } from "@/components/ui/separator";
+import { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from "@/components/ui/sheet";
+import { Sidebar, SidebarItem, SidebarLabel } from "@/components/ui/sidebar";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Slider } from "@/components/ui/slider";
+import { Spinner } from "@/components/ui/spinner";
+import { Stepper, Step } from "@/components/ui/stepper";
+import { Switch } from "@/components/ui/switch";
+import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from "@/components/ui/table";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
+import { ToastProvider, ToastViewport, Toast, ToastBody, ToastTitle, ToastDescription, ToastAction, ToastClose } from "@/components/ui/toast";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Toggle } from "@/components/ui/toggle";
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+
+export const UI_COMPONENTS = {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogAction,
+  AlertDialogCancel,
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  AlertActions,
+  AspectRatio,
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  Badge,
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+  ButtonGroup,
+  ButtonGroupItem,
+  Button,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+  Chart,
+  Checkbox,
+  CopyButton,
+  CodeBlock,
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+  Combobox,
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+  CommandSeparator,
+  CommandShortcut,
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuGroup,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  DatePicker,
+  Dialog,
+  DialogTrigger,
+  DialogClose,
+  DialogPortal,
+  DialogOverlay,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuGroup,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  EmptyState,
+  EmptyStateIcon,
+  EmptyStateTitle,
+  EmptyStateDescription,
+  Field,
+  FieldLabel,
+  FieldControl,
+  FieldMessage,
+  HoverCard,
+  HoverCardTrigger,
+  HoverCardContent,
+  IconButton,
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+  InputOTPSeparator,
+  Input,
+  Kbd,
+  Label,
+  Link,
+  NavigationMenu,
+  NavigationMenuList,
+  NavigationMenuItem,
+  NavigationMenuTrigger,
+  NavigationMenuContent,
+  NavigationMenuLink,
+  NavigationMenuCard,
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationEllipsis,
+  Popover,
+  PopoverTrigger,
+  PopoverAnchor,
+  PopoverClose,
+  PopoverContent,
+  Progress,
+  RadioGroup,
+  RadioGroupItem,
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
+  ScrollArea,
+  ScrollBar,
+  Select,
+  SelectGroup,
+  SelectValue,
+  SelectTrigger,
+  SelectContent,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  Separator,
+  SeparatorLabel,
+  Sheet,
+  SheetTrigger,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetFooter,
+  Sidebar,
+  SidebarItem,
+  SidebarLabel,
+  Skeleton,
+  Slider,
+  Spinner,
+  Stepper,
+  StepperStep: Step,
+  Switch,
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableCaption,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  Textarea,
+  ToastProvider,
+  ToastViewport,
+  Toast,
+  ToastBody,
+  ToastTitle,
+  ToastDescription,
+  ToastAction,
+  ToastClose,
+  ToggleGroup,
+  ToggleGroupItem,
+  Toggle,
+  TooltipProvider,
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+};
+
+/** Lite Icons used inside the live examples, named as in the MDX (`<PlusIcon />`). */
+export const DOC_ICONS = {
+  PlusIcon: PlusStrokeIcon,
+  StarIcon: StarStrokeIcon,
+  HeartIcon: HeartStrokeIcon,
+  HeartSolidIcon,
+  ArrowRightIcon: ArrowRightStrokeIcon,
+  SearchIcon: MagnifyingStrokeIcon,
+  BoldIcon: TextBoldStrokeIcon,
+  ItalicIcon: TextItalicStrokeIcon,
+  AlignLeftIcon: TextAlignLeftStrokeIcon,
+  AlignCenterIcon: TextAlignCenterStrokeIcon,
+  AlignRightIcon: TextAlignRightStrokeIcon,
+  MoreIcon: DotsThreeHorizontalStrokeIcon,
+  EditIcon: EditStrokeIcon,
+  CopyIcon: CopyStrokeIcon,
+  ShareIcon: ShareStrokeIcon,
+  TrashIcon: TrashStrokeIcon,
+  ArchiveIcon: ArchiveStrokeIcon,
+  LinkIcon: LinkStrokeIcon,
+  CloseIcon: CancelStrokeIcon,
+  FileIcon: FileStrokeIcon,
+  FolderIcon: FolderStrokeIcon,
+  HomeIcon: HomeStrokeIcon,
+  UsersIcon: UsersStrokeIcon,
+  SettingsIcon: GearStrokeIcon,
+  PersonIcon: PersonStrokeIcon,
+  DownloadIcon: DownloadStrokeIcon,
+  BellIcon: BellStrokeIcon,
+  FilterIcon: FilterStrokeIcon,
+  ListIcon: ListStrokeIcon,
+  GridIcon: GridFourStrokeIcon,
+  CalendarIcon: CalendarStrokeIcon,
+  ChevronLeftIcon: ChevronLeftStrokeIcon,
+  ChevronRightIcon: ChevronRightStrokeIcon,
+};

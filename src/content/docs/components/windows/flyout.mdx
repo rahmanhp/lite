@@ -1,0 +1,63 @@
+<NativePreview of="windows/flyout" label="A drawing of the flyout from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `Flyout`, attached with `Button.Flyout` or `FlyoutBase.AttachedFlyout` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Light dismiss | Closes when people click elsewhere (default). |
+| With actions | A small confirm, such as Empty trash? |
+
+## Usage
+
+- Use flyouts for a few controls or a quick confirm.
+- Place it next to the element that opened it.
+- Keep the content short.
+
+## Content
+
+<DoDont>
+  <Do caption="Ask a quick confirm."><Sample kind="text">{"Empty trash? · Empty"}</Sample></Do>
+  <Dont caption="Put long tasks in it; use a dialog or a page."><Sample kind="text">{"A full form in a flyout"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Focus moves into the flyout; Escape closes it and returns focus.
+- Narrator reads the flyout's content.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Corner | `LitePlatformRadiusCard` |
+| Padding | `LiteSpace4` |
+
+## Code
+
+```xml
+<Button Content="Empty trash">
+  <Button.Flyout>
+    <Flyout>
+      <StackPanel Spacing="{StaticResource LiteSpace3}">
+        <TextBlock Text="Empty trash?" />
+        <Button Content="Empty" Click="OnEmpty" />
+      </StackPanel>
+    </Flyout>
+  </Button.Flyout>
+</Button>
+```

@@ -1,0 +1,91 @@
+<Preview label="An email field with a label and placeholder.">
+  <div className="flex w-full max-w-70 flex-col gap-1.5">
+    <Label htmlFor="input-email">Email</Label>
+    <Input id="input-email" type="email" placeholder="you@example.com" />
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A plain input and a search input with a leading icon.">
+  <Input aria-label="Project name" placeholder="Project name" className="w-60" />
+  <Input type="search" aria-label="Search projects" placeholder="Search projects" leadingIcon={<SearchIcon />} className="w-60" />
+</Preview>
+
+Add a leading icon only when it helps people recognize the field, such as search.
+
+## Sizes
+
+<Preview label="Small, medium and large inputs.">
+  <Input size="sm" aria-label="Small input" placeholder="sm · 32px" className="w-48" />
+  <Input size="md" aria-label="Medium input" placeholder="md · 36px" className="w-48" />
+  <Input size="lg" aria-label="Large input" placeholder="lg · 44px" className="w-48" />
+</Preview>
+
+Use md by default, sm in tables and toolbars, and lg on touch screens and in sign-in forms.
+
+## States
+
+<Preview label="A default input, one with an error, and a disabled one.">
+  <Input aria-label="Default input" placeholder="Default" className="w-48" />
+  <Input aria-label="Input with an error" aria-invalid defaultValue="you@example" className="w-48" />
+  <Input aria-label="Disabled input" placeholder="Disabled" disabled className="w-48" />
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Match the width to the answer you expect.">
+    <div className="flex w-full max-w-60 flex-col gap-1.5">
+      <Label htmlFor="input-zip">Postal code</Label>
+      <Input id="input-zip" className="w-28" defaultValue="10110" />
+    </div>
+  </Do>
+  <Dont caption="Stretch a short field across the page.">
+    <div className="flex w-full flex-col gap-1.5">
+      <Label htmlFor="input-zip-wide">Postal code</Label>
+      <Input id="input-zip-wide" defaultValue="10110" />
+    </div>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Keep a visible label above the field, and use the placeholder for an example.">
+    <div className="flex w-full max-w-60 flex-col gap-1.5">
+      <Label htmlFor="input-name-do">Full name</Label>
+      <Input id="input-name-do" placeholder="Ayu Pratama" />
+    </div>
+  </Do>
+  <Dont caption="Use the placeholder as the label; it disappears as people type.">
+    <Input aria-label="Full name" placeholder="Full name" className="max-w-60" />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Every input has a label: a visible Label linked with `htmlFor`, or a Field that links them for you.
+- Errors set `aria-invalid` and point to the message with `aria-describedby`; Field does this.
+- Use the right `type` and `autocomplete`, such as `email`, so phones show the right keyboard and autofill works.
+- Placeholder text uses `color/fg-subtle`; never put needed information only there.
+
+## Code
+
+```tsx
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" autoComplete="email" />
+```
+
+| Prop        | Type                   | Default |
+| ----------- | ---------------------- | ------- |
+| size        | `"sm" \| "md" \| "lg"` | `"md"`  |
+| leadingIcon | `ReactNode`            | —       |
+| type        | `string`               | `"text"` |
+| disabled    | `boolean`              | `false` |
+| aria-invalid | `boolean`             | —       |

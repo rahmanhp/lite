@@ -1,0 +1,96 @@
+<Preview label="A table of three invoices with status and amount.">
+  <Table containerClassName="w-full max-w-140">
+    <TableCaption>Recent invoices</TableCaption>
+    <TableHeader>
+      <TableRow>
+        <TableHead>Invoice</TableHead>
+        <TableHead className="w-30">Status</TableHead>
+        <TableHead className="text-right">Amount</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <TableRow>
+        <TableCell className="font-semibold">INV-1024</TableCell>
+        <TableCell><Badge variant="success">Paid</Badge></TableCell>
+        <TableCell className="text-right">$250.00</TableCell>
+      </TableRow>
+      <TableRow>
+        <TableCell className="font-semibold">INV-1025</TableCell>
+        <TableCell><Badge variant="secondary">Pending</Badge></TableCell>
+        <TableCell className="text-right">$150.00</TableCell>
+      </TableRow>
+      <TableRow>
+        <TableCell className="font-semibold">INV-1026</TableCell>
+        <TableCell><Badge variant="danger">Overdue</Badge></TableCell>
+        <TableCell className="text-right">$350.00</TableCell>
+      </TableRow>
+    </TableBody>
+    <TableFooter>
+      <TableRow>
+        <TableCell colSpan={2}>Total</TableCell>
+        <TableCell className="text-right">$750.00</TableCell>
+      </TableRow>
+    </TableFooter>
+  </Table>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+A table shows data as it is. When people need to search, sort, select or page through rows, use a Data Table.
+
+## Layout
+
+- Align text to the start and numbers to the end, so digits line up.
+- On narrow screens the table scrolls sideways inside its container; the page itself never does.
+- Keep the first column the thing each row is about, such as the invoice number.
+
+## Content
+
+<DoDont>
+  <Do caption="Use short, clear column headings and consistent formats.">
+    <Table containerClassName="w-full">
+      <TableHeader><TableRow><TableHead>Date</TableHead><TableHead className="text-right">Amount</TableHead></TableRow></TableHeader>
+      <TableBody><TableRow><TableCell>Mar 12, 2026</TableCell><TableCell className="text-right">$250.00</TableCell></TableRow></TableBody>
+    </Table>
+  </Do>
+  <Dont caption="Mix formats in one column.">
+    <Table containerClassName="w-full">
+      <TableHeader><TableRow><TableHead>Date</TableHead><TableHead className="text-right">Amount</TableHead></TableRow></TableHeader>
+      <TableBody><TableRow><TableCell>12/03/26</TableCell><TableCell className="text-right">250 USD</TableCell></TableRow></TableBody>
+    </Table>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- It is a real `table` with `th` headings, so screen readers read each cell with its column.
+- A caption names the table; hide it visually only if a heading already does.
+- Don't use tables for layout.
+
+## Code
+
+```tsx
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+<Table>
+  <TableCaption>Recent invoices</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead className="text-right">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>INV-1024</TableCell>
+      <TableCell className="text-right">$250.00</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+| Prop                | Type     | Default |
+| ------------------- | -------- | ------- |
+| containerClassName  | `string` | —       |

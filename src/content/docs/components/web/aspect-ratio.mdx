@@ -1,0 +1,56 @@
+<Preview label="A 16:9 box that keeps its shape at any width.">
+  <div className="w-full max-w-80">
+    <AspectRatio ratio={16 / 9}>
+      <div className="flex size-full items-center justify-center rounded-md bg-primary-subtle text-caption font-semibold text-link">16:9</div>
+    </AspectRatio>
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Boxes at 16:9, 4:3 and 1:1.">
+  <div className="w-40">
+    <AspectRatio ratio={16 / 9}><div className="flex size-full items-center justify-center rounded-md bg-muted text-caption text-fg">16:9</div></AspectRatio>
+  </div>
+  <div className="w-40">
+    <AspectRatio ratio={4 / 3}><div className="flex size-full items-center justify-center rounded-md bg-muted text-caption text-fg">4:3</div></AspectRatio>
+  </div>
+  <div className="w-40">
+    <AspectRatio ratio={1}><div className="flex size-full items-center justify-center rounded-md bg-muted text-caption text-fg">1:1</div></AspectRatio>
+  </div>
+</Preview>
+
+| Ratio | Use for                           |
+| ----- | --------------------------------- |
+| 16:9  | Videos, hero images and covers.   |
+| 4:3   | Photos and screenshots.           |
+| 1:1   | Avatars, logos and product tiles. |
+
+## Layout
+
+- Wrap images and videos so space is saved before they load, and the page doesn't jump.
+- Let the parent set the width; the ratio sets the height.
+
+## Content
+
+- Crop images to the same ratio as their box, or use `object-cover`, so nothing stretches.
+
+## Accessibility
+
+- Aspect Ratio only sizes its child; the image inside still needs its `alt`.
+
+## Code
+
+```tsx
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+
+<AspectRatio ratio={16 / 9}>
+  <img src="/cover.jpg" alt="The team at work" className="size-full rounded-md object-cover" />
+</AspectRatio>
+```
+
+| Prop  | Type     | Default |
+| ----- | -------- | ------- |
+| ratio | `number` | `1`     |

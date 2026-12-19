@@ -1,0 +1,52 @@
+<NativePreview of="ios/activity-indicator" label="A drawing of the activity indicator from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `ProgressView()` |
+| UIKit | `UIActivityIndicatorView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Medium | Inline, next to text (default). |
+| Large | A whole screen or a large area. |
+
+## Usage
+
+- Show it only after a short wait, so quick loads don't flash.
+- Place it where the content will appear.
+- For known lengths, use a progress view.
+
+## Content
+
+<DoDont>
+  <Do caption="Pair it with short text when there is room."><Sample kind="text">{"Loading messages…"}</Sample></Do>
+  <Dont caption="Show many spinners at once."><Sample kind="text">{"⟳ ⟳ ⟳"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads "in progress"; give it a label that says what is loading.
+- It keeps spinning with Reduce Motion on, as the system does.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Indicator | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+```swift
+ProgressView("Loading messages")
+```

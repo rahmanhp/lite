@@ -1,0 +1,55 @@
+<NativePreview of="macos/switch" label="A drawing of the switch from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Toggle` with `.toggleStyle(.switch)` |
+| AppKit | `NSSwitch` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Regular | Settings rows (default). |
+| Small | Dense lists, with `.controlSize(.small)`. |
+
+## Usage
+
+- Use a switch for a feature that applies right away.
+- For options inside a group, use checkboxes instead.
+- Keep the label first and the switch at the trailing edge.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for a whole feature."><Sample kind="text">{"Bluetooth  ⬤"}</Sample></Do>
+  <Dont caption="Use switches for a list of options."><Sample kind="text">{"Options: ⬤ Bold ⬤ Italic"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label, the state and "switch".
+- People toggle it with Space.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| On track | `LiteTokens.Color.primary` |
+| Off track | `LiteTokens.Color.muted` |
+| Thumb | `LiteTokens.Color.bg` |
+
+## Code
+
+```swift
+Toggle("Bluetooth", isOn: $bluetooth)
+  .toggleStyle(.switch)
+```

@@ -1,0 +1,106 @@
+<Preview label="A button group with Day, Week and Month, with Week pressed.">
+  <ButtonGroup aria-label="Range">
+    <ButtonGroupItem aria-pressed="false">Day</ButtonGroupItem>
+    <ButtonGroupItem aria-pressed="true">Week</ButtonGroupItem>
+    <ButtonGroupItem aria-pressed="false">Month</ButtonGroupItem>
+  </ButtonGroup>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A button group of actions: Copy, Download and Share.">
+  <ButtonGroup aria-label="File actions">
+    <ButtonGroupItem><CopyIcon />Copy</ButtonGroupItem>
+    <ButtonGroupItem><DownloadIcon />Download</ButtonGroupItem>
+    <ButtonGroupItem><ShareIcon />Share</ButtonGroupItem>
+  </ButtonGroup>
+</Preview>
+
+Use a button group for related actions, or with `aria-pressed` for a set where one item is current. For a real choice of options, a Toggle Group handles the keyboard and the state for you.
+
+## Sizes
+
+<Preview label="Small, medium and large button groups.">
+  <ButtonGroup size="sm" aria-label="Zoom, small">
+    <ButtonGroupItem>−</ButtonGroupItem>
+    <ButtonGroupItem>100%</ButtonGroupItem>
+    <ButtonGroupItem>+</ButtonGroupItem>
+  </ButtonGroup>
+  <ButtonGroup size="md" aria-label="Zoom, medium">
+    <ButtonGroupItem>−</ButtonGroupItem>
+    <ButtonGroupItem>100%</ButtonGroupItem>
+    <ButtonGroupItem>+</ButtonGroupItem>
+  </ButtonGroup>
+  <ButtonGroup size="lg" aria-label="Zoom, large">
+    <ButtonGroupItem>−</ButtonGroupItem>
+    <ButtonGroupItem>100%</ButtonGroupItem>
+    <ButtonGroupItem>+</ButtonGroupItem>
+  </ButtonGroup>
+</Preview>
+
+## States
+
+<Preview label="A button group with a disabled item.">
+  <ButtonGroup aria-label="History">
+    <ButtonGroupItem>Undo</ButtonGroupItem>
+    <ButtonGroupItem disabled>Redo</ButtonGroupItem>
+  </ButtonGroup>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Group actions that belong together, such as the steps of a zoom.">
+    <ButtonGroup aria-label="Zoom">
+      <ButtonGroupItem>Zoom out</ButtonGroupItem>
+      <ButtonGroupItem>Zoom in</ButtonGroupItem>
+    </ButtonGroup>
+  </Do>
+  <Dont caption="Join actions that have nothing in common.">
+    <ButtonGroup aria-label="Mixed actions">
+      <ButtonGroupItem>Zoom in</ButtonGroupItem>
+      <ButtonGroupItem>Delete</ButtonGroupItem>
+    </ButtonGroup>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Keep labels short, one or two words each.">
+    <ButtonGroup aria-label="Range, short">
+      <ButtonGroupItem>Day</ButtonGroupItem>
+      <ButtonGroupItem>Week</ButtonGroupItem>
+    </ButtonGroup>
+  </Do>
+  <Dont caption="Write a sentence in each button.">
+    <ButtonGroup aria-label="Range, long">
+      <ButtonGroupItem>Show this day</ButtonGroupItem>
+      <ButtonGroupItem>Show this week</ButtonGroupItem>
+    </ButtonGroup>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The group has `role="group"`; give it an `aria-label` such as "Zoom".
+- Each item is a real button that Tab reaches on its own.
+- Mark the current item with `aria-pressed="true"` when the group shows a state.
+
+## Code
+
+```tsx
+import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
+
+<ButtonGroup aria-label="Range">
+  <ButtonGroupItem aria-pressed="false">Day</ButtonGroupItem>
+  <ButtonGroupItem aria-pressed="true">Week</ButtonGroupItem>
+</ButtonGroup>
+```
+
+| Prop       | Type                   | Default |
+| ---------- | ---------------------- | ------- |
+| size       | `"sm" \| "md" \| "lg"` | `"md"`  |
+| aria-label | `string`               | —       |

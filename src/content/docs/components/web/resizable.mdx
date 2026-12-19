@@ -1,0 +1,64 @@
+<Preview label="Two panels side by side with a handle between them. Drag it to resize.">
+  <div className="h-45 w-full max-w-120 overflow-hidden rounded-md border border-line">
+    <ResizablePanelGroup orientation="horizontal">
+      <ResizablePanel defaultSize="40" minSize="20">
+        <div className="flex size-full items-center justify-center text-small text-fg-muted">Files</div>
+      </ResizablePanel>
+      <ResizableHandle aria-label="Resize files panel" />
+      <ResizablePanel defaultSize="60" minSize="20">
+        <div className="flex size-full items-center justify-center text-small text-fg-muted">Editor</div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Two panels stacked with a handle between them.">
+  <div className="h-60 w-full max-w-80 overflow-hidden rounded-md border border-line">
+    <ResizablePanelGroup orientation="vertical">
+      <ResizablePanel defaultSize="50" minSize="20">
+        <div className="flex size-full items-center justify-center text-small text-fg-muted">Editor</div>
+      </ResizablePanel>
+      <ResizableHandle aria-label="Resize editor panel" />
+      <ResizablePanel defaultSize="50" minSize="20">
+        <div className="flex size-full items-center justify-center text-small text-fg-muted">Terminal</div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  </div>
+</Preview>
+
+## Layout
+
+- Set a minimum size for every panel, so none can disappear by accident.
+- Remember the sizes people choose, for example in local storage with a `liteds:` key.
+- On phones, stack the panels or show one at a time instead.
+
+## Content
+
+- Name each panel in its header, so people know what they are resizing.
+
+## Accessibility
+
+- The handle is a focusable separator; the arrow keys resize the panels and Home and End jump to the limits.
+- Give each handle an `aria-label`, such as "Resize files panel".
+
+## Code
+
+```tsx
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
+
+<ResizablePanelGroup orientation="horizontal">
+  <ResizablePanel defaultSize="40" minSize="20">…</ResizablePanel>
+  <ResizableHandle aria-label="Resize files panel" />
+  <ResizablePanel defaultSize="60" minSize="20">…</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+| Prop                    | Type                         | Default        |
+| ----------------------- | ---------------------------- | -------------- |
+| orientation (group)     | `"horizontal" \| "vertical"` | `"horizontal"` |
+| defaultSize (panel)     | `string` (percent)           | —              |
+| minSize / maxSize       | `string` (percent)           | —              |

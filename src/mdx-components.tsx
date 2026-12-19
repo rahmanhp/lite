@@ -6,7 +6,7 @@ import { BlockPreview } from "@/components/docs/block-preview";
 import { Callout } from "@/components/docs/callout";
 import { FigmaKits, LogoStats, ReleaseNotes } from "@/components/docs/resources";
 import { CardGrid, DocCard } from "@/components/docs/cards";
-import { ComponentGrid, ComponentTile, PlatformCard, PlatformTabs } from "@/components/docs/catalog";
+import { ComponentGrid, ComponentTile, NativePreview, PlatformCard, PlatformTabs, Sample } from "@/components/docs/catalog";
 import { DocCode } from "@/components/docs/code";
 import { Do, DoDont, Dont, Preview } from "@/components/docs/demo";
 import {
@@ -26,7 +26,8 @@ import {
   TypeScale,
 } from "@/components/docs/foundations";
 import { Step, Steps } from "@/components/docs/steps";
-import { MenuDemo, ToastDemo } from "@/components/docs/live";
+import { CalendarDemo, DataTableDemo, FileUploadDemo, MenuDemo, ToastDemo } from "@/components/docs/live";
+import { DOC_ICONS, UI_COMPONENTS } from "@/components/docs/mdx-ui";
 import { ElevationCard, Swatch, Swatches, TypeSample } from "@/components/docs/tokens";
 import { SiteLogo } from "@/components/site-logo";
 import { ContrastChecker } from "@/components/tools/contrast-checker";
@@ -34,19 +35,6 @@ import { PaletteGenerator } from "@/components/tools/palette-generator";
 import { ThemeEditor } from "@/components/tools/theme-editor";
 import { TokenConverter } from "@/components/tools/token-converter";
 import { TypeScaleTool } from "@/components/tools/type-scale";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state";
-import { Field, FieldControl, FieldLabel, FieldMessage } from "@/components/ui/field";
-import { IconButton } from "@/components/ui/icon-button";
-import { Input } from "@/components/ui/input";
-import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Spinner } from "@/components/ui/spinner";
-import { Switch } from "@/components/ui/switch";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import { headingId, textOf } from "@/lib/docs";
@@ -165,30 +153,15 @@ const components: MDXComponents = {
   IconSizes,
   MenuDemo,
   ToastDemo,
-  // Components shown in previews
-  Alert,
-  AlertTitle,
-  AlertDescription,
-  Badge,
-  Button,
-  Input,
-  Switch,
+  CalendarDemo,
+  NativePreview,
+  Sample,
+  DataTableDemo,
+  FileUploadDemo,
   SiteLogo,
-  Avatar,
-  AvatarFallback,
-  Checkbox,
-  EmptyState,
-  EmptyStateIcon,
-  EmptyStateTitle,
-  EmptyStateDescription,
-  Field,
-  FieldLabel,
-  FieldControl,
-  FieldMessage,
-  IconButton,
-  Progress,
-  Skeleton,
-  Spinner,
+  // Every Lite web component, for the live examples on the Components / Web pages.
+  ...UI_COMPONENTS,
+  ...DOC_ICONS,
 };
 
 export function useMDXComponents(): MDXComponents {

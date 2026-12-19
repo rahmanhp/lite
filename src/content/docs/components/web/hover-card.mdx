@@ -1,0 +1,66 @@
+<Preview label="A link to a person that shows a hover card with their profile.">
+  <HoverCard>
+    <HoverCardTrigger asChild><Link href="#hover-card">@ayu</Link></HoverCardTrigger>
+    <HoverCardContent>
+      <div className="flex items-center gap-3">
+        <Avatar size={40}><AvatarFallback>AP</AvatarFallback></Avatar>
+        <div className="flex flex-col">
+          <p className="text-small font-semibold">Ayu Pratama</p>
+          <p className="text-caption text-fg-muted">@ayu</p>
+        </div>
+      </div>
+      <p className="text-small">Product designer. Makes calm tools for busy teams.</p>
+      <p className="text-caption text-fg-muted">Joined March 2026</p>
+    </HoverCardContent>
+  </HoverCard>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Layout
+
+- Use a hover card to preview, never to act: it only opens for pointers.
+- The trigger is a link that goes to the full page, so touch and keyboard users get the same information.
+- Keep the card small: a name, a line or two and one fact.
+
+## Content
+
+<DoDont>
+  <Do caption="Show a short summary of what the link leads to.">
+    <div className="flex w-full flex-col gap-1 rounded-md border border-line bg-bg p-3 shadow-md">
+      <p className="text-small font-semibold">Ayu Pratama</p>
+      <p className="text-caption text-fg-muted">Product designer</p>
+    </div>
+  </Do>
+  <Dont caption="Put buttons or forms in a hover card. Use a Popover.">
+    <div className="flex w-full flex-col gap-2 rounded-md border border-line bg-bg p-3 shadow-md">
+      <p className="text-small font-semibold">Ayu Pratama</p>
+      <Button size="sm">Follow</Button>
+    </div>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The card opens on hover and on keyboard focus of the link, after a short delay.
+- It is extra: screen readers follow the link to the full page instead.
+- It never holds anything people need to complete a task.
+
+## Code
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+
+<HoverCard>
+  <HoverCardTrigger asChild>
+    <Link href="/people/ayu">@ayu</Link>
+  </HoverCardTrigger>
+  <HoverCardContent>…</HoverCardContent>
+</HoverCard>
+```
+
+| Prop                  | Type                                  | Default |
+| --------------------- | ------------------------------------- | ------- |
+| openDelay             | `number` (ms)                         | `700`   |
+| closeDelay            | `number` (ms)                         | `300`   |
+| open / onOpenChange   | `boolean` / `(open: boolean) => void` | —       |

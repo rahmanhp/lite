@@ -1,0 +1,146 @@
+<Preview label="A Theme select with Light, Dark and System.">
+  <div className="flex w-full max-w-60 flex-col gap-1.5">
+    <Label id="select-theme-label">Theme</Label>
+    <Select defaultValue="system">
+      <SelectTrigger aria-labelledby="select-theme-label" className="w-full">
+        <SelectValue placeholder="Choose a theme" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="light">Light</SelectItem>
+        <SelectItem value="dark">Dark</SelectItem>
+        <SelectItem value="system">System</SelectItem>
+      </SelectContent>
+    </Select>
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A select with a group label, a separator and a disabled option.">
+  <Select>
+    <SelectTrigger aria-label="Plan" className="w-56">
+      <SelectValue placeholder="Choose a plan" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectGroup>
+        <SelectLabel>Monthly</SelectLabel>
+        <SelectItem value="starter">Starter</SelectItem>
+        <SelectItem value="team">Team</SelectItem>
+      </SelectGroup>
+      <SelectSeparator />
+      <SelectGroup>
+        <SelectLabel>Yearly</SelectLabel>
+        <SelectItem value="business">Business</SelectItem>
+        <SelectItem value="enterprise" disabled>Enterprise</SelectItem>
+      </SelectGroup>
+    </SelectContent>
+  </Select>
+</Preview>
+
+## Sizes
+
+<Preview label="Small, medium and large selects.">
+  <Select defaultValue="sm">
+    <SelectTrigger size="sm" aria-label="Small select" className="w-40"><SelectValue /></SelectTrigger>
+    <SelectContent><SelectItem value="sm">sm · 32px</SelectItem></SelectContent>
+  </Select>
+  <Select defaultValue="md">
+    <SelectTrigger size="md" aria-label="Medium select" className="w-40"><SelectValue /></SelectTrigger>
+    <SelectContent><SelectItem value="md">md · 36px</SelectItem></SelectContent>
+  </Select>
+  <Select defaultValue="lg">
+    <SelectTrigger size="lg" aria-label="Large select" className="w-40"><SelectValue /></SelectTrigger>
+    <SelectContent><SelectItem value="lg">lg · 44px</SelectItem></SelectContent>
+  </Select>
+</Preview>
+
+## States
+
+<Preview label="A select with a placeholder, and a disabled select.">
+  <Select>
+    <SelectTrigger aria-label="Country" className="w-48"><SelectValue placeholder="Choose a country" /></SelectTrigger>
+    <SelectContent><SelectItem value="id">Indonesia</SelectItem></SelectContent>
+  </Select>
+  <Select disabled>
+    <SelectTrigger aria-label="Country, disabled" className="w-48"><SelectValue placeholder="Disabled" /></SelectTrigger>
+    <SelectContent />
+  </Select>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Use a select for 5 to 15 options.">
+    <Select defaultValue="md">
+      <SelectTrigger aria-label="Size" className="w-40"><SelectValue /></SelectTrigger>
+      <SelectContent>
+        <SelectItem value="sm">Small</SelectItem>
+        <SelectItem value="md">Medium</SelectItem>
+        <SelectItem value="lg">Large</SelectItem>
+      </SelectContent>
+    </Select>
+  </Do>
+  <Dont caption="Hide two options in a select. Show them with a Radio Group or Switch.">
+    <Select defaultValue="on">
+      <SelectTrigger aria-label="Notifications" className="w-40"><SelectValue /></SelectTrigger>
+      <SelectContent>
+        <SelectItem value="on">On</SelectItem>
+        <SelectItem value="off">Off</SelectItem>
+      </SelectContent>
+    </Select>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Sort options in a way people expect: by size, by time or A to Z.">
+    <Select defaultValue="week">
+      <SelectTrigger aria-label="Range, sorted" className="w-40"><SelectValue /></SelectTrigger>
+      <SelectContent>
+        <SelectItem value="day">Day</SelectItem>
+        <SelectItem value="week">Week</SelectItem>
+        <SelectItem value="month">Month</SelectItem>
+      </SelectContent>
+    </Select>
+  </Do>
+  <Dont caption="Write a placeholder that repeats the label.">
+    <Select>
+      <SelectTrigger aria-label="Range, vague" className="w-40"><SelectValue placeholder="Select" /></SelectTrigger>
+      <SelectContent><SelectItem value="day">Day</SelectItem></SelectContent>
+    </Select>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The trigger needs a label: `aria-labelledby` pointing at a Label, or an `aria-label`.
+- Enter, Space and the arrow keys open the list; typing jumps to an option; Escape closes it.
+- The selected option is marked with a check and `aria-selected`.
+- For more than 15 options, use a Combobox so people can type to search.
+
+## Code
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+<Select defaultValue="system">
+  <SelectTrigger aria-label="Theme">
+    <SelectValue placeholder="Choose a theme" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="light">Light</SelectItem>
+    <SelectItem value="dark">Dark</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+| Prop          | Type                      | Default |
+| ------------- | ------------------------- | ------- |
+| value         | `string`                  | —       |
+| defaultValue  | `string`                  | —       |
+| onValueChange | `(value: string) => void` | —       |
+| disabled      | `boolean`                 | `false` |
+| size (trigger) | `"sm" \| "md" \| "lg"`   | `"md"`  |

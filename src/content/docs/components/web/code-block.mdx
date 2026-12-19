@@ -1,0 +1,54 @@
+<Preview label="A code block with a file name and a copy button.">
+  <CodeBlock className="w-full max-w-120" title="Terminal" code={"npx @liteds/cli add button\nnpx @liteds/cli add dialog"} copyLabel="Copy code" copiedLabel="Copied" />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A plain code block without a header.">
+  <CodeBlock className="w-full max-w-120" code={"import { Button } from \"@/components/ui/button\";"} copyLabel="Copy code" copiedLabel="Copied" />
+</Preview>
+
+| Variant     | Use for                                        |
+| ----------- | ---------------------------------------------- |
+| With header | Files and commands, with the name on top.      |
+| Plain       | Short snippets inside text.                    |
+
+## Layout
+
+- Long lines scroll sideways inside the block; the page never scrolls.
+- Keep one idea per block, such as one command or one file.
+
+## Content
+
+<DoDont>
+  <Do caption="Show code people can copy and run as it is.">
+    <CodeBlock className="w-full" code="npm install @liteds/tokens" copyLabel="Copy code" copiedLabel="Copied" />
+  </Do>
+  <Dont caption="Add a prompt sign or output to a command people will copy.">
+    <CodeBlock className="w-full" code={"$ npm install @liteds/tokens\nadded 1 package"} copyLabel="Copy code" copiedLabel="Copied" />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The code is in a `pre` and `code`, scrollable with the keyboard.
+- The copy button has a label and announces "Copied" when done.
+- Text uses `color/fg` on `color/surface`, which passes contrast in both themes.
+
+## Code
+
+```tsx
+import { CodeBlock } from "@/components/ui/code-block";
+
+<CodeBlock title="Terminal" code="npx @liteds/cli add button" copyLabel="Copy code" copiedLabel="Copied" />
+```
+
+| Prop        | Type        | Default |
+| ----------- | ----------- | ------- |
+| code        | `string`    | required |
+| title       | `ReactNode` | —       |
+| copyLabel   | `string`    | —       |
+| copiedLabel | `string`    | —       |
+| copyButton  | `boolean`   | `true`  |

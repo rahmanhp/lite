@@ -1,0 +1,58 @@
+<NativePreview of="ios/picker" label="A drawing of the picker from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Picker` with `.pickerStyle(.menu)` or `.wheel` |
+| UIKit | `UIButton` with a menu, or `UIPickerView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Menu | Most choices in forms (default). |
+| Wheel | Values in a sequence, such as minutes. |
+| Navigation link | Long lists that open on their own screen. |
+
+## Usage
+
+- Show the current value in the row, trailing.
+- Use a menu picker for up to about ten options; use a list on its own screen for more.
+- Keep the order meaningful: by size, time or A to Z.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the label and the current value."><Sample kind="text">{"Language   English ›"}</Sample></Do>
+  <Dont caption="Hide the current value."><Sample kind="text">{"Choose ›"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label and the current value, then "pop-up button".
+- Each option in the menu is read with its selection state.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Value | `LiteTokens.Color.fgMuted` |
+| Label | `LiteTokens.Color.fg` |
+| Row | `LiteTokens.Color.bg` |
+
+## Code
+
+```swift
+Picker("Language", selection: $language) {
+  ForEach(Language.allCases) { Text($0.name).tag($0) }
+}
+.pickerStyle(.menu)
+```

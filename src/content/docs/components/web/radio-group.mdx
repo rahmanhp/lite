@@ -1,0 +1,105 @@
+<Preview label="A billing radio group with Monthly and Yearly, Monthly chosen.">
+  <RadioGroup defaultValue="monthly" aria-label="Billing" className="flex flex-col gap-3">
+    <div className="flex items-center gap-2">
+      <RadioGroupItem id="radio-monthly" value="monthly" />
+      <Label htmlFor="radio-monthly" className="font-regular">Monthly</Label>
+    </div>
+    <div className="flex items-center gap-2">
+      <RadioGroupItem id="radio-yearly" value="yearly" />
+      <Label htmlFor="radio-yearly" className="font-regular">Yearly, save 20%</Label>
+    </div>
+  </RadioGroup>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Sizes
+
+<Preview label="Small, medium and large radio buttons.">
+  <RadioGroup defaultValue="sm" aria-label="Sizes" className="flex flex-wrap gap-4">
+    <div className="flex items-center gap-2">
+      <RadioGroupItem id="radio-sm" value="sm" size="sm" />
+      <Label htmlFor="radio-sm" className="text-caption font-regular">Small</Label>
+    </div>
+    <div className="flex items-center gap-2">
+      <RadioGroupItem id="radio-md" value="md" size="md" />
+      <Label htmlFor="radio-md" className="font-regular">Medium</Label>
+    </div>
+    <div className="flex items-center gap-2">
+      <RadioGroupItem id="radio-lg" value="lg" size="lg" />
+      <Label htmlFor="radio-lg" className="text-body font-regular">Large</Label>
+    </div>
+  </RadioGroup>
+</Preview>
+
+## States
+
+<Preview label="A radio group with a disabled option.">
+  <RadioGroup defaultValue="standard" aria-label="Shipping" className="flex flex-wrap gap-4">
+    <div className="flex items-center gap-2">
+      <RadioGroupItem id="radio-standard" value="standard" />
+      <Label htmlFor="radio-standard" className="font-regular">Standard</Label>
+    </div>
+    <div className="flex items-center gap-2">
+      <RadioGroupItem id="radio-express" value="express" disabled />
+      <Label htmlFor="radio-express" className="font-regular">Express (sold out)</Label>
+    </div>
+  </RadioGroup>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Stack options in a column and choose a sensible default.">
+    <RadioGroup defaultValue="email" aria-label="Contact by" className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="radio-do-email" value="email" />
+        <Label htmlFor="radio-do-email" className="font-regular">Email</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="radio-do-phone" value="phone" />
+        <Label htmlFor="radio-do-phone" className="font-regular">Phone</Label>
+      </div>
+    </RadioGroup>
+  </Do>
+  <Dont caption="Use a radio group for a single on or off option. Use a Checkbox or Switch.">
+    <RadioGroup aria-label="Newsletter" className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="radio-dont-news" value="yes" />
+        <Label htmlFor="radio-dont-news" className="font-regular">Newsletter</Label>
+      </div>
+    </RadioGroup>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Keep options short and parallel, and make them cover every case, adding "Other" if needed.
+- Put the most common option first, and pick it by default when that is safe.
+- Two to six options read well; more than that belong in a Select.
+
+## Accessibility
+
+- Give the group a name with `aria-label`, or wrap it in a `fieldset` with a `legend`.
+- Tab moves to the group, and the arrow keys move and choose between options.
+- Link each item to its Label with `htmlFor`.
+
+## Code
+
+```tsx
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+
+<RadioGroup defaultValue="monthly" aria-label="Billing">
+  <RadioGroupItem id="monthly" value="monthly" />
+  <Label htmlFor="monthly">Monthly</Label>
+</RadioGroup>
+```
+
+| Prop                 | Type                      | Default |
+| -------------------- | ------------------------- | ------- |
+| value                | `string`                  | —       |
+| defaultValue         | `string`                  | —       |
+| onValueChange        | `(value: string) => void` | —       |
+| size (item)          | `"sm" \| "md" \| "lg"`    | `"md"`  |
+| disabled             | `boolean`                 | `false` |

@@ -1,0 +1,108 @@
+<Preview label="Tabs for Overview, Activity and Settings, with Overview open.">
+  <Tabs defaultValue="overview" className="w-full max-w-120">
+    <TabsList aria-label="Project">
+      <TabsTrigger value="overview">Overview</TabsTrigger>
+      <TabsTrigger value="activity">Activity</TabsTrigger>
+      <TabsTrigger value="settings">Settings</TabsTrigger>
+    </TabsList>
+    <TabsContent value="overview" className="text-small text-fg-muted">A summary of the project: owner, status and recent pages.</TabsContent>
+    <TabsContent value="activity" className="text-small text-fg-muted">Everything that changed this week, newest first.</TabsContent>
+    <TabsContent value="settings" className="text-small text-fg-muted">Name, members and who can see the project.</TabsContent>
+  </Tabs>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Line tabs and pill tabs." className="flex-col items-stretch">
+  <Tabs defaultValue="code">
+    <TabsList variant="line" aria-label="Line tabs">
+      <TabsTrigger value="code">Code</TabsTrigger>
+      <TabsTrigger value="preview">Preview</TabsTrigger>
+    </TabsList>
+    <TabsContent value="code" className="text-small text-fg-muted">Line tabs sit on a border and switch page sections.</TabsContent>
+    <TabsContent value="preview" className="text-small text-fg-muted">The preview panel.</TabsContent>
+  </Tabs>
+  <Tabs defaultValue="monthly">
+    <TabsList variant="pill" aria-label="Pill tabs">
+      <TabsTrigger value="monthly">Monthly</TabsTrigger>
+      <TabsTrigger value="yearly">Yearly</TabsTrigger>
+    </TabsList>
+    <TabsContent value="monthly" className="text-small text-fg-muted">Pill tabs switch a small view, such as prices.</TabsContent>
+    <TabsContent value="yearly" className="text-small text-fg-muted">Yearly prices.</TabsContent>
+  </Tabs>
+</Preview>
+
+| Variant | Use for                                      |
+| ------- | -------------------------------------------- |
+| Line    | Main sections of a page or a card (default). |
+| Pill    | A compact switch inside a section.           |
+
+## States
+
+<Preview label="Tabs with a disabled tab.">
+  <Tabs defaultValue="all" className="w-full max-w-120">
+    <TabsList aria-label="Inbox">
+      <TabsTrigger value="all">All</TabsTrigger>
+      <TabsTrigger value="unread">Unread</TabsTrigger>
+      <TabsTrigger value="archived" disabled>Archived</TabsTrigger>
+    </TabsList>
+    <TabsContent value="all" className="text-small text-fg-muted">All messages.</TabsContent>
+    <TabsContent value="unread" className="text-small text-fg-muted">Unread messages.</TabsContent>
+  </Tabs>
+</Preview>
+
+## Layout
+
+- Use tabs for views of the same thing that people don't need to compare side by side.
+- Keep to two to six tabs. On narrow screens, line tabs scroll sideways inside their row.
+
+## Content
+
+<DoDont>
+  <Do caption="Use one or two words that name the content.">
+    <Tabs defaultValue="a">
+      <TabsList aria-label="Short labels">
+        <TabsTrigger value="a">Members</TabsTrigger>
+        <TabsTrigger value="b">Billing</TabsTrigger>
+      </TabsList>
+    </Tabs>
+  </Do>
+  <Dont caption="Use tabs as steps of a flow. Use a Stepper.">
+    <Tabs defaultValue="a">
+      <TabsList aria-label="Steps as tabs">
+        <TabsTrigger value="a">1. Account</TabsTrigger>
+        <TabsTrigger value="b">2. Payment</TabsTrigger>
+      </TabsList>
+    </Tabs>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The list has `role="tablist"`; Tab moves into it and the arrow keys move between tabs.
+- Each panel is linked to its tab and reached with Tab from the active tab.
+- Give the list an `aria-label`, such as "Project".
+
+## Code
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+<Tabs defaultValue="overview">
+  <TabsList aria-label="Project">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="activity">Activity</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">…</TabsContent>
+  <TabsContent value="activity">…</TabsContent>
+</Tabs>
+```
+
+| Prop            | Type                      | Default  |
+| --------------- | ------------------------- | -------- |
+| value           | `string`                  | —        |
+| defaultValue    | `string`                  | —        |
+| onValueChange   | `(value: string) => void` | —        |
+| variant (list)  | `"line" \| "pill"`        | `"line"` |

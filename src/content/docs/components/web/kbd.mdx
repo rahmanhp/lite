@@ -1,0 +1,50 @@
+<Preview label="The keyboard shortcut Command K.">
+  <span className="flex items-center gap-1"><Kbd>⌘</Kbd><Kbd>K</Kbd></span>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Sizes
+
+<Preview label="Small and medium keys.">
+  <Kbd size="sm">Esc</Kbd>
+  <Kbd size="md">Esc</Kbd>
+  <Kbd size="sm">Shift</Kbd>
+  <Kbd size="md">Shift</Kbd>
+</Preview>
+
+sm (20px) fits inside text and menus; md (24px) stands on its own.
+
+## Layout
+
+<DoDont>
+  <Do caption="Show one key per Kbd, with a small gap between them.">
+    <span className="flex items-center gap-1"><Kbd>Ctrl</Kbd><Kbd>Shift</Kbd><Kbd>P</Kbd></span>
+  </Do>
+  <Dont caption="Put a whole shortcut in one key.">
+    <Kbd>Ctrl + Shift + P</Kbd>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Use the symbols people see on their keyboard: ⌘, ⇧, ⌥ on Mac; Ctrl, Shift, Alt on Windows and Linux.
+- Show shortcuts only where a keyboard is likely; on touch screens, leave them out.
+
+## Accessibility
+
+- Kbd is a `kbd` element, so screen readers can tell it is a key.
+- Symbols such as ⌘ may be read oddly; add a visually hidden name, such as "Command", where it matters.
+
+## Code
+
+```tsx
+import { Kbd } from "@/components/ui/kbd";
+
+<Kbd>⌘</Kbd>
+<Kbd>K</Kbd>
+```
+
+| Prop | Type           | Default |
+| ---- | -------------- | ------- |
+| size | `"sm" \| "md"` | `"sm"`  |

@@ -1,0 +1,54 @@
+<NativePreview of="windows/breadcrumb-bar" label="A drawing of the breadcrumb bar from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `BreadcrumbBar` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Path | Folders or pages (default). |
+| Collapsed | A menu for the hidden levels when space is short. |
+
+## Usage
+
+- Use it for deep folder or page structures.
+- Make every level but the last clickable.
+- Let it collapse the middle levels when space is short.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the path to the current page."><Sample kind="text">{"Documents › Projects › Lite"}</Sample></Do>
+  <Dont caption="Show one level; there is nothing to go back to."><Sample kind="text">{"Home"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each level; the current one is marked.
+- Arrow keys move between levels.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Link | `{ThemeResource LiteFgMutedBrush}` |
+| Current | `{ThemeResource LiteFgBrush}` |
+| Separator | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+```xml
+<BreadcrumbBar ItemsSource="{x:Bind Path}"
+               ItemClicked="OnBreadcrumbClicked" />
+```

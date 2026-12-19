@@ -1,0 +1,61 @@
+<NativePreview of="ios/list-row" label="A drawing of the list row from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | Rows in `List`: `NavigationLink`, `LabeledContent`, `Toggle` |
+| UIKit | `UICollectionViewListCell` with `UIListContentConfiguration` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Navigation | Opens another screen, with a chevron. |
+| Value | Shows a value on the trailing side. |
+| Control | Holds a toggle or a picker. |
+
+## Usage
+
+- Lead with an icon only when every row in the list has one.
+- Keep titles to one line, and values short.
+- Use swipe actions for quick actions on rows.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the title, the value and a chevron when it opens a screen."><Sample kind="text">{"Notifications   On ›"}</Sample></Do>
+  <Dont caption="Write instructions in the row."><Sample kind="text">{"Tap to see notifications settings"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the title, the value and the trait, such as "button".
+- Rows grow taller with Dynamic Type; never fix their height.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Title | `LiteTokens.Color.fg` |
+| Value | `LiteTokens.Color.fgMuted` |
+| Separator | `LiteTokens.Color.line` |
+| Min height | `LiteTokens.Platform.sizeTarget` |
+
+## Code
+
+```swift
+NavigationLink {
+  NotificationSettings()
+} label: {
+  LabeledContent("Notifications", value: "On")
+}
+```

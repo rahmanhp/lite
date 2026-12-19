@@ -1,0 +1,58 @@
+<NativePreview of="macos/table" label="A drawing of the table from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Table` with `TableColumn` |
+| AppKit | `NSTableView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Plain | Rows with columns (default). |
+| Alternating | Alternating row colors for wide tables. |
+
+## Usage
+
+- Let people sort by clicking a column header.
+- Put the most important column first.
+- Allow selecting several rows with ⌘ and Shift.
+
+## Content
+
+<DoDont>
+  <Do caption="Use short, clear column names."><Sample kind="text">{"Name · Date Modified · Size"}</Sample></Do>
+  <Dont caption="Write long headers."><Sample kind="text">{"The name of the file · When it was modified"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the row and column headers with each cell.
+- Arrow keys move between rows, and Space selects.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Header | `LiteTokens.Color.fgMuted` |
+| Row | `LiteTokens.Color.bg` |
+| Alternate row | `LiteTokens.Color.surface` |
+| Selected row | `LiteTokens.Color.primary` |
+
+## Code
+
+```swift
+Table(files, selection: $selection, sortOrder: $order) {
+  TableColumn("Name", value: \.name)
+  TableColumn("Size", value: \.size) { Text($0.size, format: .byteCount(style: .file)) }
+}
+```

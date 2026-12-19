@@ -1,0 +1,73 @@
+<Preview label="A Favorite toggle that is off, and a Bold toggle that is on.">
+  <Toggle><HeartIcon />Favorite</Toggle>
+  <Toggle defaultPressed aria-label="Bold"><BoldIcon /></Toggle>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Sizes
+
+<Preview label="Small, medium and large toggles.">
+  <Toggle size="sm"><StarIcon />Star</Toggle>
+  <Toggle size="md"><StarIcon />Star</Toggle>
+  <Toggle size="lg"><StarIcon />Star</Toggle>
+</Preview>
+
+Use md by default, sm in dense toolbars and lg on touch screens.
+
+## States
+
+<Preview label="A toggle that is off, one that is on, and a disabled one.">
+  <Toggle><HeartIcon />Off</Toggle>
+  <Toggle defaultPressed><HeartSolidIcon />On</Toggle>
+  <Toggle disabled><HeartIcon />Disabled</Toggle>
+</Preview>
+
+When it is on, a toggle fills with `color/muted` and can swap to the solid icon.
+
+## Layout
+
+<DoDont>
+  <Do caption="Use a toggle for a state that stays, such as Bold or Favorite.">
+    <Toggle defaultPressed><BoldIcon />Bold</Toggle>
+  </Do>
+  <Dont caption="Use a toggle for a one-time action. Use a Button.">
+    <Toggle><ShareIcon />Share</Toggle>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the same label when it is on or off; the look shows the state.">
+    <Toggle defaultPressed><HeartSolidIcon />Favorite</Toggle>
+  </Do>
+  <Dont caption="Change the label to describe the next action.">
+    <Toggle defaultPressed><HeartSolidIcon />Remove favorite</Toggle>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- A toggle is a button with `aria-pressed`, so screen readers say "pressed" or "not pressed".
+- Space and Enter switch it.
+- An icon-only toggle needs an `aria-label`, and the label stays the same in both states.
+- Don't use color alone to show the state; the filled background and the icon change too.
+
+## Code
+
+```tsx
+import { Toggle } from "@/components/ui/toggle";
+
+<Toggle aria-label="Bold" defaultPressed>
+  <TextBoldStrokeIcon />
+</Toggle>
+```
+
+| Prop            | Type                        | Default |
+| --------------- | --------------------------- | ------- |
+| size            | `"sm" \| "md" \| "lg"`      | `"md"`  |
+| pressed         | `boolean`                   | —       |
+| defaultPressed  | `boolean`                   | `false` |
+| onPressedChange | `(pressed: boolean) => void` | —       |
+| disabled        | `boolean`                   | `false` |

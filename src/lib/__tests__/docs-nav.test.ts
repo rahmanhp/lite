@@ -44,6 +44,12 @@ describe("docs registry", () => {
     expect(prev).toBeNull();
   });
 
+  it("never gives a heading the id of the page's main landmark", () => {
+    for (const doc of READY_DOCS) {
+      for (const heading of getHeadings(doc.key)) expect(heading.id, doc.key).not.toBe("main");
+    }
+  });
+
   it("reads the H2s of a page for On this page", () => {
     expect(getHeadings("get-started/overview")).toEqual([
       { id: "what-lite-is", label: "What Lite is" },

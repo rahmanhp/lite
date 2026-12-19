@@ -1,0 +1,115 @@
+<Preview label="A button that opens a Rename project dialog.">
+  <Dialog>
+    <DialogTrigger asChild><Button variant="secondary">Rename project</Button></DialogTrigger>
+    <DialogContent closeLabel="Close">
+      <DialogHeader>
+        <DialogTitle>Rename project</DialogTitle>
+        <DialogDescription>Pick a short name your team will recognize.</DialogDescription>
+      </DialogHeader>
+      <Field>
+        <FieldLabel>Project name</FieldLabel>
+        <FieldControl><Input size="sm" defaultValue="Website redesign" /></FieldControl>
+      </Field>
+      <DialogFooter>
+        <DialogClose asChild><Button variant="secondary" size="sm">Cancel</Button></DialogClose>
+        <DialogClose asChild><Button size="sm">Save</Button></DialogClose>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Sizes
+
+<Preview label="Buttons that open a small, a medium and a large dialog.">
+  <Dialog>
+    <DialogTrigger asChild><Button variant="secondary">Small · 400px</Button></DialogTrigger>
+    <DialogContent size="sm" closeLabel="Close">
+      <DialogHeader>
+        <DialogTitle>Small dialog</DialogTitle>
+        <DialogDescription>For a short question or one field.</DialogDescription>
+      </DialogHeader>
+    </DialogContent>
+  </Dialog>
+  <Dialog>
+    <DialogTrigger asChild><Button variant="secondary">Medium · 480px</Button></DialogTrigger>
+    <DialogContent size="md" closeLabel="Close">
+      <DialogHeader>
+        <DialogTitle>Medium dialog</DialogTitle>
+        <DialogDescription>For a short form of a few fields.</DialogDescription>
+      </DialogHeader>
+    </DialogContent>
+  </Dialog>
+  <Dialog>
+    <DialogTrigger asChild><Button variant="secondary">Large · 640px</Button></DialogTrigger>
+    <DialogContent size="lg" closeLabel="Close">
+      <DialogHeader>
+        <DialogTitle>Large dialog</DialogTitle>
+        <DialogDescription>For richer content, such as a preview or a two-column form.</DialogDescription>
+      </DialogHeader>
+    </DialogContent>
+  </Dialog>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Keep one clear task, with the primary action last in the footer.">
+    <div className="flex w-full flex-col gap-3 rounded-lg border border-line bg-bg p-4 shadow-md">
+      <p className="text-small font-semibold">Rename project</p>
+      <Input size="sm" aria-label="Project name" defaultValue="Website" />
+      <div className="flex justify-end gap-2">
+        <Button size="sm" variant="secondary">Cancel</Button>
+        <Button size="sm">Save</Button>
+      </div>
+    </div>
+  </Do>
+  <Dont caption="Open a dialog from a dialog, or put a whole page in one.">
+    <div className="flex w-full flex-col gap-2 rounded-lg border border-line bg-bg p-4 shadow-md">
+      <p className="text-small font-semibold">Settings</p>
+      <div className="rounded-md border border-line bg-bg p-3 shadow-md text-caption">Another dialog</div>
+    </div>
+  </Dont>
+</DoDont>
+
+## Content
+
+- The title names the task with a verb: "Rename project", not "Project".
+- Buttons say what they do: "Save" and "Cancel", not "OK".
+- Keep the description to one or two sentences.
+
+## Accessibility
+
+- Opening the dialog moves focus into it, and focus stays inside until it closes.
+- Escape, the close button and Cancel all close it, and focus returns to the button that opened it.
+- The title and description name and describe the dialog for screen readers.
+- The page behind is inert while the dialog is open.
+
+## Code
+
+```tsx
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+
+<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="secondary">Rename project</Button>
+  </DialogTrigger>
+  <DialogContent closeLabel="Close">
+    <DialogHeader>
+      <DialogTitle>Rename project</DialogTitle>
+      <DialogDescription>Pick a short name.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose asChild><Button variant="secondary">Cancel</Button></DialogClose>
+      <Button>Save</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+| Prop                  | Type                                  | Default |
+| --------------------- | ------------------------------------- | ------- |
+| open / onOpenChange   | `boolean` / `(open: boolean) => void` | —       |
+| size (content)        | `"sm" \| "md" \| "lg"`                | `"sm"`  |
+| closeLabel (content)  | `string`                              | —       |

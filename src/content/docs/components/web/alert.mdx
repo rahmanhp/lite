@@ -1,0 +1,107 @@
+<Preview label="An info alert about scheduled maintenance.">
+  <Alert className="max-w-120">
+    <AlertTitle>Scheduled maintenance</AlertTitle>
+    <AlertDescription>Sign-in may be slow on Sunday from 01:00 to 02:00 UTC.</AlertDescription>
+  </Alert>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Info, success, warning and danger alerts." className="flex-col items-stretch">
+  <Alert tone="info">
+    <AlertTitle>New version available</AlertTitle>
+    <AlertDescription>Reload the page to get the latest features.</AlertDescription>
+  </Alert>
+  <Alert tone="success">
+    <AlertTitle>Profile updated</AlertTitle>
+    <AlertDescription>Your changes are saved.</AlertDescription>
+  </Alert>
+  <Alert tone="warning">
+    <AlertTitle>Storage almost full</AlertTitle>
+    <AlertDescription>You have used 90% of your space.</AlertDescription>
+  </Alert>
+  <Alert tone="danger">
+    <AlertTitle>Payment failed</AlertTitle>
+    <AlertDescription>Update your card to keep your plan.</AlertDescription>
+  </Alert>
+</Preview>
+
+| Tone    | Use for                                         |
+| ------- | ----------------------------------------------- |
+| Info    | Neutral news and tips.                          |
+| Success | A result that went well, when it needs to stay. |
+| Warning | Something that may cause a problem soon.        |
+| Danger  | An error or a problem that blocks people.       |
+
+## States
+
+<Preview label="An alert with an action link and a close button.">
+  <Alert tone="warning" className="max-w-120" action={<IconButton size="sm" aria-label="Dismiss" className="-my-1.5 -mr-2 size-8"><CloseIcon /></IconButton>}>
+    <AlertTitle>Storage almost full</AlertTitle>
+    <AlertDescription>You have used 90% of your space.</AlertDescription>
+    <AlertActions><Link href="#states">Upgrade storage</Link></AlertActions>
+  </Alert>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Place the alert near what it is about, at the top of the form or section.">
+    <div className="flex w-full flex-col gap-3">
+      <Alert tone="danger">
+        <AlertTitle>Fix 2 fields to continue</AlertTitle>
+      </Alert>
+      <Input aria-label="Email" aria-invalid defaultValue="you@" />
+    </div>
+  </Do>
+  <Dont caption="Stack several alerts on top of each other.">
+    <div className="flex w-full flex-col gap-2">
+      <Alert tone="info"><AlertTitle>Tip</AlertTitle></Alert>
+      <Alert tone="warning"><AlertTitle>Warning</AlertTitle></Alert>
+      <Alert tone="danger"><AlertTitle>Error</AlertTitle></Alert>
+    </div>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Say what happened and what to do next.">
+    <Alert tone="danger" className="w-full">
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>Update your card to keep your plan.</AlertDescription>
+    </Alert>
+  </Do>
+  <Dont caption="Show a code or a vague message.">
+    <Alert tone="danger" className="w-full">
+      <AlertTitle>Error 402</AlertTitle>
+      <AlertDescription>Something went wrong.</AlertDescription>
+    </Alert>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Danger and Warning alerts use `role="alert"` and are read right away; Info and Success use `role="status"`.
+- The tone is shown by an icon and the title, not by color alone.
+- Only add an alert after load when something changes; alerts present at load are read as normal content.
+- A close button needs an `aria-label`.
+
+## Code
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
+<Alert tone="success">
+  <AlertTitle>Profile updated</AlertTitle>
+  <AlertDescription>Your changes are saved.</AlertDescription>
+</Alert>
+```
+
+| Prop   | Type                                          | Default  |
+| ------ | --------------------------------------------- | -------- |
+| tone   | `"info" \| "success" \| "warning" \| "danger"` | `"info"` |
+| icon   | `ReactNode \| null`                           | tone icon |
+| action | `ReactNode`                                   | —        |

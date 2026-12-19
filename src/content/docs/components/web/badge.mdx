@@ -1,0 +1,79 @@
+<Preview label="Badges for invoice states: Paid, Pending and Overdue.">
+  <Badge variant="success">Paid</Badge>
+  <Badge variant="secondary">Pending</Badge>
+  <Badge variant="danger">Overdue</Badge>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="The six badge variants.">
+  <Badge>Default</Badge>
+  <Badge variant="secondary">Secondary</Badge>
+  <Badge variant="outline">Outline</Badge>
+  <Badge variant="success">Success</Badge>
+  <Badge variant="warning">Warning</Badge>
+  <Badge variant="danger">Danger</Badge>
+</Preview>
+
+| Variant   | Use for                                    |
+| --------- | ------------------------------------------ |
+| Default   | New or highlighted items. Use sparingly.   |
+| Secondary | Neutral labels and counts.                 |
+| Outline   | Categories and tags.                       |
+| Success   | Done, paid, active.                        |
+| Warning   | Needs attention soon.                      |
+| Danger    | Failed, overdue, blocked.                  |
+
+## Sizes
+
+<Preview label="Small and medium badges, and badges with a dot.">
+  <Badge size="sm">Small</Badge>
+  <Badge size="md">Medium</Badge>
+  <Badge variant="success" dot>Online</Badge>
+  <Badge variant="warning" dot>Away</Badge>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Place a badge next to the thing it describes.">
+    <span className="flex items-center gap-2 text-small text-fg">Invoice INV-1024 <Badge variant="success">Paid</Badge></span>
+  </Do>
+  <Dont caption="Use a badge as a button. Use a Button or a Toggle.">
+    <Badge variant="outline">Click to filter</Badge>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Use one or two words.">
+    <Badge variant="warning">Expiring soon</Badge>
+  </Do>
+  <Dont caption="Write a sentence.">
+    <Badge variant="warning">Your plan expires in three days</Badge>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- A badge is plain text; its words, not its color, carry the meaning.
+- A count badge on an icon needs context for screen readers, such as "3 unread messages".
+- Every variant passes text contrast in Light and Dark.
+
+## Code
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+
+<Badge variant="success">Paid</Badge>
+<Badge variant="warning" dot>Away</Badge>
+```
+
+| Prop    | Type                                                                      | Default     |
+| ------- | ------------------------------------------------------------------------- | ----------- |
+| variant | `"default" \| "secondary" \| "outline" \| "success" \| "warning" \| "danger"` | `"default"` |
+| size    | `"sm" \| "md"`                                                            | `"sm"`      |
+| dot     | `boolean`                                                                 | `false`     |

@@ -1,0 +1,60 @@
+<NativePreview of="windows/navigation-view" label="A drawing of the navigation view from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `NavigationView`, `NavigationViewItem` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Left | A pane that collapses to icons (default). |
+| Top | Items across the top, for few destinations. |
+
+## Usage
+
+- Use the left pane for five or more destinations.
+- Put Settings at the bottom; the control adds it.
+- Let the pane collapse on smaller windows.
+
+## Content
+
+<DoDont>
+  <Do caption="Use short names with icons."><Sample kind="text">{"Home · Documents · Photos"}</Sample></Do>
+  <Dont caption="Put actions with destinations."><Sample kind="text">{"Home · Sign out"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each item with its selection; the pane button has a name.
+- Arrow keys move between items.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Pane | `{ThemeResource LiteSurfaceBrush}` |
+| Selected indicator | `{ThemeResource LitePrimaryBrush}` |
+| Selected item | `{ThemeResource LiteMutedBrush}` |
+| Icon size | `LitePlatformIconNav` |
+
+## Code
+
+```xml
+<NavigationView PaneDisplayMode="Left" IsSettingsVisible="True">
+  <NavigationView.MenuItems>
+    <NavigationViewItem Content="Home" Icon="Home" />
+    <NavigationViewItem Content="Documents" Icon="Document" />
+  </NavigationView.MenuItems>
+  <Frame x:Name="ContentFrame" />
+</NavigationView>
+```

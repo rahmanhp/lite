@@ -1,0 +1,64 @@
+<Preview label="Avatars with initials, a photo and an icon.">
+  <Avatar size={40}><AvatarFallback>AP</AvatarFallback></Avatar>
+  <Avatar size={40}><AvatarImage src="/icon-maskable-512.png" alt="Lite" /><AvatarFallback>LD</AvatarFallback></Avatar>
+  <Avatar size={40}><AvatarFallback><PersonIcon aria-hidden="true" /></AvatarFallback></Avatar>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="An avatar group of three people with a count of three more.">
+  <AvatarGroup>
+    <Avatar><AvatarFallback>AP</AvatarFallback></Avatar>
+    <Avatar><AvatarFallback>BS</AvatarFallback></Avatar>
+    <Avatar><AvatarFallback>CW</AvatarFallback></Avatar>
+    <AvatarGroupCount aria-label="3 more people">+3</AvatarGroupCount>
+  </AvatarGroup>
+</Preview>
+
+Show up to three or four avatars in a group, then a count.
+
+## Sizes
+
+<Preview label="Avatars at 24, 32, 40 and 56 pixels.">
+  <Avatar size={24}><AvatarFallback>AP</AvatarFallback></Avatar>
+  <Avatar size={32}><AvatarFallback>AP</AvatarFallback></Avatar>
+  <Avatar size={40}><AvatarFallback>AP</AvatarFallback></Avatar>
+  <Avatar size={56}><AvatarFallback>AP</AvatarFallback></Avatar>
+</Preview>
+
+Use 24 in dense lists, 32 by default, 40 in headers and 56 on profile pages.
+
+## Layout
+
+- Put the avatar before the name, centered with its first line.
+- In groups, avatars overlap with a ring in `color/bg` so each one stays readable.
+
+## Content
+
+- Use two initials, from the first and last name.
+- When there is no photo or name, show the person icon.
+
+## Accessibility
+
+- A photo needs `alt` with the person's name, or an empty `alt` when the name is next to it.
+- Initials are read as letters; if the name is next to the avatar, hide the avatar from screen readers.
+- The count in a group needs an `aria-label`, such as "3 more people".
+
+## Code
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+
+<Avatar size={40}>
+  <AvatarImage src={user.photo} alt={user.name} />
+  <AvatarFallback>AP</AvatarFallback>
+</Avatar>
+```
+
+| Prop        | Type                   | Default |
+| ----------- | ---------------------- | ------- |
+| size        | `24 \| 32 \| 40 \| 56` | `32`    |
+| src (image) | `string`               | —       |
+| alt (image) | `string`               | —       |

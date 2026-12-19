@@ -1,0 +1,59 @@
+<NativePreview of="macos/tab-view" label="A drawing of the tab view from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `TabView`, or `Settings` with tabs |
+| AppKit | `NSTabViewController` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Settings | Toolbar-style tabs in a settings window (default). |
+| Inline | Tabs inside a window pane. |
+
+## Usage
+
+- Use tabs for panes of the same kind, such as settings groups.
+- Keep tab names to one word where possible.
+- Don't nest tab views.
+
+## Content
+
+<DoDont>
+  <Do caption="Use short names for groups."><Sample kind="text">{"General · Accounts · Advanced"}</Sample></Do>
+  <Dont caption="Put actions in tabs."><Sample kind="text">{"General · Save · Quit"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads each tab with its position and selection.
+- People switch tabs with the keyboard, such as ⌘ plus a number in Settings.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Selected tab | `LiteTokens.Color.bg` |
+| Track | `LiteTokens.Color.muted` |
+| Label | `LiteTokens.Color.fg` |
+
+## Code
+
+```swift
+Settings {
+  TabView {
+    Tab("General", systemImage: "gear") { GeneralSettings() }
+    Tab("Accounts", systemImage: "person") { AccountSettings() }
+  }
+}
+```

@@ -1,0 +1,61 @@
+<NativePreview of="ios/slider" label="A drawing of the slider from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Slider` |
+| UIKit | `UISlider` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Plain | A value with no exact number needed. |
+| With icons | Symbols at both ends, such as a small and a large speaker. |
+
+## Usage
+
+- Use it when the exact number matters less than the feel, such as volume.
+- Add icons at the ends to show what low and high mean.
+- For an exact value, add a text field or use a stepper.
+
+## Content
+
+<DoDont>
+  <Do caption="Show what each end means."><Sample kind="text">{"🔈 ───●─── 🔊"}</Sample></Do>
+  <Dont caption="Use a slider for a precise number."><Sample kind="text">{"Year: ───●───"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the value as a percent, and people swipe up or down to adjust it.
+- Give the slider a label that names what it changes.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Filled track | `LiteTokens.Color.primary` |
+| Track | `LiteTokens.Color.muted` |
+| Thumb | `LiteTokens.Color.bg` |
+
+## Code
+
+```swift
+Slider(value: $volume, in: 0...1) {
+  Text("Volume")
+} minimumValueLabel: {
+  Image(systemName: "speaker")
+} maximumValueLabel: {
+  Image(systemName: "speaker.wave.3")
+}
+.tint(LiteTokens.Color.primary)
+```

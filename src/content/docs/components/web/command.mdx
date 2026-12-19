@@ -1,0 +1,78 @@
+<Preview label="A command menu with a search field and suggestions.">
+  <Command label="Command menu" className="w-full max-w-120">
+    <CommandInput aria-label="Search commands" placeholder="Type a command or search…" />
+    <CommandList label="Results">
+      <CommandEmpty>No results found.</CommandEmpty>
+      <CommandGroup heading="Suggestions">
+        <CommandItem><FolderIcon />New project<CommandShortcut>⌘N</CommandShortcut></CommandItem>
+        <CommandItem><CalendarIcon />Open calendar</CommandItem>
+      </CommandGroup>
+      <CommandSeparator />
+      <CommandGroup heading="Settings">
+        <CommandItem><PersonIcon />Profile<CommandShortcut>⌘P</CommandShortcut></CommandItem>
+        <CommandItem><SettingsIcon />Theme</CommandItem>
+      </CommandGroup>
+    </CommandList>
+  </Command>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+Show the command menu inline, as above, or open it in a Dialog with a shortcut such as <Kbd>⌘</Kbd> <Kbd>K</Kbd>. The search on this site is a command menu in a dialog.
+
+## States
+
+Type in the field to filter the list. When nothing matches, the empty text shows. Items can be disabled.
+
+## Layout
+
+- Group results by kind, such as Pages, Actions and Settings, with the most likely group first.
+- Show recent or suggested items before people type.
+
+## Content
+
+<DoDont>
+  <Do caption="Write items as actions or places: Open calendar, New project.">
+    <div className="flex w-full flex-col rounded-md border border-line bg-bg py-1 text-small shadow-md">
+      <span className="px-3 py-1.5">New project</span>
+      <span className="px-3 py-1.5">Open calendar</span>
+    </div>
+  </Do>
+  <Dont caption="Use vague items that don't say what happens.">
+    <div className="flex w-full flex-col rounded-md border border-line bg-bg py-1 text-small shadow-md">
+      <span className="px-3 py-1.5">Project</span>
+      <span className="px-3 py-1.5">Calendar stuff</span>
+    </div>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The field is a combobox that controls the list; the arrow keys move the active item and Enter runs it.
+- Group headings are read as people move into a group.
+- Give the menu, the field and the list a name with `label` and `aria-label`.
+
+## Code
+
+```tsx
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+
+<Command label="Command menu">
+  <CommandInput aria-label="Search commands" placeholder="Type a command or search…" />
+  <CommandList label="Results">
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem onSelect={newProject}>New project</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+| Prop                 | Type                      | Default |
+| -------------------- | ------------------------- | ------- |
+| label                | `string`                  | —       |
+| onSelect (item)      | `(value: string) => void` | —       |
+| disabled (item)      | `boolean`                 | `false` |
+| heading (group)      | `ReactNode`               | —       |

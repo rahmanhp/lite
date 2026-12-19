@@ -1,0 +1,80 @@
+<Preview label="A data table of invoices with search, sorting, row selection and pages.">
+  <DataTableDemo
+    className="w-full max-w-150"
+    idKey="invoice"
+    pageSize={3}
+    columns={[
+      { key: "invoice", header: "Invoice", sortable: true },
+      { key: "status", header: "Status", badges: { Paid: "success", Pending: "secondary", Overdue: "danger" } },
+      { key: "amount", header: "Amount", align: "end", sortable: true, money: true },
+    ]}
+    rows={[
+      { invoice: "INV-1024", status: "Paid", amount: 250 },
+      { invoice: "INV-1025", status: "Pending", amount: 150 },
+      { invoice: "INV-1026", status: "Overdue", amount: 350 },
+      { invoice: "INV-1027", status: "Paid", amount: 450 },
+      { invoice: "INV-1028", status: "Pending", amount: 550 },
+    ]}
+    labels={{
+      search: "Search invoices",
+      selectAll: "Select all invoices",
+      selectRow: "Select",
+      selected: "{count} of {total} selected",
+      previous: "Previous",
+      next: "Next",
+      empty: "No invoices found.",
+    }}
+  />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+Turn on only what people need: search for long lists, sorting on columns people compare, selection when there are bulk actions, and pages when there are more than about 20 rows. A short, fixed list is better as a plain Table.
+
+## States
+
+- Sorted columns show an arrow, and the heading says the order to screen readers.
+- Selected rows are tinted, and the toolbar shows how many are selected.
+- When a search finds nothing, the empty text replaces the rows.
+
+## Layout
+
+- Put search and filters above the table, and pagination below it.
+- Bulk actions appear in the toolbar once rows are selected.
+- On narrow screens the table scrolls sideways inside its container.
+
+## Content
+
+- Say what the search covers in its placeholder: "Search invoices".
+- Keep the empty text helpful: "No invoices found. Try another search."
+
+## Accessibility
+
+- Sort buttons sit in the column headings and set `aria-sort` on the column.
+- Each row checkbox has a name with the row, such as "Select INV-1024".
+- The search field has a label, and the selected count is announced politely.
+
+## Code
+
+```tsx
+import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+
+const columns: DataTableColumn<Invoice>[] = [
+  { key: "id", header: "Invoice", cell: (row) => row.id, sortValue: (row) => row.id },
+  { key: "amount", header: "Amount", cell: (row) => money.format(row.amount), align: "end" },
+];
+
+<DataTable columns={columns} rows={invoices} getRowId={(row) => row.id} pageSize={10} labels={labels} />
+```
+
+| Prop        | Type                         | Default |
+| ----------- | ---------------------------- | ------- |
+| columns     | `DataTableColumn<Row>[]`     | required |
+| rows        | `Row[]`                      | required |
+| getRowId    | `(row: Row) => string`       | required |
+| labels      | `DataTableLabels`            | required |
+| searchText  | `(row: Row) => string`       | —       |
+| pageSize    | `number`                     | —       |
+| toolbar     | `ReactNode`                  | —       |

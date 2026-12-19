@@ -1,0 +1,62 @@
+<NativePreview of="macos/sidebar" label="A drawing of the sidebar from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `NavigationSplitView` with a `List` in the sidebar column |
+| AppKit | `NSSplitViewController` with a sidebar item |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Source list | Sections of places (default). |
+| Collapsible | People can hide it from the toolbar. |
+
+## Usage
+
+- Group places in sections with short headers.
+- Use SF Symbols for each row, tinted with the accent color.
+- Let people resize and hide the sidebar.
+
+## Content
+
+<DoDont>
+  <Do caption="Group places under short headers."><Sample kind="text">{"Favorites: Inbox · Drafts · Sent"}</Sample></Do>
+  <Dont caption="Put commands in the sidebar."><Sample kind="text">{"Delete · Export"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads rows with their counts; section headers are headings.
+- Arrow keys move between rows.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.materialBar` |
+| Selected row | `LiteTokens.Color.muted` |
+| Symbol | `LiteTokens.Color.link` |
+
+## Code
+
+```swift
+NavigationSplitView {
+  List(selection: $folder) {
+    Section("Favorites") {
+      Label("Inbox", systemImage: "tray").tag(Folder.inbox)
+    }
+  }
+} detail: {
+  FolderView(folder)
+}
+```

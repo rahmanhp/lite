@@ -14,7 +14,7 @@ export function HomePage() {
   return (
     <>
       <SiteHeader variant="home" />
-      <main id="content">
+      <main id="main">
         <Hero />
         <StartHere />
         <Platforms />

@@ -1,0 +1,84 @@
+<Preview label="An empty state for a project list with a Create project button.">
+  <EmptyState className="max-w-90">
+    <EmptyStateIcon><FolderIcon /></EmptyStateIcon>
+    <EmptyStateTitle>No projects yet</EmptyStateTitle>
+    <EmptyStateDescription>Create a project to start adding pages and inviting your team.</EmptyStateDescription>
+    <Button size="sm"><PlusIcon />Create project</Button>
+  </EmptyState>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="An empty state for no search results.">
+  <EmptyState className="max-w-90">
+    <EmptyStateIcon><SearchIcon /></EmptyStateIcon>
+    <EmptyStateTitle>No results for “invoce”</EmptyStateTitle>
+    <EmptyStateDescription>Check the spelling or try a shorter search.</EmptyStateDescription>
+    <Button size="sm" variant="secondary">Clear search</Button>
+  </EmptyState>
+</Preview>
+
+| Variant    | Use for                                           |
+| ---------- | ------------------------------------------------- |
+| First use  | Nothing has been made yet; invite people to start. |
+| No results | A search or filter found nothing; help them widen it. |
+| Cleared    | Everything is done, such as an empty inbox.       |
+
+## Layout
+
+<DoDont>
+  <Do caption="Center the empty state where the content would be.">
+    <EmptyState className="w-full">
+      <EmptyStateIcon><FileIcon /></EmptyStateIcon>
+      <EmptyStateTitle>No files</EmptyStateTitle>
+      <Button size="sm">Upload file</Button>
+    </EmptyState>
+  </Do>
+  <Dont caption="Leave a blank area, or show an empty table with only its headers.">
+    <div className="w-full rounded-md border border-line p-3 text-caption text-fg-muted">Name · Size · Modified</div>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Say what will be here and give one clear next step.">
+    <EmptyState className="w-full">
+      <EmptyStateTitle>No invoices yet</EmptyStateTitle>
+      <EmptyStateDescription>Invoices appear here after your first payment.</EmptyStateDescription>
+    </EmptyState>
+  </Do>
+  <Dont caption="Say only that there is no data.">
+    <EmptyState className="w-full">
+      <EmptyStateTitle>No data</EmptyStateTitle>
+    </EmptyState>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The title is an `h3`, so it fits under a page section; keep the heading order of your page.
+- The icon is decorative and hidden from screen readers.
+- After a search, announce "No results" with a status region so screen reader users know.
+
+## Code
+
+```tsx
+import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state";
+
+<EmptyState>
+  <EmptyStateIcon><FolderStrokeIcon /></EmptyStateIcon>
+  <EmptyStateTitle>No projects yet</EmptyStateTitle>
+  <EmptyStateDescription>Create a project to start.</EmptyStateDescription>
+  <Button size="sm">Create project</Button>
+</EmptyState>
+```
+
+| Part                  | Element                 |
+| --------------------- | ----------------------- |
+| EmptyState            | `div`, centered column  |
+| EmptyStateIcon        | 48px circle in `muted`  |
+| EmptyStateTitle       | `h3`, `text-h5`         |
+| EmptyStateDescription | `p`, `text-small` muted |

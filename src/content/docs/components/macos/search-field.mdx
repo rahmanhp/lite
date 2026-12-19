@@ -1,0 +1,60 @@
+<NativePreview of="macos/search-field" label="A drawing of the search field from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `.searchable(text:)` |
+| AppKit | `NSSearchField`, `NSSearchToolbarItem` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Toolbar | Search for the whole window (default). |
+| Inline | Search inside a sidebar or a panel. |
+
+## Usage
+
+- Put window-wide search at the trailing end of the toolbar.
+- Filter as people type for local content.
+- Support ⌘F to focus the field.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the prompt short."><Sample kind="field">{"Search"}</Sample></Do>
+  <Dont caption="Write instructions as the prompt."><Sample kind="field">{"Click here and type to search all items"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The field reads as "search text field"; the clear button has a label.
+- ⌘F moves focus to the field.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `LiteTokens.Color.muted` |
+| Text | `LiteTokens.Color.fg` |
+| Prompt | `LiteTokens.Color.fgMuted` |
+| Corner | `LiteTokens.Platform.radiusControl` |
+
+## Code
+
+```swift
+NavigationSplitView {
+  Sidebar()
+} detail: {
+  Library()
+}
+.searchable(text: $query)
+```

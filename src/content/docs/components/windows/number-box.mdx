@@ -1,0 +1,55 @@
+<NativePreview of="windows/number-box" label="A drawing of the number box from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `NumberBox` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Plain | A field for numbers (default). |
+| Spin buttons | Up and down buttons, with `SpinButtonPlacementMode`. |
+
+## Usage
+
+- Set a minimum and maximum.
+- Use spin buttons for small ranges.
+- Turn on `AcceptsExpression` for fields where math helps.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for counts and amounts."><Sample kind="text">{"Quantity: [2] ⇅"}</Sample></Do>
+  <Dont caption="Use it for numbers that aren't amounts."><Sample kind="text">{"Phone number: [⇅]"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the header and value; arrow keys step the value.
+- Errors from validation are read with the field.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Focus underline | `{ThemeResource LitePrimaryBrush}` |
+| Corner | `LitePlatformRadiusControl` |
+
+## Code
+
+```xml
+<NumberBox Header="Quantity" Value="2" Minimum="1" Maximum="99"
+           SpinButtonPlacementMode="Inline" />
+```

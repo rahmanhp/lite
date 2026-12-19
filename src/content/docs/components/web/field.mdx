@@ -1,0 +1,97 @@
+<Preview label="An email field with a label, input and help text.">
+  <Field className="w-full max-w-70">
+    <FieldLabel>Email</FieldLabel>
+    <FieldControl><Input type="email" placeholder="you@example.com" /></FieldControl>
+    <FieldMessage>We only use it to sign you in.</FieldMessage>
+  </Field>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A field with an error and a disabled field.">
+  <Field invalid className="w-full max-w-60">
+    <FieldLabel>Email</FieldLabel>
+    <FieldControl><Input type="email" defaultValue="you@example" /></FieldControl>
+    <FieldMessage>Enter an email like name@example.com.</FieldMessage>
+  </Field>
+  <Field disabled className="w-full max-w-60">
+    <FieldLabel>Email</FieldLabel>
+    <FieldControl><Input type="email" placeholder="you@example.com" /></FieldControl>
+    <FieldMessage>Ask an admin to change it.</FieldMessage>
+  </Field>
+</Preview>
+
+Field works with any control: Input, Textarea, Select, Combobox and more.
+
+## Layout
+
+<DoDont>
+  <Do caption="Stack fields in one column, with the same gap between them.">
+    <div className="flex w-full flex-col gap-4">
+      <Field>
+        <FieldLabel>First name</FieldLabel>
+        <FieldControl><Input /></FieldControl>
+      </Field>
+      <Field>
+        <FieldLabel>Last name</FieldLabel>
+        <FieldControl><Input /></FieldControl>
+      </Field>
+    </div>
+  </Do>
+  <Dont caption="Put the help text far from its field.">
+    <div className="flex w-full flex-col gap-4">
+      <Field>
+        <FieldLabel>Password</FieldLabel>
+        <FieldControl><Input type="password" /></FieldControl>
+      </Field>
+      <p className="text-caption text-fg-muted">Use 12 or more characters.</p>
+    </div>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Say what went wrong and how to fix it.">
+    <Field invalid className="w-full">
+      <FieldLabel>Password</FieldLabel>
+      <FieldControl><Input type="password" defaultValue="short" /></FieldControl>
+      <FieldMessage>Use 12 or more characters.</FieldMessage>
+    </Field>
+  </Do>
+  <Dont caption="Blame people or only say that it is wrong.">
+    <Field invalid className="w-full">
+      <FieldLabel>Password</FieldLabel>
+      <FieldControl><Input type="password" defaultValue="short" /></FieldControl>
+      <FieldMessage>Invalid input.</FieldMessage>
+    </Field>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Field links the label to the control and the message with `aria-describedby`, so the help or error is read with the field.
+- `invalid` sets `aria-invalid` on the control and shows the message in `color/danger` with an icon, not color alone.
+- Check fields when people leave them or submit, not on every key press.
+
+## Code
+
+```tsx
+import { Field, FieldControl, FieldLabel, FieldMessage } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+<Field invalid={!!error}>
+  <FieldLabel>Email</FieldLabel>
+  <FieldControl>
+    <Input type="email" />
+  </FieldControl>
+  <FieldMessage>{error ?? "We only use it to sign you in."}</FieldMessage>
+</Field>
+```
+
+| Prop     | Type      | Default |
+| -------- | --------- | ------- |
+| invalid  | `boolean` | `false` |
+| disabled | `boolean` | `false` |

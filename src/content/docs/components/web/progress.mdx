@@ -1,0 +1,60 @@
+<Preview label="An upload progress bar at 60 percent.">
+  <div className="w-full max-w-70">
+    <Progress value={60} label="Uploading photos" />
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="Progress bars at 0, 25, 75 and 100 percent." className="flex-col items-stretch">
+  <Progress value={0} label="Not started" />
+  <Progress value={25} label="Copying files" />
+  <Progress value={75} label="Almost done" />
+  <Progress value={100} label="Done" />
+</Preview>
+
+## Variants
+
+<Preview label="A progress bar without a visible label.">
+  <div className="w-full max-w-70">
+    <Progress value={40} aria-label="Profile complete" />
+  </div>
+</Preview>
+
+Without a visible label, give the bar an `aria-label`.
+
+## Layout
+
+<DoDont>
+  <Do caption="Use a progress bar when you know how much is left.">
+    <div className="w-full"><Progress value={45} label="Exporting 9 of 20" /></div>
+  </Do>
+  <Dont caption="Fake progress when you don't know it. Use a Spinner.">
+    <div className="w-full"><Progress value={50} label="Loading" /></div>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Say what is in progress: "Uploading 3 photos", not "Please wait".
+- When it ends, replace the bar with the result, such as a Toast or the uploaded file.
+
+## Accessibility
+
+- Progress has `role="progressbar"` with its value, and the label names it.
+- Don't announce every step; screen readers can read the value when people ask.
+
+## Code
+
+```tsx
+import { Progress } from "@/components/ui/progress";
+
+<Progress value={60} label="Uploading photos" />
+```
+
+| Prop  | Type         | Default  |
+| ----- | ------------ | -------- |
+| value | `number` (0–100) | required |
+| label | `ReactNode`  | —        |

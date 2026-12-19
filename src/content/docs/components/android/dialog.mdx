@@ -1,0 +1,61 @@
+<NativePreview of="android/dialog" label="A drawing of the dialog from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| Compose | `AlertDialog` |
+| Views | `MaterialAlertDialogBuilder` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Basic | A title, text and two actions (default). |
+| Full-screen | A task on small screens, such as a new event. |
+
+## Usage
+
+- Use dialogs for decisions people must make now.
+- Name the confirm action, such as Delete, and keep Cancel.
+- Keep the text to one or two sentences.
+
+## Content
+
+<DoDont>
+  <Do caption="Ask a short question about the action."><Sample kind="title">{"Delete 3 photos?"}</Sample></Do>
+  <Dont caption="Ask a vague question."><Sample kind="title">{"Are you sure?"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the title and text; focus moves into the dialog.
+- Back dismisses it, like Cancel.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteLightColors` or `LiteDarkColors`, picked with `isSystemInDarkTheme()`. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Container | `colors.bg` |
+| Title | `colors.fg` |
+| Text | `colors.fgMuted` |
+| Shape | `LitePlatform.RadiusSheet` |
+
+## Code
+
+```kotlin
+AlertDialog(
+  onDismissRequest = { open = false },
+  title = { Text("Delete 3 photos?") },
+  text = { Text("They will be removed from all your devices.") },
+  confirmButton = { TextButton(onClick = { delete() }) { Text("Delete") } },
+  dismissButton = { TextButton(onClick = { open = false }) { Text("Cancel") } },
+)
+```

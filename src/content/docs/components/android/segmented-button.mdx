@@ -1,0 +1,63 @@
+<NativePreview of="android/segmented-button" label="A drawing of the segmented button from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| Compose | `SingleChoiceSegmentedButtonRow`, `MultiChoiceSegmentedButtonRow` |
+| Views | `MaterialButtonToggleGroup` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Single select | Pick one option (default). |
+| Multi select | Pick several options. |
+
+## Usage
+
+- Use two to five segments with short labels.
+- Show a check on selected segments.
+- Use it for options or views, not for actions.
+
+## Content
+
+<DoDont>
+  <Do caption="Use short labels of the same kind."><Sample kind="text">{"Day · Week · Month"}</Sample></Do>
+  <Dont caption="Mix actions with options."><Sample kind="text">{"Save · Week · Share"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads each segment with its position and selection.
+- Each segment keeps a 48 dp touch target.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteLightColors` or `LiteDarkColors`, picked with `isSystemInDarkTheme()`. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Selected container | `colors.primarySubtle` |
+| Outline | `colors.lineStrong` |
+| Label | `colors.fg` |
+| Shape | `LiteRadius.Full` |
+
+## Code
+
+```kotlin
+SingleChoiceSegmentedButtonRow {
+  options.forEachIndexed { i, label ->
+    SegmentedButton(
+      selected = i == selected,
+      onClick = { selected = i },
+      shape = SegmentedButtonDefaults.itemShape(i, options.size),
+    ) { Text(label) }
+  }
+}
+```

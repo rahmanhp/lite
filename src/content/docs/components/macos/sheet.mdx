@@ -1,0 +1,57 @@
+<NativePreview of="macos/sheet" label="A drawing of the sheet from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `.sheet` |
+| AppKit | `NSWindow.beginSheet` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Form | A short task with Cancel and a default button (default). |
+| Document | A larger task, such as export options. |
+
+## Usage
+
+- Use a sheet for a task tied to one window.
+- Put Cancel and the default button at the trailing bottom.
+- Ask before closing a sheet with unsaved changes.
+
+## Content
+
+<DoDont>
+  <Do caption="Put the default action last."><Sample kind="text">{"Cancel   Export"}</Sample></Do>
+  <Dont caption="Leave people without a clear way to finish."><Sample kind="text">{"Close"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Focus moves into the sheet; Escape cancels it.
+- The default button responds to Return.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Corner | `LiteTokens.Platform.radiusSheet` |
+| Padding | `LiteTokens.Space.s5` |
+
+## Code
+
+```swift
+.sheet(isPresented: $exporting) {
+  ExportOptions()
+    .frame(minWidth: 420)
+}
+```

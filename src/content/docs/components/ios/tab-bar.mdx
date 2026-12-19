@@ -1,0 +1,59 @@
+<NativePreview of="ios/tab-bar" label="A drawing of the tab bar from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `TabView` with `Tab` |
+| UIKit | `UITabBarController` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Tab bar | Three to five sections on iPhone (default). |
+| Sidebar adaptable | On iPad, tabs that can become a sidebar with `.tabViewStyle(.sidebarAdaptable)`. |
+
+## Usage
+
+- Use three to five tabs, each a section people visit often.
+- Keep tabs visible on every screen of their section.
+- Don't use tabs for actions; tabs only switch sections.
+
+## Content
+
+<DoDont>
+  <Do caption="Use one-word names with SF Symbols."><Sample kind="text">{"Home · Search · Profile"}</Sample></Do>
+  <Dont caption="Put actions in the tab bar."><Sample kind="text">{"Home · New post · Log out"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads each tab with its position and selection, such as "Search, tab, 2 of 3".
+- Tab labels grow with Dynamic Type; Large Content Viewer shows them at large sizes.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bar | `LiteTokens.Color.materialBar` |
+| Selected | `LiteTokens.Color.link` |
+| Unselected | `LiteTokens.Color.fgMuted` |
+| Icon size | `LiteTokens.Platform.iconNav` |
+
+## Code
+
+```swift
+TabView {
+  Tab("Home", systemImage: "house") { HomeView() }
+  Tab("Search", systemImage: "magnifyingglass") { SearchView() }
+}
+.tint(LiteTokens.Color.link)
+```

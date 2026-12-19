@@ -1,0 +1,60 @@
+<NativePreview of="macos/text-field" label="A drawing of the text field from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `TextField`, `SecureField` |
+| AppKit | `NSTextField`, `NSSecureTextField` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Rounded | Most fields (default). |
+| Secure | Passwords. |
+| With label | A trailing-aligned label in a `Form`. |
+
+## Usage
+
+- In forms, align labels on the trailing edge, before the field.
+- Size the field to the length of the expected answer.
+- Validate when people leave the field, not on every key.
+
+## Content
+
+<DoDont>
+  <Do caption="Put a short label before the field."><Sample kind="text">{"Name:  [Alex Morgan   ]"}</Sample></Do>
+  <Dont caption="Put the only instructions in the prompt."><Sample kind="field">{"Type your full legal name here"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label from the `Form` row, the value and "text field".
+- Tab moves between fields; keep the order of the layout.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Text | `LiteTokens.Color.fg` |
+| Focus ring | `LiteTokens.Color.ring` |
+| Corner | `LiteTokens.Platform.radiusControl` |
+
+## Code
+
+```swift
+Form {
+  TextField("Name", text: $name)
+  SecureField("Password", text: $password)
+}
+```

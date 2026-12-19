@@ -1,0 +1,117 @@
+<Preview label="A Country combobox that filters as you type.">
+  <div className="flex w-full max-w-70 flex-col gap-1.5">
+    <Label id="combobox-country-label">Country</Label>
+    <Combobox
+      aria-labelledby="combobox-country-label"
+      placeholder="Search countries"
+      emptyText="No country found."
+      options={[
+        { value: "au", label: "Australia" },
+        { value: "br", label: "Brazil" },
+        { value: "in", label: "India" },
+        { value: "id", label: "Indonesia" },
+        { value: "jp", label: "Japan" },
+        { value: "nl", label: "Netherlands" },
+        { value: "us", label: "United States" },
+      ]}
+    />
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A combobox with a chosen value, and a disabled one.">
+  <Combobox
+    className="w-56"
+    aria-label="Assignee"
+    defaultValue="ayu"
+    placeholder="Search people"
+    emptyText="No one found."
+    options={[
+      { value: "ayu", label: "Ayu Pratama" },
+      { value: "budi", label: "Budi Santoso" },
+    ]}
+  />
+  <Combobox
+    className="w-56"
+    aria-label="Assignee, disabled"
+    placeholder="Disabled"
+    emptyText="No one found."
+    disabled
+    options={[{ value: "ayu", label: "Ayu Pratama" }]}
+  />
+</Preview>
+
+Type to filter the list; when nothing matches, the empty text says so.
+
+## Layout
+
+<DoDont>
+  <Do caption="Use a combobox for long lists that people search by name.">
+    <Combobox
+      className="w-full"
+      aria-label="Time zone"
+      placeholder="Search time zones"
+      emptyText="No time zone found."
+      options={[
+        { value: "jkt", label: "Asia/Jakarta" },
+        { value: "sgp", label: "Asia/Singapore" },
+        { value: "tyo", label: "Asia/Tokyo" },
+      ]}
+    />
+  </Do>
+  <Dont caption="Use a combobox for three fixed options. Use a Select or a Radio Group.">
+    <Combobox
+      className="w-full"
+      aria-label="Size"
+      placeholder="Search sizes"
+      emptyText="No size found."
+      options={[
+        { value: "s", label: "Small" },
+        { value: "m", label: "Medium" },
+        { value: "l", label: "Large" },
+      ]}
+    />
+  </Dont>
+</DoDont>
+
+## Content
+
+- The placeholder says what people can search for, such as "Search countries".
+- The empty text says nothing matched and, if you can, what to try instead.
+- Keep option labels short and unique, so filtering finds one clear match.
+
+## Accessibility
+
+- The input has `role="combobox"`, with `aria-expanded` and `aria-controls` while the list is open.
+- The arrow keys move through matches, Enter picks one and Escape closes the list.
+- The active option is announced as people move; the chosen one is marked selected.
+- Give it a label with `aria-labelledby` or `aria-label`.
+
+## Code
+
+```tsx
+import { Combobox } from "@/components/ui/combobox";
+
+<Combobox
+  aria-label="Country"
+  placeholder="Search countries"
+  emptyText="No country found."
+  options={[
+    { value: "id", label: "Indonesia" },
+    { value: "jp", label: "Japan" },
+  ]}
+/>
+```
+
+| Prop          | Type                                  | Default |
+| ------------- | ------------------------------------- | ------- |
+| options       | `{ value: string; label: string }[]`  | required |
+| value         | `string`                              | —       |
+| defaultValue  | `string`                              | `""`    |
+| onValueChange | `(value: string) => void`             | —       |
+| placeholder   | `string`                              | —       |
+| emptyText     | `string`                              | —       |
+| disabled      | `boolean`                             | `false` |

@@ -1,0 +1,85 @@
+<Preview label="A More actions button that opens a menu with Edit, Duplicate, Share, Archive and Delete.">
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild><IconButton variant="secondary" aria-label="More actions"><MoreIcon /></IconButton></DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuItem><EditIcon />Edit<DropdownMenuShortcut>⌘E</DropdownMenuShortcut></DropdownMenuItem>
+      <DropdownMenuItem><CopyIcon />Duplicate<DropdownMenuShortcut>⌘D</DropdownMenuShortcut></DropdownMenuItem>
+      <DropdownMenuItem><ShareIcon />Share</DropdownMenuItem>
+      <DropdownMenuItem disabled><ArchiveIcon />Archive</DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem tone="danger"><TrashIcon />Delete</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A menu with a group label and plain items.">
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild><Button variant="secondary">Account</Button></DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuLabel>ayu@example.com</DropdownMenuLabel>
+      <DropdownMenuItem><PersonIcon />Profile</DropdownMenuItem>
+      <DropdownMenuItem><SettingsIcon />Settings</DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem>Sign out</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</Preview>
+
+## States
+
+Items highlight on hover and keyboard focus. Disabled items stay in place, so the menu keeps its shape. Danger items use `color/danger` for actions that delete.
+
+## Layout
+
+- Group related items and split groups with a separator; put destructive items last.
+- Keep menus to about seven items; for more, add labels or use a Command.
+
+## Content
+
+<DoDont>
+  <Do caption="Start each item with a verb, in sentence case.">
+    <div className="flex w-40 flex-col rounded-md border border-line bg-bg py-1 text-small shadow-md">
+      <span className="px-3 py-1.5">Rename</span>
+      <span className="px-3 py-1.5">Move to folder</span>
+    </div>
+  </Do>
+  <Dont caption="Write long items, or end them with a period.">
+    <div className="flex w-40 flex-col rounded-md border border-line bg-bg py-1 text-small shadow-md">
+      <span className="px-3 py-1.5">You can rename this.</span>
+      <span className="px-3 py-1.5">Folder options here.</span>
+    </div>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The trigger has `aria-haspopup` and `aria-expanded`; Enter, Space or Arrow Down opens the menu.
+- The arrow keys move between items, typing jumps to an item, Escape closes and returns focus.
+- Shortcuts are shown for reference; wire them up separately.
+
+## Code
+
+```tsx
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <IconButton aria-label="More actions"><DotsThreeHorizontalStrokeIcon /></IconButton>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem onSelect={edit}>Edit</DropdownMenuItem>
+    <DropdownMenuItem tone="danger" onSelect={remove}>Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+| Prop                 | Type                             | Default     |
+| -------------------- | -------------------------------- | ----------- |
+| align (content)      | `"start" \| "center" \| "end"`   | `"start"`   |
+| tone (item)          | `"default" \| "danger"`          | `"default"` |
+| onSelect (item)      | `(event) => void`                | —           |
+| disabled (item)      | `boolean`                        | `false`     |

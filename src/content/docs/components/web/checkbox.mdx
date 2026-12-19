@@ -1,0 +1,122 @@
+<Preview label="A checkbox to accept the terms, checked.">
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-terms" defaultChecked />
+    <Label htmlFor="checkbox-terms" className="font-regular">I agree to the terms</Label>
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A checkbox that is off, one that is on, and one that is mixed.">
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-off" />
+    <Label htmlFor="checkbox-off" className="font-regular">Off</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-on" defaultChecked />
+    <Label htmlFor="checkbox-on" className="font-regular">On</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-mixed" defaultChecked="indeterminate" />
+    <Label htmlFor="checkbox-mixed" className="font-regular">Mixed</Label>
+  </div>
+</Preview>
+
+Mixed shows that some, but not all, of the items below it are checked.
+
+## Sizes
+
+<Preview label="Small, medium and large checkboxes.">
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-sm" size="sm" defaultChecked />
+    <Label htmlFor="checkbox-sm" className="text-caption font-regular">Small</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-md" size="md" defaultChecked />
+    <Label htmlFor="checkbox-md" className="font-regular">Medium</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-lg" size="lg" defaultChecked />
+    <Label htmlFor="checkbox-lg" className="text-body font-regular">Large</Label>
+  </div>
+</Preview>
+
+## States
+
+<Preview label="A disabled checkbox that is off and one that is on.">
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-disabled-off" disabled />
+    <Label htmlFor="checkbox-disabled-off" className="font-regular">Disabled</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Checkbox id="checkbox-disabled-on" disabled defaultChecked />
+    <Label htmlFor="checkbox-disabled-on" className="font-regular">Disabled and on</Label>
+  </div>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Stack options in a column, with the box before the label.">
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <Checkbox id="checkbox-do-email" defaultChecked />
+        <Label htmlFor="checkbox-do-email" className="font-regular">Email</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <Checkbox id="checkbox-do-sms" />
+        <Label htmlFor="checkbox-do-sms" className="font-regular">Text message</Label>
+      </div>
+    </div>
+  </Do>
+  <Dont caption="Put the label before the box, or far away from it.">
+    <div className="flex w-full items-center justify-between">
+      <Label htmlFor="checkbox-dont" className="font-regular">Email</Label>
+      <Checkbox id="checkbox-dont" />
+    </div>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Write the label as a positive statement.">
+    <div className="flex items-center gap-2">
+      <Checkbox id="checkbox-content-do" />
+      <Label htmlFor="checkbox-content-do" className="font-regular">Send me product updates</Label>
+    </div>
+  </Do>
+  <Dont caption="Use a negative label, so checking it means no.">
+    <div className="flex items-center gap-2">
+      <Checkbox id="checkbox-content-dont" />
+      <Label htmlFor="checkbox-content-dont" className="font-regular">Don't send me updates</Label>
+    </div>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Link every checkbox to a Label with `htmlFor`, so clicking the text checks the box.
+- Space checks and unchecks it; mixed is announced as "mixed".
+- Wrap a set in a `fieldset` with a `legend`, or a group with an `aria-label`.
+- The check mark, not color alone, shows the state.
+
+## Code
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+
+<Checkbox id="terms" />
+<Label htmlFor="terms">I agree to the terms</Label>
+```
+
+| Prop            | Type                                        | Default |
+| --------------- | ------------------------------------------- | ------- |
+| checked         | `boolean \| "indeterminate"`                | —       |
+| defaultChecked  | `boolean \| "indeterminate"`                | `false` |
+| onCheckedChange | `(checked: boolean \| "indeterminate") => void` | —   |
+| size            | `"sm" \| "md" \| "lg"`                      | `"md"`  |
+| disabled        | `boolean`                                   | `false` |

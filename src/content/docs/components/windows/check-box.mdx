@@ -1,0 +1,55 @@
+<NativePreview of="windows/check-box" label="A drawing of the check box from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `CheckBox`, with `IsThreeState` for a mixed state |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Two-state | Checked or unchecked (default). |
+| Three-state | Adds indeterminate for a parent of a group. |
+
+## Usage
+
+- Use check boxes for independent options.
+- Write labels as the thing that is turned on.
+- For a setting that applies right away, use a toggle switch.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what turns on."><Sample kind="text">{"☑ Remember me"}</Sample></Do>
+  <Dont caption="Write a negative label."><Sample kind="text">{"☑ Don't remember me"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the content and "checked", "unchecked" or "indeterminate".
+- Space toggles the focused check box.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Checked fill | `{ThemeResource LitePrimaryBrush}` |
+| Check | `{ThemeResource LitePrimaryFgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Corner | `LiteRadiusSm` |
+
+## Code
+
+```xml
+<CheckBox Content="Remember me"
+          IsChecked="{x:Bind ViewModel.Remember, Mode=TwoWay}" />
+```

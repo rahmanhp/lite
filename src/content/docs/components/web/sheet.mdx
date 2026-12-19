@@ -1,0 +1,98 @@
+<Preview label="A button that opens a Filters sheet from the right.">
+  <Sheet>
+    <SheetTrigger asChild><Button variant="secondary"><FilterIcon />Filters</Button></SheetTrigger>
+    <SheetContent closeLabel="Close">
+      <SheetHeader>
+        <SheetTitle>Filters</SheetTitle>
+        <SheetDescription>Show only the projects you need.</SheetDescription>
+      </SheetHeader>
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <Checkbox id="sheet-open" size="sm" defaultChecked />
+          <Label htmlFor="sheet-open" className="text-caption font-regular">Open</Label>
+        </div>
+        <div className="flex items-center gap-2">
+          <Checkbox id="sheet-closed" size="sm" />
+          <Label htmlFor="sheet-closed" className="text-caption font-regular">Closed</Label>
+        </div>
+      </div>
+      <SheetFooter>
+        <Button variant="ghost" size="sm">Reset</Button>
+        <SheetClose asChild><Button size="sm">Apply</Button></SheetClose>
+      </SheetFooter>
+    </SheetContent>
+  </Sheet>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Buttons that open a sheet from the right and from the bottom.">
+  <Sheet>
+    <SheetTrigger asChild><Button variant="secondary">From the right</Button></SheetTrigger>
+    <SheetContent side="right" closeLabel="Close">
+      <SheetHeader>
+        <SheetTitle>Details</SheetTitle>
+        <SheetDescription>On wide screens, a sheet keeps the page in view beside it.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+  <Sheet>
+    <SheetTrigger asChild><Button variant="secondary">From the bottom</Button></SheetTrigger>
+    <SheetContent side="bottom" closeLabel="Close">
+      <SheetHeader>
+        <SheetTitle>Share</SheetTitle>
+        <SheetDescription>On phones, a bottom sheet is easy to reach with a thumb.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+</Preview>
+
+| Side   | Use for                                       |
+| ------ | --------------------------------------------- |
+| Right  | Filters, details and settings on wide screens. |
+| Bottom | Short choices and actions on phones.          |
+
+## Layout
+
+- Use a sheet when people need the page for context while they work, such as filtering a list.
+- Keep the actions in the footer; Apply comes last.
+- For a short, blocking task, use a Dialog instead.
+
+## Content
+
+- The title names what is inside: "Filters", "Order details".
+- If changes apply only on Apply, say so, and keep Reset close by.
+
+## Accessibility
+
+- A sheet is a modal dialog: focus moves in, stays inside and returns to the trigger when it closes.
+- Escape and the close button close it.
+- The title names it for screen readers.
+
+## Code
+
+```tsx
+import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+
+<Sheet>
+  <SheetTrigger asChild>
+    <Button variant="secondary">Filters</Button>
+  </SheetTrigger>
+  <SheetContent side="right" closeLabel="Close">
+    <SheetHeader>
+      <SheetTitle>Filters</SheetTitle>
+    </SheetHeader>
+    <SheetFooter>
+      <SheetClose asChild><Button>Apply</Button></SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+| Prop                 | Type                                  | Default   |
+| -------------------- | ------------------------------------- | --------- |
+| open / onOpenChange  | `boolean` / `(open: boolean) => void` | —         |
+| side (content)       | `"right" \| "bottom"`                 | `"right"` |
+| closeLabel (content) | `string`                              | —         |

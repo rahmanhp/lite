@@ -1,0 +1,80 @@
+<Preview label="An FAQ accordion with three questions; the first is open.">
+  <Accordion type="single" collapsible defaultValue="free" className="w-full max-w-120">
+    <AccordionItem value="free">
+      <AccordionTrigger>Can I use Lite for free?</AccordionTrigger>
+      <AccordionContent>Yes. Lite is free for personal and commercial work.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="framework">
+      <AccordionTrigger>Does it work with my framework?</AccordionTrigger>
+      <AccordionContent>The tokens work anywhere CSS does. The components are React.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="update">
+      <AccordionTrigger>How do I update?</AccordionTrigger>
+      <AccordionContent>Copy the new version of a component, or update the npm packages.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="An accordion where several sections can be open at once.">
+  <Accordion type="multiple" defaultValue={["shipping", "returns"]} className="w-full max-w-120">
+    <AccordionItem value="shipping">
+      <AccordionTrigger>Shipping</AccordionTrigger>
+      <AccordionContent>Orders ship in two working days.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="returns">
+      <AccordionTrigger>Returns</AccordionTrigger>
+      <AccordionContent>Return anything within 30 days.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</Preview>
+
+| Type     | Use for                                             |
+| -------- | --------------------------------------------------- |
+| single   | FAQs, where one answer at a time keeps it short.    |
+| multiple | Sections people may want to compare or keep open.   |
+
+## Layout
+
+- Use an accordion to shorten long pages of related sections, not to hide what everyone needs.
+- Keep the first section open when most people need it.
+
+## Content
+
+<DoDont>
+  <Do caption="Write headings people can scan, such as the questions they ask.">
+    <span className="text-small font-semibold text-fg">How do I reset my password?</span>
+  </Do>
+  <Dont caption="Use vague headings such as More or Details.">
+    <span className="text-small font-semibold text-fg">More</span>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Each heading is a button inside a heading, with `aria-expanded` and `aria-controls`.
+- Enter and Space open and close a section; Tab moves between headings.
+- Content in closed sections is hidden from everyone, including search on the page.
+
+## Code
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
+<Accordion type="single" collapsible>
+  <AccordionItem value="free">
+    <AccordionTrigger>Can I use Lite for free?</AccordionTrigger>
+    <AccordionContent>Yes.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+| Prop          | Type                     | Default |
+| ------------- | ------------------------ | ------- |
+| type          | `"single" \| "multiple"` | required |
+| collapsible   | `boolean` (single)       | `false` |
+| value         | `string \| string[]`     | —       |
+| defaultValue  | `string \| string[]`     | —       |

@@ -19,10 +19,19 @@ describe("component catalog", () => {
     for (const key of keys) expect(PREVIEWS[key], key).toBeDefined();
   });
 
-  it.each(PLATFORMS.filter((platform) => platform !== "web"))("lists as many %s tiles as its badge counts", (platform) => {
+  it.each(PLATFORMS)("lists as many %s tiles as its badge counts", (platform) => {
     const tiles = mdx(platform).match(/<ComponentTile /g)?.length;
     const badge = [getDoc(`components/${platform}`)?.page.badge].flat()[0];
     expect(badge).toBe(`${tiles} components`);
+  });
+
+  it.each(PLATFORMS)("links every %s tile to its own ready page, in the order of the sidebar", (platform) => {
+    const links = [...mdx(platform).matchAll(/to="([^"]+)"/g)].map(([, to]) => to);
+    const tiles = mdx(platform).match(/<ComponentTile /g)?.length;
+    const pages = getDoc(`components/${platform}`)?.page.pages?.map((page) => `components/${platform}/${page.slug}`);
+    expect(links).toHaveLength(tiles ?? 0);
+    expect(links).toEqual(pages);
+    for (const key of links) expect(getDoc(key)?.page.ready, key).toBe(true);
   });
 
   it("hides the drawing from assistive tech and names the tile", () => {

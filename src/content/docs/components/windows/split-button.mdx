@@ -1,0 +1,61 @@
+<NativePreview of="windows/split-button" label="A drawing of the split button from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `SplitButton`, `ToggleSplitButton`, `DropDownButton` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Split | A main action and a menu (default). |
+| Drop-down | Only a menu, with `DropDownButton`. |
+
+## Usage
+
+- Use it when one action is most common and others are related.
+- Show the last used option as the main action when that helps.
+- Keep the menu short.
+
+## Content
+
+<DoDont>
+  <Do caption="Group related options."><Sample kind="text">{"Font color ▾  Red · Blue · Green"}</Sample></Do>
+  <Dont caption="Hide unrelated or destructive actions."><Sample kind="text">{"Save ▾  Delete"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the main part as a button and the arrow as a menu.
+- Alt+Down opens the menu.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteMutedBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Menu | `{ThemeResource LiteBgBrush}` |
+| Corner | `LitePlatformRadiusControl` |
+
+## Code
+
+```xml
+<SplitButton Content="Font color" Click="OnApplyColor">
+  <SplitButton.Flyout>
+    <MenuFlyout>
+      <MenuFlyoutItem Text="Red" />
+      <MenuFlyoutItem Text="Blue" />
+    </MenuFlyout>
+  </SplitButton.Flyout>
+</SplitButton>
+```

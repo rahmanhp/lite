@@ -1,0 +1,77 @@
+<Preview label="A bar chart of visitors from January to June.">
+  <Chart
+    type="bar"
+    title="Visitors"
+    series="This year"
+    data={[
+      { label: "Jan", value: 42 },
+      { label: "Feb", value: 58 },
+      { label: "Mar", value: 51 },
+      { label: "Apr", value: 74 },
+      { label: "May", value: 66 },
+      { label: "Jun", value: 88 },
+    ]}
+  />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A line chart of sign-ups from January to June.">
+  <Chart
+    type="line"
+    title="Sign-ups"
+    series="This year"
+    data={[
+      { label: "Jan", value: 12 },
+      { label: "Feb", value: 18 },
+      { label: "Mar", value: 15 },
+      { label: "Apr", value: 24 },
+      { label: "May", value: 29 },
+      { label: "Jun", value: 35 },
+    ]}
+  />
+</Preview>
+
+| Type | Use for                                          |
+| ---- | ------------------------------------------------ |
+| Bar  | Comparing amounts across a few groups or months. |
+| Line | Showing a trend over time.                       |
+
+## Layout
+
+- Give every chart a title that says what it measures.
+- Keep bars and lines in `color/primary`; use more colors only when there are more series.
+
+## Content
+
+- Use short labels on the axis, such as month names.
+- Round numbers to what people need; a trend rarely needs decimals.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a data table with every label and value is read instead.
+- The title is the figure's caption.
+- Don't rely on color alone when there is more than one series; label each one.
+
+## Code
+
+```tsx
+import { Chart } from "@/components/ui/chart";
+
+<Chart
+  type="bar"
+  title="Visitors"
+  series="This year"
+  data={[{ label: "Jan", value: 42 }, { label: "Feb", value: 58 }]}
+/>
+```
+
+| Prop   | Type                                  | Default  |
+| ------ | ------------------------------------- | -------- |
+| type   | `"bar" \| "line"`                     | `"bar"`  |
+| title  | `ReactNode`                           | required |
+| series | `string`                              | required |
+| data   | `{ label: string; value: number }[]`  | required |
+| format | `(value: number) => string`           | `String` |

@@ -25,7 +25,7 @@ export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-line bg-material-bar backdrop-blur-bar">
       <a
-        href="#content"
+        href="#main"
         className="sr-only rounded-md bg-bg px-3 py-2 text-small font-medium text-fg shadow-md focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10"
       >
         {copy.site.skip}

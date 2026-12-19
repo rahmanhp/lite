@@ -1,0 +1,61 @@
+<NativePreview of="android/card" label="A drawing of the card from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| Compose | `Card`, `ElevatedCard`, `OutlinedCard` |
+| Views | `MaterialCardView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Filled | Subtle separation from the background (default). |
+| Elevated | A shadow for more separation. |
+| Outlined | A border, for dense layouts. |
+
+## Usage
+
+- Use one card per subject.
+- Keep actions at the bottom of the card.
+- Make the whole card clickable when it opens details.
+
+## Content
+
+<DoDont>
+  <Do caption="Lead with the subject."><Sample kind="text">{"Trip to Bali — 12–18 Dec"}</Sample></Do>
+  <Dont caption="Nest cards."><Sample kind="text">{"A card inside a card"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- A clickable card is one TalkBack item; describe it with its title.
+- Actions inside a card stay reachable on their own.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteLightColors` or `LiteDarkColors`, picked with `isSystemInDarkTheme()`. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Container | `colors.surface` |
+| Outline | `colors.line` |
+| Shape | `LitePlatform.RadiusCard` |
+| Padding | `LiteSpace.S4` |
+
+## Code
+
+```kotlin
+OutlinedCard(onClick = { openTrip() }) {
+  Column(Modifier.padding(LiteSpace.S4)) {
+    Text("Trip to Bali")
+    Text("12–18 Dec")
+  }
+}
+```

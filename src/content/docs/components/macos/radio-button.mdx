@@ -1,0 +1,59 @@
+<NativePreview of="macos/radio-button" label="A drawing of the radio button from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Picker` with `.pickerStyle(.radioGroup)` |
+| AppKit | `NSButton` with `setButtonType(.radio)` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Vertical | Most groups (default). |
+| Horizontal | Two or three short options. |
+
+## Usage
+
+- Use radio buttons for two to five options people should see at once.
+- For more options, use a pop-up button.
+- Always have one option selected.
+
+## Content
+
+<DoDont>
+  <Do caption="Show every option."><Sample kind="text">{"◉ Automatic  ○ Light  ○ Dark"}</Sample></Do>
+  <Dont caption="Use radio buttons for on and off; use a checkbox."><Sample kind="text">{"◉ On  ○ Off"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads each option with its position, such as "Light, radio button, 2 of 3".
+- Arrow keys move between options in the group.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Selected | `LiteTokens.Color.primary` |
+| Border | `LiteTokens.Color.lineStrong` |
+| Label | `LiteTokens.Color.fg` |
+
+## Code
+
+```swift
+Picker("Appearance", selection: $appearance) {
+  Text("Automatic").tag(Appearance.auto)
+  Text("Light").tag(Appearance.light)
+  Text("Dark").tag(Appearance.dark)
+}
+.pickerStyle(.radioGroup)
+```

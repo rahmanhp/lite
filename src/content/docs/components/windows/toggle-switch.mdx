@@ -1,0 +1,54 @@
+<NativePreview of="windows/toggle-switch" label="A drawing of the toggle switch from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `ToggleSwitch` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| With header | A setting in a form (default). |
+| In a card | A trailing switch in a settings card. |
+
+## Usage
+
+- Use it for settings that apply right away.
+- Set `OnContent` and `OffContent` only when On and Off are unclear.
+- For options that need a Save button, use check boxes.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the setting."><Sample kind="text">{"Notifications  On ⬤"}</Sample></Do>
+  <Dont caption="Write the action in the header."><Sample kind="text">{"Turn notifications on"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the header and "on" or "off".
+- Space toggles the focused switch.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| On fill | `{ThemeResource LitePrimaryBrush}` |
+| Off border | `{ThemeResource LiteLineStrongBrush}` |
+| Knob | `{ThemeResource LiteBgBrush}` |
+
+## Code
+
+```xml
+<ToggleSwitch Header="Notifications"
+              IsOn="{x:Bind ViewModel.Notifications, Mode=TwoWay}" />
+```

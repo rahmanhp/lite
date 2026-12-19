@@ -1,0 +1,59 @@
+<NativePreview of="macos/segmented-control" label="A drawing of the segmented control from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `Picker` with `.pickerStyle(.segmented)` |
+| AppKit | `NSSegmentedControl` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Select one | Switch views, such as list and grid (default). |
+| Select any | Toggle independent options, such as bold and italic. |
+
+## Usage
+
+- Keep segments few, short and about the same width.
+- Use symbols in toolbars and text in settings.
+- Add a tooltip to each symbol segment.
+
+## Content
+
+<DoDont>
+  <Do caption="Use short labels of the same kind."><Sample kind="text">{"List · Grid · Gallery"}</Sample></Do>
+  <Dont caption="Mix actions with views."><Sample kind="text">{"Save · Open · Grid"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads each segment with its position and state.
+- Give symbol segments an accessibility label.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Track | `LiteTokens.Color.muted` |
+| Selected segment | `LiteTokens.Color.bg` |
+| Label | `LiteTokens.Color.fg` |
+| Corner | `LiteTokens.Platform.radiusControl` |
+
+## Code
+
+```swift
+Picker("View", selection: $view) {
+  Label("List", systemImage: "list.bullet").tag(Layout.list)
+  Label("Grid", systemImage: "square.grid.2x2").tag(Layout.grid)
+}
+.pickerStyle(.segmented)
+```

@@ -1,0 +1,88 @@
+<Preview label="An icon button with a Copy link tooltip. Hover or focus it.">
+  <TooltipProvider>
+    <Tooltip>
+      <TooltipTrigger asChild><IconButton variant="secondary" aria-label="Copy link"><LinkIcon /></IconButton></TooltipTrigger>
+      <TooltipContent>Copy link</TooltipContent>
+    </Tooltip>
+  </TooltipProvider>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Tooltips on the top, right, bottom and left. Hover or focus each button.">
+  <TooltipProvider>
+    <Tooltip>
+      <TooltipTrigger asChild><Button variant="secondary" size="sm">Top</Button></TooltipTrigger>
+      <TooltipContent side="top">On top</TooltipContent>
+    </Tooltip>
+    <Tooltip>
+      <TooltipTrigger asChild><Button variant="secondary" size="sm">Right</Button></TooltipTrigger>
+      <TooltipContent side="right">On the right</TooltipContent>
+    </Tooltip>
+    <Tooltip>
+      <TooltipTrigger asChild><Button variant="secondary" size="sm">Bottom</Button></TooltipTrigger>
+      <TooltipContent side="bottom">On the bottom</TooltipContent>
+    </Tooltip>
+    <Tooltip>
+      <TooltipTrigger asChild><Button variant="secondary" size="sm">Left</Button></TooltipTrigger>
+      <TooltipContent side="left">On the left</TooltipContent>
+    </Tooltip>
+  </TooltipProvider>
+</Preview>
+
+Tooltips open above by default and flip when there is no room.
+
+## Layout
+
+<DoDont>
+  <Do caption="Add a tooltip to icon-only buttons, with the same text as the label.">
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild><IconButton variant="secondary" aria-label="Delete"><TrashIcon /></IconButton></TooltipTrigger>
+        <TooltipContent>Delete</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  </Do>
+  <Dont caption="Hide needed information or links in a tooltip; touch screens can't hover.">
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild><Button variant="secondary" size="sm">Password rules</Button></TooltipTrigger>
+        <TooltipContent>Use 12 characters, a number and a symbol</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Keep it to a few words, with no period: "Copy link".
+- Add the shortcut when there is one: "Search ⌘ K".
+
+## Accessibility
+
+- Tooltips open on hover and on keyboard focus, and Escape closes them.
+- The tooltip describes the trigger with `aria-describedby`; the trigger still needs its own name.
+- Only put tooltips on elements that can take focus.
+
+## Code
+
+```tsx
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <IconButton aria-label="Copy link"><LinkStrokeIcon /></IconButton>
+    </TooltipTrigger>
+    <TooltipContent>Copy link</TooltipContent>
+  </Tooltip>
+</TooltipProvider>
+```
+
+| Prop                        | Type                                     | Default |
+| --------------------------- | ---------------------------------------- | ------- |
+| side (content)              | `"top" \| "right" \| "bottom" \| "left"` | `"top"` |
+| delayDuration (provider)    | `number` (ms)                            | `300`   |
+| open / onOpenChange         | `boolean` / `(open: boolean) => void`    | —       |

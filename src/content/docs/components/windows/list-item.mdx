@@ -1,0 +1,61 @@
+<NativePreview of="windows/list-item" label="A drawing of the list item from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `ListView` with an `ItemTemplate`, `ItemsView`, `SettingsCard` (Community Toolkit) |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Text | A title (default). |
+| Two line | A title and a description. |
+| Settings card | A setting with a control at the end. |
+
+## Usage
+
+- Keep rows consistent: an icon on every row or on none.
+- Put a control or a chevron at the end.
+- Use selection only when people act on several rows.
+
+## Content
+
+<DoDont>
+  <Do caption="Use a title and short description."><Sample kind="text">{"Bluetooth — Discoverable as \"Laptop\""}</Sample></Do>
+  <Dont caption="Write instructions in the row."><Sample kind="text">{"Click to see Bluetooth"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Set `AutomationProperties.Name` on the item, or Narrator reads the type name.
+- Rows grow with text scaling; avoid fixed heights.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Hover | `{ThemeResource LiteMutedBrush}` |
+| Title | `{ThemeResource LiteFgBrush}` |
+| Description | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+```xml
+<ListView ItemsSource="{x:Bind Devices}">
+  <ListView.ItemTemplate>
+    <DataTemplate x:DataType="local:Device">
+      <TextBlock Text="{x:Bind Name}" />
+    </DataTemplate>
+  </ListView.ItemTemplate>
+</ListView>
+```

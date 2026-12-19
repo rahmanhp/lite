@@ -1,0 +1,54 @@
+<NativePreview of="ios/progress-view" label="A drawing of the progress view from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `ProgressView(value:)` |
+| UIKit | `UIProgressView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Linear | A task with a known length (default). |
+| With label | A bar with text that says what is happening. |
+
+## Usage
+
+- Use it when you know how much is left; otherwise use an activity indicator.
+- Say what is in progress, such as "Uploading 3 photos".
+- Remove it when the task ends and show the result.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what is happening."><Sample kind="text">{"Uploading 3 photos"}</Sample></Do>
+  <Dont caption="Use vague text."><Sample kind="text">{"Please wait…"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label and the percent done.
+- Don't announce every change; people can ask for the value.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bar | `LiteTokens.Color.primary` |
+| Track | `LiteTokens.Color.muted` |
+
+## Code
+
+```swift
+ProgressView("Uploading 3 photos", value: progress)
+  .tint(LiteTokens.Color.primary)
+```

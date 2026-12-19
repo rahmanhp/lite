@@ -1,0 +1,67 @@
+<Preview label="A volume slider set to 60.">
+  <Slider className="w-64" defaultValue={[60]} thumbLabels={["Volume"]} />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A single value slider and a range slider with two thumbs.">
+  <Slider className="w-56" defaultValue={[40]} thumbLabels={["Brightness"]} />
+  <Slider className="w-56" defaultValue={[20, 80]} thumbLabels={["Minimum price", "Maximum price"]} />
+</Preview>
+
+| Type   | Use for                                       |
+| ------ | --------------------------------------------- |
+| Single | One value, such as volume or opacity.         |
+| Range  | A range between two values, such as price.     |
+
+## States
+
+<Preview label="A default slider and a disabled one.">
+  <Slider className="w-56" defaultValue={[50]} thumbLabels={["Opacity"]} />
+  <Slider className="w-56" defaultValue={[50]} thumbLabels={["Opacity, disabled"]} disabled />
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Show the value next to the slider when the exact number matters.">
+    <div className="flex w-full items-center gap-3">
+      <Slider className="flex-1" defaultValue={[75]} thumbLabels={["Zoom"]} />
+      <span className="text-small text-fg tabular-nums">75%</span>
+    </div>
+  </Do>
+  <Dont caption="Use a slider for a precise number such as a year. Use an Input.">
+    <Slider className="w-full" defaultValue={[1990]} min={1900} max={2026} thumbLabels={["Year of birth"]} />
+  </Dont>
+</DoDont>
+
+## Content
+
+- Label the slider and, if it helps, its ends, such as "Quiet" and "Loud".
+- Pick a step that matches what people need: 1 for percent, 5 or 10 for coarse settings.
+
+## Accessibility
+
+- Every thumb needs a name: pass one string per thumb in `thumbLabels`.
+- The arrow keys move by one step, Page Up and Page Down by more, Home and End to the ends.
+- The current value is announced as people move it.
+
+## Code
+
+```tsx
+import { Slider } from "@/components/ui/slider";
+
+<Slider defaultValue={[20, 80]} thumbLabels={["Minimum price", "Maximum price"]} />
+```
+
+| Prop          | Type                         | Default |
+| ------------- | ---------------------------- | ------- |
+| thumbLabels   | `string[]`                   | required |
+| value         | `number[]`                   | —       |
+| defaultValue  | `number[]`                   | —       |
+| onValueChange | `(value: number[]) => void`  | —       |
+| min / max     | `number`                     | `0` / `100` |
+| step          | `number`                     | `1`     |
+| disabled      | `boolean`                    | `false` |

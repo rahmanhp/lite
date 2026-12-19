@@ -1,0 +1,73 @@
+<Preview label="Two sections of text divided by a horizontal separator.">
+  <div className="flex w-full max-w-80 flex-col gap-3 text-small">
+    <p className="font-semibold text-fg">Lite Design System</p>
+    <p className="text-fg-muted">Tokens, components and blocks.</p>
+    <Separator />
+    <p className="text-fg-muted">Free to use with credit.</p>
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A vertical separator between links, and a separator with a label." className="flex-col">
+  <div className="flex h-5 items-center gap-3 text-small text-fg">
+    <span>Blog</span>
+    <Separator orientation="vertical" />
+    <span>Docs</span>
+    <Separator orientation="vertical" />
+    <span>Source</span>
+  </div>
+  <SeparatorLabel className="w-80 max-w-full">or</SeparatorLabel>
+</Preview>
+
+| Variant    | Use for                                            |
+| ---------- | -------------------------------------------------- |
+| Horizontal | Between sections of a card, menu or page.          |
+| Vertical   | Between items in a row, such as links.             |
+| Label      | Between two choices, such as "or" in a sign-in form. |
+
+## Layout
+
+<DoDont>
+  <Do caption="Use space first, and a separator only where groups need a clear break.">
+    <div className="flex w-full flex-col gap-3 text-small text-fg">
+      <span>Profile</span>
+      <span>Billing</span>
+      <Separator />
+      <span>Sign out</span>
+    </div>
+  </Do>
+  <Dont caption="Put a line between every item.">
+    <div className="flex w-full flex-col gap-2 text-small text-fg">
+      <span>Profile</span>
+      <Separator />
+      <span>Billing</span>
+      <Separator />
+      <span>Team</span>
+      <Separator />
+      <span>Sign out</span>
+    </div>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Separators are decorative by default and hidden from screen readers.
+- Set `decorative={false}` when the break means something, so it is read as a separator.
+
+## Code
+
+```tsx
+import { Separator, SeparatorLabel } from "@/components/ui/separator";
+
+<Separator />
+<Separator orientation="vertical" />
+<SeparatorLabel>or</SeparatorLabel>
+```
+
+| Prop        | Type                         | Default        |
+| ----------- | ---------------------------- | -------------- |
+| orientation | `"horizontal" \| "vertical"` | `"horizontal"` |
+| decorative  | `boolean`                    | `true`         |

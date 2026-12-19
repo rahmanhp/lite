@@ -1,0 +1,68 @@
+<Preview label="A label above an input.">
+  <div className="flex w-full max-w-60 flex-col gap-1.5">
+    <Label htmlFor="label-name">Full name</Label>
+    <Input id="label-name" />
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A plain label, a required label and an optional label.">
+  <Label>Full name</Label>
+  <Label required>Email</Label>
+  <Label hint="Optional">Company</Label>
+</Preview>
+
+| Variant  | Use for                                                       |
+| -------- | ------------------------------------------------------------- |
+| Default  | Most fields.                                                  |
+| Required | Forms where most fields are optional; mark the few required. |
+| Optional | Forms where most fields are required; mark the few optional. |
+
+## Layout
+
+<DoDont>
+  <Do caption="Put the label above the field, aligned to its left edge.">
+    <div className="flex w-full flex-col gap-1.5">
+      <Label htmlFor="label-do">City</Label>
+      <Input id="label-do" />
+    </div>
+  </Do>
+  <Dont caption="Put the label inside the field as placeholder text.">
+    <Input aria-label="City" placeholder="City" />
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Use a short noun, in sentence case, with no colon.">
+    <Label>Phone number</Label>
+  </Do>
+  <Dont caption="Write a question or shout in capitals.">
+    <Label>WHAT IS YOUR PHONE NUMBER?</Label>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Link the label to its control with `htmlFor`, or nest the control in it; clicking the label then focuses the control.
+- The required mark is hidden from screen readers; set `required` or `aria-required` on the control too.
+- Field links label, control and message for you.
+
+## Code
+
+```tsx
+import { Label } from "@/components/ui/label";
+
+<Label htmlFor="email" required>Email</Label>
+<Label htmlFor="company" hint="Optional">Company</Label>
+```
+
+| Prop     | Type        | Default |
+| -------- | ----------- | ------- |
+| htmlFor  | `string`    | —       |
+| required | `boolean`   | `false` |
+| hint     | `ReactNode` | —       |

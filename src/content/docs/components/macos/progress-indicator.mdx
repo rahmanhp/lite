@@ -1,0 +1,53 @@
+<NativePreview of="macos/progress-indicator" label="A drawing of the progress indicator from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| SwiftUI | `ProgressView` |
+| AppKit | `NSProgressIndicator` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Bar | A known length (default). |
+| Spinner | An unknown length, with `ProgressView()`. |
+
+## Usage
+
+- Use a bar when you know how much is left.
+- Say what is happening next to it.
+- Offer a way to stop long tasks.
+
+## Content
+
+<DoDont>
+  <Do caption="Show what is happening and how much is left."><Sample kind="text">{"Copying 12 of 40 files"}</Sample></Do>
+  <Dont caption="Use vague text."><Sample kind="text">{"Working…"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label and the percent done.
+- Don't announce every change; people can ask for the value.
+- Keep controls at least 28 pt tall (`LiteTokens.Platform.sizeTarget`), and make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bar | `LiteTokens.Color.primary` |
+| Track | `LiteTokens.Color.muted` |
+
+## Code
+
+```swift
+ProgressView("Copying files", value: copied, total: 40)
+```

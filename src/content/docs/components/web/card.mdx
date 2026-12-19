@@ -1,0 +1,82 @@
+<Preview label="A pricing card for the Starter plan with a Choose plan button.">
+  <Card className="w-full max-w-80">
+    <CardHeader>
+      <CardTitle>Starter</CardTitle>
+      <CardDescription>For small teams getting started.</CardDescription>
+    </CardHeader>
+    <CardContent><p className="text-h3">$12 / month</p></CardContent>
+    <CardFooter><Button size="sm">Choose plan</Button></CardFooter>
+  </Card>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="An outlined card and an elevated card.">
+  <Card variant="outlined" className="w-full max-w-60">
+    <CardHeader>
+      <CardTitle>Outlined</CardTitle>
+      <CardDescription>A `line` border. Use it in grids and lists.</CardDescription>
+    </CardHeader>
+  </Card>
+  <Card variant="elevated" className="w-full max-w-60">
+    <CardHeader>
+      <CardTitle>Elevated</CardTitle>
+      <CardDescription>A `md` shadow. Use it to lift one card above the rest.</CardDescription>
+    </CardHeader>
+  </Card>
+</Preview>
+
+| Variant  | Use for                                         |
+| -------- | ----------------------------------------------- |
+| Outlined | Most cards, side by side in a grid (default).   |
+| Elevated | A single card that should stand out.            |
+
+## Layout
+
+<DoDont>
+  <Do caption="Keep cards in a grid the same height and structure.">
+    <div className="grid w-full grid-cols-2 gap-2">
+      <Card className="p-3"><CardTitle className="text-small">Starter</CardTitle></Card>
+      <Card className="p-3"><CardTitle className="text-small">Team</CardTitle></Card>
+    </div>
+  </Do>
+  <Dont caption="Nest cards inside cards.">
+    <Card className="w-full p-3">
+      <Card className="p-3"><CardTitle className="text-small">Starter</CardTitle></Card>
+    </Card>
+  </Dont>
+</DoDont>
+
+## Content
+
+- Lead with the title, then the details, then one or two actions at the bottom.
+- If the whole card is a link, make the title the link and keep other actions out of it.
+
+## Accessibility
+
+- A card is a plain container; the title is a heading when cards start sections.
+- For a clickable card, use one link (stretched over the card if you like), not a click handler on the box.
+- Borders use `color/line`, so cards stay visible in both themes.
+
+## Code
+
+```tsx
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+
+<Card>
+  <CardHeader>
+    <CardTitle>Starter</CardTitle>
+    <CardDescription>For small teams getting started.</CardDescription>
+  </CardHeader>
+  <CardContent>…</CardContent>
+  <CardFooter>
+    <Button size="sm">Choose plan</Button>
+  </CardFooter>
+</Card>
+```
+
+| Prop    | Type                        | Default      |
+| ------- | --------------------------- | ------------ |
+| variant | `"outlined" \| "elevated"`  | `"outlined"` |

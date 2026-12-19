@@ -1,0 +1,53 @@
+<NativePreview of="windows/progress-ring" label="A drawing of the progress ring from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `ProgressRing` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Indeterminate | An unknown length (default). |
+| Determinate | A known length, with `IsIndeterminate="False"`. |
+
+## Usage
+
+- Use it where a bar doesn't fit, such as in a button.
+- Show it only after a short wait.
+- Size it to the space around it.
+
+## Content
+
+<DoDont>
+  <Do caption="Pair it with text when there is room."><Sample kind="text">{"⟳ Loading messages"}</Sample></Do>
+  <Dont caption="Show many rings at once."><Sample kind="text">{"⟳ ⟳ ⟳"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads it as "busy"; give it a name.
+- It respects the system animation setting.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Ring | `{ThemeResource LitePrimaryBrush}` |
+| Track | `{ThemeResource LiteMutedBrush}` |
+
+## Code
+
+```xml
+<ProgressRing IsActive="True"
+              AutomationProperties.Name="Loading messages" />
+```

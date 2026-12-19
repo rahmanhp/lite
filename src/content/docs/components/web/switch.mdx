@@ -1,0 +1,100 @@
+<Preview label="A switch for email notifications, turned on.">
+  <div className="flex items-center gap-3">
+    <Switch id="switch-email" defaultChecked />
+    <Label htmlFor="switch-email" className="font-regular">Email notifications</Label>
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Sizes
+
+<Preview label="A small switch and a medium switch.">
+  <div className="flex items-center gap-2">
+    <Switch id="switch-sm" size="sm" defaultChecked />
+    <Label htmlFor="switch-sm" className="text-caption font-regular">Small</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Switch id="switch-md" size="md" defaultChecked />
+    <Label htmlFor="switch-md" className="font-regular">Medium</Label>
+  </div>
+</Preview>
+
+## States
+
+<Preview label="A switch that is off, one that is on, and a disabled one.">
+  <div className="flex items-center gap-2">
+    <Switch id="switch-off" />
+    <Label htmlFor="switch-off" className="font-regular">Off</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Switch id="switch-on" defaultChecked />
+    <Label htmlFor="switch-on" className="font-regular">On</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Switch id="switch-disabled" disabled />
+    <Label htmlFor="switch-disabled" className="font-regular">Disabled</Label>
+  </div>
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="In settings lists, put the label first and the switch at the end of the row.">
+    <div className="flex w-full items-center justify-between gap-4">
+      <Label htmlFor="switch-layout-do" className="font-regular">Dark mode</Label>
+      <Switch id="switch-layout-do" />
+    </div>
+  </Do>
+  <Dont caption="Use a switch in a form that waits for a Save button. Use a Checkbox.">
+    <div className="flex flex-col items-start gap-3">
+      <div className="flex items-center gap-2">
+        <Switch id="switch-layout-dont" />
+        <Label htmlFor="switch-layout-dont" className="font-regular">Subscribe</Label>
+      </div>
+      <Button size="sm">Save</Button>
+    </div>
+  </Dont>
+</DoDont>
+
+## Content
+
+<DoDont>
+  <Do caption="Name the setting; the switch shows whether it is on.">
+    <div className="flex items-center gap-2">
+      <Switch id="switch-content-do" defaultChecked />
+      <Label htmlFor="switch-content-do" className="font-regular">Autosave</Label>
+    </div>
+  </Do>
+  <Dont caption="Write On and Off, or a question, as the label.">
+    <div className="flex items-center gap-2">
+      <Switch id="switch-content-dont" defaultChecked />
+      <Label htmlFor="switch-content-dont" className="font-regular">Turn autosave off?</Label>
+    </div>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- A switch has `role="switch"` and `aria-checked`, announced as "on" or "off".
+- Space turns it on and off.
+- Link it to a Label with `htmlFor`, or give it an `aria-label`.
+- The change takes effect right away; if it can fail, say so with a Toast.
+
+## Code
+
+```tsx
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+
+<Switch id="autosave" defaultChecked />
+<Label htmlFor="autosave">Autosave</Label>
+```
+
+| Prop            | Type                         | Default |
+| --------------- | ---------------------------- | ------- |
+| checked         | `boolean`                    | —       |
+| defaultChecked  | `boolean`                    | `false` |
+| onCheckedChange | `(checked: boolean) => void` | —       |
+| size            | `"sm" \| "md"`               | `"md"`  |
+| disabled        | `boolean`                    | `false` |

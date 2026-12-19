@@ -1,0 +1,56 @@
+<NativePreview of="windows/selector-bar" label="A drawing of the selector bar from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `SelectorBar`, `SelectorBarItem` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Text | Short labels (default). |
+| With icons | An icon before each label. |
+
+## Usage
+
+- Use two to five items for views of the same data.
+- Put it above the content it changes.
+- For app destinations, use a navigation view.
+
+## Content
+
+<DoDont>
+  <Do caption="Use short names of views."><Sample kind="text">{"Recent · Shared · Favorites"}</Sample></Do>
+  <Dont caption="Mix views and places."><Sample kind="text">{"Recent · Settings · Help"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each item with its selection and position.
+- Arrow keys move between items.
+- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Selected indicator | `{ThemeResource LitePrimaryBrush}` |
+| Selected text | `{ThemeResource LiteFgBrush}` |
+| Text | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+```xml
+<SelectorBar SelectionChanged="OnViewChanged">
+  <SelectorBarItem Text="Recent" IsSelected="True" />
+  <SelectorBarItem Text="Shared" />
+</SelectorBar>
+```

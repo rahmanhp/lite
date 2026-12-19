@@ -1,0 +1,65 @@
+<Preview label="A date picker with a chosen day.">
+  <DatePicker className="w-60" aria-label="Due date" placeholder="Pick a date" defaultValue={new Date(2026, 2, 12)} />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A single date picker and a range date picker.">
+  <DatePicker className="w-60" aria-label="Start date" placeholder="Pick a date" />
+  <DatePicker mode="range" className="w-72" aria-label="Trip dates" placeholder="Pick dates" defaultValue={{ from: new Date(2026, 2, 9), to: new Date(2026, 2, 13) }} />
+</Preview>
+
+The calendar inside the picker is also a component on its own:
+
+<Preview label="A calendar for March 2026 with a range of days selected.">
+  <CalendarDemo mode="range" month="2026-03-01" />
+</Preview>
+
+## States
+
+<Preview label="A date picker with a placeholder, and a disabled one.">
+  <DatePicker className="w-60" aria-label="Birthday" placeholder="Pick a date" />
+  <DatePicker className="w-60" aria-label="Birthday, disabled" placeholder="Pick a date" disabled />
+</Preview>
+
+## Layout
+
+<DoDont>
+  <Do caption="Use a date picker for dates near today, such as bookings and due dates.">
+    <DatePicker className="w-60" aria-label="Meeting date" placeholder="Pick a date" />
+  </Do>
+  <Dont caption="Make people page back decades for a date of birth. Use an Input or a year dropdown.">
+    <DatePicker className="w-60" aria-label="Date of birth" placeholder="Date of birth" />
+  </Dont>
+</DoDont>
+
+## Content
+
+- Show dates in a format people read easily, such as "Mar 12, 2026", not "12/03/26".
+- Say what the date is for in the label, such as "Due date" or "Check-in".
+
+## Accessibility
+
+- The trigger is a button with a label; the chosen date is part of its name.
+- In the calendar, the arrow keys move by day and week, Page Up and Page Down by month, and Enter picks a day.
+- Escape closes the calendar and returns focus to the trigger.
+
+## Code
+
+```tsx
+import { DatePicker } from "@/components/ui/date-picker";
+
+<DatePicker aria-label="Due date" placeholder="Pick a date" />
+<DatePicker mode="range" aria-label="Trip dates" placeholder="Pick dates" />
+```
+
+| Prop          | Type                                  | Default    |
+| ------------- | ------------------------------------- | ---------- |
+| mode          | `"single" \| "range"`                 | `"single"` |
+| value         | `Date \| DateRange`                   | —          |
+| defaultValue  | `Date \| DateRange`                   | —          |
+| onValueChange | `(value) => void`                     | —          |
+| placeholder   | `string`                              | —          |
+| disabled      | `boolean`                             | `false`    |
