@@ -490,6 +490,9 @@ was removed with the 0.0.0 full release (18 Dec 2026): every build, production i
 One place for every version in the ecosystem, so it can be checked against real data. Re-check before each release
 and update the table and the date above.
 
+Rule (Rahman, 19 Dec 2026): every product and package started at 0.0.0 at the first release; after that each one
+moves on its own. So Lite's `@liteds/*` packages staying at 0.0.0 while the site is 0.0.1 is expected, not a gap.
+
 | Product | Repo (`dev` · `staging` · `main`) | Git tags | Production | npm `latest` · `next` |
 | --- | --- | --- | --- | --- |
 | Lite (`rahmanhp/lite`) | 0.0.1 · 0.0.1 · 0.0.1 (`dev` 1 commit ahead, CI only) | v0.0.0, v0.0.1 | v0.0.1, 19 Dec 2026 | — |
@@ -510,8 +513,6 @@ Gaps to close (not decided here):
 
 - Tag `v0.0.1` in Lite Icons: re-run its "Tag releases" workflow.
 - npm is one release behind the sites: `@liteds/icons*` and `@liteds/logos*` are 0.0.1 in the repos but 0.0.0 on npm.
-- Lite's `@liteds/*` packages stay at 0.0.0 while the site is 0.0.1: `.versionrc.js` does not bump them (unlike Lite
-  Icons and Lite Logos). Decide whether they follow the site version or move on their own.
 
 Where each number comes from:
 
