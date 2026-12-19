@@ -66,10 +66,10 @@ npm run build && npm run test:e2e
 Then check the change in the browser at 1440, 1024, 768 and 375px. The e2e suite already checks every route at
 those widths for horizontal scroll; the browser check is for how it looks and moves.
 
-CI (`.github/workflows/ci.yml`) saves Actions minutes: pushes and pull requests to `dev` run lint, typecheck, unit
-tests and build; a push to `staging` (every release) also runs the full Playwright suite on that build; `main` gets no
-run (same content as `staging`); docs-only changes start no run. The full e2e suite runs in the cloud session before
-every push to `dev`, and can be run in CI by hand (Actions → CI → Run workflow). CI must pass on `dev` before a release.
+Checks run in the cloud session (sandbox), not in GitHub Actions: lint, typecheck, unit tests, build and the full
+Playwright suite run there before every push to `dev` and before every release. CI (`.github/workflows/ci.yml`)
+starts on no push or pull request; it stays as a backup that runs everything, e2e included, by hand (Actions → CI →
+Run workflow). Every check must pass in the sandbox before a release.
 
 Vercel skips a preview build when the commits since the branch's last deployment change only `*.md` files or
 `docs/` (`ignoreCommand` in `vercel.json`); production always builds. This keeps Deployment Storage (a Hobby limit) low.
@@ -78,7 +78,7 @@ Vercel skips a preview build when the commits since the branch's last deployment
 
 Conventional Commits, checked by commitlint in the husky `commit-msg` hook (`.husky/commit-msg`, rules in
 `commitlint.config.mjs`): a commit with a wrong message is rejected before it is created. Merge commits are skipped.
-There is no `pre-commit` hook; lint and tests run in CI on every push. The type decides the next version:
+There is no `pre-commit` hook; lint and tests run in the cloud session before every push. The type decides the next version:
 
 | Type | Bump | Use for |
 | ---- | ---- | ------- |

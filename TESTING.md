@@ -8,10 +8,10 @@
 | End-to-end | Playwright | `npm run test:e2e` | Routes, SEO tags, layout at 4 widths, accessibility (axe), desktop + mobile |
 | Manual | Browser | — | Visual check (checklist below) |
 
-CI (`.github/workflows/ci.yml`) saves Actions minutes: pushes and pull requests to `dev` run lint, typecheck, unit
-tests and build; a push to `staging` (every release) also runs the full Playwright suite on that build; `main` gets no
-run (same content as `staging`); docs-only changes start no run. The full e2e suite runs in the cloud session before
-every push to `dev`, and can be run in CI by hand (Actions → CI → Run workflow).
+Checks run in the cloud session (sandbox), not in GitHub Actions: lint, typecheck, unit tests, build and the full
+Playwright suite run there before every push to `dev` and before every release. CI (`.github/workflows/ci.yml`)
+starts on no push or pull request; it stays as a backup that runs everything, e2e included, by hand (Actions → CI →
+Run workflow).
 
 ## Unit tests (Vitest)
 
