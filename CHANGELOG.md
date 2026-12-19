@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.0.1](https://litedesignsystem.vercel.app) (2026-12-19)
+
+### Features
+
+* Every component has its own page: 54 for the Web, with live demos, variants, states, Do and Don't, accessibility and the props in code, and 93 for iOS and iPadOS, macOS, Android and Windows, with the native control it uses, variants, usage, Do and Don't, platform accessibility, the Lite tokens to style it and a code sample
+* The Components pages follow the Figma design: platform cards with previews, platform tabs and a drawn tile for every component, each linked to its page
+* Each Lite UI Kit links to its file on Figma Community, and the site lists all 54 Web components and all 18 `@liteds` packages
+* Code samples in Swift, Kotlin, XAML and C# are highlighted
+
+### Bug Fixes
+
+* On this page marks the section you are reading from the top of the page; before, it marked Content, and its Content link jumped to the top
+* On phones, search and the menu no longer open the keyboard by themselves, and keyboard shortcut hints are hidden
+
 ## [0.0.0](https://litedesignsystem.vercel.app) (2026-12-18)
 
 ### Features
