@@ -36,7 +36,7 @@ import { cn } from "@/lib/cn";
 function Label({ name, value, className }: { name: string; value: ReactNode; className?: string }) {
   return (
     <div className={cn("flex w-40 shrink-0 flex-col gap-0.5", className)}>
-      <code className="font-mono text-caption text-fg">{name}</code>
+      <code className="font-mono text-caption wrap-break-word text-fg">{name}</code>
       <span className="text-caption text-fg-muted">{value}</span>
     </div>
   );
@@ -236,7 +236,7 @@ export function Duration({ name, ms, children }: { name: string; ms: keyof typeo
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
       <div className="flex w-56 shrink-0 flex-col gap-0.5">
-        <code className="font-mono text-caption text-fg">
+        <code className="font-mono text-caption wrap-break-word text-fg">
           {name} · {ms}ms
         </code>
         <span className="text-caption text-fg-muted">{children}</span>

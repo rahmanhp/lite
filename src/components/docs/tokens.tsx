@@ -40,7 +40,7 @@ export function Swatch({ name, role }: { name: string; role: keyof typeof SWATCH
       <div className={cn("h-18 border-b border-line", SWATCH[role])} />
       <div className="flex flex-col gap-0.5 px-3.5 py-3">
         <span className="text-small font-medium text-fg">{name}</span>
-        <code className="font-mono text-caption text-fg-muted">color/{role}</code>
+        <code className="font-mono text-caption wrap-break-word text-fg-muted">color/{role}</code>
       </div>
     </div>
   );

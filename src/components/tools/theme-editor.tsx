@@ -96,7 +96,7 @@ export function ThemeEditor() {
                 className="size-5 shrink-0 cursor-pointer rounded-sm border border-line"
               />
               <span className="flex-1 font-medium">{t.roles[role]}</span>
-              <code className="font-mono text-caption text-fg-muted">{role}</code>
+              <code className="min-w-0 font-mono text-caption wrap-break-word text-fg-muted">{role}</code>
             </label>
           ))}
           <div className="mt-1 flex items-center gap-2">
