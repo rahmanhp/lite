@@ -6,7 +6,7 @@ import { BlockPreview } from "@/components/docs/block-preview";
 import { Callout } from "@/components/docs/callout";
 import { FigmaKits, LogoStats, ReleaseNotes } from "@/components/docs/resources";
 import { CardGrid, DocCard } from "@/components/docs/cards";
-import { ComponentGroup, ComponentTile } from "@/components/docs/catalog";
+import { ComponentGrid, ComponentTile, PlatformCard, PlatformTabs } from "@/components/docs/catalog";
 import { DocCode } from "@/components/docs/code";
 import { Do, DoDont, Dont, Preview } from "@/components/docs/demo";
 import {
@@ -124,8 +124,10 @@ const components: MDXComponents = {
   // Docs blocks (src/components/docs)
   CardGrid,
   DocCard,
-  ComponentGroup,
+  ComponentGrid,
   ComponentTile,
+  PlatformCard,
+  PlatformTabs,
   BlockPreview,
   FigmaKits,
   LogoStats,

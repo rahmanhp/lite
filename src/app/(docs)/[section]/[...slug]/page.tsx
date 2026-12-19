@@ -115,9 +115,13 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
             </BreadcrumbList>
           </Breadcrumb>
           {entry.page.badge && (
-            <Badge variant="secondary" size="md" className="self-start">
-              {entry.page.badge}
-            </Badge>
+            <div className="flex flex-wrap gap-2">
+              {[entry.page.badge].flat().map((badge) => (
+                <Badge key={badge} variant="secondary" size="md">
+                  {badge}
+                </Badge>
+              ))}
+            </div>
           )}
           <h1 className="text-display-mobile text-balance text-fg md:text-display">{entry.page.title ?? entry.page.label}</h1>
           {entry.page.description && <p className="text-body-lg text-pretty text-fg-muted">{entry.page.description}</p>}

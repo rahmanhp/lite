@@ -9,8 +9,8 @@ export type DocPage = {
   title?: string;
   description?: string;
   ready?: boolean;
-  /** A Badge above the H1, such as "Coming soon" for a page about something not released yet. */
-  badge?: string;
+  /** Badges above the H1, such as "4 blocks", or a kit's count and the patterns it follows. */
+  badge?: string | readonly string[];
   /** The page's frame in the Lite Figma file (node id, e.g. "32:781"), for "Open in Figma". */
   figma?: string;
   /** Child pages (for example Components / Web / Button), shown as a nested group in the sidebar. */
@@ -222,7 +222,8 @@ export const DOCS: DocSection[] = [
         figma: "236:5883",
         label: "Web",
         title: "Lite Web UI Kit",
-        description: "59 components for websites, web apps and dashboards, in React and Figma.",
+        description: "54 components for websites, web apps and dashboards, in React and Figma.",
+        badge: ["54 components", "React"],
         ready: true,
         pages: [
           {
@@ -240,6 +241,7 @@ export const DOCS: DocSection[] = [
         label: "iOS and iPadOS",
         title: "Lite iOS and iPadOS UI Kit",
         description: "Components that follow Apple’s iOS and iPadOS patterns, styled with Lite tokens.",
+        badge: ["22 components", "SwiftUI patterns"],
         ready: true,
       },
       {
@@ -248,6 +250,7 @@ export const DOCS: DocSection[] = [
         label: "macOS",
         title: "Lite macOS UI Kit",
         description: "Desktop components for Mac apps, with Lite tokens and macOS behavior.",
+        badge: ["24 components", "AppKit patterns"],
         ready: true,
       },
       {
@@ -256,6 +259,7 @@ export const DOCS: DocSection[] = [
         label: "Android",
         title: "Lite Android UI Kit",
         description: "Components that follow Material patterns on Android, styled with Lite tokens.",
+        badge: ["23 components", "Compose patterns"],
         ready: true,
       },
       {
@@ -264,6 +268,7 @@ export const DOCS: DocSection[] = [
         label: "Windows",
         title: "Lite Windows UI Kit",
         description: "Components that follow Fluent patterns on Windows, styled with Lite tokens.",
+        badge: ["24 components", "WinUI patterns"],
         ready: true,
       },
     ],
@@ -420,7 +425,7 @@ export const DOCS: DocSection[] = [
         slug: "lite-logos",
         figma: "241:6433",
         label: "Lite Logos",
-        description: "Over 2,500 brand logos as icons and wordmarks, in each brand’s own colors, ready for Figma and the web.",
+        description: "2,516 brand logos as icons and wordmarks, in each brand’s own colors, ready for Figma and the web.",
         badge: "Lite ecosystem",
         ready: true,
       },

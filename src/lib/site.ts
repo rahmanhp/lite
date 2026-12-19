@@ -12,8 +12,8 @@ export const SITE = {
   feedback: "https://github.com/rahmanhp/litefeedback/issues/new",
   /** The Lite Figma file (library), for "Open in Figma" on docs pages. `null` until it is public. */
   figmaFile: null as string | null,
-  /** The Lite profile on Figma Community. `null` until its link is set. */
-  figmaCommunity: null as string | null,
+  /** Rahman's profile on Figma Community, where the Lite files are published. */
+  figmaCommunity: "https://www.figma.com/@rahmanhp" as string | null,
   /** Each Lite UI Kit on Figma Community, by kit (the `preview` key in `src/content/resources.ts`). */
   figmaKits: {
     web: "https://www.figma.com/community/file/1715969412406642926",

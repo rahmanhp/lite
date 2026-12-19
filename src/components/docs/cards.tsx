@@ -47,6 +47,10 @@ const SITE_LINKS = {
   liteLogos: SITE.ecosystem.liteLogos,
   figmaCommunity: SITE.figmaCommunity,
   iconsNpm: SITE.packages.iconsReact,
+  kit_ios: SITE.figmaKits.ios,
+  kit_macos: SITE.figmaKits.macos,
+  kit_android: SITE.figmaKits.android,
+  kit_windows: SITE.figmaKits.windows,
 } as const;
 type SiteLink = keyof typeof SITE_LINKS;
 

@@ -5,7 +5,7 @@ export const resources = {
     community: "Free on Figma Community",
     open: "Open in Figma",
     items: [
-      { name: "Lite Web UI Kit", count: 59, preview: "web" },
+      { name: "Lite Web UI Kit", count: 54, preview: "web" },
       { name: "Lite iOS and iPadOS UI Kit", count: 22, preview: "ios" },
       { name: "Lite macOS UI Kit", count: 24, preview: "macos" },
       { name: "Lite Android UI Kit", count: 23, preview: "android" },

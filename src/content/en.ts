@@ -36,7 +36,6 @@ export const en = {
   },
   /** Site chrome (header, drawer, search, theme, footer) of the full site. */
   /** Short labels inside the decorative component previews on the Components pages. */
-  catalog: { save: "Save", email: "Email", newBadge: "New", saved: "Changes saved" },
   site: {
     skip: "Skip to content",
     mainNav: "Main",
@@ -70,6 +69,8 @@ export const en = {
     onThisPage: "On this page",
     feedback: "Give feedback",
     openInFigma: "Open in Figma",
+    /** The platform tabs on the Components kit pages. */
+    platforms: "Platforms",
     /** Accessible name of the link icon next to a section heading, followed by the heading. */
     anchor: "Link to section",
     pager: { label: "Pages", prev: "Previous", next: "Next" },
@@ -88,7 +89,7 @@ export const en = {
       description:
         "A free design system: design tokens, accessible React components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
     },
-    announcement: { badge: "Soon", text: "Five Lite UI Kits are coming to Figma Community" },
+    announcement: { badge: "New", text: "Five Lite UI Kits are now on Figma Community" },
     /**
      * The hero line in parts, as the Figma lines break at 1440px: "Design ▢ and build light," / "▢ clear products for" /
      * "every ▢ screen." (▢ = an icon tile).
@@ -99,7 +100,7 @@ export const en = {
     getStarted: "Get started",
     browseComponents: "Browse components",
     stats: [
-      { value: "59", label: "Web components" },
+      { value: "54", label: "Web components" },
       { value: "5", label: "Platforms in one system" },
       { value: "1,253", label: "Icons from Lite Icons" },
       { value: "2", label: "Themes, Light and Dark" },
@@ -156,7 +157,7 @@ export const en = {
       lead: "Each platform keeps its own controls, sizes and type ramp. Color, radius and spacing come from the same Lite tokens, so a product still feels like one product.",
       tabsLabel: "Platforms",
       kits: [
-        { id: "web", tab: "Web", count: "59 components", title: "Lite Web UI Kit", text: "React and Tailwind. 59 components that match the code props one to one.", link: "Explore Web components", page: "components/web" },
+        { id: "web", tab: "Web", count: "54 components", title: "Lite Web UI Kit", text: "React and Tailwind. 54 components that match the code props one to one.", link: "Explore Web components", page: "components/web" },
         { id: "ios", tab: "iOS and iPadOS", count: "22 components", title: "Lite iOS and iPadOS UI Kit", text: "Shaped for iPhone and iPad: 44pt targets, the iOS and iPadOS type ramp and native controls.", link: "Explore iOS and iPadOS components", page: "components/ios" },
         { id: "macos", tab: "macOS", count: "24 components", title: "Lite macOS UI Kit", text: "Compact controls for the Mac: pop-up buttons, steppers and sidebars.", link: "Explore macOS components", page: "components/macos" },
         { id: "android", tab: "Android", count: "23 components", title: "Lite Android UI Kit", text: "Material-shaped controls with Lite color: FAB, chips and segmented buttons.", link: "Explore Android components", page: "components/android" },
@@ -251,8 +252,8 @@ export const en = {
       title: "Fresh from the changelog.",
       link: "Read the changelog",
       items: [
+        { tag: "Figma", date: "19 Dec 2026", isoDate: "2026-12-19", title: "Five Lite UI Kits on Figma Community", text: "Web, iOS and iPadOS, macOS, Android and Windows, each with its own Foundations and components. Free to duplicate." },
         { tag: "Release", date: "18 Dec 2026", isoDate: "2026-12-18", title: "Lite Design System 0.0.0 is out", text: "Docs, web components, 20 blocks, five tools and the @liteds packages on npm." },
-        { tag: "Figma", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Five Lite UI Kits, almost ready", text: "Web, iOS and iPadOS, macOS, Android and Windows, each with its own Foundations and components. Coming to Figma Community." },
         { tag: "Icons", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Icons you can swap in seconds", text: "Every icon in a component is a local component in Iconography. Swap in any of 1,253 Lite Icons." },
       ],
     },
