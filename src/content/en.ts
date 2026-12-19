@@ -81,6 +81,9 @@ export const en = {
       copied: "Copied",
       /** Header of a fenced code block, by its language. */
       languages: { bash: "Terminal", tsx: "TSX", ts: "TypeScript", css: "CSS", json: "JSON", swift: "Swift", kotlin: "Kotlin", xml: "XAML", csharp: "C#" },
+      /** Tabs on an install command; the pick is remembered for every page. */
+      packageManager: "Package manager",
+      packageManagers: { npm: "npm", pnpm: "pnpm", yarn: "yarn", bun: "bun" },
     },
   },
   home: {

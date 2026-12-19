@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
+import { isValidElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { Callout } from "@/components/docs/callout";
 import { DocCard } from "@/components/docs/cards";
-import { DocCode } from "@/components/docs/code";
+import { DocCode, DocInstallCommand } from "@/components/docs/code";
 import { Do, DoDont, Dont, Preview } from "@/components/docs/demo";
 import { IconGrid, MaterialStage, Specimen } from "@/components/docs/foundations";
 import { Step, Steps } from "@/components/docs/steps";
@@ -31,11 +32,20 @@ describe("docs blocks", () => {
 
   it("names a code block after its language and highlights it at build time", async () => {
     // DocCode is an async Server Component: await it, then render what it returns.
-    const { container } = render(await DocCode({ children: <code className="language-bash">{"npm install\n"}</code> }));
+    const { container } = render(await DocCode({ children: <code className="language-bash">{"npm run build\n"}</code> }));
     expect(screen.getByText("Terminal")).toBeInTheDocument();
-    expect(container.querySelector("pre code")).toHaveTextContent("npm install");
+    expect(container.querySelector("pre code")).toHaveTextContent("npm run build");
     expect(container.querySelector('pre code span[style*="--liteds-code-"]')).not.toBeNull();
     expect(screen.getByRole("button", { name: "Copy code" })).toBeInTheDocument();
+  });
+
+  it("shows an install fence per package manager, colored at build time", async () => {
+    const element = await DocCode({ children: <code className="language-bash">{"npx @liteds/cli init\n"}</code> });
+    expect(isValidElement(element) && element.type).toBe(DocInstallCommand);
+    const { container } = render(await DocInstallCommand({ command: "npx @liteds/cli init" }));
+    expect(screen.getByRole("tablist", { name: "Package manager" })).toBeInTheDocument();
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("npx @liteds/cli init");
+    expect(container.querySelector('pre code span[style*="--liteds-code-"]')).not.toBeNull();
   });
 
   it("labels preview stages and keeps their components usable", () => {
