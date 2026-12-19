@@ -6,6 +6,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { NavDrawer, NavDrawerTrigger } from "@/components/ui/nav-drawer";
 import { en as copy } from "@/content/en";
 import type { NavGroup } from "@/lib/docs-nav";
+import { focusFieldWithKeyboardOnly } from "@/lib/keyboard";
 import { DocsSidebar } from "./docs-sidebar";
 
 /** Up to 1024px: the header's menu button (a cross while open) and the docs sidebar in a Nav Drawer. */
@@ -15,6 +16,7 @@ export function SiteMenu({ groups }: { groups: NavGroup[] }) {
     <NavDrawer
       open={open}
       onOpenChange={setOpen}
+      onOpenAutoFocus={focusFieldWithKeyboardOnly}
       title={copy.site.docsNav}
       trigger={
         <NavDrawerTrigger asChild>

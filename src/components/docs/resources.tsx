@@ -36,9 +36,8 @@ const PREVIEWS: Record<(typeof t.items)[number]["preview"], ReactNode> = {
   windows: <span className="w-24 rounded-sm border border-line bg-bg px-2 py-1 text-caption text-fg">{t.previews.windows}</span>,
 };
 
-/** Figma `Resources / Figma kits`: one card per kit with a preview, its size and a link once it is on Figma Community. */
+/** Figma `Resources / Figma kits`: one card per kit with a preview, its size and its link on Figma Community. */
 export function FigmaKits() {
-  const href = SITE.figmaCommunity;
   return (
     <div className="mt-5 grid gap-4 sm:grid-cols-2">
       {t.items.map((kit) => (
@@ -51,17 +50,15 @@ export function FigmaKits() {
               <h3 className="text-small font-semibold text-fg">{kit.name}</h3>
               <Badge variant="secondary">{t.components(kit.count)}</Badge>
             </div>
-            <p className="text-caption text-fg-muted">{href ? t.community : t.soon}</p>
-            {href && (
-              <a href={href} target="_blank" rel="noopener" className="mt-1 inline-flex items-center gap-1 self-start text-small font-medium text-link hover:underline">
-                {t.open}
-                <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
-                <span className="sr-only">
-                  {" "}
-                  {kit.name}, {copy.footer.newTab}
-                </span>
-              </a>
-            )}
+            <p className="text-caption text-fg-muted">{t.community}</p>
+            <a href={SITE.figmaKits[kit.preview]} target="_blank" rel="noopener" className="mt-1 inline-flex items-center gap-1 self-start text-small font-medium text-link hover:underline">
+              {t.open}
+              <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
+              <span className="sr-only">
+                {" "}
+                {kit.name}, {copy.footer.newTab}
+              </span>
+            </a>
           </div>
         </div>
       ))}

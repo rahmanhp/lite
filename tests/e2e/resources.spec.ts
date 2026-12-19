@@ -7,11 +7,13 @@ test("changelog lists releases from CHANGELOG.md, newest marked Latest", async (
   await expect(main.getByText("Latest", { exact: true }).first()).toBeVisible();
 });
 
-test("figma kits say coming soon and link nowhere yet", async ({ page }) => {
+test("figma kits link each kit to Figma Community", async ({ page }) => {
   await page.goto("/resources/figma-kits");
-  const main = page.getByRole("main");
-  await expect(main.getByText("Coming soon to Figma Community").first()).toBeVisible();
-  await expect(main.getByRole("link", { name: /Open in Figma/ })).toHaveCount(0);
+  const links = page.getByRole("main").getByRole("link", { name: /Open in Figma/ });
+  await expect(links).toHaveCount(5);
+  for (const href of await links.evaluateAll((items) => items.map((item) => item.getAttribute("href")))) {
+    expect(href).toMatch(/^https:\/\/www\.figma\.com\/community\/file\/\d+$/);
+  }
 });
 
 test("lite icons links to its live site", async ({ page }) => {

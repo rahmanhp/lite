@@ -3,7 +3,6 @@ export const resources = {
   kits: {
     components: (n: number) => `${n} components`,
     community: "Free on Figma Community",
-    soon: "Coming soon to Figma Community",
     open: "Open in Figma",
     items: [
       { name: "Lite Web UI Kit", count: 59, preview: "web" },

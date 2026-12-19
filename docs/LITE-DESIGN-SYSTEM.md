@@ -317,7 +317,8 @@ anonymous counts that respect DNT and GPC, settings in local storage under `lite
 (the ⌘K dialog over a docs page: results grouped by Components, Docs and Blocks, keyboard hints) and 404 (message,
 Go to home and Search the docs, six section links). Layers follow reading order: the header and footer row first,
 then left to right. The License's third-party table names Radix Primitives as a placeholder until Phase 1 picks
-Radix or Base UI. Still to come: the Lite Icons and Lite Logos sites, Dark versions, then a final design review.
+Radix or Base UI. The Lite Icons and Lite Logos sites, the Dark versions and the final design review are done too (Website
+v0 frames, Light and Dark at four widths, in each file's Application page).
 
 **Icons in components (decided 9 Dec 2026).** Icons inside components are not linked to the Lite Icons library.
 Each file (`Lite` and the five kits) has local icon components in `Foundations / Iconography`, section "Icon
@@ -426,8 +427,8 @@ was removed with the 0.0.0 full release (18 Dec 2026): every build, production i
   (newest release marked "Latest"). Copy now matches what is real: Privacy lists only page views and page speed
   (Vercel Web Analytics and Speed Insights, no cookies, no Do Not Track line); Changelog shows only real releases (no
   1.0.0 sample, no registry "Update in one step" callout); License has no shadcn CLI row and Terms no registry; Figma
-  kit, plugin and Lite Logos links stay hidden ("Coming soon to Figma Community", "In review", "Planned", "Coming
-  soon") until they are live (`SITE` in `src/lib/site.ts`); Lite Icons links to its site and the npm package
+  plugin links stay hidden ("In review", "Planned") until they are live (`SITE` in `src/lib/site.ts`); each kit card links
+  to its Figma Community file (`SITE.figmaKits`, published 19 Dec 2026); Lite Icons links to its site and the npm package
   `@liteds/icons-react` (formerly `lite-icons-react`). Figma now shows the same copy (review fixes, 11 Dec 2026).
 - **Review fixes (11 Dec 2026):** Tools / Overview (Figma Light and Dark, and the site) lists all tools without the
   Palette generator demo; tool frames lost their "Coming soon" badges. Site: the pager follows Figma `Pager` (arrow on

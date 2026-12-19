@@ -10,6 +10,7 @@ import { DialogOverlay } from "@/components/ui/dialog";
 import { iconButtonVariants } from "@/components/ui/icon-button";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
+import { focusFieldWithKeyboardOnly } from "@/lib/keyboard";
 import type { NavGroup, NavItem } from "@/lib/docs-nav";
 import type { PageNavItem } from "@/components/ui/page-nav";
 import { Shortcut } from "./shortcut";
@@ -76,12 +77,13 @@ export function SiteSearch({ groups, sections = {} }: { groups: NavGroup[]; sect
         <DialogOverlay />
         <DialogPrimitive.Content
           aria-describedby={undefined}
+          onOpenAutoFocus={focusFieldWithKeyboardOnly}
           className="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-140 -translate-x-1/2 outline-none data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out"
         >
           <DialogPrimitive.Title className="sr-only">{t.dialog}</DialogPrimitive.Title>
           <Command className="shadow-lg" filter={rank}>
             <CommandInput placeholder={t.placeholder} aria-label={t.label} value={query} onValueChange={setQuery} />
-            <CommandList className="max-h-[min(24rem,60vh)]">
+            <CommandList className="max-h-[min(24rem,60vh)] overscroll-contain">
               <CommandEmpty>{t.empty}</CommandEmpty>
               {groups.map((group) => (
                 <CommandGroup key={group.slug} heading={group.label}>
