@@ -662,20 +662,30 @@ footer {
       </div>
     </header>
     <main>
+      <p class="label" id="scope-label">Look in</p>
+      <div class="seg" id="scope" role="group" aria-labelledby="scope-label">
+        <button type="button" data-value="page" aria-pressed="true">This page</button>
+        <button type="button" data-value="all" aria-pressed="false">All pages</button>
+      </div>
+      <button type="button" class="btn" id="scan">Scan this page</button>
       <div class="stack" id="result" hidden>
-        <p class="label">Found in this file</p>
+        <p class="label" id="found"></p>
         <ul class="list" id="list"></ul>
         <p class="note">Nothing is removed until you choose Clean up. Undo restores it.</p>
-        <div id="notes"></div>
       </div>
-      <div class="empty" id="loading">
+      <div class="empty" id="start">
+        <strong>Scan to find what to clean</strong>
+        <span>This page is quick. All pages also finds unused local styles and variables, and takes longer in big files.</span>
+      </div>
+      <div class="empty" id="loading" hidden>
         <strong>Looking through the file…</strong>
-        <span>Every page, style and variable is checked.</span>
+        <span id="loading-text"></span>
       </div>
       <div class="empty" id="empty" hidden>
-        <strong>This file is clean</strong>
-        <span>No hidden layers, empty groups or unused local styles and variables.</span>
+        <strong id="empty-title"></strong>
+        <span id="empty-text"></span>
       </div>
+      <div id="notes"></div>
     </main>
     <footer>
       <button type="button" class="btn" id="preview" disabled>Preview</button>
@@ -708,48 +718,79 @@ footer {
     }).join("");
   }
   var note = (text, tone = "info") => `<p class="note${tone === "danger" ? " danger" : ""}">${esc(text)}</p>`;
+  function segmented(el, onChange) {
+    const buttons = [...el.querySelectorAll("button")];
+    for (const b of buttons)
+      b.addEventListener("click", () => {
+        for (const x of buttons) x.setAttribute("aria-pressed", String(x === b));
+        onChange(b.dataset.value);
+      });
+    return () => buttons.find((b) => b.getAttribute("aria-pressed") === "true").dataset.value;
+  }
 
   // figma-plugins/file-cleanup/src/ui.ts
   var TITLE = { hidden: "Hidden layers", empty: "Empty frames", styles: "Unused styles", variables: "Unused variables" };
   var plural = (n, w) => `${fmt(n)} ${w}${n === 1 ? "" : "s"}`;
+  var scanned = null;
+  var scope = segmented($("scope"), () => {
+    $("scan").textContent = scope() === "all" ? "Scan all pages" : "Scan this page";
+    show("start");
+  });
+  function show(state) {
+    for (const id of ["start", "loading", "result", "empty"]) $(id).hidden = id !== state;
+    if (state !== "result") $("list").innerHTML = "";
+    if (state === "start" || state === "loading") $("notes").innerHTML = "";
+    $("scan").disabled = state === "loading";
+    update();
+  }
   var checked = () => [...$("list").querySelectorAll("input:checked")].map((i) => i.value);
   function update() {
-    const none = checked().length === 0;
-    $("clean").disabled = none;
+    $("clean").disabled = checked().length === 0;
     $("preview").disabled = !checked().some((g) => g === "hidden" || g === "empty");
+  }
+  function scan() {
+    scanned = scope();
+    $("loading-text").textContent = scanned === "all" ? "Every page, style and variable is checked." : "Every layer on this page is checked.";
+    show("loading");
+    send("scan", { scope: scanned });
   }
   onMessage((msg) => {
     if (msg.type === "error") {
-      $("loading").hidden = true;
-      $("result").hidden = false;
+      show("start");
       $("notes").innerHTML = note(msg.message ?? "Something went wrong.", "danger");
       return;
     }
     if (msg.type !== "results" || !msg.scan) return;
-    const scan = msg.scan;
-    const groups = Object.keys(TITLE).filter((g) => scan[g].ids.length);
-    $("loading").hidden = true;
-    $("result").hidden = !groups.length;
-    $("empty").hidden = groups.length > 0;
+    const result = msg.scan;
+    const all = scanned === "all";
+    const groups = Object.keys(TITLE).filter((g) => result[g].ids.length);
+    if (!groups.length) {
+      $("empty-title").textContent = all ? "This file is clean" : "This page is clean";
+      $("empty-text").textContent = all ? "No hidden layers, empty frames or unused local styles and variables." : "No hidden layers or empty frames. Scan all pages to check styles and variables too.";
+      show("empty");
+      return;
+    }
+    $("found").textContent = all ? "Found in this file" : "Found on this page";
     $("list").innerHTML = rows(
       groups.map((g) => ({
         id: g,
         title: TITLE[g],
-        sub: g === "hidden" || g === "empty" ? `On ${plural(scan[g].pages, "page")}` : g === "styles" ? "Local styles no layer uses" : "Local variables nothing refers to",
-        chip: { text: fmt(scan[g].ids.length), tone: "neutral" }
+        sub: g === "styles" ? "Local styles no layer uses" : g === "variables" ? "Local variables nothing refers to" : all ? `On ${plural(result[g].pages, "page")}` : "On this page",
+        chip: { text: fmt(result[g].ids.length), tone: "neutral" }
       })),
       { checkable: true }
     );
-    $("notes").innerHTML = "";
-    update();
+    show("result");
+    if (!all) $("notes").innerHTML = note("Unused styles and variables are checked only with All pages.");
   });
+  $("scan").addEventListener("click", scan);
   $("list").addEventListener("change", update);
-  $("preview").addEventListener("click", () => send("preview", { groups: checked() }));
+  $("preview").addEventListener("click", () => send("preview", { scope: scanned, groups: checked() }));
   $("clean").addEventListener("click", () => {
-    $("clean").disabled = true;
-    $("result").hidden = true;
-    $("loading").hidden = false;
-    send("clean", { groups: checked() });
+    const groups = checked();
+    $("loading-text").textContent = "Removing what you picked…";
+    show("loading");
+    send("clean", { scope: scanned, groups });
   });
 })();
 </script>

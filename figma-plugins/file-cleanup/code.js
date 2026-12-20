@@ -69,11 +69,12 @@
     }
     for (const value of Object.values(bound)) collect(value, used);
   }
-  async function scan() {
-    await figma.loadAllPagesAsync();
+  async function scan(scope) {
+    if (scope === "all") await figma.loadAllPagesAsync();
+    const pages = scope === "all" ? figma.root.children : [figma.currentPage];
     const result = { hidden: { ids: [], pages: 0 }, empty: { ids: [], pages: 0 }, styles: { ids: [], pages: 0 }, variables: { ids: [], pages: 0 } };
     const usedVariables = /* @__PURE__ */ new Set();
-    for (const page of figma.root.children) {
+    for (const page of pages) {
       let hiddenHere = false;
       let emptyHere = false;
       const visit = (node, hiddenParent) => {
@@ -95,6 +96,7 @@
       if (hiddenHere) result.hidden.pages++;
       if (emptyHere) result.empty.pages++;
     }
+    if (scope !== "all") return result;
     const styles = [
       ...await figma.getLocalPaintStylesAsync(),
       ...await figma.getLocalTextStylesAsync(),
@@ -111,19 +113,21 @@
     result.variables.ids = variables.filter((v) => !usedVariables.has(v.id)).map((v) => v.id);
     return result;
   }
-  async function check() {
-    post("results", { scan: await scan() });
+  async function check(scope) {
+    post("results", { scan: await scan(scope) });
   }
   route({
-    check,
+    async scan(msg) {
+      await check(msg.scope);
+    },
     async preview(msg) {
-      const scanned = await scan();
+      const scanned = await scan(msg.scope);
       const ids = msg.groups.filter((g) => g === "hidden" || g === "empty").flatMap((g) => scanned[g].ids);
       const shown = await selectNodes(ids);
       figma.notify(shown ? `Selected ${shown} layer${shown === 1 ? "" : "s"} on this page` : "Styles and variables have no layers to show");
     },
     async clean(msg) {
-      const scanned = await scan();
+      const scanned = await scan(msg.scope);
       let removed = 0;
       for (const group of msg.groups) {
         for (const id of scanned[group].ids) {
@@ -136,8 +140,7 @@
       }
       figma.commitUndo();
       figma.notify(`Removed ${removed} item${removed === 1 ? "" : "s"}. Undo brings ${removed === 1 ? "it" : "them"} back.`);
-      await check();
+      await check(msg.scope);
     }
   });
-  check();
 })();

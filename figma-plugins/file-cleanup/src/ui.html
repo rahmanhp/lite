@@ -12,20 +12,30 @@
       </div>
     </header>
     <main>
+      <p class="label" id="scope-label">Look in</p>
+      <div class="seg" id="scope" role="group" aria-labelledby="scope-label">
+        <button type="button" data-value="page" aria-pressed="true">This page</button>
+        <button type="button" data-value="all" aria-pressed="false">All pages</button>
+      </div>
+      <button type="button" class="btn" id="scan">Scan this page</button>
       <div class="stack" id="result" hidden>
-        <p class="label">Found in this file</p>
+        <p class="label" id="found"></p>
         <ul class="list" id="list"></ul>
         <p class="note">Nothing is removed until you choose Clean up. Undo restores it.</p>
-        <div id="notes"></div>
       </div>
-      <div class="empty" id="loading">
+      <div class="empty" id="start">
+        <strong>Scan to find what to clean</strong>
+        <span>This page is quick. All pages also finds unused local styles and variables, and takes longer in big files.</span>
+      </div>
+      <div class="empty" id="loading" hidden>
         <strong>Looking through the file…</strong>
-        <span>Every page, style and variable is checked.</span>
+        <span id="loading-text"></span>
       </div>
       <div class="empty" id="empty" hidden>
-        <strong>This file is clean</strong>
-        <span>No hidden layers, empty groups or unused local styles and variables.</span>
+        <strong id="empty-title"></strong>
+        <span id="empty-text"></span>
       </div>
+      <div id="notes"></div>
     </main>
     <footer>
       <button type="button" class="btn" id="preview" disabled>Preview</button>

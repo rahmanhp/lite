@@ -26,11 +26,19 @@ function collect(bound: unknown, used: Set<string>) {
   for (const value of Object.values(bound)) collect(value, used);
 }
 
-async function scan(): Promise<Scan> {
-  await figma.loadAllPagesAsync();
+type Scope = "page" | "all";
+
+/**
+ * This page: hidden layers and empty frames on the current page only, which is quick. All pages: every page, plus
+ * local styles no layer uses and variables nothing refers to (both need the whole file, so they are skipped on one
+ * page).
+ */
+async function scan(scope: Scope): Promise<Scan> {
+  if (scope === "all") await figma.loadAllPagesAsync();
+  const pages = scope === "all" ? figma.root.children : [figma.currentPage];
   const result: Scan = { hidden: { ids: [], pages: 0 }, empty: { ids: [], pages: 0 }, styles: { ids: [], pages: 0 }, variables: { ids: [], pages: 0 } };
   const usedVariables = new Set<string>();
-  for (const page of figma.root.children) {
+  for (const page of pages) {
     let hiddenHere = false;
     let emptyHere = false;
     const visit = (node: SceneNode, hiddenParent: boolean) => {
@@ -52,6 +60,7 @@ async function scan(): Promise<Scan> {
     if (hiddenHere) result.hidden.pages++;
     if (emptyHere) result.empty.pages++;
   }
+  if (scope !== "all") return result;
   const styles = [
     ...(await figma.getLocalPaintStylesAsync()),
     ...(await figma.getLocalTextStylesAsync()),
@@ -69,20 +78,22 @@ async function scan(): Promise<Scan> {
   return result;
 }
 
-async function check() {
-  post("results", { scan: await scan() });
+async function check(scope: Scope) {
+  post("results", { scan: await scan(scope) });
 }
 
 route({
-  check,
+  async scan(msg) {
+    await check(msg.scope as Scope);
+  },
   async preview(msg) {
-    const scanned = await scan();
+    const scanned = await scan(msg.scope as Scope);
     const ids = (msg.groups as Group[]).filter((g) => g === "hidden" || g === "empty").flatMap((g) => scanned[g].ids);
     const shown = await selectNodes(ids);
     figma.notify(shown ? `Selected ${shown} layer${shown === 1 ? "" : "s"} on this page` : "Styles and variables have no layers to show");
   },
   async clean(msg) {
-    const scanned = await scan();
+    const scanned = await scan(msg.scope as Scope);
     let removed = 0;
     for (const group of msg.groups as Group[]) {
       for (const id of scanned[group].ids) {
@@ -96,7 +107,6 @@ route({
     }
     figma.commitUndo();
     figma.notify(`Removed ${removed} item${removed === 1 ? "" : "s"}. Undo brings ${removed === 1 ? "it" : "them"} back.`);
-    await check();
+    await check(msg.scope as Scope);
   },
 });
-check();
