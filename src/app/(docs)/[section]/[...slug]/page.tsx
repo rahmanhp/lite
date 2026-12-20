@@ -2,7 +2,7 @@ import { ArrowLeftStrokeIcon, ArrowRightStrokeIcon } from "@liteds/icons-react";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
-import { Fragment } from "react";
+import { type ComponentProps, Fragment } from "react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -19,6 +19,7 @@ import { getHeadings } from "@/lib/docs";
 import { type DocEntry, getDoc, getPager, READY_DOCS, sectionHref } from "@/lib/docs-nav";
 import { pageSocial } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { InlineCode } from "@/mdx-components";
 
 type Params = { section: string; slug: string[] };
 
@@ -128,7 +129,8 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
         </header>
 
         <div className="mt-12">
-          <Content />
+          {/* Inline code links to its docs page, but never to the page it is on. */}
+          <Content components={{ code: (props: ComponentProps<"code">) => <InlineCode {...props} currentHref={entry.href} /> }} />
         </div>
 
         {(prev || next) && (
