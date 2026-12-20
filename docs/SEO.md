@@ -24,7 +24,7 @@ Planned (each its own page, added with the full release): `/tools/palette`, `/to
 | Sitemap / robots / manifest | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/manifest.ts` |
 | Release date (sitemap `lastModified`) | `CHANGELOG.md` via `src/lib/release.ts` |
 | Open Graph image (1200×630, generated) | `src/app/opengraph-image.tsx` |
-| Favicon (Lite mark, Auto) / Apple icon / manifest icons | `src/app/icon.svg`, `src/app/apple-icon.png`, `public/icon-*.png` |
+| Favicon (Lite mark, Auto) / Apple icon / manifest icons | `src/app/icon.svg`, `src/app/apple-icon.png`, `public/icon-*.png`, `public/favicon.ico` (fallback) |
 | IndexNow key / submission | `public/5ca681ef0edb2a2edeac7f938cd55cd6.txt`, `.github/workflows/indexnow.yml` |
 | 404 page (`noindex`, added by Next.js) | `src/app/not-found.tsx` |
 

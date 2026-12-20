@@ -62,7 +62,7 @@ test("robots, sitemap, manifest, icon and share image are served", async ({ requ
   const manifest = await (await request.get("/manifest.webmanifest")).json();
   expect(manifest).toMatchObject({ name: "Lite Design System", short_name: "Lite", lang: "en" });
   expect(manifest.icons.map((icon: { src: string }) => icon.src)).toEqual(["/icon.svg", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"]);
-  for (const path of ["/icon.svg", "/apple-icon.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"]) {
+  for (const path of ["/icon.svg", "/favicon.ico", "/apple-icon.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"]) {
     expect((await request.get(path)).ok(), path).toBe(true);
   }
   const og = await request.get("/opengraph-image");
