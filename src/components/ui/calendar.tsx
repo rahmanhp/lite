@@ -45,7 +45,7 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
         week: "flex",
         day: "group/day size-9 p-0 text-center",
         day_button:
-          "flex size-9 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-muted group-data-[selected=true]/day:hover:bg-transparent",
+          "flex size-9 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-muted group-data-[selected=true]/day:hover:bg-primary",
         today: "font-semibold text-link",
         outside: "text-fg-muted",
         disabled: "pointer-events-none opacity-50",
