@@ -38,8 +38,9 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
 - Develop, fix and test only on `dev`. A push to `dev` only creates a Vercel preview — that preview is where
   changes get checked.
 - Release only after Rahman confirms `dev` is bug-free and explicitly says to release; then `release` once and
-  `deploy` (updates `staging` and `main` together). Never push to `staging` or `main` on your own, and never run
-  `npm run checkpoint` / `npm run deploy` before that go-ahead.
+  `npm run checkpoint` (`dev` → `staging`, runs the full e2e suite). Fix errors on `dev` and run `checkpoint` again
+  until `staging` is green, then Rahman reviews `staging`; run `npm run deploy` (`staging` → `main`) only after his OK.
+  Never push to `staging` or `main` before those go-aheads.
 - Git tags are always handled in the cloud: the "Tag releases" workflow tags each release after `deploy`; if it
   fails or a tag is missing, re-run it from the session
   (`gh api -X POST repos/rahmanhp/lite/actions/workflows/tag.yml/dispatches -f ref=main`). Never ask Rahman to
@@ -47,16 +48,16 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
 - Fixes to a feature that has not reached production go into the pending release, not a separate patch version.
 - `CHANGELOG.md` is written by hand (user-facing language, same style as earlier entries) before running `release`;
   `.versionrc.js` skips the generated changelog.
-- Before calling work done: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`,
-  then check the change in the browser at desktop (1440), laptop (1024), tablet (768) and mobile (375). In this
+- Before calling work done: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and the e2e specs
+  the change touches, then check the change in the browser at desktop (1440), laptop (1024), tablet (768) and mobile (375). In this
   cloud sandbox, run e2e with `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium`.
 - A new flow or route gets an e2e test in `tests/e2e/` (and its path in `ROUTES` in `tests/e2e/helpers.ts`).
   Accessibility issues found by axe go in `KNOWN_ISSUES` in `tests/e2e/a11y.spec.ts` only with Rahman's OK, and
   come out once fixed.
 - After a push, wait for the Vercel preview to be Ready and check the change there before reporting the work as done.
-- Checks run only in the sandbox: CI (`ci.yml`) starts only by hand (a backup), so run every check above, the full
-  e2e suite included, before each push to `dev` and before `release`, and report what passed; bundle commits into
-  one push when no preview is needed right away.
+- E2e runs in GitHub Actions (`ci.yml`): the smoke set (`@smoke`) on a push to `dev`, the full suite on a push to
+  `staging`. In the sandbox run only the specs a change touches; wait for the CI run to be green after a push. When
+  Actions can't run, see RULES.md. Bundle commits into one push when no preview is needed right away.
 - Figma files: remove nodes only by explicit IDs, never by position or area. Temporary work goes on a page named
   "__claude-temp (boleh dihapus)", deleted afterwards.
 - Figma frames: the first new frame on a page starts at x = −50000, y = −50000; each next frame goes to the right with

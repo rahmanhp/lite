@@ -20,7 +20,7 @@ Earlier releases: [`docs/history/`](history).
 
 ## 2. Checks on `dev`
 
-- [ ] In the cloud session: `npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e`
+- [ ] CI run of the last push to `dev` is green (lint, typecheck, unit tests, build, smoke e2e)
 - [ ] Vercel preview of `dev` at 1440, 1024, 768 and 375px (see `TESTING.md` → Manual)
 - [ ] Rahman confirms `dev` is bug-free and says to release
 
@@ -31,7 +31,13 @@ Earlier releases: [`docs/history/`](history).
 - [ ] `node deploy.js release "chore: release X.X.X" [X.X.X]` — run it once; if the push fails, push the
       branch yourself instead of running `release` again (a second run bumps the version again)
 
-## 4. Deploy
+## 4. Staging
+
+- [ ] `npm run checkpoint` (`dev` → `staging`)
+- [ ] CI on `staging` is green, full e2e suite included; if not, fix on `dev` and run `checkpoint` again
+- [ ] Rahman reviewed https://litedesignsystem-staging.vercel.app and says to go to `main`
+
+## 5. Deploy
 
 - [ ] `node deploy.js deploy` (or `npm run deploy`)
 - [ ] `dev`, `staging` and `main` have the same content

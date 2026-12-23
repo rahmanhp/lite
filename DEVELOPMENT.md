@@ -21,7 +21,8 @@ dev ──▶ staging ──▶ main
 
 `dev` is the default branch, and these three are the only branches: no other branch is ever created or pushed.
 Develop, fix and test only on `dev`; a push there only creates a Vercel preview, and that preview is where
-changes get checked. `staging` and `main` are updated only by `deploy`, once `dev` is confirmed bug-free.
+changes get checked. `staging` is
+updated only by `checkpoint` and `main` only by `deploy`, each after Rahman's go-ahead.
 Fixes to a feature that has not reached production go into the pending release, not a separate patch version.
 
 All three branches were created from the first commit, so `checkpoint` and `deploy` can pull them.
@@ -55,22 +56,21 @@ npx playwright install chromium
 | `npm test`           | Unit tests (Vitest) |
 | `npm run test:watch` | Unit tests in watch mode |
 | `npm run test:e2e`   | End-to-end tests (Playwright) against the production build — run `npm run build` first |
+| `npm run test:e2e:smoke` | Only the tests tagged `@smoke`, as CI does on `dev` |
 | `npm run plugins:build` | Builds the nine Lite Figma plugins (`figma-plugins/*/code.js` and `ui.html`); `-- --assets` also renders each `assets/icon.png` |
 
 ## Before pushing
 
 ```bash
 npm run lint && npm run typecheck && npm test
-npm run build && npm run test:e2e
+npm run build && npx playwright test <file>   # only the e2e specs the change touches
 ```
 
 Then check the change in the browser at 1440, 1024, 768 and 375px. The e2e suite already checks every route at
 those widths for horizontal scroll; the browser check is for how it looks and moves.
 
-Checks run in the cloud session (sandbox), not in GitHub Actions: lint, typecheck, unit tests, build and the full
-Playwright suite run there before every push to `dev` and before every release. CI (`.github/workflows/ci.yml`)
-starts on no push or pull request; it stays as a backup that runs everything, e2e included, by hand (Actions → CI →
-Run workflow). Every check must pass in the sandbox before a release.
+E2e runs in GitHub Actions: the smoke set on a push to `dev`, the full suite on a push to `staging` (see
+[TESTING.md](TESTING.md)). `staging` must be green before a release goes to `main`.
 
 Vercel skips a preview build when the commits since the branch's last deployment change only `*.md` files or
 `docs/` (`ignoreCommand` in `vercel.json`); production always builds. This keeps Deployment Storage (a Hobby limit) low.
@@ -79,7 +79,7 @@ Vercel skips a preview build when the commits since the branch's last deployment
 
 Conventional Commits, checked by commitlint in the husky `commit-msg` hook (`.husky/commit-msg`, rules in
 `commitlint.config.mjs`): a commit with a wrong message is rejected before it is created. Merge commits are skipped.
-There is no `pre-commit` hook; lint and tests run in the cloud session before every push. The type decides the next version:
+There is no `pre-commit` hook; lint and unit tests run before every push and again in CI. The type decides the next version:
 
 | Type | Bump | Use for |
 | ---- | ---- | ------- |
@@ -121,9 +121,10 @@ plugin is first published to Figma Community (only on Rahman's say). See `figma-
 
 ## Release and deploy
 
-`release` and `deploy` are separate: `release` only bumps the version and commits it to `dev`; `deploy` only syncs
-branches and ships to production. Run `release` once, then `deploy`, only after Rahman confirms `dev` is
-bug-free and says to release. Follow [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
+`release`, `checkpoint` and `deploy` are separate: `release` only bumps the version and commits
+`chore(release): X.Y.Z` on `dev`; `checkpoint` ships `dev` to `staging` for the full tests and Rahman's review;
+`deploy` ships `staging` to production. Run `release` once, only after Rahman confirms `dev` is bug-free and says to
+release, and `deploy` only after he approves `staging`. Follow [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
 
 ```bash
 node deploy.js build
@@ -148,8 +149,10 @@ node deploy.js preview [target-version]
   node deploy.js release "chore: release X.X.X" X.X.X
   ```
 
-- `deploy` runs `checkpoint` (`dev` → `staging`), then merges `staging` into `main` with a merge commit and
-  pushes it; the push to `main` triggers Vercel.
+- `checkpoint` merges `dev` into `staging` and pushes it: CI runs the full e2e suite there. Fix any error on `dev` and
+  run `checkpoint` again. Once CI is green, Rahman reviews `staging`.
+- `deploy` runs only after his OK: it merges the pushed `staging` into `main` with a merge commit and pushes it, so
+  only what was tested and reviewed ships; the push to `main` triggers Vercel.
 - Tags come from CI: cloud sessions can't push tags, so `release` pushes only `dev`, and after `deploy` pushes
   `main` the "Tag releases" workflow (`.github/workflows/tag.yml`) tags every `chore(release): X.Y.Z` commit
   since the newest tag as `vX.Y.Z`. If it fails or a tag is missing, the cloud session re-runs it
@@ -172,8 +175,8 @@ Phase 0 needs none. `GOOGLE_SITE_VERIFICATION` (optional) overrides `SITE.google
 example, no network), re-run `node deploy.js deploy`. The push to `main` already triggers Vercel's
 auto-deploy; `vercel --yes` failing after login is non-fatal, so re-run it only to force a CLI deploy.
 
-**`deploy` fails at `git checkout main` or later.** `dev` and `staging` are already pushed and nothing needs
-cleaning up; re-run `deploy`.
+**`deploy` fails halfway.** `staging` is already pushed and nothing needs cleaning up; go back to `dev` and re-run
+`deploy`.
 
 **Version came out wrong.** `prebump.js` output always wins, so `--release-as` passed straight to
 `commit-and-tag-version` has no effect. Check `node deploy.js preview`, then fix the commit types (`feat!:` or
@@ -203,6 +206,7 @@ npm version 0.0.0 --no-git-tag-version        # only if package.json is not 0.0.
 # rewrite the CHANGELOG 0.0.0 entry by hand and commit it, then:
 git commit --allow-empty -m "chore(release): 0.0.0"
 git push origin dev
+npm run checkpoint   # wait for green CI on staging and Rahman's OK, then:
 npm run deploy
 gh api -X POST repos/rahmanhp/lite/actions/workflows/tag.yml/dispatches -f ref=main -f "inputs[retag]=0.0.0"
 ```
