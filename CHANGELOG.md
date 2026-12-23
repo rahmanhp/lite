@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.0.2](https://litedesignsystem.vercel.app) (2026-12-23)
+
+### Features
+
+* Install commands in the docs come in tabs for npm, pnpm, yarn and bun, and remember the one you pick on every page
+* Every docs page has Ask in Discussions beside Give feedback, which now opens the Lite Feedback forms
+* Package names in the docs link to the page that explains them, also on Lite Icons and Lite Logos
+* The npm packages now carry the same version as this site
+
+### Bug Fixes
+
+* Tabs and search fields no longer draw a blue ring or a gray tint when clicked or focused
+* The underline of the selected tab no longer sticks out 1px below the Line tabs, which could show scrollbars on Windows
+* In Calendar and Date Picker, a selected day stays blue on hover, so its number stays readable
+* Long code names and token labels in the docs wrap on small screens instead of making tables scroll sideways
+* Older browsers show the Lite icon instead of a blank one
+
 ## [0.0.1](https://litedesignsystem.vercel.app) (2026-12-19)
 
 ### Features
