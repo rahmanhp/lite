@@ -159,7 +159,7 @@ node deploy.js preview [target-version]
   only what was tested and reviewed ships; the push to `main` triggers Vercel.
 - Tags come from CI: cloud sessions can't push tags, so `release` pushes only `dev`, and after `deploy` pushes
   `main` the "Tag releases" workflow (`.github/workflows/tag.yml`) tags every `chore(release): X.Y.Z` commit
-  since the newest tag as `vX.Y.Z`. If it fails or a tag is missing, the cloud session re-runs it
+  since the newest tag as `vX.Y.Z`. It then gives every tag without one a GitHub Release, with that version's notes from the site's changelog (`scripts/release-notes.js`). If it fails or a tag is missing, the cloud session re-runs it
   (`gh api -X POST repos/rahmanhp/lite/actions/workflows/tag.yml/dispatches -f ref=main`); tags are never made by hand. `main` content always equals `dev` right after a deploy.
 - `0.0.0` was the first release and was released as itself. `commit-and-tag-version` can't commit a version that
   doesn't change (there is nothing to commit), so its release commit was made by hand:
