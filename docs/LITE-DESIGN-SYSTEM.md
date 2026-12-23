@@ -490,19 +490,20 @@ was removed with the 0.0.0 full release (18 Dec 2026): every build, production i
   token, are in Trash as "(old)" (Rahman's OK, 16 Dec 2026). `color/inverse` is white in Light and neutral-950 in Dark (it follows `bg`), so its swatch looks
   like Background; check the intent in Figma.
 
-## Versions (ecosystem map, checked 19 Dec 2026)
+## Versions (ecosystem map, checked 23 Dec 2026)
 
 One place for every version in the ecosystem, so it can be checked against real data. Re-check before each release
 and update the table and the date above.
 
-Rule (Rahman, 19 Dec 2026): every product and package started at 0.0.0 at the first release; after that each one
-moves on its own. So Lite's `@liteds/*` packages staying at 0.0.0 while the site is 0.0.1 is expected, not a gap.
+Rule (Rahman, 23 Dec 2026; replaces the 19 Dec one): one version per repo. Every package follows the version of its own
+website, and `release` moves them together. Each repo moves on its own: when only Lite goes up, only the packages in
+`rahmanhp/lite` go up. A release needs at least one real change somewhere in the repo; packages without changes still move.
 
 | Product | Repo (`dev` · `staging` · `main`) | Git tags | Production | npm `latest` · `next` |
 | --- | --- | --- | --- | --- |
-| Lite (`rahmanhp/lite`) | 0.0.1 · 0.0.1 · 0.0.1 (`dev` 1 commit ahead, CI only) | v0.0.0, v0.0.1 | v0.0.1, 19 Dec 2026 | — |
-| `@liteds/tokens`, `css`, `react`, `cli` | 0.0.0 in `packages/*` (not bumped by `release`) | — | — | 0.0.0 · 0.0.0-next.3 |
-| Lite Icons (`rahmanhp/liteicons`) | 0.0.1 · 0.0.1 · 0.0.1 | v0.0.0 (**v0.0.1 missing**) | v0.0.1, 19 Dec 2026 | — |
+| Lite (`rahmanhp/lite`) | 0.0.1 · 0.0.1 · 0.0.1 (`dev` has unreleased changes) | v0.0.0, v0.0.1 | v0.0.1, 19 Dec 2026 | — |
+| `@liteds/tokens`, `css`, `react`, `cli` | 0.0.1 in `packages/*` on `dev` (0.0.0 on `main`) | — | — | 0.0.0 · 0.0.0-next.3 |
+| Lite Icons (`rahmanhp/liteicons`) | 0.0.1 · 0.0.1 · 0.0.1 (`dev` has unreleased changes) | v0.0.0 (**v0.0.1 missing**) | v0.0.1, 19 Dec 2026 | — |
 | `@liteds/icons*` (7 packages) | 0.0.1 in `packages/*` | — | — | 0.0.0 · 0.0.0-next.1 |
 | Lite Logos (`rahmanhp/litelogos`) | 0.0.1 · 0.0.1 · 0.0.1 (`dev` has unreleased `fix`) | v0.0.0, v0.0.1 | v0.0.1, 19 Dec 2026 | — |
 | `@liteds/logos*` (7 packages) | 0.0.1 in `packages/*` | — | — | 0.0.0 · 0.0.0-next.0 |
@@ -517,7 +518,9 @@ use `@liteds/css`, `@liteds/react` and `@liteds/icons-react` 0.0.0.
 Gaps to close (not decided here):
 
 - Tag `v0.0.1` in Lite Icons: re-run its "Tag releases" workflow.
-- npm is one release behind the sites: `@liteds/icons*` and `@liteds/logos*` are 0.0.1 in the repos but 0.0.0 on npm.
+- npm is one release behind the sites. Rahman's call (23 Dec 2026): publish 0.0.1 first, then 0.0.2, once GitHub Actions
+  runs again (about 1 Jan 2027). Sources: Lite `v0.0.1` (7713670), run from `dev` with the `source` input; Lite Icons a6392f9
+  and Lite Logos `v0.0.1` (4d19579), both `main` until 0.0.2 is deployed. Until then, dependencies between repos stay on 0.0.0.
 
 Where each number comes from:
 

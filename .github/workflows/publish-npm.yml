@@ -14,6 +14,10 @@ on:
         description: "Dry run (build, test and pack, but don't publish)"
         type: boolean
         default: true
+      source:
+        description: "Tag or commit to publish from (empty: the branch the workflow runs on). Only for an older release, e.g. v0.0.1"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -28,6 +32,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.source || github.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -36,6 +42,22 @@ jobs:
       # Trusted Publishing needs npm 11.5.1 or later.
       - run: npm install -g npm@11.21.2
       - run: npm ci
+      # The packages always carry the website version. `release` already sets it; this covers v0.0.1, whose release commit
+      # still has the packages at 0.0.0. Inline, because older sources don't have scripts/package-version.js.
+      - name: Match the package versions to the website
+        run: |
+          node -e '
+            const fs = require("fs");
+            const version = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+            const names = process.env.PACKAGES.split(" ");
+            for (const name of names) {
+              const file = `packages/${name}/package.json`;
+              const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
+              pkg.version = version;
+              for (const dep of names) if (pkg.dependencies?.[`@liteds/${dep}`]) pkg.dependencies[`@liteds/${dep}`] = version;
+              fs.writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`);
+            }
+          '
       - run: npm test
       - run: npm run packages
       # Publishes only what isn't on npm yet, so a run that stopped halfway can simply be run again.

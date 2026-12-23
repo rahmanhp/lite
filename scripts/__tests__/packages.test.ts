@@ -6,16 +6,25 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { getRegistry, getRegistryIndex } from "../../src/lib/registry";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { plainCss } = require("../build-packages.js");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { writeVersion } = require("../package-version.js");
 
 const ROOT = join(__dirname, "../..");
 const pkg = (name: string) => JSON.parse(readFileSync(join(ROOT, "packages", name, "package.json"), "utf8"));
 
 describe("@liteds/* packages", () => {
-  it("share one version and depend on each other at it", () => {
-    const v = pkg("tokens").version;
-    for (const n of ["css", "react", "cli"]) expect(pkg(n).version).toBe(v);
+  it("share the website version and depend on each other at it", () => {
+    const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
+    for (const n of ["tokens", "css", "react", "cli"]) expect(pkg(n).version).toBe(v);
     expect(pkg("css").dependencies["@liteds/tokens"]).toBe(v);
     expect(pkg("react").dependencies["@liteds/css"]).toBe(v);
+  });
+
+  it("move together on release, without touching packages of other repos", () => {
+    const next = JSON.parse(writeVersion(JSON.stringify(pkg("react")), "9.9.9"));
+    expect(next.version).toBe("9.9.9");
+    expect(next.dependencies["@liteds/css"]).toBe("9.9.9");
+    expect(next.dependencies["@liteds/icons-react"]).toBe(pkg("react").dependencies["@liteds/icons-react"]);
   });
 
   it("@liteds/react lists every package its components import", () => {
