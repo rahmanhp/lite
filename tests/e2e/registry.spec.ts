@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("registry serves the index and items as JSON", async ({ request }) => {
+test("registry serves the index and items as JSON", { tag: "@smoke" }, async ({ request }) => {
   const index = await request.get("/r/index.json");
   expect(index.ok()).toBe(true);
   const { items } = await index.json();

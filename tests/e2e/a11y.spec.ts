@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { ROUTES, openPage } from "./helpers";
+import { ROUTES, openPage, smokeTag } from "./helpers";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
@@ -31,7 +31,7 @@ async function newViolations(page: Page) {
 
 for (const path of ROUTES) {
   for (const colorScheme of ["light", "dark"] as const) {
-    test(`${path} has no new WCAG 2.1 A/AA violations (${colorScheme})`, async ({ page }) => {
+    test(`${path} has no new WCAG 2.1 A/AA violations (${colorScheme})`, { tag: smokeTag(path) }, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await openPage(page, path);
       expect(await newViolations(page)).toEqual([]);

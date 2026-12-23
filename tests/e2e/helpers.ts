@@ -202,6 +202,21 @@ export const ROUTES = [
   "/resources/privacy",
 ] as const;
 
+/** One route per kind of page: the ones the smoke set (`@smoke`) checks on every push to `dev`. */
+const SMOKE_ROUTES: readonly string[] = [
+  "/",
+  "/get-started/overview",
+  "/foundations/color",
+  "/components/web",
+  "/components/web/button",
+  "/components/web/data-table",
+  "/blocks/overview",
+  "/tools/theme-editor",
+] satisfies (typeof ROUTES)[number][];
+
+/** Tags a per-route test as `@smoke` when its route is in the smoke set. */
+export const smokeTag = (path: string) => (SMOKE_ROUTES.includes(path) ? ["@smoke"] : []);
+
 /** Opens a page with Vercel's scripts stubbed (they only exist on Vercel) and waits for it to hydrate. */
 export async function openPage(page: Page, path: string) {
   await page.route("**/_vercel/**", (route) => route.fulfill({ status: 204, body: "" }));

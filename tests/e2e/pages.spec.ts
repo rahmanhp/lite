@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { ROUTES, openPage } from "./helpers";
+import { ROUTES, openPage, smokeTag } from "./helpers";
 
 const INDEXNOW_KEY = "5ca681ef0edb2a2edeac7f938cd55cd6";
 
 for (const path of ROUTES) {
-  test(`${path} has a title, one H1, canonical, English lang and no page errors`, async ({ page }) => {
+  test(`${path} has a title, one H1, canonical, English lang and no page errors`, { tag: smokeTag(path) }, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await openPage(page, path);
@@ -53,7 +53,7 @@ test("the favicon follows the site theme, picked or from the system", async ({ p
   for (const path of ["/favicon-light.svg", "/favicon-dark.svg"]) expect((await page.request.get(path)).ok(), path).toBe(true);
 });
 
-test("robots, sitemap, manifest, icon and share image are served", async ({ request }) => {
+test("robots, sitemap, manifest, icon and share image are served", { tag: "@smoke" }, async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap: https://litedesignsystem.vercel.app/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
@@ -82,7 +82,7 @@ test("the Google Search Console verification file is served", async ({ request }
   expect((await response.text()).trim()).toBe("google-site-verification: google15f00b94d0e2a82c.html");
 });
 
-test("an unknown URL is a real 404 that is not indexed", async ({ page }) => {
+test("an unknown URL is a real 404 that is not indexed", { tag: "@smoke" }, async ({ page }) => {
   const response = await page.goto("/not-a-page");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page could not be found");

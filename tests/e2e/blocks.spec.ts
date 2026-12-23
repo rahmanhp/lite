@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("a block shows its preview, its own code and a copy button", async ({ page }) => {
+test("a block shows its preview, its own code and a copy button", { tag: "@smoke" }, async ({ page }) => {
   await page.goto("/blocks/authentication");
   const frame = page.getByRole("region", { name: "Sign in", exact: true });
   await expect(frame.getByRole("heading", { name: "Sign in to Lite" })).toBeVisible();

@@ -11,7 +11,7 @@ test("a docs page that does not exist yet is a 404", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
-test("the docs page has a breadcrumb, the current page in the sidebar and On this page", async ({ page, isMobile }) => {
+test("the docs page has a breadcrumb, the current page in the sidebar and On this page", { tag: "@smoke" }, async ({ page, isMobile }) => {
   await openPage(page, "/get-started/overview");
   const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
   await expect(breadcrumb.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
@@ -47,7 +47,7 @@ test("the docs page has a breadcrumb, the current page in the sidebar and On thi
   }
 });
 
-test("search opens with the keyboard and goes to a page", async ({ page }) => {
+test("search opens with the keyboard and goes to a page", { tag: "@smoke" }, async ({ page }) => {
   await openPage(page, "/");
   await page.keyboard.press("ControlOrMeta+k");
   const dialog = page.getByRole("dialog", { name: "Search" });
@@ -85,7 +85,7 @@ test("the search button opens the same palette", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Search" })).toBeHidden();
 });
 
-test("the theme switch overrides the system and is remembered", async ({ page }) => {
+test("the theme switch overrides the system and is remembered", { tag: "@smoke" }, async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await openPage(page, "/");
   await page.getByRole("button", { name: "Switch to dark theme" }).click();

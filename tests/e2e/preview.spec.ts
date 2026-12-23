@@ -25,7 +25,7 @@ test("the component preview lists the components and is not indexed", async ({ p
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
 });
 
-test("the preview's form, feedback and disclosure components respond", async ({ page }) => {
+test("the preview's form, feedback and disclosure components respond", { tag: "@smoke" }, async ({ page }) => {
   await openPage(page, "/preview");
   const field = page.getByRole("textbox", { name: "Email" }).nth(1);
   await expect(field).toHaveAttribute("aria-invalid", "true");
@@ -46,7 +46,7 @@ test("the preview's form, feedback and disclosure components respond", async ({ 
   await expect(page.locator("[data-slot=toast]").getByText("Invite sent")).toBeVisible();
 });
 
-test("the preview's overlays open, trap focus and close with Escape", async ({ page }) => {
+test("the preview's overlays open, trap focus and close with Escape", { tag: "@smoke" }, async ({ page }) => {
   await openPage(page, "/preview");
   await page.getByRole("button", { name: "Medium (480)" }).click();
   const dialog = page.getByRole("dialog", { name: "Edit profile" });
@@ -69,7 +69,7 @@ test("the preview's overlays open, trap focus and close with Escape", async ({ p
   await expect(page.locator("[data-slot=command-item]")).toHaveCount(1);
 });
 
-test("the preview's pickers and navigation respond", async ({ page }) => {
+test("the preview's pickers and navigation respond", { tag: "@smoke" }, async ({ page }) => {
   await openPage(page, "/preview");
   await page.getByRole("combobox", { name: "Theme" }).nth(1).click();
   await page.getByRole("option", { name: "Dark" }).click();
