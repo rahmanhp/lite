@@ -49,3 +49,6 @@ next-env.d.ts
 
 # @liteds/* package builds (npm run packages)
 /packages/*/dist
+
+# Written by `next dev`
+AGENTS.md
