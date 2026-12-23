@@ -142,6 +142,8 @@ for (const colorScheme of ["light", "dark"] as const) {
     ] as const) {
       await page.getByRole("button", { name: open }).click();
       await expect(page.getByRole(role)).toBeVisible();
+      // Overlays open with a fade (pop-in): axe reads colors mid-fade as too pale, so wait for the animation to end.
+      await page.getByRole(role).evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
       const results = await new AxeBuilder({ page })
         .include(`[role=${role}]`)
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
