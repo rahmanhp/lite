@@ -1,6 +1,6 @@
 {
   "name": "@liteds/css",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "license": "MIT",
   "homepage": "https://litedesignsystem.vercel.app",
   "author": "Rahman Haryanto",
@@ -28,7 +28,7 @@
     }
   },
   "dependencies": {
-    "@liteds/tokens": "0.0.1"
+    "@liteds/tokens": "0.0.2"
   },
   "peerDependencies": {
     "tailwindcss": "^4.0.0"

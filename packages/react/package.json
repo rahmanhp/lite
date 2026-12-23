@@ -1,6 +1,6 @@
 {
   "name": "@liteds/react",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "license": "MIT",
   "homepage": "https://litedesignsystem.vercel.app",
   "author": "Rahman Haryanto",
@@ -34,7 +34,7 @@
     }
   },
   "dependencies": {
-    "@liteds/css": "0.0.1",
+    "@liteds/css": "0.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
