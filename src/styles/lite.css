@@ -160,10 +160,13 @@ body {
   color: var(--color-primary-fg);
 }
 
-/* Focus ring: 2px `ring` + 2px offset (Foundations / Shapes). */
-:focus-visible {
-  outline: 2px solid var(--color-ring);
-  outline-offset: 2px;
+/* Focus ring: 2px `ring` + 2px offset (Foundations / Shapes). In the base layer, so a component's own focus style
+   (`outline-none` on a search field, the tint on a tab) wins over it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
