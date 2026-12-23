@@ -602,6 +602,10 @@ button.row:hover {
 .empty span {
   color: var(--color-fg-muted);
 }
+/* An empty state's action sits under its text */
+.empty .btn {
+  margin-top: 12px;
+}
 
 /* Footer: the main action is always on the right */
 footer {
@@ -667,7 +671,6 @@ footer {
         <button type="button" data-value="page" aria-pressed="true">This page</button>
         <button type="button" data-value="all" aria-pressed="false">All pages</button>
       </div>
-      <button type="button" class="btn" id="scan">Scan this page</button>
       <div class="stack" id="result" hidden>
         <p class="label" id="found"></p>
         <ul class="list" id="list"></ul>
@@ -676,6 +679,7 @@ footer {
       <div class="empty" id="start">
         <strong>Scan to find what to clean</strong>
         <span>This page is quick. All pages also finds unused local styles and variables, and takes longer in big files.</span>
+        <button type="button" class="btn" id="scan">Scan this page</button>
       </div>
       <div class="empty" id="loading" hidden>
         <strong>Looking through the file…</strong>
@@ -684,6 +688,7 @@ footer {
       <div class="empty" id="empty" hidden>
         <strong id="empty-title"></strong>
         <span id="empty-text"></span>
+        <button type="button" class="btn" id="rescan">Scan again</button>
       </div>
       <div id="notes"></div>
     </main>
@@ -784,6 +789,7 @@ footer {
     if (!all) $("notes").innerHTML = note("Unused styles and variables are checked only with All pages.");
   });
   $("scan").addEventListener("click", scan);
+  $("rescan").addEventListener("click", scan);
   $("list").addEventListener("change", update);
   $("preview").addEventListener("click", () => send("preview", { scope: scanned, groups: checked() }));
   $("clean").addEventListener("click", () => {

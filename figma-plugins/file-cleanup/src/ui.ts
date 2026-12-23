@@ -73,6 +73,7 @@ onMessage<{ type: string; scan?: Scan; message?: string }>((msg) => {
   if (!all) $("notes").innerHTML = note("Unused styles and variables are checked only with All pages.");
 });
 $("scan").addEventListener("click", scan);
+$("rescan").addEventListener("click", scan);
 $("list").addEventListener("change", update);
 $("preview").addEventListener("click", () => send("preview", { scope: scanned, groups: checked() }));
 $("clean").addEventListener("click", () => {

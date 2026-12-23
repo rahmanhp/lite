@@ -17,7 +17,6 @@
         <button type="button" data-value="page" aria-pressed="true">This page</button>
         <button type="button" data-value="all" aria-pressed="false">All pages</button>
       </div>
-      <button type="button" class="btn" id="scan">Scan this page</button>
       <div class="stack" id="result" hidden>
         <p class="label" id="found"></p>
         <ul class="list" id="list"></ul>
@@ -26,6 +25,7 @@
       <div class="empty" id="start">
         <strong>Scan to find what to clean</strong>
         <span>This page is quick. All pages also finds unused local styles and variables, and takes longer in big files.</span>
+        <button type="button" class="btn" id="scan">Scan this page</button>
       </div>
       <div class="empty" id="loading" hidden>
         <strong>Looking through the file…</strong>
@@ -34,6 +34,7 @@
       <div class="empty" id="empty" hidden>
         <strong id="empty-title"></strong>
         <span id="empty-text"></span>
+        <button type="button" class="btn" id="rescan">Scan again</button>
       </div>
       <div id="notes"></div>
     </main>

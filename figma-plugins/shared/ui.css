@@ -324,6 +324,10 @@ button.row:hover {
 .empty span {
   color: var(--color-fg-muted);
 }
+/* An empty state's action sits under its text */
+.empty .btn {
+  margin-top: 12px;
+}
 
 /* Footer: the main action is always on the right */
 footer {
