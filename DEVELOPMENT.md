@@ -1,6 +1,6 @@
 # Development
 
-Lite is a closed-source project with a single author, Rahman (`rahmanhp`). Every commit is authored by
+Lite is a public repository (to read, not open source; see [LICENSE](LICENSE)) with a single author, Rahman (`rahmanhp`). Every commit is authored by
 Rahman. Cloud sessions are the single source of truth: development, releases, deploys and tags run only in
 Claude Code cloud sessions on GitHub. A local clone is made by hand only as documentation during a pause in
 development. This file is the developer guide: setup, scripts, checks, branches, release, deploy and
@@ -103,8 +103,10 @@ bypass 2fa tokens". There is no npm token and no `NPM_TOKEN` secret (removed 18 
 only get a trusted publisher once it exists on npm: for its first publish, Rahman creates a short-lived granular token
 and saves it as the `NPM_TOKEN` secret, the Publish step gets `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` for that one
 run, then the trusted publisher is added and the token, the secret and the env line are removed. npm may hold a
-brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is private, so
-packages are published without provenance.
+brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is
+public, so npm adds a provenance statement and checks that `repository.url` in every `packages/*/package.json` is this
+repo. The workflow stamps the license and those links after the build (`scripts/stamp-packages.js`), so an older
+`source` gets them too.
 
 ## Figma plugins
 

@@ -374,8 +374,8 @@ was removed with the 0.0.0 full release (18 Dec 2026): every build, production i
   `KEYBOARD_SCRIPT` in `src/lib/keyboard.ts`, plain modules: a `"use client"` export would not run on the server)
   sets `data-theme` and `data-kbd` before paint. Docs pages get a breadcrumb, pager, On this page (from `##`
   headings), a link icon beside each `##` heading, Open in Figma (the page's `figma` node in `nav.ts`, shown once
-  `SITE.figmaFile` is set) and Give feedback (public repo `rahmanhp/litefeedback`). No GitHub link in the header
-  while `rahmanhp/lite` is private.
+  `SITE.figmaFile` is set) and Give feedback (the issue forms of `rahmanhp/lite`). No GitHub link in the header
+  for now.
 - **Keyboard hints:** `Shortcut` (`src/components/site/shortcut.tsx`) shows ⌘ on Apple devices and Ctrl elsewhere,
   and nothing on touch devices without a keyboard (`data-kbd="none"`; a Tab or modifier key press turns it on, for
   iPads with a keyboard). Variants `kbd:` and `kbd-ctrl:` in `globals.css`.

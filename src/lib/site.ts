@@ -9,12 +9,12 @@ export const SITE = {
   locale: "en-US",
   lang: "en",
   /**
-   * Lite Feedback, the public feedback repo for the whole ecosystem (the code repo is private). `issues` opens the
+   * Feedback goes to the Issues and Discussions of this product's own GitHub repo. `issues` opens the
    * form picker (bug, suggestion, requests); `discussions` is for questions and ideas.
    */
   feedback: {
-    issues: "https://github.com/rahmanhp/litefeedback/issues/new/choose",
-    discussions: "https://github.com/rahmanhp/litefeedback/discussions",
+    issues: "https://github.com/rahmanhp/lite/issues/new/choose",
+    discussions: "https://github.com/rahmanhp/lite/discussions",
   },
   /** The Lite Figma file (library), for "Open in Figma" on docs pages. `null` until it is public. */
   figmaFile: null as string | null,

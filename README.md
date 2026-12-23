@@ -4,7 +4,7 @@ Lite is a free, public design system: design tokens, accessible React components
 designers, Figma plugins, and a Figma library that matches the code 1:1. Part of the Lite ecosystem with
 [Lite Icons](https://liteicons.vercel.app) and Lite Logos.
 
-**Live:** [litedesignsystem.vercel.app](https://litedesignsystem.vercel.app) — Phase 0: coming-soon page.
+**Live:** [litedesignsystem.vercel.app](https://litedesignsystem.vercel.app)
 
 ## Tech Stack
 
@@ -38,7 +38,7 @@ TESTING.md.
 ## Project Structure
 
 ```
-src/app/         # Routes: home (coming soon), /preview (components, dev/staging only), sitemap, robots, manifest, OG image, 404
+src/app/         # Routes: home, docs, tools, /preview (components, dev/staging only), sitemap, robots, manifest, OG image, 404
 src/components/  # Site pieces (logo, footer); ui/ holds the Lite web components
 src/content/     # Every visible string (en.ts, English)
 src/lib/         # Site facts, SEO/JSON-LD, release date, cn(), token-names.ts (generated)
@@ -60,3 +60,13 @@ docs/            # Release checklist, SEO notes, archived notes
 | [`docs/RELEASE-CHECKLIST.md`](./docs/RELEASE-CHECKLIST.md) | Checklist for the next release |
 | [`docs/SEO.md`](./docs/SEO.md) | Routes, metadata, structured data and what to update |
 | `CLAUDE.md`, `NOTES.md` | Working rules for Claude |
+
+## Feedback
+
+[Open an issue](https://github.com/rahmanhp/lite/issues/new/choose) to report a bug or make a suggestion. Questions and ideas go to [Discussions](https://github.com/rahmanhp/lite/discussions).
+
+## License
+
+[Lite License](./LICENSE), © Rahman HP. Use Lite free of charge in personal and commercial projects; don't resell it or
+publish it as your own design system. The website code is public to read, not to reuse. Fonts and other third-party work
+keep [their own licenses](./THIRD_PARTY_NOTICES.md).

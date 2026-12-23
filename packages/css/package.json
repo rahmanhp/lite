@@ -1,8 +1,16 @@
 {
   "name": "@liteds/css",
   "version": "0.0.2",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://litedesignsystem.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahmanhp/lite.git",
+    "directory": "packages/css"
+  },
+  "bugs": {
+    "url": "https://github.com/rahmanhp/lite/issues"
+  },
   "author": "Rahman Haryanto",
   "publishConfig": {
     "access": "public"
@@ -18,7 +26,8 @@
     "css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "LICENSE"
   ],
   "style": "./dist/index.css",
   "exports": {

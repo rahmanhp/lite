@@ -7,9 +7,10 @@ All notable changes to this project will be documented in this file. See [standa
 ### Features
 
 * Install commands in the docs come in tabs for npm, pnpm, yarn and bun, and remember the one you pick on every page
-* Every docs page has Ask in Discussions beside Give feedback, which now opens the Lite Feedback forms
+* Every docs page has Ask in Discussions beside Give feedback, which now opens a form on GitHub
 * Package names in the docs link to the page that explains them, also on Lite Icons and Lite Logos
 * The npm packages now carry the same version as this site
+* Lite and its packages are free for personal and commercial work and may not be resold: the packages now carry the Lite License instead of MIT, and the License page links to the full text
 
 ### Bug Fixes
 

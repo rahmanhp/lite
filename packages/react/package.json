@@ -1,8 +1,16 @@
 {
   "name": "@liteds/react",
   "version": "0.0.2",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://litedesignsystem.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahmanhp/lite.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/rahmanhp/lite/issues"
+  },
   "author": "Rahman Haryanto",
   "publishConfig": {
     "access": "public"
@@ -20,7 +28,8 @@
   "type": "module",
   "files": [
     "dist",
-    "styles.css"
+    "styles.css",
+    "LICENSE"
   ],
   "exports": {
     ".": {

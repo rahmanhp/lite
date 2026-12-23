@@ -59,7 +59,7 @@ export const en = {
       tagline: "A free design system for every screen: tokens, components, blocks and tools that match in Figma and in code.",
       columns: { docs: "Docs", resources: "Resources", ecosystem: "Lite ecosystem", legal: "Legal" },
       figmaCommunity: "Figma Community",
-      license: "Free to use with credit",
+      license: "Free to use, not for resale",
     },
   },
   /** Docs page chrome. */

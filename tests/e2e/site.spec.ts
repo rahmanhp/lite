@@ -37,9 +37,9 @@ test("the docs page has a breadcrumb, the current page in the sidebar and On thi
       await expect(link).toHaveAttribute("href", href);
       await expect(link).toHaveAttribute("target", "_blank");
     }
-    // Beside On this page: Give feedback (the Lite Feedback form picker) and Discussions, in a new tab.
-    await expect(page.getByRole("link", { name: /^Give feedback/ })).toHaveAttribute("href", /litefeedback\/issues\/new\/choose$/);
-    await expect(page.getByRole("link", { name: /^Ask in Discussions/ })).toHaveAttribute("href", /litefeedback\/discussions$/);
+    // Beside On this page: Give feedback (the GitHub form picker) and Discussions, in a new tab.
+    await expect(page.getByRole("link", { name: /^Give feedback/ })).toHaveAttribute("href", /rahmanhp\/lite\/issues\/new\/choose$/);
+    await expect(page.getByRole("link", { name: /^Ask in Discussions/ })).toHaveAttribute("href", /rahmanhp\/lite\/discussions$/);
     const toc = page.getByRole("navigation", { name: "On this page" }).first();
     await toc.getByRole("link", { name: "The Lite ecosystem" }).click();
     await expect(page).toHaveURL(/#the-lite-ecosystem$/);

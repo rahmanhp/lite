@@ -94,5 +94,7 @@ if (require.main === module) {
   tokens();
   css();
   react();
+  // The license travels with every package (git-ignored copies).
+  for (const name of ["tokens", "css", "react", "cli"]) cpSync(join(ROOT, "LICENSE"), P(name, "LICENSE"));
   console.log("Built @liteds/tokens, @liteds/css and @liteds/react into packages/*/dist");
 }

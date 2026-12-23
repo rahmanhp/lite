@@ -1,0 +1,43 @@
+Lite License
+
+Copyright (c) 2026 Rahman HP
+
+"Lite" means the parts of Lite Design System (https://litedesignsystem.vercel.app) that are made for you to use: the
+@liteds/tokens, @liteds/css, @liteds/react and @liteds/cli packages, the components and blocks offered for copying in
+the docs and through the Lite registry, and the design tokens, including versions you have modified. The Lite UI Kits on
+Figma Community are not part of it: see section 6.
+
+1. Use. You may use, copy and modify Lite free of charge, in personal and commercial projects: websites, apps,
+   software, products you sell, client work, presentations and print.
+
+2. Your projects stay yours. Components and blocks you copy into a project are yours to edit, rename or remove, and you
+   may ship, sell and hand over that project with them inside, as long as its value does not come mainly from Lite.
+
+3. No reselling. You may not sell, rent, license, sublicense or redistribute Lite itself, modified or not, or otherwise
+   make money from Lite itself. This includes:
+   a. selling it on its own, or as a UI kit, theme, template pack, component library or design system whose value
+      comes mainly from Lite;
+   b. offering it through a paid download, subscription, marketplace or other paid channel;
+   c. publishing it, free or paid, as a design system, component library or UI kit of your own.
+   Installing the packages from npm, and shipping them as part of your project, is allowed under sections 1 and 2.
+
+4. Name and authorship. You may not claim Lite as your own work, or use the Lite name or logo in a way that suggests
+   your work is the official Lite. Credit is welcome but not required, for example "Built with Lite Design System".
+
+5. The rest of this repository. The code of the Lite Design System website and Figma plugins, the build scripts, the
+   tests and the documents are public so you can read them. They are not open source: you may not copy, republish,
+   host or sell them, or a modified version of them, without written permission from the author. GitHub's Terms of
+   Service still let you view and fork a public repository on GitHub; a fork gives you no further rights.
+
+6. Figma Community and other people's work. The Lite UI Kits that are published as free files on Figma Community are
+   shared under Creative Commons Attribution 4.0 (CC BY 4.0), as Figma requires: use and change them freely, with
+   credit to Lite Design System. This license does not change that. Third-party software and fonts stay under their
+   own licenses (see THIRD_PARTY_NOTICES.md in the repository and the license of each dependency). Brand names and
+   logos shown as examples are trademarks of their owners. This license does not limit rights those licenses give you,
+   or rights you already have in an earlier version released under another license.
+
+7. Termination. If you break these terms, your permission to use Lite ends automatically.
+
+8. No warranty. LITE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE
+   AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH LITE OR
+   ITS USE.

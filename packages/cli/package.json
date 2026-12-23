@@ -1,8 +1,16 @@
 {
   "name": "@liteds/cli",
   "version": "0.0.2",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://litedesignsystem.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahmanhp/lite.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/rahmanhp/lite/issues"
+  },
   "author": "Rahman Haryanto",
   "publishConfig": {
     "access": "public"
@@ -19,7 +27,8 @@
     "liteds": "./index.mjs"
   },
   "files": [
-    "index.mjs"
+    "index.mjs",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=20"

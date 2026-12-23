@@ -12,7 +12,7 @@ import { VersionBadge } from "./version-badge";
 
 /**
  * Figma `Site / Header`: a 64px sticky bar on `material/bar` with the bar blur and a `line` bottom border.
- * Both show the version (hover or focus shows the last release date); Home adds the section links and the Figma kit button. No GitHub link: the repo stays private. Up to 1024px both become
+ * Both show the version (hover or focus shows the last release date); Home adds the section links and the Figma kit button. No GitHub link for now. Up to 1024px both become
  * Compact: the logo, then search, theme and the menu button that opens the docs sidebar in a drawer.
  */
 export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
