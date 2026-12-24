@@ -1,0 +1,15 @@
+<UserControl
+    x:Class="LiteDS.Components.LiteSourceMark"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ms-appx:///LiteDS.Components/Chat/ChatStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Button x:Name="Mark" Width="24" Height="24" MinWidth="0" MinHeight="0" Padding="0" Click="OnClick" FontSize="12" Background="{ThemeResource LiteMutedBrush}" BorderThickness="0" />
+</UserControl>

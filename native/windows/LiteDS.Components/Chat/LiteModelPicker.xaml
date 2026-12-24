@@ -1,0 +1,33 @@
+<UserControl
+    x:Class="LiteDS.Components.LiteModelPicker"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ms-appx:///LiteDS.Components/Chat/ChatStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <DropDownButton x:Name="Picker" Padding="8,5,8,6">
+    <DropDownButton.Resources>
+      <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
+      <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+    </DropDownButton.Resources>
+    <DropDownButton.Flyout>
+      <Flyout x:Name="Menu" Opened="OnOpened" Placement="BottomEdgeAlignedLeft">
+        <Flyout.FlyoutPresenterStyle>
+          <Style TargetType="FlyoutPresenter">
+            <Setter Property="Padding" Value="0,4" />
+            <Setter Property="MinWidth" Value="240" />
+          </Style>
+        </Flyout.FlyoutPresenterStyle>
+        <ListView x:Name="Choices" IsItemClickEnabled="True" ItemClick="OnItemClick" SelectionMode="Single" />
+      </Flyout>
+    </DropDownButton.Flyout>
+  </DropDownButton>
+</UserControl>

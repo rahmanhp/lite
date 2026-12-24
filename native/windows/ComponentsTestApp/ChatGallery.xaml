@@ -1,0 +1,71 @@
+<UserControl
+    x:Class="ComponentsTestApp.ChatGallery"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components"
+    Width="1080">
+  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}" ColumnSpacing="32">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+
+    <StackPanel Spacing="20">
+      <lite:LiteMessage Sender="User" Text="Can you plan three days in Kyoto?" />
+      <lite:LiteMessage Text="Sure. Start in Higashiyama, then spend a day in Arashiyama and one around the station.">
+        <lite:LiteMessage.Actions>
+          <StackPanel Orientation="Horizontal">
+            <lite:LiteBranchSwitcher x:Name="Branches" Count="3" Index="1" />
+            <lite:LiteMessageActions x:Name="Actions" CanRate="True" CanRetry="True" Rating="Good" Text="Sure" />
+          </StackPanel>
+        </lite:LiteMessage.Actions>
+      </lite:LiteMessage>
+      <lite:LiteMessage Status="Writing" Text="Which of them is best for" />
+      <lite:LiteMessage CanRetry="True" Error="The connection was lost." Status="Error" Text="Here is the first part" />
+      <lite:LiteTypingIndicator />
+      <lite:LiteReasoning IsThinking="True" />
+      <lite:LiteReasoning x:Name="Reasoning" Seconds="8">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Compare the opening hours of the temples." TextWrapping="Wrap" />
+          <TextBlock Text="Group the places that are close to each other." TextWrapping="Wrap" />
+        </StackPanel>
+      </lite:LiteReasoning>
+      <lite:LiteToolCall Details="Looking for “Kyoto”" ToolName="Search files" />
+      <lite:LiteToolCall Details="3 files" Input="{}{ &quot;query&quot;: &quot;Kyoto&quot; }" IsOpen="True" Output="guide.pdf, map.png, notes.md" Status="Done" ToolName="Search files" />
+      <lite:LiteToolCall CanRetry="True" Details="No access to the mailbox" Status="Error" ToolName="Send email" />
+      <lite:LiteSources x:Name="Sources" />
+      <StackPanel Orientation="Horizontal" Spacing="4">
+        <lite:LiteSourceMark x:Name="First" Number="1" />
+        <lite:LiteSourceMark x:Name="Second" Number="2" />
+      </StackPanel>
+      <lite:LiteSourceList x:Name="SourceList" />
+    </StackPanel>
+
+    <StackPanel Grid.Column="1" Spacing="16">
+      <lite:LiteApproval Title="Send this email?" Details="To 3 people. This can’t be undone." />
+      <lite:LiteApproval Title="Send this email?" Result="Allowed once, at 9:41" Status="Approved" />
+      <lite:LiteClarifyingQuestion x:Name="Question" CanSkip="True" Question="How do you want to travel?" />
+      <lite:LiteClarifyingQuestion x:Name="Several" AllowsMultiple="True" Question="What do you like?" />
+      <lite:LiteClarifyingQuestion x:Name="AnsweredQuestion" Question="How long?" />
+      <lite:LiteSuggestions x:Name="Chips" />
+      <lite:LiteSuggestions x:Name="Rows" Layout="List" />
+      <lite:LiteAttachment CanRemove="True" FileName="A very long name of a quarterly report.pdf" FileSize="2400000" />
+      <lite:LiteAttachment CanRemove="True" FileName="photo.jpg" Progress="0.4" Status="Uploading" />
+      <lite:LiteAttachment CanRemove="True" CanRetry="True" FileName="notes.docx" Status="Error" />
+      <lite:LiteContextMeter Total="200000" Used="170000" Variant="Bar" />
+      <lite:LitePromptInput CanAdd="True">
+        <lite:LitePromptInput.Tools>
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <lite:LiteModelPicker x:Name="Picker" SelectedId="fast" />
+            <lite:LiteContextMeter Total="200000" Used="64000" />
+          </StackPanel>
+        </lite:LitePromptInput.Tools>
+      </lite:LitePromptInput>
+      <lite:LitePromptInput x:Name="Prompt" CanAdd="True" IsWriting="True" Message="You can send this when the reply is done." Text="Make it shorter">
+        <lite:LitePromptInput.Files>
+          <lite:LiteAttachment CanRemove="True" FileName="brief.pdf" FileSize="120000" />
+        </lite:LitePromptInput.Files>
+      </lite:LitePromptInput>
+    </StackPanel>
+  </Grid>
+</UserControl>

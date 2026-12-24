@@ -1,0 +1,28 @@
+<UserControl
+    x:Class="LiteDS.Components.LiteContextMeter"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ms-appx:///LiteDS.Components/Chat/ChatStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Grid>
+    <StackPanel x:Name="Small" Height="32" Padding="4,0" HorizontalAlignment="Left" Background="Transparent" Orientation="Horizontal" Spacing="6">
+      <ProgressRing x:Name="Ring" VerticalAlignment="Center" Style="{StaticResource ChatRing}" />
+      <TextBlock x:Name="Share" VerticalAlignment="Center" Style="{StaticResource ChatCaption}" />
+    </StackPanel>
+    <StackPanel x:Name="Large" Spacing="8">
+      <Grid>
+        <TextBlock x:Name="Title" Style="{StaticResource ChatCaption}" />
+        <TextBlock x:Name="Amount" HorizontalAlignment="Right" Style="{StaticResource ChatCaption}" />
+      </Grid>
+      <ProgressBar x:Name="Bar" Style="{StaticResource ChatBar}" />
+      <TextBlock x:Name="Note" Style="{StaticResource ChatCaption}" />
+    </StackPanel>
+  </Grid>
+</UserControl>

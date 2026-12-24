@@ -47,6 +47,18 @@ public sealed partial class MainWindow : Window
             problems.AddRange(gallery.Check());
             await Save(gallery, $"windows-{theme}");
             await SavePopups(gallery, theme);
+
+            var chat = new ChatGallery { RequestedTheme = requested };
+            Root.Content = chat;
+            await Task.Delay(1500);
+            problems.AddRange(chat.Check());
+            await Save(chat, $"windows-chat-{theme}");
+
+            var windows = new ChatWindows { RequestedTheme = requested };
+            Root.Content = windows;
+            await Task.Delay(1000);
+            problems.AddRange(await windows.Check());
+            await Save(windows, $"windows-conversation-{theme}");
         }
         return problems.Count == 0 ? null : string.Join(Environment.NewLine, problems);
     }

@@ -1,0 +1,36 @@
+<UserControl
+    x:Class="LiteDS.Components.LiteMessage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ms-appx:///LiteDS.Components/Chat/ChatStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Grid ColumnSpacing="12">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Border x:Name="Mark" Width="24" Height="24" VerticalAlignment="Top" Background="{ThemeResource LitePrimarySubtleBrush}" CornerRadius="12">
+      <Viewbox Width="14" Height="14">
+        <PathIcon Data="M12 3C12.26 3 12.47 3.2 12.5 3.45 12.74 5.86 13.58 7.74 14.91 9.08 16.26 10.42 18.14 11.26 20.55 11.5 20.81 11.53 21 11.74 21 12 21 12.26 20.81 12.47 20.55 12.5 18.14 12.74 16.26 13.58 14.91 14.92 13.58 16.25 12.74 18.14 12.5 20.55 12.47 20.81 12.26 21 12 21 11.74 21 11.53 20.81 11.5 20.55 11.26 18.14 10.42 16.25 9.09 14.92 7.74 13.58 5.86 12.74 3.45 12.5 3.19 12.47 3 12.26 3 12 3 11.74 3.19 11.53 3.45 11.5 5.86 11.26 7.74 10.42 9.09 9.08 10.42 7.74 11.26 5.86 11.5 3.45L11.52 3.36C11.58 3.15 11.78 3 12 3ZM12 6.04C11.54 7.52 10.8 8.78 9.79 9.79 8.78 10.8 7.52 11.54 6.04 12 7.52 12.46 8.78 13.2 9.79 14.21 10.8 15.22 11.54 16.48 12 17.96 12.46 16.48 13.2 15.22 14.21 14.21 15.22 13.2 16.48 12.46 17.96 12 16.48 11.54 15.22 10.8 14.21 9.79 13.2 8.78 12.46 7.52 12 6.04Z" Foreground="{ThemeResource LiteLinkBrush}" />
+      </Viewbox>
+    </Border>
+    <StackPanel x:Name="Side" Grid.Column="1" Spacing="8">
+      <Border x:Name="Bubble">
+        <Grid>
+          <TextBlock x:Name="Words" IsTextSelectionEnabled="True" Style="{StaticResource ChatText}" />
+          <ContentPresenter x:Name="Slot" />
+        </Grid>
+      </Border>
+      <TextBlock x:Name="Problem" Style="{StaticResource ChatCaptionDanger}" />
+      <Button x:Name="Retry" Click="OnRetry" />
+      <ContentPresenter x:Name="ActionsSlot" />
+    </StackPanel>
+  </Grid>
+</UserControl>

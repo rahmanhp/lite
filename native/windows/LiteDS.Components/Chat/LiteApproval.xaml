@@ -1,0 +1,41 @@
+<UserControl
+    x:Class="LiteDS.Components.LiteApproval"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ms-appx:///LiteDS.Components/Chat/ChatStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Border Style="{StaticResource ChatCard}">
+    <StackPanel Spacing="12">
+      <Grid ColumnSpacing="12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border x:Name="Tile" VerticalAlignment="Top" Style="{StaticResource ChatTileWarning}">
+          <Grid>
+            <Viewbox x:Name="Shield" Width="18" Height="18">
+              <PathIcon Data="M12 20.5C10.63 20.43 9.31 20.02 8.16 19.26 7.02 18.5 6.1 17.44 5.5 16.23 4.09 13.45 3.5 6.33 3.5 6.02 3.49 5.92 3.52 5.78 3.59 5.68 3.66 5.61 3.76 5.54 3.88 5.51L11.88 3.52C11.96 3.48 12.04 3.48 12.12 3.52L20.12 5.51C20.24 5.54 20.34 5.61 20.41 5.68 20.48 5.78 20.52 5.92 20.5 6.02 20.5 6.33 19.89 13.45 18.5 16.23 17.9 17.44 16.98 18.5 15.84 19.26 14.69 20.02 13.37 20.43 12 20.5ZM4.53 6.37C4.69 7.95 5.28 13.55 6.41 15.79 6.93 16.85 7.71 17.75 8.7 18.4 9.68 19.05 10.82 19.43 12 19.5 13.18 19.43 14.32 19.05 15.3 18.4 16.29 17.75 17.07 16.85 17.59 15.79 18.72 13.55 19.32 7.95 19.47 6.37L12 4.51 4.53 6.37Z M11 14.48C10.94 14.52 10.87 14.48 10.81 14.45 10.75 14.45 10.69 14.41 10.65 14.34L8.14 11.87C8.05 11.77 8 11.63 8 11.49 8 11.35 8.05 11.25 8.14 11.15 8.24 11.04 8.37 11.01 8.5 11.01 8.63 11.01 8.76 11.04 8.86 11.15L11 13.28 15.15 9.15C15.24 9.05 15.37 8.98 15.5 8.98 15.63 8.98 15.76 9.05 15.85 9.15 15.95 9.22 16 9.36 16 9.5 16 9.63 15.95 9.77 15.85 9.84L11.35 14.34C11.31 14.41 11.25 14.45 11.19 14.45 11.13 14.48 11.07 14.52 11 14.48Z" Foreground="{ThemeResource LiteWarningBrush}" />
+            </Viewbox>
+            <FontIcon x:Name="Icon" Style="{StaticResource ChatIcon}" />
+          </Grid>
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock x:Name="Question" Style="{StaticResource ChatStrong}" />
+          <TextBlock x:Name="Info" Style="{StaticResource ChatCaption}" />
+        </StackPanel>
+      </Grid>
+      <StackPanel x:Name="Buttons" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="Once" Click="OnOnce" Style="{StaticResource AccentButtonStyle}" />
+        <Button x:Name="Always" Click="OnAlways" />
+        <Button x:Name="Deny" Click="OnDeny" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

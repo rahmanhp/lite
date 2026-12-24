@@ -1,0 +1,23 @@
+<UserControl
+    x:Class="LiteDS.Components.LiteBranchSwitcher"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ms-appx:///LiteDS.Components/Chat/ChatStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <StackPanel Orientation="Horizontal">
+    <Button x:Name="Previous" Click="OnPrevious" Style="{StaticResource ChatIconButton}">
+      <FontIcon FontSize="12" Glyph="&#xE76B;" MirroredWhenRightToLeft="True" />
+    </Button>
+    <TextBlock x:Name="Position" VerticalAlignment="Center" Style="{StaticResource ChatCaption}" />
+    <Button x:Name="Next" Click="OnNext" Style="{StaticResource ChatIconButton}">
+      <FontIcon FontSize="12" Glyph="&#xE76C;" MirroredWhenRightToLeft="True" />
+    </Button>
+  </StackPanel>
+</UserControl>

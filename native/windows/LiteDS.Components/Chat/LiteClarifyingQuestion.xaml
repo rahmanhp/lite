@@ -1,0 +1,28 @@
+<UserControl
+    x:Class="LiteDS.Components.LiteClarifyingQuestion"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ms-appx:///LiteDS.Components/Chat/ChatStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Border Style="{StaticResource ChatCard}">
+    <StackPanel Spacing="12">
+      <TextBlock x:Name="Words" AutomationProperties.HeadingLevel="Level3" Style="{StaticResource ChatStrong}" />
+      <StackPanel x:Name="Result" Orientation="Horizontal" Spacing="8">
+        <FontIcon x:Name="Check" Glyph="&#xE73E;" Style="{StaticResource ChatIconSuccess}" />
+        <TextBlock x:Name="ResultText" Style="{StaticResource ChatMuted}" />
+      </StackPanel>
+      <ListView x:Name="Choices" Margin="-4,0" SelectionChanged="OnSelection" SelectionMode="Single" />
+      <Grid x:Name="Buttons">
+        <Button x:Name="Skip" Click="OnSkip" Style="{StaticResource SubtleButtonStyle}" />
+        <Button x:Name="Send" HorizontalAlignment="Right" Click="OnSend" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" />
+      </Grid>
+    </StackPanel>
+  </Border>
+</UserControl>
