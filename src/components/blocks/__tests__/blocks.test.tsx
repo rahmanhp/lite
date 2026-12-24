@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { BLOCKS, type BlockId } from "@/components/blocks";
 import { blocks } from "@/content/blocks";
 
@@ -31,5 +31,35 @@ describe("blocks", () => {
     const ListDetail = BLOCKS["list-detail"];
     render(<ListDetail view="detail" />);
     expect(screen.getByRole("link", { name: "← Projects" })).toBeInTheDocument();
+  });
+
+  it("answers in the chat app and stops when asked", () => {
+    vi.useFakeTimers();
+    try {
+      const ChatApp = BLOCKS["chat-app"];
+      render(<ChatApp />);
+      const field = screen.getByRole("textbox");
+      fireEvent.change(field, { target: { value: "Hello" } });
+      fireEvent.keyDown(field, { key: "Enter" });
+      expect(field).toHaveValue("");
+      act(() => vi.advanceTimersByTime(1000));
+      act(() => vi.advanceTimersByTime(50));
+      fireEvent.click(screen.getByRole("button", { name: /stop/i }));
+      act(() => vi.advanceTimersByTime(5000));
+      expect(screen.queryByRole("button", { name: /stop/i })).toBeNull();
+      expect(screen.queryByText(/a thank-you\.$/)).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("removes a memory and brings it back with Undo", () => {
+    const AssistantMemory = BLOCKS["assistant-memory"];
+    render(<AssistantMemory />);
+    const list = screen.getByRole("list", { name: "Memories" });
+    fireEvent.click(within(list).getAllByRole("button", { name: /^Forget/ })[0]);
+    expect(within(list).getAllByRole("listitem")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(within(list).getAllByRole("listitem")).toHaveLength(3);
   });
 });

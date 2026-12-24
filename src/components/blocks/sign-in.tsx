@@ -7,7 +7,7 @@ import { Field, FieldControl, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Link } from "@/components/ui/link";
-import { Separator, SeparatorLabel } from "@/components/ui/separator";
+import { SeparatorLabel } from "@/components/ui/separator";
 
 /** Example content: replace it with your own. */
 const content = {
@@ -61,9 +61,7 @@ export function SignIn() {
           {content.submit}
         </Button>
       </form>
-      <Separator>
-        <SeparatorLabel>{content.or}</SeparatorLabel>
-      </Separator>
+      <SeparatorLabel>{content.or}</SeparatorLabel>
       <Button variant="secondary" className="w-full">
         {content.google}
       </Button>
