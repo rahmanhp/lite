@@ -2,7 +2,7 @@ import LiteDS
 import LiteDSComponents
 import SwiftUI
 
-/// Shows the components as an app has them. On iOS it opens the page named in the first argument and `gallery.sh` takes the
+/// Shows the components and blocks as an app has them. On iOS it opens the page named in the first argument and `gallery.sh` takes the
 /// picture; on macOS it saves every page in Light and Dark to the folder in the first argument, then quits.
 @main
 struct GalleryApp: App {
@@ -32,10 +32,15 @@ struct GalleryPage: View {
   static let names = [
     "controls", "input", "list", "chat-messages", "chat-work", "chat-questions", "chat-input", "chat-conversation", "chat-list",
     "navigation",
-  ]
+  ] + BlockPage.names
   let name: String
 
   var body: some View {
+    if name.hasPrefix("block-") { BlockPage(name: name) } else { component }
+  }
+
+  @ViewBuilder
+  private var component: some View {
     switch name {
     #if os(iOS)
     case "input": ScrollView { InputGallery() }
@@ -80,7 +85,8 @@ final class Photographer: NSObject, NSApplicationDelegate {
   }
 
   private func save(_ name: String, dark: Bool, to file: URL) async throws {
-    let size = CGSize(width: 520, height: 760)
+    let isBlock = name.hasPrefix("block-")
+    let size = isBlock ? BlockPage.size(of: name) : CGSize(width: 520, height: 760)
     let window = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.titled], backing: .buffered, defer: false)
     window.isReleasedWhenClosed = false
     window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
@@ -89,12 +95,21 @@ final class Photographer: NSObject, NSApplicationDelegate {
       .background(LiteTokens.Color.bg)
       .liteTheme()
     let host = NSHostingView(rootView: page)
+    if isBlock, #available(macOS 14, *) { host.sceneBridgingOptions = .all }
     window.contentView = host
     window.makeKeyAndOrderFront(nil)
     defer { window.close() }
     try await Task.sleep(nanoseconds: 1_000_000_000)
-    guard let bitmap = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { throw CocoaError(.fileWriteUnknown) }
-    host.cacheDisplay(in: host.bounds, to: bitmap)
+    // A block is a whole window, so its picture has the title bar too.
+    try picture(of: isBlock ? host.superview ?? host : host, to: file)
+    if let alert = window.attachedSheet?.contentView {
+      try picture(of: alert, to: file.deletingLastPathComponent().appendingPathComponent("alert-" + file.lastPathComponent))
+    }
+  }
+
+  private func picture(of view: NSView, to file: URL) throws {
+    guard let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { throw CocoaError(.fileWriteUnknown) }
+    view.cacheDisplay(in: view.bounds, to: bitmap)
     guard let png = bitmap.representation(using: .png, properties: [:]) else { throw CocoaError(.fileWriteUnknown) }
     try png.write(to: file)
   }

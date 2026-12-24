@@ -1,5 +1,6 @@
 #!/bin/bash
-# Takes pictures of every component in Light and Dark: gallery.sh macos, or gallery.sh ios <simulator id>.
+# Takes pictures of every component and block in Light and Dark: gallery.sh macos, or gallery.sh ios <simulator id>. With
+# gallery.sh ipad <simulator id> it takes the ones that look different on iPad.
 # They go to native/apple/Gallery/.build/gallery.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -35,9 +36,15 @@ if [ "$1" = macos ]; then
   open -W -n "$app" --stdout "$out/macos.log" --stderr "$out/macos.log" --args "$out"
   cat "$out/macos.log"
   rm "$out/macos.log"
-  test -f "$out/macos-navigation-dark.png"
+  test -f "$out/macos-block-whats-new-dark.png"
 else
   device=$2
+  if [ "$1" = ipad ]; then
+    pages=(block-list-detail)
+  else
+    pages=(controls input list navigation chat-messages chat-work chat-questions chat-input chat-conversation chat-list)
+    while read -r page; do pages+=("$page"); done < <(sed -n 's/^ *"\(block-[a-z-]*\)",$/\1/p' Sources/LiteGallery/BlockPages.swift)
+  fi
   target=(--product LiteGallery --triple "$(uname -m)-apple-ios17.0-simulator" --sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" --scratch-path .build/ios)
   swift build "${target[@]}"
   app="$PWD/.build/LiteGallery-ios.app"
@@ -46,10 +53,10 @@ else
   xcrun simctl install "$device" "$app"
   for mode in light dark; do
     xcrun simctl ui "$device" appearance "$mode"
-    for page in controls input list navigation chat-messages chat-work chat-questions chat-input chat-conversation chat-list; do
+    for page in "${pages[@]}"; do
       xcrun simctl launch --terminate-running-process "$device" "$id" "$page"
       sleep 4
-      xcrun simctl io "$device" screenshot "$out/ios-$page-$mode.png"
+      xcrun simctl io "$device" screenshot "$out/$1-$page-$mode.png"
     done
   done
 fi
