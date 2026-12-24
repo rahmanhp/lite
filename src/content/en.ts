@@ -104,7 +104,7 @@ export const en = {
     getStarted: "Get started",
     browseComponents: "Browse components",
     stats: [
-      { value: "54", label: "Web components" },
+      { value: "70", label: "Web components" },
       { value: "5", label: "Platforms in one system" },
       { value: "1,253", label: "Icons from Lite Icons" },
       { value: "2", label: "Themes, Light and Dark" },
@@ -161,7 +161,7 @@ export const en = {
       lead: "Each platform keeps its own controls, sizes and type ramp. Color, radius and spacing come from the same Lite tokens, so a product still feels like one product.",
       tabsLabel: "Platforms",
       kits: [
-        { id: "web", tab: "Web", count: "54 components", title: "Lite Web UI Kit", text: "React and Tailwind. 54 components that match the code props one to one.", link: "Explore Web components", page: "components/web" },
+        { id: "web", tab: "Web", count: "70 components", title: "Lite Web UI Kit", text: "React and Tailwind. 70 components that match the code props one to one.", link: "Explore Web components", page: "components/web" },
         { id: "ios", tab: "iOS and iPadOS", count: "22 components", title: "Lite iOS and iPadOS UI Kit", text: "Shaped for iPhone and iPad: 44pt targets, the iOS and iPadOS type ramp and native controls.", link: "Explore iOS and iPadOS components", page: "components/ios" },
         { id: "macos", tab: "macOS", count: "24 components", title: "Lite macOS UI Kit", text: "Compact controls for the Mac: pop-up buttons, steppers and sidebars.", link: "Explore macOS components", page: "components/macos" },
         { id: "android", tab: "Android", count: "23 components", title: "Lite Android UI Kit", text: "Material-shaped controls with Lite color: FAB, chips and segmented buttons.", link: "Explore Android components", page: "components/android" },

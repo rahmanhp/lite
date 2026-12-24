@@ -1,0 +1,74 @@
+<Preview label="Earlier conversations grouped by date, with a button for a new chat.">
+  <ConversationListDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A conversation list with no conversations yet.">
+  <ConversationListDemo empty />
+</Preview>
+
+The open conversation has a muted background. With no conversations, one line says what will appear here.
+
+## Layout
+
+- Put it in the sidebar of an assistant, or in a Sheet on phones. It is 260px wide.
+- Conversations are sorted and grouped on their own: Today, Yesterday, Last 7 days, then by month.
+- The menu of a row shows on hover, on focus and on the open row. On touch screens it is always visible.
+- Add search from about 20 conversations.
+
+## Content
+
+<DoDont>
+  <Do caption="Use titles that say what it was about.">
+    <div className="flex flex-col gap-2 text-small text-fg">
+      <span>Dinner for eight</span>
+      <span>Launch email</span>
+      <span>Team plan</span>
+    </div>
+  </Do>
+  <Dont caption="Leave every title the same.">
+    <div className="flex flex-col gap-2 text-small text-fg">
+      <span>New chat</span>
+      <span>New chat</span>
+      <span>New chat</span>
+    </div>
+  </Dont>
+</DoDont>
+
+Give a conversation a title after the first reply, and let people change it.
+
+## Accessibility
+
+- It is a navigation region with one list per date.
+- The open conversation is marked as current, not only by its background.
+- The arrow keys, Home and End move between rows, and Tab reaches the menu.
+- Ask before a delete, or offer Undo in a Toast.
+
+## Code
+
+```tsx
+import { ConversationList } from "@/components/ui/conversation-list";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+
+<ConversationList
+  items={conversations}
+  value={openId}
+  onValueChange={open}
+  onNew={startNew}
+  menu={(item) => <DropdownMenuItem onSelect={() => rename(item.id)}>Rename</DropdownMenuItem>}
+/>
+```
+
+| Prop          | Type                    | Default          |
+| ------------- | ----------------------- | ---------------- |
+| items         | `{ id; title; date }[]` | required         |
+| value         | `string`                | —                |
+| onValueChange | `(id: string) => void`  | —                |
+| onNew         | `() => void`            | —                |
+| menu          | `(item) => ReactNode`   | —                |
+| now           | `Date`                  | the current time |
+| locale        | `string`                | `"en-US"`        |
+| labels        | `Partial<Labels>`       | English          |

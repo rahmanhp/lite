@@ -1,0 +1,53 @@
+<Preview label="A conversation with an assistant. Type a message to see a reply being written." className="p-4 sm:px-6 sm:py-10">
+  <ConversationDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="An empty conversation with a question and suggestions." className="p-4 sm:px-6 sm:py-10">
+  <ConversationDemo empty />
+</Preview>
+
+- Latest: the list follows new text while the end is in view.
+- Scrolled up: the list stays where the reader is, and a button goes back to the newest message.
+- Empty: a question and Suggestions, never a blank page.
+
+## Layout
+
+- It fills the height of its parent. Put Prompt Input under it, in the same column.
+- Messages are 640px wide at most, with 20px between turns.
+- A new question moves to the top, so the reply has room to grow under it.
+- Load older messages in `onReachStart`: they appear above without a jump.
+- Set `key` to the id of the conversation, so another one starts at its own end.
+
+## Accessibility
+
+- The list is a log with a name, so screen readers read new messages when they are complete.
+- It can be reached with Tab. The arrow keys, Page Up, Page Down, Home and End scroll it.
+- Jump to latest moves the focus to the list, so it is never lost.
+- With reduced motion, the list moves to the end at once.
+
+## Code
+
+```tsx
+import { Conversation } from "@/components/ui/conversation";
+import { Message } from "@/components/ui/message";
+
+<Conversation key={chat.id} empty={<Welcome />} onReachStart={loadOlder}>
+  {messages.map((message) => (
+    <Message key={message.id} from={message.from}>
+      {message.text}
+    </Message>
+  ))}
+</Conversation>
+```
+
+| Prop         | Type              | Default |
+| ------------ | ----------------- | ------- |
+| children     | `ReactNode`       | —       |
+| empty        | `ReactNode`       | —       |
+| follow       | `boolean`         | `true`  |
+| onReachStart | `() => void`      | —       |
+| labels       | `Partial<Labels>` | English |

@@ -1,0 +1,51 @@
+<Preview label="A model picker with three models.">
+  <ModelPickerDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Layout
+
+- Put it in the toolbar of Prompt Input, or at the top of a conversation.
+- With a single model, leave it out.
+- Keep the choice for the next conversation.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the model in use.">
+    <ModelPickerDemo />
+  </Do>
+  <Dont caption="Use a label that hides the choice.">
+    <ModelPicker models={[{ id: "a", name: "Options", description: "Best for long and hard tasks" }]} value="a" />
+  </Dont>
+</DoDont>
+
+- Describe a model by what it is good at, not by its version or size.
+- Show a model outside the plan as `disabled`, and say in its description how to get it.
+
+## Accessibility
+
+- The button is named "Model, Lite Pro", so people hear the choice before they open it.
+- The options are a single choice list: arrow keys move, Enter chooses and Escape closes.
+- The model in use has a check mark, next to its background.
+
+## Code
+
+```tsx
+import { ModelPicker } from "@/components/ui/model-picker";
+
+const models = [
+  { id: "pro", name: "Lite Pro", description: "Best for long and hard tasks" },
+  { id: "fast", name: "Lite Fast", description: "Quick answers for everyday work" },
+];
+
+<ModelPicker models={models} value={model} onValueChange={setModel} />
+```
+
+| Prop          | Type                                      | Default  |
+| ------------- | ----------------------------------------- | -------- |
+| models        | `{ id; name; description?; disabled? }[]` | required |
+| value         | `string`                                  | required |
+| onValueChange | `(id: string) => void`                    | —        |
+| labels        | `Partial<Labels>`                         | English  |

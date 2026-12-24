@@ -1,0 +1,79 @@
+<Preview label="A prompt input with an attached file, a model picker, voice and send.">
+  <PromptInputDemo value="Sum this up in three points" files={[{ file: "brief" }]} />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="An empty prompt input, one that waits for an upload, and one while a reply is written." className="flex-col">
+  <PromptInputDemo />
+  <PromptInputDemo value="Sum this up in three points" files={[{ file: "brief", status: "uploading" }]} />
+  <PromptInputDemo writing />
+</Preview>
+
+- Empty: a short hint, and Send is off.
+- Files: Attachment items sit above the text. Send waits until every file is uploaded.
+- Writing: Send turns into Stop. People can already type the next message.
+
+## Layout
+
+- Put it at the bottom of a conversation, or in the middle of the start page of an assistant.
+- The field grows with the text up to eight lines, then it scrolls.
+- Put Model Picker and Context Meter in `toolbar`, after Add.
+- Files can be dropped on the field or pasted into it.
+
+## Content
+
+<DoDont>
+  <Do caption="Write a short hint that invites a question.">
+    <PromptInputDemo />
+  </Do>
+  <Dont caption="Write rules in the field. Say what went wrong under it, when it happens.">
+    <PromptInputDemo placeholder="Max 4000 characters, no links" />
+  </Dont>
+</DoDont>
+
+- Keep the draft when people leave and come back.
+- Clear the text only once the message is really sent.
+
+## Accessibility
+
+- The field has a label, "Message". The hint is not a label.
+- Enter sends, Shift and Enter starts a new line, and Escape stops a reply that is being written.
+- Enter does not send while people compose a word in Japanese, Chinese or Korean.
+- The focus stays in the field after sending. After a file is removed, it moves to the next file, or to the field.
+- Say why a message cannot be sent in `message`: it is read out loud and linked to the field.
+
+## Code
+
+```tsx
+import { ModelPicker } from "@/components/ui/model-picker";
+import { PromptInput } from "@/components/ui/prompt-input";
+
+<PromptInput
+  value={text}
+  onValueChange={setText}
+  files={files}
+  onFilesChange={setFiles}
+  status={isWriting ? "writing" : "ready"}
+  onSend={send}
+  onStop={stop}
+  toolbar={<ModelPicker models={models} value={model} onValueChange={setModel} />}
+/>
+```
+
+| Prop                  | Type                                 | Default   |
+| --------------------- | ------------------------------------ | --------- |
+| value / onValueChange | `string` / `(value: string) => void` | required  |
+| files                 | `PromptFile[]`                       | `[]`      |
+| onFilesChange         | `(files: PromptFile[]) => void`      | —         |
+| onFileRetry           | `(file: PromptFile) => void`         | —         |
+| accept                | `string`                             | —         |
+| status                | `"ready"` / `"writing"`              | `"ready"` |
+| onSend / onStop       | `() => void`                         | —         |
+| onVoice               | `() => void`                         | —         |
+| toolbar               | `ReactNode`                          | —         |
+| message               | `ReactNode`                          | —         |
+| disabled              | `boolean`                            | `false`   |
+| labels                | `Partial<Labels>`                    | English   |

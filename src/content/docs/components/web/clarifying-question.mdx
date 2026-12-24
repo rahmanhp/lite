@@ -1,0 +1,73 @@
+<Preview label="A question with three ready answers.">
+  <div className="w-full max-w-120">
+    <ClarifyingQuestionDemo />
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A question where more than one answer can be on.">
+  <div className="w-full max-w-120">
+    <ClarifyingQuestionDemo multiple />
+  </div>
+</Preview>
+
+- One answer: a new choice replaces the old one.
+- Several answers, with `multiple`: more than one can be on.
+
+## States
+
+<Preview label="A question that was answered.">
+  <div className="w-full max-w-120">
+    <ClarifyingQuestion question="Which format do you want?" answers={["Document", "Slides", "Spreadsheet"]} answer={["Slides"]} />
+  </div>
+</Preview>
+
+After Send, only the question and the answer stay in the conversation.
+
+## Content
+
+<DoDont>
+  <Do caption="Write two to four answers that differ clearly.">
+    <ClarifyingQuestion question="Who is it for?" answers={["The team", "Customers"]} />
+  </Do>
+  <Dont caption="Ask what the person already said, or what does not change the result.">
+    <ClarifyingQuestion question="Do you want an answer?" answers={["Yes", "No"]} />
+  </Dont>
+</DoDont>
+
+- Ask one question at a time, and only when the answer changes the result.
+- Put the answer you recommend first.
+- Let people type their own answer in Prompt Input at any time.
+
+## Accessibility
+
+- The question names the group. The answers are real radio buttons or checkboxes.
+- The number keys pick an answer while the group has focus, and Enter sends it.
+- A check mark shows the choice next to the color.
+- After Send, the focus stays on the card.
+
+## Code
+
+```tsx
+import { ClarifyingQuestion } from "@/components/ui/clarifying-question";
+
+<ClarifyingQuestion
+  question="Which format do you want?"
+  answers={["Document", "Slides", "Spreadsheet"]}
+  onSend={(answers) => reply(answers)}
+  onSkip={skip}
+/>
+```
+
+| Prop     | Type                          | Default  |
+| -------- | ----------------------------- | -------- |
+| question | `string`                      | required |
+| answers  | `string[]`                    | required |
+| multiple | `boolean`                     | `false`  |
+| answer   | `string[]`                    | —        |
+| onSend   | `(answers: string[]) => void` | —        |
+| onSkip   | `() => void`                  | —        |
+| labels   | `Partial<Labels>`             | English  |

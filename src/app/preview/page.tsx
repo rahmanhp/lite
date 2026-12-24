@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteLogo } from "@/components/site-logo";
 import { preview as copy } from "@/content/preview";
 import { ActionsPreview } from "./actions";
+import { ChatPreview } from "./chat";
 import { DataPreview } from "./data";
 import { DisplayPreview } from "./display";
 import { DocsNavPreview } from "./docs-nav";
@@ -78,6 +79,22 @@ const SECTIONS = [
   ["data-table", copy.sections.dataTable.title],
   ["code-block", copy.sections.codeBlock.title],
   ["chart", copy.sections.chart.title],
+  ["prompt-input", copy.sections.promptInput.title],
+  ["message", copy.sections.message.title],
+  ["conversation", copy.sections.conversation.title],
+  ["conversation-list", copy.sections.conversationList.title],
+  ["message-actions", copy.sections.messageActions.title],
+  ["branch-switcher", copy.sections.branchSwitcher.title],
+  ["typing-indicator", copy.sections.typingIndicator.title],
+  ["suggestions", copy.sections.suggestions.title],
+  ["reasoning", copy.sections.reasoning.title],
+  ["tool-call", copy.sections.toolCall.title],
+  ["approval", copy.sections.approval.title],
+  ["clarifying-question", copy.sections.clarifyingQuestion.title],
+  ["sources", copy.sections.sources.title],
+  ["attachment", copy.sections.attachment.title],
+  ["model-picker", copy.sections.modelPicker.title],
+  ["context-meter", copy.sections.contextMeter.title],
 ] as const;
 
 export default function PreviewPage() {
@@ -114,6 +131,7 @@ export default function PreviewPage() {
         <DocsNavPreview />
         <DisplayPreview />
         <DataPreview />
+        <ChatPreview />
       </main>
     </div>
   );

@@ -1,13 +1,19 @@
 import {
+  ArrowClockwiseStrokeIcon,
+  ArrowDownStrokeIcon,
   ArrowRightStrokeIcon,
+  ArrowUpStrokeIcon,
+  BrainStrokeIcon,
   CalendarStrokeIcon,
   FileStrokeIcon,
+  FileTextStrokeIcon,
   GearStrokeIcon,
   HomeStrokeIcon,
   UploadStrokeIcon,
   UsersStrokeIcon,
   CheckStrokeIcon,
   ChevronDownStrokeIcon,
+  ChevronLeftStrokeIcon,
   ChevronRightStrokeIcon,
   CopyStrokeIcon,
   CancelStrokeIcon,
@@ -15,17 +21,25 @@ import {
   HeartStrokeIcon,
   InfoStrokeIcon,
   PencilStrokeIcon,
+  PlusStrokeIcon,
   MagnifyingStrokeIcon,
   ShareStrokeIcon,
+  ShieldCheckStrokeIcon,
+  SparkleStrokeIcon,
   StarStrokeIcon,
+  ThumbDownStrokeIcon,
+  ThumbUpStrokeIcon,
   TrashStrokeIcon,
+  WrenchStrokeIcon,
 } from "@liteds/icons-react";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ContextMeter } from "@/components/ui/context-meter";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
+import { TypingIndicator } from "@/components/ui/typing-indicator";
 import { catalog } from "@/content/catalog";
 import { cn } from "@/lib/cn";
 import { FieldBox, Panel, Range, Row, Segments, Tiny, Track } from "./parts";
@@ -33,6 +47,20 @@ import { FieldBox, Panel, Range, Row, Segments, Tiny, Track } from "./parts";
 const c = catalog.web;
 const MENU_ICONS = [PencilStrokeIcon, CopyStrokeIcon, ShareStrokeIcon, TrashStrokeIcon];
 const BARS = [40, 65, 50, 80, 60, 90];
+
+/** The assistant's round mark and lines of text, for the AI chat tiles. */
+const reply = (
+  <span className="flex w-full gap-1.5">
+    <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-link">
+      <SparkleStrokeIcon aria-hidden="true" className="size-2.5" />
+    </span>
+    <span className="flex flex-1 flex-col gap-1 pt-1">
+      <span className="h-1.5 w-full rounded-full bg-muted" />
+      <span className="h-1.5 w-2/3 rounded-full bg-muted" />
+    </span>
+  </span>
+);
+const bubble = <span className="self-end rounded-md bg-muted px-2 py-1 text-caption-xs text-fg">{c.chat.question}</span>;
 
 /** Figma `Components / Web` tiles: each Lite web component drawn at tile size. */
 export const WEB_PREVIEWS: Record<string, ReactNode> = {
@@ -478,4 +506,163 @@ export const WEB_PREVIEWS: Record<string, ReactNode> = {
       <span className="flex flex-1 items-center justify-center">{c.resizable[1]}</span>
     </span>
   ),
+  "web/prompt-input": (
+    <span className="flex w-full max-w-40 flex-col gap-2 rounded-lg border border-line-strong bg-bg p-2">
+      <Tiny className="text-fg-subtle">{c.chat.ask}</Tiny>
+      <span className="flex items-center justify-between text-fg-muted">
+        <PlusStrokeIcon aria-hidden="true" className="size-3" />
+        <span className="flex size-4 items-center justify-center rounded-full bg-primary text-primary-fg">
+          <ArrowUpStrokeIcon aria-hidden="true" className="size-2.5" />
+        </span>
+      </span>
+    </span>
+  ),
+  "web/message": (
+    <span className="flex w-full max-w-40 flex-col gap-2">
+      {bubble}
+      {reply}
+    </span>
+  ),
+  "web/conversation": (
+    <span className="relative flex w-full max-w-40 flex-col gap-2 rounded-md border border-line bg-bg p-2">
+      {bubble}
+      {reply}
+      <span className="flex size-4 items-center justify-center self-center rounded-full border border-line bg-bg text-fg shadow-md">
+        <ArrowDownStrokeIcon aria-hidden="true" className="size-2.5" />
+      </span>
+    </span>
+  ),
+  "web/conversation-list": (
+    <span className="flex w-32 flex-col gap-1 rounded-md border border-line bg-surface p-1.5">
+      <span className="flex h-5 items-center gap-1 rounded-sm border border-line bg-bg px-1.5">
+        <PlusStrokeIcon aria-hidden="true" className="size-2.5 text-fg" />
+        <Tiny>{c.chat.newChat}</Tiny>
+      </span>
+      <Tiny className="px-1.5 text-fg-muted">{c.chat.today}</Tiny>
+      {c.chat.conversations.map((title, i) => (
+        <Tiny key={title} className={cn("rounded-sm px-1.5 py-0.5", i === 0 && "bg-muted font-medium")}>
+          {title}
+        </Tiny>
+      ))}
+    </span>
+  ),
+  "web/message-actions": (
+    <span className="flex items-center gap-1 text-fg-muted">
+      {[CopyStrokeIcon, ThumbUpStrokeIcon, ThumbDownStrokeIcon, ArrowClockwiseStrokeIcon].map((ActionIcon, i) => (
+        <span key={i} className={cn("flex size-7 items-center justify-center rounded-md", i === 1 && "bg-primary-subtle text-link")}>
+          <ActionIcon aria-hidden="true" className="size-4" />
+        </span>
+      ))}
+    </span>
+  ),
+  "web/branch-switcher": (
+    <span className="flex items-center gap-2 text-caption text-fg-muted">
+      <ChevronLeftStrokeIcon aria-hidden="true" className="size-4 text-fg" />
+      {c.chat.place}
+      <ChevronRightStrokeIcon aria-hidden="true" className="size-4 text-fg" />
+    </span>
+  ),
+  "web/typing-indicator": <TypingIndicator className="animate-none *:*:animate-none" />,
+  "web/suggestions": (
+    <span className="flex flex-col items-center gap-1.5">
+      {c.chat.suggestions.map((text) => (
+        <span key={text} className="flex h-6 items-center rounded-full border border-line bg-bg px-2.5 text-caption text-fg">
+          {text}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/reasoning": (
+    <span className="flex items-center gap-1.5 text-caption text-fg-muted">
+      <BrainStrokeIcon aria-hidden="true" className="size-4" />
+      {c.chat.thought}
+      <ChevronDownStrokeIcon aria-hidden="true" className="size-3" />
+    </span>
+  ),
+  "web/tool-call": (
+    <span className="flex w-full max-w-40 items-center gap-2 rounded-md border border-line bg-bg p-2">
+      <span className="flex size-6 shrink-0 items-center justify-center rounded-sm bg-muted text-fg-muted">
+        <WrenchStrokeIcon aria-hidden="true" className="size-3" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <Tiny className="font-medium">{c.chat.tool.name}</Tiny>
+        <Tiny className="text-fg-muted">{c.chat.tool.details}</Tiny>
+      </span>
+      <ChevronDownStrokeIcon aria-hidden="true" className="size-2.5 text-fg-muted" />
+    </span>
+  ),
+  "web/approval": (
+    <span className="flex w-full max-w-40 flex-col gap-2 rounded-md border border-line bg-bg p-2">
+      <span className="flex items-center gap-1.5">
+        <span className="flex size-5 shrink-0 items-center justify-center rounded-sm bg-warning-subtle text-warning">
+          <ShieldCheckStrokeIcon aria-hidden="true" className="size-3" />
+        </span>
+        <Tiny className="font-medium">{c.chat.approval.title}</Tiny>
+      </span>
+      <span className="flex items-center justify-end gap-1.5">
+        <Tiny>{c.chat.approval.deny}</Tiny>
+        <span className="rounded-sm bg-primary px-2 py-0.5 text-caption-xs text-primary-fg">{c.chat.approval.allow}</span>
+      </span>
+    </span>
+  ),
+  "web/clarifying-question": (
+    <span className="flex w-full max-w-40 flex-col gap-1.5 rounded-md border border-line bg-bg p-2">
+      <Tiny className="font-medium">{c.chat.clarifying.question}</Tiny>
+      {c.chat.clarifying.answers.map((text, i) => (
+        <span key={text} className={cn("flex h-5 items-center gap-1.5 rounded-sm border px-1.5", i === 0 ? "border-primary bg-primary-subtle" : "border-line")}>
+          <Tiny className="flex-1">{text}</Tiny>
+          {i === 0 && <CheckStrokeIcon aria-hidden="true" className="size-2.5 text-link" />}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/sources": (
+    <span className="flex h-8 items-center gap-2 rounded-full border border-line bg-bg px-2.5 text-caption text-fg">
+      <span className="flex -space-x-1.5">
+        {c.chat.sources.icons.map((letter, i) => (
+          <span
+            key={letter}
+            className={cn(
+              "flex size-5 items-center justify-center rounded-full border border-bg text-caption-sm font-medium",
+              ["bg-primary-subtle text-link", "bg-success-subtle text-success", "bg-warning-subtle text-warning"][i],
+            )}
+          >
+            {letter}
+          </span>
+        ))}
+      </span>
+      {c.chat.sources.count}
+    </span>
+  ),
+  "web/attachment": (
+    <span className="flex w-36 items-center gap-2 rounded-md border border-line bg-bg p-1.5">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-sm bg-muted text-fg-muted">
+        <FileTextStrokeIcon aria-hidden="true" className="size-3.5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <Tiny className="font-medium">{c.chat.file.name}</Tiny>
+        <Tiny className="text-fg-muted">{c.chat.file.details}</Tiny>
+      </span>
+      <CancelStrokeIcon aria-hidden="true" className="size-2.5 text-fg-muted" />
+    </span>
+  ),
+  "web/model-picker": (
+    <span className="flex flex-col items-start gap-1">
+      <span className="flex items-center gap-1 px-1 text-caption font-medium text-fg">
+        {c.chat.model}
+        <ChevronDownStrokeIcon aria-hidden="true" className="size-3 text-fg-muted" />
+      </span>
+      <Panel className="w-28 p-1">
+        {c.chat.models.map((name, i) => (
+          <Row
+            key={name}
+            label={name}
+            className={cn("rounded-sm", i === 0 && "bg-muted")}
+            trail={i === 0 && <CheckStrokeIcon aria-hidden="true" className="size-2.5 text-link" />}
+          />
+        ))}
+      </Panel>
+    </span>
+  ),
+  "web/context-meter": <ContextMeter used={64_000} total={200_000} />,
 };

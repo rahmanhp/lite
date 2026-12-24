@@ -1,0 +1,62 @@
+<Preview label="A sentence with a source mark, and the summary of all sources.">
+  <div className="w-full max-w-120">
+    <div className="flex flex-col items-start gap-3 text-small text-fg">
+      <p>Start with one goal and one date. <SourceMark source={{ title: "Plan your first launch", address: "lite.design/guides/launch" }} /></p>
+      <Sources items={[{ title: "Plan your first launch", address: "lite.design/guides/launch" }, { title: "Launch checklist", address: "docs.lite.design/checklist" }, { title: "Team notes", address: "brief.pdf, page 4" }]} />
+    </div>
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="The list of sources, always visible.">
+  <SourceList items={[{ title: "Plan your first launch", address: "lite.design/guides/launch" }, { title: "Launch checklist", address: "docs.lite.design/checklist" }, { title: "Team notes", address: "brief.pdf, page 4" }]} className="max-w-100" />
+</Preview>
+
+- Source mark: a number in the text, right after the sentence it supports. It opens that one source.
+- Sources: a summary under the reply. It opens the list in a popover.
+- Source list: the list itself, for a side panel or a Sheet on phones.
+
+## Content
+
+<DoDont>
+  <Do caption="Show how many sources there are.">
+    <Sources items={[{ title: "Plan your first launch", address: "lite.design/guides/launch" }, { title: "Launch checklist", address: "docs.lite.design/checklist" }, { title: "Team notes", address: "brief.pdf, page 4" }]} />
+  </Do>
+  <Dont caption="Use a label that says nothing.">
+    <span className="inline-flex h-8 items-center rounded-full border border-line px-2.5 text-caption text-fg">More</span>
+  </Dont>
+</DoDont>
+
+- Give each source its real title and its address.
+- Open a web page in a new tab, and a file at the right page.
+- Use it only for what the reply is based on. Files people add themselves are Attachments.
+
+## Accessibility
+
+- A mark is named after its source: "Source 1, Plan your first launch".
+- The summary says if the list is open or closed. Escape closes it and the focus returns.
+- Marks and rows can be reached with Tab, and links say that they open in a new tab.
+- The color of a site icon is never the only difference.
+
+## Code
+
+```tsx
+import { SourceMark, Sources } from "@/components/ui/sources";
+
+<p>
+  Start with one goal and one date. <SourceMark source={sources[0]} number={1} />
+</p>
+<Sources items={sources} />
+```
+
+| Prop                | Type                                | Default  |
+| ------------------- | ----------------------------------- | -------- |
+| items               | `Source[]`                          | required |
+| open                | `boolean`                           | —        |
+| onOpenChange        | `(open: boolean) => void`           | —        |
+| source (SourceMark) | `{ title; href?; address?; icon? }` | required |
+| number (SourceMark) | `number`                            | `1`      |
+| labels              | `Partial<Labels>`                   | English  |

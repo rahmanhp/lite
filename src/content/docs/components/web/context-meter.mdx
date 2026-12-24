@@ -1,0 +1,56 @@
+<Preview label="A context meter as a ring and as a bar." className="gap-8">
+  <ContextMeter used={64000} total={200000} />
+  <ContextMeter variant="bar" used={64000} total={200000} />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="The bar when the context is almost full, and when it is full." className="gap-8">
+  <ContextMeter variant="bar" used={170000} total={200000} />
+  <ContextMeter variant="bar" used={200000} total={200000} />
+</Preview>
+
+- Low: primary, below 80%.
+- High: warning, from 80%.
+- Full: danger. Offer to shorten the conversation or to start a new one.
+
+## Layout
+
+- Ring: the toolbar of Prompt Input. Show it from about 50%, so it does not worry people early on.
+- Bar: a popover or a settings page, where there is room for the amount.
+- For the progress of a task, use Progress.
+
+## Content
+
+<DoDont>
+  <Do caption="Pair the color with a number.">
+    <ContextMeter used={170000} total={200000} />
+  </Do>
+  <Dont caption="Use color alone.">
+    <span role="img" aria-label="A ring without a number" className="size-5 rounded-full border-3 border-warning" />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- It is a meter with a value in words: "Context, 85 percent used".
+- It is announced once when it gets to 80%, and once when it is full. Not on every message.
+- The number carries the meaning. The color only supports it.
+
+## Code
+
+```tsx
+import { ContextMeter } from "@/components/ui/context-meter";
+
+<ContextMeter used={170_000} total={200_000} />
+<ContextMeter variant="bar" used={64_000} total={200_000} />
+```
+
+| Prop    | Type               | Default  |
+| ------- | ------------------ | -------- |
+| used    | `number`           | required |
+| total   | `number`           | required |
+| variant | `"ring"` / `"bar"` | `"ring"` |
+| labels  | `Partial<Labels>`  | English  |

@@ -1,0 +1,70 @@
+<Preview label="A finished search that can be opened to see its input and output.">
+  <div className="w-full max-w-120">
+    <ToolCall
+      name="Search files"
+      status="done"
+      details="3 files found"
+      input={'query: "launch plan"\nfolder: "Marketing"'}
+      output={"launch-plan.md\nlaunch-budget.csv\nlaunch-notes.md"}
+    />
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A tool that runs, and a tool that failed and can be tried again.">
+  <div className="flex w-full max-w-120 flex-col gap-3">
+    <ToolCall name="Search files" status="running" details="Looking in 214 files" />
+    <ToolCallRetryDemo />
+  </div>
+</Preview>
+
+- Running: a spinner and what is happening now.
+- Done: the result in a few words.
+- Error: the reason, and Try again when `onRetry` is set.
+- Open: the exact input and output.
+
+## Layout
+
+- Put calls that belong together under each other, without other text between them.
+- Keep it closed by default, also after an error.
+- Use Reasoning for steps in the thinking, and Approval for an action that needs a yes first.
+
+## Content
+
+<DoDont>
+  <Do caption="Use a verb and an object.">
+    <ToolCall name="Search files" status="done" details="3 files found" />
+  </Do>
+  <Dont caption="Show the name of the function.">
+    <ToolCall name="fs_search_v2" status="done" details="3 files found" />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The header is a button that says if the details are open or closed.
+- The start and the result are announced once: "Search files, 3 files found".
+- The words say what went wrong. The danger color only supports them.
+- Input and output are text that can be selected and copied.
+
+## Code
+
+```tsx
+import { ToolCall } from "@/components/ui/tool-call";
+
+<ToolCall name="Search files" status="done" details="3 files found" input={input} output={output} />
+```
+
+| Prop               | Type                               | Default     |
+| ------------------ | ---------------------------------- | ----------- |
+| name               | `string`                           | required    |
+| status             | `"running"` / `"done"` / `"error"` | `"running"` |
+| details            | `string`                           | —           |
+| input / output     | `string` / `object`                | —           |
+| icon               | `ReactNode`                        | a wrench    |
+| onRetry            | `() => void`                       | —           |
+| open / defaultOpen | `boolean`                          | closed      |
+| labels             | `Partial<Labels>`                  | English     |

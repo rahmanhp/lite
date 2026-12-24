@@ -16,6 +16,9 @@ test("the component preview lists the components and is not indexed", async ({ p
     ...["Tabs", "Breadcrumb", "Pagination", "Navigation Menu", "Stepper", "Sidebar", "Page Nav", "Nav Drawer"],
     ...["Card", "Avatar", "Separator", "Kbd", "Accordion", "Collapsible", "Aspect Ratio", "Scroll Area", "Resizable"],
     ...["Table", "Data Table", "Code Block", "Chart"],
+    ...["Prompt Input", "Message", "Conversation", "Conversation List", "Message Actions", "Branch Switcher"],
+    ...["Typing Indicator", "Suggestions", "Reasoning", "Tool Call", "Approval", "Clarifying Question"],
+    ...["Sources", "Attachment", "Model Picker", "Context Meter"],
   ];
   for (const name of components) {
     await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
@@ -60,7 +63,7 @@ test("the preview's overlays open, trap focus and close with Escape", { tag: "@s
   await page.getByRole("button", { name: "Keep project" }).click();
   await expect(page.getByRole("alertdialog")).toBeHidden();
 
-  await page.getByRole("button", { name: "Options" }).click();
+  await page.getByRole("button", { name: "Options", exact: true }).click();
   await expect(page.getByRole("menuitem", { name: "Delete" })).toBeVisible();
   await page.keyboard.press("Escape");
 
@@ -140,7 +143,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       [/Trip dates/, "dialog"],
       ["Open menu", "dialog"],
     ] as const) {
-      await page.getByRole("button", { name: open }).click();
+      await page.getByRole("button", { name: open, exact: true }).click();
       await expect(page.getByRole(role)).toBeVisible();
       // Overlays open with a fade (pop-in): axe reads colors mid-fade as too pale, so wait for the animation to end.
       await page.getByRole(role).evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));

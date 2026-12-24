@@ -1,0 +1,63 @@
+<Preview label="A file and an image, each with a remove button.">
+  <AttachmentDemo />
+  <AttachmentDemo file="photo" />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A file that is uploading, and a file that failed.">
+  <AttachmentDemo status="uploading" />
+  <AttachmentDemo file="photo" status="error" />
+</Preview>
+
+- Ready: the type and the size.
+- Uploading: a spinner in place of the preview, and the progress in words.
+- Error: what went wrong, with Try again next to Remove.
+
+## Layout
+
+- Show files above the text in Prompt Input, in the order they were added.
+- Leave `onRemove` out once the message is sent.
+- Set `src` to show an image as its own thumbnail.
+- To pick files, use the plus button of Prompt Input or File Upload.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the name of the file and its size.">
+    <Attachment name="brief.pdf" size={1200000} />
+  </Do>
+  <Dont caption="Show the full path of a file.">
+    <Attachment name="C:/Users/Team/Documents/brief.pdf" />
+  </Dont>
+</DoDont>
+
+A long name is cut in the middle, so the extension stays visible.
+
+## Accessibility
+
+- The name, the type and the size are read as one item: "brief.pdf, PDF, 1.2 MB".
+- The buttons are named after the file, such as "Remove brief.pdf".
+- The end of an upload is announced, both when it worked and when it failed.
+
+## Code
+
+```tsx
+import { Attachment } from "@/components/ui/attachment";
+
+<Attachment name="brief.pdf" size={1_200_000} status="uploading" progress={60} onRemove={remove} />
+```
+
+| Prop     | Type                                  | Default            |
+| -------- | ------------------------------------- | ------------------ |
+| name     | `string`                              | required           |
+| type     | `string`                              | from the extension |
+| size     | `number` (bytes)                      | —                  |
+| src      | `string`                              | —                  |
+| status   | `"ready"` / `"uploading"` / `"error"` | `"ready"`          |
+| progress | `number`                              | —                  |
+| onRemove | `() => void`                          | —                  |
+| onRetry  | `() => void`                          | —                  |
+| labels   | `Partial<Labels>`                     | English            |

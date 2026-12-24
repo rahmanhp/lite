@@ -1,0 +1,61 @@
+<Preview label="Copy, good reply, bad reply and try again.">
+  <MessageActionsDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="Actions with Good chosen, and actions with Bad chosen.">
+  <MessageActionsDemo rating="good" />
+  <MessageActionsDemo rating="bad" />
+</Preview>
+
+- Copied: the copy icon is a check for two seconds.
+- Good and Bad: only one can be on, and a second press turns it off.
+
+## Layout
+
+- Put the row under a finished reply, in `actions` of Message. Leave it out while the reply is being written.
+- Keep the same order everywhere: copy, good, bad, retry.
+- Use four actions at most and move the rest to a Dropdown Menu.
+- Try again keeps the old reply: show the versions with Branch Switcher.
+
+## Content
+
+<DoDont>
+  <Do caption="Show one clear choice after a rating.">
+    <MessageActionsDemo rating="good" />
+  </Do>
+  <Dont caption="Add a text label to every icon.">
+    <div className="flex flex-wrap gap-3 text-caption text-fg-muted">
+      <span className="flex items-center gap-1"><CopyIcon aria-hidden="true" className="size-4" /> Copy</span>
+      <span className="flex items-center gap-1"><StarIcon aria-hidden="true" className="size-4" /> Good reply</span>
+      <span className="flex items-center gap-1"><TrashIcon aria-hidden="true" className="size-4" /> Bad reply</span>
+    </div>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The row is a toolbar: Tab reaches it once and the arrow keys move inside it.
+- Every icon has a name, also shown in a Tooltip.
+- Good and Bad are toggle buttons, so screen readers say which one is on.
+- "Copied" is announced after a copy, and only when the copy worked.
+
+## Code
+
+```tsx
+import { MessageActions } from "@/components/ui/message-actions";
+
+<MessageActions text={reply.text} rating={rating} onRatingChange={setRating} onRetry={retry} />
+```
+
+| Prop           | Type                        | Default |
+| -------------- | --------------------------- | ------- |
+| text           | `string`                    | —       |
+| rating         | `"good"` / `"bad"` / `null` | `null`  |
+| onRatingChange | `(rating) => void`          | —       |
+| onRetry        | `() => void`                | —       |
+| children       | `ReactNode`                 | —       |
+| labels         | `Partial<Labels>`           | English |

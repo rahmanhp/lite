@@ -1,0 +1,44 @@
+<Preview label="Three moving dots, alone and with a label.">
+  <TypingIndicator />
+  <TypingIndicator label="Thinking" />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Layout
+
+- Put it where the reply will appear, at the start side of the conversation.
+- It fades in after 300ms, so fast replies do not make it flash.
+- Replace it with the reply in one step. Never show both.
+
+## Content
+
+<DoDont>
+  <Do caption="Use one word on what is happening, or none.">
+    <TypingIndicator label="Thinking" />
+  </Do>
+  <Dont caption="Write long status text next to the dots.">
+    <TypingIndicator label="Working on your request now" />
+  </Dont>
+</DoDont>
+
+For long work with steps, use Reasoning or Tool Call. For a page or a list that loads, use Skeleton or Spinner.
+
+## Accessibility
+
+- It is a status with one label, "Typing" or the visible text. The dots are decorative.
+- With reduced motion, the dots stay still.
+
+## Code
+
+```tsx
+import { TypingIndicator } from "@/components/ui/typing-indicator";
+
+<TypingIndicator />
+<TypingIndicator label="Thinking" />
+```
+
+| Prop       | Type     | Default    |
+| ---------- | -------- | ---------- |
+| label      | `string` | —          |
+| aria-label | `string` | `"Typing"` |

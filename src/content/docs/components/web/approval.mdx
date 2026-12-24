@@ -1,0 +1,69 @@
+<Preview label="A question before an email is sent, with three answers.">
+  <div className="w-full max-w-120">
+    <ApprovalDemo />
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="An approval that was allowed, and one that was denied.">
+  <div className="flex w-full max-w-120 flex-col gap-3">
+    <Approval title="Send this email?" status="approved" result="Allowed once, at 9:41" />
+    <Approval title="Delete 12 files?" status="denied" result="Nothing was deleted" />
+  </div>
+</Preview>
+
+- Waiting: the assistant stops until there is an answer. Never choose for the person after a while.
+- Approved and denied: the buttons are gone, and the card says what was chosen.
+
+## Layout
+
+- Keep the card in the conversation, right after the text that leads to it.
+- Allow once is the main button. Always allow can be taken back in settings.
+- Set `allowAlways={false}` for actions that need a yes every time, such as a payment.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the action, and who or what it touches.">
+    <Approval title="Send this email?" details="To the launch team, 6 people." />
+  </Do>
+  <Dont caption="Ask a question without details.">
+    <Approval title="Continue?" />
+  </Dont>
+</DoDont>
+
+Ask only for actions that reach other people, cost money or delete something. Too many questions make people say yes without reading.
+
+## Accessibility
+
+- The card is a group named after the question. It does not take the focus when it appears.
+- Every button can be reached with Tab, and no answer is the default of the page.
+- After the answer, the focus stays on the card and the result is announced.
+
+## Code
+
+```tsx
+import { Approval } from "@/components/ui/approval";
+
+<Approval
+  title="Send this email?"
+  details="To the launch team, 6 people. You cannot take it back."
+  status={status}
+  onAllow={(scope) => allow(scope)}
+  onDeny={deny}
+/>
+```
+
+| Prop        | Type                                    | Default                       |
+| ----------- | --------------------------------------- | ----------------------------- |
+| title       | `string`                                | required                      |
+| details     | `string`                                | —                             |
+| status      | `"waiting"` / `"approved"` / `"denied"` | `"waiting"`                   |
+| result      | `string`                                | `"Allowed"` / `"Not allowed"` |
+| onAllow     | `(scope: "once" \| "always") => void`   | —                             |
+| onDeny      | `() => void`                            | —                             |
+| allowAlways | `boolean`                               | `true`                        |
+| labels      | `Partial<Labels>`                       | English                       |

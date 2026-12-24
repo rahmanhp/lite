@@ -1,0 +1,72 @@
+<Preview label="Reasoning that can be opened to read the steps.">
+  <div className="w-full max-w-120">
+    <Reasoning seconds={8}>
+      <p>The team has three people and one shared budget.</p>
+      <p>The Basic plan has no shared projects, so it does not fit.</p>
+      <p>The Team plan covers both, so I compare its price first.</p>
+    </Reasoning>
+  </div>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="Reasoning while it thinks, and reasoning without steps.">
+  <div className="flex w-full max-w-120 flex-col gap-4">
+    <Reasoning status="thinking" defaultOpen>
+      <p>The team has three people and one shared budget.</p>
+    </Reasoning>
+    <Reasoning seconds={2} />
+  </div>
+</Preview>
+
+- Thinking: a spinner and one word. The steps can be opened while they are written.
+- Done: the time it took. The steps are closed.
+- With `defaultOpen` the steps show while it thinks and close by themselves, unless the person used the header.
+
+## Layout
+
+- Put it above the reply it belongs to.
+- Keep it closed by default, so the reply comes first.
+- Give each step its own element.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how long it took.">
+    <Reasoning seconds={8} className="w-auto" />
+  </Do>
+  <Dont caption="Use jokes in place of a status.">
+    <Reasoning status="thinking" labels={{ thinking: "Brewing some magic" }} className="w-auto" />
+  </Dont>
+</DoDont>
+
+Show a clear summary of the thinking, not the raw notes of the model.
+
+## Accessibility
+
+- The header is a button that says if the steps are open or closed.
+- "Thinking" is announced once at the start. The steps are not read out loud while they are written.
+- With reduced motion, the steps open and close at once.
+
+## Code
+
+```tsx
+import { Reasoning } from "@/components/ui/reasoning";
+
+<Reasoning status={isThinking ? "thinking" : "done"} seconds={8}>
+  {steps.map((step) => (
+    <p key={step.id}>{step.text}</p>
+  ))}
+</Reasoning>
+```
+
+| Prop         | Type                      | Default  |
+| ------------ | ------------------------- | -------- |
+| status       | `"thinking"` / `"done"`   | `"done"` |
+| seconds      | `number`                  | —        |
+| defaultOpen  | `boolean`                 | `false`  |
+| open         | `boolean`                 | —        |
+| onOpenChange | `(open: boolean) => void` | —        |
+| labels       | `Partial<Labels>`         | English  |

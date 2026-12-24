@@ -27,6 +27,18 @@ import {
 } from "@/components/docs/foundations";
 import { Step, Steps } from "@/components/docs/steps";
 import { CalendarDemo, DataTableDemo, FileUploadDemo, MenuDemo, ToastDemo } from "@/components/docs/live";
+import {
+  ApprovalDemo,
+  AttachmentDemo,
+  BranchSwitcherDemo,
+  ClarifyingQuestionDemo,
+  ConversationDemo,
+  ConversationListDemo,
+  MessageActionsDemo,
+  ModelPickerDemo,
+  PromptInputDemo,
+  ToolCallRetryDemo,
+} from "@/components/docs/live-chat";
 import { DOC_ICONS, UI_COMPONENTS } from "@/components/docs/mdx-ui";
 import { ElevationCard, Swatch, Swatches, TypeSample } from "@/components/docs/tokens";
 import { SiteLogo } from "@/components/site-logo";
@@ -185,6 +197,16 @@ const components: MDXComponents = {
   Sample,
   DataTableDemo,
   FileUploadDemo,
+  ApprovalDemo,
+  AttachmentDemo,
+  BranchSwitcherDemo,
+  ClarifyingQuestionDemo,
+  ConversationDemo,
+  ConversationListDemo,
+  MessageActionsDemo,
+  ModelPickerDemo,
+  PromptInputDemo,
+  ToolCallRetryDemo,
   SiteLogo,
   // Every Lite web component, for the live examples on the Components / Web pages.
   ...UI_COMPONENTS,

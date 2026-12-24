@@ -51,6 +51,19 @@
     var(--ease-in-out);
   --animate-toast-in: toast-in var(--duration-slow) var(--ease-out);
   --animate-toast-out: fade-out var(--duration-normal) var(--ease-in-out);
+  /* AI chat: typing dots, new messages, suggestions one by one, panels that open in the page. */
+  --animate-typing-in: fade-in var(--duration-normal) var(--ease-out) 300ms
+    backwards;
+  --animate-typing-dot: typing-dot var(--duration-loop) var(--ease-in-out)
+    infinite;
+  --animate-message-in: message-in var(--duration-spring-gentle)
+    var(--ease-spring-gentle) backwards;
+  --animate-suggestion-in: message-in var(--duration-slower) var(--ease-out)
+    backwards;
+  --animate-spring-in: pop-in var(--duration-spring-snappy)
+    var(--ease-spring-snappy);
+  --animate-collapse-in: collapse-in var(--duration-slow) var(--ease-out);
+  --animate-collapse-out: collapse-out var(--duration-slow) var(--ease-out);
 
   @keyframes spin {
     to {
@@ -124,6 +137,47 @@
   @keyframes sheet-out-bottom {
     to {
       transform: translateY(100%);
+    }
+  }
+
+  @keyframes typing-dot {
+    0%,
+    60%,
+    100% {
+      opacity: 0.4;
+      transform: translateY(0);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-0.1875rem);
+    }
+  }
+
+  @keyframes message-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  /* Radix measures the content, so the height can animate from and to 0. */
+  @keyframes collapse-in {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height);
+    }
+  }
+
+  @keyframes collapse-out {
+    from {
+      height: var(--radix-collapsible-content-height);
+    }
+    to {
+      height: 0;
+      opacity: 0;
     }
   }
 

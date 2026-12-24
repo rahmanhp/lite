@@ -1,0 +1,66 @@
+<Preview label="Three suggestions in a row.">
+  <Suggestions aria-label="Suggestions" className="max-w-120 justify-center">
+    <Suggestion>Summarize a page</Suggestion>
+    <Suggestion>Draft a reply</Suggestion>
+    <Suggestion>Plan my week</Suggestion>
+  </Suggestions>
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Suggestions as a list.">
+  <Suggestions layout="list" aria-label="Suggestions as a list" className="max-w-120">
+    <Suggestion>Summarize a page</Suggestion>
+    <Suggestion>Draft a reply to an email</Suggestion>
+    <Suggestion>Plan my week from my notes</Suggestion>
+  </Suggestions>
+</Preview>
+
+- Row: pills that wrap, above Prompt Input or at the end of a reply.
+- List: rows with a line between them, in an empty conversation.
+
+## Content
+
+<DoDont>
+  <Do caption="Write prompts people can send as they are.">
+    <Suggestions aria-label="Good suggestions" className="justify-center">
+      <Suggestion>Plan my week</Suggestion>
+    </Suggestions>
+  </Do>
+  <Dont caption="Use vague words.">
+    <Suggestions aria-label="Vague suggestions" className="justify-center">
+      <Suggestion>More</Suggestion>
+      <Suggestion>Ideas</Suggestion>
+    </Suggestions>
+  </Dont>
+</DoDont>
+
+- Offer three or four, each a different kind of task.
+- Start with a verb and stay under six words.
+- Send a complete prompt right away. Put one that needs details in Prompt Input first.
+
+## Accessibility
+
+- Each suggestion is a button named after its prompt, in a list with a label.
+- After a press, move the focus to Prompt Input or keep it in the conversation.
+- They arrive one by one. With reduced motion, they are there at once.
+
+## Code
+
+```tsx
+import { Suggestion, Suggestions } from "@/components/ui/suggestions";
+
+<Suggestions aria-label="Suggestions">
+  <Suggestion onSelect={send}>Plan my week</Suggestion>
+  <Suggestion onSelect={send}>Draft a reply</Suggestion>
+</Suggestions>
+```
+
+| Prop                  | Type                     | Default  |
+| --------------------- | ------------------------ | -------- |
+| layout                | `"row"` / `"list"`       | `"row"`  |
+| aria-label            | `string`                 | required |
+| onSelect (Suggestion) | `(text: string) => void` | —        |
+| value (Suggestion)    | `string`                 | its text |

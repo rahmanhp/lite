@@ -62,6 +62,23 @@ export const catalog = {
     scroll: ["Release 0.0.3", "Release 0.0.2", "Release 0.0.1", "Release 0.0.0"],
     resizable: ["One", "Two"],
     collapsible: { title: "3 starred files", rows: ["report.pdf", "photo.png"] },
+    chat: {
+      ask: "Ask anything",
+      question: "What should I do first?",
+      model: "Lite Pro",
+      models: ["Lite Pro", "Lite Fast", "Lite Mini"],
+      newChat: "New chat",
+      today: "Today",
+      conversations: ["Dinner for eight", "Launch email"],
+      place: "2 of 3",
+      suggestions: ["Plan my week", "Draft a reply"],
+      thought: "Thought for 8 seconds",
+      tool: { name: "Search files", details: "3 files found" },
+      approval: { title: "Send this email?", deny: "Do not allow", allow: "Allow once" },
+      clarifying: { question: "Which format?", answers: ["Document", "Slides"] },
+      sources: { icons: ["P", "L", "T"], count: "3 sources" },
+      file: { name: "brief.pdf", details: "PDF · 1.2 MB" },
+    },
   },
   ios: {
     continue: "Continue",
@@ -169,6 +186,6 @@ export const catalog = {
   overview: {
     getStarted: "Get started",
     automatic: "Automatic",
-    total: "147 in total",
+    total: "163 in total",
   },
 } as const;

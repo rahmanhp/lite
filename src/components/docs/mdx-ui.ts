@@ -90,6 +90,22 @@ import { ToastProvider, ToastViewport, Toast, ToastBody, ToastTitle, ToastDescri
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Toggle } from "@/components/ui/toggle";
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import { Approval } from "@/components/ui/approval";
+import { Attachment } from "@/components/ui/attachment";
+import { BranchSwitcher } from "@/components/ui/branch-switcher";
+import { ClarifyingQuestion } from "@/components/ui/clarifying-question";
+import { ContextMeter } from "@/components/ui/context-meter";
+import { Conversation } from "@/components/ui/conversation";
+import { ConversationList } from "@/components/ui/conversation-list";
+import { AssistantMark, Message } from "@/components/ui/message";
+import { MessageActions } from "@/components/ui/message-actions";
+import { ModelPicker } from "@/components/ui/model-picker";
+import { PromptInput } from "@/components/ui/prompt-input";
+import { Reasoning } from "@/components/ui/reasoning";
+import { SourceList, SourceMark, Sources } from "@/components/ui/sources";
+import { Suggestion, Suggestions } from "@/components/ui/suggestions";
+import { ToolCall } from "@/components/ui/tool-call";
+import { TypingIndicator } from "@/components/ui/typing-indicator";
 
 export const UI_COMPONENTS = {
   Accordion,
@@ -276,6 +292,26 @@ export const UI_COMPONENTS = {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
+  Approval,
+  Attachment,
+  BranchSwitcher,
+  ClarifyingQuestion,
+  ContextMeter,
+  Conversation,
+  ConversationList,
+  AssistantMark,
+  Message,
+  MessageActions,
+  ModelPicker,
+  PromptInput,
+  Reasoning,
+  SourceList,
+  SourceMark,
+  Sources,
+  Suggestion,
+  Suggestions,
+  ToolCall,
+  TypingIndicator,
 };
 
 /** Lite Icons used inside the live examples, named as in the MDX (`<PlusIcon />`). */

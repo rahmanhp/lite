@@ -1,0 +1,57 @@
+<Preview label="A reply with three versions and the switcher under it.">
+  <BranchSwitcherDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="The first, the middle and the last version." className="gap-8">
+  <BranchSwitcherDemo bare index={0} />
+  <BranchSwitcherDemo bare index={1} />
+  <BranchSwitcherDemo bare index={2} />
+</Preview>
+
+Previous is off on the first version, and Next is off on the last one.
+
+## Layout
+
+- Show it under a reply that was asked again, or under a question that was edited after it was sent.
+- With a single version it renders nothing.
+- Changing the version changes everything below it in the conversation too.
+- Open the newest version by default.
+
+## Content
+
+<DoDont>
+  <Do caption="Say the place in numbers.">
+    <BranchSwitcherDemo bare />
+  </Do>
+  <Dont caption="Use it for the pages of a list. Use Pagination there.">
+    <div className="flex flex-col items-center gap-2 text-small text-fg">
+      <span>Invoices</span>
+      <BranchSwitcherDemo bare index={0} />
+    </div>
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The group is named "Versions", and the buttons "Previous version" and "Next version".
+- The new place is announced, for example "Version 2 of 3".
+- The focus stays on the button after a press, also when it turns off at the end.
+
+## Code
+
+```tsx
+import { BranchSwitcher } from "@/components/ui/branch-switcher";
+
+<BranchSwitcher index={index} count={versions.length} onIndexChange={setIndex} />
+```
+
+| Prop          | Type                      | Default  |
+| ------------- | ------------------------- | -------- |
+| index         | `number` (from 0)         | required |
+| count         | `number`                  | required |
+| onIndexChange | `(index: number) => void` | —        |
+| labels        | `Partial<Labels>`         | English  |
