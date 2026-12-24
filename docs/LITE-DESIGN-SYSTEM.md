@@ -509,8 +509,9 @@ website, and `release` moves them together. Each repo moves on its own: when onl
 | `@liteds/logos*` (7 packages) | 0.0.1 in `packages/*` | — | — | 0.0.0 · 0.0.0-next.0 |
 | Lite Fonts (`rahmanhp/litefonts`) | empty repo, no commits | — | — | `@liteds/fonts` not published |
 
-Native tokens (`native/apple`, `android`, `windows`) carry no version yet; they get one when SPM / Maven / NuGet
-publishing lands.
+Native tokens have the website's version too: `LiteDS` (Swift, the release tag), `io.github.rahmanhp:liteds-tokens`
+(Maven Central), `LiteDS.Tokens` (NuGet) and `@liteds/tokens-react-native` (npm), first out in 0.0.3. How they are built,
+tested and published: "Native packages" in DEVELOPMENT.md.
 
 Cross-dependencies (pinned exact): the Lite site uses `@liteds/icons-react` 0.0.0; the Lite Icons and Lite Logos sites
 use `@liteds/css`, `@liteds/react` and `@liteds/icons-react` 0.0.0.

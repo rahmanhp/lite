@@ -46,7 +46,7 @@ Every role is a CSS variable. Lite follows the system setting; change a role onc
 
 ## Packages
 
-Every package is free on npm under `@liteds`.
+The web and React Native packages are free on npm under `@liteds`. Swift, Android and Windows apps get the Lite tokens from their own package managers.
 
 ### Lite
 
@@ -54,8 +54,56 @@ Every package is free on npm under `@liteds`.
 | ------- | ---------- | ---- |
 | @liteds/cli | Sets a project up and adds components and blocks | [npm](https://www.npmjs.com/package/@liteds/cli) |
 | @liteds/tokens | Tokens as CSS, JSON, Swift, Kotlin and XAML | [npm](https://www.npmjs.com/package/@liteds/tokens) |
+| @liteds/tokens-react-native | Tokens for React Native, with Light and Dark | [npm](https://www.npmjs.com/package/@liteds/tokens-react-native) |
 | @liteds/css | Light and Dark themes for Tailwind CSS v4 | [npm](https://www.npmjs.com/package/@liteds/css) |
 | @liteds/react | React components | [npm](https://www.npmjs.com/package/@liteds/react) |
+
+### Tokens for native apps
+
+The same colors, space, radius, type and motion as on the web, with the sizes of each platform. Colors follow Light and Dark.
+
+| Platform | Package | Link |
+| -------- | ------- | ---- |
+| iOS, iPadOS and macOS (SwiftUI) | `LiteDS` | [GitHub](https://github.com/rahmanhp/lite) |
+| Android (Jetpack Compose) | `io.github.rahmanhp:liteds-tokens` | [Maven Central](https://central.sonatype.com/artifact/io.github.rahmanhp/liteds-tokens) |
+| Windows (WinUI 3) | `LiteDS.Tokens` | [NuGet](https://www.nuget.org/packages/LiteDS.Tokens) |
+
+**iOS, iPadOS and macOS.** In Xcode choose File, Add Package Dependencies and enter `https://github.com/rahmanhp/lite`. It needs iOS 16 or macOS 13.
+
+```swift
+import LiteDS
+import SwiftUI
+
+struct Card: View {
+  var body: some View {
+    Text("Hello")
+      .foregroundStyle(LiteTokens.Color.fg)
+      .padding(LiteTokens.Space.s4)
+      .background(LiteTokens.Color.surface, in: .rect(cornerRadius: LiteTokens.Platform.radiusCard))
+  }
+}
+```
+
+**Android.** Add the dependency with the latest version from Maven Central, then wrap your app in `LiteTheme`. It needs Android 6 (API 23).
+
+```kotlin
+// build.gradle.kts
+implementation("io.github.rahmanhp:liteds-tokens:VERSION")
+
+// In your app
+LiteTheme {
+    Text("Hello", color = LiteTheme.colors.fg)
+}
+```
+
+**Windows.** Run `dotnet add package LiteDS.Tokens`, then merge the tokens in `App.xaml`.
+
+```xml
+<ResourceDictionary.MergedDictionaries>
+  <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+  <lite:LiteTokens xmlns:lite="using:LiteDS.Tokens" />
+</ResourceDictionary.MergedDictionaries>
+```
 
 ### Lite Icons
 

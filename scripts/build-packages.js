@@ -1,12 +1,13 @@
 /**
- * Builds the @liteds/* packages into packages/<name>/dist (git-ignored): tokens and css from tokens/*.json and
+ * Builds the @liteds/* packages into packages/<name>/dist (git-ignored): the token packages and css from tokens/*.json and
  * src/styles/, react from src/components/ui (compiled with tsc). The CLI needs no build. Publish with
  * `npm publish packages/<name>` (dist-tag `next`).
  */
 const { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { execFileSync } = require("node:child_process");
-const { ROOT, buildCss, buildSwift, buildKotlin, buildXaml } = require("./build-tokens.js");
+const { ROOT, buildCss, buildSwift, buildKotlin, buildXaml, buildReactNative } = require("./build-tokens.js");
+const { PACKAGES } = require("./package-version.js");
 
 const P = (...p) => join(ROOT, "packages", ...p);
 const fresh = (dir) => {
@@ -38,6 +39,15 @@ function tokens() {
   write(join(dist, "native", "LiteTokens.swift"), buildSwift());
   write(join(dist, "native", "LiteTokens.kt"), buildKotlin());
   write(join(dist, "native", "LiteTokens.xaml"), buildXaml());
+}
+
+function reactNative() {
+  const dist = P("tokens-react-native", "dist");
+  fresh(dist);
+  const files = buildReactNative();
+  for (const [name, text] of Object.entries(files)) write(join(dist, name), text);
+  // The same types for `require` (TypeScript reads a .d.cts as CommonJS).
+  write(join(dist, "index.d.cts"), files["index.d.ts"]);
 }
 
 function css() {
@@ -88,13 +98,14 @@ function react() {
   rmSync(stage, { recursive: true, force: true });
 }
 
-module.exports = { plainCss, tokens, css, react };
+module.exports = { plainCss, tokens, reactNative, css, react };
 
 if (require.main === module) {
   tokens();
+  reactNative();
   css();
   react();
   // The license travels with every package (git-ignored copies).
-  for (const name of ["tokens", "css", "react", "cli"]) cpSync(join(ROOT, "LICENSE"), P(name, "LICENSE"));
-  console.log("Built @liteds/tokens, @liteds/css and @liteds/react into packages/*/dist");
+  for (const name of PACKAGES) cpSync(join(ROOT, "LICENSE"), P(name, "LICENSE"));
+  console.log("Built @liteds/tokens, tokens-react-native, css and react into packages/*/dist");
 }

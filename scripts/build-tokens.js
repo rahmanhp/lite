@@ -9,9 +9,10 @@
  *     Tailwind makes utilities only from Lite names (`bg-bg`, `text-fg-muted`, `text-h1`, `p-4`,
  *     `bg-material-bar`, `backdrop-blur-bar`…). `--*: initial` drops every default.
  *   - Light is the default; dark comes from `prefers-color-scheme` or `data-theme="dark"` on <html>.
- * - iOS, iPadOS and macOS: native/apple/LiteTokens.swift (SwiftUI)
- * - Android: native/android/LiteTokens.kt (Jetpack Compose)
- * - Windows: native/windows/LiteTokens.xaml (WinUI resource dictionary)
+ * - iOS, iPadOS and macOS: native/apple/Sources/LiteDS/LiteTokens.swift (SwiftUI)
+ * - Android: native/android/tokens/src/main/kotlin/liteds/tokens/LiteTokens.kt (Jetpack Compose)
+ * - Windows: native/windows/LiteDS.Tokens/LiteTokens.xaml (WinUI resource dictionary)
+ * - React Native: the dist of @liteds/tokens-react-native (written by `npm run packages`, not committed)
  * - src/lib/token-names.ts: token names for `cn` (tailwind-merge)
  *
  * Native outputs take the platform's own column of tokens/platform.json (Figma collection Platform) for type, icon,
@@ -223,6 +224,7 @@ function buildSwift(t = load()) {
 // ─── Android (Jetpack Compose) ────────────────────────────────────────────────
 
 function buildKotlin(t = load()) {
+  // No `/*` in a doc comment: Kotlin comments nest, so it would open another one and the file would not compile.
   /** `#rrggbbaa` → `0xAARRGGBB` */
   const argb = (hex) => `0x${(hex.slice(7, 9) + hex.slice(1, 7)).toUpperCase()}`;
   const prim = flatPrimitives(t.primitives);
@@ -231,31 +233,33 @@ function buildKotlin(t = load()) {
   const L = [];
   L.push(`// ${HEADER}`, "// Lite tokens for Android (Jetpack Compose). Sizes in dp, type in sp, motion in milliseconds.", "");
   L.push("package liteds.tokens", "");
-  L.push("import androidx.compose.ui.graphics.Color", "import androidx.compose.ui.unit.dp", "import androidx.compose.ui.unit.sp", "");
-  L.push("/** Primitive palette. Prefer [LiteColors]. */", "object LitePrimitives {");
-  for (const c of prim) L.push(`    val ${pascal(c.name)} = Color(${argb(resolveHex(c.hex, t.primitives))})`);
+  L.push("import androidx.compose.runtime.Immutable", "import androidx.compose.ui.graphics.Color", "import androidx.compose.ui.unit.Dp");
+  L.push("import androidx.compose.ui.unit.TextUnit", "import androidx.compose.ui.unit.dp", "import androidx.compose.ui.unit.sp", "");
+  L.push("/** Primitive palette. Prefer [LiteColors]. */", "public object LitePrimitives {");
+  for (const c of prim) L.push(`    public val ${pascal(c.name)}: Color = Color(${argb(resolveHex(c.hex, t.primitives))})`);
   L.push("}", "");
-  L.push("/** Semantic colors and materials for one theme: [LiteLightColors] or [LiteDarkColors]. */", "data class LiteColors(");
-  for (const c of colors) L.push(`    val ${camel(c.name)}: Color,`);
+  L.push("/** Semantic colors and materials for one theme: [LiteLightColors] or [LiteDarkColors]. */", "@Immutable", "public data class LiteColors(");
+  for (const c of colors) L.push(`    public val ${camel(c.name)}: Color,`);
   L.push(")", "");
   for (const mode of ["light", "dark"]) {
-    L.push(`val Lite${pascal(mode)}Colors = LiteColors(`);
+    L.push(`public val Lite${pascal(mode)}Colors: LiteColors = LiteColors(`);
     for (const c of colors) L.push(`    ${camel(c.name)} = Color(${argb(resolveHex(c[mode], t.primitives))}),`);
     L.push(")", "");
   }
   const dpObj = (title, doc, entries) => {
-    L.push(`/** ${doc} */`, `object ${title} {`);
-    for (const [name, value] of entries) L.push(`    val ${name} = ${num(value)}.dp`);
+    L.push(`/** ${doc} */`, `public object ${title} {`);
+    for (const [name, value] of entries) L.push(`    public val ${name}: Dp = ${num(value)}.dp`);
     L.push("}", "");
   };
-  dpObj("LiteSpace", "Spacing on the 4dp grid (Figma space/*): `S4` = 16.dp.", Object.entries(t.dimension.space).map(([k, v]) => [`S${k}`, px(v.$value)]));
-  dpObj("LiteRadius", "Corner radius (Figma radius/*).", Object.entries(t.dimension.radius).map(([k, v]) => [pascal(k), px(v.$value)]));
-  dpObj("LiteBorder", "Border widths (Figma border/*).", Object.entries(t.dimension.border).map(([k, v]) => [pascal(k), px(v.$value)]));
-  dpObj("LiteBlur", "Material blur radius (Figma Material/* effect styles). Android materials stay solid; use only where blur is supported.", Object.entries(t.elevation.blur).map(([k, v]) => [pascal(k), px(v.$value)]));
-  L.push("/** Platform values for Android (Figma collection Platform). */", "object LitePlatform {");
+  dpObj("LiteSpace", "Spacing on the 4dp grid (Figma space): `S4` = 16.dp.", Object.entries(t.dimension.space).map(([k, v]) => [`S${k}`, px(v.$value)]));
+  dpObj("LiteRadius", "Corner radius (Figma radius).", Object.entries(t.dimension.radius).map(([k, v]) => [pascal(k), px(v.$value)]));
+  dpObj("LiteBorder", "Border widths (Figma border).", Object.entries(t.dimension.border).map(([k, v]) => [pascal(k), px(v.$value)]));
+  dpObj("LiteBlur", "Material blur radius (Figma Material effect styles). Android materials stay solid; use only where blur is supported.", Object.entries(t.elevation.blur).map(([k, v]) => [pascal(k), px(v.$value)]));
+  L.push("/** Platform values for Android (Figma collection Platform). */", "public object LitePlatform {");
   for (const p of android) {
     const value = p.unit === "ms" ? `${num(p.value)}` : p.group === "type" ? `${num(p.value)}.sp` : `${num(p.value)}.dp`;
-    L.push(`    val ${pascal(p.group, p.name)} = ${value}${p.unit === "ms" ? " // ms" : ""}`);
+    const type = p.unit === "ms" ? "Int" : p.group === "type" ? "TextUnit" : "Dp";
+    L.push(`    public val ${pascal(p.group, p.name)}: ${type} = ${value}${p.unit === "ms" ? " // ms" : ""}`);
   }
   L.push("}", "");
   return L.join("\n");
@@ -300,6 +304,91 @@ function buildXaml(t = load()) {
   return L.join("\n");
 }
 
+// ─── React Native ─────────────────────────────────────────────────────────────
+
+/** The values of @liteds/tokens-react-native: sizes as numbers (dp / pt), colors as `#rrggbb(aa)`, motion in ms. */
+function reactNativeValues(t = load()) {
+  const hex = (value) => resolveHex(value, t.primitives).replace(/ff$/, "");
+  const entries = (list) => Object.fromEntries(list);
+  const sizes = (group) => entries(Object.entries(group).map(([k, v]) => [camel(k), px(v.$value)]));
+  const colors = semanticModes(t.semantic);
+  const { duration, easing } = t.motion;
+  const platform = {};
+  for (const column of ["ios", "android", "macos", "windows", "web"])
+    platform[column] = entries(platformValues(t.platform, column).map((p) => [camel(p.group, p.name), p.value]));
+  return {
+    primitives: entries(flatPrimitives(t.primitives).map((c) => [camel(c.name), hex(c.hex)])),
+    lightColors: entries(colors.map((c) => [camel(c.name), hex(c.light)])),
+    darkColors: entries(colors.map((c) => [camel(c.name), hex(c.dark)])),
+    space: sizes(t.dimension.space),
+    radius: sizes(t.dimension.radius),
+    border: sizes(t.dimension.border),
+    blur: sizes(t.elevation.blur),
+    text: entries(
+      Object.entries(t.typography.text).map(([name, { $value: v }]) => [
+        camel(name),
+        {
+          fontSize: px(v.fontSize),
+          lineHeight: px(v.lineHeight),
+          fontWeight: String(v.fontWeight),
+          // em → dp; rounded, so no 0.30000000000000004
+          ...(v.letterSpacing && { letterSpacing: Math.round(px(v.letterSpacing) * px(v.fontSize) * 100) / 100 }),
+        },
+      ]),
+    ),
+    shadow: entries(Object.entries(t.elevation.shadow).map(([k, v]) => [k, shadow(v.$value)])),
+    duration: entries(Object.entries(duration).map(([k, v]) => [camel(k), px(v.$value)])),
+    easing: entries(Object.entries(easing).map(([k, v]) => [camel(k), v.$value])),
+    platforms: platform,
+  };
+}
+
+/** dist/ of @liteds/tokens-react-native: ES module, CommonJS and types. */
+function buildReactNative(t = load()) {
+  const values = Object.entries(reactNativeValues(t));
+  const body = (exported) =>
+    values.map(([name, value]) => `${exported}const ${name} = ${JSON.stringify(value, null, 2)};\n`).join("\n");
+  const helpers = (exported) =>
+    [
+      "/** The platform values of the device the app runs on. */",
+      `${exported}const platform = Platform.select({ ...platforms, default: platforms.web });`,
+      "",
+      "/** The Lite colors, Light or Dark with the system. */",
+      `${exported}function useLiteColors() {`,
+      '  return useColorScheme() === "dark" ? darkColors : lightColors;',
+      "}",
+      "",
+    ].join("\n");
+  /** A plain value → its TypeScript type. */
+  const type = (value) => {
+    if (Array.isArray(value)) return `readonly [${value.map(type).join(", ")}]`;
+    if (typeof value === "object")
+      return `{ ${Object.entries(value).map(([k, v]) => `readonly ${JSON.stringify(k)}: ${k === "fontWeight" ? JSON.stringify(v) : type(v)}`).join("; ")} }`;
+    return typeof value;
+  };
+  const types = values.map(([name, value]) => {
+    if (name === "lightColors") return `export type LiteColors = ${type(value)};\nexport declare const lightColors: LiteColors;`;
+    if (name === "darkColors") return "export declare const darkColors: LiteColors;";
+    if (name === "platforms")
+      return `export type LitePlatform = ${type(value.ios)};\nexport declare const platforms: { ${Object.keys(value).map((k) => `readonly ${k}: LitePlatform`).join("; ")} };`;
+    return `export declare const ${name}: ${type(value)};`;
+  });
+  const names = [...values.map(([name]) => name), "platform", "useLiteColors"];
+  return {
+    "index.js": `// ${HEADER}\nimport { Platform, useColorScheme } from "react-native";\n\n${body("export ")}\n${helpers("export ")}`,
+    "index.cjs": `// ${HEADER}\n"use strict";\nconst { Platform, useColorScheme } = require("react-native");\n\n${body("")}\n${helpers("")}\nmodule.exports = { ${names.join(", ")} };\n`,
+    "index.d.ts": [
+      `// ${HEADER}`,
+      ...types,
+      "/** The platform values of the device the app runs on. */",
+      "export declare const platform: LitePlatform;",
+      "/** The Lite colors, Light or Dark with the system. */",
+      "export declare function useLiteColors(): LiteColors;",
+      "",
+    ].join("\n"),
+  };
+}
+
 // ─── Token names (for tailwind-merge in `cn`) ────────────────────────────────
 
 function buildNames(t = load()) {
@@ -322,9 +411,9 @@ function buildNames(t = load()) {
 
 const OUTPUTS = [
   { path: "src/styles/tokens.css", build: buildCss },
-  { path: "native/apple/LiteTokens.swift", build: buildSwift },
-  { path: "native/android/LiteTokens.kt", build: buildKotlin },
-  { path: "native/windows/LiteTokens.xaml", build: buildXaml },
+  { path: "native/apple/Sources/LiteDS/LiteTokens.swift", build: buildSwift },
+  { path: "native/android/tokens/src/main/kotlin/liteds/tokens/LiteTokens.kt", build: buildKotlin },
+  { path: "native/windows/LiteDS.Tokens/LiteTokens.xaml", build: buildXaml },
   { path: "src/lib/token-names.ts", build: buildNames },
 ];
 
@@ -332,7 +421,7 @@ const OUTPUTS = [
 const OUT = join(ROOT, OUTPUTS[0].path);
 const build = () => buildCss();
 
-module.exports = { ROOT, OUT, OUTPUTS, build, buildCss, buildSwift, buildKotlin, buildXaml, buildNames };
+module.exports = { ROOT, OUT, OUTPUTS, build, buildCss, buildSwift, buildKotlin, buildXaml, buildNames, buildReactNative };
 
 if (require.main === module) {
   const tokens = load();

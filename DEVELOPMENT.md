@@ -90,7 +90,7 @@ There is no `pre-commit` hook; lint and unit tests run before every push and aga
 
 ## Packages (`@liteds/*`)
 
-`npm run packages` builds `@liteds/tokens`, `@liteds/css` and `@liteds/react` into `packages/*/dist` (git-ignored);
+`npm run packages` builds `@liteds/tokens`, `@liteds/tokens-react-native`, `@liteds/css` and `@liteds/react` into `packages/*/dist` (git-ignored);
 `@liteds/cli` is `packages/cli/index.mjs` as is. Every package has the website's version: `release` moves
 `packages/*/package.json` with the site (`.versionrc.js`, `scripts/package-version.js`; dist-tag `latest`; the workflow publishes only versions not on npm yet). Publish only after Rahman's go, from the cloud session, by dispatching the
 "Publish npm packages" workflow (`.github/workflows/publish-npm.yml`, dry run first):
@@ -107,6 +107,26 @@ brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages
 public, so npm adds a provenance statement and checks that `repository.url` in every `packages/*/package.json` is this
 repo. The workflow stamps the license and those links after the build (`scripts/stamp-packages.js`), so an older
 `source` gets them too.
+
+## Native packages (Swift, Android, Windows)
+
+| Platform | Package | Source | Published to |
+| --- | --- | --- | --- |
+| iOS, iPadOS, macOS | `LiteDS` | `Package.swift` (must stay at the root), `native/apple/` | nowhere: apps read the `vX.Y.Z` tag of this repo |
+| Android | `io.github.rahmanhp:liteds-tokens` | `native/android/tokens` | Maven Central |
+| Windows | `LiteDS.Tokens` | `native/windows/LiteDS.Tokens` | NuGet |
+
+The token files in them are written by `npm run tokens`; the rest is by hand. Gradle and MSBuild read the version from
+the root `package.json`, so `release` needs nothing extra. `.github/workflows/native.yml` compiles and tests all three on
+macOS, Ubuntu and Windows when their files change; on Windows it installs the packed `.nupkg` in `native/windows/TestApp`
+and reads the tokens in the running app. Only Android compiles in the cloud sandbox (`cd native/android && ./gradlew
+testDebugUnitTest lintRelease`, with the Android SDK in `ANDROID_HOME`).
+
+Publish only after Rahman's go, after the deploy, with "Publish native packages" (`publish-native.yml`, dry run first):
+`gh api -X POST repos/rahmanhp/lite/actions/workflows/publish-native.yml/dispatches -f ref=main -f 'inputs[dry_run]=false'`.
+It uses the `release` environment: `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD`, `GPG_PRIVATE_KEY` and
+`GPG_PASSPHRASE` for Maven Central; NuGet uses Trusted Publishing, with no secret. A version on Maven Central can't be
+changed or removed. Lite Icons and Lite Logos use the same setup.
 
 ## Figma plugins
 

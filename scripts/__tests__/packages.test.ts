@@ -15,7 +15,7 @@ const pkg = (name: string) => JSON.parse(readFileSync(join(ROOT, "packages", nam
 describe("@liteds/* packages", () => {
   it("share the website version and depend on each other at it", () => {
     const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
-    for (const n of ["tokens", "css", "react", "cli"]) expect(pkg(n).version).toBe(v);
+    for (const n of ["tokens", "tokens-react-native", "css", "react", "cli"]) expect(pkg(n).version).toBe(v);
     expect(pkg("css").dependencies["@liteds/tokens"]).toBe(v);
     expect(pkg("react").dependencies["@liteds/css"]).toBe(v);
   });

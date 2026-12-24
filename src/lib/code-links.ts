@@ -2,7 +2,7 @@ import { docHref } from "@/lib/docs-nav";
 import { SITE } from "@/lib/site";
 
 /** Lite's own packages: the table under "Packages" in Develop lists them all. */
-const LITE_PACKAGES = ["@liteds/cli", "@liteds/tokens", "@liteds/css", "@liteds/react"];
+const LITE_PACKAGES = ["@liteds/cli", "@liteds/tokens", "@liteds/tokens-react-native", "@liteds/css", "@liteds/react"];
 
 /** The Lite Icons and Lite Logos packages, each documented on its own page of that site (`/docs/<page>`). */
 const SIBLING_PAGES: Record<string, string> = {

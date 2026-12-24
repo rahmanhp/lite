@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>LiteDS.Tokens</RootNamespace>
+    <UseWinUI>true</UseWinUI>
+    <!-- Puts the XAML resources (.pri) in the build output and the package. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <PackageId>LiteDS.Tokens</PackageId>
+    <Title>Lite Design System tokens</Title>
+    <Description>Lite Design System tokens for WinUI 3: colors and brushes in Light and Dark, space, radius, type and motion as XAML resources.</Description>
+    <Authors>Rahman Haryanto</Authors>
+    <Copyright>Copyright (c) 2026 Rahman HP</Copyright>
+    <PackageTags>lite;design-system;design-tokens;winui;windows;xaml</PackageTags>
+    <PackageProjectUrl>https://litedesignsystem.vercel.app</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/rahmanhp/lite</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="$(WindowsAppSdkVersion)" />
+    <None Include="$(LiteRoot)LICENSE" Pack="true" PackagePath="" Visible="false" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

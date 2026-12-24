@@ -99,7 +99,7 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
   is planned for now; if one comes, it gets a file of the same shape (see docs/SEO.md).
 - Tokens: `tokens/*.json` (W3C format, the code form of the foundations in the Lite Figma file, the only source)
   → `npm run tokens` (`scripts/build-tokens.js`) → `src/styles/tokens.css` for the web, plus
-  `native/apple/LiteTokens.swift`, `native/android/LiteTokens.kt` and `native/windows/LiteTokens.xaml` (all
+  `native/apple/Sources/LiteDS/LiteTokens.swift`, `native/android/tokens/…/LiteTokens.kt` and `native/windows/LiteDS.Tokens/LiteTokens.xaml` (all
   generated, never edited by hand; a unit test fails when one is stale). Native outputs read their own column of
   `tokens/platform.json` (Figma collection Platform). Primitives become `--liteds-*` variables only; `@theme { --*: initial; }` removes every Tailwind
   default, so only Lite names exist as utilities (`bg-bg`, `text-fg-muted`, `text-h1`, `p-4` on the 4px
