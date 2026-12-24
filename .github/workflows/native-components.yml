@@ -1,0 +1,101 @@
+name: Native components
+
+# Compiles and tests the component packages: native/apple (LiteDSComponents), native/android/components and
+# native/windows/LiteDS.Components. Each job saves pictures of every component in Light and Dark. Publishes nothing.
+on:
+  push:
+    branches: [dev, staging]
+    paths:
+      - "native/apple/Package.swift"
+      - "native/apple/Sources/**"
+      - "native/apple/Tests/LiteDSComponentsTests/**"
+      - "native/android/components/**"
+      - "native/android/gradle/libs.versions.toml"
+      - "native/windows/LiteDS.*/**"
+      - "native/windows/ComponentsTestApp/**"
+      - ".github/workflows/native-components.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-components-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apple:
+    name: Swift (macOS and iOS)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: native/apple
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test
+      - name: Test on an iOS simulator
+        if: ${{ !cancelled() }}
+        run: |
+          device=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = [d["udid"] for runtime, list in sorted(devices.items()) if "SimRuntime.iOS" in runtime for d in list if d["name"].startswith("iPhone")]
+          print(ios[-1])')
+          xcodebuild test -quiet -scheme LiteDSComponents -destination "id=$device"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: gallery-apple
+          path: native/apple/.build/gallery/*.png
+          include-hidden-files: true
+          retention-days: 7
+
+  android:
+    name: Android (Jetpack Compose)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: native/android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: ./gradlew :components:testDebugUnitTest :components:lintRelease :components:publishToMavenLocal
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: gallery-android
+          path: native/android/components/build/gallery/*.png
+          retention-days: 7
+
+  windows:
+    name: Windows (WinUI 3)
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: native/windows
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet pack LiteDS.Tokens -c Release -o artifacts
+      - run: dotnet pack LiteDS.Components -c Release -o artifacts
+      - name: Build an app with the package
+        run: dotnet build ComponentsTestApp -c Release -p:Platform=x64 -o ComponentsTestApp/out
+      - name: Check the controls in the running app
+        run: |
+          $app = Start-Process ComponentsTestApp/out/ComponentsTestApp.exe -PassThru
+          if (-not $app.WaitForExit(120000)) { $app.Kill(); throw "The app did not finish in 120 seconds" }
+          if (Test-Path ComponentsTestApp/out/result.txt) { Get-Content ComponentsTestApp/out/result.txt }
+          if ($app.ExitCode -ne 0) { throw "Exit code $($app.ExitCode)" }
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: gallery-windows
+          path: native/windows/ComponentsTestApp/out/gallery/*.png
+          retention-days: 7
