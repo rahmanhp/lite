@@ -230,4 +230,15 @@ public object LitePlatform {
     public val MotionFast: Int = 100 // ms
     public val MotionNormal: Int = 200 // ms
     public val MotionSlow: Int = 300 // ms
+    public val MotionSlower: Int = 400 // ms
+    public val MotionSlowest: Int = 600 // ms
+    public val MotionLoop: Int = 1500 // ms
+}
+
+/** Springs for things that move or grow (Figma spring): `spring(LiteSpring.SnappyDampingRatio, LiteSpring.SnappyStiffness)`. */
+public object LiteSpring {
+    public val SnappyDampingRatio: Float = 1f
+    public val SnappyStiffness: Float = 438.6f
+    public val GentleDampingRatio: Float = 0.85f
+    public val GentleStiffness: Float = 157.9f
 }

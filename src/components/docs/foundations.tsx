@@ -224,7 +224,7 @@ export function MaterialStage({
 /* ---------- Motion ---------- */
 
 /** Bar length as a share of 300ms. */
-const DURATION = { 100: "w-1/3", 150: "w-1/2", 250: "w-5/6" } as const;
+const DURATION = { 100: "w-1/6", 150: "w-1/4", 250: "w-5/12", 400: "w-2/3", 600: "w-full" } as const;
 
 /** Figma `Durations`: one row per duration token. */
 export function Durations({ children }: { children: ReactNode }) {

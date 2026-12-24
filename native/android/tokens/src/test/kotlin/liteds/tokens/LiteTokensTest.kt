@@ -21,4 +21,12 @@ class LiteTokensTest {
         assertEquals(48.dp, LitePlatform.SizeTarget)
         assertEquals(16.sp, LitePlatform.TypeBody)
     }
+
+    @Test
+    fun springsHaveDampingAndStiffness() {
+        assertEquals(1f, LiteSpring.SnappyDampingRatio, 0f)
+        assertEquals(438.6f, LiteSpring.SnappyStiffness, 0f)
+        assertEquals(0.85f, LiteSpring.GentleDampingRatio, 0f)
+        assertEquals(1500, LitePlatform.MotionLoop)
+    }
 }

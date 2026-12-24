@@ -216,6 +216,45 @@
           "windows": "333ms"
         }
       }
+    },
+    "slower": {
+      "$type": "duration",
+      "$value": "400ms",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "400ms",
+          "ios": "500ms",
+          "macos": "500ms",
+          "android": "400ms",
+          "windows": "500ms"
+        }
+      }
+    },
+    "slowest": {
+      "$type": "duration",
+      "$value": "600ms",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "600ms",
+          "ios": "700ms",
+          "macos": "700ms",
+          "android": "600ms",
+          "windows": "667ms"
+        }
+      }
+    },
+    "loop": {
+      "$type": "duration",
+      "$value": "1500ms",
+      "$extensions": {
+        "liteds.platforms": {
+          "web": "1500ms",
+          "ios": "1500ms",
+          "macos": "1500ms",
+          "android": "1500ms",
+          "windows": "1500ms"
+        }
+      }
     }
   }
 }

@@ -1,3 +1,4 @@
+using System;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -20,6 +21,7 @@ public sealed partial class MainWindow : Window
         if (Root.Spacing != 16) return $"LiteSpace4 is {Root.Spacing}";
         if (Light.Height != 40) return $"LitePlatformSizeTarget is {Light.Height}";
         if (Light.CornerRadius.TopLeft != 8) return $"LitePlatformRadiusCard is {Light.CornerRadius.TopLeft}";
+        if (Math.Abs(Dark.Opacity - 0.85) > 0.001) return $"LiteSpringGentleDampingRatio is {Dark.Opacity}";
         return null;
     }
 

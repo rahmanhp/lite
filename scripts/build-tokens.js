@@ -39,6 +39,7 @@ function load() {
 }
 
 const px = (value) => parseFloat(value);
+const round = (n, digits) => Number(n.toFixed(digits));
 const rem = (value) => `${px(value) / 16}rem`;
 /** `line-strong` → `lineStrong`, `600` with a prefix → `blue600` */
 const camel = (...parts) =>
@@ -83,6 +84,34 @@ function resolveHex(value, primitives) {
   return hex.length === 7 ? `${hex}ff` : hex;
 }
 
+/**
+ * Springs (tokens/motion.json) in the terms each platform uses: [{ name, duration, dampingRatio, stiffness, damping }].
+ * `duration` is the perceptual duration in ms (SwiftUI response, WinUI period), stiffness and damping are for mass 1.
+ */
+function springs(motion) {
+  return Object.entries(motion.spring).map(([name, { $value: v }]) => {
+    const duration = px(v.duration);
+    const dampingRatio = round(1 - v.bounce, 2);
+    const omega = (2 * Math.PI * 1000) / duration;
+    return { name, duration, dampingRatio, stiffness: round(omega ** 2, 1), damping: round(2 * dampingRatio * omega, 1) };
+  });
+}
+
+/** A spring as a CSS `linear()` curve and the time it takes to settle (0.1%), in ms. */
+function cssSpring({ duration, dampingRatio: z }) {
+  const omega = (2 * Math.PI) / duration;
+  const damped = omega * Math.sqrt(1 - z * z);
+  const left = (ms) =>
+    z < 1
+      ? Math.exp(-z * omega * ms) * (Math.cos(damped * ms) + ((z * omega) / damped) * Math.sin(damped * ms))
+      : (1 + omega * ms) * Math.exp(-omega * ms);
+  let settle = duration * 3;
+  while (Math.abs(left(settle - 10)) < 0.001) settle -= 10;
+  const steps = 24;
+  const points = Array.from({ length: steps + 1 }, (_, i) => (i === steps ? 1 : round(1 - left((settle * i) / steps), 3)));
+  return { settle, curve: `linear(${points.join(", ")})` };
+}
+
 // ─── Web (CSS) ────────────────────────────────────────────────────────────────
 
 const fontStack = (list) => list.map((f) => (/\s/.test(f) && !f.startsWith("ui-") ? `"${f}"` : f)).join(", ");
@@ -119,6 +148,10 @@ function buildCss(t = load()) {
   theme.push("", "  /* Motion */");
   for (const [name, tk] of Object.entries(motion.duration)) theme.push(`  --duration-${name}: ${tk.$value};`);
   for (const [name, tk] of Object.entries(motion.easing)) theme.push(`  --ease-${name}: cubic-bezier(${tk.$value.join(", ")});`);
+  for (const spring of springs(motion)) {
+    const { settle, curve } = cssSpring(spring);
+    theme.push(`  --duration-spring-${spring.name}: ${settle}ms;`, `  --ease-spring-${spring.name}: ${curve};`);
+  }
   theme.push(`  --default-transition-duration: ${motion.duration.normal.$value};`, "  --default-transition-timing-function: var(--ease-out);");
 
   return [
@@ -199,6 +232,10 @@ function buildSwift(t = load()) {
     const doc = p.unit === "ms" ? " // seconds" : "";
     L.push("    #if os(macOS)", `    public static let ${camel(p.group, p.name)}: ${type} = ${conv(m.value)}${doc}`, "    #else", `    public static let ${camel(p.group, p.name)}: ${type} = ${conv(p.value)}${doc}`, "    #endif");
   });
+  L.push("  }", "");
+  L.push("  /// Springs for things that move or grow (Figma spring). Use a fade when Reduce Motion is on.", "  public enum Spring {");
+  for (const s of springs(t.motion))
+    L.push(`    public static let ${camel(s.name)} = Animation.spring(response: ${num(s.duration / 1000)}, dampingFraction: ${num(s.dampingRatio)})`);
   L.push("  }", "}", "");
   L.push("extension Color {");
   L.push("  /// A color from `0xRRGGBBAA`.");
@@ -263,6 +300,11 @@ function buildKotlin(t = load()) {
     L.push(`    public val ${pascal(p.group, p.name)}: ${type} = ${value}${p.unit === "ms" ? " // ms" : ""}`);
   }
   L.push("}", "");
+  L.push("/** Springs for things that move or grow (Figma spring): `spring(LiteSpring.SnappyDampingRatio, LiteSpring.SnappyStiffness)`. */");
+  L.push("public object LiteSpring {");
+  for (const s of springs(t.motion))
+    L.push(`    public val ${pascal(s.name)}DampingRatio: Float = ${num(s.dampingRatio)}f`, `    public val ${pascal(s.name)}Stiffness: Float = ${num(s.stiffness)}f`);
+  L.push("}", "");
   return L.join("\n");
 }
 
@@ -300,6 +342,11 @@ function buildXaml(t = load()) {
     const key = `LitePlatform${pascal(p.group, p.name)}`;
     if (p.group === "radius") L.push(`  <CornerRadius x:Key="${key}">${num(p.value)}</CornerRadius>`);
     else L.push(`  <x:Double x:Key="${key}${p.unit === "ms" ? "Ms" : ""}">${num(p.value)}</x:Double>`);
+  }
+  L.push("", "  <!-- Springs for things that move or grow (Figma spring): DampingRatio and Period of a SpringVector3NaturalMotionAnimation. -->");
+  for (const s of springs(t.motion)) {
+    L.push(`  <x:Double x:Key="LiteSpring${pascal(s.name)}DampingRatio">${num(s.dampingRatio)}</x:Double>`);
+    L.push(`  <x:Double x:Key="LiteSpring${pascal(s.name)}PeriodMs">${num(s.duration)}</x:Double>`);
   }
   L.push("</ResourceDictionary>", "");
   return L.join("\n");
@@ -340,6 +387,7 @@ function reactNativeValues(t = load()) {
     shadow: entries(Object.entries(t.elevation.shadow).map(([k, v]) => [k, shadow(v.$value)])),
     duration: entries(Object.entries(duration).map(([k, v]) => [camel(k), px(v.$value)])),
     easing: entries(Object.entries(easing).map(([k, v]) => [camel(k), v.$value])),
+    spring: entries(springs(t.motion).map(({ name, stiffness, damping }) => [camel(name), { stiffness, damping, mass: 1 }])),
     platforms: platform,
   };
 }

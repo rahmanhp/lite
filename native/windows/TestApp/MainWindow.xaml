@@ -7,7 +7,7 @@
       <Border x:Name="Light" Height="{StaticResource LitePlatformSizeTarget}" Background="{ThemeResource LiteBgBrush}" CornerRadius="{StaticResource LitePlatformRadiusCard}" />
     </Grid>
     <Grid RequestedTheme="Dark">
-      <Border x:Name="Dark" Height="{StaticResource LitePlatformSizeTarget}" Background="{ThemeResource LiteBgBrush}" />
+      <Border x:Name="Dark" Height="{StaticResource LitePlatformSizeTarget}" Background="{ThemeResource LiteBgBrush}" Opacity="{StaticResource LiteSpringGentleDampingRatio}" />
     </Grid>
   </StackPanel>
 </Window>

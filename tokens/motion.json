@@ -1,5 +1,5 @@
 {
-  "$description": "Motion. Reduced motion = opacity only or instant.",
+  "$description": "Motion. Reduced motion = opacity only or instant. Springs: duration = perceptual duration (Swift response), bounce 0 = no overshoot.",
   "duration": {
     "fast": {
       "$type": "duration",
@@ -12,6 +12,18 @@
     "slow": {
       "$type": "duration",
       "$value": "250ms"
+    },
+    "slower": {
+      "$type": "duration",
+      "$value": "400ms"
+    },
+    "slowest": {
+      "$type": "duration",
+      "$value": "600ms"
+    },
+    "loop": {
+      "$type": "duration",
+      "$value": "1500ms"
     }
   },
   "easing": {
@@ -32,6 +44,22 @@
         0.55,
         1
       ]
+    }
+  },
+  "spring": {
+    "snappy": {
+      "$type": "spring",
+      "$value": {
+        "duration": "300ms",
+        "bounce": 0
+      }
+    },
+    "gentle": {
+      "$type": "spring",
+      "$value": {
+        "duration": "500ms",
+        "bounce": 0.15
+      }
     }
   }
 }

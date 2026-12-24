@@ -232,6 +232,27 @@ public enum LiteTokens {
     #else
     public static let motionSlow: Double = 0.35 // seconds
     #endif
+    #if os(macOS)
+    public static let motionSlower: Double = 0.5 // seconds
+    #else
+    public static let motionSlower: Double = 0.5 // seconds
+    #endif
+    #if os(macOS)
+    public static let motionSlowest: Double = 0.7 // seconds
+    #else
+    public static let motionSlowest: Double = 0.7 // seconds
+    #endif
+    #if os(macOS)
+    public static let motionLoop: Double = 1.5 // seconds
+    #else
+    public static let motionLoop: Double = 1.5 // seconds
+    #endif
+  }
+
+  /// Springs for things that move or grow (Figma spring). Use a fade when Reduce Motion is on.
+  public enum Spring {
+    public static let snappy = Animation.spring(response: 0.3, dampingFraction: 1)
+    public static let gentle = Animation.spring(response: 0.5, dampingFraction: 0.85)
   }
 }
 

@@ -31,6 +31,12 @@ final class LiteTokensTests: XCTestCase {
     #endif
   }
 
+  func testSprings() {
+    XCTAssertEqual(LiteTokens.Spring.snappy, Animation.spring(response: 0.3, dampingFraction: 1))
+    XCTAssertEqual(LiteTokens.Spring.gentle, Animation.spring(response: 0.5, dampingFraction: 0.85))
+    XCTAssertEqual(LiteTokens.Platform.motionLoop, 1.5)
+  }
+
   /// `RRGGBBAA` of a color as the system shows it in Light or Dark.
   private func hex(_ color: Color, dark: Bool) -> String {
     var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0

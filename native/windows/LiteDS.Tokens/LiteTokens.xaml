@@ -237,4 +237,13 @@
   <x:Double x:Key="LitePlatformMotionFastMs">167</x:Double>
   <x:Double x:Key="LitePlatformMotionNormalMs">250</x:Double>
   <x:Double x:Key="LitePlatformMotionSlowMs">333</x:Double>
+  <x:Double x:Key="LitePlatformMotionSlowerMs">500</x:Double>
+  <x:Double x:Key="LitePlatformMotionSlowestMs">667</x:Double>
+  <x:Double x:Key="LitePlatformMotionLoopMs">1500</x:Double>
+
+  <!-- Springs for things that move or grow (Figma spring): DampingRatio and Period of a SpringVector3NaturalMotionAnimation. -->
+  <x:Double x:Key="LiteSpringSnappyDampingRatio">1</x:Double>
+  <x:Double x:Key="LiteSpringSnappyPeriodMs">300</x:Double>
+  <x:Double x:Key="LiteSpringGentleDampingRatio">0.85</x:Double>
+  <x:Double x:Key="LiteSpringGentlePeriodMs">500</x:Double>
 </ResourceDictionary>

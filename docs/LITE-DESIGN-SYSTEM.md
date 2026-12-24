@@ -150,7 +150,8 @@ Lite tokens.
 **Spacing** 4px base: 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96. **Radius** `sm` 4, `md` 8 (controls), `lg` 12
 (cards), `xl` 16 (dialogs), `full`. **Border** 1px; focus ring 2px `ring` + 2px offset. **Elevation** `sm` (card),
 `md` (popover), `lg` (dialog); dark mode leans on borders and `surface`. **Motion** `fast` 100ms, `normal` 150ms,
-`slow` 250ms; easing `out` (0.22, 1, 0.36, 1) and `in-out`; reduced motion = opacity only or instant.
+`slow` 250ms, `slower` 400ms, `slowest` 600ms, `loop` 1500ms; easing `out` (0.22, 1, 0.36, 1) and `in-out`; springs
+`snappy` (300ms, bounce 0) and `gentle` (500ms, bounce 0.15); reduced motion = opacity only or instant.
 **Breakpoints** `sm` 640, `md` 768, `lg` 1024, `xl` 1280. **Z-index** `dropdown`, `sticky`, `overlay`, `modal`,
 `toast`.
 
