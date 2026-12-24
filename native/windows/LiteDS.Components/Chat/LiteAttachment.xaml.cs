@@ -31,7 +31,7 @@ public sealed partial class LiteAttachment : UserControl
     public static readonly DependencyProperty FileTypeProperty = Property<LiteAttachment, string>(nameof(FileType), "", c => c.Update());
 
     /// <summary>Identifies <see cref="FileSize"/>.</summary>
-    public static readonly DependencyProperty FileSizeProperty = Property<LiteAttachment, long>(nameof(FileSize), 0, c => c.Update());
+    public static readonly DependencyProperty FileSizeProperty = Property<LiteAttachment, double>(nameof(FileSize), 0, c => c.Update());
 
     /// <summary>Identifies <see cref="Status"/>.</summary>
     public static readonly DependencyProperty StatusProperty =
@@ -78,7 +78,7 @@ public sealed partial class LiteAttachment : UserControl
     public string FileType { get => (string)GetValue(FileTypeProperty); set => SetValue(FileTypeProperty, value); }
 
     /// <summary>The size in bytes. 0 when you don't know.</summary>
-    public long FileSize { get => (long)GetValue(FileSizeProperty); set => SetValue(FileSizeProperty, value); }
+    public double FileSize { get => (double)GetValue(FileSizeProperty); set => SetValue(FileSizeProperty, value); }
 
     /// <summary>How far the upload is.</summary>
     public LiteAttachmentStatus Status { get => (LiteAttachmentStatus)GetValue(StatusProperty); set => SetValue(StatusProperty, value); }
@@ -111,7 +111,7 @@ public sealed partial class LiteAttachment : UserControl
     {
         bool failed = Status == LiteAttachmentStatus.Error, uploading = Status == LiteAttachmentStatus.Uploading;
         string type = FileType.Length > 0 ? FileType : Path.GetExtension(FileName).TrimStart('.').ToUpperInvariant();
-        string size = FileSize > 0 ? ChatParts.FileSize(FileSize) : "";
+        string size = FileSize > 0 ? ChatParts.FileSize((long)FileSize) : "";
         Title.Text = FileName;
         Info.Style = this.Find(failed ? "ChatCaptionDanger" : "ChatCaption");
         Info.Show(Status switch

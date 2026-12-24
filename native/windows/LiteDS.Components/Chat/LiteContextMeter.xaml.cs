@@ -20,10 +20,10 @@ public enum LiteContextMeterVariant
 public sealed partial class LiteContextMeter : UserControl
 {
     /// <summary>Identifies <see cref="Used"/>.</summary>
-    public static readonly DependencyProperty UsedProperty = Property<LiteContextMeter, long>(nameof(Used), 0, c => c.Update());
+    public static readonly DependencyProperty UsedProperty = Property<LiteContextMeter, int>(nameof(Used), 0, c => c.Update());
 
     /// <summary>Identifies <see cref="Total"/>.</summary>
-    public static readonly DependencyProperty TotalProperty = Property<LiteContextMeter, long>(nameof(Total), 0, c => c.Update());
+    public static readonly DependencyProperty TotalProperty = Property<LiteContextMeter, int>(nameof(Total), 0, c => c.Update());
 
     /// <summary>Identifies <see cref="Variant"/>.</summary>
     public static readonly DependencyProperty VariantProperty =
@@ -39,10 +39,10 @@ public sealed partial class LiteContextMeter : UserControl
     }
 
     /// <summary>The tokens in use.</summary>
-    public long Used { get => (long)GetValue(UsedProperty); set => SetValue(UsedProperty, value); }
+    public int Used { get => (int)GetValue(UsedProperty); set => SetValue(UsedProperty, value); }
 
     /// <summary>The tokens the model can take.</summary>
-    public long Total { get => (long)GetValue(TotalProperty); set => SetValue(TotalProperty, value); }
+    public int Total { get => (int)GetValue(TotalProperty); set => SetValue(TotalProperty, value); }
 
     /// <summary>A ring or a bar.</summary>
     public LiteContextMeterVariant Variant
