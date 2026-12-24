@@ -1,79 +1,8 @@
 import LiteDS
+import LiteDSComponents
 import SwiftUI
-import XCTest
 
-@testable import LiteDSComponents
-
-/// Draws the components in Light and Dark to native/apple/.build/gallery, to look at. Fails when one can't be drawn.
-@MainActor
-final class GalleryTests: XCTestCase {
-  func testControls() throws { try draw("controls", ControlsGallery()) }
-  func testInput() throws { try draw("input", InputGallery()) }
-  func testList() throws { try draw("list", ListGallery()) }
-  func testPages() throws { try draw("navigation", NavigationGallery()) }
-
-  private func draw(_ name: String, _ view: some View) throws {
-    LiteAppearance.apply()
-    for scheme in [ColorScheme.light, .dark] {
-      let page = view
-        .frame(width: size.width, height: size.height, alignment: .topLeading)
-        .background(LiteTokens.Color.bg)
-        .liteTheme()
-        .environment(\.colorScheme, scheme)
-        #if os(macOS)
-        .environment(\.controlActiveState, .key)
-        #endif
-      let png = try XCTUnwrap(render(page, dark: scheme == .dark))
-      let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        .deletingLastPathComponent().appendingPathComponent(".build/gallery")
-      try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-      try png.write(to: folder.appendingPathComponent("\(platform)-\(name)-\(scheme == .dark ? "dark" : "light").png"))
-    }
-  }
-
-  #if os(macOS)
-  private let platform = "macos"
-  private let size = CGSize(width: 520, height: 760)
-
-  private func render(_ view: some View, dark: Bool) -> Data? {
-    let window = ActiveWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.titled], backing: .buffered, defer: false)
-    window.isReleasedWhenClosed = false
-    window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
-    let host = NSHostingView(rootView: view)
-    window.contentView = host
-    window.makeKeyAndOrderFront(nil)
-    defer { window.close() }
-    RunLoop.main.run(until: Date().addingTimeInterval(1))
-    guard let bitmap = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return nil }
-    host.cacheDisplay(in: host.bounds, to: bitmap)
-    return bitmap.representation(using: .png, properties: [:])
-  }
-  #else
-  private let platform = "ios"
-  private let size = CGSize(width: 393, height: 852)
-
-  private func render(_ view: some View, dark: Bool) -> Data? {
-    let window = UIWindow(frame: CGRect(origin: .zero, size: size))
-    window.overrideUserInterfaceStyle = dark ? .dark : .light
-    window.rootViewController = UIHostingController(rootView: view)
-    window.isHidden = false
-    defer { window.isHidden = true }
-    window.layoutIfNeeded()
-    RunLoop.main.run(until: Date().addingTimeInterval(1))
-    return UIGraphicsImageRenderer(bounds: window.bounds).pngData { context in window.layer.render(in: context.cgContext) }
-  }
-  #endif
-}
-
-#if os(macOS)
-/// A test has no active app, and controls lose their color in an inactive window.
-private final class ActiveWindow: NSWindow {
-  override var isKeyWindow: Bool { true }
-  override var isMainWindow: Bool { true }
-}
-#endif
-
-private struct ControlsGallery: View {
+struct ControlsGallery: View {
   var body: some View {
     VStack(alignment: .leading, spacing: LiteTokens.Space.s4) {
       HStack {
@@ -124,7 +53,7 @@ private struct ControlsGallery: View {
   }
 }
 
-private struct InputGallery: View {
+struct InputGallery: View {
   var body: some View {
     VStack(alignment: .leading, spacing: LiteTokens.Space.s4) {
       TextField("Email", text: .constant(""), prompt: Text(verbatim: "name@example.com")).liteTextField()
@@ -152,7 +81,7 @@ private struct InputGallery: View {
   private var day: Date { Date(timeIntervalSince1970: 1_796_719_260) }
 }
 
-private struct ListGallery: View {
+struct ListGallery: View {
   var body: some View {
     List {
       LiteSection("Appearance", footer: "Dark mode follows your system unless you pick one.") {
@@ -171,7 +100,7 @@ private struct ListGallery: View {
   }
 }
 
-private struct NavigationGallery: View {
+struct NavigationGallery: View {
   #if os(iOS)
   var body: some View {
     TabView {
@@ -222,7 +151,7 @@ private struct NavigationGallery: View {
 }
 
 /// Never shown: presentations open in their own window, so this only proves that they compile as an app writes them.
-private struct Presentations: View {
+struct Presentations: View {
   @State private var isOpen = false
 
   var body: some View {

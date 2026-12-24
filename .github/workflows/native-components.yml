@@ -8,6 +8,7 @@ on:
     paths:
       - "native/apple/Package.swift"
       - "native/apple/Sources/**"
+      - "native/apple/Gallery/**"
       - "native/apple/Tests/LiteDSComponentsTests/**"
       - "native/android/components/**"
       - "native/android/gradle/libs.versions.toml"
@@ -42,7 +43,13 @@ jobs:
           devices = json.load(sys.stdin)["devices"]
           ios = [d["udid"] for runtime, list in sorted(devices.items()) if "SimRuntime.iOS" in runtime for d in list if d["name"].startswith("iPhone")]
           print(ios[-1])')
-          xcodebuild test -quiet -scheme LiteDSComponents -destination "id=$device"
+          echo "device=$device" >> "$GITHUB_ENV"
+          xcodebuild test -quiet -scheme LiteDSComponents-Package -destination "id=$device"
+      - name: Take pictures
+        if: ${{ !cancelled() }}
+        run: |
+          Gallery/gallery.sh macos
+          Gallery/gallery.sh ios "$device"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

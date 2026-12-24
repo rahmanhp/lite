@@ -37,10 +37,12 @@ public sealed partial class MainWindow : Window
     private async Task<string?> Run()
     {
         Directory.CreateDirectory(Pictures);
-        await Task.Delay(1500); // entrance animations
         var problems = new List<string>();
-        foreach (var gallery in new[] { Light, Dark })
+        foreach (var requested in new[] { ElementTheme.Light, ElementTheme.Dark })
         {
+            var gallery = new Gallery { RequestedTheme = requested };
+            Root.Content = gallery;
+            await Task.Delay(1500); // entrance animations
             string theme = gallery.RequestedTheme.ToString().ToLowerInvariant();
             problems.AddRange(gallery.Check());
             await Save(gallery, $"windows-{theme}");
@@ -91,18 +93,26 @@ public sealed partial class MainWindow : Window
 
     private async Task SaveFlyout(FlyoutBase flyout, Gallery gallery, string name)
     {
-        flyout.ShowAt(gallery.Anchor);
-        await Task.Delay(700);
-        var child = VisualTreeHelper.GetOpenPopupsForXamlRoot(Root.XamlRoot).Select(p => p.Child).First(c => c is FlyoutPresenter or MenuFlyoutPresenter);
-        await Save(child, name);
-        flyout.Hide();
-        await Task.Delay(300);
+        for (int attempt = 0; attempt < 5; attempt++)
+        {
+            if (!flyout.IsOpen) flyout.ShowAt(gallery.Anchor);
+            await Task.Delay(700);
+            var presenter = VisualTreeHelper.GetOpenPopupsForXamlRoot(Root.XamlRoot).Select(p => p.Child)
+                .FirstOrDefault(c => c is FlyoutPresenter or MenuFlyoutPresenter && c.ActualSize.X > 0);
+            if (presenter is null) continue;
+            await Save(presenter, name);
+            flyout.Hide();
+            await Task.Delay(700);
+            return;
+        }
+        throw new InvalidOperationException($"{name} did not open");
     }
 
     private static async Task Save(UIElement element, string name)
     {
         var bitmap = new RenderTargetBitmap();
         await bitmap.RenderAsync(element);
+        if (bitmap.PixelWidth == 0) throw new InvalidOperationException($"{name} is empty: {element.GetType().Name} {element.ActualSize}");
         byte[] pixels = (await bitmap.GetPixelsAsync()).ToArray();
         using var stream = new InMemoryRandomAccessStream();
         var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, stream);

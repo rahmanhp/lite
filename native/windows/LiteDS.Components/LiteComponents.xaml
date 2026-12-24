@@ -949,7 +949,7 @@
       <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemForegroundPointerOver" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemForegroundPressed" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="BreadcrumbBarFocusForegroundBrush" Color="#FF0A0A0A" />
-      <SolidColorBrush x:Key="BreadcrumbBarForegroundBrush" Color="#FF0A0A0A" />
+      <SolidColorBrush x:Key="BreadcrumbBarForegroundBrush" Color="#FF525252" />
       <SolidColorBrush x:Key="BreadcrumbBarNormalForegroundBrush" Color="#FF525252" />
       <SolidColorBrush x:Key="ButtonForeground" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FF0A0A0A" />
@@ -2204,7 +2204,7 @@
       <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemForegroundPointerOver" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemForegroundPressed" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="BreadcrumbBarFocusForegroundBrush" Color="#FFFAFAFA" />
-      <SolidColorBrush x:Key="BreadcrumbBarForegroundBrush" Color="#FFFAFAFA" />
+      <SolidColorBrush x:Key="BreadcrumbBarForegroundBrush" Color="#FFA3A3A3" />
       <SolidColorBrush x:Key="BreadcrumbBarNormalForegroundBrush" Color="#FFA3A3A3" />
       <SolidColorBrush x:Key="ButtonForeground" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FFFAFAFA" />

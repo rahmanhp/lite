@@ -14,6 +14,8 @@ let package = Package(
   ],
   targets: [
     .target(name: "LiteDSComponents", dependencies: ["LiteDS"]),
+    // The app of gallery.sh, which takes pictures of every component on CI.
+    .executableTarget(name: "LiteGallery", dependencies: ["LiteDS", "LiteDSComponents"], path: "Gallery", exclude: ["gallery.sh"]),
     .testTarget(name: "LiteDSComponentsTests", dependencies: ["LiteDSComponents"]),
   ]
 )

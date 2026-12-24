@@ -140,6 +140,7 @@ const KEYS = {
   SelectorBarItemForegroundPointerOver: "fg",
   SelectorBarItemForegroundPressed: "fg",
   SelectorBarItemDisabledPillFill: "line-strong",
+  BreadcrumbBarForegroundBrush: "fg-muted",
   BreadcrumbBarNormalForegroundBrush: "fg-muted",
   BreadcrumbBarHoverForegroundBrush: "fg",
   BreadcrumbBarPressedForegroundBrush: "fg",

@@ -1,0 +1,89 @@
+import LiteDS
+import LiteDSComponents
+import SwiftUI
+
+/// Shows the components as an app has them. On iOS it opens the page named in the first argument and `gallery.sh` takes the
+/// picture; on macOS it saves every page in Light and Dark to the folder in the first argument, then quits.
+@main
+struct GalleryApp: App {
+  init() {
+    LiteAppearance.apply()
+  }
+
+  #if os(iOS)
+  var body: some Scene {
+    WindowGroup {
+      GalleryPage(name: CommandLine.arguments.dropFirst().first ?? "controls")
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(LiteTokens.Color.bg)
+        .liteTheme()
+    }
+  }
+  #else
+  @NSApplicationDelegateAdaptor(Photographer.self) private var photographer
+
+  var body: some Scene {
+    Settings { EmptyView() }
+  }
+  #endif
+}
+
+struct GalleryPage: View {
+  static let names = ["controls", "input", "list", "navigation"]
+  let name: String
+
+  var body: some View {
+    switch name {
+    case "input": InputGallery()
+    case "list": ListGallery()
+    case "navigation": NavigationGallery()
+    default: ControlsGallery()
+    }
+  }
+}
+
+#if os(macOS)
+@MainActor
+final class Photographer: NSObject, NSApplicationDelegate {
+  func applicationDidFinishLaunching(_ notification: Notification) {
+    NSApp.setActivationPolicy(.regular)
+    NSApp.activate(ignoringOtherApps: true)
+    let folder = URL(fileURLWithPath: CommandLine.arguments[1])
+    Task {
+      do {
+        try await Task.sleep(nanoseconds: 1_000_000_000)
+        print("Active: \(NSApp.isActive)")
+        for dark in [false, true] {
+          for name in GalleryPage.names {
+            try await save(name, dark: dark, to: folder.appendingPathComponent("macos-\(name)-\(dark ? "dark" : "light").png"))
+          }
+        }
+        exit(0)
+      } catch {
+        print(error)
+        exit(1)
+      }
+    }
+  }
+
+  private func save(_ name: String, dark: Bool, to file: URL) async throws {
+    let size = CGSize(width: 520, height: 760)
+    let window = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.titled], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+    let page = GalleryPage(name: name)
+      .frame(width: size.width, height: size.height, alignment: .topLeading)
+      .background(LiteTokens.Color.bg)
+      .liteTheme()
+    let host = NSHostingView(rootView: page)
+    window.contentView = host
+    window.makeKeyAndOrderFront(nil)
+    defer { window.close() }
+    try await Task.sleep(nanoseconds: 1_000_000_000)
+    guard let bitmap = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { throw CocoaError(.fileWriteUnknown) }
+    host.cacheDisplay(in: host.bounds, to: bitmap)
+    guard let png = bitmap.representation(using: .png, properties: [:]) else { throw CocoaError(.fileWriteUnknown) }
+    try png.write(to: file)
+  }
+}
+#endif

@@ -7,6 +7,12 @@
     <StackPanel Spacing="{StaticResource LiteSpace4}">
       <TitleBar x:Name="Title" Title="Lite Notes" Subtitle="Draft" Background="{ThemeResource LiteSurfaceBrush}" />
 
+      <SelectorBar>
+        <SelectorBarItem IsSelected="True" Text="Recent" />
+        <SelectorBarItem Text="Shared" />
+        <SelectorBarItem Text="Favorites" />
+      </SelectorBar>
+
       <StackPanel Orientation="Horizontal" Spacing="{StaticResource LiteSpace2}">
         <Button x:Name="Accent" Content="Save" Style="{StaticResource AccentButtonStyle}" />
         <Button x:Name="Standard" Content="Cancel" />
@@ -72,11 +78,6 @@
       <InfoBar IsOpen="True" Message="Storage is almost full." Severity="Warning" Title="Storage" />
       <InfoBar x:Name="Error" IsOpen="True" Message="Check your connection." Severity="Error" Title="Could not sync" />
 
-      <SelectorBar>
-        <SelectorBarItem IsSelected="True" Text="Recent" />
-        <SelectorBarItem Text="Shared" />
-        <SelectorBarItem Text="Favorites" />
-      </SelectorBar>
       <BreadcrumbBar x:Name="Path" />
 
       <ListView SelectedIndex="1">
