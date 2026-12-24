@@ -46,7 +46,7 @@ Every role is a CSS variable. Lite follows the system setting; change a role onc
 
 ## Packages
 
-The web and React Native packages are free on npm under `@liteds`. Swift, Android and Windows apps get the Lite tokens from their own package managers.
+The web and React Native packages are free on npm under `@liteds`. Swift, Android and Windows apps get Lite from their own package managers.
 
 ### Lite
 
@@ -104,6 +104,17 @@ LiteTheme {
   <lite:LiteTokens xmlns:lite="using:LiteDS.Tokens" />
 </ResourceDictionary.MergedDictionaries>
 ```
+
+### Components for native apps
+
+The system’s own controls in Lite colors. They come with the tokens, so add only this package. Each platform page shows how to set it up.
+
+| Platform | Package | Set up |
+| -------- | ------- | ------ |
+| iOS and iPadOS (SwiftUI) | `LiteDSComponents` | [iOS and iPadOS](/components/ios#set-up) |
+| macOS (SwiftUI) | `LiteDSComponents` | [macOS](/components/macos#set-up) |
+| Android (Jetpack Compose) | `io.github.rahmanhp:liteds-components` | [Android](/components/android#set-up) |
+| Windows (WinUI 3) | `LiteDS.Components` | [Windows](/components/windows#set-up) |
 
 ### Lite Icons
 

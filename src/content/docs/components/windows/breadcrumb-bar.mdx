@@ -1,6 +1,6 @@
 <NativePreview of="windows/breadcrumb-bar" label="A drawing of the breadcrumb bar from the Lite Windows UI Kit." />
 
-Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
 
 ## Native control
 
@@ -34,7 +34,7 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 
 - Narrator reads each level; the current one is marked.
 - Arrow keys move between levels.
-- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+- Controls are 32 epx tall, as on the rest of Windows. Where people mostly use touch, set `MinHeight` to `LitePlatformSizeTarget` (40 epx). Make every control reachable with Tab and the arrow keys.
 
 ## Tokens
 
@@ -47,6 +47,8 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Separator | `{ThemeResource LiteFgMutedBrush}` |
 
 ## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
 
 ```xml
 <BreadcrumbBar ItemsSource="{x:Bind Path}"

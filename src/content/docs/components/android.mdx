@@ -43,6 +43,24 @@
   <ComponentTile name="Divider" preview="android/divider" to="components/android/divider" />
 </ComponentGrid>
 
+## Set up
+
+The components are the Material 3 controls of Jetpack Compose in Lite colors, in the `io.github.rahmanhp:liteds-components` package. It needs Android 6 (API 23). Add it with the latest version from [Maven Central](https://central.sonatype.com/artifact/io.github.rahmanhp/liteds-components), then wrap your app in `LiteMaterialTheme`:
+
+```kotlin
+// build.gradle.kts
+implementation("io.github.rahmanhp:liteds-components:VERSION")
+
+// In your app
+import liteds.components.*
+
+LiteMaterialTheme {
+  LiteButton(onClick = { save() }) { Text("Save draft") }
+}
+```
+
+Other Material 3 components inside it take the Lite colors, shapes and type too. In Views, use the [tokens](/get-started/develop#packages).
+
 ## Get the kit
 
 <DocCard icon="grid" title="Lite Android UI Kit" site="kit_android" link="Open in Figma">Duplicate the kit from Figma Community. Free to use with credit.</DocCard>

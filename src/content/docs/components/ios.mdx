@@ -47,6 +47,32 @@
   <ComponentTile name="Inset grouped list" preview="ios/inset-grouped-list" to="components/ios/inset-grouped-list" />
 </ComponentGrid>
 
+## Set up
+
+The components are the system’s own SwiftUI controls in Lite colors, in the `LiteDSComponents` package. It needs iOS or iPadOS 16. In UIKit and AppKit views, use the [tokens](/get-started/develop#packages) of `LiteDS`.
+
+In Xcode choose File, Add Package Dependencies, enter `https://github.com/rahmanhp/lite` and add `LiteDSComponents` to your app. Then set the theme once:
+
+```swift
+import LiteDSComponents
+import SwiftUI
+
+@main
+struct NotesApp: App {
+  init() {
+    // Colors SwiftUI has no setting for, such as page dots and alert buttons
+    LiteAppearance.apply()
+  }
+
+  var body: some Scene {
+    WindowGroup {
+      ContentView()
+        .liteTheme()
+    }
+  }
+}
+```
+
 ## Get the kit
 
 <DocCard icon="grid" title="Lite iOS and iPadOS UI Kit" site="kit_ios" link="Open in Figma">Duplicate the kit from Figma Community. Free to use with credit.</DocCard>

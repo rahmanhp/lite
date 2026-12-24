@@ -1,6 +1,6 @@
 <NativePreview of="macos/disclosure-group" label="A drawing of the disclosure group from the Lite macOS UI Kit." />
 
-Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Package: `LiteDSComponents`
 
 ## Native control
 
@@ -39,7 +39,7 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 
 ## Tokens
 
-Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+Colors switch between Light and Dark on their own. Parts the system has no setting for, such as the background of a menu, keep the system color. Platform values are the macOS column of `tokens/platform.json`.
 
 | Role | Token |
 | --- | --- |
@@ -49,8 +49,12 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 
 ## Code
 
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
 ```swift
 DisclosureGroup("Advanced options", isExpanded: $showAdvanced) {
   Toggle("Use hardware acceleration", isOn: $hardware)
+    .toggleStyle(.liteCheckbox)
 }
+.disclosureGroupStyle(.lite)
 ```

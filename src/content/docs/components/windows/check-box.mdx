@@ -1,6 +1,6 @@
 <NativePreview of="windows/check-box" label="A drawing of the check box from the Lite Windows UI Kit." />
 
-Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
 
 ## Native control
 
@@ -34,7 +34,7 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 
 - Narrator reads the content and "checked", "unchecked" or "indeterminate".
 - Space toggles the focused check box.
-- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+- Controls are 32 epx tall, as on the rest of Windows. Where people mostly use touch, set `MinHeight` to `LitePlatformSizeTarget` (40 epx). Make every control reachable with Tab and the arrow keys.
 
 ## Tokens
 
@@ -44,10 +44,12 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | --- | --- |
 | Checked fill | `{ThemeResource LitePrimaryBrush}` |
 | Check | `{ThemeResource LitePrimaryFgBrush}` |
-| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Border | `{ThemeResource LiteFgMutedBrush}` |
 | Corner | `LiteRadiusSm` |
 
 ## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
 
 ```xml
 <CheckBox Content="Remember me"

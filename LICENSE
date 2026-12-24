@@ -3,10 +3,11 @@ Lite License
 Copyright (c) 2026 Rahman HP
 
 "Lite" means the parts of Lite Design System (https://litedesignsystem.vercel.app) that are made for you to use: the
-@liteds/tokens, @liteds/tokens-react-native, @liteds/css, @liteds/react and @liteds/cli packages on npm, the LiteDS
-package for Swift, the io.github.rahmanhp:liteds-tokens package on Maven Central and the LiteDS.Tokens package on
-NuGet, the components and blocks offered for copying in the docs and through the Lite registry, and the design
-tokens, including versions you have modified. The Lite UI Kits on Figma Community are not part of it: see section 6.
+@liteds/tokens, @liteds/tokens-react-native, @liteds/css, @liteds/react and @liteds/cli packages on npm, the LiteDS and
+LiteDSComponents packages for Swift, the io.github.rahmanhp:liteds-tokens and io.github.rahmanhp:liteds-components
+packages on Maven Central, the LiteDS.Tokens and LiteDS.Components packages on NuGet, the components and blocks offered
+for copying in the docs and through the Lite registry, and the design tokens, including versions you have modified. The
+Lite UI Kits on Figma Community are not part of it: see section 6.
 
 1. Use. You may use, copy and modify Lite free of charge, in personal and commercial projects: websites, apps,
    software, products you sell, client work, presentations and print.

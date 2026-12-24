@@ -1,6 +1,6 @@
 <NativePreview of="macos/popover" label="A drawing of the popover from the Lite macOS UI Kit." />
 
-Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Tokens: `@liteds/tokens`
+Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Package: `LiteDSComponents`
 
 ## Native control
 
@@ -39,19 +39,22 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 
 ## Tokens
 
-Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+Colors switch between Light and Dark on their own. Parts the system has no setting for, such as the background of a menu, keep the system color. Platform values are the macOS column of `tokens/platform.json`.
 
 | Role | Token |
 | --- | --- |
-| Background | `LiteTokens.Color.materialOverlay` |
+| Background | `LiteTokens.Color.bg` |
 | Corner | `LiteTokens.Platform.radiusCard` |
 | Padding | `LiteTokens.Space.s4` |
 
 ## Code
 
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
 ```swift
 Button("Format") { showFormat = true }
-  .popover(isPresented: $showFormat) {
-    FormatOptions().padding()
+  .buttonStyle(.lite(.bordered))
+  .litePopover(isPresented: $showFormat) {
+    FormatOptions()
   }
 ```

@@ -49,6 +49,18 @@
   <ComponentTile name="Person picture" preview="windows/person-picture" to="components/windows/person-picture" />
 </ComponentGrid>
 
+## Set up
+
+There are no new controls to learn: `LiteDS.Components` gives the WinUI 3 controls their Lite colors, in Light and Dark. High contrast stays as the system draws it. Run `dotnet add package LiteDS.Components`, then merge the resources in `App.xaml`, after `XamlControlsResources`:
+
+```xml
+<ResourceDictionary.MergedDictionaries>
+  <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+  <tokens:LiteTokens xmlns:tokens="using:LiteDS.Tokens" />
+  <lite:LiteComponents xmlns:lite="using:LiteDS.Components" />
+</ResourceDictionary.MergedDictionaries>
+```
+
 ## Get the kit
 
 <DocCard icon="grid" title="Lite Windows UI Kit" site="kit_windows" link="Open in Figma">Duplicate the kit from Figma Community. Free to use with credit.</DocCard>

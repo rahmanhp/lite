@@ -112,14 +112,17 @@ repo. The workflow stamps the license and those links after the build (`scripts/
 
 | Platform | Package | Source | Published to |
 | --- | --- | --- | --- |
-| iOS, iPadOS, macOS | `LiteDS` | `Package.swift` (must stay at the root), `native/apple/` | nowhere: apps read the `vX.Y.Z` tag of this repo |
-| Android | `io.github.rahmanhp:liteds-tokens` | `native/android/tokens` | Maven Central |
-| Windows | `LiteDS.Tokens` | `native/windows/LiteDS.Tokens` | NuGet |
+| iOS, iPadOS, macOS | `LiteDS`, `LiteDSComponents` | `Package.swift` (must stay at the root), `native/apple/` | nowhere: apps read the `vX.Y.Z` tag of this repo |
+| Android | `io.github.rahmanhp:liteds-tokens`, `liteds-components` | `native/android/tokens`, `native/android/components` | Maven Central |
+| Windows | `LiteDS.Tokens`, `LiteDS.Components` | `native/windows/LiteDS.Tokens`, `native/windows/LiteDS.Components` | NuGet |
 
-The token files in them are written by `npm run tokens`; the rest is by hand. Gradle and MSBuild read the version from
+The token files in them and `LiteComponents.xaml` (Lite colors for the names in `native/windows/winui-colors.json`) are
+written by `npm run tokens`; the rest is by hand. Gradle and MSBuild read the version from
 the root `package.json`, so `release` needs nothing extra. `.github/workflows/native.yml` compiles and tests all three on
-macOS, Ubuntu and Windows when their files change; on Windows it installs the packed `.nupkg` in `native/windows/TestApp`
-and reads the tokens in the running app. Only Android compiles in the cloud sandbox (`cd native/android && ./gradlew
+macOS, Ubuntu and Windows when their files change; on Windows it installs the packed `.nupkg` files in
+`native/windows/TestApp` and `ComponentsTestApp` and checks the tokens and controls in the running apps. Each run keeps
+pictures of every component in Light and Dark for 7 days: the artifacts `gallery-apple`, `gallery-android` and
+`gallery-windows` (`native/apple/Gallery` is the app that draws the Apple ones). Only Android compiles in the cloud sandbox (`cd native/android && ./gradlew
 testDebugUnitTest lintRelease`, with the Android SDK in `ANDROID_HOME`).
 
 Publish only after Rahman's go, after the deploy, with "Publish native packages" (`publish-native.yml`, dry run first):

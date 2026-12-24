@@ -6,7 +6,15 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Features
 
+* Lite components for native apps, on the system's own controls and in Light and Dark: 22 for iOS and iPadOS and 24 for macOS in SwiftUI (`LiteDSComponents`), 23 for Android in Jetpack Compose (`io.github.rahmanhp:liteds-components`) and 24 for Windows in WinUI 3 (`LiteDS.Components`)
+* Lite tokens as native packages: `LiteDS` for Swift, `io.github.rahmanhp:liteds-tokens` for Android, `LiteDS.Tokens` for Windows and `@liteds/tokens-react-native` for React Native
+* The 93 native component pages show the code with the Lite packages, and each platform page shows how to set them up
 * 16 AI chat components for the Web, from Prompt input and Conversation to Tool call, Approval and Sources, each with its own page and live demos
+* Longer durations and springs in the motion tokens
+
+### Bug Fixes
+
+* The token tables of the native components match what the components use, such as the outline of a checkbox and the color of a selected tab
 
 ## [0.0.2](https://litedesignsystem.vercel.app) (2026-12-24)
 

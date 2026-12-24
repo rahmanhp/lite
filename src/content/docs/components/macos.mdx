@@ -49,6 +49,27 @@
   <ComponentTile name="Disclosure group" preview="macos/disclosure-group" to="components/macos/disclosure-group" />
 </ComponentGrid>
 
+## Set up
+
+The components are the system’s own SwiftUI controls in Lite colors, in the `LiteDSComponents` package. It needs macOS 13. In UIKit and AppKit views, use the [tokens](/get-started/develop#packages) of `LiteDS`.
+
+In Xcode choose File, Add Package Dependencies, enter `https://github.com/rahmanhp/lite` and add `LiteDSComponents` to your app. Then set the theme once:
+
+```swift
+import LiteDSComponents
+import SwiftUI
+
+@main
+struct NotesApp: App {
+  var body: some Scene {
+    WindowGroup {
+      ContentView()
+        .liteTheme()
+    }
+  }
+}
+```
+
 ## Get the kit
 
 <DocCard icon="grid" title="Lite macOS UI Kit" site="kit_macos" link="Open in Figma">Duplicate the kit from Figma Community. Free to use with credit.</DocCard>

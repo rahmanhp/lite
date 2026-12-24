@@ -1,6 +1,6 @@
 <NativePreview of="ios/date-picker" label="A drawing of the date picker from the Lite iOS and iPadOS UI Kit." />
 
-Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Tokens: `@liteds/tokens`
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
 
 ## Native control
 
@@ -40,18 +40,23 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 
 ## Tokens
 
-Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+Colors switch between Light and Dark on their own. Parts the system has no setting for, such as the background of a menu, keep the system color. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
 
 | Role | Token |
 | --- | --- |
-| Selected day | `LiteTokens.Color.primary` |
-| Selected text | `LiteTokens.Color.primaryFg` |
+| Accent | `LiteTokens.Color.primary` |
+| Accent (calendar in the page) | `LiteTokens.Color.link` |
 | Field | `LiteTokens.Color.muted` |
 | Corner | `LiteTokens.Platform.radiusControl` |
 
 ## Code
 
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
 ```swift
 DatePicker("Starts", selection: $start, in: Date.now...)
-  .tint(LiteTokens.Color.primary)
+  .liteDatePicker()
+
+DatePicker("Due", selection: $due, displayedComponents: .date)
+  .liteDatePicker(.graphical)
 ```

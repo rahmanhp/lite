@@ -1,6 +1,6 @@
 <NativePreview of="windows/title-bar" label="A drawing of the title bar from the Lite Windows UI Kit." />
 
-Figma: Lite Windows UI Kit · Native: WinUI 3 · Tokens: `@liteds/tokens`
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
 
 ## Native control
 
@@ -34,7 +34,7 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 
 - The caption buttons keep their names and keyboard access.
 - Controls in the title bar stay in the Tab order.
-- Keep controls at least 40 epx tall (`LitePlatformSizeTarget`), and make every control reachable with Tab and the arrow keys.
+- Controls are 32 epx tall, as on the rest of Windows. Where people mostly use touch, set `MinHeight` to `LitePlatformSizeTarget` (40 epx). Make every control reachable with Tab and the arrow keys.
 
 ## Tokens
 
@@ -48,7 +48,12 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 
 ## Code
 
-```csharp
-ExtendsContentIntoTitleBar = true;
-SetTitleBar(AppTitleBar);
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<TitleBar x:Name="AppTitleBar"
+          Title="Lite Notes"
+          Background="{ThemeResource LiteSurfaceBrush}" />
+
+<!-- In the window: ExtendsContentIntoTitleBar = true; SetTitleBar(AppTitleBar); -->
 ```

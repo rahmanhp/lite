@@ -231,9 +231,9 @@ used as a library: someone who duplicates a kit that points to another file's li
   `Components / iOS / Button`. Only `Lite` names the platform.
 - New versions are published as updates of the same Community file; no second copy to keep in sync by hand. Kits
   are synced from `Lite` at each release.
-- Kits are design files: no npm package of their own. Web developers use `@liteds/react`; native apps get tokens
-  from `@liteds/tokens` for now. Native component libraries (SwiftUI for iOS and macOS, Compose, WinUI) are parked
-  until after the release.
+- Kits are design files: no npm package of their own. Web developers use `@liteds/react`; native apps use
+  `LiteDSComponents` (SwiftUI for iOS and macOS), `io.github.rahmanhp:liteds-components` (Compose) and
+  `LiteDS.Components` (WinUI 3), first out in 0.0.3: the system controls styled with Lite tokens.
 - Packages: everything under the `@liteds` npm org (owned by Rahman's account). `@lite` was considered (8 Dec 2026) but that npm scope already belongs to another account. Every package shows "Coming soon" in Figma until it is published. `lite-icons` / `lite-icons-react`
   (0.0.0) move to `@liteds/icons` / `@liteds/icons-react` and the old names are deprecated; Lite Logos starts as
   `@liteds/logos` / `@liteds/logos-react`. `@liteds/react` depends on `@liteds/tokens`, `@liteds/css` and
@@ -409,7 +409,7 @@ was removed with the 0.0.0 full release (18 Dec 2026): every build, production i
   the code (32/36/44px, `asChild`, no `icon` prop). Catalog blocks in `src/components/docs/catalog.tsx`
   (`ComponentGroup`, `ComponentTile`): Web tiles show a small inert preview of the real component (keys in
   `PREVIEWS`, three Skeleton lines for the rest) and link once that component's page is ready; native tiles are
-  names only (Figma only, no native code). The other Web component pages follow the Button page one by one.
+  names only at first; they have code since 0.0.3. The other Web component pages follow the Button page one by one.
 - **Wave 5, Blocks (done, 11 Dec 2026):** Blocks: Overview, Authentication, Onboarding, Dashboard, Data and settings,
   Marketing, App patterns and the new Adaptive page (Figma `Application / Blocks / Adaptive`, plus the kit frames
   `Blocks / Web / Adaptive`, `Blocks / iOS and iPadOS / Adaptive` and `Blocks / Android / Foldable`). 20 blocks, one
@@ -512,8 +512,9 @@ website, and `release` moves them together. Each repo moves on its own: when onl
 | `@liteds/logos*` (7 packages) | 0.0.1 in `packages/*` | — | — | 0.0.0 · 0.0.0-next.0 |
 | Lite Fonts (`rahmanhp/litefonts`) | empty repo, no commits | — | — | `@liteds/fonts` not published |
 
-Native tokens have the website's version too: `LiteDS` (Swift, the release tag), `io.github.rahmanhp:liteds-tokens`
-(Maven Central), `LiteDS.Tokens` (NuGet) and `@liteds/tokens-react-native` (npm), first out in 0.0.3. How they are built,
+Native packages have the website's version too: `LiteDS` and `LiteDSComponents` (Swift, the release tag),
+`io.github.rahmanhp:liteds-tokens` and `liteds-components` (Maven Central), `LiteDS.Tokens` and `LiteDS.Components`
+(NuGet) and `@liteds/tokens-react-native` (npm), first out in 0.0.3. How they are built,
 tested and published: "Native packages" in DEVELOPMENT.md.
 
 Cross-dependencies (pinned exact): the Lite site uses `@liteds/icons-react` 0.0.0; the Lite Icons and Lite Logos sites
