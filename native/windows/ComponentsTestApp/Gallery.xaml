@@ -3,7 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Width="760">
-  <Grid Padding="{StaticResource LiteSpace6}" Background="{ThemeResource LiteBgBrush}">
+  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}">
     <StackPanel Spacing="{StaticResource LiteSpace4}">
       <TitleBar x:Name="Title" Title="Lite Notes" Subtitle="Draft" Background="{ThemeResource LiteSurfaceBrush}" />
 

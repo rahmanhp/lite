@@ -72,7 +72,8 @@ extension View {
       datePickerStyle(.compact).tint(LiteTokens.Color.primary)
       #endif
     case .graphical:
-      datePickerStyle(.graphical).tint(LiteTokens.Color.primary)
+      // The tint also colors the selected day and the arrows, so it takes the color for text.
+      datePickerStyle(.graphical).tint(LiteTokens.Color.link)
     #if os(iOS)
     case .wheel:
       datePickerStyle(.wheel)
@@ -87,7 +88,7 @@ extension View {
 
   /// The system stepper in Lite colors, on a `Stepper`.
   public func liteStepper() -> some View {
-    foregroundStyle(LiteTokens.Color.fg).tint(LiteTokens.Color.fg)
+    tint(LiteTokens.Color.fg)
   }
 }
 

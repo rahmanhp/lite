@@ -74,7 +74,7 @@ public struct LiteSearchField: View {
   public var body: some View {
     HStack(spacing: LiteTokens.Space.s1) {
       Image(systemName: "magnifyingglass").accessibilityHidden(true)
-      TextField(prompt, text: $text)
+      TextField(prompt, text: $text, prompt: Text(prompt).foregroundColor(LiteTokens.Color.fgSubtle))
         .textFieldStyle(.plain)
         .foregroundStyle(LiteTokens.Color.fg)
         .accessibilityAddTraits(.isSearchField)

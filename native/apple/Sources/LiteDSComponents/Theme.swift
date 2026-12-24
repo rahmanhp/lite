@@ -5,9 +5,10 @@ import UIKit
 #endif
 
 extension View {
-  /// Put this on the root view once: text, links and controls inside it start from the Lite colors.
+  /// Put this on the root view once: links and controls inside it start from the Lite accent color.
   public func liteTheme() -> some View {
-    foregroundStyle(LiteTokens.Color.fg).tint(LiteTokens.Color.link)
+    // No foregroundStyle here: it would also color the labels of system buttons, such as the white one of a filled button.
+    tint(LiteTokens.Color.link)
   }
 }
 

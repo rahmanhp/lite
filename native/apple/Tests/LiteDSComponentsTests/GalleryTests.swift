@@ -20,6 +20,9 @@ final class GalleryTests: XCTestCase {
         .background(LiteTokens.Color.bg)
         .liteTheme()
         .environment(\.colorScheme, scheme)
+        #if os(macOS)
+        .environment(\.controlActiveState, .key)
+        #endif
       let png = try XCTUnwrap(render(page, dark: scheme == .dark))
       let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         .deletingLastPathComponent().appendingPathComponent(".build/gallery")
@@ -33,10 +36,7 @@ final class GalleryTests: XCTestCase {
   private let size = CGSize(width: 520, height: 760)
 
   private func render(_ view: some View, dark: Bool) -> Data? {
-    let app = NSApplication.shared
-    app.setActivationPolicy(.regular)
-    app.activate(ignoringOtherApps: true)
-    let window = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.titled], backing: .buffered, defer: false)
+    let window = ActiveWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.titled], backing: .buffered, defer: false)
     window.isReleasedWhenClosed = false
     window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
     let host = NSHostingView(rootView: view)
@@ -64,6 +64,14 @@ final class GalleryTests: XCTestCase {
   }
   #endif
 }
+
+#if os(macOS)
+/// A test has no active app, and controls lose their color in an inactive window.
+private final class ActiveWindow: NSWindow {
+  override var isKeyWindow: Bool { true }
+  override var isMainWindow: Bool { true }
+}
+#endif
 
 private struct ControlsGallery: View {
   var body: some View {
@@ -119,7 +127,7 @@ private struct ControlsGallery: View {
 private struct InputGallery: View {
   var body: some View {
     VStack(alignment: .leading, spacing: LiteTokens.Space.s4) {
-      TextField("Email", text: .constant(""), prompt: Text("name@example.com")).liteTextField()
+      TextField("Email", text: .constant(""), prompt: Text(verbatim: "name@example.com")).liteTextField()
       TextField("Email", text: .constant("name@")).liteTextField(isInvalid: true)
       SecureField("Password", text: .constant("secret")).liteTextField()
       TextField("Off", text: .constant("Fixed")).liteTextField().disabled(true)
