@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site";
 const FAMILY = [
   { name: "Lite Icons", url: SITE.ecosystem.liteIcons },
   { name: "Lite Logos", url: SITE.ecosystem.liteLogos },
+  { name: "Lite Fonts", url: SITE.ecosystem.liteFonts },
 ];
 
 export function SiteFooter() {

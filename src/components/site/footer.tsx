@@ -34,6 +34,7 @@ function columns(): { title: string; links: FooterLink[] }[] {
       links: [
         { label: copy.home.ecosystem.icons.title, href: SITE.ecosystem.liteIcons, external: true },
         { label: copy.home.ecosystem.logos.title, href: SITE.ecosystem.liteLogos, external: true },
+        { label: copy.home.ecosystem.fonts.title, href: SITE.ecosystem.liteFonts, external: true },
         { label: t.figmaCommunity, href: SITE.figmaCommunity, external: true },
       ],
     },

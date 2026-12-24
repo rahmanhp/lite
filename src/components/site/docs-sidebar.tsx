@@ -16,6 +16,7 @@ const t = copy.site.findPage;
 const ECOSYSTEM = [
   { label: copy.home.ecosystem.icons.title, href: SITE.ecosystem.liteIcons },
   { label: copy.home.ecosystem.logos.title, href: SITE.ecosystem.liteLogos },
+  { label: copy.home.ecosystem.fonts.title, href: SITE.ecosystem.liteFonts },
 ];
 
 function contains(item: NavItem, pathname: string): boolean {

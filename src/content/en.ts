@@ -263,8 +263,8 @@ export const en = {
     },
     ecosystem: {
       eyebrow: "The Lite ecosystem",
-      title: "Icons and logos that fit right in.",
-      lead: "Lite Icons and Lite Logos have their own sites, Figma files and plugins, and they use the same Lite tokens.",
+      title: "Icons, logos and fonts that fit right in.",
+      lead: "Lite Icons, Lite Logos and Lite Fonts each have their own site, built with the same Lite tokens.",
       icons: { title: "Lite Icons", text: "1,253 icons on a 24px grid in Stroke, Solid and Twotone. Free, with a Figma plugin.", link: "Visit Lite Icons" },
       logos: {
         title: "Lite Logos",
@@ -274,6 +274,14 @@ export const en = {
         text: "Clean SVG logos of the brands you use, ready for Figma and React, with a Figma plugin.",
         link: "Visit Lite Logos",
         soon: "Coming soon",
+      },
+      fonts: {
+        title: "Lite Fonts",
+        count: "3",
+        countLabel: "font families that mix in one line of text",
+        tags: ["Lite Sans", "Lite Mono", "Lite Serif", "Variable"],
+        text: "Open-source fonts for interfaces, code and reading, for the web and for desktop. Lite uses Lite Sans and Lite Mono.",
+        link: "Visit Lite Fonts",
       },
     },
     cta: {

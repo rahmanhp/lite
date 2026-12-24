@@ -32,7 +32,7 @@ test("the docs page has a breadcrumb, the current page in the sidebar and On thi
     const sidebar = page.getByRole("navigation", { name: "Docs" });
     await expect(sidebar.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
     // The sidebar ends with the rest of the Lite ecosystem, opening in a new tab.
-    for (const [name, href] of [["Lite Icons", "https://liteicons.vercel.app"], ["Lite Logos", "https://litelogos.vercel.app"]]) {
+    for (const [name, href] of [["Lite Icons", "https://liteicons.vercel.app"], ["Lite Logos", "https://litelogos.vercel.app"], ["Lite Fonts", "https://litefonts.vercel.app"]]) {
       const link = sidebar.getByRole("link", { name: new RegExp(`^${name}`) });
       await expect(link).toHaveAttribute("href", href);
       await expect(link).toHaveAttribute("target", "_blank");
