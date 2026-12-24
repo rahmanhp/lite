@@ -112,6 +112,12 @@ public sealed partial class MainWindow : Window
     {
         var bitmap = new RenderTargetBitmap();
         await bitmap.RenderAsync(element);
+        while (bitmap.PixelWidth == 0 && VisualTreeHelper.GetChildrenCount(element) > 0)
+        {
+            // A flyout presenter itself draws nothing: its template does.
+            element = (UIElement)VisualTreeHelper.GetChild(element, 0);
+            await bitmap.RenderAsync(element);
+        }
         if (bitmap.PixelWidth == 0) throw new InvalidOperationException($"{name} is empty: {element.GetType().Name} {element.ActualSize}");
         byte[] pixels = (await bitmap.GetPixelsAsync()).ToArray();
         using var stream = new InMemoryRandomAccessStream();
