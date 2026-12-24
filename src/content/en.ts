@@ -162,10 +162,10 @@ export const en = {
       tabsLabel: "Platforms",
       kits: [
         { id: "web", tab: "Web", count: "70 components", title: "Lite Web UI Kit", text: "React and Tailwind. 70 components that match the code props one to one.", link: "Explore Web components", page: "components/web" },
-        { id: "ios", tab: "iOS and iPadOS", count: "22 components", title: "Lite iOS and iPadOS UI Kit", text: "Shaped for iPhone and iPad: 44pt targets, the iOS and iPadOS type ramp and native controls.", link: "Explore iOS and iPadOS components", page: "components/ios" },
-        { id: "macos", tab: "macOS", count: "24 components", title: "Lite macOS UI Kit", text: "Compact controls for the Mac: pop-up buttons, steppers and sidebars.", link: "Explore macOS components", page: "components/macos" },
-        { id: "android", tab: "Android", count: "23 components", title: "Lite Android UI Kit", text: "Material-shaped controls with Lite color: FAB, chips and segmented buttons.", link: "Explore Android components", page: "components/android" },
-        { id: "windows", tab: "Windows", count: "24 components", title: "Lite Windows UI Kit", text: "Fluent-shaped controls with Lite color: toggle switches, combo boxes and info bars.", link: "Explore Windows components", page: "components/windows" },
+        { id: "ios", tab: "iOS and iPadOS", count: "38 components", title: "Lite iOS and iPadOS UI Kit", text: "Shaped for iPhone and iPad: 44pt targets, the iOS and iPadOS type ramp and native controls.", link: "Explore iOS and iPadOS components", page: "components/ios" },
+        { id: "macos", tab: "macOS", count: "40 components", title: "Lite macOS UI Kit", text: "Compact controls for the Mac: pop-up buttons, steppers and sidebars.", link: "Explore macOS components", page: "components/macos" },
+        { id: "android", tab: "Android", count: "39 components", title: "Lite Android UI Kit", text: "Material-shaped controls with Lite color: FAB, chips and segmented buttons.", link: "Explore Android components", page: "components/android" },
+        { id: "windows", tab: "Windows", count: "40 components", title: "Lite Windows UI Kit", text: "Fluent-shaped controls with Lite color: toggle switches, combo boxes and info bars.", link: "Explore Windows components", page: "components/windows" },
       ],
       demo: {
         save: "Save",
