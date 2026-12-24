@@ -1,7 +1,8 @@
 name: Native packages
 
-# Compiles and tests the Swift, Android and Windows packages (Package.swift, native/) as an app would use them. Runs when
-# their files change, by hand, and before a publish (publish-native.yml). Publishes nothing.
+# Compiles and tests the token and component packages for Swift, Android and Windows (Package.swift, native/) as an app
+# would use them, and saves pictures of every component in Light and Dark. Runs when their files change, by hand, and
+# before a publish (publish-native.yml). Publishes nothing.
 on:
   push:
     branches: [dev, staging]
@@ -10,6 +11,7 @@ on:
       - "Package.swift"
       - "tokens/**"
       - "scripts/build-tokens.js"
+      - "scripts/build-windows-components.js"
       - ".github/workflows/native.yml"
   workflow_dispatch:
   workflow_call:
@@ -21,7 +23,7 @@ jobs:
   apple:
     name: Swift (macOS and iOS)
     runs-on: macos-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - run: swift test
@@ -32,7 +34,18 @@ jobs:
           devices = json.load(sys.stdin)["devices"]
           ios = [d["udid"] for runtime, list in sorted(devices.items()) if "SimRuntime.iOS" in runtime for d in list if d["name"].startswith("iPhone")]
           print(ios[-1])')
-          xcodebuild test -quiet -scheme LiteDS -destination "id=$device"
+          echo "device=$device" >> "$GITHUB_ENV"
+          xcodebuild test -quiet -scheme LiteDS-Package -destination "id=$device"
+      - name: Take pictures of the components
+        run: |
+          native/apple/Gallery/gallery.sh macos
+          native/apple/Gallery/gallery.sh ios "$device"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gallery-apple
+          path: native/apple/Gallery/.build/gallery/*.png
+          include-hidden-files: true
+          retention-days: 7
 
   android:
     name: Android (Jetpack Compose)
@@ -48,7 +61,13 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
-      - run: ./gradlew :tokens:testDebugUnitTest :tokens:lintRelease :tokens:publishToMavenLocal
+      - run: ./gradlew testDebugUnitTest lintRelease publishToMavenLocal
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: gallery-android
+          path: native/android/components/build/gallery/*.png
+          retention-days: 7
 
   windows:
     name: Windows (WinUI 3)
@@ -61,16 +80,28 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: dotnet pack LiteDS.Tokens -c Release -o artifacts
-      - name: Build an app with the package
-        run: dotnet build TestApp -c Release -p:Platform=x64 -o TestApp/out
-      - name: Read the tokens in the running app
+      - run: dotnet pack LiteDS.Components -c Release -o artifacts
+      - name: Build apps with the packages
         run: |
-          $app = Start-Process TestApp/out/TestApp.exe -PassThru
-          if (-not $app.WaitForExit(60000)) { $app.Kill(); throw "The app did not finish in 60 seconds" }
-          if (Test-Path TestApp/out/result.txt) { Get-Content TestApp/out/result.txt }
-          if ($app.ExitCode -ne 0) { throw "Exit code $($app.ExitCode)" }
+          dotnet build TestApp -c Release -p:Platform=x64 -o TestApp/out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build ComponentsTestApp -c Release -p:Platform=x64 -o ComponentsTestApp/out
+      - name: Check the tokens and controls in the running apps
+        run: |
+          foreach ($name in "TestApp", "ComponentsTestApp") {
+            $app = Start-Process "$name/out/$name.exe" -PassThru
+            if (-not $app.WaitForExit(120000)) { $app.Kill(); throw "$name did not finish in 120 seconds" }
+            if (Test-Path "$name/out/result.txt") { Get-Content "$name/out/result.txt" }
+            if ($app.ExitCode -ne 0) { throw "${name}: exit code $($app.ExitCode)" }
+          }
       - uses: actions/upload-artifact@v7
         with:
           name: nuget
           path: native/windows/artifacts/*.nupkg
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: gallery-windows
+          path: native/windows/ComponentsTestApp/out/gallery/*.png
           retention-days: 7

@@ -7,10 +7,17 @@ let package = Package(
   name: "LiteDS",
   platforms: [.iOS(.v16), .macOS(.v13)],
   products: [
-    .library(name: "LiteDS", targets: ["LiteDS"])
+    .library(name: "LiteDS", targets: ["LiteDS"]),
+    .library(name: "LiteDSComponents", targets: ["LiteDSComponents"]),
   ],
   targets: [
     .target(name: "LiteDS", path: "native/apple/Sources/LiteDS"),
+    .target(name: "LiteDSComponents", dependencies: ["LiteDS"], path: "native/apple/Sources/LiteDSComponents"),
     .testTarget(name: "LiteDSTests", dependencies: ["LiteDS"], path: "native/apple/Tests/LiteDSTests"),
+    .testTarget(
+      name: "LiteDSComponentsTests",
+      dependencies: ["LiteDSComponents"],
+      path: "native/apple/Tests/LiteDSComponentsTests"
+    ),
   ]
 )

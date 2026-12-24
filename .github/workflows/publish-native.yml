@@ -1,8 +1,9 @@
 name: Publish native packages
 
 # Manual only: Actions → "Publish native packages" → Run workflow (or dispatched from a cloud session). First compiles and
-# tests every native package (native.yml), then publishes liteds-tokens to Maven Central and LiteDS.Tokens to NuGet at
-# the website's version, skipping one that is already there. Swift needs no publish: apps read the vX.Y.Z tag.
+# tests every native package (native.yml), then publishes liteds-tokens and liteds-components to Maven Central and
+# LiteDS.Tokens and LiteDS.Components to NuGet at the website's version, skipping one that is already there. Tokens go
+# first: the components depend on them. Swift needs no publish: apps read the vX.Y.Z tag.
 # A version on Maven Central can never be changed or removed, so run it dry first. A real publish works only from `main`.
 # - Maven Central: secrets of the `release` environment (MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD, GPG_PRIVATE_KEY,
 #   GPG_PASSPHRASE).
@@ -70,7 +71,7 @@ jobs:
       - name: Build and sign (dry run)
         if: ${{ inputs.dry_run }}
         run: |
-          ./gradlew :tokens:publishToMavenLocal
+          ./gradlew publishToMavenLocal
           find ~/.m2/repository/io/github/rahmanhp -type f
       # Maven Central checks the signature against a public keyserver. Only the public half of the key is sent.
       - name: Send the public key to the keyserver
@@ -84,7 +85,7 @@ jobs:
         if: ${{ !inputs.dry_run }}
         run: |
           version=$(node -p "require('../../package.json').version")
-          for module in tokens; do
+          for module in tokens components; do
             if curl -fsSo /dev/null "https://repo1.maven.org/maven2/io/github/rahmanhp/liteds-$module/$version/liteds-$module-$version.pom"; then
               echo "::notice::liteds-$module $version is already on Maven Central, skipping."
             else
@@ -115,4 +116,7 @@ jobs:
           user: rahmanhp
       - name: Publish
         if: ${{ !inputs.dry_run }}
-        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: |
+          for name in LiteDS.Tokens LiteDS.Components; do
+            dotnet nuget push "artifacts/$name.*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          done

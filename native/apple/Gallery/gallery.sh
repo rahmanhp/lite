@@ -1,8 +1,8 @@
 #!/bin/bash
 # Takes pictures of every component in Light and Dark: gallery.sh macos, or gallery.sh ios <simulator id>.
-# They go to native/apple/.build/gallery.
+# They go to native/apple/Gallery/.build/gallery.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")"
 out="$PWD/.build/gallery"
 id=app.vercel.litedesignsystem.gallery
 mkdir -p "$out"
