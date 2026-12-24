@@ -46,7 +46,7 @@ else
   xcrun simctl install "$device" "$app"
   for mode in light dark; do
     xcrun simctl ui "$device" appearance "$mode"
-    for page in controls input list navigation; do
+    for page in controls input list navigation chat-messages chat-work chat-questions chat-input chat-conversation chat-list; do
       xcrun simctl launch --terminate-running-process "$device" "$id" "$page"
       sleep 4
       xcrun simctl io "$device" screenshot "$out/ios-$page-$mode.png"

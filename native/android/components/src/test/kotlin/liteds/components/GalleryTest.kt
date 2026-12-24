@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHostState
@@ -24,6 +25,8 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import java.io.File
 import liteds.tokens.LiteSpace
@@ -190,10 +193,90 @@ class GalleryTest(private val dark: Boolean) {
         LiteBottomSheetScaffold({ Text("Sheet") }, sheetPeekHeight = 120.dp) { Text("Content") }
     }
 
+    @Test
+    fun chatMessages() = draw("chat-messages") {
+        LiteMessage("Can you plan three days in Kyoto?", from = LiteMessageFrom.User)
+        LiteMessage(
+            "Sure. Start in Higashiyama, then spend a day in Arashiyama and one around the station.",
+            actions = {
+                LiteBranchSwitcher(1, 3, {})
+                LiteMessageActions("Sure", rating = LiteMessageRating.Good, onRatingChange = {}, onRetry = {})
+            },
+        )
+        LiteMessage("Which of them is best for", status = LiteMessageStatus.Writing)
+        LiteMessage("Here is the first part", status = LiteMessageStatus.Error, error = "The connection was lost.", onRetry = {})
+        LiteTypingIndicator()
+        LiteSources(Pages)
+        Row { Pages.forEachIndexed { i, page -> LiteSourceMark(page, i + 1, Modifier.padding(end = LiteSpace.S1)) } }
+    }
+
+    @Test
+    fun chatWork() = draw("chat-work") {
+        LiteReasoning(LiteReasoningStatus.Thinking) {}
+        LiteReasoning(LiteReasoningStatus.Done, seconds = 8, initiallyOpen = true) {
+            Text("Compare the opening hours of the temples.")
+            Text("Group the places that are close to each other.")
+        }
+        LiteToolCall("Search files", details = "Looking for “Kyoto”")
+        LiteToolCall("Search files", status = LiteToolCallStatus.Done, details = "3 files", input = "{ \"query\": \"Kyoto\" }", initiallyOpen = true)
+        LiteToolCall("Send email", status = LiteToolCallStatus.Error, details = "No access to the mailbox", onRetry = {})
+    }
+
+    @Test
+    fun chatQuestions() = draw("chat-questions") {
+        LiteApproval("Send this email?", {}, {}, details = "To 3 people. This can’t be undone.")
+        LiteApproval("Send this email?", {}, {}, status = LiteApprovalStatus.Approved, result = "Allowed once, at 9:41")
+        LiteClarifyingQuestion("How do you want to travel?", listOf("By train", "By car"), {}, onSkip = {})
+        LiteClarifyingQuestion("How long?", listOf("3 days", "5 days"), {}, answered = listOf("3 days"))
+    }
+
+    @Test
+    fun chatInput() = draw("chat-input") {
+        LiteSuggestions(listOf("Plan a trip", "Write an email", "Explain this code"), {})
+        LiteSuggestions(listOf("Plan a trip", "Write an email"), {}, layout = LiteSuggestionsLayout.List)
+        LiteAttachment("A very long name of a quarterly report.pdf", size = 2_400_000, onRemove = {})
+        LiteAttachment("photo.jpg", status = LiteAttachmentStatus.Uploading, progress = 0.4f, onRemove = {})
+        LiteAttachment("notes.docx", status = LiteAttachmentStatus.Error, onRetry = {}, onRemove = {})
+        LiteContextMeter(170_000, 200_000, variant = LiteContextMeterVariant.Bar)
+        LitePromptInput(TextFieldState(), {}, onAdd = {}, toolbar = {
+            LiteModelPicker(listOf(LiteModel("fast", "Fast")), "fast", {}, Modifier.weight(1f, fill = false))
+            LiteContextMeter(64_000, 200_000)
+        })
+        LitePromptInput(TextFieldState("Make it shorter"), {}, writing = true, onAdd = {}, message = "You can send this when the reply is done.")
+    }
+
+    @Test
+    fun chatConversation() = draw("chat-conversation") {
+        LiteConversation(listOf("Plan three days in Kyoto", "Sure. Start in Higashiyama."), { it }, { it.startsWith("Plan") }) {
+            LiteMessage(it, from = if (it.startsWith("Plan")) LiteMessageFrom.User else LiteMessageFrom.Assistant)
+        }
+    }
+
+    @Test
+    fun chatList() = draw("chat-list") {
+        val now = System.currentTimeMillis()
+        val titles = listOf("Three days in Kyoto", "A very long title about the quarterly report", "Dinner ideas", "Old plans")
+        val items = titles.mapIndexed { i, title -> LiteConversationItem(title, title, now - i * i * 86_400_000L * 4) }
+        LiteConversationList(items, {}, selectedId = titles[0], onNew = {}, menu = { _, _ -> })
+        LiteConversationList(emptyList(), {})
+        LiteSourceList(Pages)
+    }
+
+    @Test
+    fun chatModels() = draw("chat-models", tap = "Model, Deep") {
+        LiteModelPicker(listOf(LiteModel("fast", "Fast", "Quick answers"), LiteModel("deep", "Deep", "Hard problems")), "deep", {})
+    }
+
+    private val Pages = listOf(
+        LiteSource("Kyoto travel guide", "https://www.example.com/kyoto"),
+        LiteSource("Temples by season", "https://example.org/temples"),
+        LiteSource("brief.pdf", address = "brief.pdf, page 4"),
+    )
+
     @Composable
     private fun Sample() = Icon(CheckIcon, contentDescription = "Sample")
 
-    private fun draw(name: String, content: @Composable ColumnScope.() -> Unit) {
+    private fun draw(name: String, tap: String? = null, content: @Composable ColumnScope.() -> Unit) {
         compose.setContent {
             LiteMaterialTheme(dark) {
                 Column(
@@ -203,6 +286,7 @@ class GalleryTest(private val dark: Boolean) {
                 )
             }
         }
+        if (tap != null) compose.onNodeWithContentDescription(tap).performClick()
         compose.waitForIdle()
         // The last root is the open menu, dialog or sheet when there is one.
         val view = (compose.onAllNodes(isRoot()).onLast().fetchSemanticsNode().root as ViewRootForTest).view.rootView

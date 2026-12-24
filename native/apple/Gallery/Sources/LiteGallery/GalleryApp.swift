@@ -29,7 +29,10 @@ struct GalleryApp: App {
 }
 
 struct GalleryPage: View {
-  static let names = ["controls", "input", "list", "navigation"]
+  static let names = [
+    "controls", "input", "list", "chat-messages", "chat-work", "chat-questions", "chat-input", "chat-conversation", "chat-list",
+    "navigation",
+  ]
   let name: String
 
   var body: some View {
@@ -41,6 +44,12 @@ struct GalleryPage: View {
     #endif
     case "list": ListGallery()
     case "navigation": NavigationGallery()
+    case "chat-messages": ChatMessagesGallery()
+    case "chat-work": ChatWorkGallery()
+    case "chat-questions": ChatQuestionsGallery()
+    case "chat-input": ChatInputGallery()
+    case "chat-conversation": ChatConversationGallery()
+    case "chat-list": ChatListGallery()
     default: ControlsGallery()
     }
   }
