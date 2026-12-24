@@ -470,7 +470,7 @@ const OUTPUTS = [
 const OUT = join(ROOT, OUTPUTS[0].path);
 const build = () => buildCss();
 
-module.exports = { ROOT, OUT, OUTPUTS, build, buildCss, buildSwift, buildKotlin, buildXaml, buildNames, buildReactNative };
+module.exports = { ROOT, OUT, OUTPUTS, load, semanticModes, resolveHex, build, buildCss, buildSwift, buildKotlin, buildXaml, buildNames, buildReactNative };
 
 if (require.main === module) {
   const tokens = load();

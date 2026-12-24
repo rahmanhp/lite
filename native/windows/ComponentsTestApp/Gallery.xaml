@@ -1,0 +1,101 @@
+<UserControl
+    x:Class="ComponentsTestApp.Gallery"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Width="760">
+  <Grid Padding="{StaticResource LiteSpace6}" Background="{ThemeResource LiteBgBrush}">
+    <StackPanel Spacing="{StaticResource LiteSpace4}">
+      <TitleBar x:Name="Title" Title="Lite Notes" Subtitle="Draft" Background="{ThemeResource LiteSurfaceBrush}" />
+
+      <StackPanel Orientation="Horizontal" Spacing="{StaticResource LiteSpace2}">
+        <Button x:Name="Accent" Content="Save" Style="{StaticResource AccentButtonStyle}" />
+        <Button x:Name="Standard" Content="Cancel" />
+        <Button x:Name="Subtle" Content="Skip" Style="{StaticResource SubtleButtonStyle}" />
+        <Button Content="Disabled" IsEnabled="False" />
+        <Button Content="Disabled" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" />
+        <HyperlinkButton x:Name="Link" Content="Read more" />
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="{StaticResource LiteSpace2}">
+        <ToggleButton Content="Favorite" />
+        <ToggleButton x:Name="Checked" Content="Favorite" IsChecked="True" />
+        <SplitButton Content="New note" />
+        <DropDownButton Content="Sort" />
+      </StackPanel>
+
+      <Grid ColumnSpacing="{StaticResource LiteSpace4}" RowSpacing="{StaticResource LiteSpace4}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition />
+          <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBox x:Name="Field" Header="Display name" PlaceholderText="Enter a name" />
+        <TextBox Grid.Column="1" Header="Disabled" Text="Ana" IsEnabled="False" />
+        <ComboBox x:Name="Combo" Grid.Row="1" Header="Language" HorizontalAlignment="Stretch" SelectedIndex="0">
+          <ComboBoxItem Content="English" />
+          <ComboBoxItem Content="Indonesian" />
+        </ComboBox>
+        <NumberBox Grid.Row="1" Grid.Column="1" Header="Copies" SpinButtonPlacementMode="Inline" Value="2" />
+      </Grid>
+
+      <StackPanel Orientation="Horizontal" Spacing="{StaticResource LiteSpace4}">
+        <CheckBox Content="Sync on startup" />
+        <CheckBox x:Name="Tick" Content="Sync on startup" IsChecked="True" />
+        <CheckBox Content="All" IsChecked="{x:Null}" IsThreeState="True" />
+        <CheckBox Content="Disabled" IsChecked="True" IsEnabled="False" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="{StaticResource LiteSpace4}">
+        <RadioButton Content="Light" />
+        <RadioButton x:Name="Radio" Content="Dark" IsChecked="True" />
+        <ToggleSwitch Header="Sync notes" />
+        <ToggleSwitch x:Name="Switch" Header="Sync notes" IsOn="True" />
+      </StackPanel>
+
+      <Slider x:Name="Volume" Header="Volume" Value="60" />
+      <ProgressBar x:Name="Progress" Value="60" />
+      <ProgressBar ShowError="True" Value="60" />
+      <StackPanel Orientation="Horizontal" Spacing="{StaticResource LiteSpace4}">
+        <ProgressRing IsIndeterminate="False" Value="70" />
+        <PersonPicture x:Name="Person" Height="40" Initials="AP" Width="40" />
+        <InfoBadge Value="8" VerticalAlignment="Center" />
+      </StackPanel>
+
+      <InfoBar x:Name="Info" IsOpen="True" Message="Restart to use it." Title="Update ready">
+        <InfoBar.ActionButton>
+          <Button Content="Restart" />
+        </InfoBar.ActionButton>
+      </InfoBar>
+      <InfoBar IsOpen="True" Message="All notes are synced." Severity="Success" Title="Synced" />
+      <InfoBar IsOpen="True" Message="Storage is almost full." Severity="Warning" Title="Storage" />
+      <InfoBar x:Name="Error" IsOpen="True" Message="Check your connection." Severity="Error" Title="Could not sync" />
+
+      <SelectorBar>
+        <SelectorBarItem IsSelected="True" Text="Recent" />
+        <SelectorBarItem Text="Shared" />
+        <SelectorBarItem Text="Favorites" />
+      </SelectorBar>
+      <BreadcrumbBar x:Name="Path" />
+
+      <ListView SelectedIndex="1">
+        <ListViewItem Content="Meeting notes" />
+        <ListViewItem Content="Launch plan" />
+        <ListViewItem Content="Ideas" />
+      </ListView>
+      <Expander x:Name="Settings" Header="Sync settings" HorizontalAlignment="Stretch" IsExpanded="True">
+        <TextBlock Text="Choose what syncs between devices." />
+      </Expander>
+
+      <NavigationView x:Name="Navigation" Height="240" IsBackButtonVisible="Collapsed" PaneDisplayMode="Left" OpenPaneLength="220">
+        <NavigationView.MenuItems>
+          <NavigationViewItem Content="Home" Icon="Home" />
+          <NavigationViewItem Content="Notes" Icon="Document" IsSelected="True" />
+          <NavigationViewItem Content="Shared" Icon="People" />
+        </NavigationView.MenuItems>
+        <TextBlock Padding="16" Text="Notes" />
+      </NavigationView>
+    </StackPanel>
+  </Grid>
+</UserControl>

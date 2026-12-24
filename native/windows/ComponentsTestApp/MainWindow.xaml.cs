@@ -1,0 +1,114 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
+using System.Threading.Tasks;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
+using Windows.Graphics.Imaging;
+using Windows.Storage.Streams;
+
+namespace ComponentsTestApp;
+
+public sealed partial class MainWindow : Window
+{
+    private static readonly string Pictures = Path.Combine(AppContext.BaseDirectory, "gallery");
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        Root.Loaded += async (_, _) =>
+        {
+            try
+            {
+                App.Finish(await Run());
+            }
+            catch (Exception e)
+            {
+                App.Finish(e.ToString());
+            }
+        };
+    }
+
+    private async Task<string?> Run()
+    {
+        Directory.CreateDirectory(Pictures);
+        await Task.Delay(1500); // entrance animations
+        var problems = new List<string>();
+        foreach (var gallery in new[] { Light, Dark })
+        {
+            string theme = gallery.RequestedTheme.ToString().ToLowerInvariant();
+            problems.AddRange(gallery.Check());
+            await Save(gallery, $"windows-{theme}");
+            await SavePopups(gallery, theme);
+        }
+        return problems.Count == 0 ? null : string.Join(Environment.NewLine, problems);
+    }
+
+    /// <summary>Dialog, flyout, menu and tooltip draw in popups of their own, so they get their own pictures.</summary>
+    private async Task SavePopups(Gallery gallery, string theme)
+    {
+        var menu = new MenuFlyout();
+        menu.Items.Add(new MenuFlyoutItem { Text = "Copy", KeyboardAcceleratorTextOverride = "Ctrl+C" });
+        menu.Items.Add(new MenuFlyoutItem { Text = "Duplicate" });
+        menu.Items.Add(new MenuFlyoutSeparator());
+        menu.Items.Add(new ToggleMenuFlyoutItem { Text = "Pinned", IsChecked = true });
+        menu.Items.Add(new MenuFlyoutItem { Text = "Delete", IsEnabled = false });
+        await SaveFlyout(menu, gallery, $"windows-menu-{theme}");
+
+        var text = new StackPanel { Spacing = 8 };
+        text.Children.Add(new TextBlock { Text = "Delete this note?" });
+        text.Children.Add(new Button { Content = "Delete", Style = (Style)Application.Current.Resources["AccentButtonStyle"] });
+        await SaveFlyout(new Flyout { Content = text }, gallery, $"windows-flyout-{theme}");
+
+        var tip = new ToolTip { Content = "Bold (Ctrl+B)", RequestedTheme = gallery.RequestedTheme };
+        ToolTipService.SetToolTip(gallery.Anchor, tip);
+        tip.IsOpen = true;
+        await Task.Delay(500);
+        await Save(tip, $"windows-tooltip-{theme}");
+        tip.IsOpen = false;
+
+        var dialog = new ContentDialog
+        {
+            XamlRoot = Root.XamlRoot,
+            RequestedTheme = gallery.RequestedTheme,
+            Title = "Save changes?",
+            Content = "Your changes will be lost if you don't save them.",
+            PrimaryButtonText = "Save",
+            CloseButtonText = "Cancel",
+            DefaultButton = ContentDialogButton.Primary,
+        };
+        var closed = dialog.ShowAsync();
+        await Task.Delay(700);
+        await Save(dialog, $"windows-dialog-{theme}");
+        dialog.Hide();
+        await closed;
+    }
+
+    private async Task SaveFlyout(FlyoutBase flyout, Gallery gallery, string name)
+    {
+        flyout.ShowAt(gallery.Anchor);
+        await Task.Delay(700);
+        var child = VisualTreeHelper.GetOpenPopupsForXamlRoot(Root.XamlRoot).Select(p => p.Child).First(c => c is FlyoutPresenter or MenuFlyoutPresenter);
+        await Save(child, name);
+        flyout.Hide();
+        await Task.Delay(300);
+    }
+
+    private static async Task Save(UIElement element, string name)
+    {
+        var bitmap = new RenderTargetBitmap();
+        await bitmap.RenderAsync(element);
+        byte[] pixels = (await bitmap.GetPixelsAsync()).ToArray();
+        using var stream = new InMemoryRandomAccessStream();
+        var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, stream);
+        encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied, (uint)bitmap.PixelWidth, (uint)bitmap.PixelHeight, 96, 96, pixels);
+        await encoder.FlushAsync();
+        using var file = File.Create(Path.Combine(Pictures, $"{name}.png"));
+        await stream.AsStreamForRead().CopyToAsync(file);
+    }
+}
