@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.0.3](https://litedesignsystem.vercel.app) (2026-12-24)
+
+### Features
+
+* 16 AI chat components for the Web, from Prompt input and Conversation to Tool call, Approval and Sources, each with its own page and live demos
+
 ## [0.0.2](https://litedesignsystem.vercel.app) (2026-12-24)
 
 ### Features
