@@ -1,6 +1,6 @@
 {
   "name": "@liteds/css",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://litedesignsystem.vercel.app",
   "repository": {
@@ -37,7 +37,7 @@
     }
   },
   "dependencies": {
-    "@liteds/tokens": "0.0.2"
+    "@liteds/tokens": "0.0.3"
   },
   "peerDependencies": {
     "tailwindcss": "^4.0.0"
