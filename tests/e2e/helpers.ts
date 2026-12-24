@@ -97,6 +97,24 @@ export const ROUTES = [
   "/components/web/attachment",
   "/components/web/model-picker",
   "/components/web/context-meter",
+  "/components/web/plan",
+  "/components/web/task-list",
+  "/components/web/checkpoint",
+  "/components/web/queue",
+  "/components/web/agent-card",
+  "/components/web/subagent-tree",
+  "/components/web/run-timeline",
+  "/components/web/artifact-panel",
+  "/components/web/diff-viewer",
+  "/components/web/terminal",
+  "/components/web/stack-trace",
+  "/components/web/test-results",
+  "/components/web/web-preview",
+  "/components/web/voice-input",
+  "/components/web/voice-orb",
+  "/components/web/transcript",
+  "/components/web/image-generation",
+  "/components/web/workflow-canvas",
   "/components/ios/button",
   "/components/ios/icon-button",
   "/components/ios/segmented-control",
@@ -241,4 +259,8 @@ export async function openPage(page: Page, path: string) {
   await page.route("**/_vercel/**", (route) => route.fulfill({ status: 204, body: "" }));
   await page.goto(path);
   await page.waitForLoadState("networkidle");
+  // A page with a lot on it, such as /preview, can be quiet on the network before React has taken over every button.
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll("button")].every((button) => Object.keys(button).some((key) => key.startsWith("__reactProps"))),
+  );
 }

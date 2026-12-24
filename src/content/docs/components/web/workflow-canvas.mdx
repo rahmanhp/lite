@@ -1,0 +1,61 @@
+<Preview label="A workflow with a branch. Run again plays it, and the steps can be dragged." className="p-4 sm:px-6 sm:py-10">
+  <WorkflowCanvasDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="The same workflow from top to bottom." className="p-4 sm:px-6 sm:py-10">
+  <WorkflowCanvasDemo down />
+</Preview>
+
+- Not started: a dashed ring and a gray line.
+- Working: a blue border, and the line into the step moves.
+- Needs you and Failed: a border in the warning or danger color, with the reason in `details`.
+- Done: a check, and the lines between finished steps turn green.
+- Chosen: a ring. Show the settings of that step next to the canvas.
+
+## Layout
+
+- Steps are laid out by themselves. Set `position` on a step to place it yourself, and save it in `onStepMove`.
+- From left to right on wide screens, from top to bottom on phones.
+- It fills the height of its parent. Give it at least 360px.
+- The page still scrolls over the canvas. Zoom with a pinch, with Ctrl or ⌘ and the wheel, or with the buttons.
+
+## Accessibility
+
+- Tab goes from step to step in the order of `steps`. Enter chooses one, and the arrow keys then move it.
+- A step is read with its state and where it leads: "Sort it, Lite Fast, Working, leads to Write an answer and Make a ticket".
+- The zoom buttons have names and work with a keyboard.
+- With reduced motion, the lines stand still and zooming is instant.
+
+## Code
+
+```tsx
+import { WorkflowCanvas } from "@/components/ui/workflow-canvas";
+
+<div className="h-90">
+  <WorkflowCanvas
+    steps={[
+      { id: "form", title: "New request", status: "done" },
+      { id: "sort", title: "Sort it", status: "running" },
+    ]}
+    links={[{ from: "form", to: "sort" }]}
+    value={step}
+    onValueChange={setStep}
+  />
+</div>
+```
+
+| Prop          | Type                             | Default   |
+| ------------- | -------------------------------- | --------- |
+| steps         | `WorkflowStep[]`                 | required  |
+| links         | `WorkflowLink[]`                 | required  |
+| direction     | `"right"` / `"down"`             | `"right"` |
+| value         | `string`                         | —         |
+| onValueChange | `(id: string) => void`           | —         |
+| onStepMove    | `(id: string, position) => void` | —         |
+| labels        | `Partial<Labels>`                | English   |
+
+Workflow Canvas is built on [React Flow](https://reactflow.dev). `@liteds/cli add workflow-canvas` installs it for you.

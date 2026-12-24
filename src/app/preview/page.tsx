@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteLogo } from "@/components/site-logo";
 import { preview as copy } from "@/content/preview";
 import { ActionsPreview } from "./actions";
+import { AgentsPreview } from "./agents";
 import { ChatPreview } from "./chat";
 import { DataPreview } from "./data";
 import { DisplayPreview } from "./display";
@@ -95,6 +96,24 @@ const SECTIONS = [
   ["attachment", copy.sections.attachment.title],
   ["model-picker", copy.sections.modelPicker.title],
   ["context-meter", copy.sections.contextMeter.title],
+  ["plan", copy.sections.plan.title],
+  ["task-list", copy.sections.taskList.title],
+  ["checkpoint", copy.sections.checkpoint.title],
+  ["queue", copy.sections.queue.title],
+  ["agent-card", copy.sections.agentCard.title],
+  ["subagent-tree", copy.sections.subagentTree.title],
+  ["run-timeline", copy.sections.runTimeline.title],
+  ["artifact-panel", copy.sections.artifactPanel.title],
+  ["diff-viewer", copy.sections.diffViewer.title],
+  ["terminal", copy.sections.terminal.title],
+  ["stack-trace", copy.sections.stackTrace.title],
+  ["test-results", copy.sections.testResults.title],
+  ["web-preview", copy.sections.webPreview.title],
+  ["voice-input", copy.sections.voiceInput.title],
+  ["voice-orb", copy.sections.voiceOrb.title],
+  ["transcript", copy.sections.transcript.title],
+  ["image-generation", copy.sections.imageGeneration.title],
+  ["workflow-canvas", copy.sections.workflowCanvas.title],
 ] as const;
 
 export default function PreviewPage() {
@@ -132,6 +151,7 @@ export default function PreviewPage() {
         <DisplayPreview />
         <DataPreview />
         <ChatPreview />
+        <AgentsPreview />
       </main>
     </div>
   );

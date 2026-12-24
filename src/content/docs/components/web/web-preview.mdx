@@ -1,0 +1,57 @@
+<Preview label="A page at the width of a desktop, a tablet or a phone." className="p-4 sm:px-6 sm:py-10">
+  <WebPreviewDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A page that did not load." className="p-4 sm:px-6 sm:py-10">
+  <WebPreviewDemo error />
+</Preview>
+
+- Loading: a line moves under the header.
+- Ready: the page comes in with a fade.
+- Error: what happened and what to do next.
+
+## Layout
+
+- It fills the height of its parent. Give it at least 360px.
+- The width switch hides on phones, where the page already has that width.
+- Back and Forward show up when you set `onBack` or `onForward`.
+- Inside Artifact Panel, use it as the preview of a web page.
+
+## Accessibility
+
+- Set `title` to what the page is. Screen readers read it before the page.
+- The sizes are toggle buttons that say which one is on.
+- The start of loading is announced.
+
+## Code
+
+```tsx
+import { WebPreview } from "@/components/ui/web-preview";
+
+<WebPreview
+  title="The welcome page"
+  src="https://preview.example.com"
+  device={device}
+  onDeviceChange={setDevice}
+/>
+```
+
+| Prop               | Type                                  | Default                       |
+| ------------------ | ------------------------------------- | ----------------------------- |
+| title              | `string`                              | required                      |
+| src / html         | `string`                              | —                             |
+| address            | `string`                              | `src`                         |
+| onAddressChange    | `(address: string) => void`           | —                             |
+| onBack / onForward | `() => void`                          | —                             |
+| status             | `"ready"` / `"loading"` / `"error"`   | `"ready"`                     |
+| device             | `"desktop"` / `"tablet"` / `"mobile"` | `"desktop"`                   |
+| onDeviceChange     | `(device) => void`                    | —                             |
+| openHref           | `string`                              | —                             |
+| sandbox            | `string`                              | `"allow-scripts allow-forms"` |
+| labels             | `Partial<Labels>`                     | English                       |
+
+The page runs in a sandbox and cannot reach your site. Only add `allow-same-origin` for a page on another domain that you trust.

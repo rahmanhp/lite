@@ -1,0 +1,47 @@
+<Preview label="Three waiting messages. Drag one by its handle to change the order." className="p-4 sm:px-6 sm:py-10">
+  <QueueDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- Default: the handle, the text and the buttons you set.
+- Dragging: the row lifts and the others make room.
+- Empty: the queue goes away. It needs no empty state.
+
+## Layout
+
+- Put it right above Prompt Input, with the same width.
+- The first row is sent first.
+- Long messages are cut after two lines. The whole text shows on hover.
+- Edit puts the text back in Prompt Input and takes the row away.
+
+## Accessibility
+
+- The order can be changed without dragging: focus a handle and press the up or down arrow key.
+- The new place is announced: "Moved to 2 of 3". The focus stays on the handle.
+- After Remove, the focus goes to the next message.
+- Every button has the message in its name.
+- With reduced motion, rows change places at once.
+
+## Code
+
+```tsx
+import { Queue } from "@/components/ui/queue";
+
+const [items, setItems] = useState([{ id: "1", text: "Check it on a small phone too" }]);
+
+<Queue items={items} onItemsChange={setItems} onSendNow={send} onEdit={edit} />
+```
+
+| Prop          | Type                           | Default     |
+| ------------- | ------------------------------ | ----------- |
+| items         | `QueueItem[]`                  | required    |
+| onItemsChange | `(items: QueueItem[]) => void` | required    |
+| title         | `string`                       | `"Up next"` |
+| onSendNow     | `(item: QueueItem) => void`    | —           |
+| onEdit        | `(item: QueueItem) => void`    | —           |
+| labels        | `Partial<Labels>`              | English     |
+
+Queue uses [Motion](https://motion.dev) for dragging. `@liteds/cli add queue` installs it for you.

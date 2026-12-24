@@ -79,6 +79,30 @@ export const catalog = {
       sources: { icons: ["P", "L", "T"], count: "3 sources" },
       file: { name: "brief.pdf", details: "PDF · 1.2 MB" },
     },
+    agents: {
+      plan: ["Add dark colors", "Add a switch", "Check contrast"],
+      start: "Start",
+      tasks: ["Read the tokens", "Add dark values", "Run the tests"],
+      tasksDone: "1 of 3",
+      checkpoint: "Before the change",
+      queue: ["Check it on a phone", "Use shorter labels"],
+      agent: { name: "Researcher", status: "Working", activity: "Reading 6 of 14 pages" },
+      tree: ["Lead", "Researcher", "Writer"],
+      spans: ["Plan", "Search", "Write"],
+      artifact: { title: "Welcome page", views: ["Preview", "Code"] },
+      diff: ["const theme = light", "const theme = dark", "apply(theme)"],
+      terminal: { command: "npm test", lines: ["20 passed", "1 skipped"] },
+      stack: { name: "TypeError", message: "color is undefined", frames: ["theme.ts:9", "header.tsx:14"] },
+      tests: { summary: "1 of 5 tests failed", rows: ["uses light first", "changes the theme"] },
+      web: "localhost:3000",
+      time: "0:04",
+      transcript: [
+        ["M", "Let's pick a date."],
+        ["A", "The site is ready."],
+      ],
+      creating: "Creating 45%",
+      workflow: ["Request", "Sort", "Answer", "Ticket"],
+    },
   },
   ios: {
     continue: "Continue",
@@ -186,6 +210,6 @@ export const catalog = {
   overview: {
     getStarted: "Get started",
     automatic: "Automatic",
-    total: "163 in total",
+    total: "181 in total",
   },
 } as const;

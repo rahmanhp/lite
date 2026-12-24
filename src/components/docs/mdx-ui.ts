@@ -106,7 +106,23 @@ import { SourceList, SourceMark, Sources } from "@/components/ui/sources";
 import { Suggestion, Suggestions } from "@/components/ui/suggestions";
 import { ToolCall } from "@/components/ui/tool-call";
 import { TypingIndicator } from "@/components/ui/typing-indicator";
+import { Plan } from "@/components/ui/plan";
+import { TaskList } from "@/components/ui/task-list";
+import { Checkpoint } from "@/components/ui/checkpoint";
+import { AgentCard } from "@/components/ui/agent-card";
+import { SubagentTree } from "@/components/ui/subagent-tree";
+import { RunTimeline } from "@/components/ui/run-timeline";
+import { ArtifactPanel } from "@/components/ui/artifact-panel";
+import { DiffViewer } from "@/components/ui/diff-viewer";
+import { Terminal } from "@/components/ui/terminal";
+import { StackTrace } from "@/components/ui/stack-trace";
+import { TestResults } from "@/components/ui/test-results";
+import { WebPreview } from "@/components/ui/web-preview";
+import { VoiceInput } from "@/components/ui/voice-input";
+import { Transcript } from "@/components/ui/transcript";
+import { ImageGeneration } from "@/components/ui/image-generation";
 
+/** Queue, Voice Orb and Workflow Canvas are left out: their libraries load only with their demos (live-agents.tsx). */
 export const UI_COMPONENTS = {
   Accordion,
   AccordionItem,
@@ -312,6 +328,21 @@ export const UI_COMPONENTS = {
   Suggestions,
   ToolCall,
   TypingIndicator,
+  Plan,
+  TaskList,
+  Checkpoint,
+  AgentCard,
+  SubagentTree,
+  RunTimeline,
+  ArtifactPanel,
+  DiffViewer,
+  Terminal,
+  StackTrace,
+  TestResults,
+  WebPreview,
+  VoiceInput,
+  Transcript,
+  ImageGeneration,
 };
 
 /** Lite Icons used inside the live examples, named as in the MDX (`<PlusIcon />`). */

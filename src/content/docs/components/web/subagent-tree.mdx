@@ -1,0 +1,62 @@
+<Preview label="A lead agent and the agents it started. Press a row to pick it." className="p-4 sm:px-6 sm:py-10">
+  <SubagentTreeDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- Each row has the state, the name, the task and the time.
+- Picked: a muted row. Show the messages of that agent next to the tree.
+- Closed: the agents below are hidden. All are open at the start.
+
+## Layout
+
+- A new agent comes in under the one that started it.
+- Two or three levels are enough. Deeper trees are hard to read on a phone.
+- For how long each step took, use Run Timeline.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the agent was asked to do.">
+    <SubagentTree agents={[{ id: "a", name: "Prices", task: "Collect 5 price lists", status: "running" }]} />
+  </Do>
+  <Dont caption="Leave people guessing.">
+    <SubagentTree agents={[{ id: "a", name: "Subagent 3", status: "running" }]} />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- It is a tree with one Tab stop. The up and down arrow keys move between agents.
+- The right arrow key opens an agent or goes into it. The left one closes it or goes to its parent.
+- Home and End go to the first and last agent. Enter picks one.
+- A row is read as one line: "Researcher, Working, Compare five products, 1m 12s".
+
+## Code
+
+```tsx
+import { SubagentTree } from "@/components/ui/subagent-tree";
+
+<SubagentTree
+  agents={[
+    {
+      id: "lead",
+      name: "Lead",
+      status: "running",
+      children: [{ id: "research", name: "Researcher", status: "done", time: "1m 12s" }],
+    },
+  ]}
+  value={open}
+  onValueChange={setOpen}
+/>
+```
+
+| Prop          | Type                   | Default  |
+| ------------- | ---------------------- | -------- |
+| agents        | `AgentNode[]`          | required |
+| value         | `string`               | —        |
+| onValueChange | `(id: string) => void` | —        |
+| defaultClosed | `string[]`             | all open |
+| labels        | `Partial<Labels>`      | English  |

@@ -64,6 +64,15 @@
     var(--ease-spring-snappy);
   --animate-collapse-in: collapse-in var(--duration-slow) var(--ease-out);
   --animate-collapse-out: collapse-out var(--duration-slow) var(--ease-out);
+  /* AI agents and media: a live dot, text that is being worked on, growing bars, a cursor, a page that loads, the dots
+     of an image that is made. */
+  --animate-ping: ping var(--duration-loop) var(--ease-out) infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-bar-in: bar-in var(--duration-slower) var(--ease-out);
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-loading-bar: loading-bar var(--duration-loop) var(--ease-in-out)
+    infinite;
+  --animate-dots: dots 2.4s var(--ease-in-out) infinite;
 
   @keyframes spin {
     to {
@@ -181,12 +190,99 @@
     }
   }
 
+  @keyframes ping {
+    75%,
+    100% {
+      opacity: 0;
+      transform: scale(2.75);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  @keyframes bar-in {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes loading-bar {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+
+  @keyframes dots {
+    from {
+      mask-position: 150% 0;
+    }
+    to {
+      mask-position: -50% 0;
+    }
+  }
+
   @keyframes toast-in {
     from {
       opacity: 0;
       transform: translateY(1rem);
     }
   }
+}
+
+/* Text with a band of light that passes over it, while something is being worked on (with `animate-shimmer`). */
+@utility bg-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-fg-muted) 40%,
+    var(--color-line-strong) 50%,
+    var(--color-fg-muted) 60%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Slanted stripes over the color of a bar that still grows. */
+@utility bg-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    color-mix(in srgb, var(--color-bg) 35%, transparent) 4px 8px
+  );
+}
+
+/* A field of small dots with a band that lights them up from left to right (with `animate-dots`). */
+@utility bg-dots {
+  background-image: radial-gradient(
+    circle,
+    var(--color-link) 1.25px,
+    transparent 1.75px
+  );
+  background-size: 12px 12px;
+  background-position: center;
+  mask-image: linear-gradient(
+    100deg,
+    rgb(0 0 0 / 0.2) 30%,
+    #000 50%,
+    rgb(0 0 0 / 0.2) 70%
+  );
+  mask-size: 200% 100%;
 }
 
 html {
@@ -228,6 +324,8 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    /* A loop runs once and stops, instead of flickering. */
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
     scroll-behavior: auto !important;

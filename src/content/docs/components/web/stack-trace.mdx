@@ -1,0 +1,47 @@
+<Preview label="An error with the line that failed and the calls that led to it." className="p-4 sm:px-6 sm:py-10">
+  <StackTraceDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="An error with a message only." className="p-4 sm:px-6 sm:py-10">
+  <StackTrace className="max-w-120" stack="Error: The connection was lost" />
+</Preview>
+
+- Your own files: the name and the place in full color, as a button when `onOpen` is set.
+- Library calls: folded into one row that opens.
+- With `excerpt`: the code around the failed line.
+
+## Layout
+
+- Use it where people fix code. Everyone else needs Alert with what to do next.
+- Pass `error.stack` as it is. Chrome, Node.js, Firefox and Safari are understood.
+- Put a button such as Fix it below, not inside.
+
+## Accessibility
+
+- It is a section named after the error.
+- The calls are an ordered list. The row with library calls says if it is open.
+- The failed line has a bar at the side and a tint, so it does not depend on one color.
+- Copy takes the whole text, also the folded calls.
+
+## Code
+
+```tsx
+import { StackTrace } from "@/components/ui/stack-trace";
+
+<StackTrace
+  stack={error.stack}
+  excerpt={{ start: 7, line: 9, code }}
+  onOpen={(frame) => openInEditor(frame.file, frame.line)}
+/>
+```
+
+| Prop    | Type                                            | Default  |
+| ------- | ----------------------------------------------- | -------- |
+| stack   | `string`                                        | required |
+| excerpt | `{ start: number; line: number; code: string }` | —        |
+| onOpen  | `(frame: StackFrame) => void`                   | —        |
+| labels  | `Partial<Labels>`                               | English  |

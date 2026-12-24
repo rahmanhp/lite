@@ -1,0 +1,65 @@
+<Preview label="A web page the assistant made, with a preview, its code and three versions." className="p-4 sm:px-6 sm:py-10">
+  <ArtifactPanelDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A document that is being written." className="p-4 sm:px-6 sm:py-10">
+  <div className="h-40 w-full max-w-120">
+    <ArtifactPanel title="Market report" status="writing" preview={<p className="p-4 text-small text-fg-muted">The market grew last year.</p>} />
+  </div>
+</Preview>
+
+- Ready: the kind of work under the title.
+- Writing: a spinner and the word Writing. The work comes in below.
+- Versions: Branch Switcher shows up from two versions on.
+
+## Layout
+
+- On a wide screen, put it to the right of the conversation, next to a Resizable handle.
+- On a phone, open it over the full screen with `onClose`.
+- It fills the height of its parent, and only the work scrolls.
+- Use it for work people keep or change. A short answer stays in the message.
+
+## Accessibility
+
+- The panel is a section with the title of the work.
+- Preview and Code are tabs: the arrow keys switch between them.
+- Every icon button has a name, and Copy says when it is done.
+- The code can be reached with Tab and scrolled with the arrow keys.
+
+## Code
+
+```tsx
+import { ArtifactPanel } from "@/components/ui/artifact-panel";
+
+<ArtifactPanel
+  title="Welcome page"
+  type="Web page"
+  preview={<Page />}
+  code={source}
+  version={version}
+  versions={3}
+  onVersionChange={setVersion}
+  onClose={close}
+/>
+```
+
+| Prop               | Type                          | Default      |
+| ------------------ | ----------------------------- | ------------ |
+| title              | `string`                      | required     |
+| type               | `string`                      | —            |
+| icon               | `ReactNode`                   | a file       |
+| preview            | `ReactNode`                   | —            |
+| code               | `string`                      | —            |
+| codeView           | `ReactNode`                   | plain `code` |
+| status             | `"ready"` / `"writing"`       | `"ready"`    |
+| version / versions | `number`                      | `0` / `1`    |
+| onVersionChange    | `(version: number) => void`   | —            |
+| onDownload         | `() => void`                  | —            |
+| expanded           | `boolean`                     | `false`      |
+| onExpandedChange   | `(expanded: boolean) => void` | —            |
+| onClose            | `() => void`                  | —            |
+| labels             | `Partial<Labels>`             | English      |

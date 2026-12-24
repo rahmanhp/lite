@@ -1,0 +1,62 @@
+<Preview label="A microphone button. Press it to see a recording with a made-up voice." className="p-4 sm:px-6 sm:py-10">
+  <VoiceInputDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="Listening, writing down, and an error." className="p-4 sm:px-6 sm:py-10">
+  <div className="flex w-full flex-col gap-6">
+    <VoiceInput status="listening" level={0.4} />
+    <VoiceInput status="processing" />
+    <VoiceInput status="error" />
+  </div>
+</Preview>
+
+- Ready: one round button.
+- Listening: bars that follow the voice, the time, Cancel and Finish.
+- Processing: a spinner while the words are written down.
+- Error: what is wrong and how to fix it. The button tries again.
+
+## Layout
+
+- Put it in place of Prompt Input while people talk, or alone on a page that is only for voice.
+- Put the words in Prompt Input, so people can change them before they send.
+- Ask for the microphone on the first press, never when the page opens.
+
+## Accessibility
+
+- Finish has the focus while it listens, so Enter ends the recording. Escape cancels it.
+- The states are announced: "Listening", then "Writing down what you said".
+- The bars are decoration and hidden from screen readers.
+- Always keep a way to type.
+
+## Code
+
+```tsx
+import { VoiceInput } from "@/components/ui/voice-input";
+
+async function start() {
+  try {
+    setStream(await navigator.mediaDevices.getUserMedia({ audio: true }));
+    setStatus("listening");
+  } catch {
+    setStatus("error");
+  }
+}
+
+<VoiceInput status={status} stream={stream} onStart={start} onCancel={cancel} onFinish={finish} />
+```
+
+| Prop                          | Type                                                  | Default           |
+| ----------------------------- | ----------------------------------------------------- | ----------------- |
+| status                        | `"idle"` / `"listening"` / `"processing"` / `"error"` | `"idle"`          |
+| stream                        | `MediaStream`                                         | —                 |
+| level                         | `number` (0 to 1)                                     | —                 |
+| onStart / onCancel / onFinish | `() => void`                                          | —                 |
+| error                         | `string`                                              | microphone is off |
+| disabled                      | `boolean`                                             | `false`           |
+| labels                        | `Partial<Labels>`                                     | English           |
+
+Stop the tracks of the stream yourself after Cancel and Finish, so the browser turns its microphone sign off.

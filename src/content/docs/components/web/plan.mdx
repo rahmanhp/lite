@@ -1,0 +1,62 @@
+<Preview label="A plan with three steps. Start approves it." className="p-4 sm:px-6 sm:py-10">
+  <PlanDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A plan that is being written. Run shows the steps coming in." className="p-4 sm:px-6 sm:py-10">
+  <PlanDemo writing />
+</Preview>
+
+- Writing: steps come in one by one. There is nothing to press yet.
+- Ready: Start and Edit plan at the end.
+- Approved: the buttons go away and the plan stays in the conversation as a record.
+
+## Layout
+
+- Show a plan before work that takes long or changes many things. For one small change, just do it.
+- Three to seven steps. Put the smaller parts of a step in `details`.
+- After Start, show the progress with Task List.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what will happen, in words people know.">
+    <Plan title="Add a dark theme" steps={[{ id: "1", title: "Add dark values to the colors" }]} />
+  </Do>
+  <Dont caption="Describe the work in general.">
+    <Plan title="Theme" steps={[{ id: "1", title: "Implementation" }]} />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The steps are an ordered list inside a section with the name of the plan.
+- The end of the writing is announced once, not every step.
+- After Start, the focus stays on the plan instead of getting lost.
+
+## Code
+
+```tsx
+import { Plan } from "@/components/ui/plan";
+
+<Plan
+  title="Add a dark theme"
+  steps={[{ id: "tokens", title: "Add dark values to the color tokens", details: "tokens/color.json" }]}
+  onStart={start}
+  onEdit={edit}
+/>
+```
+
+| Prop    | Type                                   | Default   |
+| ------- | -------------------------------------- | --------- |
+| title   | `string`                               | required  |
+| steps   | `PlanStep[]`                           | required  |
+| summary | `ReactNode`                            | —         |
+| status  | `"writing"` / `"ready"` / `"approved"` | `"ready"` |
+| note    | `ReactNode`                            | —         |
+| onStart | `() => void`                           | —         |
+| onEdit  | `() => void`                           | —         |
+| labels  | `Partial<Labels>`                      | English   |

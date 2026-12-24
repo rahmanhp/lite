@@ -1,0 +1,60 @@
+<Preview label="Four images to choose from. Run again shows how they are made." className="p-4 sm:px-6 sm:py-10">
+  <ImageGenerationDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="One image half done and one that waits, then one that failed." className="p-4 sm:px-6 sm:py-10">
+  <div className="flex w-full flex-col items-center gap-6">
+    <ImageGenerationDemo state="creating" />
+    <ImageGenerationDemo state="error" />
+  </div>
+</Preview>
+
+- Waiting: a field of moving dots.
+- Creating: the picture comes up from a blur, with the progress in words.
+- Done: a press chooses the image. Download shows on hover and focus.
+- Error: only that image fails, and it can be tried again.
+
+## Layout
+
+- The room for every image is there from the start, so the page does not jump.
+- One image takes the full width. Two to four go in two columns.
+- Set `ratio` to what people asked for.
+
+## Accessibility
+
+- Write `alt` for every image. The prompt is a good start, but say what is really on it.
+- The end is announced once: "4 images are ready".
+- Choosing is a toggle button that says which image is on.
+- With reduced motion, the dots stand still.
+
+## Code
+
+```tsx
+import { ImageGeneration } from "@/components/ui/image-generation";
+
+<ImageGeneration
+  prompt="Quiet hills at dawn"
+  images={[
+    { id: "1", status: "creating", progress: 45, src: rough, alt: "Hills at dawn" },
+    { id: "2", status: "waiting", alt: "Hills at noon" },
+  ]}
+  value={chosen}
+  onValueChange={setChosen}
+  onRetry={retry}
+/>
+```
+
+| Prop          | Type                                              | Default  |
+| ------------- | ------------------------------------------------- | -------- |
+| images        | `GeneratedImage[]`                                | required |
+| prompt        | `string`                                          | —        |
+| ratio         | `"1/1"` / `"4/3"` / `"3/4"` / `"16/9"` / `"9/16"` | `"1/1"`  |
+| value         | `string`                                          | —        |
+| onValueChange | `(id: string) => void`                            | —        |
+| onDownload    | `(image: GeneratedImage) => void`                 | —        |
+| onRetry       | `(image: GeneratedImage) => void`                 | —        |
+| labels        | `Partial<Labels>`                                 | English  |

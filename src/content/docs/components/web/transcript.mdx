@@ -1,0 +1,47 @@
+<Preview label="A recording of a meeting. Press a line to play from there." className="p-4 sm:px-6 sm:py-10">
+  <TranscriptDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A live transcript. Run adds new lines." className="p-4 sm:px-6 sm:py-10">
+  <TranscriptDemo live />
+</Preview>
+
+- Playing: words light up as they are said, and the list scrolls along.
+- Live: new lines come in at the end. Words that can still change are muted.
+- Scrolled away: the list stays, and Back to now goes back.
+
+## Layout
+
+- Lines of the same person sit together under one name.
+- Give it a height with `className`, or let it grow up to 360px.
+- Set `time` from the `timeupdate` event of the audio.
+
+## Accessibility
+
+- With `onSeek`, every line is a button, and the one that plays is marked as current.
+- A live transcript is a log, so new lines are read out.
+- The colors of the people only support their names.
+- With reduced motion, the list jumps instead of scrolling.
+
+## Code
+
+```tsx
+import { Transcript } from "@/components/ui/transcript";
+
+<Transcript
+  segments={[{ id: "1", speaker: "Maya", start: 0, end: 4, text: "Thanks for joining." }]}
+  time={time}
+  onSeek={(next) => (audio.current.currentTime = next)}
+/>
+```
+
+| Prop     | Type                     | Default  |
+| -------- | ------------------------ | -------- |
+| segments | `TranscriptSegment[]`    | required |
+| time     | `number` (seconds)       | live     |
+| onSeek   | `(time: number) => void` | —        |
+| labels   | `Partial<Labels>`        | English  |

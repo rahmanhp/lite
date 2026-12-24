@@ -1,0 +1,55 @@
+<Preview label="A changed file with Accept and Reject. The icon switches to two columns." className="p-4 sm:px-6 sm:py-10">
+  <DiffViewerDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="The same change side by side." className="p-4 sm:px-6 sm:py-10">
+  <DiffViewerDemo split />
+</Preview>
+
+- One column: removed lines above the added ones. The best choice on a phone.
+- Side by side: the old file on the left and the new one on the right.
+- Folded: long parts without changes hide behind a button.
+- Waiting, Accepted and Rejected: the answer to a change, set with `status`.
+
+## Layout
+
+- It takes two texts and finds the changes itself. No patch format is needed.
+- Show one viewer per file, with the whole path as the name.
+- Give it at least 640px for the side by side view.
+
+## Accessibility
+
+- Added and removed lines have a sign and a word for screen readers, not only a color.
+- The header says how much changed: "5 lines added, 4 lines removed".
+- The lines are a table, so they can be read cell by cell.
+- Long lines wrap instead of scrolling sideways.
+
+## Code
+
+```tsx
+import { DiffViewer } from "@/components/ui/diff-viewer";
+
+<DiffViewer
+  name="src/theme.ts"
+  before={before}
+  after={after}
+  status={status}
+  onAccept={accept}
+  onReject={reject}
+/>
+```
+
+| Prop                | Type                                      | Default     |
+| ------------------- | ----------------------------------------- | ----------- |
+| name                | `string`                                  | required    |
+| before / after      | `string`                                  | required    |
+| view                | `"unified"` / `"split"`                   | `"unified"` |
+| onViewChange        | `(view: "unified" | "split") => void`     | —           |
+| context             | `number`                                  | `3`         |
+| status              | `"waiting"` / `"accepted"` / `"rejected"` | —           |
+| onAccept / onReject | `() => void`                              | —           |
+| labels              | `Partial<Labels>`                         | English     |

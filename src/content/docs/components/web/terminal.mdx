@@ -1,0 +1,51 @@
+<Preview label="Two finished commands. Run again plays the second one." className="p-4 sm:px-6 sm:py-10">
+  <TerminalDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A command that failed." className="p-4 sm:px-6 sm:py-10">
+  <TerminalDemo failed />
+</Preview>
+
+- Running: an arc in the header and a blinking cursor. It follows new lines.
+- Finished: a check.
+- Failed: a cross and the exit code.
+- Scrolled up: it stays where the reader is.
+
+## Layout
+
+- Lines wrap. After 320px the output scrolls; set another height with `className`.
+- Colors in the output (ANSI codes) become Lite colors, so they work in Light and Dark.
+- For code people can copy into a project, use Code Block. For one step with a short result, use Tool Call.
+
+## Accessibility
+
+- The output can be reached with Tab and scrolled with the arrow keys.
+- Only the start and the end of a command are announced, not every line.
+- Copy gives the plain text, without color codes.
+
+## Code
+
+```tsx
+import { Terminal } from "@/components/ui/terminal";
+
+<Terminal
+  title="lite-app"
+  entries={[
+    { id: "1", command: "npm install", output: "added 214 packages in 6s", exitCode: 0 },
+    { id: "2", command: "npm test", output },
+  ]}
+/>
+```
+
+| Prop    | Type              | Default      |
+| ------- | ----------------- | ------------ |
+| entries | `TerminalEntry[]` | required     |
+| title   | `string`          | `"Terminal"` |
+| prompt  | `string`          | `"$"`        |
+| labels  | `Partial<Labels>` | English      |
+
+Leave `exitCode` out while a command runs.

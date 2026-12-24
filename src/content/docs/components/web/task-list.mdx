@@ -1,0 +1,65 @@
+<Preview label="Four tasks, two of them done. Run again plays the whole list." className="p-4 sm:px-6 sm:py-10">
+  <TaskListDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A list with a skipped and a failed task." className="p-4 sm:px-6 sm:py-10">
+  <TaskListDemo error />
+</Preview>
+
+- Not started: a dashed ring.
+- Working: a turning arc, the title in medium and what happens now.
+- Needs you: a hand. Say what you need in `details`.
+- Done: a check, and a line drawn through the title.
+- Failed and Skipped: a cross with the reason, and a dash.
+- Closed: one line with the count and the task that runs now.
+
+## Layout
+
+- Keep it above Prompt Input or at the top of the reply, so it stays in view.
+- Do not change the order while it runs. Add new tasks at the end.
+- For what will happen before a yes, use Plan. For steps people do themselves, use Stepper.
+
+## Content
+
+<DoDont>
+  <Do caption="Start with a verb.">
+    <TaskList tasks={[{ id: "1", title: "Run the tests", status: "running" }]} />
+  </Do>
+  <Dont caption="Use names only the code knows.">
+    <TaskList tasks={[{ id: "1", title: "exec_vitest", status: "running" }]} />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Every mark has its state in words: "Done", "Working", "Failed".
+- A change is announced as a count: "2 of 4 tasks done".
+- The header is a button that says if the list is open or closed.
+
+## Code
+
+```tsx
+import { TaskList } from "@/components/ui/task-list";
+
+<TaskList
+  tasks={[
+    { id: "read", title: "Read the color tokens", status: "done" },
+    { id: "dark", title: "Add the dark values", status: "running", details: "tokens/color.json" },
+    { id: "test", title: "Run the tests" },
+  ]}
+/>
+```
+
+| Prop               | Type                      | Default   |
+| ------------------ | ------------------------- | --------- |
+| tasks              | `TaskItem[]`              | required  |
+| title              | `string`                  | `"Tasks"` |
+| open / defaultOpen | `boolean`                 | open      |
+| onOpenChange       | `(open: boolean) => void` | —         |
+| labels             | `Partial<Labels>`         | English   |
+
+The `status` of a task is `"pending"`, `"running"`, `"waiting"`, `"done"`, `"error"` or `"skipped"`.

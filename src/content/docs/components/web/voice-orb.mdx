@@ -1,0 +1,44 @@
+<Preview label="A voice orb with a made-up voice. Pick a state to see how it moves." className="p-4 sm:px-6 sm:py-10">
+  <VoiceOrbDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- Ready: it breathes slowly.
+- Listening: it swells with the voice of the person.
+- Thinking: it gets a little smaller and the colors turn fast.
+- Speaking: it swells with the voice of the assistant.
+
+## Layout
+
+- One orb per page, in the middle, with a lot of room around it.
+- Small for a corner or a call bar, medium for a dialog, large for a full page.
+- Pass the microphone as `stream` while it listens, and the sound of the assistant while it speaks.
+- Show the words too, with Transcript.
+
+## Accessibility
+
+- The state is always there in words for screen readers. `showLabel` shows it to everyone.
+- With reduced motion, the orb stands still and only the words change. Turn on `showLabel` then.
+- The orb itself is not a button. Put Mute and End next to it.
+
+## Code
+
+```tsx
+import { VoiceOrb } from "@/components/ui/voice-orb";
+
+<VoiceOrb status="listening" stream={microphone} size="lg" showLabel />
+```
+
+| Prop      | Type                                                   | Default  |
+| --------- | ------------------------------------------------------ | -------- |
+| status    | `"idle"` / `"listening"` / `"thinking"` / `"speaking"` | `"idle"` |
+| size      | `"sm"` / `"md"` / `"lg"`                               | `"md"`   |
+| stream    | `MediaStream`                                          | —        |
+| level     | `number` (0 to 1)                                      | `0`      |
+| showLabel | `boolean`                                              | `false`  |
+| labels    | `Partial<Labels>`                                      | English  |
+
+Voice Orb uses [Motion](https://motion.dev) for its springs. `@liteds/cli add voice-orb` installs it for you.

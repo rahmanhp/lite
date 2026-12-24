@@ -1,0 +1,70 @@
+<Preview label="An agent at work, with its tools, model, time and cost." className="p-4 sm:px-6 sm:py-10">
+  <AgentCardDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="An agent that needs an answer." className="p-4 sm:px-6 sm:py-10">
+  <AgentCardDemo waiting />
+</Preview>
+
+- Idle: ready for work.
+- Working: the dot sends out a ring and the activity shimmers.
+- Needs you: say what you need in `activity`, and put the answer in `actions`.
+- Done: `activity` holds the result.
+- Failed and Stopped: the reason, and a way to start again.
+
+## Layout
+
+- Use a grid of cards for a team of agents, and Subagent Tree when one agent started the others.
+- Two or three facts are enough. The rest belongs on the page of the agent.
+- One primary button at most, and only when the agent needs an answer.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what it is for.">
+    <AgentCard name="Researcher" role="Finds and compares sources" />
+  </Do>
+  <Dont caption="Show the settings.">
+    <AgentCard name="agent-07" role="temperature 0.7" />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- The card is an article with the name of the agent.
+- The state is written in words and announced when it changes.
+- The dot and the shimmer are decoration. They stop with reduced motion.
+
+## Code
+
+```tsx
+import { AgentCard } from "@/components/ui/agent-card";
+
+<AgentCard
+  name="Researcher"
+  role="Finds and compares sources"
+  status="running"
+  activity="Reading 6 of 14 pages"
+  tools={["Search", "Browser"]}
+  facts={[{ label: "Time", value: "1m 12s" }]}
+  actions={<Button size="sm" variant="secondary">Stop</Button>}
+/>
+```
+
+| Prop     | Type                                    | Default     |
+| -------- | --------------------------------------- | ----------- |
+| name     | `string`                                | required    |
+| role     | `ReactNode`                             | —           |
+| icon     | `ReactNode`                             | a robot     |
+| status   | `WorkStatus`                            | `"pending"` |
+| activity | `ReactNode`                             | —           |
+| tools    | `string[]`                              | —           |
+| facts    | `{ label: string; value: ReactNode }[]` | —           |
+| actions  | `ReactNode`                             | —           |
+| labels   | `Partial<Labels>`                       | English     |
+
+`WorkStatus` is `"pending"`, `"running"`, `"waiting"`, `"done"`, `"error"` or `"skipped"`.

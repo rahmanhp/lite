@@ -1,0 +1,61 @@
+<Preview label="A checkpoint between two messages. Restore asks before it goes back." className="p-4 sm:px-6 sm:py-10">
+  <CheckpointDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A checkpoint the conversation went back to." className="p-4 sm:px-6 sm:py-10">
+  <Checkpoint title="Before the dark theme" details="9:41" restored className="max-w-140" />
+</Preview>
+
+- Default: the name, the time and Restore.
+- Asking: what goes away, with Cancel and Go back.
+- Restored: a label in place of the button.
+
+## Layout
+
+- Put it between messages, over the full width of the conversation.
+- Save one before each change to files, not after every message.
+- After going back, hide or mute the messages below it.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the moment.">
+    <Checkpoint title="Before the dark theme" details="9:41" />
+  </Do>
+  <Dont caption="Number the versions.">
+    <Checkpoint title="Checkpoint 14" />
+  </Dont>
+</DoDont>
+
+## Accessibility
+
+- Restore asks once more in the same place. The focus moves to Cancel, the safe answer.
+- Escape closes the question and moves the focus back to Restore.
+- The result is announced: "Before the dark theme, Restored".
+
+## Code
+
+```tsx
+import { Checkpoint } from "@/components/ui/checkpoint";
+
+<Checkpoint
+  title="Before the dark theme"
+  details="9:41"
+  warning="3 later messages and 4 changed files go away."
+  restored={restored}
+  onRestore={restore}
+/>
+```
+
+| Prop      | Type              | Default  |
+| --------- | ----------------- | -------- |
+| title     | `string`          | required |
+| details   | `ReactNode`       | —        |
+| warning   | `ReactNode`       | —        |
+| onRestore | `() => void`      | —        |
+| restored  | `boolean`         | `false`  |
+| labels    | `Partial<Labels>` | English  |

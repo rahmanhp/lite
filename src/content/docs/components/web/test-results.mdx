@@ -1,0 +1,53 @@
+<Preview label="A run with one failed test. Run failed tests again fixes it." className="p-4 sm:px-6 sm:py-10">
+  <TestResultsDemo />
+</Preview>
+
+Figma: Lite Web UI Kit · React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A run without problems." className="p-4 sm:px-6 sm:py-10">
+  <TestResults className="max-w-120" suites={[{ name: "src/theme.test.ts", tests: [{ id: "1", name: "uses the light colors first", status: "passed", time: 12 }] }]} />
+</Preview>
+
+- Running: how many are done, and an arc on the tests that run.
+- Failed: how many, and the first error open.
+- Passed: one line that says so.
+- Skipped: a dash. It counts, but it is not a problem.
+
+## Layout
+
+- The filters only show results that exist.
+- Group tests by file, in the order they ran.
+- Keep the error short: what was expected, what came out, and where.
+
+## Accessibility
+
+- The headline is announced when a run starts and ends.
+- Every mark has its result in words.
+- The filters are toggle buttons that say which one is on.
+- The bar is hidden from screen readers, because the headline has the numbers.
+
+## Code
+
+```tsx
+import { TestResults } from "@/components/ui/test-results";
+
+<TestResults
+  suites={[
+    {
+      name: "src/header.test.tsx",
+      tests: [{ id: "1", name: "changes the theme", status: "failed", time: 240, error }],
+    },
+  ]}
+  onRerun={rerun}
+/>
+```
+
+| Prop    | Type              | Default  |
+| ------- | ----------------- | -------- |
+| suites  | `TestSuite[]`     | required |
+| onRerun | `() => void`      | —        |
+| labels  | `Partial<Labels>` | English  |
+
+The `status` of a test is `"passed"`, `"failed"`, `"skipped"` or `"running"`.
