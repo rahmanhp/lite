@@ -61,6 +61,11 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
+          cache-dependency-path: |
+            native/android/**/*.gradle.kts
+            native/android/gradle/libs.versions.toml
+            native/android/gradle/wrapper/gradle-wrapper.properties
+            .github/workflows/native.yml
       - run: ./gradlew testDebugUnitTest lintRelease publishToMavenLocal
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
