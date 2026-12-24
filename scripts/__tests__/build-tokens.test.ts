@@ -35,6 +35,7 @@ describe("token build", () => {
     const swift = buildSwift();
     expect(swift).toContain("public static let bg = SwiftUI.Color(liteLight: 0xFFFFFFFF, dark: 0x0A0A0AFF)");
     expect(swift).toMatch(/#if os\(macOS\)\n {4}public static let sizeTarget: CGFloat = 28\n {4}#else\n {4}public static let sizeTarget: CGFloat = 44/);
+    expect(swift).toContain("public static let `default`: CGFloat = 1");
     const kotlin = buildKotlin();
     expect(kotlin).toContain("public val Blue600: Color = Color(0xFF1955FF)");
     expect(kotlin).toContain("materialScrim = Color(0x99000000),");

@@ -140,7 +140,7 @@ public enum LiteTokens {
 
   /// Border widths (Figma border/*).
   public enum Border {
-    public static let default: CGFloat = 1
+    public static let `default`: CGFloat = 1
     public static let strong: CGFloat = 2
   }
 

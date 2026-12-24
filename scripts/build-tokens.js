@@ -183,7 +183,8 @@ function buildSwift(t = load()) {
   L.push("  }", "");
   const cgEnum = (title, doc, entries) => {
     L.push(`  /// ${doc}`, `  public enum ${title} {`);
-    for (const [name, value] of entries) L.push(`    public static let ${name}: CGFloat = ${num(value)}`);
+    // `default` is a Swift keyword: escaped where it is declared, plain where it is used (`LiteTokens.Border.default`).
+    for (const [name, value] of entries) L.push(`    public static let ${name === "default" ? "`default`" : name}: CGFloat = ${num(value)}`);
     L.push("  }", "");
   };
   cgEnum("Space", "Spacing on the 4pt grid (Figma space/*): `s4` = 16.", Object.entries(t.dimension.space).map(([k, v]) => [`s${k}`, px(v.$value)]));
