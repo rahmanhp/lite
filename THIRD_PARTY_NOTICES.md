@@ -5,11 +5,9 @@ npm dependencies are not copied into this repository; each one carries its licen
 
 ## Fonts
 
-Lite Sans and Lite Mono are embedded in the `ui.html` files in `figma-plugins/` and packed in `vendor/`, with Lite Serif.
-They are modified versions of Manrope, JetBrains Mono and Literata, made in
-[rahmanhp/litefonts](https://github.com/rahmanhp/litefonts), and stay under the SIL Open Font License 1.1.
-Copyright 2026 The Lite Fonts Project Authors. The notices of the base fonts embedded in the plugins follow; the
-notice of Literata is in the license of the package.
+Lite Sans and Lite Mono are embedded in the `ui.html` files in `figma-plugins/`. They are modified versions of Manrope
+and JetBrains Mono, made in [rahmanhp/litefonts](https://github.com/rahmanhp/litefonts), and stay under the SIL Open Font
+License 1.1. Copyright 2026 The Lite Fonts Project Authors. The notices of the base fonts follow.
 
 ### Manrope
 

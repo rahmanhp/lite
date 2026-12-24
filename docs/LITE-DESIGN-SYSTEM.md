@@ -134,9 +134,8 @@ placeholder only), `inverse` white / n-950, `primary` blue-600 / blue-600, `prim
 
 **Typography.** **Lite Sans** for all text and **Lite Mono** for code (24 Dec 2026, replacing Manrope and JetBrains
 Mono, the fonts they are based on; see `rahmanhp/litefonts`); weights 400, 500, 600. Line heights on the 4px grid. The
-font tokens keep the old names as fallbacks, so projects that load Manrope themselves still work. Until `@liteds/fonts`
-is on npm, the site installs it from `vendor/`; after the release, change the dependency to the npm version and delete
-that folder. The Figma files still use Manrope.
+font tokens keep the old names as fallbacks, so projects that load Manrope themselves still work. The site
+installs `@liteds/fonts` from npm; after a new version, run `npm run plugins:build`, because the plugins embed the font.
 
 | Style | Size / line height |
 | ----- | ------------------ |
