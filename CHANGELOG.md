@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file. See [standa
 * The 93 native component pages show the code with the Lite packages, and each platform page shows how to set them up
 * 16 AI chat components for the Web, from Prompt input and Conversation to Tool call, Approval and Sources, each with its own page and live demos
 * Longer durations and springs in the motion tokens
+* The site, the Lite logo and the Figma plugins are set in Lite Sans and Lite Mono, the new fonts of the Lite ecosystem
 * Links to Lite Fonts in the footer, the docs sidebar and the Lite ecosystem section on Home
 
 ### Bug Fixes

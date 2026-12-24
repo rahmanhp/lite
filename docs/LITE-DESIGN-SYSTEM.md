@@ -517,15 +517,8 @@ Native packages have the website's version too: `LiteDS` and `LiteDSComponents` 
 (NuGet) and `@liteds/tokens-react-native` (npm), first out in 0.0.3. How they are built,
 tested and published: "Native packages" in DEVELOPMENT.md.
 
-Cross-dependencies (pinned exact): the Lite site uses `@liteds/icons-react` 0.0.0; the Lite Icons and Lite Logos sites
-use `@liteds/css`, `@liteds/react` and `@liteds/icons-react` 0.0.0.
-
-Gaps to close (not decided here):
-
-- Tag `v0.0.1` in Lite Icons: re-run its "Tag releases" workflow.
-- npm is one release behind the sites. Rahman's call (23 Dec 2026): publish 0.0.1 first, then 0.0.2, once GitHub Actions
-  runs again (about 1 Jan 2027). Sources: Lite `v0.0.1` (7713670), run from `dev` with the `source` input; Lite Icons a6392f9
-  and Lite Logos `v0.0.1` (4d19579), both `main` until 0.0.2 is deployed. Until then, dependencies between repos stay on 0.0.0.
+Cross-dependencies (pinned exact): the Lite site uses `@liteds/icons-react` 0.0.2; the Lite Icons and Lite Logos sites
+use `@liteds/css`, `@liteds/react` and `@liteds/icons-react` 0.0.2.
 
 Where each number comes from:
 
