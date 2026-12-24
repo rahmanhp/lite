@@ -1,7 +1,7 @@
 name: Native packages
 
-# Compiles and tests the token and component packages for Swift, Android and Windows (Package.swift, native/) as an app
-# would use them, and saves pictures of every component in Light and Dark. Runs when their files change, by hand, and
+# Compiles and tests the token, component and block packages for Swift, Android and Windows (Package.swift, native/) as an app
+# would use them, and saves pictures of every component and block in Light and Dark. Runs when their files change, by hand, and
 # before a publish (publish-native.yml). Publishes nothing.
 on:
   push:
@@ -71,7 +71,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: gallery-android
-          path: native/android/components/build/gallery/*.png
+          path: native/android/*/build/gallery/*.png
           retention-days: 7
 
   windows:

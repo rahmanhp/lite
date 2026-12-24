@@ -1,9 +1,9 @@
 name: Publish native packages
 
 # Manual only: Actions → "Publish native packages" → Run workflow (or dispatched from a cloud session). First compiles and
-# tests every native package (native.yml), then publishes liteds-tokens and liteds-components to Maven Central and
-# LiteDS.Tokens and LiteDS.Components to NuGet at the website's version, skipping one that is already there. Tokens go
-# first: the components depend on them. Swift needs no publish: apps read the vX.Y.Z tag.
+# tests every native package (native.yml), then publishes liteds-tokens, -components and -blocks to Maven Central and
+# LiteDS.Tokens, .Components and .Blocks to NuGet at the website's version, skipping one that is already there. Tokens go
+# first, then components, then blocks: each depends on the one before. Swift needs no publish: apps read the vX.Y.Z tag.
 # A version on Maven Central can never be changed or removed, so run it dry first. A real publish works only from `main`.
 # - Maven Central: secrets of the `release` environment (MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD, GPG_PRIVATE_KEY,
 #   GPG_PASSPHRASE).
@@ -85,7 +85,7 @@ jobs:
         if: ${{ !inputs.dry_run }}
         run: |
           version=$(node -p "require('../../package.json').version")
-          for module in tokens components; do
+          for module in tokens components blocks; do
             if curl -fsSo /dev/null "https://repo1.maven.org/maven2/io/github/rahmanhp/liteds-$module/$version/liteds-$module-$version.pom"; then
               echo "::notice::liteds-$module $version is already on Maven Central, skipping."
             else
