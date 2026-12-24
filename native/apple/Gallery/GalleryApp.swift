@@ -34,7 +34,11 @@ struct GalleryPage: View {
 
   var body: some View {
     switch name {
+    #if os(iOS)
+    case "input": ScrollView { InputGallery() }
+    #else
     case "input": InputGallery()
+    #endif
     case "list": ListGallery()
     case "navigation": NavigationGallery()
     default: ControlsGallery()

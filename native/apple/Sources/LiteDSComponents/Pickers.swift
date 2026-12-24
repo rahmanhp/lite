@@ -26,7 +26,12 @@ extension View {
   public func litePicker(_ variant: LitePickerVariant = .menu) -> some View {
     switch variant {
     case .segmented:
+      #if os(macOS)
+      // White text sits on the tint of the selected option.
+      pickerStyle(.segmented).tint(LiteTokens.Color.primary)
+      #else
       pickerStyle(.segmented)
+      #endif
     case .menu:
       #if os(iOS)
       pickerStyle(.menu).tint(LiteTokens.Color.fgMuted)
