@@ -70,7 +70,7 @@ jobs:
       - name: Build and sign (dry run)
         if: ${{ inputs.dry_run }}
         run: |
-          ./gradlew publishToMavenLocal
+          ./gradlew :tokens:publishToMavenLocal
           find ~/.m2/repository/io/github/rahmanhp -type f
       # Maven Central checks the signature against a public keyserver. Only the public half of the key is sent.
       - name: Send the public key to the keyserver

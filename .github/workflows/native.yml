@@ -48,7 +48,7 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
-      - run: ./gradlew testDebugUnitTest lintRelease publishToMavenLocal
+      - run: ./gradlew :tokens:testDebugUnitTest :tokens:lintRelease :tokens:publishToMavenLocal
 
   windows:
     name: Windows (WinUI 3)
