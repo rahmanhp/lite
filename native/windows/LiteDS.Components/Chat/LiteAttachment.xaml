@@ -12,7 +12,7 @@
   </UserControl.Resources>
 
   <Border Padding="7" MaxWidth="320" HorizontalAlignment="Left" Style="{StaticResource ChatCard}">
-    <Grid ColumnSpacing="8">
+    <Grid>
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="*" />
@@ -27,7 +27,7 @@
           <ProgressRing x:Name="Ring" Width="18" Height="18" MinWidth="0" MinHeight="0" />
         </Grid>
       </Border>
-      <StackPanel Grid.Column="1" VerticalAlignment="Center" IsHitTestVisible="False">
+      <StackPanel Grid.Column="1" Margin="8,0" VerticalAlignment="Center" IsHitTestVisible="False">
         <TextBlock x:Name="Title" TextTrimming="CharacterEllipsis" Style="{StaticResource ChatStrong}" TextWrapping="NoWrap" />
         <TextBlock x:Name="Info" TextTrimming="CharacterEllipsis" Style="{StaticResource ChatCaption}" TextWrapping="NoWrap" />
       </StackPanel>

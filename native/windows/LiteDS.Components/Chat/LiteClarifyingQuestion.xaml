@@ -18,7 +18,8 @@
         <FontIcon x:Name="Check" Glyph="&#xE73E;" Style="{StaticResource ChatIconSuccess}" />
         <TextBlock x:Name="ResultText" Style="{StaticResource ChatMuted}" />
       </StackPanel>
-      <ListView x:Name="Choices" Margin="-4,0" SelectionChanged="OnSelection" SelectionMode="Single" />
+      <RadioButtons x:Name="OneChoice" SelectionChanged="OnSelection" />
+      <ListView x:Name="Choices" Margin="-4,0" SelectionChanged="OnSelection" SelectionMode="Multiple" />
       <Grid x:Name="Buttons">
         <Button x:Name="Skip" Click="OnSkip" Style="{StaticResource SubtleButtonStyle}" />
         <Button x:Name="Send" HorizontalAlignment="Right" Click="OnSend" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" />

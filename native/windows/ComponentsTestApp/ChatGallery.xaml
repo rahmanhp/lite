@@ -3,12 +3,8 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:lite="using:LiteDS.Components"
-    Width="1080">
-  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}" ColumnSpacing="32">
-    <Grid.ColumnDefinitions>
-      <ColumnDefinition />
-      <ColumnDefinition />
-    </Grid.ColumnDefinitions>
+    Width="560">
+  <StackPanel Padding="24" Background="{ThemeResource LiteBgBrush}">
 
     <StackPanel Spacing="20">
       <lite:LiteMessage Sender="User" Text="Can you plan three days in Kyoto?" />
@@ -41,7 +37,7 @@
       <lite:LiteSourceList x:Name="SourceList" />
     </StackPanel>
 
-    <StackPanel Grid.Column="1" Spacing="16">
+    <StackPanel Margin="0,20,0,0" Spacing="16">
       <lite:LiteApproval Title="Send this email?" Details="To 3 people. This can’t be undone." />
       <lite:LiteApproval Title="Send this email?" Result="Allowed once, at 9:41" Status="Approved" />
       <lite:LiteClarifyingQuestion x:Name="Question" CanSkip="True" Question="How do you want to travel?" />
@@ -67,5 +63,5 @@
         </lite:LitePromptInput.Files>
       </lite:LitePromptInput>
     </StackPanel>
-  </Grid>
+  </StackPanel>
 </UserControl>

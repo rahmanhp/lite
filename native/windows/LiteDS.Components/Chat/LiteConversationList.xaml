@@ -27,6 +27,9 @@
       <TextBlock x:Name="EmptyHint" HorizontalAlignment="Center" Style="{StaticResource ChatCaption}" />
     </StackPanel>
     <ListView x:Name="Chats" Grid.Row="1" IsItemClickEnabled="True" IsSynchronizedWithCurrentItem="False" ItemClick="OnItemClick" SelectionMode="Single">
+      <ListView.Resources>
+        <SolidColorBrush x:Key="ListViewHeaderItemDividerStroke" Color="Transparent" />
+      </ListView.Resources>
       <ListView.GroupStyle>
         <GroupStyle>
           <GroupStyle.HeaderTemplate>

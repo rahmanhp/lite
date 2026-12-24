@@ -96,6 +96,7 @@ public sealed partial class LiteToolCall : UserControl
         Retry.Visibility = Shown(failed && CanRetry);
         More.Visibility = Shown(hasInput || hasOutput);
         More.Describe($"{Labels.Details}, {ToolName}");
+        More.IsExpanded = IsOpen;
         Chevron.Glyph = IsOpen ? "\uE70E" : "\uE70D";
         Data.Visibility = Shown(IsOpen && (hasInput || hasOutput));
         InputTitle.Text = Labels.Input;

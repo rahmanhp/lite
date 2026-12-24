@@ -360,22 +360,25 @@ public struct LiteSourceList: View {
   public var body: some View {
     VStack(spacing: LiteTokens.Space.s1) {
       ForEach(Array(sources.enumerated()), id: \.element.id) { index, source in
-        Button {
-          open(source, onOpen, openURL)
-        } label: {
-          HStack(spacing: LiteTokens.Space.s3) {
-            LetterMark(name: source.title, index: index, size: ChatMetrics.mark)
-            NameAndDetails(name: source.title, details: source.address)
-            Spacer(minLength: 0)
-            Text("\(index + 1)").font(ChatMetrics.caption).foregroundStyle(LiteTokens.Color.fgMuted)
-          }
-          .padding(.vertical, LiteTokens.Space.s2)
-          .contentShape(Rectangle())
+        // A file without a link is plain text: a disabled button would look dimmed.
+        if source.url == nil && onOpen == nil {
+          row(source, index).accessibilityElement(children: .combine)
+        } else {
+          Button { open(source, onOpen, openURL) } label: { row(source, index).contentShape(Rectangle()) }
+            .buttonStyle(.plain)
         }
-        .buttonStyle(.plain)
-        .disabled(source.url == nil && onOpen == nil)
       }
     }
+  }
+
+  private func row(_ source: LiteSource, _ index: Int) -> some View {
+    HStack(spacing: LiteTokens.Space.s3) {
+      LetterMark(name: source.title, index: index, size: ChatMetrics.mark)
+      NameAndDetails(name: source.title, details: source.address)
+      Spacer(minLength: 0)
+      Text("\(index + 1)").font(ChatMetrics.caption).foregroundStyle(LiteTokens.Color.fgMuted)
+    }
+    .padding(.vertical, LiteTokens.Space.s2)
   }
 }
 

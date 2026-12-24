@@ -22,7 +22,10 @@ public sealed partial class LiteReasoning : UserControl
     /// <summary>Identifies <see cref="Body"/>.</summary>
     public static readonly DependencyProperty BodyProperty = Property<LiteReasoning, object>(nameof(Body), null, c => c.Update());
 
-    private bool _chosen, _byItself;
+    /// <summary>Identifies <see cref="IsOpen"/>.</summary>
+    public static readonly DependencyProperty IsOpenProperty = Property<LiteReasoning, bool>(nameof(IsOpen), false, c => c.Update());
+
+    private bool _chosen;
 
     /// <summary>Closed.</summary>
     public LiteReasoning()
@@ -41,15 +44,7 @@ public sealed partial class LiteReasoning : UserControl
     public object? Body { get => GetValue(BodyProperty); set => SetValue(BodyProperty, value); }
 
     /// <summary>The steps are open.</summary>
-    public bool IsOpen
-    {
-        get => Steps.IsExpanded;
-        set
-        {
-            _byItself = Steps.IsExpanded != value;
-            Steps.IsExpanded = value;
-        }
-    }
+    public bool IsOpen { get => (bool)GetValue(IsOpenProperty); set => SetValue(IsOpenProperty, value); }
 
     private void OnThinking()
     {
@@ -65,17 +60,16 @@ public sealed partial class LiteReasoning : UserControl
         Ring.Visibility = Shown(IsThinking);
         Brain.Visibility = Shown(!IsThinking);
         Title.Text = IsThinking ? Labels.Thinking : Seconds > 0 ? Labels.ThoughtFor(Seconds) : Labels.Thought;
-        AutomationProperties.SetName(Steps, Title.Text);
+        Chevron.Glyph = IsOpen ? "\uE70E" : "\uE70D";
+        Steps.Visibility = Shown(IsOpen && Body is not null);
         Slot.Content = Body;
+        AutomationProperties.SetName(Header, Title.Text);
+        Header.IsExpanded = IsOpen;
     }
 
-    private void OnExpanding(Expander sender, ExpanderExpandingEventArgs args) => Moved();
-
-    private void OnCollapsed(Expander sender, ExpanderCollapsedEventArgs args) => Moved();
-
-    private void Moved()
+    private void OnHeader(object sender, RoutedEventArgs e)
     {
-        if (!_byItself) _chosen = true;
-        _byItself = false;
+        _chosen = true;
+        IsOpen = !IsOpen;
     }
 }

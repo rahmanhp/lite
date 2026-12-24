@@ -47,6 +47,7 @@ public sealed partial class LiteClarifyingQuestion : UserControl
         set
         {
             _answers = value;
+            OneChoice.ItemsSource = value;
             Choices.ItemsSource = value;
         }
     }
@@ -73,9 +74,10 @@ public sealed partial class LiteClarifyingQuestion : UserControl
         bool open = _answered is null;
         Words.Text = Question;
         AutomationProperties.SetName(Choices, Question);
-        var mode = AllowsMultiple ? ListViewSelectionMode.Multiple : ListViewSelectionMode.Single;
-        if (Choices.SelectionMode != mode) Choices.SelectionMode = mode;
-        Choices.Visibility = Buttons.Visibility = Shown(open);
+        AutomationProperties.SetName(OneChoice, Question);
+        OneChoice.Visibility = Shown(open && !AllowsMultiple);
+        Choices.Visibility = Shown(open && AllowsMultiple);
+        Buttons.Visibility = Shown(open);
         Result.Visibility = Shown(!open);
         Check.Visibility = Shown(_answered is { Count: > 0 });
         ResultText.Text = _answered is { Count: > 0 } answers ? string.Join(", ", answers) : Labels.Skipped;
@@ -84,11 +86,15 @@ public sealed partial class LiteClarifyingQuestion : UserControl
         Send.Content = Labels.Send;
     }
 
-    private void OnSelection(object sender, SelectionChangedEventArgs e) => Send.IsEnabled = Choices.SelectedItems.Count > 0;
+    private List<string> Chosen() => AllowsMultiple
+        ? _answers.Where(answer => Choices.SelectedItems.Contains(answer)).ToList()
+        : _answers.Where((_, index) => index == OneChoice.SelectedIndex).ToList();
+
+    private void OnSelection(object sender, SelectionChangedEventArgs e) => Send.IsEnabled = Chosen().Count > 0;
 
     private void OnSend(object sender, RoutedEventArgs e)
     {
-        var chosen = _answers.Where(Choices.SelectedItems.Contains).ToList();
+        var chosen = Chosen();
         ChosenAnswers = chosen;
         this.Announce(ResultText.Text);
         Answered?.Invoke(this, chosen);
