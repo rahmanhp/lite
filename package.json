@@ -22,7 +22,7 @@
     "plugins:build": "tsx scripts/build-figma-plugins.ts"
   },
   "dependencies": {
-    "@liteds/fonts": "0.0.0",
+    "@liteds/fonts": "0.0.1",
     "@liteds/icons-react": "0.0.2",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",

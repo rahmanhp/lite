@@ -503,20 +503,20 @@ website, and `release` moves them together. Each repo moves on its own: when onl
 
 | Product | Repo (`dev` · `staging` · `main`) | Git tags | Production | npm `latest` · `next` |
 | --- | --- | --- | --- | --- |
-| Lite (`rahmanhp/lite`) | 0.0.1 · 0.0.1 · 0.0.1 (`dev` has unreleased changes) | v0.0.0, v0.0.1 | v0.0.1, 19 Dec 2026 | — |
-| `@liteds/tokens`, `css`, `react`, `cli` | 0.0.1 in `packages/*` on `dev` (0.0.0 on `main`) | — | — | 0.0.0 · 0.0.0-next.3 |
-| Lite Icons (`rahmanhp/liteicons`) | 0.0.1 · 0.0.1 · 0.0.1 (`dev` has unreleased changes) | v0.0.0 (**v0.0.1 missing**) | v0.0.1, 19 Dec 2026 | — |
-| `@liteds/icons*` (7 packages) | 0.0.1 in `packages/*` | — | — | 0.0.0 · 0.0.0-next.1 |
-| Lite Logos (`rahmanhp/litelogos`) | 0.0.1 · 0.0.1 · 0.0.1 (`dev` has unreleased `fix`) | v0.0.0, v0.0.1 | v0.0.1, 19 Dec 2026 | — |
-| `@liteds/logos*` (7 packages) | 0.0.1 in `packages/*` | — | — | 0.0.0 · 0.0.0-next.0 |
-| Lite Fonts (`rahmanhp/litefonts`) | empty repo, no commits | — | — | `@liteds/fonts` not published |
+| Lite (`rahmanhp/lite`) | 0.0.3 · 0.0.3 · 0.0.2 | v0.0.0 to v0.0.2 | v0.0.2, 24 Dec 2026 | — |
+| `@liteds/tokens`, `css`, `react`, `cli` | 0.0.3 in `packages/*` | — | — | 0.0.2 · 0.0.0-next.3 |
+| Lite Icons (`rahmanhp/liteicons`) | 0.0.3 · 0.0.3 · 0.0.2 | v0.0.0 to v0.0.2 | v0.0.2, 24 Dec 2026 | — |
+| `@liteds/icons*` (7 packages) | 0.0.3 in `packages/*` | — | — | 0.0.2 · 0.0.0-next.1 |
+| Lite Logos (`rahmanhp/litelogos`) | 0.0.3 · 0.0.3 · 0.0.2 | v0.0.0 to v0.0.2 | v0.0.2, 24 Dec 2026 | — |
+| `@liteds/logos*` (7 packages) | 0.0.3 in `packages/*` | — | — | 0.0.2 · 0.0.0-next.0 |
+| Lite Fonts (`rahmanhp/litefonts`) | see its own repo | v0.0.0, v0.0.1 | v0.0.1, 25 Dec 2026 | `@liteds/fonts` 0.0.1 |
 
 Native packages have the website's version too: `LiteDS` and `LiteDSComponents` (Swift, the release tag),
 `io.github.rahmanhp:liteds-tokens` and `liteds-components` (Maven Central), `LiteDS.Tokens` and `LiteDS.Components`
 (NuGet) and `@liteds/tokens-react-native` (npm), first out in 0.0.3. How they are built,
 tested and published: "Native packages" in DEVELOPMENT.md.
 
-Cross-dependencies (pinned exact): the Lite site uses `@liteds/icons-react` 0.0.2; the Lite Icons and Lite Logos sites
+Cross-dependencies (pinned exact): the Lite site uses `@liteds/icons-react` 0.0.2 and `@liteds/fonts` 0.0.1; the Lite Icons and Lite Logos sites
 use `@liteds/css`, `@liteds/react` and `@liteds/icons-react` 0.0.2.
 
 Where each number comes from:

@@ -31,12 +31,19 @@ function flatten(items: NavItem[], trail: string[]): Result[] {
   ]);
 }
 
+/** The trigger is an icon button that turns into a search field when there is room: above 1024px in the docs, and from
+ * 1328px on Home, where the header also holds the section links and the Figma kit button. */
+const FIELD_DOCS =
+  "[&_svg]:size-5 wide:w-64 wide:justify-start wide:gap-2 wide:rounded-lg wide:border wide:border-line wide:bg-surface wide:pr-1.5 wide:pl-3 wide:text-small wide:text-fg-muted wide:hover:border-line-strong wide:hover:bg-surface wide:[&_svg]:size-4";
+const FIELD_HOME =
+  "[&_svg]:size-5 min-[83rem]:w-64 min-[83rem]:justify-start min-[83rem]:gap-2 min-[83rem]:rounded-lg min-[83rem]:border min-[83rem]:border-line min-[83rem]:bg-surface min-[83rem]:pr-1.5 min-[83rem]:pl-3 min-[83rem]:text-small min-[83rem]:text-fg-muted min-[83rem]:hover:border-line-strong min-[83rem]:hover:bg-surface min-[83rem]:[&_svg]:size-4";
+
 /**
  * Figma `Site / Header` Search: a 256px field above 1024px, an icon button up to 1024px. Opens a Command palette over
  * every docs page (also with ⌘K or Ctrl+K). Once something is typed it also lists the pages' sections (`## ` headings).
  * The page and section lists ship with the header, so searching needs no request.
  */
-export function SiteSearch({ groups, sections = {} }: { groups: NavGroup[]; sections?: Record<string, PageNavItem[]> }) {
+export function SiteSearch({ groups, sections = {}, variant = "docs" }: { groups: NavGroup[]; sections?: Record<string, PageNavItem[]>; variant?: "home" | "docs" }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -64,12 +71,12 @@ export function SiteSearch({ groups, sections = {} }: { groups: NavGroup[]; sect
         aria-keyshortcuts="Meta+K Control+K"
         className={cn(
           iconButtonVariants({ variant: "ghost", size: "md" }),
-          "[&_svg]:size-5 wide:w-64 wide:justify-start wide:gap-2 wide:rounded-lg wide:border wide:border-line wide:bg-surface wide:pr-1.5 wide:pl-3 wide:text-small wide:text-fg-muted wide:hover:border-line-strong wide:hover:bg-surface wide:[&_svg]:size-4",
+          variant === "home" ? FIELD_HOME : FIELD_DOCS,
         )}
       >
         <MagnifyingStrokeIcon aria-hidden="true" />
-        <span className="sr-only wide:not-sr-only wide:flex-1 wide:text-left">{t.open}</span>
-        <span className="hidden wide:contents">
+        <span className={cn("sr-only", variant === "home" ? "min-[83rem]:not-sr-only min-[83rem]:flex-1 min-[83rem]:text-left" : "wide:not-sr-only wide:flex-1 wide:text-left")}>{t.open}</span>
+        <span className={cn("hidden", variant === "home" ? "min-[83rem]:contents" : "wide:contents")}>
           <Shortcut keys="mod+K" />
         </span>
       </DialogPrimitive.Trigger>
