@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "liteds-android"
 include(":tokens")
+include(":components")
