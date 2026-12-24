@@ -2,7 +2,7 @@
  * Builds the nine Lite Figma plugins in figma-plugins/<plugin>/ from their sources:
  *   src/code.ts → code.js   the main thread (bundled with esbuild; may import from src/lib, like the web tools)
  *   src/ui.html + src/ui.ts → ui.html   the window, one self-contained file: Figma loads it with no network access,
- *                           so the build inlines the Lite tokens (Dark when Figma is dark), Manrope and JetBrains Mono
+ *                           so the build inlines the Lite tokens (Dark when Figma is dark), Lite Sans and Lite Mono
  *                           (latin), the shared shell (figma-plugins/shared/ui.css), the plugin icon and the script
  * With --assets it also renders assets/icon.png (128 × 128) from icon.svg for the Community listing.
  * Run: npm run plugins:build. A unit test fails when a built file is out of date.
@@ -37,10 +37,10 @@ function tokens() {
 
 function fonts() {
   const face = (family: string, file: string) =>
-    `@font-face { font-family: "${family}"; font-style: normal; font-weight: 100 900; font-display: block; src: url(data:font/woff2;base64,${read(file).toString("base64")}) format("woff2"); }`;
+    `@font-face { font-family: "${family}"; font-style: normal; font-weight: 200 800; font-display: block; src: url(data:font/woff2;base64,${read(file).toString("base64")}) format("woff2"); }`;
   return [
-    face("Manrope Variable", "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"),
-    face("JetBrains Mono Variable", "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"),
+    face("Lite Sans", "node_modules/@liteds/fonts/files/lite-sans-latin.woff2"),
+    face("Lite Mono", "node_modules/@liteds/fonts/files/lite-mono-latin.woff2"),
   ].join("\n");
 }
 

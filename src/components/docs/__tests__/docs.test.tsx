@@ -91,7 +91,7 @@ describe("docs blocks", () => {
   it("keeps foundation samples valid and decorative where they only illustrate", () => {
     const { container } = render(
       <>
-        <Specimen family="Manrope" weights="Regular">
+        <Specimen family="Lite Sans" weights="Regular">
           <p>Sample text</p>
         </Specimen>
         <IconGrid label="Lite Icons on a 24px grid" />

@@ -212,7 +212,7 @@ export const en = {
       readMore: "Read more",
       cards: [
         { id: "color", title: "Color", text: "One blue accent on a calm neutral base, with semantic tokens for status. Every pair passes WCAG AA." },
-        { id: "typography", title: "Typography", text: "Manrope in three weights, with line heights on the 4px grid and a ramp for every platform." },
+        { id: "typography", title: "Typography", text: "Lite Sans in three weights, with line heights on the 4px grid and a ramp for every platform." },
         { id: "layout", title: "Layout", text: "A 4px spacing scale, 12, 8 and 4 column grids, and widths for reading, docs and pages." },
         { id: "shapes", title: "Shapes", text: "Soft corners from 4 to 16 and full round, a 1px line and one clear focus ring." },
         { id: "elevation", title: "Elevation", text: "Three light shadows for cards, menus and dialogs. Surfaces stay flat until they need to rise." },
@@ -221,7 +221,7 @@ export const en = {
         { id: "iconography", title: "Iconography", text: "Lite Icons in stroke, solid and twotone, drawn on one grid so they sit right next to text." },
       ],
       typeSample: "Aa",
-      typeMeta: "Manrope · 400 · 500 · 600",
+      typeMeta: "Lite Sans · 400 · 500 · 600",
       motion: ["Fast · 100ms", "Normal · 150ms", "Slow · 250ms"],
     },
     blocksTools: {

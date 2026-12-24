@@ -54,7 +54,7 @@ locale `en-US`.
 | `site.spec.ts` | Section redirect, 404 for a page not ready, breadcrumb, current page in the sidebar (drawer on mobile) and On this page; ⌘K and button search, section results that open at the heading; heading link icons and highlighted code; theme switch remembered after reload; keyboard hints only with a keyboard (none on phones, ⌘ or Ctrl by OS) |
 | `layout.spec.ts` | No horizontal scroll at 1440, 1024, 768 and 375px on every route |
 | `a11y.spec.ts` | axe WCAG 2.1 A/AA on every route and the 404 page; open search, Nav Drawer and Dark theme at 768px |
-| `figma-plugins.spec.ts` | Each of the nine Figma plugin windows (360 × 640) opens with no errors, uses Manrope, switches to Dark and passes axe |
+| `figma-plugins.spec.ts` | Each of the nine Figma plugin windows (360 × 640) opens with no errors, uses Lite Sans, switches to Dark and passes axe |
 | `blocks.spec.ts` | Block frame: preview, Code tab with the block's own self-contained file, copy button in the header; the adaptive block shows list only at 375 and list with detail at 768 |
 | `tools.spec.ts` | Palette generator (error, base as 600, kept after reload, export menu), Contrast checker (ratio, fix a failing pair, swap), Type scale (base and ratio), Token converter (formats, bad JSON), Theme editor (new primary in the preview, Dark preview) |
 | `resources.spec.ts` | Changelog built from `CHANGELOG.md` with the newest release marked Latest; Figma kits say "Coming soon to Figma Community" with no Figma link; Lite Icons links to its live site |

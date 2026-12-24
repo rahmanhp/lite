@@ -106,8 +106,8 @@
   --spacing: 0.25rem;
 
   /* Type */
-  --font-sans: "Manrope Variable", Manrope, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: "Lite Sans", "Manrope Variable", Manrope, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Lite Mono", "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;

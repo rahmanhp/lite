@@ -82,7 +82,7 @@ export const DOCS: DocSection[] = [
         slug: "visual-style",
         figma: "33:8",
         label: "Visual style",
-        description: "Neutral surfaces, one blue accent, Manrope type and soft corners. A small palette of choices that stays consistent across every screen.",
+        description: "Neutral surfaces, one blue accent, Lite Sans type and soft corners. A small palette of choices that stays consistent across every screen.",
         ready: true,
       },
       {
@@ -157,7 +157,7 @@ export const DOCS: DocSection[] = [
         slug: "typography",
         figma: "17:5",
         label: "Typography",
-        description: "Lite uses Manrope, a modern grotesque with open shapes that stays readable from small captions to large headings.",
+        description: "Lite uses Lite Sans, a modern sans with open shapes that stays readable from small captions to large headings.",
         ready: true,
       },
       {

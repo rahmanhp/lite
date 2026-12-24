@@ -1,5 +1,5 @@
 /* The shell every Lite plugin window shares (360 × 640): header, body, footer, and the parts the designs use. Lite
-   tokens and Manrope are inlined above this by scripts/build-figma-plugins.ts; Dark follows Figma's theme. */
+   tokens and Lite Sans are inlined above this by scripts/build-figma-plugins.ts; Dark follows Figma's theme. */
 * {
   box-sizing: border-box;
 }

@@ -41,7 +41,7 @@ export const tools = {
     base: "Base size",
     ratio: "Ratio",
     font: "Font",
-    fonts: { sans: "Manrope", system: "System sans", serif: "Serif" },
+    fonts: { sans: "Lite Sans", system: "System sans", serif: "Serif" },
     ratioLabel: (name: string, value: string) => `${name} · ${value}`,
     sample: "Light and clear",
     step: (name: string, size: number) => `${name} · ${size}`,

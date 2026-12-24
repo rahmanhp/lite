@@ -136,7 +136,7 @@ Spacing checker, File cleanup, Layer renamer, State generator, Content filler (I
 for the Figma main thread, `ui.ts` and `ui.html` for the window, plus pure logic files) and the generated
 `code.js` and `ui.html`, which are committed because Figma loads them as they are. `figma-plugins/shared/` holds the
 window shell (`ui.css`, `ui.ts`) and main-thread helpers (`main.ts`). `npm run plugins:build` bundles them with
-esbuild and inlines Lite tokens (Dark on `html.figma-dark`), Manrope, JetBrains Mono and the plugin icon, so the
+esbuild and inlines Lite tokens (Dark on `html.figma-dark`), Lite Sans, Lite Mono and the plugin icon, so the
 windows need no network access. Never edit `code.js` or `ui.html` by hand: a unit test fails when they are stale.
 `figma-plugins/tsconfig.json` type-checks the plugins against `@figma/plugin-typings` (part of `npm run typecheck`).
 `assets/` holds the Community listing images: `icon.png` (128, from `icon.svg`), `cover.png` and

@@ -46,7 +46,7 @@ export function Swatch({ name, role }: { name: string; role: keyof typeof SWATCH
   );
 }
 
-/** Figma docs `Type sample`: Display, H3, Body and Caption in Manrope on a `surface` card. Decorative text, so not headings. */
+/** Figma docs `Type sample`: Display, H3, Body and Caption in Lite Sans on a `surface` card. Decorative text, so not headings. */
 export function TypeSample({ display, heading, body, caption }: { display: string; heading: string; body: string; caption: string }) {
   return (
     <div className="mt-5 flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 md:p-8">

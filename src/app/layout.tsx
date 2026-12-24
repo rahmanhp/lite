@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/jetbrains-mono";
+import "@liteds/fonts/sans.css";
+import "@liteds/fonts/mono.css";
 import "./globals.css";
 
 import { KEYBOARD_SCRIPT } from "@/lib/keyboard";

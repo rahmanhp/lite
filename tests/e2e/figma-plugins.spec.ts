@@ -16,7 +16,7 @@ for (const plugin of plugins) {
     await page.goto(pathToFileURL(path.join(dir, plugin, "ui.html")).href);
     await expect(page.locator("header h1")).toBeVisible();
     await expect(page.locator("footer .btn-primary")).toBeVisible();
-    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain("Manrope");
+    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain("Lite Sans");
     const light = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     await page.evaluate(() => document.documentElement.classList.add("figma-dark"));
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(light);

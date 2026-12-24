@@ -132,9 +132,11 @@ placeholder only), `inverse` white / n-950, `primary` blue-600 / blue-600, `prim
 `primary-fg` white, `primary-subtle` blue-50 / blue-950, `link` and `ring` blue-600 / blue-400; `success`,
 `warning`, `danger`, `info` = 600 / 400, each with `-subtle` = 50 / 950.
 
-**Typography.** **Manrope** for all text (chosen over Inter on 7 Dec 2026 after a side-by-side test); mono = system
-stack; weights 400, 500, 600. Line heights on the 4px grid. Lite Icons and Lite Logos move to Manrope when they adopt
-Lite tokens.
+**Typography.** **Lite Sans** for all text and **Lite Mono** for code (24 Dec 2026, replacing Manrope and JetBrains
+Mono, the fonts they are based on; see `rahmanhp/litefonts`); weights 400, 500, 600. Line heights on the 4px grid. The
+font tokens keep the old names as fallbacks, so projects that load Manrope themselves still work. Until `@liteds/fonts`
+is on npm, the site installs it from `vendor/`; after the release, change the dependency to the npm version and delete
+that folder. The Figma files still use Manrope.
 
 | Style | Size / line height |
 | ----- | ------------------ |

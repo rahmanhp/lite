@@ -64,7 +64,7 @@ export function CopyButton({ text, label, copiedLabel, size = "sm", ...props }: 
   );
 }
 
-/** Figma `Web / Code Block`: an r8 `surface` frame, a 40px header with a Ghost copy button, JetBrains Mono (Code) body. */
+/** Figma `Web / Code Block`: an r8 `surface` frame, a 40px header with a Ghost copy button, Lite Mono (Code) body. */
 export function CodeBlock({ code, title, copyLabel, copiedLabel, copyButton = true, className, children, ...props }: CodeBlockProps) {
   const copy = copyButton && (
     <CopyButton text={code} label={copyLabel} copiedLabel={copiedLabel} className={cn(!title && "absolute top-2 right-2")} />

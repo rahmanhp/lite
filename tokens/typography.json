@@ -1,9 +1,10 @@
 {
-  "$description": "Type scale (Manrope; code in JetBrains Mono). Weights 400, 500, 600. Display/Hero, Section and CTA have one size per breakpoint (desktop, laptop, tablet, mobile).",
+  "$description": "Type scale (Lite Sans; code in Lite Mono). Weights 400, 500, 600. Display/Hero, Section and CTA have one size per breakpoint (desktop, laptop, tablet, mobile).",
   "font": {
     "sans": {
       "$type": "fontFamily",
       "$value": [
+        "Lite Sans",
         "Manrope Variable",
         "Manrope",
         "ui-sans-serif",
@@ -14,6 +15,7 @@
     "mono": {
       "$type": "fontFamily",
       "$value": [
+        "Lite Mono",
         "JetBrains Mono Variable",
         "JetBrains Mono",
         "ui-monospace",
