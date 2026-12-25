@@ -48,11 +48,7 @@
 
     <StackPanel Grid.Column="2" Spacing="16">
       <lite:LiteEditableGrid x:Name="Stock" CanAddRows="True" Label="Products" />
-      <lite:LiteSwipeDeck x:Name="Deck" CanUndo="True" CardHeight="160">
-        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Chicken soto" />
-        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Gado-gado" />
-        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Satay" />
-      </lite:LiteSwipeDeck>
+      <lite:LiteSwipeDeck x:Name="Deck" CanUndo="True" CardHeight="160" />
       <lite:LiteCommentThread x:Name="Comments" CanDelete="True" CanEdit="True" CanReact="True" CanReply="True" CanResolve="True" Quote="We will launch on 18 January." />
       <lite:LiteActivityFeed x:Name="Feed" CanOpen="True" />
       <lite:LitePresenceBar x:Name="Here" CanFollow="True" />

@@ -140,6 +140,7 @@ public struct LiteKanban: View {
             Button { move(card.id, to: column.id, before: at + 2) } label: { Label(labels.moveDown, systemImage: "arrow.down") }
           }
         }
+        .padding(LiteTokens.Space.s1)
       }
   }
 

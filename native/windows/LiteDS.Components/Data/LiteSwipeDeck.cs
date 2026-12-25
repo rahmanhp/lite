@@ -38,6 +38,7 @@ public sealed partial class LiteSwipeDeck : UserControl
     private readonly ObservableCollection<object> _cards = [];
     private readonly Grid _pile = new();
     private readonly List<bool> _gone = [];
+    private Border? _holder;
     private bool _isBusy;
 
     /// <summary>Creates an empty pile.</summary>
@@ -74,7 +75,9 @@ public sealed partial class LiteSwipeDeck : UserControl
 
     private void Update()
     {
-        foreach (var old in _pile.Children.OfType<Border>()) old.Child = null;
+        // A card can only be in one place, so it leaves the old pile first.
+        if (_holder is not null) _holder.Child = null;
+        _holder = null;
         _pile.Children.Clear();
         _pile.Height = CardHeight + 24;
         bool isEmpty = Index >= _cards.Count;
@@ -131,7 +134,8 @@ public sealed partial class LiteSwipeDeck : UserControl
             Child = _kit.Text(text, "ChatStrong", color),
         };
         Border yes = Stamp(RightText, "LiteSuccess", HorizontalAlignment.Left), no = Stamp(LeftText, "LiteDanger", HorizontalAlignment.Right);
-        card.Child = new Grid { Children = { new Border { Child = Free((FrameworkElement)_cards[index]) }, yes, no } };
+        _holder = new Border { Child = (UIElement)_cards[index] };
+        card.Child = new Grid { Children = { _holder, yes, no } };
         void Draw()
         {
             double share = card.ActualWidth > 0 ? place.TranslateX / card.ActualWidth : 0;
@@ -140,33 +144,27 @@ public sealed partial class LiteSwipeDeck : UserControl
             no.Opacity = Math.Clamp(-share * 4, 0, 1);
         }
         // Up and down still scroll the page.
-        card.ManipulationMode = ManipulationModes.TranslateX | ManipulationModes.TranslateInertia | ManipulationModes.System;
+        card.ManipulationMode = ManipulationModes.TranslateX | ManipulationModes.System;
         card.ManipulationDelta += (_, e) =>
         {
-            if (_isBusy || e.IsInertial) return;
+            if (_isBusy) return;
             place.TranslateX += e.Delta.Translation.X;
             Draw();
         };
-        card.ManipulationInertiaStarting += (_, e) =>
-        {
-            double reach = place.TranslateX + e.Velocities.Linear.X * 150;
-            e.TranslationBehavior.DesiredDeceleration = 1;
-            if (!_isBusy && Math.Abs(reach) > card.ActualWidth * 0.4) Choose(reach > 0);
-        };
-        card.ManipulationCompleted += (_, _) =>
+        card.ManipulationCompleted += (_, e) =>
         {
             if (_isBusy) return;
+            // A quick throw counts as much as a long way.
+            double reach = place.TranslateX + e.Velocities.Linear.X * 150;
+            if (Math.Abs(reach) > card.ActualWidth * 0.4)
+            {
+                Choose(reach > 0);
+                return;
+            }
             DataKit.Glide(place, "TranslateX", 0, done: Draw);
             DataKit.Glide(place, "Rotation", 0);
             yes.Opacity = no.Opacity = 0;
         };
-        return card;
-    }
-
-    /// <summary>Takes a card out of the pile it was in before.</summary>
-    private static FrameworkElement Free(FrameworkElement card)
-    {
-        if (card.Parent is Border old) old.Child = null;
         return card;
     }
 

@@ -505,7 +505,8 @@ public struct LiteGantt: View {
               grid(first, count)
               heads(first, count)
               // The place to scroll to: just before the first task.
-              Color.clear.frame(width: 1, height: 1).padding(.leading, zoom.day * CGFloat(days(first, tasks.map(\.start).min() ?? today)) - 8).id("start")
+              Color.clear.frame(width: 1, height: 1).id("start")
+                .padding(.leading, max(0, zoom.day * CGFloat(days(first, tasks.map(\.start).min() ?? today)) - 8))
               ForEach(tasks.indices, id: \.self) { i in bar(tasks[i], first).offset(y: head + row * CGFloat(i)) }
               let now = days(first, today)
               if now >= 0, now < count {

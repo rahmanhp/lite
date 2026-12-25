@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using LiteDS.Components;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
 namespace ComponentsTestApp;
@@ -62,6 +63,10 @@ public sealed partial class DataGallery : UserControl
             new("price", "Price", 90, LiteGridKind.Number, true), new("online", "Online", 90, LiteGridKind.Check),
         ];
         Stock.Rows = [Product("1", "Desk lamp", "24", "39", true), Product("2", "Oak shelf", "6", "120", true), Product("3", "Wool rug", "0", "210", false)];
+        foreach (string dish in new[] { "Chicken soto", "Gado-gado", "Satay" })
+        {
+            Deck.Cards.Add(new TextBlock { Text = dish, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
+        }
         Comments.Me = dewi;
         Comments.Comments =
         [
