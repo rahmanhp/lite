@@ -2314,7 +2314,7 @@ export const DOCS: DocSection[] = [
         label: "Data & settings",
         title: "Data and settings",
         description: "Forms and tables that stay readable as they grow: details on demand, clear roles and an import that shows mistakes first.",
-        badge: "10 blocks",
+        badge: "13 blocks",
         ready: true,
       },
       {
@@ -2349,7 +2349,7 @@ export const DOCS: DocSection[] = [
         slug: "collaboration",
         label: "Collaboration",
         description: "Working on the same thing: who can see it, and when to meet about it.",
-        badge: "5 blocks",
+        badge: "12 blocks",
         ready: true,
       },
       {
@@ -2363,14 +2363,14 @@ export const DOCS: DocSection[] = [
         slug: "shop",
         label: "Shop",
         description: "From looking around to paying: clear prices, a cart that forgives mistakes and reviews people can trust.",
-        badge: "4 blocks",
+        badge: "7 blocks",
         ready: true,
       },
       {
         slug: "content",
         label: "Content",
         description: "Screens around people and what they write: profiles, direct messages and a help center.",
-        badge: "7 blocks",
+        badge: "10 blocks",
         ready: true,
       },
       {
@@ -2378,7 +2378,7 @@ export const DOCS: DocSection[] = [
         figma: "238:5047",
         label: "Marketing",
         description: "Sections for product sites, from the header to the footer: a strong hero, honest pricing, articles and ways to get in touch.",
-        badge: "15 blocks",
+        badge: "17 blocks",
         ready: true,
       },
       {

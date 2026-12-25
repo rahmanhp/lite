@@ -47,7 +47,7 @@ export function PresenceBar({ people, max = 4, following = null, onFollow, label
       style={{ boxShadow: `0 0 0 2px ${colorOf(person, i)}` }}
       className={cn("relative flex size-7 animate-spring-in rounded-full bg-bg", person.id === following && "outline-2 outline-offset-3 outline-link", className)}
     >
-      <Avatar aria-hidden="true" className={cn("size-7 border-2 border-bg text-caption-sm font-semibold transition-opacity", person.state === "idle" && "opacity-50")}>
+      <Avatar aria-hidden="true" className={cn("size-7 border-2 border-bg text-caption-sm font-semibold", person.state === "idle" && "grayscale *:bg-muted *:text-fg-muted")}>
         {person.src && <AvatarImage src={person.src} alt="" />}
         <AvatarFallback>{initialsOf(person.name)}</AvatarFallback>
       </Avatar>

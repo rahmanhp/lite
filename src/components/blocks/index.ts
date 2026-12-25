@@ -20,6 +20,8 @@ import { ArticleReader } from "./article-reader";
 import { AssistantHome } from "./assistant-home";
 import { AssistantMemory } from "./assistant-memory";
 import { AssistantPanel } from "./assistant-panel";
+import { AudioPage } from "./audio-page";
+import { AuditLog } from "./audit-log";
 import { BillingHistory } from "./billing-history";
 import { BlogList } from "./blog-list";
 import { BookMeeting } from "./book-meeting";
@@ -41,11 +43,14 @@ import { ConversionFunnel } from "./conversion-funnel";
 import { CookieConsent } from "./cookie-consent";
 import { CsvImport } from "./csv-import";
 import { DirectMessages } from "./direct-messages";
+import { DocumentReview } from "./document-review";
+import { EditableSheet } from "./editable-sheet";
 import { EmptyProjects } from "./empty-projects";
 import { ExpandableTable } from "./expandable-table";
 import { Faq } from "./faq";
 import { FeatureGrid } from "./feature-grid";
 import { FeedbackSurvey } from "./feedback-survey";
+import { FileBrowser } from "./file-browser";
 import { GoalsProgress } from "./goals-progress";
 import { HelpCenter } from "./help-center";
 import { Hero } from "./hero";
@@ -65,19 +70,26 @@ import { NoResults } from "./no-results";
 import { NotFound } from "./not-found";
 import { NotificationSettings } from "./notification-settings";
 import { NotificationsInbox } from "./notifications-inbox";
+import { NumbersSection } from "./numbers-section";
 import { Offline } from "./offline";
+import { OrderTracking } from "./order-tracking";
+import { Orders } from "./orders";
 import { PaymentMethods } from "./payment-methods";
 import { PeopleDirectory } from "./people-directory";
 import { PeriodComparison } from "./period-comparison";
 import { PermissionRequest } from "./permission-request";
 import { PhotoGallery } from "./photo-gallery";
+import { PlanComparison } from "./plan-comparison";
 import { PlanUsage } from "./plan-usage";
 import { Pricing } from "./pricing";
 import { PrivacyData } from "./privacy-data";
 import { ProductCatalog } from "./product-catalog";
+import { ProductDetail } from "./product-detail";
 import { ProductReviews } from "./product-reviews";
 import { ProductTour } from "./product-tour";
 import { ProfileSettings } from "./profile-settings";
+import { ProjectHome } from "./project-home";
+import { ProjectTimeline } from "./project-timeline";
 import { RecordPanel } from "./record-panel";
 import { ResearchReport } from "./research-report";
 import { ResetPassword } from "./reset-password";
@@ -95,18 +107,24 @@ import { SignUp } from "./sign-up";
 import { SingleSignOn } from "./single-sign-on";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
+import { SocialFeed } from "./social-feed";
 import { StatCards } from "./stat-cards";
+import { TaskDetail } from "./task-detail";
+import { TeamCalendar } from "./team-calendar";
 import { TeamMembers } from "./team-members";
 import { Toasts } from "./toasts";
 import { TwoStep } from "./two-step";
 import { UpdateRequired } from "./update-required";
 import { UserProfile } from "./user-profile";
 import { VerifyEmail } from "./verify-email";
+import { VideoPage } from "./video-page";
 import { Waitlist } from "./waitlist";
 import { Welcome } from "./welcome";
 import { WorkspaceSettings } from "./workspace-settings";
 
 // These use a library (Motion, React Flow, Tiptap): every blocks page knows all blocks, so only their own page loads it.
+const ColumnChooser = dynamic(() => import("./column-chooser").then((m) => m.ColumnChooser));
+const KanbanBoard = dynamic(() => import("./kanban-board").then((m) => m.KanbanBoard));
 const NoteEditor = dynamic(() => import("./note-editor").then((m) => m.NoteEditor));
 const VoiceAssistant = dynamic(() => import("./voice-assistant").then((m) => m.VoiceAssistant));
 const WorkflowBuilder = dynamic(() => import("./workflow-builder").then((m) => m.WorkflowBuilder));
@@ -223,6 +241,24 @@ export const BLOCKS = {
   "photo-gallery": PhotoGallery,
   "article-reader": ArticleReader,
   waitlist: Waitlist,
+  "column-chooser": ColumnChooser,
+  "editable-sheet": EditableSheet,
+  "audit-log": AuditLog,
+  "kanban-board": KanbanBoard,
+  "project-home": ProjectHome,
+  "team-calendar": TeamCalendar,
+  "file-browser": FileBrowser,
+  "task-detail": TaskDetail,
+  "project-timeline": ProjectTimeline,
+  "document-review": DocumentReview,
+  "product-detail": ProductDetail,
+  orders: Orders,
+  "order-tracking": OrderTracking,
+  "social-feed": SocialFeed,
+  "audio-page": AudioPage,
+  "video-page": VideoPage,
+  "numbers-section": NumbersSection,
+  "plan-comparison": PlanComparison,
 } satisfies Record<string, ComponentType<never> | ComponentType>;
 
 export type BlockId = keyof typeof BLOCKS;

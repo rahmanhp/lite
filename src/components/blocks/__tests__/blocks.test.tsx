@@ -179,4 +179,44 @@ describe("blocks", () => {
     fireEvent.click(screen.getByRole("button", { name: "Undo" }));
     expect(screen.getByRole("article", { name: "Print proofs for Friday" })).toBeInTheDocument();
   });
+
+  it("filters the audit log by words", () => {
+    const AuditLog = BLOCKS["audit-log"];
+    render(<AuditLog />);
+    expect(screen.getByRole("status")).toHaveTextContent("6 entries");
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "passkey" } });
+    expect(screen.getByRole("status")).toHaveTextContent("1 entry");
+  });
+
+  it("shows the orders that are on their way", () => {
+    const Orders = BLOCKS.orders;
+    render(<Orders />);
+    fireEvent.click(screen.getByRole("radio", { name: "Delivered" }));
+    expect(screen.getByText("Delivered on 11 December")).toBeInTheDocument();
+    expect(screen.queryByText("Arrives Tuesday")).toBeNull();
+  });
+
+  it("puts a new post on top of the feed", () => {
+    const SocialFeed = BLOCKS["social-feed"];
+    render(<SocialFeed />);
+    fireEvent.change(screen.getByRole("textbox", { name: "Write a post" }), { target: { value: "Hello" } });
+    fireEvent.click(screen.getByRole("button", { name: "Post" }));
+    expect(within(screen.getAllByRole("article")[0]).getByText("Hello")).toBeInTheDocument();
+  });
+
+  it("changes the prices of the plan comparison with the way of paying", () => {
+    const PlanComparison = BLOCKS["plan-comparison"];
+    render(<PlanComparison />);
+    expect(screen.getByText("$10 a month each")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Monthly" }));
+    expect(screen.getByText("$12 a month each")).toBeInTheDocument();
+  });
+
+  it("closes a comment and approves the document", () => {
+    const DocumentReview = BLOCKS["document-review"];
+    render(<DocumentReview />);
+    expect(screen.getByRole("status", { name: "" })).toHaveTextContent("2 open");
+    fireEvent.click(screen.getByRole("button", { name: "Approve" }));
+    expect(screen.getByText("Approved by you")).toBeInTheDocument();
+  });
 });
