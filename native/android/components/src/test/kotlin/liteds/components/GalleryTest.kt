@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.isRoot
@@ -265,6 +266,118 @@ class GalleryTest(private val dark: Boolean) {
     @Test
     fun chatModels() = draw("chat-models", tap = "Model, Deep") {
         LiteModelPicker(listOf(LiteModel("fast", "Fast", "Quick answers"), LiteModel("deep", "Deep", "Hard problems")), "deep", {})
+    }
+
+    @Test
+    fun agentPlan() = draw("agent-plan") {
+        LitePlan(
+            "Move the shop to a new server", listOf(
+                LitePlanStep("1", "Copy the data", "About 2 GB, the shop stays open"), LitePlanStep("2", "Test every page"), LitePlanStep("3", "Switch the address"),
+            ), summary = "Three steps, about an hour.", note = "Nothing changes before you start.", onStart = {}, onEdit = {},
+        )
+        LiteTaskList(listOf(
+            LiteTask("1", "Read the brief", LiteWorkStatus.Done), LiteTask("2", "Compare the prices", LiteWorkStatus.Running, "Page 3 of 8"),
+            LiteTask("3", "Pick a hotel", LiteWorkStatus.Waiting), LiteTask("4", "Book the train", LiteWorkStatus.Error, "The card was refused"),
+            LiteTask("5", "Find a museum", LiteWorkStatus.Skipped), LiteTask("6", "Write the summary"),
+        ))
+    }
+
+    @Test
+    fun agentQueue() = draw("agent-queue") {
+        LiteCheckpoint("Before the redesign", details = "4 files, 9:41", onRestore = {})
+        LiteCheckpoint("After the redesign", restored = true)
+        LiteQueue(listOf(LiteQueueItem("1", "Make the header smaller"), LiteQueueItem("2", "Then check it on a phone", "1 image")), {}, onSendNow = {}, onEdit = {})
+        LiteAgentCard(
+            "Researcher", role = "Finds and compares sources", status = LiteWorkStatus.Running, activity = "Reading 4 pages about Kyoto",
+            tools = listOf("Search", "Browser", "Files"), facts = listOf(LiteAgentFact("Tokens", "12.4k"), LiteAgentFact("Time", "1m 12s")),
+        )
+        LiteAgentCard("Writer", role = "Writes the final text")
+    }
+
+    @Test
+    fun agentRuns() = draw("agent-runs") {
+        LiteSubagentTree(
+            listOf(LiteAgentNode("lead", "Lead", LiteWorkStatus.Running, "Plans the trip", "2m 4s", listOf(
+                LiteAgentNode("research", "Research", LiteWorkStatus.Done, "Found 12 places", "48s", listOf(LiteAgentNode("web", "Web search", LiteWorkStatus.Done, time = "31s"))),
+                LiteAgentNode("book", "Booking", LiteWorkStatus.Error, "The site did not answer", "12s"),
+                LiteAgentNode("write", "Writer", task = "Waits for the others"),
+            ))),
+            selectedId = "research", onSelect = {},
+        )
+        LiteRunTimeline(listOf(
+            LiteRunSpan("1", "Plan the work", 0, 1800, LiteRunKind.Model), LiteRunSpan("2", "Research", 1800, 7200, LiteRunKind.Agent),
+            LiteRunSpan("3", "Search the web", 2100, 4600, depth = 1, details = "12 results"), LiteRunSpan("4", "Open a page", 4600, 5100, depth = 1, failed = true),
+            LiteRunSpan("5", "Allow the payment", 7200, 9400, LiteRunKind.Wait), LiteRunSpan("6", "Write the answer", 9400, null, LiteRunKind.Model),
+        ), now = 11_600)
+    }
+
+    @Test
+    fun agentCode() = draw("agent-code") {
+        val before = "package shop\n\nfun total(items: List<Item>): Int {\n  var sum = 0\n  for (item in items) sum += item.price\n  return sum\n}\n"
+        val after = "package shop\n\nfun total(items: List<Item>): Int {\n  return items.sumOf { it.price }\n}\n"
+        LiteDiffViewer("src/shop/Cart.kt", before, after, onViewChange = {}, context = 1, status = LiteDiffStatus.Waiting)
+        LiteDiffViewer("src/shop/Cart.kt", before, after, view = LiteDiffView.SideBySide, context = 1, status = LiteDiffStatus.Accepted)
+        LiteTerminal(listOf(
+            LiteTerminalEntry("1", "npm test", "\u001B[32m✓\u001B[0m 18 passed\n\u001B[31m✗\u001B[0m 1 failed\n\u001B[90mcart.test.ts\u001B[0m", 1),
+            LiteTerminalEntry("2", "npm run build", "Creating the build"),
+        ), title = "~/shop")
+    }
+
+    @Test
+    fun agentErrors() = draw("agent-errors") {
+        LiteStackTrace(
+            "java.lang.IllegalStateException: The cart is empty\n\tat shop.Cart.total(Cart.kt:12)\n\tat shop.Checkout.pay(Checkout.kt:40)\n\tat java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat android.os.Looper.loop(Looper.java:317)",
+            excerpt = LiteStackExcerpt("fun total(): Int {\n  check(items.isNotEmpty()) { \"The cart is empty\" }\n  return items.sumOf { it.price }", 11, 12), onOpen = {},
+        )
+        LiteTestResults(listOf(
+            LiteTestSuite("cart.test.ts", listOf(
+                LiteTestCase("1", "adds an item", LiteTestStatus.Passed, 12), LiteTestCase("2", "removes an item", LiteTestStatus.Failed, 31, "Expected 1 item, got 2"),
+                LiteTestCase("3", "keeps the total", LiteTestStatus.Passed, 8), LiteTestCase("4", "pays by card", LiteTestStatus.Skipped),
+            )),
+        ), onRerun = {})
+    }
+
+    @Test
+    fun agentPanels() = draw("agent-panels") {
+        LiteArtifactPanel("Landing page", Modifier.height(300.dp), "Web page", code = "<h1>Kyoto</h1>", version = 1, versions = 3, onDownload = {}, onFullScreenChange = {}, onClose = {}) {
+            Text("Three days in Kyoto", Modifier.padding(LiteSpace.S4))
+        }
+        LiteArtifactPanel("Budget", Modifier.height(140.dp), writing = true, onClose = {}) { Text("Hotel, train, food", Modifier.padding(LiteSpace.S4)) }
+        LiteWebPreview("Shop", Modifier.height(260.dp), address = "localhost:3000", status = LiteWebPreviewStatus.Error, onOpen = {})
+    }
+
+    @Test
+    fun agentVoice() = draw("agent-voice") {
+        LiteVoiceInput(LiteVoiceInputStatus.Idle, {}, {}, {})
+        LiteVoiceInput(LiteVoiceInputStatus.Listening, {}, {}, {}, level = 0.7f)
+        LiteVoiceInput(LiteVoiceInputStatus.Processing, {}, {}, {})
+        LiteVoiceInput(LiteVoiceInputStatus.Error, {}, {}, {})
+        Row(horizontalArrangement = Arrangement.spacedBy(LiteSpace.S6), verticalAlignment = Alignment.CenterVertically) {
+            LiteVoiceOrb(LiteVoiceOrbStatus.Speaking, level = 0.6f, showLabel = true)
+            LiteVoiceOrb(LiteVoiceOrbStatus.Idle, size = LiteVoiceOrbSize.Small)
+        }
+        LiteTranscript(listOf(
+            LiteTranscriptSegment("1", "Maya", 0f, 4f, "Shall we look at the plan for Kyoto?"), LiteTranscriptSegment("2", "Tom", 5f, 11f, "Yes. I would start with the temples in the east."),
+            LiteTranscriptSegment("3", "Tom", 11f, 14f, "They are quiet before eight."), LiteTranscriptSegment("4", "Maya", 15f, 18f, "Good idea."),
+        ), time = 8f, onSeek = {})
+    }
+
+    @Test
+    fun agentImages() = draw("agent-images") {
+        LiteImageGeneration(listOf(
+            LiteGeneratedImage("1", "Blue", ColorPainter(LiteTheme.colors.primary)), LiteGeneratedImage("2", "Green", ColorPainter(LiteTheme.colors.success)),
+            LiteGeneratedImage("3", "Red", status = LiteImageStatus.Creating, progress = 0.4f), LiteGeneratedImage("4", "Gray", status = LiteImageStatus.Error),
+        ), prompt = "A quiet street in Kyoto at sunrise", ratio = 4f / 3, selectedId = "1", onSelect = {}, onDownload = {}, onRetry = {})
+    }
+
+    @Test
+    fun agentWorkflow() = draw("agent-workflow") {
+        LiteWorkflowCanvas(listOf(
+            LiteWorkflowStep("a", "New order", "Trigger", LiteWorkStatus.Done), LiteWorkflowStep("b", "Check the stock", "Tool", LiteWorkStatus.Done),
+            LiteWorkflowStep("c", "Ask the manager", "Over €500", LiteWorkStatus.Waiting), LiteWorkflowStep("d", "Write the email", "Model", LiteWorkStatus.Running),
+            LiteWorkflowStep("e", "Send it"),
+        ), listOf(LiteWorkflowLink("a", "b"), LiteWorkflowLink("b", "c", "Large"), LiteWorkflowLink("b", "d", "Small"), LiteWorkflowLink("c", "e"), LiteWorkflowLink("d", "e")),
+            Modifier.height(480.dp), selectedId = "d", onSelect = {})
     }
 
     private val Pages = listOf(

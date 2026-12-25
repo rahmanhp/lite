@@ -346,7 +346,7 @@ internal object ChatIcons {
         )
     }
 
-    private fun icon(name: String, path: String, autoMirror: Boolean = false): ImageVector =
+    internal fun icon(name: String, path: String, autoMirror: Boolean = false): ImageVector =
         ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = autoMirror)
             .addPath(addPathNodes(path), fill = SolidColor(Color.Black))
             .build()

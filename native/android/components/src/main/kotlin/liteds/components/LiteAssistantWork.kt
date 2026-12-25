@@ -61,7 +61,7 @@ import liteds.tokens.LiteTheme
 
 /** Makes the whole header a button that says if its details are open. */
 @Composable
-private fun Modifier.disclosure(open: Boolean, onOpenChange: (Boolean) -> Unit): Modifier {
+internal fun Modifier.disclosure(open: Boolean, onOpenChange: (Boolean) -> Unit): Modifier {
     val labels = LocalLiteChatLabels.current
     return clickable(onClickLabel = if (open) labels.collapse else labels.expand, role = Role.Button) { onOpenChange(!open) }
         .semantics {
@@ -70,7 +70,7 @@ private fun Modifier.disclosure(open: Boolean, onOpenChange: (Boolean) -> Unit):
 }
 
 @Composable
-private fun Details(open: Boolean, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun Details(open: Boolean, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val time = LitePlatform.MotionSlow
     AnimatedVisibility(
         open,
@@ -82,7 +82,7 @@ private fun Details(open: Boolean, modifier: Modifier = Modifier, content: @Comp
 }
 
 @Composable
-private fun Chevron(open: Boolean) {
+internal fun Chevron(open: Boolean) {
     Icon(
         if (open) ChatIcons.ChevronUp else ChatIcons.ChevronDown,
         contentDescription = null,
