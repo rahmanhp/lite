@@ -32,11 +32,17 @@ struct GalleryPage: View {
   static let names = [
     "controls", "input", "list", "chat-messages", "chat-work", "chat-questions", "chat-input", "chat-conversation", "chat-list",
     "navigation",
-  ] + BlockPage.names
+  ] + AgentPage.names + BlockPage.names
   let name: String
 
   var body: some View {
-    if name.hasPrefix("block-") { BlockPage(name: name) } else { component }
+    if name.hasPrefix("block-") {
+      BlockPage(name: name)
+    } else if name.hasPrefix("agent-") {
+      AgentPage(name: name)
+    } else {
+      component
+    }
   }
 
   @ViewBuilder

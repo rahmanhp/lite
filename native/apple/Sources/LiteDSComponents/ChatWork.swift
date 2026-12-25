@@ -1,7 +1,7 @@
 import LiteDS
 import SwiftUI
 
-private struct Chevron: View {
+struct Chevron: View {
   let isOpen: Bool
 
   var body: some View {

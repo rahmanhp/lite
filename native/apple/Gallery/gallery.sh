@@ -43,6 +43,7 @@ else
     pages=(block-list-detail block-chat-app block-assistant-panel)
   else
     pages=(controls input list navigation chat-messages chat-work chat-questions chat-input chat-conversation chat-list)
+    pages+=(agent-plan agent-queue agent-runs agent-code agent-errors agent-panels agent-voice agent-images agent-workflow)
     while read -r page; do pages+=("$page"); done < <(sed -n 's/^ *"\(block-[a-z-]*\)",$/\1/p' Sources/LiteGallery/BlockPages.swift)
   fi
   target=(--product LiteGallery --triple "$(uname -m)-apple-ios17.0-simulator" --sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" --scratch-path .build/ios)

@@ -266,7 +266,7 @@ public struct LiteMessageActions: View {
   }
 }
 
-private func copyToClipboard(_ text: String) {
+func copyToClipboard(_ text: String) {
   #if canImport(UIKit)
   UIPasteboard.general.string = text
   #else
