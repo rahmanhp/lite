@@ -40,7 +40,7 @@ if [ "$1" = macos ]; then
 else
   device=$2
   if [ "$1" = ipad ]; then
-    pages=(block-list-detail)
+    pages=(block-list-detail block-chat-app block-assistant-panel)
   else
     pages=(controls input list navigation chat-messages chat-work chat-questions chat-input chat-conversation chat-list)
     while read -r page; do pages+=("$page"); done < <(sed -n 's/^ *"\(block-[a-z-]*\)",$/\1/p' Sources/LiteGallery/BlockPages.swift)

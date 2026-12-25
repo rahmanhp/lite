@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 
 @testable import LiteDSBlocks
@@ -22,6 +23,18 @@ final class LiteBlocksTests: XCTestCase {
     XCTAssertEqual(names(" jakarta ", nil), ["Andi Pratama", "Citra Lestari", "Eko Saputra"])
     XCTAssertEqual(names("jakarta", "Archived"), ["Citra Lestari"])
     XCTAssertEqual(names("nobody", nil), [])
+  }
+
+  func testAWorkEmailHasADomain() {
+    XCTAssertEqual(LiteSingleSignOnBlock.domain(of: " Ana@Example.com "), "example.com")
+    XCTAssertNil(LiteSingleSignOnBlock.domain(of: "ana@example"))
+    XCTAssertNil(LiteSingleSignOnBlock.domain(of: "ana@example."))
+    XCTAssertNil(LiteSingleSignOnBlock.domain(of: "@example.com"))
+  }
+
+  func testAThemeBecomesTheColorSchemeOfTheApp() {
+    XCTAssertNil(LiteThemeChoice.system.colorScheme)
+    XCTAssertEqual(LiteThemeChoice.dark.colorScheme, .dark)
   }
 
   #if os(macOS)

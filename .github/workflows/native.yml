@@ -23,7 +23,7 @@ jobs:
   apple:
     name: Swift (macOS and iOS)
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - run: swift test

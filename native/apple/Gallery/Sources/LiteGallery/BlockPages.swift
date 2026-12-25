@@ -27,6 +27,31 @@ struct BlockPage: View {
     "block-confirm-delete",
     "block-not-found",
     "block-list-detail",
+    "block-single-sign-on",
+    "block-accept-invite",
+    "block-verify-email",
+    "block-account-switcher",
+    "block-profile-settings",
+    "block-notification-settings",
+    "block-security-settings",
+    "block-appearance-settings",
+    "block-workspace-settings",
+    "block-connected-apps",
+    "block-privacy-data",
+    "block-no-results",
+    "block-load-error",
+    "block-access-denied",
+    "block-offline",
+    "block-update-required",
+    "block-loading-page",
+    "block-permission-request",
+    "block-chat-app",
+    "block-assistant-home",
+    "block-answer-with-sources",
+    "block-assistant-panel",
+    "block-share-conversation",
+    "block-assistant-memory",
+    "block-knowledge-sources",
     "block-whats-new",
   ].filter { isOnThisSystem($0) }
   let name: String
@@ -75,7 +100,13 @@ struct BlockPage: View {
     case "block-confirm-delete": Pushed { LiteConfirmDeleteBlock(isAsking: true, onRename: {}, onMove: {}, onDelete: {}) }
     case "block-not-found": Pushed { LiteNotFoundBlock {} }
     case "block-list-detail": LiteListDetailBlock(openID: "website") {}
-    default: LiteWhatsNewBlock {}
+    case "block-whats-new": LiteWhatsNewBlock {}
+    case "block-loading-page", "block-assistant-home", "block-offline", "block-load-error":
+      LiteAppShellBlock { _ in SharedBlock(name: name) }
+    case "block-accept-invite", "block-verify-email", "block-update-required", "block-permission-request", "block-chat-app",
+      "block-account-switcher", "block-share-conversation":
+      SharedBlock(name: name)
+    default: Pushed { SharedBlock(name: name) }
     }
   }
 
@@ -86,7 +117,12 @@ struct BlockPage: View {
   @State private var settings = LiteSettings()
 
   static func size(of name: String) -> CGSize {
-    ["block-sign-in", "block-reset-password", "block-two-step", "block-checklist"].contains(name)
+    if name.hasSuffix("-settings") || ["block-connected-apps", "block-privacy-data", "block-knowledge-sources"].contains(name) {
+      return CGSize(width: 520, height: 560)
+    }
+    if name == "block-chat-app" || name == "block-assistant-panel" { return CGSize(width: 760, height: 480) }
+    if name == "block-account-switcher" { return CGSize(width: 300, height: 330) }
+    return ["block-sign-in", "block-reset-password", "block-two-step", "block-checklist"].contains(name)
       ? CGSize(width: 480, height: 330) : shell.keys.contains(name) ? CGSize(width: 760, height: 440) : CGSize(width: 520, height: 400)
   }
 
@@ -94,7 +130,8 @@ struct BlockPage: View {
   private static let shell = [
     "block-stats-overview": "Overview", "block-recent-activity": "Activity", "block-filtered-list": "Customers",
     "block-team-members": "Members", "block-empty-state": "Projects", "block-app-shell": "All Notes",
-    "block-confirm-delete": "Projects", "block-not-found": "Projects",
+    "block-confirm-delete": "Projects", "block-not-found": "Projects", "block-offline": "Projects", "block-load-error": "Projects",
+    "block-loading-page": "Projects", "block-no-results": "Projects", "block-assistant-home": "Assistant",
   ]
 
   var body: some View {
@@ -151,7 +188,8 @@ struct BlockPage: View {
       )
     case "block-confirm-delete": LiteConfirmDeleteBlock(asking: "website") { _ in }
     case "block-not-found": LiteNotFoundBlock {}
-    default: LiteWhatsNewBlock {}
+    case "block-whats-new": LiteWhatsNewBlock {}
+    default: SharedBlock(name: name)
     }
   }
   #endif
@@ -169,3 +207,126 @@ private struct Pushed<Content: View>: View {
   }
 }
 #endif
+
+/// The blocks that are the same code on iOS and macOS.
+private struct SharedBlock: View {
+  let name: String
+  @State private var isOn = true
+  @State private var isOff = false
+  @State private var account: String? = "ana"
+  @State private var profile = LiteProfile(
+    name: "Ana Putri",
+    role: "Product designer",
+    about: "I design the parts of Lite that you never notice.",
+    timeZone: "Jakarta (GMT+7)"
+  )
+  @State private var events = LiteNotificationEvent.examples
+  @State private var quietHours = LiteQuietHours(isOn: true, from: Self.time(22), to: Self.time(7))
+  @State private var theme = LiteThemeChoice.system
+  @State private var workspace = LiteWorkspace(name: "Lite Design", address: "design", language: "English")
+  @State private var query = "websit redesing"
+  @State private var filters = ["Status: Done", "Owner: Ana"]
+  @State private var chat: String? = "launch"
+  @State private var rating: LiteMessageRating?
+  @State private var memories = LiteMemory.examples
+  @State private var sources = LiteKnowledgeSource.examples
+
+  private static func time(_ hour: Int) -> Date {
+    Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: Date()) ?? Date()
+  }
+
+  private let turns = [
+    LiteChatTurn(id: "1", text: "We launch on Tuesday. What should I post on Monday?", isFromUser: true),
+    LiteChatTurn(
+      id: "2",
+      text: "Post one picture and one line that says what changes for people. Keep the name and the price for Tuesday."
+    ),
+  ]
+
+  var body: some View {
+    switch name {
+    case "block-single-sign-on":
+      LiteSingleSignOnBlock(
+        email: "ana@example.com",
+        companyFor: { _ in "Lite Design" },
+        onContinue: { _ in },
+        onPasskey: {},
+        onPassword: {}
+      )
+    case "block-accept-invite": LiteAcceptInviteBlock(onJoin: {}, onDecline: {}, onChangeAccount: {})
+    case "block-verify-email": LiteVerifyEmailBlock(onOpenEmail: {}, onResend: {}, onChangeEmail: {})
+    case "block-account-switcher": LiteAccountSwitcherBlock(selection: $account, onAdd: {}, onSignOut: {})
+    case "block-profile-settings": LiteProfileSettingsBlock(profile: $profile, onChangePhoto: {})
+    case "block-notification-settings": LiteNotificationSettingsBlock(events: $events, quietHours: $quietHours)
+    case "block-security-settings":
+      LiteSecuritySettingsBlock(
+        twoStep: $isOn,
+        onAddPasskey: {},
+        onRemovePasskey: { _ in },
+        onSignOut: { _ in },
+        onSignOutAll: {}
+      )
+    case "block-appearance-settings": LiteAppearanceSettingsBlock(theme: $theme, isCompact: $isOff)
+    case "block-workspace-settings": LiteWorkspaceSettingsBlock(workspace: $workspace, onChangeLogo: {}, onDelete: {})
+    case "block-connected-apps": LiteConnectedAppsBlock(onConnect: { _ in }, onDisconnect: { _ in })
+    case "block-privacy-data":
+      LitePrivacyDataBlock(statistics: $isOn, tips: $isOff, isRequested: true, onRequest: { _ in }, onDelete: {})
+    case "block-no-results":
+      LiteNoResultsBlock(
+        query: $query,
+        filters: $filters,
+        matches: ["Website redesign", "Website copy", "Redesign notes"],
+        onOpen: { _ in }
+      )
+    case "block-load-error": LiteLoadErrorBlock(showsDetails: true, onRetry: {})
+    case "block-access-denied": LiteAccessDeniedBlock(onRequest: { _ in }, onChangeAccount: {})
+    case "block-offline": LiteOfflineBlock(connection: .offline, onOpen: { _ in })
+    case "block-update-required": LiteUpdateRequiredBlock(onUpdate: {}, onHelp: {})
+    case "block-loading-page": LiteLoadingPageBlock()
+    case "block-permission-request":
+      LitePermissionRequestBlock(allowed: ["notifications"], onSetUp: { _ in }, onContinue: {})
+    default: assistant
+    }
+  }
+
+  @ViewBuilder
+  private var assistant: some View {
+    switch name {
+    case "block-chat-app":
+      LiteChatAppBlock(
+        conversations: [
+          LiteConversationItem(id: "launch", title: "Launch week plan", date: Date()),
+          LiteConversationItem(id: "names", title: "Names for the new plan", date: Date(timeIntervalSinceNow: -400_000)),
+          LiteConversationItem(id: "survey", title: "Survey questions", date: Date(timeIntervalSinceNow: -4_000_000)),
+        ],
+        selection: $chat,
+        messages: turns,
+        onNew: {},
+        onDelete: { _ in },
+        onSend: { _, _ in },
+        onStop: {}
+      )
+    case "block-assistant-home": LiteAssistantHomeBlock(onSend: { _ in }, onAdd: {}, onOpenChat: { _ in }, onSeeAll: {})
+    case "block-answer-with-sources":
+      ScrollView {
+        LiteAnswerWithSourcesBlock(rating: $rating, onAsk: { _ in }, onOpenSource: { _ in }).padding(LiteTokens.Space.s4)
+      }
+      .background(LiteTokens.Color.bg)
+    case "block-assistant-panel":
+      LiteAssistantPanelBlock(
+        isOpen: $isOn,
+        messages: [LiteChatTurn(id: "1", text: "Summarize it", isFromUser: true)],
+        isWriting: true,
+        onSend: { _ in },
+        onStop: {}
+      ) {
+        Text("Revenue grew 12% compared with the second quarter.")
+          .padding(LiteTokens.Space.s4)
+          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+      }
+    case "block-share-conversation": LiteShareConversationBlock { _, _ in }
+    case "block-assistant-memory": LiteAssistantMemoryBlock(isOn: $isOn, memories: $memories)
+    default: LiteKnowledgeSourcesBlock(sources: $sources, onRetry: { _ in }, onAdd: {})
+    }
+  }
+}
