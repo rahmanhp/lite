@@ -1,0 +1,43 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteImageStudioBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:chat="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="1000" Padding="24" SizeChanged="OnSize" Spacing="{StaticResource LiteSpace4}">
+      <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
+      <Grid ColumnSpacing="24" RowSpacing="{StaticResource LiteSpace6}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition x:Name="First" Width="240" />
+          <ColumnDefinition x:Name="Second" Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Spacing="{StaticResource LiteSpace4}">
+          <TextBox x:Name="PromptBox" MinHeight="112" AcceptsReturn="True" Header="{x:Bind Words.Prompt}" Text="Quiet hills for the cover of our yearly report" TextChanged="OnPrompt" TextWrapping="Wrap" />
+          <ComboBox x:Name="Shape" HorizontalAlignment="Stretch" Header="{x:Bind Words.Shape}" SelectionChanged="OnShape" />
+          <ComboBox x:Name="Look" HorizontalAlignment="Stretch" Header="{x:Bind Words.Style}" />
+          <Button x:Name="CreateButton" HorizontalAlignment="Stretch" Click="OnCreate" Content="{x:Bind Words.Create}" Style="{StaticResource AccentButtonStyle}" />
+          <Button x:Name="StopButton" HorizontalAlignment="Stretch" Click="OnStop" Content="{x:Bind Words.Stop}" Visibility="Collapsed" />
+        </StackPanel>
+        <StackPanel x:Name="Results" Grid.Column="1" Spacing="{StaticResource LiteSpace3}" Visibility="Collapsed">
+          <chat:LiteImageGeneration x:Name="Pictures" ChosenIdChanged="OnChosen" />
+          <TextBlock x:Name="Status" AutomationProperties.LiveSetting="Polite" Style="{StaticResource Muted}" />
+          <StackPanel x:Name="Next" Orientation="Horizontal" Spacing="{StaticResource LiteSpace2}" Visibility="Collapsed">
+            <Button Click="OnMore" Content="{x:Bind Words.More}" />
+            <Button Click="OnDownload" Content="{x:Bind Words.Download}" Style="{StaticResource AccentButtonStyle}" />
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

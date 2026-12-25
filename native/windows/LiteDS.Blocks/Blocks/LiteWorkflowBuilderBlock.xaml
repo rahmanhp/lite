@@ -1,0 +1,54 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteWorkflowBuilderBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:chat="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <Grid Background="{ThemeResource LiteBgBrush}" SizeChanged="OnSize">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition x:Name="Side" Width="272" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Grid.ColumnSpan="2" Padding="24,16" BorderBrush="{ThemeResource LiteLineBrush}" BorderThickness="0,0,0,1" ColumnSpacing="8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
+        <TextBlock x:Name="Status" AutomationProperties.LiveSetting="Polite" Style="{StaticResource Muted}" />
+      </StackPanel>
+      <DropDownButton x:Name="AddButton" Grid.Column="1" Content="{x:Bind Words.Add}">
+        <DropDownButton.Flyout>
+          <MenuFlyout x:Name="Kinds" Placement="BottomEdgeAlignedRight" />
+        </DropDownButton.Flyout>
+      </DropDownButton>
+      <Button x:Name="TestButton" Grid.Column="2" Click="OnTest" Content="{x:Bind Words.Test}" Style="{StaticResource AccentButtonStyle}" />
+    </Grid>
+    <chat:LiteWorkflowCanvas x:Name="Drawing" Grid.Row="1" Margin="12" CanSelect="True" SelectedIdChanged="OnStep" />
+    <ScrollViewer x:Name="Editor" Grid.Row="1" Grid.Column="1" BorderBrush="{ThemeResource LiteLineBrush}" BorderThickness="1,0,0,0">
+      <StackPanel Padding="16">
+        <TextBlock x:Name="Empty" Style="{StaticResource Muted}" Text="{x:Bind Words.Empty}" />
+        <StackPanel x:Name="Fields" Spacing="{StaticResource LiteSpace4}" Visibility="Collapsed">
+          <TextBlock x:Name="Kind" AutomationProperties.HeadingLevel="Level2" Style="{StaticResource BodyStrongTextBlockStyle}" />
+          <TextBox x:Name="NameBox" Header="{x:Bind Words.Name}" PlaceholderText="{x:Bind Words.Fresh}" TextChanged="OnText" />
+          <TextBox x:Name="DoesBox" MinHeight="96" AcceptsReturn="True" Header="{x:Bind Words.Does}" TextChanged="OnText" TextWrapping="Wrap" />
+          <TextBlock x:Name="FirstNote" Style="{StaticResource Muted}" Text="{x:Bind Words.First}" />
+          <Button x:Name="RemoveButton" Click="OnRemove" Content="{x:Bind Words.Remove}" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

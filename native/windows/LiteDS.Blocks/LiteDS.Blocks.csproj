@@ -12,7 +12,7 @@
 
     <PackageId>LiteDS.Blocks</PackageId>
     <Title>Lite Design System blocks</Title>
-    <Description>Lite Design System blocks for WinUI 3: 56 ready screens and dialogs such as sign in, onboarding, settings and an app shell, in Light and Dark.</Description>
+    <Description>Lite Design System blocks for WinUI 3: 64 ready screens and dialogs such as sign in, onboarding, settings and an app shell, in Light and Dark.</Description>
     <Authors>Rahman Haryanto</Authors>
     <Copyright>Copyright (c) 2026 Rahman HP</Copyright>
     <PackageTags>lite;design-system;blocks;screens;winui;windows;xaml</PackageTags>

@@ -53,6 +53,20 @@ public sealed partial class MainWindow : Window
         ("csv-import", () => new LiteCsvImportBlock(), 560, 480),
         ("csv-import-match", () => new LiteCsvImportBlock(), 560, 480),
         ("csv-import-check", () => new LiteCsvImportBlock(), 560, 480),
+        ("voice-assistant", () => new LiteVoiceAssistantBlock(), 480, 480),
+        ("voice-assistant-speaking", () => new LiteVoiceAssistantBlock
+        {
+            State = LiteTalkState.Speaking,
+            Said = Talk[..2],
+            Time = "0:08",
+            Level = 0.6,
+        }, 480, 480),
+        ("voice-assistant-ended", () => new LiteVoiceAssistantBlock { State = LiteTalkState.Ended, Said = Talk, Time = "0:19" }, 480, 480),
+        ("image-studio-narrow", () => Studio(), 480, 900),
+        ("agent-workspace", () => new LiteAgentWorkspaceBlock(), 960, 600),
+        ("agent-workspace-narrow", () => new LiteAgentWorkspaceBlock(), 480, 560),
+        ("workflow-builder", () => new LiteWorkflowBuilderBlock { SelectedId = "sort", TestStep = 2 }, 800, 560),
+        ("workflow-builder-narrow", () => new LiteWorkflowBuilderBlock { SelectedId = "form" }, 480, 720),
     ];
 
     /// <summary>The blocks that are a page of an app, with the place they are in.</summary>
@@ -98,6 +112,13 @@ public sealed partial class MainWindow : Window
         ("help-center", () => new LiteHelpCenterBlock(), "home", []),
         ("expandable-table", () => new LiteExpandableTableBlock { Open = ["LT-2041"] }, "home", []),
         ("roles-permissions", () => new LiteRolesPermissionsBlock(), "home", ["Settings", "Members"]),
+        ("research-plan", () => new LiteResearchReportBlock(), "home", []),
+        ("research-work", () => new LiteResearchReportBlock { Stage = LiteResearchStage.Work, Step = 1 }, "home", []),
+        ("research-report", () => new LiteResearchReportBlock { Stage = LiteResearchStage.Report }, "home", []),
+        ("image-studio", () => Studio(), "home", []),
+        ("agent-overview", () => new LiteAgentOverviewBlock(), "home", []),
+        ("approvals-inbox", () => new LiteApprovalsInboxBlock(), "home", []),
+        ("run-trace", () => new LiteRunTraceBlock(), "home", ["Runs"]),
         ("app-shell", () => new LiteFilteredListBlock(), "favorites", ["Favorites", "Customers"]),
     ];
 
@@ -108,6 +129,45 @@ public sealed partial class MainWindow : Window
         new("Make Monday shorter.", isFromUser: true),
         new() { IsWriting = true },
     ];
+
+    private static readonly LiteTranscriptSegment[] Talk =
+    [
+        new("Ana", 0, 3.5, "What is left before we can launch on Tuesday?"),
+        new("Assistant", 5, 10, "Two things: the final pictures, and a yes from Bima on the price."),
+        new("Ana", 11, 13.5, "Remind Bima this afternoon, please."),
+        new("Assistant", 15, 18.5, "Done. Bima gets a reminder at three."),
+    ];
+
+    /// <summary>Two pictures are there, one is being made and one could not be made.</summary>
+    private static LiteImageStudioBlock Studio() => new()
+    {
+        Images =
+        [
+            new("1", "Quiet hills at noon", Hills(210)),
+            new("2", "Quiet hills at sunset", Hills(120)),
+            new("3", "Quiet hills in fog", Status: LiteImageStatus.Creating, Progress: 0.4),
+            new("4", "Quiet hills at night", Status: LiteImageStatus.Error),
+        ],
+        SelectedId = "2",
+    };
+
+    /// <summary>A small picture of hills under a sky.</summary>
+    private static WriteableBitmap Hills(byte red)
+    {
+        const int Size = 120;
+        var bitmap = new WriteableBitmap(Size, Size);
+        byte[] pixels = new byte[Size * Size * 4];
+        for (int i = 0; i < Size * Size; i++)
+        {
+            int x = i % Size, y = i / Size;
+            bool isHill = y > 70 + 14 * Math.Sin(x / 18.0);
+            byte[] color = isHill ? [120, 140, 60, 255] : [230, 205, red, 255];
+            color.CopyTo(pixels, i * 4);
+        }
+        using var stream = bitmap.PixelBuffer.AsStream();
+        stream.Write(pixels);
+        return bitmap;
+    }
 
     private static LiteChatAppBlock ChatApp(LiteChatTurn[] messages) => new()
     {
@@ -275,6 +335,8 @@ public sealed partial class MainWindow : Window
         await CheckChats(Expect);
         await CheckRecords(Expect);
         await CheckImport(Expect);
+        await CheckAgents(Expect);
+        await CheckWorkflow(Expect);
     }
 
     private async Task CheckForms(Action<bool, string> expect)
@@ -432,6 +494,91 @@ public sealed partial class MainWindow : Window
         expect(Find<TextBlock>(import).Any(text => text.Text == "1 person is ready"), "The import does not count who is ready");
         await Press(Button(import, "Import 1"));
         expect(people is [{ Name: "Putri, Ana", Email: "ana@example.com", Role: "" }], "The import sends the wrong people");
+    }
+
+    private async Task CheckAgents(Action<bool, string> expect)
+    {
+        var voice = new LiteVoiceAssistantBlock();
+        voice.StartClick += (_, _) => voice.State = LiteTalkState.Listening;
+        voice.EndClick += (_, _) => voice.State = LiteTalkState.Ended;
+        await Show(voice, ElementTheme.Light, 480, 480);
+        await Press(Button(voice, "Start talking"));
+        expect(IsShown(voice, "End"), "The talk cannot be ended");
+        await Press(Button(voice, "End"));
+        expect(IsShown(voice, "Start again"), "The talk cannot be started again");
+
+        var research = new LiteResearchReportBlock();
+        research.StartClick += (_, _) => research.Stage = LiteResearchStage.Work;
+        await Show(research, ElementTheme.Light, 800, 600);
+        await Press(Button(research, "Start"));
+        expect(IsShown(research, "Stop"), "The research does not start");
+        expect(Find<LiteTaskList>(research).First().Tasks[0].Status == LiteWorkStatus.Running, "The first step does not run");
+
+        var studio = Studio();
+        LiteImageRequestEventArgs? asked = null;
+        studio.CreateClick += (_, e) => asked = e;
+        await Show(studio, ElementTheme.Light, 800, 600);
+        await Press(Button(studio, "Create 4 pictures"));
+        expect(asked is { Shape.Name: "Square", Style: "Flat" }, "The studio asks for the wrong pictures");
+        studio.IsCreating = true;
+        expect(IsShown(studio, "Stop") && !IsShown(studio, "Download"), "The studio does not show that it works");
+        studio.Prompt = " ";
+        studio.IsCreating = false;
+        await Task.Delay(200);
+        expect(!Button(studio, "Create 4 pictures").IsEnabled, "The studio makes pictures of nothing");
+
+        var agents = new LiteAgentOverviewBlock();
+        string? stopped = null;
+        agents.StopClick += (_, id) => stopped = id;
+        await Show(agents, ElementTheme.Light, 800, 600);
+        await Press(Button(agents, "Stop"));
+        expect(stopped == "inbox", $"Stop goes to {stopped}");
+        var filter = Find<SelectorBar>(agents).First();
+        filter.SelectedItem = filter.Items[2];
+        await Task.Delay(300);
+        expect(Find<LiteAgentCard>(agents).Select(card => card.AgentName).SequenceEqual(new[] { "Researcher" }), "The filter shows the wrong agents");
+
+        var inbox = new LiteApprovalsInboxBlock();
+        LiteApprovalRequest? answered = null;
+        inbox.AnswerClick += (_, request) => answered = request;
+        await Show(inbox, ElementTheme.Light, 800, 900);
+        await Press(Button(Find<LiteApproval>(inbox).First(), LiteChatLabels.Current.DoNotAllow));
+        expect(answered is { Id: "email", Answer: LiteApprovalAnswer.Denied }, "The answer goes to the wrong request");
+        var views = Find<SelectorBar>(inbox).First();
+        expect(views.Items[0].Text == "Waiting (2)" && views.Items[1].Text == "Answered (1)", "The requests are not counted again");
+        views.SelectedItem = views.Items[1];
+        await Task.Delay(300);
+        expect(Find<LiteApproval>(inbox).First().Result == inbox.Words.Denied, "The answer does not say what was chosen");
+
+        var workspace = new LiteAgentWorkspaceBlock();
+        bool? isAllowed = null;
+        workspace.PublishClick += (_, allowed) => isAllowed = allowed;
+        await Show(workspace, ElementTheme.Light, 960, 600);
+        expect(Find<LiteTaskList>(workspace).Any(), "The workspace has no tasks");
+        await Press(Button(Find<LiteApproval>(workspace).First(), LiteChatLabels.Current.DoNotAllow));
+        expect(isAllowed == false, "No is not sent for the page");
+
+        var trace = new LiteRunTraceBlock();
+        await Show(trace, ElementTheme.Light, 800, 600);
+        expect(Find<LiteRunTimeline>(trace).First().Spans.Count == 7, "The first agent does not show every step");
+        trace.SelectedId = "chart";
+        expect(Find<LiteRunTimeline>(trace).First().Spans.Count == 2, "An agent shows the steps of another one");
+    }
+
+    private async Task CheckWorkflow(Action<bool, string> expect)
+    {
+        var workflow = new LiteWorkflowBuilderBlock { SelectedId = "sort" };
+        await Show(workflow, ElementTheme.Light, 800, 600);
+        var name = Find<TextBox>(workflow).First();
+        expect(name.Text == "Sort it", $"The open step is {name.Text}");
+        name.Text = "Sort requests";
+        await Task.Delay(200);
+        expect(workflow.Steps[1].Title == "Sort requests", "The new name is not kept");
+        await Press(Button(workflow, "Remove step"));
+        expect(workflow.Steps.Count == 3 && workflow.SelectedId == "form", "Removing a step does not go to the one before");
+        expect(!IsShown(workflow, "Remove step"), "The start can be removed");
+        workflow.TestStep = 3;
+        expect(Find<TextBlock>(workflow).Any(text => text.Text == "The test went through"), "The end of a test is not told");
     }
 
     private static bool IsShown(DependencyObject parent, string name) =>

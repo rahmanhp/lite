@@ -1,0 +1,51 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteResearchReportBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks"
+    xmlns:chat="using:LiteDS.Components">
+
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="768" Padding="24" Spacing="{StaticResource LiteSpace5}">
+      <chat:LiteMessage Sender="User" Text="{x:Bind Words.Question}" />
+      <chat:LitePlan x:Name="Plan" StartClick="OnStart" />
+      <StackPanel x:Name="Work" Spacing="{StaticResource LiteSpace3}" Visibility="Collapsed">
+        <chat:LiteTaskList x:Name="Tasks" />
+        <Button Click="OnReset" Content="{x:Bind Words.Stop}" />
+      </StackPanel>
+      <StackPanel x:Name="Report" Spacing="{StaticResource LiteSpace3}" Visibility="Collapsed">
+        <chat:LiteArtifactPanel x:Name="Artifact" Height="480" CanDownload="True" DownloadClick="OnDownload">
+          <chat:LiteArtifactPanel.Preview>
+            <ScrollViewer>
+              <StackPanel Padding="20" Spacing="{StaticResource LiteSpace5}">
+                <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
+                <Border Padding="16" Background="{ThemeResource LitePrimarySubtleBrush}" CornerRadius="8">
+                  <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Words.Advice}" TextWrapping="Wrap" />
+                </Border>
+                <ItemsControl x:Name="Findings" IsTabStop="False">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="lite:LiteFinding">
+                      <StackPanel Margin="0,0,0,20" Spacing="4">
+                        <TextBlock AutomationProperties.HeadingLevel="Level2" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Title}" TextWrapping="Wrap" />
+                        <!-- The text, with the number of its source after it. -->
+                        <RichTextBlock Foreground="{ThemeResource LiteFgMutedBrush}" LineHeight="22" Loaded="OnFinding" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </ScrollViewer>
+          </chat:LiteArtifactPanel.Preview>
+        </chat:LiteArtifactPanel>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <chat:LiteSources x:Name="AllSources" HorizontalAlignment="Left" SourceClick="OnSource" />
+          <Button Grid.Column="1" Click="OnReset" Content="{x:Bind Words.Again}" Style="{StaticResource SubtleButtonStyle}" />
+        </Grid>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
