@@ -1,0 +1,63 @@
+<NativePreview of="android/bullet-chart" label="A drawing of the bullet chart from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteBulletChart`, `LiteBulletItem`, `LiteChartFormat` | A `Canvas` with a semantics node per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Value | A bar on its own. |
+| Target | A line where the value should be (default). |
+| Ranges, `ranges` | Shades behind the bar, such as low, fair and good. |
+
+## Usage
+
+- Use it for several goals, each with its own target and scale.
+- Write the unit in the label or with `format`.
+- Use the same number of ranges in every row.
+
+## Content
+
+<DoDont>
+  <Do caption="Say which goals and when."><Sample kind="title">{"Goals this quarter"}</Sample></Do>
+  <Dont caption="Name the kind of chart."><Sample kind="title">{"Bullets"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. With a keyboard, the arrow keys move through the points and Escape hides the values.
+- `showTable` adds a table with every number under the chart, for everyone.
+- Text scales with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bar | `colors.primary` |
+| Target | `colors.fg` |
+| Ranges, from low to high | `colors.lineStrong`, `colors.line`, `colors.muted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteBulletChart(
+  title = "Goals this quarter",
+  data = listOf(
+    LiteBulletItem("New customers", 270.0, target = 250.0, max = 300.0, ranges = listOf(150.0, 225.0)),
+    LiteBulletItem("Demos booked", 84.0, target = 110.0, max = 130.0, ranges = listOf(60.0, 95.0)),
+  ),
+)
+```

@@ -288,7 +288,7 @@ struct ChartPlot<Overlay: View>: View {
       }
       .accessibilityHidden(true)
       .frame(width: size.width, height: size.height)
-      .overlay(alignment: .topLeading) { if let active { ChartTooltip(point: points[active], size: size) } }
+      .overlay { if let active { ChartTooltipPlace(at: points[active].at) { ChartTooltip(point: points[active]) } } }
       .contentShape(Rectangle())
       .onTapGesture(coordinateSpace: .local) { place in
         let next = pick.find(points, at: place, in: size)
@@ -378,14 +378,28 @@ private struct ChartKeys: ViewModifier {
   }
 }
 
+/// Puts the tooltip above its point, or below a point at the top, and keeps it between the sides of the plot.
+private struct ChartTooltipPlace: Layout {
+  let at: CGPoint
+
+  func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize { proposal.replacingUnspecifiedDimensions() }
+
+  func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+    for tooltip in subviews {
+      let size = tooltip.sizeThatFits(.unspecified)
+      let x = min(max(0, at.x * bounds.width - size.width / 2), max(0, bounds.width - size.width))
+      let y = at.y * bounds.height
+      let top = at.y < 0.12 ? y + 12 : y - 12 - size.height
+      tooltip.place(at: CGPoint(x: bounds.minX + x, y: bounds.minY + top), anchor: .topLeading, proposal: .unspecified)
+    }
+  }
+}
+
 private struct ChartTooltip: View {
   let point: ChartPoint
-  let size: CGSize
 
   var body: some View {
     let shape = RoundedRectangle(cornerRadius: LiteTokens.Radius.md, style: .continuous)
-    let (x, y) = (point.at.x * size.width, point.at.y * size.height)
-    let isBelow = point.at.y < 0.12
     VStack(alignment: .leading, spacing: 2) {
       Text(point.label).small()
       ForEach(point.rows.indices, id: \.self) { i in
@@ -404,8 +418,6 @@ private struct ChartTooltip: View {
     .background(LiteTokens.Color.bg, in: shape)
     .overlay(shape.strokeBorder(LiteTokens.Color.line, lineWidth: LiteTokens.Border.default))
     .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
-    .alignmentGuide(.leading) { $0.width * (point.at.x < 0.3 ? 0 : point.at.x > 0.7 ? 1 : 0.5) - x }
-    .alignmentGuide(.top) { isBelow ? -(y + 12) : $0.height + 12 - y }
     .allowsHitTesting(false)
     .accessibilityHidden(true)
   }

@@ -1,0 +1,65 @@
+<NativePreview of="ios/funnel-chart" label="A drawing of the funnel chart from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteFunnelChart`, `LiteChartItem`, `LiteChartFormat` | A `Canvas` with an accessibility element per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Steps | The number and its share of the first step (default). |
+| Values of a step | On touch it also says how many of the step before are left. |
+
+## Usage
+
+- Use three to six steps that people take in one order, such as checkout or sign-up.
+- Name steps by what people do or see.
+- When people take different paths, use a [Sankey chart](/components/ios/sankey-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Name the step by what people do."><Sample kind="title">{"Payment"}</Sample></Do>
+  <Dont caption="Number the steps."><Sample kind="title">{"Step 3"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. A pointer on iPad shows them too.
+- `showsTable` adds a table with every number under the chart, for everyone.
+- Text follows Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Steps | `LiteTokens.Color.primary` |
+| Number | `LiteTokens.Color.fg` |
+| Name and share | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteFunnelChart(
+  "Checkout",
+  description: "Last 30 days",
+  data: [
+    LiteChartItem("Cart", 4200),
+    LiteChartItem("Address", 2940),
+    LiteChartItem("Payment", 2310),
+    LiteChartItem("Order", 1890),
+  ]
+)
+```

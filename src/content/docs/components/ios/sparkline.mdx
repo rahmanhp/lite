@@ -1,0 +1,63 @@
+<NativePreview of="ios/sparkline" label="A drawing of the sparkline from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteSparkline`, `LiteSparkline.Kind` | A `Canvas` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Line, `.line` | The shape of a trend (default). It uses the full height, so it does not start at zero. |
+| Area, `.area` | An amount. It starts at zero. |
+| Bar, `.bar` | A few amounts. The last bar is the strongest. |
+| Success and danger | Only when the trend itself is good or bad. |
+
+## Usage
+
+- Always write the current number next to it.
+- Use 7 to 30 points. For exact values, use an [Area chart](/components/ios/area-chart).
+- It shows no values on touch. It is a hint, not a chart to read.
+
+## Content
+
+<DoDont>
+  <Do caption="Write the number next to it."><Sample kind="title">{"8,300 visitors, up 12%"}</Sample></Do>
+  <Dont caption="Let people guess the value."><Sample kind="title">{"Visitors"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- With `label` it is one picture that VoiceOver reads. Say the trend, not only the topic.
+- Without it, VoiceOver skips it. Use that when the text beside it already says the trend.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line | `LiteTokens.Color.primary` |
+| Good trend | `LiteTokens.Color.success` |
+| Bad trend | `LiteTokens.Color.danger` |
+| Quiet trend | `LiteTokens.Color.fgSubtle` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteSparkline(
+  [12, 15, 13, 18, 17, 22, 21, 26],
+  label: "Visitors, up 12% in 7 days",
+  kind: .area,
+  tone: .success
+)
+```

@@ -1,0 +1,69 @@
+<NativePreview of="android/area-chart" label="A drawing of the area chart from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteAreaChart`, `LiteChartValues`, `LiteChartFormat` | A `Canvas` with a semantics node per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One series | A trend on its own. The title says what it is, so there is no legend. |
+| Side by side | Two or three trends to compare (default). |
+| Stacked, `stacked` | The parts and their total. The top line is the total. |
+
+## Usage
+
+- Put time on the horizontal axis, oldest first.
+- It always starts at zero, so a small change does not look large.
+- To compare places instead of moments, use a [Bar chart](/components/android/bar-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the chart measures."><Sample kind="title">{"Visitors per month"}</Sample></Do>
+  <Dont caption="Give a title that says nothing."><Sample kind="title">{"Statistics"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. With a keyboard, the arrow keys move through the points and Escape hides the values.
+- `showTable` adds a table with every number under the chart, for everyone.
+- Text scales with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`. Series take their color from their place, always in the same order. The order was checked for color blindness, in Light and Dark. In Dark the first one is `LitePrimitives.Blue500`.
+
+| Role | Token |
+| --- | --- |
+| First series | `colors.primary` |
+| Second to fifth series | `LitePrimitives.Amber400`, `LitePrimitives.Cyan600`, `LitePrimitives.Green400`, `LitePrimitives.Red600` |
+| Later series | `LitePrimitives.Neutral400` |
+| Lines behind the plot | `colors.line` |
+| Numbers and names | `colors.fgMuted` |
+| Active point | `colors.lineStrong` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteAreaChart(
+  title = "Visitors",
+  description = "January to March",
+  series = listOf("This year", "Last year"),
+  data = listOf(
+    LiteChartValues("Jan", 4200, 3100),
+    LiteChartValues("Feb", 5100, 3600),
+    LiteChartValues("Mar", 4800, 3900),
+  ),
+)
+```

@@ -1,0 +1,68 @@
+<NativePreview of="android/treemap" label="A drawing of the treemap from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTreemap`, `LiteChartItem`, `LiteChartFormat` | A `Canvas` with a semantics node per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Tiles | The name and the share in every tile that has room for them (default). |
+| Small tiles | Stay empty. A tap and the table say what they are. |
+
+## Usage
+
+- Use it for six to twenty parts of one whole. The chart sorts them by itself.
+- Keep names short, so they fit in the tiles.
+- For fewer parts, use a [Donut chart](/components/android/donut-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Keep names short."><Sample kind="title">{"Hosting"}</Sample></Do>
+  <Dont caption="Use long names that do not fit."><Sample kind="title">{"Hosting and server costs"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. With a keyboard, the arrow keys move through the points and Escape hides the values.
+- `showTable` adds a table with every number under the chart, for everyone.
+- Text scales with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Tile | `colors.primary` |
+| Name and share | `colors.primaryFg` |
+| Space between tiles | `colors.bg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteTreemap(
+  title = "Spending",
+  description = "This year, by category",
+  data = listOf(
+    LiteChartItem("Salaries", 48000.0),
+    LiteChartItem("Hosting", 21000.0),
+    LiteChartItem("Marketing", 17500.0),
+    LiteChartItem("Office", 12000.0),
+    LiteChartItem("Travel", 7400.0),
+    LiteChartItem("Tools", 6100.0),
+  ),
+  format = LiteChartFormat.currency("USD", 0),
+)
+```

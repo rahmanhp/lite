@@ -1,0 +1,67 @@
+<NativePreview of="macos/heatmap" label="A drawing of the heatmap from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteHeatmap`, `LiteHeatmapRow`, `LiteChartFormat` | A `Canvas` with an accessibility element per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Color only | Find a pattern at a glance, such as busy hours (default). |
+| With numbers, `showsValues` | Read the numbers too, with a few columns only. |
+
+## Usage
+
+- Keep rows and columns in their natural order, such as days and hours.
+- Use `nil` for a value that does not exist yet, not 0.
+- It uses five steps of one color. The darkest is the highest value.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what a cell counts."><Sample kind="title">{"Visits per hour"}</Sample></Do>
+  <Dont caption="Name the kind of chart."><Sample kind="title">{"Heatmap"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver finds every point as its own item and reads its name and its values.
+- The pointer shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- The up and down arrow keys move one row.
+- `showsTable` adds a table with every number under the chart, for everyone.
+- Turn on Full Keyboard Access to check that the chart takes the focus.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Cell | `LiteTokens.Color.primary` |
+| Number in the darkest cell | `LiteTokens.Color.primaryFg` |
+| Numbers in other cells | `LiteTokens.Color.fg` |
+| Active cell | `LiteTokens.Color.fg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteHeatmap(
+  "Busy hours",
+  description: "Visits per hour",
+  columns: ["9", "10", "11", "12"],
+  rows: [
+    LiteHeatmapRow("Mon", [12, 24, 38, 46]),
+    LiteHeatmapRow("Tue", [14, 28, 42, 52]),
+    LiteHeatmapRow("Wed", [10, 22, 35, nil]),
+  ]
+)
+```

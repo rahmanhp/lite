@@ -1,0 +1,62 @@
+<NativePreview of="windows/radial-chart" label="A drawing of the radial chart from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteRadialChart`, `LiteChartItem`, `LiteChartFormat` | Shapes on a `Canvas` in one control that takes the focus |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Out of 100 | A full ring is 100 (default). |
+| Own whole, `Maximum` | Any other value for a full ring, such as 1 for shares. |
+
+## Usage
+
+- Use it for two to four values that each have the same maximum.
+- Put the largest or most important value on the outside.
+- The values are not parts of one whole. For parts, use a [Donut chart](/components/windows/donut-chart). For one value, use a [Gauge chart](/components/windows/gauge-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Say what a full ring is."><Sample kind="title">{"Storage in use"}</Sample></Do>
+  <Dont caption="Name the shape."><Sample kind="title">{"Rings"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
+- The mouse or a tap shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- Every ring is named beside the chart with its value, so color is not the only sign.
+- `ShowsTable` adds a table with every number under the chart, for everyone.
+- Text follows the text size people set in Windows.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`. Series take their color from their place, always in the same order. The order was checked for color blindness, in Light and Dark. In Dark the first one is `{StaticResource LiteBlue500}`.
+
+| Role | Token |
+| --- | --- |
+| First ring | `{ThemeResource LitePrimaryBrush}` |
+| Second to fourth ring | `{StaticResource LiteAmber400}`, `{StaticResource LiteCyan600}`, `{StaticResource LiteGreen400}` |
+| Values | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteRadialChart x:Name="Storage" Title="Storage in use" Maximum="1" />
+```
+
+```csharp
+Storage.Format = LiteChartFormat.Percent;
+Storage.Data = [new("Photos", 0.82), new("Files", 0.56), new("Mail", 0.31)];
+```

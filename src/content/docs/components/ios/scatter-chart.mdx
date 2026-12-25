@@ -1,0 +1,71 @@
+<NativePreview of="ios/scatter-chart" label="A drawing of the scatter chart from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteScatterChart`, `LiteScatterSeries`, `LiteScatterSeries.Point`, `LiteChartFormat` | A `Canvas` with an accessibility element per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One series | All dots in one color. |
+| Two or three series | A color per group (default). |
+| Named dots | A label on a point, for items that people know by name. |
+
+## Usage
+
+- Use it for two measures of many items, such as price and rating.
+- Name both axes. They do not start at zero, so the dots use the whole plot.
+- With more than three groups, make one chart per group.
+
+## Content
+
+<DoDont>
+  <Do caption="Name both measures."><Sample kind="title">{"Price and rating"}</Sample></Do>
+  <Dont caption="Use a word people may not know."><Sample kind="title">{"Correlation"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. A pointer on iPad shows them too.
+- `showsTable` adds a table with every number under the chart, for everyone.
+- Text follows Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`. Series take their color from their place, always in the same order. The order was checked for color blindness, in Light and Dark. In Dark the first one is `LiteTokens.Primitive.blue500`.
+
+| Role | Token |
+| --- | --- |
+| First series | `LiteTokens.Color.primary` |
+| Second to fifth series | `LiteTokens.Primitive.amber400`, `LiteTokens.Primitive.cyan600`, `LiteTokens.Primitive.green400`, `LiteTokens.Primitive.red600` |
+| Later series | `LiteTokens.Primitive.neutral400` |
+| Lines behind the plot | `LiteTokens.Color.line` |
+| Numbers and names | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteScatterChart(
+  "Price and rating",
+  series: [
+    LiteScatterSeries("Headphones", points: [
+      LiteScatterSeries.Point(x: 39, y: 3.4),
+      LiteScatterSeries.Point(x: 119, y: 4),
+      LiteScatterSeries.Point(x: 199, y: 4.6, label: "Studio One"),
+    ])
+  ],
+  xLabel: "Price",
+  yLabel: "Rating",
+  xFormat: .currency("USD", fractionDigits: 0)
+)
+```

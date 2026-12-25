@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { AGENT_PREVIEWS } from "./agents";
 import { ANDROID_PREVIEWS } from "./android";
+import { CHART_PREVIEWS } from "./charts";
 import { CHAT_PREVIEWS } from "./chat";
 import { DATA_PREVIEWS } from "./data";
 import { EFFECT_PREVIEWS } from "./effects";
@@ -27,5 +28,6 @@ export const PREVIEWS: Record<string, ReactNode> = {
   ...CHAT_PREVIEWS,
   ...AGENT_PREVIEWS,
   ...DATA_PREVIEWS,
+  ...CHART_PREVIEWS,
   ...EFFECT_PREVIEWS,
 };

@@ -1,0 +1,69 @@
+<NativePreview of="windows/waterfall-chart" label="A drawing of the waterfall chart from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteWaterfallChart`, `LiteWaterfallStep`, `LiteChartFormat` | Shapes on a `Canvas` in one control that takes the focus |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Gain and loss | Starts where the step before it ended (default). |
+| Total, `IsTotal: true` | Starts at zero. Without a value it shows the sum so far. |
+
+## Usage
+
+- Use it for money, stock or people that go up and down between two totals.
+- Start and end with a total. The end needs no value; the chart adds up the changes.
+- Put gains first, then losses, unless the order in time matters.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what goes up and down."><Sample kind="title">{"Cash this quarter"}</Sample></Do>
+  <Dont caption="Name the kind of chart."><Sample kind="title">{"Waterfall"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
+- The mouse or a tap shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- A gain is written with a plus and a loss with a minus, so color is not the only sign.
+- `ShowsTable` adds a table with every number under the chart, for everyone.
+- Text follows the text size people set in Windows.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Total | `{ThemeResource LitePrimaryBrush}` |
+| Gain | `{ThemeResource LiteSuccessBrush}` |
+| Loss | `{ThemeResource LiteDangerBrush}` |
+| Line between steps | `{ThemeResource LiteFgSubtleBrush}` |
+| Lines behind the plot | `{ThemeResource LiteLineBrush}` |
+| Numbers and names | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteWaterfallChart x:Name="Cash" Title="Cash this quarter" />
+```
+
+```csharp
+Cash.Format = LiteChartFormat.Currency("USD", 0);
+Cash.Data =
+[
+    new("Start", 24000, IsTotal: true), new("Sales", 18500), new("Pay", -11200),
+    new("Ads", -4300), new("End", IsTotal: true),
+];
+```

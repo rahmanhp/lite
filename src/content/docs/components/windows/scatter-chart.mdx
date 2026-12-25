@@ -1,0 +1,64 @@
+<NativePreview of="windows/scatter-chart" label="A drawing of the scatter chart from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteScatterChart`, `LiteScatterSeries`, `LiteScatterPoint`, `LiteChartFormat` | Shapes on a `Canvas` in one control that takes the focus |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One series | All dots in one color. |
+| Two or three series | A color per group (default). |
+| Named dots | A label on a point, for items that people know by name. |
+
+## Usage
+
+- Use it for two measures of many items, such as price and rating.
+- Name both axes. They do not start at zero, so the dots use the whole plot.
+- With more than three groups, make one chart per group.
+
+## Content
+
+<DoDont>
+  <Do caption="Name both measures."><Sample kind="title">{"Price and rating"}</Sample></Do>
+  <Dont caption="Use a word people may not know."><Sample kind="title">{"Correlation"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
+- The mouse or a tap shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- `ShowsTable` adds a table with every number under the chart, for everyone.
+- Text follows the text size people set in Windows.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`. Series take their color from their place, always in the same order. The order was checked for color blindness, in Light and Dark. In Dark the first one is `{StaticResource LiteBlue500}`.
+
+| Role | Token |
+| --- | --- |
+| First series | `{ThemeResource LitePrimaryBrush}` |
+| Second to fifth series | `{StaticResource LiteAmber400}`, `{StaticResource LiteCyan600}`, `{StaticResource LiteGreen400}`, `{StaticResource LiteRed600}` |
+| Later series | `{StaticResource LiteNeutral400}` |
+| Lines behind the plot | `{ThemeResource LiteLineBrush}` |
+| Numbers and names | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteScatterChart x:Name="Ratings" Title="Price and rating" XLabel="Price" YLabel="Rating" />
+```
+
+```csharp
+Ratings.XFormat = LiteChartFormat.Currency("USD", 0);
+Ratings.Series = [new("Headphones", [new(39, 3.4), new(119, 4), new(199, 4.6, "Studio One")])];
+```

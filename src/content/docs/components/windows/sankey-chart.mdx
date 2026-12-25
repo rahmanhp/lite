@@ -1,0 +1,64 @@
+<NativePreview of="windows/sankey-chart" label="A drawing of the Sankey chart from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteSankeyChart`, `LiteChartFlow`, `LiteChartFormat` | Shapes on a `Canvas` in one control that takes the focus |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Two stages | From one list to another, such as from source to page. |
+| Three or four stages | A block in the middle receives and passes on (default). |
+
+## Usage
+
+- Use two to four stages, with up to six blocks in each.
+- Keep names short; they are written inside the plot. Combine small flows into “Other”.
+- When every step follows the one before, use a [Funnel chart](/components/windows/funnel-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Say where it starts and ends."><Sample kind="title">{"From visit to sign-up"}</Sample></Do>
+  <Dont caption="Use a title without the ends."><Sample kind="title">{"Flow data"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
+- The mouse or a tap shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- A block lights up all its flows.
+- `ShowsTable` adds a table with every number under the chart, for everyone.
+- Text follows the text size people set in Windows.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Blocks and flows | `{ThemeResource LitePrimaryBrush}` |
+| Names | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteSankeyChart x:Name="Visits" Title="From visit to result" />
+```
+
+```csharp
+Visits.Flows =
+[
+    new("Search", "Home", 420), new("Social", "Home", 310),
+    new("Home", "Sign-up", 240), new("Home", "Left", 490),
+];
+```

@@ -1,0 +1,70 @@
+<NativePreview of="android/waterfall-chart" label="A drawing of the waterfall chart from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteWaterfallChart`, `LiteWaterfallStep`, `LiteChartFormat` | A `Canvas` with a semantics node per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Gain and loss | Starts where the step before it ended (default). |
+| Total, `total = true` | Starts at zero. Without a value it shows the sum so far. |
+
+## Usage
+
+- Use it for money, stock or people that go up and down between two totals.
+- Start and end with a total. The end needs no value; the chart adds up the changes.
+- Put gains first, then losses, unless the order in time matters.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what goes up and down."><Sample kind="title">{"Cash this quarter"}</Sample></Do>
+  <Dont caption="Name the kind of chart."><Sample kind="title">{"Waterfall"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. With a keyboard, the arrow keys move through the points and Escape hides the values.
+- A gain is written with a plus and a loss with a minus, so color is not the only sign.
+- `showTable` adds a table with every number under the chart, for everyone.
+- Text scales with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Total | `colors.primary` |
+| Gain | `colors.success` |
+| Loss | `colors.danger` |
+| Line between steps | `colors.fgSubtle` |
+| Lines behind the plot | `colors.line` |
+| Numbers and names | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteWaterfallChart(
+  title = "Cash this quarter",
+  data = listOf(
+    LiteWaterfallStep("Start", 24000.0, total = true),
+    LiteWaterfallStep("Sales", 18500.0),
+    LiteWaterfallStep("Pay", -11200.0),
+    LiteWaterfallStep("Ads", -4300.0),
+    LiteWaterfallStep("End", total = true),
+  ),
+  format = LiteChartFormat.currency("USD", 0),
+)
+```

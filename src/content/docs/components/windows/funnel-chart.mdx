@@ -1,0 +1,60 @@
+<NativePreview of="windows/funnel-chart" label="A drawing of the funnel chart from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteFunnelChart`, `LiteChartItem`, `LiteChartFormat` | Shapes on a `Canvas` in one control that takes the focus |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Steps | The number and its share of the first step (default). |
+| Values of a step | On touch it also says how many of the step before are left. |
+
+## Usage
+
+- Use three to six steps that people take in one order, such as checkout or sign-up.
+- Name steps by what people do or see.
+- When people take different paths, use a [Sankey chart](/components/windows/sankey-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Name the step by what people do."><Sample kind="title">{"Payment"}</Sample></Do>
+  <Dont caption="Number the steps."><Sample kind="title">{"Step 3"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
+- The mouse or a tap shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- `ShowsTable` adds a table with every number under the chart, for everyone.
+- Text follows the text size people set in Windows.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Steps | `{ThemeResource LitePrimaryBrush}` |
+| Number | `{ThemeResource LiteFgBrush}` |
+| Name and share | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteFunnelChart x:Name="Checkout" Title="Checkout" Description="Last 30 days" />
+```
+
+```csharp
+Checkout.Data = [new("Cart", 4200), new("Address", 2940), new("Payment", 2310), new("Order", 1890)];
+```

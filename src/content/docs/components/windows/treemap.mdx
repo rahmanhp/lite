@@ -1,0 +1,65 @@
+<NativePreview of="windows/treemap" label="A drawing of the treemap from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTreemap`, `LiteChartItem`, `LiteChartFormat` | Shapes on a `Canvas` in one control that takes the focus |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Tiles | The name and the share in every tile that has room for them (default). |
+| Small tiles | Stay empty. A tap and the table say what they are. |
+
+## Usage
+
+- Use it for six to twenty parts of one whole. The chart sorts them by itself.
+- Keep names short, so they fit in the tiles.
+- For fewer parts, use a [Donut chart](/components/windows/donut-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Keep names short."><Sample kind="title">{"Hosting"}</Sample></Do>
+  <Dont caption="Use long names that do not fit."><Sample kind="title">{"Hosting and server costs"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
+- The mouse or a tap shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- `ShowsTable` adds a table with every number under the chart, for everyone.
+- Text follows the text size people set in Windows.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Tile | `{ThemeResource LitePrimaryBrush}` |
+| Name and share | `{ThemeResource LitePrimaryFgBrush}` |
+| Space between tiles | `{ThemeResource LiteBgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteTreemap x:Name="Spending" Title="Spending" Description="This year, by category" />
+```
+
+```csharp
+Spending.Format = LiteChartFormat.Currency("USD", 0);
+Spending.Data =
+[
+    new("Salaries", 48000), new("Hosting", 21000), new("Marketing", 17500),
+    new("Office", 12000), new("Travel", 7400), new("Tools", 6100),
+];
+```

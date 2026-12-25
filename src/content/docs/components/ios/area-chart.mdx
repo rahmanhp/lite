@@ -1,0 +1,69 @@
+<NativePreview of="ios/area-chart" label="A drawing of the area chart from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteAreaChart`, `LiteChartValues`, `LiteChartFormat` | A `Canvas` with an accessibility element per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One series | A trend on its own. The title says what it is, so there is no legend. |
+| Side by side | Two or three trends to compare (default). |
+| Stacked, `isStacked` | The parts and their total. The top line is the total. |
+
+## Usage
+
+- Put time on the horizontal axis, oldest first.
+- It always starts at zero, so a small change does not look large.
+- To compare places instead of moments, use a [Bar chart](/components/ios/bar-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the chart measures."><Sample kind="title">{"Visitors per month"}</Sample></Do>
+  <Dont caption="Give a title that says nothing."><Sample kind="title">{"Statistics"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. A pointer on iPad shows them too.
+- `showsTable` adds a table with every number under the chart, for everyone.
+- Text follows Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`. Series take their color from their place, always in the same order. The order was checked for color blindness, in Light and Dark. In Dark the first one is `LiteTokens.Primitive.blue500`.
+
+| Role | Token |
+| --- | --- |
+| First series | `LiteTokens.Color.primary` |
+| Second to fifth series | `LiteTokens.Primitive.amber400`, `LiteTokens.Primitive.cyan600`, `LiteTokens.Primitive.green400`, `LiteTokens.Primitive.red600` |
+| Later series | `LiteTokens.Primitive.neutral400` |
+| Lines behind the plot | `LiteTokens.Color.line` |
+| Numbers and names | `LiteTokens.Color.fgMuted` |
+| Active point | `LiteTokens.Color.lineStrong` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteAreaChart(
+  "Visitors",
+  description: "January to March",
+  series: ["This year", "Last year"],
+  data: [
+    LiteChartValues("Jan", 4200, 3100),
+    LiteChartValues("Feb", 5100, 3600),
+    LiteChartValues("Mar", 4800, 3900),
+  ]
+)
+```

@@ -1,0 +1,68 @@
+<NativePreview of="windows/candlestick-chart" label="A drawing of the candlestick chart from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteCandlestickChart`, `LiteCandle`, `LiteChartFormat` | Shapes on a `Canvas` in one control that takes the focus |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Up | The close is above the open. The candle is hollow. |
+| Down | The close is below the open. The candle is filled. |
+
+## Usage
+
+- Use it for people who trade. For everyone else, an [Area chart](/components/windows/area-chart) of the closing price is easier to read.
+- Show 10 to 40 candles.
+- It does not start at zero, so small changes in the price can be seen.
+
+## Content
+
+<DoDont>
+  <Do caption="Say which price and when."><Sample kind="title">{"Share price in June"}</Sample></Do>
+  <Dont caption="Name the kind of chart."><Sample kind="title">{"Candles"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
+- The mouse or a tap shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- Days up are hollow and days down are filled, so color is not the only sign.
+- `ShowsTable` adds a table with every number under the chart, for everyone.
+- Text follows the text size people set in Windows.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Up | `{ThemeResource LiteSuccessBrush}` |
+| Down | `{ThemeResource LiteDangerBrush}` |
+| Lines behind the plot | `{ThemeResource LiteLineBrush}` |
+| Numbers and names | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteCandlestickChart x:Name="Shares" Title="Share price" />
+```
+
+```csharp
+Shares.Format = LiteChartFormat.Currency("USD");
+Shares.Data =
+[
+    new("2 Jun", Open: 42.1, High: 43.4, Low: 41.6, Close: 43),
+    new("3 Jun", Open: 43, High: 44.2, Low: 42.7, Close: 43.9),
+    new("4 Jun", Open: 43.8, High: 44, Low: 42.2, Close: 42.6),
+];
+```

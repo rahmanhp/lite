@@ -1,0 +1,66 @@
+<NativePreview of="macos/radial-chart" label="A drawing of the radial chart from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteRadialChart`, `LiteChartItem`, `LiteChartFormat` | A `Canvas` with an accessibility element per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Out of 100 | A full ring is 100 (default). |
+| Own whole, `max` | Any other value for a full ring, such as 1 for shares. |
+
+## Usage
+
+- Use it for two to four values that each have the same maximum.
+- Put the largest or most important value on the outside.
+- The values are not parts of one whole. For parts, use a [Donut chart](/components/macos/donut-chart). For one value, use a [Gauge chart](/components/macos/gauge-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Say what a full ring is."><Sample kind="title">{"Storage in use"}</Sample></Do>
+  <Dont caption="Name the shape."><Sample kind="title">{"Rings"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver finds every point as its own item and reads its name and its values.
+- The pointer shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- Every ring is named beside the chart with its value, so color is not the only sign.
+- `showsTable` adds a table with every number under the chart, for everyone.
+- Turn on Full Keyboard Access to check that the chart takes the focus.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`. Series take their color from their place, always in the same order. The order was checked for color blindness, in Light and Dark. In Dark the first one is `LiteTokens.Primitive.blue500`.
+
+| Role | Token |
+| --- | --- |
+| First ring | `LiteTokens.Color.primary` |
+| Second to fourth ring | `LiteTokens.Primitive.amber400`, `LiteTokens.Primitive.cyan600`, `LiteTokens.Primitive.green400` |
+| Values | `LiteTokens.Color.fg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteRadialChart(
+  "Storage in use",
+  data: [
+    LiteChartItem("Photos", 0.82),
+    LiteChartItem("Files", 0.56),
+    LiteChartItem("Mail", 0.31),
+  ],
+  max: 1,
+  format: .percent
+)
+```

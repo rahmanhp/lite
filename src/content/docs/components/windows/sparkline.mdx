@@ -1,0 +1,62 @@
+<NativePreview of="windows/sparkline" label="A drawing of the sparkline from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteSparkline`, `LiteSparklineKind` | Shapes on a `Canvas` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Line, `Line` | The shape of a trend (default). It uses the full height, so it does not start at zero. |
+| Area, `Area` | An amount. It starts at zero. |
+| Bar, `Bar` | A few amounts. The last bar is the strongest. |
+| Success and danger | Only when the trend itself is good or bad. |
+
+## Usage
+
+- Always write the current number next to it.
+- Use 7 to 30 points. For exact values, use an [Area chart](/components/windows/area-chart).
+- It shows no values on touch. It is a hint, not a chart to read.
+
+## Content
+
+<DoDont>
+  <Do caption="Write the number next to it."><Sample kind="title">{"8,300 visitors, up 12%"}</Sample></Do>
+  <Dont caption="Let people guess the value."><Sample kind="title">{"Visitors"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- With `Label` it is one picture that Narrator reads. Say the trend, not only the topic.
+- Without it, Narrator skips it. Use that when the text beside it already says the trend.
+- Text follows the text size people set in Windows.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line | `{ThemeResource LitePrimaryBrush}` |
+| Good trend | `{ThemeResource LiteSuccessBrush}` |
+| Bad trend | `{ThemeResource LiteDangerBrush}` |
+| Quiet trend | `{ThemeResource LiteFgSubtleBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteSparkline x:Name="Trend" Kind="Area" Label="Visitors, up 12% in 7 days" Tone="Success" />
+```
+
+```csharp
+Trend.Data = [12, 15, 13, 18, 17, 22, 21, 26];
+```

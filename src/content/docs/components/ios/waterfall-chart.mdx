@@ -1,0 +1,70 @@
+<NativePreview of="ios/waterfall-chart" label="A drawing of the waterfall chart from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteWaterfallChart`, `LiteWaterfallStep`, `LiteChartFormat` | A `Canvas` with an accessibility element per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Gain and loss | Starts where the step before it ended (default). |
+| Total, `isTotal: true` | Starts at zero. Without a value it shows the sum so far. |
+
+## Usage
+
+- Use it for money, stock or people that go up and down between two totals.
+- Start and end with a total. The end needs no value; the chart adds up the changes.
+- Put gains first, then losses, unless the order in time matters.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what goes up and down."><Sample kind="title">{"Cash this quarter"}</Sample></Do>
+  <Dont caption="Name the kind of chart."><Sample kind="title">{"Waterfall"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. A pointer on iPad shows them too.
+- A gain is written with a plus and a loss with a minus, so color is not the only sign.
+- `showsTable` adds a table with every number under the chart, for everyone.
+- Text follows Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Total | `LiteTokens.Color.primary` |
+| Gain | `LiteTokens.Color.success` |
+| Loss | `LiteTokens.Color.danger` |
+| Line between steps | `LiteTokens.Color.fgSubtle` |
+| Lines behind the plot | `LiteTokens.Color.line` |
+| Numbers and names | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteWaterfallChart(
+  "Cash this quarter",
+  data: [
+    LiteWaterfallStep("Start", 24000, isTotal: true),
+    LiteWaterfallStep("Sales", 18500),
+    LiteWaterfallStep("Pay", -11200),
+    LiteWaterfallStep("Ads", -4300),
+    LiteWaterfallStep("End", isTotal: true),
+  ],
+  format: .currency("USD", fractionDigits: 0)
+)
+```

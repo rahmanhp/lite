@@ -1,0 +1,63 @@
+<NativePreview of="android/sparkline" label="A drawing of the sparkline from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSparkline`, `LiteSparklineType` | A `Canvas` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Line, `LiteSparklineType.Line` | The shape of a trend (default). It uses the full height, so it does not start at zero. |
+| Area, `LiteSparklineType.Area` | An amount. It starts at zero. |
+| Bar, `LiteSparklineType.Bar` | A few amounts. The last bar is the strongest. |
+| Success and danger | Only when the trend itself is good or bad. |
+
+## Usage
+
+- Always write the current number next to it.
+- Use 7 to 30 points. For exact values, use an [Area chart](/components/android/area-chart).
+- It shows no values on touch. It is a hint, not a chart to read.
+
+## Content
+
+<DoDont>
+  <Do caption="Write the number next to it."><Sample kind="title">{"8,300 visitors, up 12%"}</Sample></Do>
+  <Dont caption="Let people guess the value."><Sample kind="title">{"Visitors"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- With `contentDescription` it is one picture that TalkBack reads. Say the trend, not only the topic.
+- Without it, TalkBack skips it. Use that when the text beside it already says the trend.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line | `colors.primary` |
+| Good trend | `colors.success` |
+| Bad trend | `colors.danger` |
+| Quiet trend | `colors.fgSubtle` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteSparkline(
+  data = listOf(12.0, 15.0, 13.0, 18.0, 17.0, 22.0, 21.0, 26.0),
+  contentDescription = "Visitors, up 12% in 7 days",
+  type = LiteSparklineType.Area,
+  tone = LiteChartTone.Success,
+)
+```

@@ -1,0 +1,64 @@
+<NativePreview of="android/sankey-chart" label="A drawing of the Sankey chart from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSankeyChart`, `LiteChartFlow`, `LiteChartFormat` | A `Canvas` with a semantics node per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Two stages | From one list to another, such as from source to page. |
+| Three or four stages | A block in the middle receives and passes on (default). |
+
+## Usage
+
+- Use two to four stages, with up to six blocks in each.
+- Keep names short; they are written inside the plot. Combine small flows into “Other”.
+- When every step follows the one before, use a [Funnel chart](/components/android/funnel-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Say where it starts and ends."><Sample kind="title">{"From visit to sign-up"}</Sample></Do>
+  <Dont caption="Use a title without the ends."><Sample kind="title">{"Flow data"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. With a keyboard, the arrow keys move through the points and Escape hides the values.
+- A block lights up all its flows.
+- `showTable` adds a table with every number under the chart, for everyone.
+- Text scales with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Blocks and flows | `colors.primary` |
+| Names | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteSankeyChart(
+  title = "From visit to result",
+  flows = listOf(
+    LiteChartFlow("Search", "Home", 420.0),
+    LiteChartFlow("Social", "Home", 310.0),
+    LiteChartFlow("Home", "Sign-up", 240.0),
+    LiteChartFlow("Home", "Left", 490.0),
+  ),
+)
+```

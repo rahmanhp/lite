@@ -114,6 +114,22 @@
   <ComponentTile name="File manager" preview="windows/file-manager" to="components/windows/file-manager" />
   <ComponentTile name="Editable grid" preview="windows/editable-grid" to="components/windows/editable-grid" />
   <ComponentTile name="Swipe deck" preview="windows/swipe-deck" to="components/windows/swipe-deck" />
+  <ComponentTile name="Area chart" preview="windows/area-chart" to="components/windows/area-chart" />
+  <ComponentTile name="Bar chart" preview="windows/bar-chart" to="components/windows/bar-chart" />
+  <ComponentTile name="Donut chart" preview="windows/donut-chart" to="components/windows/donut-chart" />
+  <ComponentTile name="Sparkline" preview="windows/sparkline" to="components/windows/sparkline" />
+  <ComponentTile name="Radar chart" preview="windows/radar-chart" to="components/windows/radar-chart" />
+  <ComponentTile name="Radial chart" preview="windows/radial-chart" to="components/windows/radial-chart" />
+  <ComponentTile name="Scatter chart" preview="windows/scatter-chart" to="components/windows/scatter-chart" />
+  <ComponentTile name="Heatmap" preview="windows/heatmap" to="components/windows/heatmap" />
+  <ComponentTile name="Funnel chart" preview="windows/funnel-chart" to="components/windows/funnel-chart" />
+  <ComponentTile name="Gauge chart" preview="windows/gauge-chart" to="components/windows/gauge-chart" />
+  <ComponentTile name="Treemap" preview="windows/treemap" to="components/windows/treemap" />
+  <ComponentTile name="Waterfall chart" preview="windows/waterfall-chart" to="components/windows/waterfall-chart" />
+  <ComponentTile name="Sankey chart" preview="windows/sankey-chart" to="components/windows/sankey-chart" />
+  <ComponentTile name="Candlestick chart" preview="windows/candlestick-chart" to="components/windows/candlestick-chart" />
+  <ComponentTile name="Bullet chart" preview="windows/bullet-chart" to="components/windows/bullet-chart" />
+  <ComponentTile name="Box plot" preview="windows/box-plot" to="components/windows/box-plot" />
 </ComponentGrid>
 
 ## Collaboration
@@ -183,7 +199,7 @@
 
 ## Set up
 
-`LiteDS.Components` gives the WinUI 3 controls their Lite colors, in Light and Dark, and adds controls for AI chat, agents and media. High contrast stays as the system draws it. Run `dotnet add package LiteDS.Components`, then merge the resources in `App.xaml`, after `XamlControlsResources`:
+`LiteDS.Components` gives the WinUI 3 controls their Lite colors, in Light and Dark, and adds controls for AI chat, agents, media, data and charts. High contrast stays as the system draws it. Run `dotnet add package LiteDS.Components`, then merge the resources in `App.xaml`, after `XamlControlsResources`:
 
 ```xml
 <ResourceDictionary.MergedDictionaries>
@@ -193,7 +209,7 @@
 </ResourceDictionary.MergedDictionaries>
 ```
 
-The controls for AI chat, agents, data and collaboration say a few words by themselves, such as “Copied”. For another language, set `LiteChatLabels.Current`, `LiteAgentLabels.Current` and `LiteDataLabels.Current` once, before the first window opens.
+The controls for AI chat, agents, data, collaboration and charts say a few words by themselves, such as “Copied”. For another language, set `LiteChatLabels.Current`, `LiteAgentLabels.Current`, `LiteDataLabels.Current` and `LiteChartLabels.Current` once, before the first window opens.
 
 ## Get the kit
 

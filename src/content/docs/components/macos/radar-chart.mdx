@@ -1,0 +1,70 @@
+<NativePreview of="macos/radar-chart" label="A drawing of the radar chart from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteRadarChart`, `LiteChartValues`, `LiteChartFormat` | A `Canvas` with an accessibility element per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One series | The strong and weak sides of one thing. |
+| Two or three series | The shapes on top of each other, to compare them (default). |
+| Own edge, `max` | The best possible score at the edge, such as 10. |
+
+## Usage
+
+- Score two or three things on five to eight measures with one scale.
+- Turn measures around so that further out is always better.
+- To compare exact values, use a [Bar chart](/components/macos/bar-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the names of the measures to one word."><Sample kind="title">{"Battery"}</Sample></Do>
+  <Dont caption="Use long names around the chart."><Sample kind="title">{"How long the battery lasts"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver finds every point as its own item and reads its name and its values.
+- The pointer shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- `showsTable` adds a table with every number under the chart, for everyone.
+- Turn on Full Keyboard Access to check that the chart takes the focus.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`. Series take their color from their place, always in the same order. The order was checked for color blindness, in Light and Dark. In Dark the first one is `LiteTokens.Primitive.blue500`.
+
+| Role | Token |
+| --- | --- |
+| First series | `LiteTokens.Color.primary` |
+| Second to fifth series | `LiteTokens.Primitive.amber400`, `LiteTokens.Primitive.cyan600`, `LiteTokens.Primitive.green400`, `LiteTokens.Primitive.red600` |
+| Later series | `LiteTokens.Primitive.neutral400` |
+| Rings and spokes | `LiteTokens.Color.line` |
+| Names | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteRadarChart(
+  "Phone comparison",
+  series: ["Phone A", "Phone B"],
+  data: [
+    LiteChartValues("Camera", 9, 7),
+    LiteChartValues("Battery", 6, 9),
+    LiteChartValues("Screen", 8, 8),
+    LiteChartValues("Speed", 9, 6),
+    LiteChartValues("Price", 4, 8),
+  ],
+  max: 10
+)
+```

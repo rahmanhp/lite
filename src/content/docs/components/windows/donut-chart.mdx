@@ -1,0 +1,62 @@
+<NativePreview of="windows/donut-chart" label="A drawing of the donut chart from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteDonutChart`, `LiteChartItem`, `LiteChartFormat` | Shapes on a `Canvas` in one control that takes the focus |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Total | The sum of the parts in the middle (default). |
+| Own words, `CenterLabel` | Says what the sum counts, such as “Visits”. |
+
+## Usage
+
+- Use it for two to five parts of one whole, when a rough share is enough.
+- Sort from large to small. Combine small parts into “Other” and put it last.
+- For parts that are close, use a [Bar chart](/components/windows/bar-chart). For more than five, use a [Treemap](/components/windows/treemap).
+
+## Content
+
+<DoDont>
+  <Do caption="Name the whole."><Sample kind="title">{"Traffic sources"}</Sample></Do>
+  <Dont caption="Name the kind of chart."><Sample kind="title">{"Pie chart"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
+- The mouse or a tap shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- Every part is named beside the ring with its share, so color is not the only sign.
+- `ShowsTable` adds a table with every number under the chart, for everyone.
+- Text follows the text size people set in Windows.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`. Series take their color from their place, always in the same order. The order was checked for color blindness, in Light and Dark. In Dark the first one is `{StaticResource LiteBlue500}`.
+
+| Role | Token |
+| --- | --- |
+| First part | `{ThemeResource LitePrimaryBrush}` |
+| Second to fifth part | `{StaticResource LiteAmber400}`, `{StaticResource LiteCyan600}`, `{StaticResource LiteGreen400}`, `{StaticResource LiteRed600}` |
+| Later parts | `{StaticResource LiteNeutral400}` |
+| Total | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteDonutChart x:Name="Sources" Title="Traffic sources" CenterLabel="Visits" Description="Last 30 days" />
+```
+
+```csharp
+Sources.Data = [new("Search", 4820), new("Direct", 2640), new("Social", 1580), new("Email", 960)];
+```

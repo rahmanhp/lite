@@ -128,6 +128,7 @@ public struct LiteRadarChart: View {
   private let format: LiteChartFormat
   private let showsTable: Bool
   private var style = ChartStyle()
+  private static let nameRoom: CGFloat = 80
 
   /// - Parameter max: The value at the edge. Nil takes a round number above the highest value.
   public init(
@@ -162,7 +163,16 @@ public struct LiteRadarChart: View {
       columns: [style.words.name] + series, rows: data.map { row in (row.label, series.indices.map { style.write(row.value($0), format) }) }
     )
     ChartCard(title: title, description: description, table: showsTable ? table : nil) {
-      ChartPlot(title: title, points: points, pick: pick) { context, size, active in draw(context, size, active, top) }
+      ChartPlot(title: title, points: points, pick: pick) { context, size, active in
+        draw(context, size, active, top)
+      } overlay: { active in
+        // The names can be wider than the room beside the web.
+        Canvas { context, size in
+          context.translateBy(x: Self.nameRoom, y: 0)
+          drawNames(context, CGSize(width: size.width - 2 * Self.nameRoom, height: size.height), active)
+        }
+        .padding(.horizontal, -Self.nameRoom)
+      }
         .aspectRatio(1, contentMode: .fit)
         .frame(maxWidth: 260)
         .frame(maxWidth: .infinity)
@@ -192,6 +202,13 @@ public struct LiteRadarChart: View {
       context.fill(Path(shape, isClosed: true), with: .color(style.color(s).opacity(0.1)))
       context.trend(shape, style.color(s), isClosed: true)
     }
+    if let active {
+      for s in series.indices { context.dot(place(active, data[active].value(s)), style.color(s)) }
+    }
+  }
+
+  private func drawNames(_ context: GraphicsContext, _ size: CGSize, _ active: Int?) {
+    let center = CGPoint(x: size.width / 2, y: size.height / 2)
     for i in data.indices {
       let text = context.words(data[i].label, active == i ? LiteTokens.Color.fg : LiteTokens.Color.fgMuted)
       let corner = ChartMath.polar(center, size.width * 0.44, CGFloat(i) / CGFloat(data.count))
@@ -200,9 +217,6 @@ public struct LiteRadarChart: View {
         x: side > 0.05 ? 0 : side < -0.05 ? 1 : 0.5, y: corner.y < size.height * 0.3 ? 0.8 : corner.y > size.height * 0.7 ? 0.1 : 0.5
       )
       context.draw(text, at: corner, anchor: anchor)
-    }
-    if let active {
-      for s in series.indices { context.dot(place(active, data[active].value(s)), style.color(s)) }
     }
   }
 }

@@ -1,0 +1,64 @@
+<NativePreview of="ios/sankey-chart" label="A drawing of the Sankey chart from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteSankeyChart`, `LiteChartFlow`, `LiteChartFormat` | A `Canvas` with an accessibility element per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Two stages | From one list to another, such as from source to page. |
+| Three or four stages | A block in the middle receives and passes on (default). |
+
+## Usage
+
+- Use two to four stages, with up to six blocks in each.
+- Keep names short; they are written inside the plot. Combine small flows into “Other”.
+- When every step follows the one before, use a [Funnel chart](/components/ios/funnel-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Say where it starts and ends."><Sample kind="title">{"From visit to sign-up"}</Sample></Do>
+  <Dont caption="Use a title without the ends."><Sample kind="title">{"Flow data"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. A pointer on iPad shows them too.
+- A block lights up all its flows.
+- `showsTable` adds a table with every number under the chart, for everyone.
+- Text follows Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Blocks and flows | `LiteTokens.Color.primary` |
+| Names | `LiteTokens.Color.fg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteSankeyChart(
+  "From visit to result",
+  flows: [
+    LiteChartFlow(from: "Search", to: "Home", 420),
+    LiteChartFlow(from: "Social", to: "Home", 310),
+    LiteChartFlow(from: "Home", to: "Sign-up", 240),
+    LiteChartFlow(from: "Home", to: "Left", 490),
+  ]
+)
+```

@@ -1,0 +1,67 @@
+<NativePreview of="android/heatmap" label="A drawing of the heatmap from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteHeatmap`, `LiteHeatmapRow`, `LiteChartFormat` | A `Canvas` with a semantics node per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Color only | Find a pattern at a glance, such as busy hours (default). |
+| With numbers, `showValues` | Read the numbers too, with a few columns only. |
+
+## Usage
+
+- Keep rows and columns in their natural order, such as days and hours.
+- Use `null` for a value that does not exist yet, not 0.
+- It uses five steps of one color. The darkest is the highest value.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what a cell counts."><Sample kind="title">{"Visits per hour"}</Sample></Do>
+  <Dont caption="Name the kind of chart."><Sample kind="title">{"Heatmap"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. With a keyboard, the arrow keys move through the points and Escape hides the values.
+- The up and down arrow keys move one row.
+- `showTable` adds a table with every number under the chart, for everyone.
+- Text scales with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Cell | `colors.primary` |
+| Number in the darkest cell | `colors.primaryFg` |
+| Numbers in other cells | `colors.fg` |
+| Active cell | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteHeatmap(
+  title = "Busy hours",
+  description = "Visits per hour",
+  columns = listOf("9", "10", "11", "12"),
+  rows = listOf(
+    LiteHeatmapRow("Mon", 12, 24, 38, 46),
+    LiteHeatmapRow("Tue", 14, 28, 42, 52),
+    LiteHeatmapRow("Wed", 10, 22, 35, null),
+  ),
+)
+```

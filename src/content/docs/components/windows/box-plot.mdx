@@ -1,0 +1,62 @@
+<NativePreview of="windows/box-plot" label="A drawing of the box plot from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteBoxPlot`, `LiteBoxItem`, `LiteChartFormat` | Shapes on a `Canvas` in one control that takes the focus |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Box | The middle half of the values, with the median as the thick line. The thin lines reach the lowest and highest value (default). |
+| Outliers | Single values far from the rest, as small rings. |
+
+## Usage
+
+- Use it to compare how even or uneven groups are, not only their average.
+- Leave outliers out of `Lowest` and `Highest`.
+- For people who don’t know box plots, show the median in a [Bar chart](/components/windows/bar-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the values are."><Sample kind="title">{"Days from order to door"}</Sample></Do>
+  <Dont caption="Use a word people may not know."><Sample kind="title">{"Distribution"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
+- The mouse or a tap shows the values of a point. With the keyboard focus on the chart, the arrow keys move through the points and Escape hides the values.
+- `ShowsTable` adds a table with every number under the chart, for everyone.
+- Text follows the text size people set in Windows.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Box and lines | `{ThemeResource LitePrimaryBrush}` |
+| Behind the active group | `{ThemeResource LiteMutedBrush}` |
+| Lines behind the plot | `{ThemeResource LiteLineBrush}` |
+| Numbers and names | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteBoxPlot x:Name="Delivery" Title="Delivery time" Description="Days from order to door" />
+```
+
+```csharp
+// Lowest, lower quarter, median, upper quarter, highest, then the outliers.
+Delivery.Data = [new("North", 1, 2, 3, 4, 6, 9), new("East", 2, 3, 5, 6, 8)];
+```

@@ -1,0 +1,64 @@
+<NativePreview of="android/box-plot" label="A drawing of the box plot from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite draws it with system parts and no chart library. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteBoxPlot`, `LiteBoxItem`, `LiteChartFormat` | A `Canvas` with a semantics node per point |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Box | The middle half of the values, with the median as the thick line. The thin lines reach the lowest and highest value (default). |
+| Outliers | Single values far from the rest, as small rings. |
+
+## Usage
+
+- Use it to compare how even or uneven groups are, not only their average.
+- Leave outliers out of `lowest` and `highest`.
+- For people who don’t know box plots, show the median in a [Bar chart](/components/android/bar-chart).
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the values are."><Sample kind="title">{"Days from order to door"}</Sample></Do>
+  <Dont caption="Use a word people may not know."><Sample kind="title">{"Distribution"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack finds every point as its own item and reads its name and its values.
+- A tap shows the values of a point and a second tap hides them. With a keyboard, the arrow keys move through the points and Escape hides the values.
+- `showTable` adds a table with every number under the chart, for everyone.
+- Text scales with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Box and lines | `colors.primary` |
+| Behind the active group | `colors.muted` |
+| Lines behind the plot | `colors.line` |
+| Numbers and names | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteBoxPlot(
+  title = "Delivery time",
+  description = "Days from order to door",
+  data = listOf(
+    LiteBoxItem("North", lowest = 1.0, lowerQuarter = 2.0, median = 3.0, upperQuarter = 4.0, highest = 6.0, outliers = listOf(9.0)),
+    LiteBoxItem("East", lowest = 2.0, lowerQuarter = 3.0, median = 5.0, upperQuarter = 6.0, highest = 8.0),
+  ),
+)
+```
