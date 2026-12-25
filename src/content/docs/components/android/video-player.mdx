@@ -1,0 +1,57 @@
+<NativePreview of="android/video-player" label="A drawing of the video player from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteVideoPlayer`, `LiteMediaState` | `TextureView` and `MediaPlayer` with Lite controls |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Poster | A picture and a play button, before the video starts (default). |
+| Playing | Quiet controls that hide after a moment. A tap brings them back. |
+
+## Usage
+
+- Never start with sound by itself.
+- Choose a poster that shows what the video is about.
+- It has no captions of its own. Burn them in or offer the words as text.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the video shows."><Sample kind="title">{"How to fold the box"}</Sample></Do>
+  <Dont caption="Say that it is a video."><Sample kind="title">{"Watch video"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the title and “Play” on the poster.
+- Captions or a text with the same content are needed for people who can’t hear it.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Poster without a picture | `colors.muted` |
+| Play button | `colors.bg` |
+| Symbol | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+val guide = rememberLiteMediaState(guideUri)
+
+LiteVideoPlayer(guide, title = "How to fold the box", poster = painterResource(R.drawable.box))
+```

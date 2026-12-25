@@ -1,0 +1,66 @@
+<NativePreview of="windows/org-chart" label="A drawing of the org chart from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteOrgChart`, `LiteOrgPerson` | Cards joined by lines, in a `ScrollViewer` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Card | A picture, a name and a role. |
+| Open team | The people under their lead. |
+| Closed team | Only the number of people. |
+
+## Usage
+
+- Open two levels at the start, and let people open the rest.
+- Show the role under the name, not an email address.
+- For more than about a hundred people, add a search field next to it.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the role."><Sample kind="text">{"Head of product"}</Sample></Do>
+  <Dont caption="Give the grade."><Sample kind="text">{"L7"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the name, the role and the number of people in the team.
+- The button that opens a team says whose team it is and whether it is open.
+- The lines are hidden, because the order says the same.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Lines | `{ThemeResource LiteLineStrongBrush}` |
+| Role | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteOrgChart x:Name="Team" CanSelect="True" PersonClick="OnPerson" />
+```
+
+```csharp
+Team.Root = new(new("ratna", "Ratna Dewanti", "Chief executive"),
+[
+    new(new("budi", "Budi Santoso", "Head of engineering")),
+    new(new("citra", "Citra Lestari", "Head of product")),
+]);
+```

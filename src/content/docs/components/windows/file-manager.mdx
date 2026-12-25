@@ -1,0 +1,75 @@
+<NativePreview of="windows/file-manager" label="A drawing of the file manager from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteFileManager`, `LiteFile` | `BreadcrumbBar`, a search field, and rows with a `MenuFlyout` each |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| List | Name, size and date in rows (default). |
+| Grid | Large pictures, for photos and designs. |
+| Empty folder | A short text. |
+| Search | Finds names in the folder that is open. |
+
+## Usage
+
+- It keeps no files itself: change yours when people ask for it, and give it the new list.
+- Leave out the actions people may not use, and they don’t show.
+- Ask before you delete for good, or offer to undo it.
+
+## Content
+
+<DoDont>
+  <Do caption="Write the date as people say it."><Sample kind="text">{"Yesterday"}</Sample></Do>
+  <Dont caption="Write the time of the server."><Sample kind="text">{"2026-12-24T09:41:07Z"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the name of a file with its size and date.
+- Each file has a menu with its name and all its actions. Moving works from the menu too.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Folder | `{ThemeResource LiteLinkBrush}` |
+| Picture | `{ThemeResource LiteSuccessBrush}` |
+| PDF | `{ThemeResource LiteDangerBrush}` |
+| Size and date | `{ThemeResource LiteFgMutedBrush}` |
+| Lines | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteFileManager x:Name="Files"
+                      CanRename="True"
+                      CanMove="True"
+                      CanDelete="True"
+                      FileClick="OnOpen"
+                      RenameRequested="OnRename"
+                      MoveRequested="OnMove"
+                      DeleteRequested="OnDelete" />
+```
+
+```csharp
+Files.Files =
+[
+    new("brand", "Brand", LiteFileKind.Folder),
+    new("logo", "Logo.png", LiteFileKind.Image, Parent: "brand", Size: 84_000),
+    new("plan", "Launch plan.txt", LiteFileKind.Document, Size: 18_400, Changed: "Yesterday"),
+];
+```

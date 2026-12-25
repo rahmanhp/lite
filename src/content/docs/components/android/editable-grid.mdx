@@ -1,0 +1,68 @@
+<NativePreview of="android/editable-grid" label="A drawing of the editable grid from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteEditableGrid`, `LiteGridColumn`, `LiteGridRow` | A `BasicTextField` or `Checkbox` per cell, in rows that scroll sideways |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Text | For names and notes (default). |
+| Number | On the right side, with the keyboard for numbers. |
+| Check | For yes and no. |
+| Read only | Muted. People can’t change it. |
+| Wrong value | A red outline, and a message under the sheet. |
+
+## Usage
+
+- Use it when people change many values one after the other. For one record, use a form.
+- A value counts when people leave the cell. There is no Save button.
+- Check a value in the column, and say what is right.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what is right."><Sample kind="text">{"Stock can’t be below 0"}</Sample></Do>
+  <Dont caption="Say only that it is wrong."><Sample kind="text">{"Invalid input"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the name of the column and the row with each cell.
+- The button on the keyboard goes to the next cell.
+- A wrong value is announced and stays in the cell. It does not reach your data.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Lines | `colors.line` |
+| Column names | `colors.fgMuted` |
+| Cell in focus | `colors.ring` |
+| Wrong value | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteEditableGrid(
+  columns = listOf(
+    LiteGridColumn("product", "Product", 160.dp),
+    LiteGridColumn("stock", "In stock", kind = LiteGridKind.Number) { if (it.toIntOrNull() == null) "Use a whole number" else null },
+  ),
+  rows = rows,
+  label = "Products",
+  onChange = { row, column, value -> store.change(row, column, value) },
+)
+```

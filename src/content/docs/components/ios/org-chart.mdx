@@ -1,0 +1,67 @@
+<NativePreview of="ios/org-chart" label="A drawing of the org chart from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteOrgChart`, `LiteOrgPerson` | Cards joined by lines, in a `ScrollView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Card | A picture, a name and a role. |
+| Open team | The people under their lead. |
+| Closed team | Only the number of people. |
+
+## Usage
+
+- Open two levels at the start, and let people open the rest.
+- Show the role under the name, not an email address.
+- For more than about a hundred people, add a search field next to it.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the role."><Sample kind="text">{"Head of product"}</Sample></Do>
+  <Dont caption="Give the grade."><Sample kind="text">{"L7"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the name, the role and the number of people in the team.
+- The button that opens a team says whose team it is and whether it is open.
+- The lines are hidden, because the order says the same.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Lines | `LiteTokens.Color.lineStrong` |
+| Role | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteOrgChart(
+  LiteOrgPerson(
+    LitePerson(id: "ratna", name: "Ratna Dewanti", details: "Chief executive"),
+    reports: [
+      LiteOrgPerson(LitePerson(id: "budi", name: "Budi Santoso", details: "Head of engineering")),
+      LiteOrgPerson(LitePerson(id: "citra", name: "Citra Lestari", details: "Head of product")),
+    ]
+  ),
+  onSelect: { profile = $0 }
+)
+```

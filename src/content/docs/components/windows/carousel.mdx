@@ -1,0 +1,59 @@
+<NativePreview of="windows/carousel" label="A drawing of the carousel from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteCarousel` | `ScrollViewer` with snap points |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Peek | The next slide shows a little, so people see that there is more (default). |
+| Full width | One slide at a time, when the slide is as wide as the carousel. |
+
+## Usage
+
+- People scroll, or use the arrows and dots under the slides.
+- Put what matters most on the first slide. Few people see the last one.
+- It never moves by itself.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the slides are."><Sample kind="title">{"Places to stay"}</Sample></Do>
+  <Dont caption="Say what the control is."><Sample kind="title">{"Carousel"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator says the name of the carousel and the place of the slide, such as “Slide 2 of 5”.
+- The arrows are buttons with names. They are off at the first and the last slide.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Current dot | `{ThemeResource LitePrimaryBrush}` |
+| Other dots | `{ThemeResource LiteLineStrongBrush}` |
+| Arrows | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteCarousel Label="Places to stay" SlideWidth="260">
+  <Image Source="Assets/ubud.jpg" />
+  <Image Source="Assets/bandung.jpg" />
+  <Image Source="Assets/bromo.jpg" />
+</lite:LiteCarousel>
+```

@@ -1,0 +1,60 @@
+<NativePreview of="windows/json-viewer" label="A drawing of the JSON viewer from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteJsonViewer` | Rows of monospaced `TextBlock`, in a `ScrollViewer` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Open | The keys and values of an object or a list. |
+| Closed | One line with the number of items. |
+| Long list | The first rows, then Show more. |
+| Not JSON | The text as it is. |
+
+## Usage
+
+- Open two levels at the start, so people see the shape first.
+- The order of the keys and the way numbers are written stay as in the source.
+- Hide secrets, such as keys and tokens, before you show the JSON.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the file or the request."><Sample kind="title">{"order.json"}</Sample></Do>
+  <Dont caption="Name the format."><Sample kind="title">{"JSON data"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every object and list is a button. Narrator says whether it is open and how many items it has.
+- The kinds of values differ in the way they are written, not only in color: texts have quotes.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Keys | `{ThemeResource LiteFgBrush}` |
+| Texts | `{ThemeResource LiteSuccessBrush}` |
+| Numbers | `{ThemeResource LiteLinkBrush}` |
+| true and false | `{ThemeResource LiteWarningBrush}` |
+| Signs | `{ThemeResource LiteFgMutedBrush}` |
+| Background | `{ThemeResource LiteSurfaceBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteJsonViewer Title="order.json" Json="{x:Bind Response, Mode=OneWay}" OpenLevels="2" />
+```

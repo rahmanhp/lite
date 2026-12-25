@@ -1,0 +1,73 @@
+<NativePreview of="windows/comment-thread" label="A drawing of the comment thread from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteCommentThread`, `LiteComment` | Rows of comments with a `TextBox` under them |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Open | The comments and a field for a reply (default). |
+| Resolved | A green line, and no reply field. |
+| Folded | Older replies hide behind one button. |
+| Edited | A small word after the time. |
+
+## Usage
+
+- Show the part of the page the talk is about as a quote.
+- People can only change and delete their own comments.
+- Close a thread instead of deleting it, so others can read what was decided.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the button does."><Sample kind="button">{"Resolve"}</Sample></Do>
+  <Dont caption="Use a word without a meaning."><Sample kind="button">{"OK"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads who wrote a comment and when, before the text.
+- The menu of a comment has the name of its writer.
+- Ctrl and Enter sends the reply.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Names after an @ | `{ThemeResource LiteLinkBrush}` |
+| Quote | `{ThemeResource LiteWarningBrush}` |
+| Resolved | `{ThemeResource LiteSuccessBrush}` |
+| Time | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteCommentThread x:Name="Thread"
+                        CanReply="True"
+                        CanEdit="True"
+                        CanDelete="True"
+                        CanResolve="True"
+                        Quote="We will launch on 18 January."
+                        ReplySent="OnReply" />
+```
+
+```csharp
+Thread.Comments =
+[
+    new("1", new("ayu", "Ayu Pratama"), "@Budi Santoso is this date safe?", "2 hours ago"),
+    new("2", new("budi", "Budi Santoso"), "Yes, there are three free days.", "1 hour ago", IsMine: true),
+];
+```

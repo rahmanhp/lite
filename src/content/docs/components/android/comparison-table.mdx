@@ -1,0 +1,69 @@
+<NativePreview of="android/comparison-table" label="A drawing of the comparison table from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteComparisonTable`, `LiteComparisonColumn`, `LiteComparisonGroup`, `LiteComparisonRow` | Rows that scroll sideways, next to a column that stays |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Text | A short value, such as “100 GB”. |
+| Included | A check or a dash, for yes and no. |
+| Featured column | A soft background and a badge, for the plan you suggest. |
+
+## Usage
+
+- Compare two to four things. With more, let people choose which ones.
+- Put the rows that decide first, and group the rest under a heading.
+- Keep each value under three words.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the number."><Sample kind="text">{"100 GB"}</Sample></Do>
+  <Dont caption="Praise it."><Sample kind="text">{"Lots of space"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the name of the column with each value, so nobody has to remember the order.
+- A check is read as “Included” and a dash as “Not included”.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Included | `colors.link` |
+| Featured column | `colors.surface` |
+| Badge | `colors.primary` |
+| Lines | `colors.line` |
+| Details | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteComparisonTable(
+  columns = listOf(LiteComparisonColumn("Free", "$0"), LiteComparisonColumn("Team", "$12 a month", featured = true)),
+  groups = listOf(
+    LiteComparisonGroup(
+      listOf(
+        LiteComparisonRow("Projects", listOf("3", "No limit")),
+        LiteComparisonRow("Guests", listOf("no", "yes")),
+      ),
+    ),
+  ),
+  label = "Compare the plans",
+)
+```

@@ -1,0 +1,72 @@
+<NativePreview of="ios/editable-grid" label="A drawing of the editable grid from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteEditableGrid`, `LiteGridColumn`, `LiteGridRow` | A `TextField` or `Toggle` per cell, in a horizontal `ScrollView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Text | For names and notes (default). |
+| Number | On the right side, with the keyboard for numbers. |
+| Check | For yes and no. |
+| Read only | Muted. People can’t change it. |
+| Wrong value | A red outline, and a message under the sheet. |
+
+## Usage
+
+- Use it when people change many values one after the other. For one record, use a form.
+- A value counts when people leave the cell. There is no Save button.
+- Check a value in the column, and say what is right.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what is right."><Sample kind="text">{"Stock can’t be below 0"}</Sample></Do>
+  <Dont caption="Say only that it is wrong."><Sample kind="text">{"Invalid input"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the name of the column and the row with each cell.
+- The button on the keyboard goes to the next cell.
+- A wrong value is announced and stays in the cell. It does not reach your data.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Lines | `LiteTokens.Color.line` |
+| Column names | `LiteTokens.Color.fgMuted` |
+| Cell in focus | `LiteTokens.Color.ring` |
+| Wrong value | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var rows = [
+  LiteGridRow(id: "1", cells: ["product": "Desk lamp", "stock": "24"]),
+  LiteGridRow(id: "2", cells: ["product": "Oak shelf", "stock": "6"]),
+]
+
+LiteEditableGrid(
+  "Products",
+  columns: [
+    LiteGridColumn(id: "product", title: "Product", width: 160),
+    LiteGridColumn(id: "stock", title: "In stock", kind: .number) { Int($0) == nil ? "Use a whole number" : nil },
+  ],
+  rows: $rows
+)
+```

@@ -1,0 +1,73 @@
+<NativePreview of="windows/editable-grid" label="A drawing of the editable grid from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteEditableGrid`, `LiteGridColumn`, `LiteGridRow` | A `TextBox` or `CheckBox` per cell, in a `ScrollViewer` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Text | For names and notes (default). |
+| Number | On the right side, with the keyboard for numbers. |
+| Check | For yes and no. |
+| Read only | Muted. People can’t change it. |
+| Wrong value | A red outline, and a message under the sheet. |
+
+## Usage
+
+- Use it when people change many values one after the other. For one record, use a form.
+- A value counts when people leave the cell. There is no Save button.
+- Check a value in the column, and say what is right.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what is right."><Sample kind="text">{"Stock can’t be below 0"}</Sample></Do>
+  <Dont caption="Say only that it is wrong."><Sample kind="text">{"Invalid input"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the name of the column and the row with each cell.
+- Enter goes to the next cell, and Tab moves through the sheet.
+- A wrong value is announced and stays in the cell. It does not reach your data.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Lines | `{ThemeResource LiteLineBrush}` |
+| Column names | `{ThemeResource LiteFgMutedBrush}` |
+| Cell in focus | `{ThemeResource LiteRingBrush}` |
+| Wrong value | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteEditableGrid x:Name="Stock" CellChanged="OnCellChanged" Label="Products" />
+```
+
+```csharp
+Stock.Columns =
+[
+    new("product", "Product", 160),
+    new("stock", "In stock", Kind: LiteGridKind.Number, Check: text => int.TryParse(text, out _) ? null : "Use a whole number"),
+];
+Stock.Rows =
+[
+    new("1", new Dictionary<string, string> { ["product"] = "Desk lamp", ["stock"] = "24" }),
+    new("2", new Dictionary<string, string> { ["product"] = "Oak shelf", ["stock"] = "6" }),
+];
+```

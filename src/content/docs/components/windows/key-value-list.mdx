@@ -1,0 +1,65 @@
+<NativePreview of="windows/key-value-list" label="A drawing of the key value list from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteKeyValueList`, `LiteKeyValue` | Rows of `TextBlock`, in a `Grid` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Rows | The name on the left and the value next to it (default). |
+| Stacked | The value under its name, for long values. |
+| Grid | Short facts next to each other. |
+
+## Usage
+
+- Group facts that belong together, and give each group a heading.
+- Add a copy button only to values people use somewhere else, such as an order number.
+- Without a value, the list says “Not set”, so people see that nothing is missing by mistake.
+
+## Content
+
+<DoDont>
+  <Do caption="Use a noun as the name."><Sample kind="text">{"Paid with"}</Sample></Do>
+  <Dont caption="Use the name of the field."><Sample kind="text">{"payment_method_id"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the name and the value together.
+- The copy button has a name that says what it copies, and says “Copied” after a press.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Name | `{ThemeResource LiteFgMutedBrush}` |
+| Value | `{ThemeResource LiteFgBrush}` |
+| Lines | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteKeyValueList x:Name="Facts" />
+```
+
+```csharp
+Facts.Items =
+[
+    new("Order number", "10482", "10482"),
+    new("Placed", "24 December 2026"),
+    new("Note for the driver"),
+];
+```

@@ -1,0 +1,67 @@
+<NativePreview of="android/sortable-list" label="A drawing of the sortable list from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSortableList`, `LiteSortableItem` | Rows with a drag gesture on the handle |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Item | A handle, a title and, if you like, details. |
+| Dragged | It lifts above the others, which make room. |
+| Fixed | No handle. It keeps its place. |
+
+## Usage
+
+- Use it for up to about twenty items. For more, let people pick a place in a menu.
+- Save the new order at once, without a Save button.
+- Say above the list what the order means, such as “Most important first”.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the order means."><Sample kind="title">{"Most important first"}</Sample></Do>
+  <Dont caption="Explain the gesture."><Sample kind="title">{"Drag and drop to sort"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack has the actions Move up and Move down on each item.
+- The title and the details are read together.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Row | `colors.bg` |
+| Border | `colors.line` |
+| Handle | `colors.fgMuted` |
+| Details | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var tasks by remember {
+  mutableStateOf(
+    listOf(
+      LiteSortableItem("brief", "Read the brief", "10 minutes"),
+      LiteSortableItem("sketch", "Sketch three ideas"),
+      LiteSortableItem("send", "Send the notes", fixed = true),
+    ),
+  )
+}
+
+LiteSortableList(tasks, onItemsChange = { tasks = it })
+```

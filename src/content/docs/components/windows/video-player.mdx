@@ -1,0 +1,55 @@
+<NativePreview of="windows/video-player" label="A drawing of the video player from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteVideoPlayer` | `MediaPlayerElement` with its own controls, under a poster |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Poster | A picture and a play button, before the video starts (default). |
+| Playing | The controls people know from the system. |
+
+## Usage
+
+- Never start with sound by itself.
+- Choose a poster that shows what the video is about.
+- Put captions in the file. The controls of the system show them.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the video shows."><Sample kind="title">{"How to fold the box"}</Sample></Do>
+  <Dont caption="Say that it is a video."><Sample kind="title">{"Watch video"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the title and “Play” on the poster.
+- Captions or a text with the same content are needed for people who can’t hear it.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Poster without a picture | `{ThemeResource LiteMutedBrush}` |
+| Play button | `{ThemeResource LiteBgBrush}` |
+| Symbol | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteVideoPlayer Title="How to fold the box" Poster="Assets/box.jpg" Source="https://example.com/box.mp4" />
+```

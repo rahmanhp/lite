@@ -1,0 +1,59 @@
+<NativePreview of="android/image-compare" label="A drawing of the image compare from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteImageCompare` | Two boxes, with the top one clipped at the line |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| With tags | Before and After in the corners (default). |
+| Without tags | For pictures that explain themselves. |
+
+## Usage
+
+- Use two pictures of the same size, taken from the same place.
+- Start in the middle, so people see that there are two.
+- It has no height of its own. Give it one.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what changed under it."><Sample kind="text">{"Before and after the repair"}</Sample></Do>
+  <Dont caption="Explain how it works."><Sample kind="text">{"Drag the slider left and right"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The line is a slider for TalkBack, with a value in percent.
+- A swipe up or down moves the line in steps.
+- Describe both pictures, because not everyone sees the difference.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line and handle | `colors.bg` |
+| Tags | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteImageCompare(
+  before = { Image(painterResource(R.drawable.before), "The street before", Modifier.fillMaxSize(), contentScale = ContentScale.Crop) },
+  after = { Image(painterResource(R.drawable.after), "The street after", Modifier.fillMaxSize(), contentScale = ContentScale.Crop) },
+  modifier = Modifier.aspectRatio(16f / 9f),
+)
+```

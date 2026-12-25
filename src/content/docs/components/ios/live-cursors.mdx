@@ -1,0 +1,59 @@
+<NativePreview of="ios/live-cursors" label="A drawing of the live cursors from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteLiveCursors`, `LiteLiveCursor` | An overlay on your content that takes no presses |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Name | An arrow and a name, in the color of the person. |
+| With a message | A short text next to the cursor. |
+
+## Usage
+
+- Use it where people work on the same thing at the same time, such as a board or a drawing.
+- Hide a cursor when its person is away for a while.
+- It only draws. Bring your own connection, and send a few places a second.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the first name."><Sample kind="text">{"Ayu"}</Sample></Do>
+  <Dont caption="Use the account."><Sample kind="text">{"ayu.pratama@company"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver skips the cursors. Use a presence bar to say who is here.
+- With animations off in the system, they jump to the new place.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Edge of the arrow | `LiteTokens.Color.bg` |
+| Text | `LiteTokens.Color.bg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteLiveCursors([
+  LiteLiveCursor(id: "ayu", name: "Ayu", x: 0.2, y: 0.3),
+  LiteLiveCursor(id: "budi", name: "Budi", x: 0.6, y: 0.5, message: "Can we make this bigger?"),
+]) {
+  Whiteboard()
+}
+```

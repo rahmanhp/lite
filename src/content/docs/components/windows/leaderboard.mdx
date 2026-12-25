@@ -1,0 +1,67 @@
+<NativePreview of="windows/leaderboard" label="A drawing of the leaderboard from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteLeaderboard`, `LiteLeaderboardEntry` | A row per person in a `StackPanel` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Score | The place, the person and the score (default). |
+| Bars | The score as a bar too, to see the distance. |
+| Change | How many places up or down since last time. |
+| You | A soft background on your own row. |
+
+## Usage
+
+- It sorts by score by itself. The same score gets the same place.
+- Say what the score counts and since when, above the list.
+- Show people their own place, even when they are not in the top ten.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what counts."><Sample kind="title">{"Tickets solved this week"}</Sample></Do>
+  <Dont caption="Say only that it is a ranking."><Sample kind="title">{"Leaderboard"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the place, the name, the score and the change in one go.
+- Up and down have an arrow as well as a color.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Your row | `{ThemeResource LitePrimarySubtleBrush}` |
+| Bar | `{ThemeResource LitePrimaryBrush}` |
+| Up | `{ThemeResource LiteSuccessBrush}` |
+| Down | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteLeaderboard x:Name="Scores" ShowsBars="True" Unit="pts" />
+```
+
+```csharp
+Scores.Entries =
+[
+    new(new("ayu", "Ayu Pratama"), 1280, 2),
+    new(new("budi", "Budi Santoso"), 1195, -1),
+    new(new("dewi", "Dewi Anggraini"), 1045, IsYou: true),
+];
+```

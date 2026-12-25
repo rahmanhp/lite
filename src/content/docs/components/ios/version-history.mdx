@@ -1,0 +1,67 @@
+<NativePreview of="ios/version-history" label="A drawing of the version history from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteVersionHistory`, `LiteVersion` | A `Button` per version, with a `Toggle` above them |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Current | The first one, with a green tag. |
+| Named | A name someone gave it, with the time under it. |
+| Chosen | A soft background and the button Restore. |
+| Only named | A switch that hides the others. |
+
+## Usage
+
+- Show the chosen version next to the list, before people bring it back.
+- Restoring makes a new version. Nothing gets lost.
+- Put changes made within a few minutes together in one version.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what changed."><Sample kind="text">{"Changed the launch date"}</Sample></Do>
+  <Dont caption="Say that something changed."><Sample kind="text">{"Document updated"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the name or the time of a version, then what changed and by whom.
+- The chosen version is read as chosen.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Chosen | `LiteTokens.Color.primarySubtle` |
+| Current | `LiteTokens.Color.success` |
+| Time and names | `LiteTokens.Color.fgMuted` |
+| Lines | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var chosen: String?
+
+LiteVersionHistory(
+  [
+    LiteVersion(id: "3", time: "9:41 AM", day: "Today", authors: [ayu, budi], summary: "Changed the launch date"),
+    LiteVersion(id: "2", time: "5:30 PM", day: "Yesterday", authors: [citra], name: "Sent to the client"),
+  ],
+  selection: $chosen,
+  onRestore: { store.restore($0.id) }
+)
+```

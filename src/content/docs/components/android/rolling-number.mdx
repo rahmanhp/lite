@@ -1,0 +1,53 @@
+<NativePreview of="android/rolling-number" label="A drawing of the rolling number from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteRollingNumber` | A column of digits per place, moved with an offset |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Still | Looks like any other text (default). |
+| Rolling | Only the digits that changed turn to the new value. |
+
+## Usage
+
+- Use it for a number that changes while people look: visitors, sales, a score.
+- Give it the text as people read it, with the currency and separators.
+- Leave it out for numbers that change every second. They never stop moving.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the number as people write it."><Sample kind="title">{"$1,284"}</Sample></Do>
+  <Dont caption="Show the raw value."><Sample kind="title">{"1284.0000"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the whole number once, not each digit.
+- With animations off in the system, the new number is there at once.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteRollingNumber(currency.format(sales))
+```

@@ -1,0 +1,57 @@
+<NativePreview of="android/carousel" label="A drawing of the carousel from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteCarousel` | `HorizontalPager` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Peek | The next slide shows a little, so people see that there is more (default). |
+| Full width | One slide at a time, when the slide is as wide as the carousel. |
+
+## Usage
+
+- People swipe, or use the arrows and dots under the slides.
+- Put what matters most on the first slide. Few people see the last one.
+- It never moves by itself.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the slides are."><Sample kind="title">{"Places to stay"}</Sample></Do>
+  <Dont caption="Say what the control is."><Sample kind="title">{"Carousel"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack says the name of the carousel and the place of the slide, such as “Slide 2 of 5”.
+- The arrows are buttons with names. They are off at the first and the last slide.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Current dot | `colors.primary` |
+| Other dots | `colors.lineStrong` |
+| Arrows | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteCarousel(count = places.size, label = "Places to stay", slideWidth = 260.dp) { index ->
+  PlaceCard(places[index])
+}
+```

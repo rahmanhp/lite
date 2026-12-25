@@ -1,0 +1,67 @@
+<NativePreview of="ios/comparison-table" label="A drawing of the comparison table from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteComparisonTable`, `LiteComparisonColumn`, `LiteComparisonGroup`, `LiteComparisonRow` | Rows in a horizontal `ScrollView`, next to a column that stays |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Text | A short value, such as “100 GB”. |
+| Included | A check or a dash, for yes and no. |
+| Featured column | A soft background and a badge, for the plan you suggest. |
+
+## Usage
+
+- Compare two to four things. With more, let people choose which ones.
+- Put the rows that decide first, and group the rest under a heading.
+- Keep each value under three words.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the number."><Sample kind="text">{"100 GB"}</Sample></Do>
+  <Dont caption="Praise it."><Sample kind="text">{"Lots of space"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the name of the column with each value, so nobody has to remember the order.
+- A check is read as “Included” and a dash as “Not included”.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Included | `LiteTokens.Color.link` |
+| Featured column | `LiteTokens.Color.surface` |
+| Badge | `LiteTokens.Color.primary` |
+| Lines | `LiteTokens.Color.line` |
+| Details | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteComparisonTable(
+  "Compare the plans",
+  columns: [LiteComparisonColumn("Free", details: "$0"), LiteComparisonColumn("Team", details: "$12 a month", isFeatured: true)],
+  groups: [
+    LiteComparisonGroup(rows: [
+      LiteComparisonRow("Projects", values: ["3", "No limit"]),
+      LiteComparisonRow("Guests", values: [false, true]),
+    ])
+  ]
+)
+```

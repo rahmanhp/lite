@@ -1,0 +1,69 @@
+<NativePreview of="windows/swipe-deck" label="A drawing of the swipe deck from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteSwipeDeck` | A `Grid` of cards that react to touch, pen and mouse |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Card | The top one can be moved. The next ones show their edge. |
+| Thrown | The choice shows on the card while it moves. |
+| Undo | Brings the last card back. |
+| Empty | A short text when all cards are gone. |
+
+## Usage
+
+- Use it for quick choices with no wrong answer, such as recipes or films.
+- Always keep the two buttons. Not everyone can or wants to drag.
+- Offer to undo, because people throw a card by accident.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the two choices."><Sample kind="button">{"Save"}</Sample></Do>
+  <Dont caption="Name the directions."><Sample kind="button">{"Swipe right"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads only the card on top. The buttons do the same as a drag.
+- The number of cards that are left is written under the buttons.
+- With animations off in the system, the card goes away at once.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Right | `{ThemeResource LiteSuccessBrush}` |
+| Left | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteSwipeDeck x:Name="Deck" CanUndo="True" Chosen="OnChosen" LeftText="Skip" RightText="Save">
+  <TextBlock Text="Chicken soto" />
+  <TextBlock Text="Gado-gado" />
+</lite:LiteSwipeDeck>
+```
+
+```csharp
+private void OnChosen(object? sender, LiteSwipeChoice choice)
+{
+    if (choice.IsRight) saved.Add(recipes[choice.Index]);
+}
+```

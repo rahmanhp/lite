@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { AGENT_PREVIEWS } from "./agents";
 import { ANDROID_PREVIEWS } from "./android";
 import { CHAT_PREVIEWS } from "./chat";
+import { DATA_PREVIEWS } from "./data";
 import { IOS_PREVIEWS } from "./ios";
 import { MACOS_PREVIEWS } from "./macos";
 import { WEB_PREVIEWS } from "./web";
@@ -22,4 +23,5 @@ export const PREVIEWS: Record<string, ReactNode> = {
   ...WINDOWS_PREVIEWS,
   ...CHAT_PREVIEWS,
   ...AGENT_PREVIEWS,
+  ...DATA_PREVIEWS,
 };

@@ -1,0 +1,68 @@
+<NativePreview of="android/version-history" label="A drawing of the version history from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteVersionHistory`, `LiteVersion` | A row per version, with a `Switch` above them |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Current | The first one, with a green tag. |
+| Named | A name someone gave it, with the time under it. |
+| Chosen | A soft background and the button Restore. |
+| Only named | A switch that hides the others. |
+
+## Usage
+
+- Show the chosen version next to the list, before people bring it back.
+- Restoring makes a new version. Nothing gets lost.
+- Put changes made within a few minutes together in one version.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what changed."><Sample kind="text">{"Changed the launch date"}</Sample></Do>
+  <Dont caption="Say that something changed."><Sample kind="text">{"Document updated"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the name or the time of a version, then what changed and by whom.
+- The chosen version is read as chosen.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Chosen | `colors.primarySubtle` |
+| Current | `colors.success` |
+| Time and names | `colors.fgMuted` |
+| Lines | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var chosen by remember { mutableStateOf<String?>(null) }
+
+LiteVersionHistory(
+  versions = listOf(
+    LiteVersion("3", "9:41 AM", listOf(ayu, budi), day = "Today", summary = "Changed the launch date"),
+    LiteVersion("2", "5:30 PM", listOf(citra), day = "Yesterday", name = "Sent to the client"),
+  ),
+  selected = chosen,
+  onSelect = { chosen = it },
+  onRestore = { store.restore(it.id) },
+)
+```

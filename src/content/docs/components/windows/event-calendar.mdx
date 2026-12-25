@@ -1,0 +1,66 @@
+<NativePreview of="windows/event-calendar" label="A drawing of the event calendar from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteEventCalendar`, `LiteCalendarEvent` | A `Grid` of days, and a week with hours in a `ScrollViewer` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Month | All days, with the events of the chosen day under it (default). |
+| Week | Hours from top to bottom. Events at the same time sit side by side. |
+| List | The next events by day. |
+
+## Usage
+
+- Week needs the most room. Use List in a narrow column.
+- Use at most a few colors, and give each one a meaning.
+- To pick a date in a form, use a date picker.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what it is about."><Sample kind="text">{"Design review"}</Sample></Do>
+  <Dont caption="Name only the kind."><Sample kind="text">{"Meeting"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each day with its full date and its number of events.
+- An event is read with its time and its place.
+- Today and the chosen day differ in shape, not only in color.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Today | `{ThemeResource LiteLinkBrush}` |
+| Chosen day | `{ThemeResource LitePrimaryBrush}` |
+| Lines | `{ThemeResource LiteLineBrush}` |
+| Hours | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteEventCalendar x:Name="Calendar" CanOpen="True" EventClick="OnEvent" View="Week" />
+```
+
+```csharp
+Calendar.Events =
+[
+    new("review", "Design review", new DateTime(2026, 12, 16, 10, 0, 0), new DateTime(2026, 12, 16, 11, 30, 0), Place: "Room 2"),
+    new("holiday", "Holiday", new DateTime(2026, 12, 24), new DateTime(2026, 12, 27), IsAllDay: true),
+];
+```

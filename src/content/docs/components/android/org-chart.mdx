@@ -1,0 +1,67 @@
+<NativePreview of="android/org-chart" label="A drawing of the org chart from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteOrgChart`, `LiteOrgPerson` | Cards joined by lines |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Card | A picture, a name and a role. |
+| Open team | The people under their lead. |
+| Closed team | Only the number of people. |
+
+## Usage
+
+- Open two levels at the start, and let people open the rest.
+- Show the role under the name, not an email address.
+- For more than about a hundred people, add a search field next to it.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the role."><Sample kind="text">{"Head of product"}</Sample></Do>
+  <Dont caption="Give the grade."><Sample kind="text">{"L7"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the name, the role and the number of people in the team.
+- The button that opens a team says whose team it is and whether it is open.
+- The lines are hidden, because the order says the same.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `colors.bg` |
+| Border | `colors.line` |
+| Lines | `colors.lineStrong` |
+| Role | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteOrgChart(
+  root = LiteOrgPerson(
+    LitePerson("ratna", "Ratna Dewanti", "Chief executive"),
+    listOf(
+      LiteOrgPerson(LitePerson("budi", "Budi Santoso", "Head of engineering")),
+      LiteOrgPerson(LitePerson("citra", "Citra Lestari", "Head of product")),
+    ),
+  ),
+  onSelect = { profile = it },
+)
+```

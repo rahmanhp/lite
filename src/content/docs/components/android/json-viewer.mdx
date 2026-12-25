@@ -1,0 +1,60 @@
+<NativePreview of="android/json-viewer" label="A drawing of the JSON viewer from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteJsonViewer` | Rows of monospaced `Text` that scroll sideways |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Open | The keys and values of an object or a list. |
+| Closed | One line with the number of items. |
+| Long list | The first rows, then Show more. |
+| Not JSON | The text as it is. |
+
+## Usage
+
+- Open two levels at the start, so people see the shape first.
+- The order of the keys and the way numbers are written stay as in the source.
+- Hide secrets, such as keys and tokens, before you show the JSON.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the file or the request."><Sample kind="title">{"order.json"}</Sample></Do>
+  <Dont caption="Name the format."><Sample kind="title">{"JSON data"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every object and list is a button. TalkBack says whether it is open and how many items it has.
+- The kinds of values differ in the way they are written, not only in color: texts have quotes.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Keys | `colors.fg` |
+| Texts | `colors.success` |
+| Numbers | `colors.link` |
+| true and false | `colors.warning` |
+| Signs | `colors.fgMuted` |
+| Background | `colors.surface` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteJsonViewer(response, title = "order.json", openLevels = 2)
+```

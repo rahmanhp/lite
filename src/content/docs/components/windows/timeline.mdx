@@ -1,0 +1,67 @@
+<NativePreview of="windows/timeline" label="A drawing of the timeline from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTimeline`, `LiteTimelineItem` | A `Grid` per item, with a `Line` between the dots |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Done | A filled dot. It has happened (default). |
+| Current | A blue dot with a ring. |
+| Upcoming | An open dot, and a dashed line to it. |
+| Icon | A symbol in place of the dot, in the tone you pick. |
+
+## Usage
+
+- Start each title with what happened, and put the time after it.
+- Newest first for news, oldest first for a story.
+- Use an activity feed when people did the things and new ones keep coming.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what happened."><Sample kind="text">{"On its way"}</Sample></Do>
+  <Dont caption="Show the name of a status."><Sample kind="text">{"STATUS_IN_TRANSIT"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each item in one go: its title, its state, the time and the details.
+- The dots and the line are hidden, because the state is in the words.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Current | `{ThemeResource LiteLinkBrush}` |
+| Done | `{ThemeResource LiteFgMutedBrush}` |
+| Line | `{ThemeResource LiteLineStrongBrush}` |
+| Time and details | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteTimeline x:Name="Order" />
+```
+
+```csharp
+Order.Items =
+[
+    new("Order placed", "Mon 9:12", "We sent the receipt by email."),
+    new("On its way", "Tue 8:05", State: LiteTimelineState.Current),
+    new("Delivered", State: LiteTimelineState.Upcoming),
+];
+```

@@ -1,0 +1,67 @@
+<NativePreview of="windows/kanban" label="A drawing of the Kanban board from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteKanban`, `LiteKanbanColumn`, `LiteKanbanCard` | Columns in a `ScrollViewer`, with the drag and drop of the system |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Card | A label, a title, a person and a date. Only the title is needed. |
+| Dragged | A line shows where the card will go. |
+| Over the limit | The number of cards turns red. |
+| Empty column | A short text, and it still takes cards. |
+
+## Usage
+
+- Name the columns after the state of the work: “In review”, not “Budi”.
+- Use three to five columns.
+- Set a limit on the column where work piles up. People can still add more.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the state."><Sample kind="title">{"In review"}</Sample></Do>
+  <Dont caption="Name the person."><Sample kind="title">{"Budi"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every card has a menu that moves it to another column, up or down, for people who can’t drag.
+- Narrator reads the new column and the place after a move.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Column | `{ThemeResource LiteSurfaceBrush}` |
+| Card | `{ThemeResource LiteBgBrush}` |
+| Place of the card | `{ThemeResource LiteLinkBrush}` |
+| Over the limit | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteKanban x:Name="Board" CanAdd="True" CanOpen="True" CardMoved="OnMoved" />
+```
+
+```csharp
+Board.Columns =
+[
+    new("todo", "To do", [new("1", "Write the FAQ", Note: "18 Dec")]),
+    new("doing", "In progress", [], LiteDataTone.Blue, Limit: 3),
+    new("done", "Done", [], LiteDataTone.Green),
+];
+```

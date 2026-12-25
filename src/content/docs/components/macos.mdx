@@ -93,6 +93,40 @@
   <ComponentTile name="Workflow canvas" preview="macos/workflow-canvas" to="components/macos/workflow-canvas" />
 </ComponentGrid>
 
+## Data and content
+
+<ComponentGrid>
+  <ComponentTile name="Timeline" preview="macos/timeline" to="components/macos/timeline" />
+  <ComponentTile name="Carousel" preview="macos/carousel" to="components/macos/carousel" />
+  <ComponentTile name="Sortable list" preview="macos/sortable-list" to="components/macos/sortable-list" />
+  <ComponentTile name="Rolling number" preview="macos/rolling-number" to="components/macos/rolling-number" />
+  <ComponentTile name="Image compare" preview="macos/image-compare" to="components/macos/image-compare" />
+  <ComponentTile name="Key value list" preview="macos/key-value-list" to="components/macos/key-value-list" />
+  <ComponentTile name="Comparison table" preview="macos/comparison-table" to="components/macos/comparison-table" />
+  <ComponentTile name="JSON viewer" preview="macos/json-viewer" to="components/macos/json-viewer" />
+  <ComponentTile name="Audio player" preview="macos/audio-player" to="components/macos/audio-player" />
+  <ComponentTile name="Video player" preview="macos/video-player" to="components/macos/video-player" />
+  <ComponentTile name="Event calendar" preview="macos/event-calendar" to="components/macos/event-calendar" />
+  <ComponentTile name="Gantt" preview="macos/gantt" to="components/macos/gantt" />
+  <ComponentTile name="Kanban" preview="macos/kanban" to="components/macos/kanban" />
+  <ComponentTile name="Org chart" preview="macos/org-chart" to="components/macos/org-chart" />
+  <ComponentTile name="Leaderboard" preview="macos/leaderboard" to="components/macos/leaderboard" />
+  <ComponentTile name="File manager" preview="macos/file-manager" to="components/macos/file-manager" />
+  <ComponentTile name="Editable grid" preview="macos/editable-grid" to="components/macos/editable-grid" />
+  <ComponentTile name="Swipe deck" preview="macos/swipe-deck" to="components/macos/swipe-deck" />
+</ComponentGrid>
+
+## Collaboration
+
+<ComponentGrid>
+  <ComponentTile name="Comment thread" preview="macos/comment-thread" to="components/macos/comment-thread" />
+  <ComponentTile name="Activity feed" preview="macos/activity-feed" to="components/macos/activity-feed" />
+  <ComponentTile name="Reaction bar" preview="macos/reaction-bar" to="components/macos/reaction-bar" />
+  <ComponentTile name="Presence bar" preview="macos/presence-bar" to="components/macos/presence-bar" />
+  <ComponentTile name="Live cursors" preview="macos/live-cursors" to="components/macos/live-cursors" />
+  <ComponentTile name="Version history" preview="macos/version-history" to="components/macos/version-history" />
+</ComponentGrid>
+
 ## Set up
 
 The components are the system’s own SwiftUI controls in Lite colors, in the `LiteDSComponents` package. It needs macOS 13. In UIKit and AppKit views, use the [tokens](/get-started/develop#packages) of `LiteDS`.
@@ -114,7 +148,7 @@ struct NotesApp: App {
 }
 ```
 
-The components for AI chat and agents say a few words by themselves, such as “Copied”. For another language, set your own `LiteChatLabels` and `LiteAgentLabels` once, with `.liteChatLabels(_:)` and `.liteAgentLabels(_:)`.
+The components for AI chat, agents, data and collaboration say a few words by themselves, such as “Copied”. For another language, set your own `LiteChatLabels`, `LiteAgentLabels` and `LiteDataLabels` once, with `.liteChatLabels(_:)`, `.liteAgentLabels(_:)` and `.liteDataLabels(_:)`.
 
 ## Get the kit
 

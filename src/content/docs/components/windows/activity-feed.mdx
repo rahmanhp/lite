@@ -1,0 +1,66 @@
+<NativePreview of="windows/activity-feed" label="A drawing of the activity feed from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteActivityFeed`, `LiteFeedItem` | A row per item, with a picture or initials |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Item | Who, what they did, and to what. |
+| With a note | What they wrote, in a box. |
+| With a symbol | A small symbol on the picture, for the kind. |
+| New | A dot, until people have seen it. |
+
+## Usage
+
+- Newest first, with a heading for each day.
+- Write it as a sentence: a person, a verb and a thing.
+- Put many small changes by the same person together: “added 3 files”.
+
+## Content
+
+<DoDont>
+  <Do caption="Write a sentence."><Sample kind="text">{"Budi finished Price page"}</Sample></Do>
+  <Dont caption="Write a log line."><Sample kind="text">{"task.status: done (user 118)"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each item as one sentence, with the note and the time after it.
+- A new item is read as “New”, not only shown with a dot.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Names | `{ThemeResource LiteFgBrush}` |
+| Verbs and time | `{ThemeResource LiteFgMutedBrush}` |
+| New | `{ThemeResource LiteLinkBrush}` |
+| Note | `{ThemeResource LiteSurfaceBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteActivityFeed x:Name="Feed" CanOpen="True" ItemClick="OnItem" />
+```
+
+```csharp
+Feed.Items =
+[
+    new("1", ayu, "commented on", "9:41 AM", Subject: "Launch plan", Day: "Today", IsNew: true),
+    new("2", budi, "finished", "9:05 AM", Subject: "Price page", Day: "Today"),
+];
+```

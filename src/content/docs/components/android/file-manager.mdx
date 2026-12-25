@@ -1,0 +1,68 @@
+<NativePreview of="android/file-manager" label="A drawing of the file manager from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteFileManager`, `LiteFile`, `LiteFileActions` | Rows or a grid, with a search field and a `DropdownMenu` per file |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| List | Name, size and date in rows (default). |
+| Grid | Large pictures, for photos and designs. |
+| Empty folder | A short text. |
+| Search | Finds names in the folder that is open. |
+
+## Usage
+
+- It keeps no files itself: change yours when people ask for it, and give it the new list.
+- Leave out the actions people may not use, and they don’t show.
+- Ask before you delete for good, or offer to undo it.
+
+## Content
+
+<DoDont>
+  <Do caption="Write the date as people say it."><Sample kind="text">{"Yesterday"}</Sample></Do>
+  <Dont caption="Write the time of the server."><Sample kind="text">{"2026-12-24T09:41:07Z"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the name of a file with its size and date.
+- Each file has a menu with its name and all its actions. Moving works from the menu too.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Folder | `colors.link` |
+| Picture | `colors.success` |
+| PDF | `colors.danger` |
+| Size and date | `colors.fgMuted` |
+| Lines | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteFileManager(
+  files = files,
+  actions = LiteFileActions(
+    onOpen = { opened = it },
+    onRename = { id, name -> store.rename(id, name) },
+    onDelete = { id -> store.delete(id) },
+    onMove = { id, folder -> store.move(id, folder) },
+    onNewFolder = { name, folder -> store.addFolder(name, folder) },
+  ),
+)
+```

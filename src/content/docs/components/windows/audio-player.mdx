@@ -1,0 +1,62 @@
+<NativePreview of="windows/audio-player" label="A drawing of the audio player from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteAudioPlayer` | `MediaPlayer` with Lite controls |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Bar | A line with the position (default). |
+| Wave | How loud the sound is over time, when you give the peaks. |
+| With a cover | A picture of the album or the show. |
+
+## Usage
+
+- Never start by itself.
+- Use the wave for voices and music, where people look for a moment.
+- Give the length when you know it, so people see it before the file is loaded.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what people will hear."><Sample kind="title">{"A slow morning"}</Sample></Do>
+  <Dont caption="Show the name of the file."><Sample kind="title">{"ep04_final_v2.mp3"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Play, pause and the speed are buttons with names. Narrator says the name of the track first.
+- The position is a slider: the arrow keys move it.
+- Offer the words as text too, for example in a transcript.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Played part | `{ThemeResource LitePrimaryBrush}` |
+| Rest | `{ThemeResource LiteLineStrongBrush}` |
+| Times and details | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteAudioPlayer x:Name="Player" Title="A slow morning" Details="Lite sessions, part 4" Duration="204" />
+```
+
+```csharp
+Player.Source = new Uri("https://example.com/episode-4.mp3");
+Player.Peaks = peaks;
+```

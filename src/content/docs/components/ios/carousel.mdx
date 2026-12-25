@@ -1,0 +1,57 @@
+<NativePreview of="ios/carousel" label="A drawing of the carousel from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteCarousel` | A horizontal `ScrollView` that stops at each slide |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Peek | The next slide shows a little, so people see that there is more (default). |
+| Full width | One slide at a time, when the slide is as wide as the carousel. |
+
+## Usage
+
+- People swipe, or use the arrows and dots under the slides.
+- Put what matters most on the first slide. Few people see the last one.
+- It never moves by itself.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the slides are."><Sample kind="title">{"Places to stay"}</Sample></Do>
+  <Dont caption="Say what the control is."><Sample kind="title">{"Carousel"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver says the name of the carousel and the place of the slide, such as “Slide 2 of 5”.
+- The arrows are buttons with names. They are off at the first and the last slide.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Current dot | `LiteTokens.Color.primary` |
+| Other dots | `LiteTokens.Color.lineStrong` |
+| Arrows | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteCarousel("Places to stay", count: places.count) { index in
+  PlaceCard(places[index])
+}
+```

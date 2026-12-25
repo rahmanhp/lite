@@ -1,0 +1,66 @@
+<NativePreview of="android/event-calendar" label="A drawing of the event calendar from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteEventCalendar`, `LiteCalendarEvent` | A grid of days, and a week with hours that scrolls |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Month | All days, with the events of the chosen day under it (default). |
+| Week | Hours from top to bottom. Events at the same time sit side by side. |
+| List | The next events by day. |
+
+## Usage
+
+- On a phone, Month and List are the easiest to read.
+- Use at most a few colors, and give each one a meaning.
+- To pick a date in a form, use a date picker.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what it is about."><Sample kind="text">{"Design review"}</Sample></Do>
+  <Dont caption="Name only the kind."><Sample kind="text">{"Meeting"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads each day with its full date and its number of events.
+- An event is read with its time and its place.
+- Today and the chosen day differ in shape, not only in color.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Today | `colors.link` |
+| Chosen day | `colors.primary` |
+| Lines | `colors.line` |
+| Hours | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteEventCalendar(
+  events = listOf(
+    // Times are in minutes from midnight.
+    LiteCalendarEvent("review", "Design review", LiteDay(2026, 12, 16), start = 600, end = 690, place = "Room 2"),
+    LiteCalendarEvent("holiday", "Holiday", LiteDay(2026, 12, 24), lastDay = LiteDay(2026, 12, 27)),
+  ),
+  initialView = LiteCalendarView.Week,
+  onOpen = { opened = it },
+)
+```

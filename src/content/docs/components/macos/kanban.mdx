@@ -1,0 +1,64 @@
+<NativePreview of="macos/kanban" label="A drawing of the Kanban board from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteKanban`, `LiteKanbanColumn`, `LiteKanbanCard` | Columns in a horizontal `ScrollView`, with the drag and drop of the system |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Card | A label, a title, a person and a date. Only the title is needed. |
+| Dragged | A line shows where the card will go. |
+| Over the limit | The number of cards turns red. |
+| Empty column | A short text, and it still takes cards. |
+
+## Usage
+
+- Name the columns after the state of the work: “In review”, not “Budi”.
+- Use three to five columns.
+- Set a limit on the column where work piles up. People can still add more.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the state."><Sample kind="title">{"In review"}</Sample></Do>
+  <Dont caption="Name the person."><Sample kind="title">{"Budi"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every card has a menu that moves it to another column, up or down, for people who can’t drag.
+- VoiceOver reads the new column and the place after a move.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Column | `LiteTokens.Color.surface` |
+| Card | `LiteTokens.Color.bg` |
+| Place of the card | `LiteTokens.Color.link` |
+| Over the limit | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+@State private var columns = [
+  LiteKanbanColumn(id: "todo", title: "To do", cards: [LiteKanbanCard(id: "1", title: "Write the FAQ", note: "18 Dec")]),
+  LiteKanbanColumn(id: "doing", title: "In progress", tone: .blue, limit: 3),
+  LiteKanbanColumn(id: "done", title: "Done", tone: .green),
+]
+
+LiteKanban($columns, onAdd: { addCard(to: $0) }, onOpen: { opened = $0 })
+```

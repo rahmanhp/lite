@@ -1,0 +1,70 @@
+<NativePreview of="windows/comparison-table" label="A drawing of the comparison table from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteComparisonTable`, `LiteComparisonColumn`, `LiteComparisonGroup`, `LiteComparisonRow` | A `Grid` in a `ScrollViewer`, next to a column that stays |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Text | A short value, such as “100 GB”. |
+| Included | A check or a dash, for yes and no. |
+| Featured column | A soft background and a badge, for the plan you suggest. |
+
+## Usage
+
+- Compare two to four things. With more, let people choose which ones.
+- Put the rows that decide first, and group the rest under a heading.
+- Keep each value under three words.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the number."><Sample kind="text">{"100 GB"}</Sample></Do>
+  <Dont caption="Praise it."><Sample kind="text">{"Lots of space"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the name of the column with each value, so nobody has to remember the order.
+- A check is read as “Included” and a dash as “Not included”.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Included | `{ThemeResource LiteLinkBrush}` |
+| Featured column | `{ThemeResource LiteSurfaceBrush}` |
+| Badge | `{ThemeResource LitePrimaryBrush}` |
+| Lines | `{ThemeResource LiteLineBrush}` |
+| Details | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteComparisonTable x:Name="Plans" Label="Compare the plans" />
+```
+
+```csharp
+Plans.Columns = [new("Free", "$0"), new("Team", "$12 a month", IsFeatured: true)];
+Plans.Groups =
+[
+    new(null,
+    [
+        new("Projects", ["3", "No limit"]),
+        new("Guests", [false, true]),
+    ]),
+];
+```

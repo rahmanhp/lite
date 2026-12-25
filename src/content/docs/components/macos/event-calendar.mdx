@@ -1,0 +1,65 @@
+<NativePreview of="macos/event-calendar" label="A drawing of the event calendar from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteEventCalendar`, `LiteCalendarEvent` | A grid of days, and a week with hours in a `ScrollView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Month | All days, with the events of the chosen day under it (default). |
+| Week | Hours from top to bottom. Events at the same time sit side by side. |
+| List | The next events by day. |
+
+## Usage
+
+- Week needs the most room. Use List in a narrow column.
+- Use at most a few colors, and give each one a meaning.
+- To pick a date in a form, use a date picker.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what it is about."><Sample kind="text">{"Design review"}</Sample></Do>
+  <Dont caption="Name only the kind."><Sample kind="text">{"Meeting"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads each day with its full date and its number of events.
+- An event is read with its time and its place.
+- Today and the chosen day differ in shape, not only in color.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Today | `LiteTokens.Color.link` |
+| Chosen day | `LiteTokens.Color.primary` |
+| Lines | `LiteTokens.Color.line` |
+| Hours | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteEventCalendar(
+  [
+    LiteCalendarEvent(id: "review", title: "Design review", start: tenOClock, end: noon, tone: .green, place: "Room 2"),
+    LiteCalendarEvent(id: "holiday", title: "Holiday", start: christmasEve, end: sunday, isAllDay: true),
+  ],
+  mode: .week,
+  onOpen: { opened = $0 }
+)
+```

@@ -1,0 +1,54 @@
+<NativePreview of="macos/rolling-number" label="A drawing of the rolling number from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteRollingNumber` | A column of digits per place, moved with an `offset` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Still | Looks like any other text (default). |
+| Rolling | Only the digits that changed turn to the new value. |
+
+## Usage
+
+- Use it for a number that changes while people look: visitors, sales, a score.
+- Give it the text as people read it, with the currency and separators.
+- Leave it out for numbers that change every second. They never stop moving.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the number as people write it."><Sample kind="title">{"$1,284"}</Sample></Do>
+  <Dont caption="Show the raw value."><Sample kind="title">{"1284.0000"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the whole number once, not each digit.
+- With animations off in the system, the new number is there at once.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `LiteTokens.Color.fg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteRollingNumber(sales.formatted(.currency(code: "USD").precision(.fractionLength(0))))
+  .font(LiteTokens.TextStyle.h1.font)
+```

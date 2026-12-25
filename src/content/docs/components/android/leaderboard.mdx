@@ -1,0 +1,66 @@
+<NativePreview of="android/leaderboard" label="A drawing of the leaderboard from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteLeaderboard`, `LiteLeaderboardEntry` | A row per person, which moves when the order changes |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Score | The place, the person and the score (default). |
+| Bars | The score as a bar too, to see the distance. |
+| Change | How many places up or down since last time. |
+| You | A soft background on your own row. |
+
+## Usage
+
+- It sorts by score by itself. The same score gets the same place.
+- Say what the score counts and since when, above the list.
+- Show people their own place, even when they are not in the top ten.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what counts."><Sample kind="title">{"Tickets solved this week"}</Sample></Do>
+  <Dont caption="Say only that it is a ranking."><Sample kind="title">{"Leaderboard"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the place, the name, the score and the change in one go.
+- Up and down have an arrow as well as a color.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Your row | `colors.primarySubtle` |
+| Bar | `colors.primary` |
+| Up | `colors.success` |
+| Down | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteLeaderboard(
+  entries = listOf(
+    LiteLeaderboardEntry(LitePerson("ayu", "Ayu Pratama"), 1280.0, change = 2),
+    LiteLeaderboardEntry(LitePerson("budi", "Budi Santoso"), 1195.0, change = -1),
+    LiteLeaderboardEntry(LitePerson("dewi", "Dewi Anggraini"), 1045.0, isYou = true),
+  ),
+  unit = "pts",
+  bars = true,
+)
+```

@@ -93,6 +93,40 @@
   <ComponentTile name="Workflow canvas" preview="windows/workflow-canvas" to="components/windows/workflow-canvas" />
 </ComponentGrid>
 
+## Data and content
+
+<ComponentGrid>
+  <ComponentTile name="Timeline" preview="windows/timeline" to="components/windows/timeline" />
+  <ComponentTile name="Carousel" preview="windows/carousel" to="components/windows/carousel" />
+  <ComponentTile name="Sortable list" preview="windows/sortable-list" to="components/windows/sortable-list" />
+  <ComponentTile name="Rolling number" preview="windows/rolling-number" to="components/windows/rolling-number" />
+  <ComponentTile name="Image compare" preview="windows/image-compare" to="components/windows/image-compare" />
+  <ComponentTile name="Key value list" preview="windows/key-value-list" to="components/windows/key-value-list" />
+  <ComponentTile name="Comparison table" preview="windows/comparison-table" to="components/windows/comparison-table" />
+  <ComponentTile name="JSON viewer" preview="windows/json-viewer" to="components/windows/json-viewer" />
+  <ComponentTile name="Audio player" preview="windows/audio-player" to="components/windows/audio-player" />
+  <ComponentTile name="Video player" preview="windows/video-player" to="components/windows/video-player" />
+  <ComponentTile name="Event calendar" preview="windows/event-calendar" to="components/windows/event-calendar" />
+  <ComponentTile name="Gantt" preview="windows/gantt" to="components/windows/gantt" />
+  <ComponentTile name="Kanban" preview="windows/kanban" to="components/windows/kanban" />
+  <ComponentTile name="Org chart" preview="windows/org-chart" to="components/windows/org-chart" />
+  <ComponentTile name="Leaderboard" preview="windows/leaderboard" to="components/windows/leaderboard" />
+  <ComponentTile name="File manager" preview="windows/file-manager" to="components/windows/file-manager" />
+  <ComponentTile name="Editable grid" preview="windows/editable-grid" to="components/windows/editable-grid" />
+  <ComponentTile name="Swipe deck" preview="windows/swipe-deck" to="components/windows/swipe-deck" />
+</ComponentGrid>
+
+## Collaboration
+
+<ComponentGrid>
+  <ComponentTile name="Comment thread" preview="windows/comment-thread" to="components/windows/comment-thread" />
+  <ComponentTile name="Activity feed" preview="windows/activity-feed" to="components/windows/activity-feed" />
+  <ComponentTile name="Reaction bar" preview="windows/reaction-bar" to="components/windows/reaction-bar" />
+  <ComponentTile name="Presence bar" preview="windows/presence-bar" to="components/windows/presence-bar" />
+  <ComponentTile name="Live cursors" preview="windows/live-cursors" to="components/windows/live-cursors" />
+  <ComponentTile name="Version history" preview="windows/version-history" to="components/windows/version-history" />
+</ComponentGrid>
+
 ## Set up
 
 `LiteDS.Components` gives the WinUI 3 controls their Lite colors, in Light and Dark, and adds controls for AI chat, agents and media. High contrast stays as the system draws it. Run `dotnet add package LiteDS.Components`, then merge the resources in `App.xaml`, after `XamlControlsResources`:
@@ -105,7 +139,7 @@
 </ResourceDictionary.MergedDictionaries>
 ```
 
-The controls for AI chat and agents say a few words by themselves, such as “Copied”. For another language, set `LiteChatLabels.Current` and `LiteAgentLabels.Current` once, before the first window opens.
+The controls for AI chat, agents, data and collaboration say a few words by themselves, such as “Copied”. For another language, set `LiteChatLabels.Current`, `LiteAgentLabels.Current` and `LiteDataLabels.Current` once, before the first window opens.
 
 ## Get the kit
 

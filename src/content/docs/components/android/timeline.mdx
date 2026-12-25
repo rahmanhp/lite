@@ -1,0 +1,64 @@
+<NativePreview of="android/timeline" label="A drawing of the timeline from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTimeline`, `LiteTimelineItem` | A `Row` per item, with the line drawn behind it |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Done | A filled dot. It has happened (default). |
+| Current | A blue dot with a ring. |
+| Upcoming | An open dot, and a dashed line to it. |
+| Icon | A symbol in place of the dot, in the tone you pick. |
+
+## Usage
+
+- Start each title with what happened, and put the time after it.
+- Newest first for news, oldest first for a story.
+- Use an activity feed when people did the things and new ones keep coming.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what happened."><Sample kind="text">{"On its way"}</Sample></Do>
+  <Dont caption="Show the name of a status."><Sample kind="text">{"STATUS_IN_TRANSIT"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads each item in one go: its title, its state, the time and the details.
+- The dots and the line are hidden, because the state is in the words.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Current | `colors.link` |
+| Done | `colors.fgMuted` |
+| Line | `colors.lineStrong` |
+| Time and details | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteTimeline(
+  listOf(
+    LiteTimelineItem("Order placed", "Mon 9:12", "We sent the receipt by email."),
+    LiteTimelineItem("On its way", "Tue 8:05", state = LiteTimelineState.Current),
+    LiteTimelineItem("Delivered", state = LiteTimelineState.Upcoming),
+  ),
+)
+```

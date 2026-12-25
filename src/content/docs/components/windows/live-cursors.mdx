@@ -1,0 +1,64 @@
+<NativePreview of="windows/live-cursors" label="A drawing of the live cursors from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteLiveCursors`, `LiteLiveCursor` | A `Canvas` over your content that takes no presses |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Name | An arrow and a name, in the color of the person. |
+| With a message | A short text next to the cursor. |
+
+## Usage
+
+- Use it where people work on the same thing at the same time, such as a board or a drawing.
+- Hide a cursor when its person is away for a while.
+- It only draws. Bring your own connection, and send a few places a second.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the first name."><Sample kind="text">{"Ayu"}</Sample></Do>
+  <Dont caption="Use the account."><Sample kind="text">{"ayu.pratama@company"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator skips the cursors. Use a presence bar to say who is here.
+- With animations off in the system, they jump to the new place.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Edge of the arrow | `{ThemeResource LiteBgBrush}` |
+| Text | `{ThemeResource LiteBgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteLiveCursors x:Name="Cursors">
+  <local:Whiteboard />
+</lite:LiteLiveCursors>
+```
+
+```csharp
+Cursors.Cursors =
+[
+    new("ayu", "Ayu", 0.2, 0.3),
+    new("budi", "Budi", 0.6, 0.5, "Can we make this bigger?"),
+];
+```

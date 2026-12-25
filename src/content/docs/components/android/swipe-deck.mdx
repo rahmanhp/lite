@@ -1,0 +1,68 @@
+<NativePreview of="android/swipe-deck" label="A drawing of the swipe deck from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSwipeDeck` | A `Box` of cards with a drag gesture |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Card | The top one can be moved. The next ones show their edge. |
+| Thrown | The choice shows on the card while it moves. |
+| Undo | Brings the last card back. |
+| Empty | A short text when all cards are gone. |
+
+## Usage
+
+- Use it for quick choices with no wrong answer, such as recipes or films.
+- Always keep the two buttons. Not everyone can or wants to drag.
+- Offer to undo, because people throw a card by accident.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the two choices."><Sample kind="button">{"Save"}</Sample></Do>
+  <Dont caption="Name the directions."><Sample kind="button">{"Swipe right"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads only the card on top. The buttons do the same as a drag.
+- The number of cards that are left is announced after each choice.
+- With animations off in the system, the card goes away at once.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `colors.bg` |
+| Border | `colors.line` |
+| Right | `colors.success` |
+| Left | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteSwipeDeck(
+  cards = recipes,
+  key = { it.id },
+  left = "Skip",
+  right = "Save",
+  onChoose = { recipe, right -> if (right) saved.add(recipe) },
+  onUndo = { recipe -> saved.remove(recipe) },
+) { recipe ->
+  RecipeCard(recipe)
+}
+```

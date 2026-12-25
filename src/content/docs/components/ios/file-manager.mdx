@@ -1,0 +1,68 @@
+<NativePreview of="ios/file-manager" label="A drawing of the file manager from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteFileManager`, `LiteFile`, `LiteFileActions` | Rows or a `LazyVGrid`, with a search field and a `Menu` per file |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| List | Name, size and date in rows (default). |
+| Grid | Large pictures, for photos and designs. |
+| Empty folder | A short text. |
+| Search | Finds names in the folder that is open. |
+
+## Usage
+
+- It keeps no files itself: change yours when people ask for it, and give it the new list.
+- Leave out the actions people may not use, and they don’t show.
+- Ask before you delete for good, or offer to undo it.
+
+## Content
+
+<DoDont>
+  <Do caption="Write the date as people say it."><Sample kind="text">{"Yesterday"}</Sample></Do>
+  <Dont caption="Write the time of the server."><Sample kind="text">{"2026-12-24T09:41:07Z"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the name of a file with its size and date.
+- Each file has a menu with its name and all its actions. Moving works from the menu too.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Folder | `LiteTokens.Color.link` |
+| Picture | `LiteTokens.Color.success` |
+| PDF | `LiteTokens.Color.danger` |
+| Size and date | `LiteTokens.Color.fgMuted` |
+| Lines | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteFileManager(
+  files,
+  actions: LiteFileActions(
+    onOpen: { opened = $0 },
+    onRename: { file, name in store.rename(file.id, to: name) },
+    onDelete: { store.delete($0.id) },
+    onMove: { file, folder in store.move(file.id, to: folder) },
+    onNewFolder: { name, folder in store.addFolder(name, in: folder) }
+  )
+)
+```

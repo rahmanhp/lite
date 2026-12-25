@@ -1,0 +1,64 @@
+<NativePreview of="android/activity-feed" label="A drawing of the activity feed from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteActivityFeed`, `LiteFeedItem` | A row per item, with a picture or initials |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Item | Who, what they did, and to what. |
+| With a note | What they wrote, in a box. |
+| With a symbol | A small symbol on the picture, for the kind. |
+| New | A dot, until people have seen it. |
+
+## Usage
+
+- Newest first, with a heading for each day.
+- Write it as a sentence: a person, a verb and a thing.
+- Put many small changes by the same person together: “added 3 files”.
+
+## Content
+
+<DoDont>
+  <Do caption="Write a sentence."><Sample kind="text">{"Budi finished Price page"}</Sample></Do>
+  <Dont caption="Write a log line."><Sample kind="text">{"task.status: done (user 118)"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads each item as one sentence, with the note and the time after it.
+- A new item is read as “New”, not only shown with a dot.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Names | `colors.fg` |
+| Verbs and time | `colors.fgMuted` |
+| New | `colors.link` |
+| Note | `colors.surface` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteActivityFeed(
+  activities = listOf(
+    LiteFeedItem("1", ayu, "commented on", "Launch plan", time = "9:41 AM", day = "Today", isNew = true),
+    LiteFeedItem("2", budi, "finished", "Price page", time = "9:05 AM", day = "Today"),
+  ),
+  onOpen = { opened = it },
+)
+```

@@ -1,0 +1,66 @@
+<NativePreview of="windows/sortable-list" label="A drawing of the sortable list from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteSortableList`, `LiteSortableItem` | `ListView` that can reorder its items |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Item | A handle, a title and, if you like, details. |
+| Dragged | It lifts above the others, which make room. |
+| Fixed | No handle. It keeps its place. |
+
+## Usage
+
+- Use it for up to about twenty items. For more, let people pick a place in a menu.
+- Save the new order at once, without a Save button.
+- Say above the list what the order means, such as “Most important first”.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the order means."><Sample kind="title">{"Most important first"}</Sample></Do>
+  <Dont caption="Explain the gesture."><Sample kind="title">{"Drag and drop to sort"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- With an item in focus, Alt and Shift with an arrow key moves it, as in every list of Windows.
+- The new place is read out after each move.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Row | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Handle | `{ThemeResource LiteFgMutedBrush}` |
+| Details | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteSortableList x:Name="Tasks" Label="Tasks for today" ItemsChanged="OnSorted" />
+```
+
+```csharp
+Tasks.Items =
+[
+    new("brief", "Read the brief", "10 minutes"),
+    new("sketch", "Sketch three ideas"),
+    new("send", "Send the notes", IsFixed: true),
+];
+```

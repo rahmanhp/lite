@@ -1,0 +1,66 @@
+<NativePreview of="android/kanban" label="A drawing of the Kanban board from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteKanban`, `LiteKanbanColumn`, `LiteKanbanCard` | Columns that scroll sideways, with a drag after a long press |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Card | A label, a title, a person and a date. Only the title is needed. |
+| Dragged | A line shows where the card will go. |
+| Over the limit | The number of cards turns red. |
+| Empty column | A short text, and it still takes cards. |
+
+## Usage
+
+- Name the columns after the state of the work: “In review”, not “Budi”.
+- Use three to five columns.
+- Set a limit on the column where work piles up. People can still add more.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the state."><Sample kind="title">{"In review"}</Sample></Do>
+  <Dont caption="Name the person."><Sample kind="title">{"Budi"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every card has a menu that moves it to another column, up or down, for people who can’t drag.
+- TalkBack reads a card with its label, its person and its date.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Column | `colors.surface` |
+| Card | `colors.bg` |
+| Place of the card | `colors.link` |
+| Over the limit | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteKanban(
+  columns = listOf(
+    LiteKanbanColumn("todo", "To do", listOf(LiteKanbanCard("1", "Write the FAQ", note = "18 Dec"))),
+    LiteKanbanColumn("doing", "In progress", emptyList(), LiteDataTone.Blue, limit = 3),
+    LiteKanbanColumn("done", "Done", emptyList(), LiteDataTone.Green),
+  ),
+  onMove = { card, column, index -> board.move(card, column, index) },
+  onAdd = { column -> board.add(column) },
+)
+```

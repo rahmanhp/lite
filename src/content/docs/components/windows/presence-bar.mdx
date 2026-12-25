@@ -1,0 +1,61 @@
+<NativePreview of="windows/presence-bar" label="A drawing of the presence bar from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LitePresenceBar`, `LitePresence` | Pictures in a row, with a `Flyout` of names |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Active | A ring in the color of the person. |
+| Away | A dimmed picture without a color. |
+| More people | A number after the first ones. |
+| Followed | A check next to the name in the list. |
+
+## Usage
+
+- Put it at the top of a page people work on together.
+- Keep the people in the same order. The colors follow it, also in live cursors.
+- Leave out the person who looks, or put them first.
+
+## Content
+
+<DoDont>
+  <Do caption="Say who is here."><Sample kind="text">{"5 people here"}</Sample></Do>
+  <Dont caption="Count the connections."><Sample kind="text">{"7 active sessions"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the number of people. The names are in the list that opens.
+- Active and away are written in the list, not only shown with a color.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Away | `{ThemeResource LiteLineStrongBrush}` |
+| More people | `{ThemeResource LiteMutedBrush}` |
+| Followed | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LitePresenceBar x:Name="Here" CanFollow="True" FollowedIdChanged="OnFollow" />
+```
+
+```csharp
+Here.People = [new(ayu), new(budi), new(citra, IsAway: true)];
+```

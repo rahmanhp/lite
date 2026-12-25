@@ -1,0 +1,62 @@
+<NativePreview of="ios/timeline" label="A drawing of the timeline from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTimeline`, `LiteTimelineItem` | An `HStack` per item, with a `Path` as the line |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Done | A filled dot. It has happened (default). |
+| Current | A blue dot with a ring. |
+| Upcoming | An open dot, and a dashed line to it. |
+| Icon | A symbol in place of the dot, in the tone you pick. |
+
+## Usage
+
+- Start each title with what happened, and put the time after it.
+- Newest first for news, oldest first for a story.
+- Use an activity feed when people did the things and new ones keep coming.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what happened."><Sample kind="text">{"On its way"}</Sample></Do>
+  <Dont caption="Show the name of a status."><Sample kind="text">{"STATUS_IN_TRANSIT"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads each item in one go: its title, its state, the time and the details.
+- The dots and the line are hidden, because the state is in the words.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Current | `LiteTokens.Color.link` |
+| Done | `LiteTokens.Color.fgMuted` |
+| Line | `LiteTokens.Color.lineStrong` |
+| Time and details | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteTimeline([
+  LiteTimelineItem("Order placed", time: "Mon 9:12", details: "We sent the receipt by email."),
+  LiteTimelineItem("On its way", time: "Tue 8:05", state: .current),
+  LiteTimelineItem("Delivered", state: .upcoming),
+])
+```

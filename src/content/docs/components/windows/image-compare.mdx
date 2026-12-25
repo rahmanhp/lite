@@ -1,0 +1,62 @@
+<NativePreview of="windows/image-compare" label="A drawing of the image compare from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteImageCompare` | Two elements with a clip, and a `Slider` for the line |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| With tags | Before and After in the corners (default). |
+| Without tags | For pictures that explain themselves. |
+
+## Usage
+
+- Use two pictures of the same size, taken from the same place.
+- Start in the middle, so people see that there are two.
+- It has no height of its own. Give it one.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what changed under it."><Sample kind="text">{"Before and after the repair"}</Sample></Do>
+  <Dont caption="Explain how it works."><Sample kind="text">{"Drag the slider left and right"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The line is a slider for Narrator, with a value in percent.
+- The arrow keys, Home and End move the line.
+- Describe both pictures, because not everyone sees the difference.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line and handle | `{ThemeResource LiteBgBrush}` |
+| Tags | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteImageCompare Height="320">
+  <lite:LiteImageCompare.Before>
+    <Image Source="Assets/before.jpg" Stretch="UniformToFill" />
+  </lite:LiteImageCompare.Before>
+  <lite:LiteImageCompare.After>
+    <Image Source="Assets/after.jpg" Stretch="UniformToFill" />
+  </lite:LiteImageCompare.After>
+</lite:LiteImageCompare>
+```

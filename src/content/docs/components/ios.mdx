@@ -91,6 +91,40 @@
   <ComponentTile name="Workflow canvas" preview="ios/workflow-canvas" to="components/ios/workflow-canvas" />
 </ComponentGrid>
 
+## Data and content
+
+<ComponentGrid>
+  <ComponentTile name="Timeline" preview="ios/timeline" to="components/ios/timeline" />
+  <ComponentTile name="Carousel" preview="ios/carousel" to="components/ios/carousel" />
+  <ComponentTile name="Sortable list" preview="ios/sortable-list" to="components/ios/sortable-list" />
+  <ComponentTile name="Rolling number" preview="ios/rolling-number" to="components/ios/rolling-number" />
+  <ComponentTile name="Image compare" preview="ios/image-compare" to="components/ios/image-compare" />
+  <ComponentTile name="Key value list" preview="ios/key-value-list" to="components/ios/key-value-list" />
+  <ComponentTile name="Comparison table" preview="ios/comparison-table" to="components/ios/comparison-table" />
+  <ComponentTile name="JSON viewer" preview="ios/json-viewer" to="components/ios/json-viewer" />
+  <ComponentTile name="Audio player" preview="ios/audio-player" to="components/ios/audio-player" />
+  <ComponentTile name="Video player" preview="ios/video-player" to="components/ios/video-player" />
+  <ComponentTile name="Event calendar" preview="ios/event-calendar" to="components/ios/event-calendar" />
+  <ComponentTile name="Gantt" preview="ios/gantt" to="components/ios/gantt" />
+  <ComponentTile name="Kanban" preview="ios/kanban" to="components/ios/kanban" />
+  <ComponentTile name="Org chart" preview="ios/org-chart" to="components/ios/org-chart" />
+  <ComponentTile name="Leaderboard" preview="ios/leaderboard" to="components/ios/leaderboard" />
+  <ComponentTile name="File manager" preview="ios/file-manager" to="components/ios/file-manager" />
+  <ComponentTile name="Editable grid" preview="ios/editable-grid" to="components/ios/editable-grid" />
+  <ComponentTile name="Swipe deck" preview="ios/swipe-deck" to="components/ios/swipe-deck" />
+</ComponentGrid>
+
+## Collaboration
+
+<ComponentGrid>
+  <ComponentTile name="Comment thread" preview="ios/comment-thread" to="components/ios/comment-thread" />
+  <ComponentTile name="Activity feed" preview="ios/activity-feed" to="components/ios/activity-feed" />
+  <ComponentTile name="Reaction bar" preview="ios/reaction-bar" to="components/ios/reaction-bar" />
+  <ComponentTile name="Presence bar" preview="ios/presence-bar" to="components/ios/presence-bar" />
+  <ComponentTile name="Live cursors" preview="ios/live-cursors" to="components/ios/live-cursors" />
+  <ComponentTile name="Version history" preview="ios/version-history" to="components/ios/version-history" />
+</ComponentGrid>
+
 ## Set up
 
 The components are the system’s own SwiftUI controls in Lite colors, in the `LiteDSComponents` package. It needs iOS or iPadOS 16. In UIKit and AppKit views, use the [tokens](/get-started/develop#packages) of `LiteDS`.
@@ -117,7 +151,7 @@ struct NotesApp: App {
 }
 ```
 
-The components for AI chat and agents say a few words by themselves, such as “Copied”. For another language, set your own `LiteChatLabels` and `LiteAgentLabels` once, with `.liteChatLabels(_:)` and `.liteAgentLabels(_:)`.
+The components for AI chat, agents, data and collaboration say a few words by themselves, such as “Copied”. For another language, set your own `LiteChatLabels`, `LiteAgentLabels` and `LiteDataLabels` once, with `.liteChatLabels(_:)`, `.liteAgentLabels(_:)` and `.liteDataLabels(_:)`.
 
 ## Get the kit
 

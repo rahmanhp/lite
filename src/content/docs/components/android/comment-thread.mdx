@@ -1,0 +1,69 @@
+<NativePreview of="android/comment-thread" label="A drawing of the comment thread from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteCommentThread`, `LiteComment`, `LiteCommentActions` | Rows of comments with a text field under them |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Open | The comments and a field for a reply (default). |
+| Resolved | A green line, and no reply field. |
+| Folded | Older replies hide behind one button. |
+| Edited | A small word after the time. |
+
+## Usage
+
+- Show the part of the page the talk is about as a quote.
+- People can only change and delete their own comments.
+- Close a thread instead of deleting it, so others can read what was decided.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the button does."><Sample kind="button">{"Resolve"}</Sample></Do>
+  <Dont caption="Use a word without a meaning."><Sample kind="button">{"OK"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads who wrote a comment and when, before the text.
+- The menu of a comment has the name of its writer.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Names after an @ | `colors.link` |
+| Quote | `colors.warning` |
+| Resolved | `colors.success` |
+| Time | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteCommentThread(
+  comments = comments,
+  actions = LiteCommentActions(
+    onReply = { text -> store.reply(text) },
+    onEdit = { id, text -> store.edit(id, text) },
+    onDelete = { id -> store.delete(id) },
+    onResolvedChange = { resolved = it },
+  ),
+  me = me,
+  quote = "We will launch on 18 January.",
+  resolved = resolved,
+)
+```

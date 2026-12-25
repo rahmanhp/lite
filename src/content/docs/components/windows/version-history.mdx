@@ -1,0 +1,66 @@
+<NativePreview of="windows/version-history" label="A drawing of the version history from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteVersionHistory`, `LiteVersion` | A `Button` per version, with a `ToggleSwitch` above them |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Current | The first one, with a green tag. |
+| Named | A name someone gave it, with the time under it. |
+| Chosen | A soft background and the button Restore. |
+| Only named | A switch that hides the others. |
+
+## Usage
+
+- Show the chosen version next to the list, before people bring it back.
+- Restoring makes a new version. Nothing gets lost.
+- Put changes made within a few minutes together in one version.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what changed."><Sample kind="text">{"Changed the launch date"}</Sample></Do>
+  <Dont caption="Say that something changed."><Sample kind="text">{"Document updated"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the name or the time of a version, then what changed and by whom.
+- The chosen version is read as chosen.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Chosen | `{ThemeResource LitePrimarySubtleBrush}` |
+| Current | `{ThemeResource LiteSuccessBrush}` |
+| Time and names | `{ThemeResource LiteFgMutedBrush}` |
+| Lines | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteVersionHistory x:Name="History" CanRestore="True" RestoreClick="OnRestore" />
+```
+
+```csharp
+History.Versions =
+[
+    new("3", "9:41 AM", [ayu, budi], "Today", Summary: "Changed the launch date"),
+    new("2", "5:30 PM", [citra], "Yesterday", "Sent to the client"),
+];
+```

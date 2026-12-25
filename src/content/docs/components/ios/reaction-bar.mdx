@@ -1,0 +1,59 @@
+<NativePreview of="ios/reaction-bar" label="A drawing of the reaction bar from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteReactionBar`, `LiteReaction` | A `Button` per emoji, and a `popover` with more |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Not chosen | A gray outline and the number of people. |
+| Mine | A blue outline, when you are one of them. |
+| Read only | No buttons, only the numbers. |
+
+## Usage
+
+- Offer about six emoji. More makes people think too long.
+- A second press takes the reaction back.
+- A reaction with nobody left goes away.
+
+## Content
+
+<DoDont>
+  <Do caption="Choose emoji with one clear meaning."><Sample kind="title">{"👍 ❤️ 🎉"}</Sample></Do>
+  <Dont caption="Choose emoji people read in different ways."><Sample kind="title">{"🙃 😬 🫠"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the emoji and the number of people.
+- Your own reaction is read as chosen, not only shown in blue.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Mine | `LiteTokens.Color.primarySubtle` |
+| Outline of mine | `LiteTokens.Color.link` |
+| Other | `LiteTokens.Color.surface` |
+| Outline | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var reactions = [LiteReaction("👍", count: 4, isMine: true), LiteReaction("🎉", count: 2)]
+
+LiteReactionBar(reactions) { reactions = $0 }
+```

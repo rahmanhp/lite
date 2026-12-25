@@ -87,6 +87,40 @@
   <ComponentTile name="Workflow canvas" preview="android/workflow-canvas" to="components/android/workflow-canvas" />
 </ComponentGrid>
 
+## Data and content
+
+<ComponentGrid>
+  <ComponentTile name="Timeline" preview="android/timeline" to="components/android/timeline" />
+  <ComponentTile name="Carousel" preview="android/carousel" to="components/android/carousel" />
+  <ComponentTile name="Sortable list" preview="android/sortable-list" to="components/android/sortable-list" />
+  <ComponentTile name="Rolling number" preview="android/rolling-number" to="components/android/rolling-number" />
+  <ComponentTile name="Image compare" preview="android/image-compare" to="components/android/image-compare" />
+  <ComponentTile name="Key value list" preview="android/key-value-list" to="components/android/key-value-list" />
+  <ComponentTile name="Comparison table" preview="android/comparison-table" to="components/android/comparison-table" />
+  <ComponentTile name="JSON viewer" preview="android/json-viewer" to="components/android/json-viewer" />
+  <ComponentTile name="Audio player" preview="android/audio-player" to="components/android/audio-player" />
+  <ComponentTile name="Video player" preview="android/video-player" to="components/android/video-player" />
+  <ComponentTile name="Event calendar" preview="android/event-calendar" to="components/android/event-calendar" />
+  <ComponentTile name="Gantt" preview="android/gantt" to="components/android/gantt" />
+  <ComponentTile name="Kanban" preview="android/kanban" to="components/android/kanban" />
+  <ComponentTile name="Org chart" preview="android/org-chart" to="components/android/org-chart" />
+  <ComponentTile name="Leaderboard" preview="android/leaderboard" to="components/android/leaderboard" />
+  <ComponentTile name="File manager" preview="android/file-manager" to="components/android/file-manager" />
+  <ComponentTile name="Editable grid" preview="android/editable-grid" to="components/android/editable-grid" />
+  <ComponentTile name="Swipe deck" preview="android/swipe-deck" to="components/android/swipe-deck" />
+</ComponentGrid>
+
+## Collaboration
+
+<ComponentGrid>
+  <ComponentTile name="Comment thread" preview="android/comment-thread" to="components/android/comment-thread" />
+  <ComponentTile name="Activity feed" preview="android/activity-feed" to="components/android/activity-feed" />
+  <ComponentTile name="Reaction bar" preview="android/reaction-bar" to="components/android/reaction-bar" />
+  <ComponentTile name="Presence bar" preview="android/presence-bar" to="components/android/presence-bar" />
+  <ComponentTile name="Live cursors" preview="android/live-cursors" to="components/android/live-cursors" />
+  <ComponentTile name="Version history" preview="android/version-history" to="components/android/version-history" />
+</ComponentGrid>
+
 ## Set up
 
 The components are the Material 3 controls of Jetpack Compose in Lite colors, in the `io.github.rahmanhp:liteds-components` package. It needs Android 6 (API 23). Add it with the latest version from [Maven Central](https://central.sonatype.com/artifact/io.github.rahmanhp/liteds-components), then wrap your app in `LiteMaterialTheme`:
@@ -105,7 +139,7 @@ LiteMaterialTheme {
 
 Other Material 3 components inside it take the Lite colors, shapes and type too. In Views, use the [tokens](/get-started/develop#packages).
 
-The components for AI chat and agents say a few words by themselves, such as “Copied”. For another language, provide your own `LiteChatLabels` and `LiteAgentLabels` once, through `LocalLiteChatLabels` and `LocalLiteAgentLabels`.
+The components for AI chat, agents, data and collaboration say a few words by themselves, such as “Copied”. For another language, provide your own `LiteChatLabels`, `LiteAgentLabels` and `LiteDataLabels` once, through `LocalLiteChatLabels`, `LocalLiteAgentLabels` and `LocalLiteDataLabels`.
 
 ## Get the kit
 

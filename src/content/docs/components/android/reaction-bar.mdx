@@ -1,0 +1,59 @@
+<NativePreview of="android/reaction-bar" label="A drawing of the reaction bar from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteReactionBar`, `LiteReaction` | A small button per emoji, and a menu with more |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Not chosen | A gray outline and the number of people. |
+| Mine | A blue outline, when you are one of them. |
+| Read only | No buttons, only the numbers. |
+
+## Usage
+
+- Offer about six emoji. More makes people think too long.
+- A second press takes the reaction back.
+- A reaction with nobody left goes away.
+
+## Content
+
+<DoDont>
+  <Do caption="Choose emoji with one clear meaning."><Sample kind="title">{"👍 ❤️ 🎉"}</Sample></Do>
+  <Dont caption="Choose emoji people read in different ways."><Sample kind="title">{"🙃 😬 🫠"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the emoji and the number of people.
+- Your own reaction is read as chosen, not only shown in blue.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Mine | `colors.primarySubtle` |
+| Outline of mine | `colors.link` |
+| Other | `colors.surface` |
+| Outline | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var reactions by remember { mutableStateOf(listOf(LiteReaction("👍", 4, mine = true), LiteReaction("🎉", 2))) }
+
+LiteReactionBar(reactions, onReactionsChange = { reactions = it })
+```

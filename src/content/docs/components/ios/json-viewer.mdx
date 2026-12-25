@@ -1,0 +1,60 @@
+<NativePreview of="ios/json-viewer" label="A drawing of the JSON viewer from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteJSONViewer` | Rows of monospaced `Text`, in a `ScrollView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Open | The keys and values of an object or a list. |
+| Closed | One line with the number of items. |
+| Long list | The first rows, then Show more. |
+| Not JSON | The text as it is. |
+
+## Usage
+
+- Open two levels at the start, so people see the shape first.
+- The order of the keys and the way numbers are written stay as in the source.
+- Hide secrets, such as keys and tokens, before you show the JSON.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the file or the request."><Sample kind="title">{"order.json"}</Sample></Do>
+  <Dont caption="Name the format."><Sample kind="title">{"JSON data"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every object and list is a button. VoiceOver says whether it is open and how many items it has.
+- The kinds of values differ in the way they are written, not only in color: texts have quotes.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Keys | `LiteTokens.Color.fg` |
+| Texts | `LiteTokens.Color.success` |
+| Numbers | `LiteTokens.Color.link` |
+| true and false | `LiteTokens.Color.warning` |
+| Signs | `LiteTokens.Color.fgMuted` |
+| Background | `LiteTokens.Color.surface` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteJSONViewer(response, title: "order.json", openLevels: 2)
+```

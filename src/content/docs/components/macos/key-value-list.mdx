@@ -1,0 +1,60 @@
+<NativePreview of="macos/key-value-list" label="A drawing of the key value list from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteKeyValueList`, `LiteKeyValue` | Rows of `Text`, or a `LazyVGrid` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Rows | The name on the left and the value next to it (default). |
+| Stacked | The value under its name, for long values. |
+| Grid | Short facts next to each other. |
+
+## Usage
+
+- Group facts that belong together, and give each group a heading.
+- Add a copy button only to values people use somewhere else, such as an order number.
+- Without a value, the list says “Not set”, so people see that nothing is missing by mistake.
+
+## Content
+
+<DoDont>
+  <Do caption="Use a noun as the name."><Sample kind="text">{"Paid with"}</Sample></Do>
+  <Dont caption="Use the name of the field."><Sample kind="text">{"payment_method_id"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the name and the value together.
+- The copy button has a name that says what it copies, and says “Copied” after a press.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Name | `LiteTokens.Color.fgMuted` |
+| Value | `LiteTokens.Color.fg` |
+| Lines | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteKeyValueList([
+  LiteKeyValue("Order number", value: "10482", copy: "10482"),
+  LiteKeyValue("Placed", value: "24 December 2026"),
+  LiteKeyValue("Note for the driver"),
+])
+```

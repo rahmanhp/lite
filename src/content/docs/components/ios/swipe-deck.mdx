@@ -1,0 +1,65 @@
+<NativePreview of="ios/swipe-deck" label="A drawing of the swipe deck from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteSwipeDeck` | A `ZStack` of cards with a `DragGesture` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Card | The top one can be moved. The next ones show their edge. |
+| Thrown | The choice shows on the card while it moves. |
+| Undo | Brings the last card back. |
+| Empty | A short text when all cards are gone. |
+
+## Usage
+
+- Use it for quick choices with no wrong answer, such as recipes or films.
+- Always keep the two buttons. Not everyone can or wants to drag.
+- Offer to undo, because people throw a card by accident.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the two choices."><Sample kind="button">{"Save"}</Sample></Do>
+  <Dont caption="Name the directions."><Sample kind="button">{"Swipe right"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads only the card on top. The buttons do the same as a drag.
+- The number of cards that are left is written under the buttons.
+- With animations off in the system, the card goes away at once.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Right | `LiteTokens.Color.success` |
+| Left | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteSwipeDeck(
+  recipes, left: "Skip", right: "Save",
+  onChoose: { recipe, isRight in if isRight { saved.append(recipe) } },
+  onUndo: { recipe in saved.removeAll { $0.id == recipe.id } }
+) { recipe in
+  RecipeCard(recipe)
+}
+```

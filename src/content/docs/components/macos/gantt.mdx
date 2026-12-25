@@ -1,0 +1,65 @@
+<NativePreview of="macos/gantt" label="A drawing of the Gantt chart from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteGantt`, `LiteGanttTask` | Bars over a `Canvas` with the days, in a horizontal `ScrollView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Task | A bar from the first to the last day, with its progress. |
+| Milestone | A diamond on one day. |
+| After | A line from the task that comes first. |
+| Zoom | Days, weeks or months. |
+
+## Usage
+
+- Keep it to the tasks people talk about, not every small step.
+- Start each name with a verb.
+- Leave out the change action when people may only read the plan.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the result of the task."><Sample kind="text">{"Write the brief"}</Sample></Do>
+  <Dont caption="Name the phase."><Sample kind="text">{"Phase 2.1"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads each task with its days, its progress and what it waits for.
+- Each task has actions in VoiceOver to move it by a day and to change its end.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Today | `LiteTokens.Color.danger` |
+| Weekend | `LiteTokens.Color.surface` |
+| Lines | `LiteTokens.Color.lineStrong` |
+| Days | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteGantt(
+  [
+    LiteGanttTask(id: "brief", name: "Write the brief", start: monday, end: tuesday, progress: 1),
+    LiteGanttTask(id: "design", name: "Design the pages", start: wednesday, end: nextFriday, progress: 0.4, after: ["brief"]),
+    LiteGanttTask(id: "launch", name: "Launch", start: launchDay, end: launchDay, after: ["design"], isMilestone: true),
+  ],
+  onChange: { plan.save($0) }
+)
+```

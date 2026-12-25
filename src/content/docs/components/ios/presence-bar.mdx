@@ -1,0 +1,63 @@
+<NativePreview of="ios/presence-bar" label="A drawing of the presence bar from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LitePresenceBar`, `LitePresence` | Pictures in a row, with a `popover` of names |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Active | A ring in the color of the person. |
+| Away | A dimmed picture without a color. |
+| More people | A number after the first ones. |
+| Followed | A check next to the name in the list. |
+
+## Usage
+
+- Put it at the top of a page people work on together.
+- Keep the people in the same order. The colors follow it, also in live cursors.
+- Leave out the person who looks, or put them first.
+
+## Content
+
+<DoDont>
+  <Do caption="Say who is here."><Sample kind="text">{"5 people here"}</Sample></Do>
+  <Dont caption="Count the connections."><Sample kind="text">{"7 active sessions"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the number of people. The names are in the list that opens.
+- Active and away are written in the list, not only shown with a color.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Away | `LiteTokens.Color.lineStrong` |
+| More people | `LiteTokens.Color.muted` |
+| Followed | `LiteTokens.Color.link` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var followed: String?
+
+LitePresenceBar(
+  [LitePresence(ayu), LitePresence(budi), LitePresence(citra, isAway: true)],
+  followed: followed,
+  onFollow: { followed = $0 }
+)
+```

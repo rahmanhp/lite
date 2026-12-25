@@ -1,0 +1,59 @@
+<NativePreview of="android/audio-player" label="A drawing of the audio player from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteAudioPlayer`, `LiteMediaState` | `MediaPlayer` with Lite controls |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Bar | A line with the position (default). |
+| Wave | How loud the sound is over time, when you give the peaks. |
+| With a cover | A picture of the album or the show. |
+
+## Usage
+
+- Never start by itself.
+- Use the wave for voices and music, where people look for a moment.
+- Give the length when you know it, so people see it before the file is loaded.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what people will hear."><Sample kind="title">{"A slow morning"}</Sample></Do>
+  <Dont caption="Show the name of the file."><Sample kind="title">{"ep04_final_v2.mp3"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Play, pause and the speed are buttons with names. TalkBack says the name of the track first.
+- The position is a slider: TalkBack moves it in steps.
+- Offer the words as text too, for example in a transcript.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Played part | `colors.primary` |
+| Rest | `colors.lineStrong` |
+| Times and details | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+val episode = rememberLiteMediaState(episodeUri, duration = 204f)
+
+LiteAudioPlayer(episode, title = "A slow morning", details = "Lite sessions, part 4", peaks = peaks)
+```

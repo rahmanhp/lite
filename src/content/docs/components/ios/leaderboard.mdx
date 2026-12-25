@@ -1,0 +1,66 @@
+<NativePreview of="ios/leaderboard" label="A drawing of the leaderboard from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteLeaderboard`, `LiteLeaderboardEntry` | A row per person, which moves when the order changes |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Score | The place, the person and the score (default). |
+| Bars | The score as a bar too, to see the distance. |
+| Change | How many places up or down since last time. |
+| You | A soft background on your own row. |
+
+## Usage
+
+- It sorts by score by itself. The same score gets the same place.
+- Say what the score counts and since when, above the list.
+- Show people their own place, even when they are not in the top ten.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what counts."><Sample kind="title">{"Tickets solved this week"}</Sample></Do>
+  <Dont caption="Say only that it is a ranking."><Sample kind="title">{"Leaderboard"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the place, the name, the score and the change in one go.
+- Up and down have an arrow as well as a color.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Your row | `LiteTokens.Color.primarySubtle` |
+| Bar | `LiteTokens.Color.primary` |
+| Up | `LiteTokens.Color.success` |
+| Down | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteLeaderboard(
+  [
+    LiteLeaderboardEntry(LitePerson(id: "ayu", name: "Ayu Pratama"), score: 1280, change: 2),
+    LiteLeaderboardEntry(LitePerson(id: "budi", name: "Budi Santoso"), score: 1195, change: -1),
+    LiteLeaderboardEntry(LitePerson(id: "dewi", name: "Dewi Anggraini"), score: 1045, isYou: true),
+  ],
+  unit: "pts",
+  showsBars: true
+)
+```

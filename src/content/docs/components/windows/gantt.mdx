@@ -1,0 +1,67 @@
+<NativePreview of="windows/gantt" label="A drawing of the Gantt chart from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteGantt`, `LiteGanttTask` | Bars on a `Canvas`, in a `ScrollViewer` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Task | A bar from the first to the last day, with its progress. |
+| Milestone | A diamond on one day. |
+| After | A line from the task that comes first. |
+| Zoom | Days, weeks or months. |
+
+## Usage
+
+- Keep it to the tasks people talk about, not every small step.
+- Start each name with a verb.
+- Leave out the change action when people may only read the plan.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the result of the task."><Sample kind="text">{"Write the brief"}</Sample></Do>
+  <Dont caption="Name the phase."><Sample kind="text">{"Phase 2.1"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each task with its days, its progress and what it waits for.
+- Left and Right move a task by a day. With Shift, they change its end.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Today | `{ThemeResource LiteDangerBrush}` |
+| Weekend | `{ThemeResource LiteSurfaceBrush}` |
+| Lines | `{ThemeResource LiteLineStrongBrush}` |
+| Days | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteGantt x:Name="Plan" CanMove="True" TaskChanged="OnTaskChanged" />
+```
+
+```csharp
+Plan.Tasks =
+[
+    new("brief", "Write the brief", new DateTime(2026, 12, 14), new DateTime(2026, 12, 15), 1),
+    new("design", "Design the pages", new DateTime(2026, 12, 16), new DateTime(2026, 12, 24), 0.4, ["brief"]),
+    new("launch", "Launch", new DateTime(2027, 1, 18), new DateTime(2027, 1, 18), After: ["design"], IsMilestone: true),
+];
+```

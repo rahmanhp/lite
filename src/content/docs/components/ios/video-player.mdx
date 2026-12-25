@@ -1,0 +1,57 @@
+<NativePreview of="ios/video-player" label="A drawing of the video player from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteVideoPlayer`, `LiteMedia` | `VideoPlayer` of AVKit under a poster |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Poster | A picture and a play button, before the video starts (default). |
+| Playing | The controls people know from the system. |
+
+## Usage
+
+- Never start with sound by itself.
+- Choose a poster that shows what the video is about.
+- Put captions in the file. The controls of the system show them.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the video shows."><Sample kind="title">{"How to fold the box"}</Sample></Do>
+  <Dont caption="Say that it is a video."><Sample kind="title">{"Watch video"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the title and “Play” on the poster.
+- Captions or a text with the same content are needed for people who can’t hear it.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Poster without a picture | `LiteTokens.Color.muted` |
+| Play button | `LiteTokens.Color.bg` |
+| Symbol | `LiteTokens.Color.fg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@StateObject private var guide = LiteMedia(guideURL)
+
+LiteVideoPlayer("How to fold the box", media: guide, poster: Image("box"))
+```

@@ -1,0 +1,63 @@
+<NativePreview of="android/presence-bar" label="A drawing of the presence bar from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LitePresenceBar`, `LitePresence` | Pictures in a row, with a menu of names |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Active | A ring in the color of the person. |
+| Away | A dimmed picture without a color. |
+| More people | A number after the first ones. |
+| Followed | A check next to the name in the list. |
+
+## Usage
+
+- Put it at the top of a page people work on together.
+- Keep the people in the same order. The colors follow it, also in live cursors.
+- Leave out the person who looks, or put them first.
+
+## Content
+
+<DoDont>
+  <Do caption="Say who is here."><Sample kind="text">{"5 people here"}</Sample></Do>
+  <Dont caption="Count the connections."><Sample kind="text">{"7 active sessions"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the number of people. The names are in the list that opens.
+- Active and away are written in the list, not only shown with a color.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Away | `colors.lineStrong` |
+| More people | `colors.muted` |
+| Followed | `colors.link` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var followed by remember { mutableStateOf<String?>(null) }
+
+LitePresenceBar(
+  people = listOf(LitePresence(ayu), LitePresence(budi), LitePresence(citra, isAway = true)),
+  followed = followed,
+  onFollow = { followed = it },
+)
+```

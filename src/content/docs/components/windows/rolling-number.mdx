@@ -1,0 +1,53 @@
+<NativePreview of="windows/rolling-number" label="A drawing of the rolling number from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteRollingNumber` | A column of digits per place, moved with a storyboard |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Still | Looks like any other text (default). |
+| Rolling | Only the digits that changed turn to the new value. |
+
+## Usage
+
+- Use it for a number that changes while people look: visitors, sales, a score.
+- Give it the text as people read it, with the currency and separators.
+- Leave it out for numbers that change every second. They never stop moving.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the number as people write it."><Sample kind="title">{"$1,284"}</Sample></Do>
+  <Dont caption="Show the raw value."><Sample kind="title">{"1284.0000"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the whole number once, not each digit.
+- With animations off in the system, the new number is there at once.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteRollingNumber FontSize="40" FontWeight="SemiBold" Text="{x:Bind Sales, Mode=OneWay}" />
+```

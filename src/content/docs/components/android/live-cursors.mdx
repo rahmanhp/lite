@@ -1,0 +1,61 @@
+<NativePreview of="android/live-cursors" label="A drawing of the live cursors from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteLiveCursors`, `LiteLiveCursor` | An overlay on your content that takes no taps |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Name | An arrow and a name, in the color of the person. |
+| With a message | A short text next to the cursor. |
+
+## Usage
+
+- Use it where people work on the same thing at the same time, such as a board or a drawing.
+- Hide a cursor when its person is away for a while.
+- It only draws. Bring your own connection, and send a few places a second.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the first name."><Sample kind="text">{"Ayu"}</Sample></Do>
+  <Dont caption="Use the account."><Sample kind="text">{"ayu.pratama@company"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack skips the cursors. Use a presence bar to say who is here.
+- With animations off in the system, they jump to the new place.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Edge of the arrow | `colors.bg` |
+| Text | `colors.bg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteLiveCursors(
+  cursors = listOf(
+    LiteLiveCursor("ayu", "Ayu", 0.2f, 0.3f),
+    LiteLiveCursor("budi", "Budi", 0.6f, 0.5f, "Can we make this bigger?"),
+  ),
+) {
+  Whiteboard()
+}
+```
