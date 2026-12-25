@@ -117,7 +117,7 @@ public sealed partial class AgentGallery : UserControl
         Is("the trace knows the file", Trace.Frames.ElementAtOrDefault(1) is { File: @"C:\Shop\Checkout.cs", Line: 40, IsFromLibrary: false });
         Is("the trace knows .NET", Trace.Frames.Skip(2).All(frame => frame.IsFromLibrary));
         Is("the results say what failed", Results.Summary == "1 of 4 tests failed");
-        Is("the run takes as long as it runs", Timeline.Total == 11.6);
+        Is("the run takes as long as it runs", Math.Abs(Timeline.Total - 11.6) < 0.001);
 
         int started = 0;
         Plan.StartClick += (_, _) => started++;
