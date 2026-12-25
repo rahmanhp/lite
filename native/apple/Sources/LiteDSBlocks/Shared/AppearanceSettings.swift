@@ -2,20 +2,6 @@ import LiteDS
 import LiteDSComponents
 import SwiftUI
 
-/// The themes people can choose in ``LiteAppearanceSettingsBlock``.
-public enum LiteThemeChoice: Sendable, CaseIterable {
-  case system, light, dark
-
-  /// For `.preferredColorScheme(_:)` on the first view of your app.
-  public var colorScheme: ColorScheme? {
-    switch self {
-    case .system: nil
-    case .light: .light
-    case .dark: .dark
-    }
-  }
-}
-
 /// The words of ``LiteAppearanceSettingsBlock``. The defaults are an example: replace them with your own.
 public struct LiteAppearanceSettingsContent {
   public var title = "Appearance"
@@ -31,7 +17,8 @@ public struct LiteAppearanceSettingsContent {
   public init() {}
 }
 
-/// Theme and density, with a preview that follows each choice. The size of the text stays with the system: people set it once
+/// Theme and density, with a preview that follows each choice. Give ``LiteThemeChoice/colorScheme`` to `.preferredColorScheme(_:)`
+/// on the first view of your app. The size of the text stays with the system: people set it once
 /// for all their apps.
 public struct LiteAppearanceSettingsBlock: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
