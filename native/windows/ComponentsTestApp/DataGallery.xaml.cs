@@ -14,6 +14,8 @@ public sealed partial class DataGallery : UserControl
     public DataGallery()
     {
         InitializeComponent();
+        // The system makes the dots of the carousel once they are on screen.
+        Loaded += (_, _) => Places.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = false, VerticalAlignmentRatio = 0 });
         LitePerson ayu = new("ayu", "Ayu Pratama", "Design"), budi = new("budi", "Budi Santoso", "Engineering"), citra = new("citra", "Citra Lestari", "Product");
         LitePerson dewi = new("dewi", "Dewi Anggraini", "Engineering"), eko = new("eko", "Eko Wijaya", "Support");
         Order.Items =

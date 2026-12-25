@@ -82,7 +82,6 @@ public sealed partial class LiteCarousel : UserControl
         {
             _row.Children.Add(Kit.Say(new Border { Width = SlideWidth, Child = (UIElement)_slides[i] }, DataKit.Words.Slide(i + 1, _slides.Count)));
         }
-        // A new one each time: the system control loses its dots when it moves to another place.
         var pips = new PipsPager { HorizontalAlignment = HorizontalAlignment.Center, MaxVisiblePips = 7, NumberOfPages = _slides.Count, SelectedPageIndex = Math.Max(0, Math.Min(Index, _slides.Count - 1)) };
         pips.SelectedIndexChanged += (_, _) => GoTo(pips.SelectedPageIndex);
         _pips = pips;
