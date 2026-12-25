@@ -172,9 +172,8 @@ public sealed partial class LiteNotificationCenter : UserControl
         _list.RequestedTheme = ActualTheme;
         _list.Items = Items;
         _list.Footer = Footer;
-        var bell = _kit.IconButton("\uEA8F", unread > 0 ? NavigationKit.Words.NotificationsUnread(count) : NavigationKit.Words.Notifications, () => { });
+        var bell = _kit.IconButton("\uEA8F", unread > 0 ? NavigationKit.Words.NotificationsUnread(count) : NavigationKit.Words.Notifications, Open);
         (bell.Width, bell.Height) = (40, 40);
-        bell.Flyout = _flyout;
         var all = new Grid { Children = { bell } };
         if (unread > 0)
         {
@@ -196,5 +195,10 @@ public sealed partial class LiteNotificationCenter : UserControl
             });
         }
         Content = all;
+    }
+
+    private void Open()
+    {
+        if (Content is FrameworkElement bell) _flyout.ShowAt(bell);
     }
 }

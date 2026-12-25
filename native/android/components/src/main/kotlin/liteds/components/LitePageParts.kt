@@ -519,7 +519,7 @@ public fun LiteScrollToTop(progress: () -> Float, onClick: () -> Unit, modifier:
 /** What people chose in [LiteThemeToggle]. */
 public enum class LiteThemeChoice { Light, Dark, System }
 
-/** Whether the app is dark with this choice. Give it to `LiteMaterialTheme(darkTheme = …)`. */
+/** Whether the app is dark with this choice. Give it to `LiteMaterialTheme(dark = …)`. */
 @Composable
 @ReadOnlyComposable
 public fun LiteThemeChoice.isDark(): Boolean = if (this == LiteThemeChoice.System) isSystemInDarkTheme() else this == LiteThemeChoice.Dark

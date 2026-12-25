@@ -33,6 +33,8 @@ public sealed partial class LiteHoldToConfirm : UserControl
     private readonly Kit _kit;
     private readonly ScaleTransform _fill = new() { ScaleX = 0 };
     private readonly RectangleGeometry _part = new();
+    // These two stay: a clip belongs to one element only.
+    private readonly Grid _face = new() { MinHeight = 36, CornerRadius = new CornerRadius(4) }, _full = new();
     private Storyboard? _filling;
     private DispatcherTimer? _holding, _hinting;
     private string? _hint;
@@ -43,6 +45,9 @@ public sealed partial class LiteHoldToConfirm : UserControl
     {
         HorizontalAlignment = HorizontalAlignment.Left;
         _part.Transform = _fill;
+        _full.Clip = _part;
+        _full.SizeChanged += (_, e) => _part.Rect = new Rect(0, 0, e.NewSize.Width, e.NewSize.Height);
+        AutomationProperties.SetAccessibilityView(_face, AccessibilityView.Raw);
         IsEnabledChanged += (_, _) => _kit?.Changed();
         Unloaded += (_, _) => _holding?.Stop();
         _kit = new Kit(this, Update);
@@ -78,29 +83,29 @@ public sealed partial class LiteHoldToConfirm : UserControl
             return row;
         }
 
-        var face = new Grid { MinHeight = 36, CornerRadius = new CornerRadius(4), Background = _kit.Brush(!IsEnabled ? "LiteMuted" : IsDangerous ? "LiteDangerSubtle" : "LitePrimarySubtle") };
+        _face.Children.Clear();
+        _face.Background = _kit.Brush(!IsEnabled ? "LiteMuted" : IsDangerous ? "LiteDangerSubtle" : "LitePrimarySubtle");
         // The widest text decides the size, so the button does not jump.
         foreach (string text in new[] { Text, words.KeepHolding, words.PressAgain })
         {
             var wide = Row(text, Glyph.Length > 0 ? Glyph : null, tone);
             wide.Opacity = 0;
-            face.Children.Add(wide);
+            _face.Children.Add(wide);
         }
-        face.Children.Add(Row(shown, glyph, IsEnabled ? tone : "LiteFgSubtle"));
+        _face.Children.Add(Row(shown, glyph, IsEnabled ? tone : "LiteFgSubtle"));
         // The same words in white, over the part that is full.
-        var full = new Grid { Background = _kit.Brush(IsDangerous ? "LiteDangerSolid" : "LitePrimary"), Clip = _part, Children = { Row(shown, glyph, "LitePrimaryFg") } };
-        full.SizeChanged += (_, e) => _part.Rect = new Rect(0, 0, e.NewSize.Width, e.NewSize.Height);
-        face.Children.Add(full);
-        AutomationProperties.SetAccessibilityView(face, AccessibilityView.Raw);
+        _full.Background = _kit.Brush(IsDangerous ? "LiteDangerSolid" : "LitePrimary");
+        _full.Children.Clear();
+        _full.Children.Add(Row(shown, glyph, "LitePrimaryFg"));
+        _face.Children.Add(_full);
 
         if (Content is Button old)
         {
-            old.Content = face;
             AutomationProperties.SetItemStatus(old, shown == Text ? "" : shown);
             AutomationProperties.SetName(old, Text);
             return;
         }
-        var button = _kit.RowButton(face, Text, Click, 0);
+        var button = _kit.RowButton(_face, Text, Click, 0);
         button.Padding = default;
         button.BorderThickness = default;
         button.AddHandler(PointerPressedEvent, new PointerEventHandler((_, _) => Start()), true);
