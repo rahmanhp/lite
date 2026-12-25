@@ -30,7 +30,7 @@
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <AutoSuggestBox x:Name="Search" MaxWidth="480" HorizontalAlignment="Stretch" AutomationProperties.Name="{x:Bind Words.Search}" PlaceholderText="{x:Bind Words.Search}" QueryIcon="Find" TextChanged="OnSearch" />
+        <AutoSuggestBox x:Name="Search" AutomationProperties.Name="{x:Bind Words.Search}" PlaceholderText="{x:Bind Words.Search}" QueryIcon="Find" TextChanged="OnSearch" />
         <ComboBox x:Name="Sort" Grid.Column="1" MinWidth="152" AutomationProperties.Name="{x:Bind Words.Sort}" SelectionChanged="OnSort" />
       </Grid>
       <controls:LiteFilterChips x:Name="Chips" FiltersChanged="OnFilters" />

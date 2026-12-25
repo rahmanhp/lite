@@ -71,7 +71,15 @@ public sealed partial class LiteFeedbackSurveyBlock : UserControl
     }
 
     /// <summary>From 1 to 5, or 0 without a score.</summary>
-    public int Score { get => (int)Math.Max(0, Stars.Value); set => Stars.Value = value > 0 ? value : -1; }
+    public int Score
+    {
+        get => (int)Math.Max(0, Stars.Value);
+        set
+        {
+            Stars.Value = value > 0 ? value : -1;
+            if (IsLoaded) Update();
+        }
+    }
 
     private void Update()
     {

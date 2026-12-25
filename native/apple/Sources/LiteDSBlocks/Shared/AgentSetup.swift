@@ -150,7 +150,9 @@ public struct LiteAgentSetupBlock: View {
       LiteSection(content.limits, footer: content.limitsLead) {
         LiteStepperField(content.steps, value: $draft.steps, in: 1...100, step: 5)
         LiteCurrencyInput(content.budget, value: $budget, currency: content.currency, decimals: 0)
+          .labelsHidden()
         LitePeoplePicker(content.approvers, people: content.people, selection: $approvers, supportingText: content.approversHint)
+          .labelsHidden()
       }
     }
     .foregroundStyle(LiteTokens.Color.fg)

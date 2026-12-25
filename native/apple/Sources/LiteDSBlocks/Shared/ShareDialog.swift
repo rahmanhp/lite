@@ -114,23 +114,17 @@ public struct LiteShareDialogBlock: View {
         }
         VStack(alignment: .leading, spacing: LiteTokens.Space.s3) {
           heading(content.general)
-          Label {
-            VStack(alignment: .leading, spacing: 2) {
-              Picker(content.general, selection: $isPublic) {
-                Text(content.onlyPeople).tag(false)
-                Text(content.anyone).tag(true)
-              }
-              .labelsHidden()
-              .litePicker(.menu)
-              .fixedSize()
-              Text(isPublic ? content.anyoneText : content.onlyPeopleText)
-                .font(.footnote)
-                .foregroundStyle(LiteTokens.Color.fgMuted)
-                .accessibilityAddTraits(.updatesFrequently)
-            }
-          } icon: {
-            Image(systemName: isPublic ? "globe" : "lock").foregroundStyle(LiteTokens.Color.fgMuted)
+          Picker(content.general, selection: $isPublic) {
+            Text(content.onlyPeople).tag(false)
+            Text(content.anyone).tag(true)
           }
+          .labelsHidden()
+          .litePicker(.menu)
+          .fixedSize()
+          Label(isPublic ? content.anyoneText : content.onlyPeopleText, systemImage: isPublic ? "globe" : "lock")
+            .font(.footnote)
+            .foregroundStyle(LiteTokens.Color.fgMuted)
+            .accessibilityAddTraits(.updatesFrequently)
           LiteCopyField(content.link, value: content.address)
         }
       }

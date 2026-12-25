@@ -125,7 +125,12 @@ public struct LiteBookMeetingBlock: View {
       Divider().overlay(LiteTokens.Color.line)
       if isWide {
         HStack(alignment: .top, spacing: LiteTokens.Space.s8) {
-          calendar.fixedSize()
+          #if os(iOS)
+            // The calendar takes any width it gets, down to nothing.
+            calendar.frame(width: 320).fixedSize(horizontal: false, vertical: true)
+          #else
+            calendar.fixedSize()
+          #endif
           freeTimes
         }
       } else {
