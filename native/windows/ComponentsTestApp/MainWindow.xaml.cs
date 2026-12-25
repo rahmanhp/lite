@@ -54,6 +54,12 @@ public sealed partial class MainWindow : Window
             problems.AddRange(chat.Check());
             await Save(chat, $"windows-chat-{theme}");
 
+            var agents = new AgentGallery { RequestedTheme = requested };
+            Root.Content = agents;
+            await Task.Delay(1500);
+            await Save(agents, $"windows-agents-{theme}");
+            problems.AddRange(await agents.Check());
+
             var windows = new ChatWindows { RequestedTheme = requested };
             Root.Content = windows;
             await Task.Delay(1000);

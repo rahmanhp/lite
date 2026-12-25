@@ -1,8 +1,8 @@
 # LiteDS.Components
 
 Lite Design System components for WinUI 3 (Windows App SDK 1.8): the system controls in Lite colors, in Light and
-Dark, plus 16 controls for AI chat, which Windows doesn't have. Keyboard, Narrator and high contrast work as Windows
-does them.
+Dark, plus 34 controls for AI chat, agents, code and voice, which Windows doesn't have. Keyboard, Narrator and high
+contrast work as Windows does them.
 
 ```bash
 dotnet add package LiteDS.Components
@@ -59,5 +59,23 @@ LiteToolCall, LiteApproval, LiteClarifyingQuestion, LiteSources, LiteAttachment,
 
 They show no data and call no model by themselves. For another language, set `LiteChatLabels.Current` before the first
 window.
+
+## AI agents and media
+
+LitePlan, LiteTaskList, LiteCheckpoint, LiteQueue, LiteAgentCard, LiteSubagentTree, LiteRunTimeline, LiteWorkflowCanvas,
+LiteArtifactPanel, LiteDiffViewer, LiteTerminal, LiteStackTrace, LiteTestResults, LiteWebPreview, LiteVoiceInput,
+LiteVoiceOrb, LiteTranscript and LiteImageGeneration. Lists are set in code:
+
+```csharp
+Tasks.Tasks =
+[
+    new("Read the brief", LiteWorkStatus.Done),
+    new("Compare the prices", LiteWorkStatus.Running, "Page 3 of 8"),
+    new("Write the summary"),
+];
+```
+
+Give a new list when something changes. For another language, set `LiteAgentLabels.Current` before the first window.
+LiteWebPreview needs the WebView2 Runtime, which is part of Windows 11.
 
 Docs: https://litedesignsystem.vercel.app. Free for personal and commercial work, no reselling: see LICENSE.

@@ -1,0 +1,57 @@
+<UserControl
+    x:Class="ComponentsTestApp.AgentGallery"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components"
+    Width="1680">
+  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}" ColumnSpacing="24">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <StackPanel Spacing="16">
+      <lite:LitePlan x:Name="Plan" Title="Move the shop to a new server" CanEdit="True" Note="About an hour" Summary="Three steps, the shop stays open." />
+      <lite:LiteTaskList x:Name="Tasks" />
+      <lite:LiteCheckpoint Title="Before the redesign" CanRestore="True" Details="9:41" />
+      <lite:LiteCheckpoint Title="After the redesign" IsRestored="True" />
+      <lite:LiteQueue x:Name="Queue" CanEdit="True" CanSendNow="True" />
+      <lite:LiteAgentCard x:Name="Researcher" Activity="Reading 4 pages about Kyoto" AgentName="Researcher" Role="Finds and compares sources" Status="Running">
+        <lite:LiteAgentCard.Actions>
+          <Button Content="Stop" />
+        </lite:LiteAgentCard.Actions>
+      </lite:LiteAgentCard>
+      <lite:LiteAgentCard AgentName="Writer" Role="Writes the final text" />
+      <lite:LiteSubagentTree x:Name="Tree" CanSelect="True" SelectedId="research" />
+      <lite:LiteRunTimeline x:Name="Timeline" Now="11.6" />
+    </StackPanel>
+
+    <StackPanel Grid.Column="1" Spacing="16">
+      <lite:LiteDiffViewer x:Name="Diff" CanSwitchView="True" ContextLines="1" FileName="Shop/Cart.cs" Status="Waiting" />
+      <lite:LiteDiffViewer x:Name="Split" ContextLines="1" FileName="Shop/Cart.cs" Status="Accepted" View="SideBySide" />
+      <lite:LiteTerminal x:Name="Terminal" Title="C:\shop" />
+      <lite:LiteStackTrace x:Name="Trace" CanOpen="True" />
+      <lite:LiteTestResults x:Name="Results" CanRerun="True" />
+      <lite:LiteImageGeneration x:Name="Images" CanChoose="True" CanDownload="True" CanRetry="True" ChosenId="1" Prompt="A quiet street in Kyoto at sunrise" Ratio="1.8" />
+    </StackPanel>
+
+    <StackPanel Grid.Column="2" Spacing="16">
+      <lite:LiteArtifactPanel x:Name="Artifact" Title="Landing page" Height="230" CanClose="True" CanDownload="True" CanFullScreen="True" Code="&lt;h1&gt;Kyoto&lt;/h1&gt;" Details="Web page" Version="1" Versions="3">
+        <TextBlock Margin="16" Text="Three days in Kyoto" />
+      </lite:LiteArtifactPanel>
+      <lite:LiteArtifactPanel Title="Budget" Height="150" CanClose="True" Code="Hotel, train, food" IsWriting="True" />
+      <lite:LiteWebPreview x:Name="Web" Title="Shop" Height="230" Address="localhost:3000" CanOpen="True" Status="Error" />
+      <lite:LiteVoiceInput />
+      <lite:LiteVoiceInput x:Name="Voice" Level="0.7" />
+      <lite:LiteVoiceInput Status="Processing" />
+      <lite:LiteVoiceInput Status="Error" />
+      <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="24">
+        <lite:LiteVoiceOrb x:Name="Orb" Level="0.6" ShowsLabel="True" Status="Speaking" />
+        <lite:LiteVoiceOrb Size="Small" />
+      </StackPanel>
+      <lite:LiteTranscript x:Name="Transcript" CanSeek="True" Time="8" />
+      <lite:LiteWorkflowCanvas x:Name="Workflow" Height="480" CanMoveSteps="True" CanSelect="True" SelectedId="d" />
+    </StackPanel>
+  </Grid>
+</UserControl>
