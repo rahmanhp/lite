@@ -69,7 +69,7 @@
       </StackPanel>
       <TextBlock x:Name="Nothing" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource LiteFgMutedBrush}" Text="{x:Bind Words.NothingOpen}" />
       <ScrollViewer x:Name="Scroll" Grid.Row="1">
-        <ItemsControl x:Name="Messages" MaxWidth="720" Padding="16,8" IsTabStop="False">
+        <ItemsControl x:Name="Messages" MaxWidth="720" Margin="16,8" IsTabStop="False">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="lite:LiteDirectMessage">
               <Grid Margin="0,0,0,12">

@@ -40,17 +40,32 @@ extension PrimitiveButtonStyle where Self == LiteButtonStyle {
 
 private struct SystemButton: View {
   @Environment(\.controlSize) private var controlSize
+  @Environment(\.isEnabled) private var isEnabled
   let configuration: PrimitiveButtonStyleConfiguration
   let variant: LiteButtonVariant
   let fullWidth: Bool
 
   private var destructive: Bool { configuration.role == .destructive }
 
+  private var labelColor: Color {
+    guard isEnabled else { return LiteTokens.Color.fgSubtle }
+    switch variant {
+    case .filled: return LiteTokens.Color.primaryFg
+    case .tinted, .plain: return destructive ? LiteTokens.Color.danger : LiteTokens.Color.link
+    case .bordered: return destructive ? LiteTokens.Color.danger : LiteTokens.Color.fg
+    }
+  }
+
   private var button: some View {
     Button(role: configuration.role) {
       configuration.trigger()
     } label: {
-      configuration.label.frame(maxWidth: fullWidth ? .infinity : nil)
+      configuration.label
+        .frame(maxWidth: fullWidth ? .infinity : nil)
+        #if os(iOS)
+        // On iOS a `foregroundStyle` on a parent also colors the labels of the buttons in it, so each label sets its own.
+        .foregroundStyle(labelColor)
+        #endif
     }
     .liteControlShape()
     #if os(iOS)

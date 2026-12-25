@@ -120,7 +120,8 @@ public struct LiteResearchReportBlock: View {
           LiteTaskList(Self.tasks(content.steps, at: step), title: content.title)
           Button(content.stop, action: onReset).buttonStyle(.lite(.tinted))
         case .report:
-          LiteArtifactPanel(content.title, details: content.type, onDownload: onDownload) { report }.frame(height: 480)
+          LiteArtifactPanel(content.title, details: content.type, onDownload: onDownload) { report }
+            .fixedSize(horizontal: false, vertical: true)
           HStack {
             LiteSources(content.sources, onOpen: onOpenSource)
             Spacer()

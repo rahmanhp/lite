@@ -133,6 +133,7 @@ public struct LiteImageStudioBlock: View {
         TextField(content.prompt, text: $prompt, prompt: Text(""), axis: .vertical)
           .lineLimit(3...6)
           .labelsHidden()
+          .padding(.vertical, LiteTokens.Space.s2)
           .liteTextField()
       }
       choice(content.shape, content.shapes.map(\.name), $shape)

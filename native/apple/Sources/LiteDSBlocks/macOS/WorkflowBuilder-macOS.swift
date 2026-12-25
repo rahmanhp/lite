@@ -153,6 +153,7 @@ public struct LiteWorkflowBuilderBlock: View {
         }
         field(content.does) {
           TextField(content.does, text: change(step.id, \.does), prompt: Text(""), axis: .vertical).lineLimit(3...6)
+            .padding(.vertical, LiteTokens.Space.s1)
         }
         if step.kind == .start {
           Text(content.first).font(.callout).foregroundStyle(LiteTokens.Color.fgMuted)
