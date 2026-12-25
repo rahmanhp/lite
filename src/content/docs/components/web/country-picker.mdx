@@ -1,0 +1,57 @@
+<Preview label="A country, with likely ones first.">
+  <div className="flex w-full max-w-72 flex-col gap-1.5">
+    <Label htmlFor="country-home">Country</Label>
+    <CountryPicker id="country-home" suggested={["ID", "SG", "MY"]} />
+  </div>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Names in Indonesian, and a short list.">
+  <CountryPicker aria-label="Negara" locale="id" defaultValue="JP" className="max-w-60" labels={{ placeholder: "Pilih negara", search: "Cari negara", empty: "Negara tidak ditemukan" }} />
+  <CountryPicker aria-label="Ship to" countries={["ID", "SG", "MY", "TH"]} defaultValue="SG" className="max-w-60" />
+</Preview>
+
+- `locale` sets the language of the names. The browser knows them, so nothing is downloaded.
+- `countries` limits the list, such as to where you ship.
+- `dial` shows the calling codes too.
+
+## States
+
+<Preview label="With an error, and disabled.">
+  <CountryPicker aria-label="With an error" aria-invalid="true" className="max-w-60" />
+  <CountryPicker aria-label="Disabled" defaultValue="ID" disabled className="max-w-60" />
+</Preview>
+
+## Content
+
+- Call it “Country or region”, because the list has both.
+- Fill in the country from the address or the language when you can, and let people change it.
+
+## Accessibility
+
+- The button reads the label and the chosen country.
+- The search finds names without accents: “turkiye” finds “Türkiye”.
+- Flags are decoration. Windows shows two letters instead of a flag.
+
+## Code
+
+```tsx
+import { CountryPicker } from "@/components/ui/country-picker";
+
+<CountryPicker aria-label="Country" value={country} onValueChange={setCountry} suggested={["ID", "SG"]} />
+```
+
+| Prop          | Type                     | Default |
+| ------------- | ------------------------ | ------- |
+| value         | `string`                 | —       |
+| defaultValue  | `string`                 | `""`    |
+| onValueChange | `(code: string) => void` | —       |
+| countries     | `string[]`               | all     |
+| suggested     | `string[]`               | —       |
+| dial          | `boolean`                | `false` |
+| locale        | `string`                 | `"en"`  |
+| size          | `"sm"` / `"md"` / `"lg"` | `"md"`  |
+| labels        | `Partial<Labels>`        | English |

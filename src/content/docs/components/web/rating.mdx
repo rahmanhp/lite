@@ -1,0 +1,74 @@
+<Preview label="Rate a meal.">
+  <div className="flex flex-col items-center gap-2">
+    <span id="rating-meal" className="text-small font-medium text-fg">
+      {"How was your meal?"}
+    </span>
+    <Rating aria-labelledby="rating-meal" size="lg" defaultValue={4} />
+  </div>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="An average with a part of a star, and hearts.">
+  <div className="flex items-center gap-2 text-small text-fg">
+    <Rating readOnly value={4.3} size="sm" />
+    {"4.3 (128)"}
+  </div>
+  <Rating icon="heart" aria-label="Love it" defaultValue={3} />
+</Preview>
+
+- To give: people press a star, and press it again to take it back.
+- `readOnly`: shows an average, also a part of a star.
+
+## Sizes
+
+<Preview label="Small, medium and large.">
+  <Rating size="sm" aria-label="Small" defaultValue={3} />
+  <Rating aria-label="Medium" defaultValue={3} />
+  <Rating size="lg" aria-label="Large" defaultValue={3} />
+</Preview>
+
+## Content
+
+<DoDont>
+  <Do caption="Write the number next to an average.">
+    <span className="flex items-center gap-2 text-small text-fg">
+      <Rating readOnly value={4.6} size="sm" />
+      {"4.6 of 5"}
+    </span>
+  </Do>
+  <Dont caption="Fill in a score for people. They leave it as it is.">
+    <Rating aria-label="Already filled in" defaultValue={5} />
+  </Dont>
+</DoDont>
+
+- Ask about one thing at a time: the food, or the service.
+- Say how many people rated next to an average.
+
+## Accessibility
+
+- To give a rating it is a group of radio buttons, named “3 of 5”. The arrow keys move.
+- `readOnly` is one picture with a name, such as “4.3 out of 5”.
+
+## Code
+
+```tsx
+import { Rating } from "@/components/ui/rating";
+
+<Rating aria-label="How was your meal?" value={score} onValueChange={setScore} />
+<Rating readOnly value={4.3} size="sm" />
+```
+
+| Prop          | Type                      | Default  |
+| ------------- | ------------------------- | -------- |
+| value         | `number`                  | —        |
+| defaultValue  | `number`                  | `0`      |
+| onValueChange | `(value: number) => void` | —        |
+| max           | `number`                  | `5`      |
+| icon          | `"star"` / `"heart"`      | `"star"` |
+| readOnly      | `boolean`                 | `false`  |
+| size          | `"sm"` / `"md"` / `"lg"`  | `"md"`   |
+| name          | `string`                  | —        |
+| labels        | `Partial<Labels>`         | English  |

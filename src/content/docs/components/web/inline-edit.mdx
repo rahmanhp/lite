@@ -1,0 +1,58 @@
+<Preview label="The name of a project. Press it to edit.">
+  <InlineEditDemo className="w-full max-w-80 text-h4" />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="A change that can't be saved. Edit the name to see it.">
+  <InlineEditDemo failing className="w-full max-w-80 text-body" />
+</Preview>
+
+- While `onSave` waits, the field shows a spinner.
+- When it fails, the field stays open with the new text and an error.
+- With `required`, an empty text brings the old one back.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for one short text that people read more than they change.">
+    <InlineEdit label="Folder name" defaultValue="Holiday photos" className="w-full" />
+  </Do>
+  <Dont caption="Use it for a whole form. Show the fields.">
+    <div className="flex w-full flex-col gap-1">
+      <InlineEdit label="First name" defaultValue="Ayu" />
+      <InlineEdit label="Last name" defaultValue="Pratama" />
+      <InlineEdit label="City" defaultValue="Bandung" />
+    </div>
+  </Dont>
+</DoDont>
+
+- Give the empty state a hint, such as “Add a name”.
+- Keep the text on one line. For longer text, open a Dialog.
+
+## Accessibility
+
+- The text is a button named “Edit” with the name of the field.
+- Enter saves, Escape cancels, and the focus goes back to the text.
+- The pencil shows on hover, on focus, and always on a touch screen.
+
+## Code
+
+```tsx
+import { InlineEdit } from "@/components/ui/inline-edit";
+
+<InlineEdit label="Project name" value={name} onSave={(next) => rename(next)} className="text-h4" />
+```
+
+| Prop         | Type                                          | Default  |
+| ------------ | --------------------------------------------- | -------- |
+| label        | `string`                                      | required |
+| value        | `string`                                      | —        |
+| defaultValue | `string`                                      | `""`     |
+| onSave       | `(value: string) => void \| Promise<unknown>` | —        |
+| placeholder  | `string`                                      | —        |
+| required     | `boolean`                                     | `false`  |
+| disabled     | `boolean`                                     | `false`  |
+| labels       | `Partial<Labels>`                             | English  |

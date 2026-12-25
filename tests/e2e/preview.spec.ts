@@ -22,6 +22,9 @@ test("the component preview lists the components and is not indexed", async ({ p
     ...["Plan", "Task List", "Checkpoint", "Queue", "Agent Card", "Subagent Tree", "Run Timeline", "Artifact Panel"],
     ...["Diff Viewer", "Terminal", "Stack Trace", "Test Results", "Web Preview", "Voice Input", "Voice Orb"],
     ...["Transcript", "Image Generation", "Workflow Canvas"],
+    ...["Number Input", "Password Input", "Search Input", "Tag Input", "Phone Input", "Currency Input", "Mention Input"],
+    ...["Rich Text Editor", "Time Picker", "Color Picker", "Emoji Picker", "People Picker", "Country Picker", "Rating"],
+    ...["Inline Edit", "Copy Field", "Signature Pad", "Keypad", "Checkbox Tree", "Transfer List", "Filter Chips", "Poll", "Split Button"],
   ];
   for (const name of components) {
     await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();

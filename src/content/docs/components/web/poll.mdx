@@ -1,0 +1,87 @@
+<Preview label="A question for the team.">
+  <Poll
+    className="max-w-100 text-left"
+    question="Where should we have lunch?"
+    note="2 days left"
+    options={[
+      { id: "noodles", label: "Noodle bar", votes: 12 },
+      { id: "pizza", label: "Pizza place", votes: 8 },
+      { id: "garden", label: "Picnic in the garden", votes: 4 },
+    ]}
+  />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A poll with more than one answer.">
+  <Poll
+    className="max-w-100 text-left"
+    multiple
+    question="Which days work for you?"
+    options={[
+      { id: "mon", label: "Monday", votes: 5 },
+      { id: "wed", label: "Wednesday", votes: 9 },
+      { id: "fri", label: "Friday", votes: 7 },
+    ]}
+  />
+</Preview>
+
+One answer by default, or several with `multiple`.
+
+## States
+
+<Preview label="A poll that is over.">
+  <Poll
+    className="max-w-100 text-left"
+    closed
+    defaultValue={["noodles"]}
+    question="Where should we have lunch?"
+    options={[
+      { id: "noodles", label: "Noodle bar", votes: 12 },
+      { id: "pizza", label: "Pizza place", votes: 8 },
+      { id: "garden", label: "Picnic in the garden", votes: 4 },
+    ]}
+  />
+</Preview>
+
+- Before the vote: the answers to choose from, without results, so they don't lead people.
+- After the vote: the share of each answer, with a check on your own.
+- `closed`: only the results.
+
+## Content
+
+- Ask one short question with two to five answers.
+- Keep the answers about the same length.
+
+## Accessibility
+
+- The answers are real radio buttons or checkboxes, and nothing is sent before Vote.
+- The results are a list with numbers, not only bars.
+- After Vote, the focus stays on the poll.
+
+## Code
+
+```tsx
+import { Poll } from "@/components/ui/poll";
+
+<Poll
+  question="Where should we have lunch?"
+  options={[{ id: "pizza", label: "Pizza place", votes: 8 }]}
+  onVote={(ids) => vote(ids)}
+/>
+```
+
+Give `votes` without the vote of the person who looks at it: the poll adds that one.
+
+| Prop     | Type                                             | Default  |
+| -------- | ------------------------------------------------ | -------- |
+| question | `string`                                         | required |
+| options  | `{ id: string; label: string; votes: number }[]` | required |
+| value    | `string[]`                                       | —        |
+| onVote   | `(ids: string[]) => void`                        | —        |
+| multiple | `boolean`                                        | `false`  |
+| closed   | `boolean`                                        | `false`  |
+| note     | `string`                                         | —        |
+| labels   | `Partial<Labels>`                                | English  |

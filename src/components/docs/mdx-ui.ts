@@ -1,7 +1,8 @@
 /**
  * Every Lite web component, for the live examples on the Components / Web pages. Kept as explicit named imports (not
  * a namespace spread), so client components stay client references. Parts that need functions as props (Data Table,
- * File Upload, Calendar) get a small demo in `live.tsx` instead.
+ * File Upload, Calendar) get a small demo in `live.tsx` instead, and the Rich Text Editor is
+ * loaded on demand in `live-inputs.tsx`, because of its library.
  */
 import {
   ArchiveStrokeIcon,
@@ -121,6 +122,27 @@ import { WebPreview } from "@/components/ui/web-preview";
 import { VoiceInput } from "@/components/ui/voice-input";
 import { Transcript } from "@/components/ui/transcript";
 import { ImageGeneration } from "@/components/ui/image-generation";
+import { SplitButton } from "@/components/ui/split-button";
+import { NumberInput } from "@/components/ui/number-input";
+import { PasswordInput } from "@/components/ui/password-input";
+import { SearchInput } from "@/components/ui/search-input";
+import { TagInput } from "@/components/ui/tag-input";
+import { PhoneInput } from "@/components/ui/phone-input";
+import { CurrencyInput } from "@/components/ui/currency-input";
+import { MentionInput } from "@/components/ui/mention-input";
+import { TimePicker } from "@/components/ui/time-picker";
+import { ColorPanel, ColorPicker } from "@/components/ui/color-picker";
+import { PeoplePicker } from "@/components/ui/people-picker";
+import { CountryPicker } from "@/components/ui/country-picker";
+import { Rating } from "@/components/ui/rating";
+import { InlineEdit } from "@/components/ui/inline-edit";
+import { CopyField } from "@/components/ui/copy-field";
+import { SignaturePad } from "@/components/ui/signature-pad";
+import { CheckboxTree } from "@/components/ui/checkbox-tree";
+import { TransferList } from "@/components/ui/transfer-list";
+import { FilterChip, FilterChipMenu, FilterChips } from "@/components/ui/filter-chips";
+import { Poll } from "@/components/ui/poll";
+import { Keypad } from "@/components/ui/keypad";
 
 /** Queue, Voice Orb and Workflow Canvas are left out: their libraries load only with their demos (live-agents.tsx). */
 export const UI_COMPONENTS = {
@@ -343,6 +365,30 @@ export const UI_COMPONENTS = {
   VoiceInput,
   Transcript,
   ImageGeneration,
+  SplitButton,
+  NumberInput,
+  PasswordInput,
+  SearchInput,
+  TagInput,
+  PhoneInput,
+  CurrencyInput,
+  MentionInput,
+  TimePicker,
+  ColorPanel,
+  ColorPicker,
+  PeoplePicker,
+  CountryPicker,
+  Rating,
+  InlineEdit,
+  CopyField,
+  SignaturePad,
+  CheckboxTree,
+  TransferList,
+  FilterChip,
+  FilterChipMenu,
+  FilterChips,
+  Poll,
+  Keypad,
 };
 
 /** Lite Icons used inside the live examples, named as in the MDX (`<PlusIcon />`). */

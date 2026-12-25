@@ -1,0 +1,53 @@
+<Preview label="A phone number in Indonesia.">
+  <div className="flex w-full max-w-80 flex-col gap-1.5">
+    <Label htmlFor="phone-number">Phone number</Label>
+    <PhoneInput id="phone-number" defaultCountry="ID" suggested={["ID", "SG", "MY"]} />
+  </div>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="With a number, with an error, and disabled.">
+  <PhoneInput aria-label="With a number" defaultValue="+628123456789" className="max-w-72" />
+  <PhoneInput aria-label="With an error" defaultValue="+65812" aria-invalid="true" className="max-w-72" />
+  <PhoneInput aria-label="Disabled" defaultCountry="JP" disabled className="max-w-72" />
+</Preview>
+
+- A pasted number with a plus picks its own country.
+- The 0 people dial at home is left out, because it is not part of the full number.
+
+## Content
+
+- Start with the country most people are in, with `defaultCountry`.
+- Put a few likely countries first with `suggested`.
+- Say why you ask for the number, such as “For delivery updates”.
+
+## Accessibility
+
+- The country button is named with the country and its code.
+- In the list, people search by name or by code. The arrow keys move and Enter chooses.
+- After a country is chosen, the focus goes to the number.
+
+## Code
+
+```tsx
+import { PhoneInput } from "@/components/ui/phone-input";
+
+<PhoneInput id="phone" defaultCountry="ID" value={phone} onValueChange={setPhone} />
+```
+
+The value looks like `+628123456789`. Lite groups the digits but does not know if a number exists: check it on the server.
+
+| Prop           | Type                      | Default |
+| -------------- | ------------------------- | ------- |
+| value          | `string`                  | —       |
+| defaultValue   | `string`                  | `""`    |
+| onValueChange  | `(value: string) => void` | —       |
+| defaultCountry | `string`                  | `"US"`  |
+| countries      | `string[]`                | all     |
+| suggested      | `string[]`                | —       |
+| locale         | `string`                  | `"en"`  |
+| size           | `"sm"` / `"md"` / `"lg"`  | `"md"`  |
+| labels         | `Partial<Labels>`         | English |

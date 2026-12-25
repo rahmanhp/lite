@@ -62,6 +62,9 @@
     backwards;
   --animate-spring-in: pop-in var(--duration-spring-snappy)
     var(--ease-spring-snappy);
+  /* Inputs: a value that is refused, a bar that grows to its share. */
+  --animate-shake: shake var(--duration-slower) var(--ease-in-out);
+  --animate-grow-x: grow-x var(--duration-slowest) var(--ease-out);
   --animate-collapse-in: collapse-in var(--duration-slow) var(--ease-out);
   --animate-collapse-out: collapse-out var(--duration-slow) var(--ease-out);
   /* AI agents and media: a live dot, text that is being worked on, growing bars, a cursor, a page that loads, the dots
@@ -234,6 +237,23 @@
     }
     to {
       mask-position: -50% 0;
+    }
+  }
+
+  @keyframes shake {
+    20%,
+    60% {
+      transform: translateX(-0.25rem);
+    }
+    40%,
+    80% {
+      transform: translateX(0.25rem);
+    }
+  }
+
+  @keyframes grow-x {
+    from {
+      width: 0;
     }
   }
 

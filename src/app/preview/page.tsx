@@ -12,6 +12,7 @@ import { DocsNavPreview } from "./docs-nav";
 import { FeedbackPreview } from "./feedback";
 import { FormsPreview } from "./forms";
 import { InputsPreview } from "./inputs";
+import { NewInputsPreview } from "./new-inputs";
 import { NavigationPreview } from "./navigation";
 import { OverlaysPreview } from "./overlays";
 
@@ -114,6 +115,29 @@ const SECTIONS = [
   ["transcript", copy.sections.transcript.title],
   ["image-generation", copy.sections.imageGeneration.title],
   ["workflow-canvas", copy.sections.workflowCanvas.title],
+  ["number-input", copy.sections.numberInput.title],
+  ["password-input", copy.sections.passwordInput.title],
+  ["search-input", copy.sections.searchInput.title],
+  ["tag-input", copy.sections.tagInput.title],
+  ["phone-input", copy.sections.phoneInput.title],
+  ["currency-input", copy.sections.currencyInput.title],
+  ["mention-input", copy.sections.mentionInput.title],
+  ["rich-text-editor", copy.sections.richTextEditor.title],
+  ["time-picker", copy.sections.timePicker.title],
+  ["color-picker", copy.sections.colorPicker.title],
+  ["emoji-picker", copy.sections.emojiPicker.title],
+  ["people-picker", copy.sections.peoplePicker.title],
+  ["country-picker", copy.sections.countryPicker.title],
+  ["rating", copy.sections.rating.title],
+  ["inline-edit", copy.sections.inlineEdit.title],
+  ["copy-field", copy.sections.copyField.title],
+  ["signature-pad", copy.sections.signaturePad.title],
+  ["keypad", copy.sections.keypad.title],
+  ["checkbox-tree", copy.sections.checkboxTree.title],
+  ["transfer-list", copy.sections.transferList.title],
+  ["filter-chips", copy.sections.filterChips.title],
+  ["poll", copy.sections.poll.title],
+  ["split-button", copy.sections.splitButton.title],
 ] as const;
 
 export default function PreviewPage() {
@@ -152,6 +176,7 @@ export default function PreviewPage() {
         <DataPreview />
         <ChatPreview />
         <AgentsPreview />
+        <NewInputsPreview />
       </main>
     </div>
   );

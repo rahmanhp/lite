@@ -1,4 +1,13 @@
 import {
+  ClockStrokeIcon,
+  EyeStrokeIcon,
+  GlobeStrokeIcon,
+  LinkStrokeIcon,
+  ListStrokeIcon,
+  MinusStrokeIcon,
+  StarSolidIcon,
+  TextBoldStrokeIcon,
+  TextItalicStrokeIcon,
   ArrowClockwiseStrokeIcon,
   ArrowDownStrokeIcon,
   ArrowRightStrokeIcon,
@@ -61,6 +70,10 @@ const reply = (
   </span>
 );
 const bubble = <span className="self-end rounded-md bg-muted px-2 py-1 text-caption-xs text-fg">{c.chat.question}</span>;
+
+/** The color area and the hue bar of the Color picker tile: the colors themselves, not theme colors. */
+const AREA = "linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, #1955ff)";
+const HUES = "linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)";
 
 /** Figma `Components / Web` tiles: each Lite web component drawn at tile size. */
 export const WEB_PREVIEWS: Record<string, ReactNode> = {
@@ -665,4 +678,223 @@ export const WEB_PREVIEWS: Record<string, ReactNode> = {
     </span>
   ),
   "web/context-meter": <ContextMeter used={64_000} total={200_000} />,
+  "web/split-button": (
+    <span className="flex h-8 items-center rounded-md bg-primary text-small font-medium text-primary-fg">
+      <span className="px-3">{c.inputs.split}</span>
+      <span className="flex h-full w-7 items-center justify-center border-l border-primary-fg/30">
+        <ChevronDownStrokeIcon aria-hidden="true" className="size-3" />
+      </span>
+    </span>
+  ),
+  "web/number-input": (
+    <span className="flex h-7 w-28 items-center rounded-sm border border-line bg-bg text-caption text-fg">
+      <MinusStrokeIcon aria-hidden="true" className="mx-2 size-3 text-fg-muted" />
+      <span className="flex-1 text-center">{c.inputs.number}</span>
+      <PlusStrokeIcon aria-hidden="true" className="mx-2 size-3 text-fg-muted" />
+    </span>
+  ),
+  "web/password-input": (
+    <span className="flex w-full max-w-36 flex-col gap-1.5">
+      <FieldBox className="justify-between text-fg">
+        ••••••••
+        <EyeStrokeIcon aria-hidden="true" className="size-3 text-fg-muted" />
+      </FieldBox>
+      <span className="flex gap-1">
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} className="h-1 flex-1 rounded-full bg-success" />
+        ))}
+      </span>
+      <Tiny className="text-fg-muted">{c.inputs.strength}</Tiny>
+    </span>
+  ),
+  "web/search-input": (
+    <FieldBox className="max-w-36 text-fg">
+      <MagnifyingStrokeIcon aria-hidden="true" className="size-3 text-fg-muted" />
+      <span className="flex-1">{c.inputs.search}</span>
+      <CancelStrokeIcon aria-hidden="true" className="size-2.5 text-fg-muted" />
+    </FieldBox>
+  ),
+  "web/tag-input": (
+    <FieldBox className="h-7 max-w-40 px-1">
+      {c.inputs.tags.map((tag) => (
+        <span key={tag} className="flex h-5 items-center gap-1 rounded-sm bg-muted px-1.5 text-fg">
+          {tag}
+          <CancelStrokeIcon aria-hidden="true" className="size-2 text-fg-muted" />
+        </span>
+      ))}
+      <span className="h-3 w-px bg-primary" />
+    </FieldBox>
+  ),
+  "web/phone-input": (
+    <FieldBox className="h-7 max-w-40 px-0 text-fg">
+      <span className="flex h-full items-center gap-1 border-r border-line px-2">
+        {c.inputs.phone.country}
+        <ChevronDownStrokeIcon aria-hidden="true" className="size-2 text-fg-muted" />
+      </span>
+      <span className="px-1">{c.inputs.phone.number}</span>
+    </FieldBox>
+  ),
+  "web/currency-input": (
+    <FieldBox className="h-7 max-w-28 text-caption text-fg">
+      <span className="text-fg-muted">{c.inputs.price.symbol}</span>
+      {c.inputs.price.amount}
+    </FieldBox>
+  ),
+  "web/mention-input": (
+    <span className="flex h-14 w-full max-w-40 items-start gap-1 rounded-sm border border-line bg-bg p-2 text-caption-xs text-fg">
+      <span className="rounded-sm bg-primary-subtle px-0.5 text-link">{c.inputs.mention.name}</span>
+      {c.inputs.mention.text}
+    </span>
+  ),
+  "web/rich-text-editor": (
+    <span className="flex w-full max-w-40 flex-col rounded-md border border-line bg-bg">
+      <span className="flex items-center gap-2 border-b border-line px-2 py-1.5 text-fg-muted">
+        {[TextBoldStrokeIcon, TextItalicStrokeIcon, ListStrokeIcon, LinkStrokeIcon].map((ToolIcon, i) => (
+          <ToolIcon key={i} aria-hidden="true" className={cn("size-3", i === 0 && "text-link")} />
+        ))}
+      </span>
+      <span className="flex flex-col gap-1.5 p-2">
+        <Tiny className="font-semibold">{c.inputs.editor}</Tiny>
+        <span className="h-1.5 w-full rounded-full bg-muted" />
+        <span className="h-1.5 w-2/3 rounded-full bg-muted" />
+      </span>
+    </span>
+  ),
+  "web/time-picker": (
+    <FieldBox className="h-7 w-28 text-caption text-fg">
+      <span className="flex-1">{c.inputs.time.value}</span>
+      <span className="text-fg-muted">{c.inputs.time.half}</span>
+      <ClockStrokeIcon aria-hidden="true" className="size-3 text-fg-muted" />
+    </FieldBox>
+  ),
+  "web/color-picker": (
+    <span className="flex w-28 flex-col gap-2 rounded-md border border-line bg-bg p-2 shadow-md">
+      <span className="relative h-10 rounded-sm" style={{ background: AREA }}>
+        <span className="absolute top-1.5 right-2 size-2.5 rounded-full border-2 border-(--liteds-white)" />
+      </span>
+      <span className="h-1.5 rounded-full" style={{ background: HUES }} />
+      <Tiny>{c.inputs.color}</Tiny>
+    </span>
+  ),
+  "web/emoji-picker": (
+    <span className="grid grid-cols-5 gap-1 rounded-md border border-line bg-bg p-2 text-small shadow-md">
+      {c.inputs.emoji.map((emoji, i) => (
+        <span key={emoji} className={cn("flex size-6 items-center justify-center rounded-sm", i === 1 && "bg-muted")}>
+          {emoji}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/people-picker": (
+    <FieldBox className="h-7 max-w-40 px-1">
+      {c.inputs.people.map((person) => (
+        <span key={person.name} className="flex h-5 items-center gap-1 rounded-full bg-muted pr-2 text-fg">
+          <span className="flex size-5 items-center justify-center rounded-full bg-primary-subtle text-caption-xs font-medium text-link">{person.initials}</span>
+          {person.name}
+        </span>
+      ))}
+    </FieldBox>
+  ),
+  "web/country-picker": (
+    <Panel className="flex w-32 flex-col p-1">
+      {c.inputs.countries.map((name, i) => (
+        <Row
+          key={name}
+          icon={GlobeStrokeIcon}
+          label={name}
+          trail={i === 0 && <CheckStrokeIcon aria-hidden="true" className="size-2.5 text-link" />}
+          className={cn("rounded-sm", i === 0 && "bg-muted")}
+        />
+      ))}
+    </Panel>
+  ),
+  "web/rating": (
+    <span className="flex gap-1">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <StarSolidIcon key={i} aria-hidden="true" className={cn("size-5", i < 4 ? "text-(--liteds-amber-400)" : "text-muted")} />
+      ))}
+    </span>
+  ),
+  "web/inline-edit": (
+    <span className="flex items-center gap-2 rounded-sm bg-muted px-2 py-1 text-small font-medium text-fg">
+      {c.inputs.edit}
+      <PencilStrokeIcon aria-hidden="true" className="size-3 text-fg-muted" />
+    </span>
+  ),
+  "web/copy-field": (
+    <FieldBox className="h-7 max-w-40 text-fg">
+      <span className="flex-1 truncate">{c.inputs.link}</span>
+      <CopyStrokeIcon aria-hidden="true" className="size-3 text-fg-muted" />
+    </FieldBox>
+  ),
+  "web/signature-pad": (
+    <span className="flex w-full max-w-40 flex-col gap-1 rounded-md border border-line bg-bg px-3 pt-2 pb-1.5 text-fg">
+      <svg viewBox="0 0 120 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="h-8">
+        <path d="M6 24C14 4 24 2 22 14S12 30 20 24s14-16 18-12-6 14 2 10 10-12 14-8-2 12 6 8 12-10 18-8 4 8 12 4 12-6 20-4" />
+      </svg>
+      <span className="h-px bg-line-strong" />
+      <Tiny className="text-fg-muted">{c.inputs.sign}</Tiny>
+    </span>
+  ),
+  "web/keypad": (
+    <span className="grid grid-cols-3 gap-1.5">
+      {c.inputs.keys.map((key) => (
+        <span key={key} className="flex h-6 w-9 items-center justify-center rounded-sm bg-muted text-caption font-medium text-fg">
+          {key}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/checkbox-tree": (
+    <span className="flex flex-col gap-1.5">
+      {c.inputs.tree.map((label, i) => (
+        <span key={label} className={cn("flex items-center gap-1.5 text-caption text-fg", i > 0 && "pl-5")}>
+          <span className={cn("flex size-3.5 items-center justify-center rounded-sm", i < 2 ? "bg-primary text-primary-fg" : "border border-line-strong")}>
+            {i === 0 && <MinusStrokeIcon aria-hidden="true" className="size-2.5" />}
+            {i === 1 && <CheckStrokeIcon aria-hidden="true" className="size-2.5" />}
+          </span>
+          {label}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/transfer-list": (
+    <span className="grid w-full max-w-44 grid-cols-[1fr_auto_1fr] items-center gap-1.5 text-fg-muted">
+      <span className="flex flex-col rounded-md border border-line bg-bg p-1">
+        {c.inputs.transfer[0].map((label, i) => (
+          <Row key={label} label={label} className={cn("rounded-sm", i === 0 && "bg-primary-subtle")} />
+        ))}
+      </span>
+      <ArrowRightStrokeIcon aria-hidden="true" className="size-3" />
+      <span className="flex flex-col rounded-md border border-line bg-bg p-1">
+        {c.inputs.transfer[1].map((label) => (
+          <Row key={label} label={label} />
+        ))}
+      </span>
+    </span>
+  ),
+  "web/filter-chips": (
+    <span className="flex gap-1.5">
+      {c.inputs.filters.map((label, i) => (
+        <span
+          key={label}
+          className={cn("flex h-6 items-center gap-1 rounded-full border px-2.5 text-caption", i === 0 ? "border-primary bg-primary-subtle text-link" : "border-line bg-bg text-fg")}
+        >
+          {i === 0 && <CheckStrokeIcon aria-hidden="true" className="size-3" />}
+          {label}
+        </span>
+      ))}
+    </span>
+  ),
+  "web/poll": (
+    <span className="flex w-full max-w-40 flex-col gap-1.5">
+      {c.inputs.poll.map((option, i) => (
+        <span key={option.label} className="relative flex h-6 items-center justify-between overflow-hidden rounded-sm border border-line bg-bg px-2 text-caption-xs text-fg">
+          <span className={cn("absolute inset-y-0 left-0", i === 0 ? "bg-primary-subtle" : "bg-muted")} style={{ width: `${option.share}%` }} />
+          <span className="relative">{option.label}</span>
+          <span className="relative">{option.share}%</span>
+        </span>
+      ))}
+    </span>
+  ),
 };

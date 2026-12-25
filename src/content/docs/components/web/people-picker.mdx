@@ -1,0 +1,81 @@
+<Preview label="People to invite.">
+  <div className="flex w-full max-w-100 flex-col gap-1.5">
+    <Label htmlFor="people-invite">Invite</Label>
+    <PeoplePicker
+      id="people-invite"
+      placeholder="Search people"
+      defaultValue={["ayu"]}
+      people={[
+        { id: "ayu", name: "Ayu Pratama", detail: "Design" },
+        { id: "budi", name: "Budi Santoso", detail: "Engineering" },
+        { id: "citra", name: "Citra Lestari", detail: "Product" },
+        { id: "dewi", name: "Dewi Anggraini", detail: "Engineering" },
+      ]}
+    />
+  </div>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="One person only.">
+  <PeoplePicker
+    aria-label="Assignee"
+    className="max-w-80"
+    placeholder="Choose a person"
+    max={1}
+    people={[
+        { id: "ayu", name: "Ayu Pratama", detail: "Design" },
+        { id: "budi", name: "Budi Santoso", detail: "Engineering" },
+        { id: "citra", name: "Citra Lestari", detail: "Product" },
+        { id: "dewi", name: "Dewi Anggraini", detail: "Engineering" },
+      ]}
+  />
+</Preview>
+
+- Several people by default. `max` sets a limit.
+- With `max={1}`, a new choice replaces the old one.
+
+## States
+
+<Preview label="Disabled.">
+  <PeoplePicker aria-label="Disabled" className="max-w-80" disabled defaultValue={["ayu"]} people={[{ id: "ayu", name: "Ayu Pratama" }]} />
+</Preview>
+
+Load people from a server with `onSearch`, and set `people` to the result.
+
+## Content
+
+- Show something that tells two people with the same name apart, such as a team or an email address.
+- Put the people someone works with most at the top.
+
+## Accessibility
+
+- The field is a `combobox`. The arrow keys move through the list, Enter adds or removes, and Escape closes it.
+- In the empty field, Backspace goes to the last person, and once more removes them.
+- Pictures are decoration, because the name is next to them.
+
+## Code
+
+```tsx
+import { PeoplePicker } from "@/components/ui/people-picker";
+
+<PeoplePicker
+  aria-label="Invite"
+  people={[{ id: "ayu", name: "Ayu Pratama", detail: "Design" }]}
+  value={invited}
+  onValueChange={setInvited}
+/>
+```
+
+| Prop          | Type                                                            | Default  |
+| ------------- | --------------------------------------------------------------- | -------- |
+| people        | `{ id: string; name: string; detail?: string; src?: string }[]` | required |
+| value         | `string[]`                                                      | —        |
+| defaultValue  | `string[]`                                                      | `[]`     |
+| onValueChange | `(ids: string[]) => void`                                       | —        |
+| max           | `number`                                                        | —        |
+| onSearch      | `(query: string) => void`                                       | —        |
+| name          | `string`                                                        | —        |
+| labels        | `Partial<Labels>`                                               | English  |

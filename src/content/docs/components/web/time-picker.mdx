@@ -1,0 +1,60 @@
+<Preview label="A start time.">
+  <div className="flex flex-col gap-1.5">
+    <Label htmlFor="time-start">Start time</Label>
+    <TimePicker id="time-start" aria-label="Start time" defaultValue="09:30" />
+  </div>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A 24-hour clock with steps of 15 minutes.">
+  <TimePicker aria-label="Departure" hour12={false} step={15} defaultValue="18:45" className="w-32" />
+</Preview>
+
+- 12-hour clock with AM and PM, or 24-hour with `hour12={false}`.
+- `step` sets the minutes in the list. People can still type any minute.
+
+## States
+
+<Preview label="Empty, with an error, and disabled.">
+  <TimePicker aria-label="Empty" />
+  <TimePicker aria-label="With an error" defaultValue="23:00" aria-invalid="true" />
+  <TimePicker aria-label="Disabled" defaultValue="12:00" disabled />
+</Preview>
+
+The value stays empty until both hour and minute are there.
+
+## Content
+
+- Name the time zone next to the field when people are in different ones.
+- For a few fixed times, such as appointments, show them as a Radio Group.
+
+## Accessibility
+
+- Hour and minute are `spinbutton` fields in a group with your label.
+- Typing goes on to the next part by itself. The left and right arrows move, and the up and down arrows change.
+- In the panel, each column is one Tab stop and the arrow keys choose.
+
+## Code
+
+```tsx
+import { TimePicker } from "@/components/ui/time-picker";
+
+<TimePicker aria-label="Start time" value={start} onValueChange={setStart} />
+```
+
+The value is always 24-hour, such as `14:30`.
+
+| Prop          | Type                      | Default |
+| ------------- | ------------------------- | ------- |
+| value         | `string`                  | —       |
+| defaultValue  | `string`                  | `""`    |
+| onValueChange | `(value: string) => void` | —       |
+| hour12        | `boolean`                 | `true`  |
+| step          | `number`                  | `5`     |
+| id            | `string`                  | —       |
+| name          | `string`                  | —       |
+| size          | `"sm"` / `"md"` / `"lg"`  | `"md"`  |
+| labels        | `Partial<Labels>`         | English |

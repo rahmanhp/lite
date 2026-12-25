@@ -1,0 +1,61 @@
+<Preview label="A comment. Type an @ to mention someone.">
+  <div className="flex w-full max-w-120 flex-col gap-1.5 text-left">
+    <Label htmlFor="mention-comment">Comment</Label>
+    <MentionInput
+      id="mention-comment"
+      defaultValue="@Ayu Pratama can you look at the new header?"
+      placeholder="Write a comment"
+      people={[
+        { id: "ayu", name: "Ayu Pratama", detail: "Design" },
+        { id: "budi", name: "Budi Santoso", detail: "Engineering" },
+        { id: "citra", name: "Citra Lestari", detail: "Product" },
+        { id: "dewi", name: "Dewi Anggraini", detail: "Engineering" },
+      ]}
+    />
+  </div>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="Empty, and disabled.">
+  <MentionInput aria-label="Empty" placeholder="Write a comment" className="max-w-80 text-left" people={[{ id: "ayu", name: "Ayu Pratama" }]} />
+  <MentionInput aria-label="Disabled" defaultValue="@Ayu Pratama thanks!" disabled className="max-w-80 text-left" people={[{ id: "ayu", name: "Ayu Pratama" }]} />
+</Preview>
+
+- The field grows with the text.
+- `onValueChange` gives the text and the ids of the people in it.
+
+## Content
+
+- Offer only people who can see the comment.
+- Tell people in the help text that a mention sends a message.
+
+## Accessibility
+
+- While the list is open, the arrow keys move, Enter or Tab chooses and Escape closes it.
+- The focus stays in the text, and screen readers hear the active person.
+- A mention is marked with a background as well as a color.
+
+## Code
+
+```tsx
+import { MentionInput } from "@/components/ui/mention-input";
+
+<MentionInput
+  aria-label="Comment"
+  people={[{ id: "ayu", name: "Ayu Pratama", detail: "Design" }]}
+  value={text}
+  onValueChange={(text, mentioned) => update(text, mentioned)}
+/>
+```
+
+| Prop          | Type                                                            | Default  |
+| ------------- | --------------------------------------------------------------- | -------- |
+| people        | `{ id: string; name: string; detail?: string; src?: string }[]` | required |
+| value         | `string`                                                        | —        |
+| onValueChange | `(value: string, mentioned: string[]) => void`                  | —        |
+| onSearch      | `(query: string) => void`                                       | —        |
+| rows          | `number`                                                        | `3`      |
+| labels        | `Partial<Labels>`                                               | English  |

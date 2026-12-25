@@ -1,0 +1,53 @@
+<Preview label="A search field. Press S to go to it.">
+  <SearchInput aria-label="Search orders" placeholder="Search orders" shortcut="S" className="max-w-80" />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Sizes
+
+<Preview label="Small, medium and large.">
+  <SearchInput size="sm" aria-label="Small" placeholder="Search" className="max-w-60" />
+  <SearchInput aria-label="Medium" placeholder="Search" className="max-w-60" />
+  <SearchInput size="lg" aria-label="Large" placeholder="Search" className="max-w-60" />
+</Preview>
+
+## States
+
+<Preview label="With text, while loading, and disabled.">
+  <SearchInput aria-label="With text" defaultValue="Invoice" className="max-w-60" />
+  <SearchInput aria-label="Loading" defaultValue="Invoice 2026" loading className="max-w-60" />
+  <SearchInput aria-label="Disabled" placeholder="Search" disabled className="max-w-60" />
+</Preview>
+
+- The clear button shows only when there is text.
+- `loading` turns the icon into a spinner while results come.
+
+## Content
+
+- Say what can be searched: “Search orders”, not only “Search”.
+- Show results while people type when that is fast. If not, wait for Enter with `onSearch`.
+
+## Accessibility
+
+- The field has the `searchbox` role. Give it a label with `aria-label` or a visible Label.
+- Escape empties the field and keeps the focus in it.
+- The shortcut does nothing while people type in another field.
+
+## Code
+
+```tsx
+import { SearchInput } from "@/components/ui/search-input";
+
+<SearchInput aria-label="Search orders" placeholder="Search orders" shortcut="/" onSearch={(text) => search(text)} />
+```
+
+| Prop          | Type                      | Default |
+| ------------- | ------------------------- | ------- |
+| value         | `string`                  | —       |
+| onValueChange | `(value: string) => void` | —       |
+| onSearch      | `(value: string) => void` | —       |
+| loading       | `boolean`                 | `false` |
+| shortcut      | `string`                  | —       |
+| size          | `"sm"` / `"md"` / `"lg"`  | `"md"`  |
+| labels        | `Partial<Labels>`         | English |

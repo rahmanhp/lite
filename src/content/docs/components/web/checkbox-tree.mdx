@@ -1,0 +1,89 @@
+<Preview label="What a role can do.">
+  <CheckboxTree
+    aria-label="Permissions"
+    className="max-w-80 text-left"
+    defaultExpanded={["projects"]}
+    defaultValue={["see", "edit"]}
+    items={[
+      {
+        id: "projects",
+        label: "Projects",
+        children: [
+          { id: "see", label: "See files" },
+          { id: "edit", label: "Edit files" },
+          { id: "delete", label: "Delete files" },
+        ],
+      },
+      {
+        id: "billing",
+        label: "Billing",
+        children: [
+          { id: "invoices", label: "See invoices" },
+          { id: "plan", label: "Change the plan" },
+        ],
+      },
+      { id: "support", label: "Contact support" },
+    ]}
+  />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="An option that can't change.">
+  <CheckboxTree
+    aria-label="Folders"
+    className="max-w-80 text-left"
+    defaultExpanded={["work"]}
+    defaultValue={["contracts"]}
+    items={[
+      {
+        id: "work",
+        label: "Work",
+        children: [
+          { id: "contracts", label: "Contracts", detail: "Always on", disabled: true },
+          { id: "reports", label: "Reports", detail: "24 files" },
+        ],
+      },
+    ]}
+  />
+</Preview>
+
+- Checked, not checked, or a dash when only some of a branch is on.
+- Checking a branch checks everything in it that can change.
+
+## Content
+
+- Keep it to two or three levels.
+- Open the branches that have something checked.
+
+## Accessibility
+
+- It is a `tree` with one Tab stop. The up and down arrows move, right opens and left closes a branch.
+- Space or Enter checks. A letter goes to the next row that starts with it.
+- Screen readers hear the level, and whether a row is checked, not checked or mixed.
+
+## Code
+
+```tsx
+import { CheckboxTree } from "@/components/ui/checkbox-tree";
+
+<CheckboxTree
+  aria-label="Permissions"
+  items={[{ id: "projects", label: "Projects", children: [{ id: "see", label: "See files" }] }]}
+  value={allowed}
+  onValueChange={setAllowed}
+/>
+```
+
+The value holds the ids at the ends of the branches. A branch follows from what is in it.
+
+| Prop            | Type                      | Default  |
+| --------------- | ------------------------- | -------- |
+| items           | `TreeItem[]`              | required |
+| value           | `string[]`                | —        |
+| defaultValue    | `string[]`                | `[]`     |
+| onValueChange   | `(ids: string[]) => void` | —        |
+| defaultExpanded | `string[]`                | `[]`     |
+| name            | `string`                  | —        |

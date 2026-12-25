@@ -1,0 +1,80 @@
+<Preview label="Save, with two other ways to save in a menu.">
+  <SplitButton
+    menu={
+      <>
+        <DropdownMenuItem>Save as a copy</DropdownMenuItem>
+        <DropdownMenuItem>Save and close</DropdownMenuItem>
+      </>
+    }
+  >
+    {"Save"}
+  </SplitButton>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Secondary and Danger split buttons.">
+  <SplitButton variant="secondary" menu={<DropdownMenuItem>Export as CSV</DropdownMenuItem>}>
+    {"Export as PDF"}
+  </SplitButton>
+  <SplitButton variant="danger" menu={<DropdownMenuItem>Delete for everyone</DropdownMenuItem>}>
+    {"Delete for me"}
+  </SplitButton>
+</Preview>
+
+- Primary: the main action of a view, one at a time.
+- Secondary: next to a primary button, or in a toolbar.
+- Danger: when every option in the menu removes something too.
+
+## Sizes
+
+<Preview label="Small, medium and large.">
+  <SplitButton size="sm" menu={<DropdownMenuItem>Save as a copy</DropdownMenuItem>}>
+    {"Save"}
+  </SplitButton>
+  <SplitButton menu={<DropdownMenuItem>Save as a copy</DropdownMenuItem>}>Save</SplitButton>
+  <SplitButton size="lg" menu={<DropdownMenuItem>Save as a copy</DropdownMenuItem>}>
+    {"Save"}
+  </SplitButton>
+</Preview>
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the menu to other ways to do the same thing.">
+    <SplitButton menu={<DropdownMenuItem>Send tomorrow morning</DropdownMenuItem>}>Send</SplitButton>
+  </Do>
+  <Dont caption="Hide unrelated actions in it. Use a Dropdown Menu.">
+    <SplitButton menu={<DropdownMenuItem>Open settings</DropdownMenuItem>}>Send</SplitButton>
+  </Dont>
+</DoDont>
+
+- Put the action most people want on the button, and never change it by itself.
+- Start every option with a verb.
+
+## Accessibility
+
+- There are two buttons: the action, and one named “More options” that opens the menu.
+- The arrow keys move through the menu, Enter chooses and Escape closes it.
+
+## Code
+
+```tsx
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { SplitButton } from "@/components/ui/split-button";
+
+<SplitButton onClick={save} menu={<DropdownMenuItem onSelect={saveCopy}>Save as a copy</DropdownMenuItem>}>
+  Save
+</SplitButton>
+```
+
+| Prop     | Type                                     | Default     |
+| -------- | ---------------------------------------- | ----------- |
+| menu     | `ReactNode`                              | required    |
+| variant  | `"primary"` / `"secondary"` / `"danger"` | `"primary"` |
+| size     | `"sm"` / `"md"` / `"lg"`                 | `"md"`      |
+| align    | `"start"` / `"center"` / `"end"`         | `"end"`     |
+| disabled | `boolean`                                | `false`     |
+| labels   | `Partial<Labels>`                        | English     |

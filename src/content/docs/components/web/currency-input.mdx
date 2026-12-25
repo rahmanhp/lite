@@ -1,0 +1,57 @@
+<Preview label="An amount in US dollars.">
+  <div className="flex w-full max-w-60 flex-col gap-1.5">
+    <Label htmlFor="currency-price">Price</Label>
+    <CurrencyInput id="currency-price" currency="USD" defaultValue={1250} />
+  </div>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="The same field in rupiah, euros and yen.">
+  <CurrencyInput aria-label="Rupiah" currency="IDR" locale="id-ID" decimals={0} defaultValue={1250000} className="w-48" />
+  <CurrencyInput aria-label="Euros" currency="EUR" locale="de-DE" defaultValue={1250.5} className="w-48" />
+  <CurrencyInput aria-label="Yen" currency="JPY" locale="ja-JP" defaultValue={12500} className="w-48" />
+</Preview>
+
+- `locale` decides the separators and the side of the symbol.
+- `decimals` sets the digits after the separator. By default the currency decides.
+
+## States
+
+<Preview label="Empty, with an error, and disabled.">
+  <CurrencyInput aria-label="Empty" currency="USD" className="w-44" />
+  <CurrencyInput aria-label="With an error" currency="USD" defaultValue={0} aria-invalid="true" className="w-44" />
+  <CurrencyInput aria-label="Disabled" currency="USD" defaultValue={99} disabled className="w-44" />
+</Preview>
+
+## Content
+
+- Name the currency in the label when a page has more than one: “Price in USD”.
+- Say the lowest and highest amount next to the field.
+
+## Accessibility
+
+- Phones show the number keyboard.
+- The symbol is decoration, so name the currency in the label or the help text.
+- The caret stays in place while the thousands group themselves.
+
+## Code
+
+```tsx
+import { CurrencyInput } from "@/components/ui/currency-input";
+
+<CurrencyInput aria-label="Price" currency="IDR" locale="id-ID" decimals={0} value={price} onValueChange={setPrice} />
+```
+
+| Prop          | Type                              | Default         |
+| ------------- | --------------------------------- | --------------- |
+| currency      | `string`                          | required        |
+| locale        | `string`                          | `"en-US"`       |
+| value         | `number` / `null`                 | —               |
+| onValueChange | `(value: number \| null) => void` | —               |
+| decimals      | `number`                          | of the currency |
+| min           | `number`                          | `0`             |
+| max           | `number`                          | —               |
+| size          | `"sm"` / `"md"` / `"lg"`          | `"md"`          |

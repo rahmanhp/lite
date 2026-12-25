@@ -1,0 +1,40 @@
+<Preview label="Sign with a finger or a mouse.">
+  <SignaturePad className="max-w-120" />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="Disabled.">
+  <SignaturePad className="max-w-80" disabled />
+</Preview>
+
+- Draw: Undo takes back the last line, and Clear takes back all of them.
+- Type: the name is set in a handwriting font of the device.
+
+## Content
+
+- Say what people agree to right above the pad.
+- Check first if you need a signature. Often a checkbox is enough.
+
+## Accessibility
+
+- Drawing needs a pointer, so Type is always there for people who use a keyboard or a screen reader.
+- The buttons are named, and the pad says when it is signed.
+
+## Code
+
+```tsx
+import { SignaturePad } from "@/components/ui/signature-pad";
+
+<SignaturePad onValueChange={(svg) => setSignature(svg)} />
+```
+
+The value is an SVG as text, black on nothing, sharp at any size. It is `null` while the pad is empty.
+
+| Prop          | Type                            | Default |
+| ------------- | ------------------------------- | ------- |
+| onValueChange | `(svg: string \| null) => void` | —       |
+| disabled      | `boolean`                       | `false` |
+| labels        | `Partial<Labels>`               | English |

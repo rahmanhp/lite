@@ -59,6 +59,7 @@ import {
   PromptInputDemo,
   ToolCallRetryDemo,
 } from "@/components/docs/live-chat";
+import { AmountKeypadDemo, EmojiPanelDemo, EmojiPickerDemo, FilterChipsDemo, InlineEditDemo, KeypadDemo, RichTextEditorDemo } from "@/components/docs/live-inputs";
 import { DOC_ICONS, UI_COMPONENTS } from "@/components/docs/mdx-ui";
 import { ElevationCard, Swatch, Swatches, TypeSample } from "@/components/docs/tokens";
 import { SiteLogo } from "@/components/site-logo";
@@ -245,6 +246,13 @@ const components: MDXComponents = {
   VoiceOrbDemo,
   WebPreviewDemo,
   WorkflowCanvasDemo,
+  AmountKeypadDemo,
+  EmojiPanelDemo,
+  EmojiPickerDemo,
+  FilterChipsDemo,
+  InlineEditDemo,
+  KeypadDemo,
+  RichTextEditorDemo,
   SiteLogo,
   // Every Lite web component, for the live examples on the Components / Web pages.
   ...UI_COMPONENTS,

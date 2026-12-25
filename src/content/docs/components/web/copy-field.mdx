@@ -1,0 +1,52 @@
+<Preview label="A link to share.">
+  <div className="flex w-full max-w-100 flex-col gap-1.5">
+    <Label htmlFor="copy-link">Share link</Label>
+    <CopyField id="copy-link" value="https://example.com/s/9f2k7" />
+  </div>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="An API key, hidden behind dots.">
+  <CopyField aria-label="API key" className="max-w-100" secret value="example-key-4f9a1c7e2b" />
+</Preview>
+
+- A link or a code: shown in full, or cut off with dots.
+- `secret`: hidden until people press Show. Copy gives the real text either way.
+
+## Sizes
+
+<Preview label="Small, medium and large.">
+  <CopyField size="sm" aria-label="Small" className="max-w-60" value="LITE-2026" />
+  <CopyField aria-label="Medium" className="max-w-60" value="LITE-2026" />
+  <CopyField size="lg" aria-label="Large" className="max-w-60" value="LITE-2026" />
+</Preview>
+
+## Content
+
+- Say in the label what the text is, not “Copy this”.
+- If a key is shown only once, say so next to it.
+
+## Accessibility
+
+- The button says “Copied” for two seconds, and screen readers hear it.
+- The focus selects the whole text, so the usual copy keys work too.
+- People can't change the text, but they can reach and read it.
+
+## Code
+
+```tsx
+import { CopyField } from "@/components/ui/copy-field";
+
+<CopyField aria-label="API key" value={key} secret />
+```
+
+| Prop     | Type                     | Default  |
+| -------- | ------------------------ | -------- |
+| value    | `string`                 | required |
+| secret   | `boolean`                | `false`  |
+| onCopied | `() => void`             | —        |
+| size     | `"sm"` / `"md"` / `"lg"` | `"md"`   |
+| labels   | `Partial<Labels>`        | English  |

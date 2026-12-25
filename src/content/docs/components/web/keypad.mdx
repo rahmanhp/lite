@@ -1,0 +1,46 @@
+<Preview label="A PIN of four digits.">
+  <KeypadDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="An amount with a decimal point.">
+  <AmountKeypadDemo />
+</Preview>
+
+- A code: set `length`, and a dot shows for each digit.
+- An amount: leave `length` out and show the value yourself. `decimal` adds a point.
+- `extraKey` puts your own key in the free corner, such as a fingerprint.
+
+## Content
+
+- Say which code you ask for: “Enter your 4-digit PIN”.
+- After a wrong code, say how many tries are left.
+
+## Accessibility
+
+- The number keys and Backspace of a real keyboard work while the focus is on the keypad.
+- Screen readers hear how many digits are in, never which ones.
+- A wrong code shakes and turns red. Say it in words too.
+
+## Code
+
+```tsx
+import { Keypad } from "@/components/ui/keypad";
+
+<Keypad aria-label="PIN" length={4} value={pin} onValueChange={setPin} onComplete={check} invalid={wrong} />
+```
+
+| Prop          | Type                      | Default |
+| ------------- | ------------------------- | ------- |
+| value         | `string`                  | —       |
+| onValueChange | `(value: string) => void` | —       |
+| length        | `number`                  | —       |
+| onComplete    | `(value: string) => void` | —       |
+| invalid       | `boolean`                 | `false` |
+| decimal       | `boolean`                 | `false` |
+| extraKey      | `ReactNode`               | —       |
+| disabled      | `boolean`                 | `false` |
+| labels        | `Partial<Labels>`         | English |

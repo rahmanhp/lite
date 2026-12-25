@@ -1,0 +1,74 @@
+<Preview label="A number of guests with buttons to change it.">
+  <div className="flex w-40 flex-col gap-1.5">
+    <Label htmlFor="number-guests">Guests</Label>
+    <NumberInput id="number-guests" defaultValue={2} min={1} max={12} />
+  </div>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A weight with a unit, and a step of half a kilo.">
+  <NumberInput aria-label="Weight" className="w-44" defaultValue={2.5} step={0.5} min={0} suffix="kg" />
+</Preview>
+
+- `step` sets how much one press adds.
+- `suffix` shows a unit after the number and reads it out.
+
+## Sizes
+
+<Preview label="Small, medium and large.">
+  <NumberInput size="sm" aria-label="Small" className="w-32" defaultValue={1} />
+  <NumberInput aria-label="Medium" className="w-36" defaultValue={1} />
+  <NumberInput size="lg" aria-label="Large" className="w-40" defaultValue={1} />
+</Preview>
+
+## States
+
+<Preview label="At its lowest number, and disabled.">
+  <NumberInput aria-label="At the lowest number" className="w-36" defaultValue={0} min={0} />
+  <NumberInput aria-label="Disabled" className="w-36" defaultValue={3} disabled />
+</Preview>
+
+- A button turns off at the end of the range.
+- A number outside the range goes to the nearest end when the field loses focus.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for amounts people change step by step.">
+    <NumberInput aria-label="Tickets" className="w-36" defaultValue={2} min={0} />
+  </Do>
+  <Dont caption="Use it for numbers that are names, such as a postal code. Use Input.">
+    <NumberInput aria-label="Postal code" className="w-40" defaultValue={40115} />
+  </Dont>
+</DoDont>
+
+- Start with the number most people choose, not with an empty field.
+- Say the range next to the field when it is not obvious.
+
+## Accessibility
+
+- The field is a `spinbutton` with its number, lowest and highest value.
+- The up and down arrows add or take one step, Page Up and Page Down ten, and Home and End go to the ends.
+- The buttons repeat while they are held. They are not Tab stops, because the arrow keys do the same.
+
+## Code
+
+```tsx
+import { NumberInput } from "@/components/ui/number-input";
+
+<NumberInput aria-label="Guests" value={guests} onValueChange={setGuests} min={1} max={12} />
+```
+
+| Prop          | Type                              | Default |
+| ------------- | --------------------------------- | ------- |
+| value         | `number` / `null`                 | —       |
+| defaultValue  | `number` / `null`                 | `null`  |
+| onValueChange | `(value: number \| null) => void` | —       |
+| min, max      | `number`                          | —       |
+| step          | `number`                          | `1`     |
+| suffix        | `string`                          | —       |
+| size          | `"sm"` / `"md"` / `"lg"`          | `"md"`  |
+| labels        | `Partial<Labels>`                 | English |

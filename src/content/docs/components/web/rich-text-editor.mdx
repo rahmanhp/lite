@@ -1,0 +1,44 @@
+<Preview label="A launch plan with a heading, a list and a link.">
+  <RichTextEditorDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="An empty editor.">
+  <RichTextEditorDemo empty />
+</Preview>
+
+- The placeholder shows until people write something.
+- A tool lights up when the text at the caret has that style.
+
+## Content
+
+- Offer it only where the style is kept and shown. For plain text, use Textarea.
+- Start with a heading or two when people write the same kind of text often.
+
+## Accessibility
+
+- The text is a `textbox` with your label. The toolbar is one Tab stop and the arrow keys move in it.
+- The usual shortcuts work, such as Ctrl or Cmd with B for bold and Z for undo.
+- Markdown works while typing: “## ” starts a heading and “- ” a list.
+
+## Code
+
+```tsx
+import { RichTextEditor, richTextStyles } from "@/components/ui/rich-text-editor";
+
+<RichTextEditor aria-label="Description" value={html} onValueChange={setHtml} placeholder="Write something" />
+```
+
+The value is HTML. Clean it on the server before you show it to others, and give it `richTextStyles` to look the same. The editor is built on Tiptap, which is installed with it.
+
+| Prop          | Type                     | Default |
+| ------------- | ------------------------ | ------- |
+| value         | `string`                 | —       |
+| defaultValue  | `string`                 | `""`    |
+| onValueChange | `(html: string) => void` | —       |
+| placeholder   | `string`                 | —       |
+| disabled      | `boolean`                | `false` |
+| labels        | `Partial<Labels>`        | English |

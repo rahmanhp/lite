@@ -1,0 +1,72 @@
+<Preview label="Filters over a list of tasks.">
+  <FilterChipsDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Chips with an icon, a count and a menu.">
+  <FilterChips aria-label="Example filters" className="justify-center">
+    <FilterChip icon={<StarIcon />}>Favorites</FilterChip>
+    <FilterChip count={8}>Unread</FilterChip>
+    <FilterChipMenu
+      label="Size"
+      defaultValue={["m"]}
+      options={[
+        { value: "s", label: "Small" },
+        { value: "m", label: "Medium" },
+        { value: "l", label: "Large" },
+      ]}
+    />
+  </FilterChips>
+</Preview>
+
+- FilterChip: one filter, on or off.
+- FilterChipMenu: several values of one kind. The chip shows the value, or how many are on.
+- `scroll` keeps the chips in one row that scrolls sideways, for phones.
+
+## States
+
+<Preview label="Off, on and disabled.">
+  <FilterChips aria-label="States" className="justify-center">
+    <FilterChip>Off</FilterChip>
+    <FilterChip defaultPressed>On</FilterChip>
+    <FilterChip disabled>Disabled</FilterChip>
+  </FilterChips>
+</Preview>
+
+## Content
+
+- Use one or two words: “Late”, not “Show late tasks”.
+- Put the filters people use most first.
+- Say how many results are left.
+
+## Accessibility
+
+- Each chip is a button that says if it is on. A check mark shows it next to the color.
+- The menu stays open, so people can choose more than one value.
+- Give the group a name with `aria-label`.
+
+## Code
+
+```tsx
+import { FilterChip, FilterChipMenu, FilterChips } from "@/components/ui/filter-chips";
+
+<FilterChips aria-label="Filter tasks" onClear={clear}>
+  <FilterChip pressed={mine} onPressedChange={setMine}>My tasks</FilterChip>
+  <FilterChipMenu label="Status" options={statuses} value={status} onValueChange={setStatus} />
+</FilterChips>
+```
+
+| Prop                            | Type                                           | Default  |
+| ------------------------------- | ---------------------------------------------- | -------- |
+| aria-label (FilterChips)        | `string`                                       | required |
+| onClear (FilterChips)           | `() => void`                                   | —        |
+| scroll (FilterChips)            | `boolean`                                      | `false`  |
+| pressed (FilterChip)            | `boolean`                                      | —        |
+| onPressedChange (FilterChip)    | `(pressed: boolean) => void`                   | —        |
+| count, icon (FilterChip)        | `number`, `ReactNode`                          | —        |
+| label, options (FilterChipMenu) | `string`, `{ value: string; label: string }[]` | required |
+| value (FilterChipMenu)          | `string[]`                                     | —        |
+| onValueChange (FilterChipMenu)  | `(value: string[]) => void`                    | —        |
