@@ -1,0 +1,45 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteStatsOverviewBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks">
+  <UserControl.Resources>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Padding" Value="16" />
+      <Setter Property="Background" Value="{ThemeResource LiteSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{ThemeResource LiteLineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Padding="24" Background="{ThemeResource LiteBgBrush}">
+    <StackPanel Spacing="{StaticResource LiteSpace4}">
+      <SelectorBar x:Name="Periods" Margin="-12,0,0,0" SelectionChanged="OnPeriod" />
+      <ItemsRepeater x:Name="Stats">
+        <ItemsRepeater.Layout>
+          <UniformGridLayout ItemsStretch="Fill" MinColumnSpacing="12" MinItemWidth="140" MinRowSpacing="12" />
+        </ItemsRepeater.Layout>
+        <ItemsRepeater.ItemTemplate>
+          <DataTemplate x:DataType="lite:LiteStat">
+            <Border Style="{StaticResource Card}">
+              <StackPanel Spacing="2">
+                <TextBlock Foreground="{ThemeResource LiteFgMutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Name}" />
+                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Value}" />
+                <TextBlock Foreground="{ThemeResource LiteSuccessBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Change}" Visibility="{x:Bind IsGood}" />
+                <TextBlock Foreground="{ThemeResource LiteDangerBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Change}" Visibility="{x:Bind IsBad}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsRepeater.ItemTemplate>
+      </ItemsRepeater>
+      <Border Style="{StaticResource Card}">
+        <StackPanel Spacing="{StaticResource LiteSpace2}">
+          <TextBlock AutomationProperties.HeadingLevel="Level2" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Words.GoalTitle}" />
+          <ProgressBar AutomationProperties.Name="{x:Bind Words.GoalTitle}" Maximum="1" Value="{x:Bind Words.GoalProgress}" />
+          <TextBlock Foreground="{ThemeResource LiteFgMutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Words.Goal}" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

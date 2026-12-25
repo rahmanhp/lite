@@ -1,0 +1,48 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteChecklistBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks">
+  <Border Padding="16" Background="{ThemeResource LiteSurfaceBrush}" BorderBrush="{ThemeResource LiteLineBrush}" BorderThickness="1" CornerRadius="8">
+    <StackPanel Spacing="{StaticResource LiteSpace3}">
+      <TextBlock AutomationProperties.HeadingLevel="Level2" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" />
+      <ProgressBar x:Name="Bar" AutomationProperties.Name="{x:Bind Words.Heading}" />
+      <TextBlock x:Name="ProgressText" Foreground="{ThemeResource LiteFgMutedBrush}" />
+      <ItemsControl ItemsSource="{x:Bind Words.Steps}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="lite:LiteChecklistStep">
+            <Grid Margin="0,0,0,4">
+              <!-- A done step is only text; an open step is a button. -->
+              <Grid Padding="13,9" ColumnSpacing="12" Visibility="{x:Bind IsDone}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <FontIcon FontSize="16" Foreground="{ThemeResource LiteSuccessBrush}" Glyph="&#xE73E;" />
+                <StackPanel Grid.Column="1">
+                  <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Title}" />
+                  <TextBlock Foreground="{ThemeResource LiteFgMutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Text}" />
+                </StackPanel>
+              </Grid>
+              <Button Padding="12,8" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" AutomationProperties.Name="{x:Bind Title}" Click="OnOpen" Visibility="{x:Bind IsOpen}">
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <FontIcon FontSize="16" Foreground="{ThemeResource LiteFgMutedBrush}" Glyph="&#xEA3A;" />
+                  <StackPanel Grid.Column="1">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Title}" />
+                    <TextBlock Foreground="{ThemeResource LiteFgMutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Text}" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <FontIcon Grid.Column="2" FontSize="12" Foreground="{ThemeResource LiteFgMutedBrush}" Glyph="&#xE76C;" />
+                </Grid>
+              </Button>
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </Border>
+</UserControl>

@@ -1,0 +1,29 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteSignInBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Padding="32,24" Background="{ThemeResource LiteBgBrush}" RowSpacing="{StaticResource LiteSpace6}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Spacing="{StaticResource LiteSpace4}">
+      <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" />
+      <TextBox x:Name="EmailField" Header="{x:Bind Words.Email}" InputScope="EmailSmtpAddress" TextChanged="OnTyping" />
+      <PasswordBox x:Name="PasswordField" Header="{x:Bind Words.Password}" PasswordChanged="OnTyping" />
+      <TextBlock x:Name="ErrorText" AutomationProperties.LiveSetting="Assertive" Foreground="{ThemeResource LiteDangerBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+      <Grid>
+        <CheckBox x:Name="Keep" Content="{x:Bind Words.Keep}" IsChecked="True" />
+        <HyperlinkButton HorizontalAlignment="Right" Click="OnForgot" Content="{x:Bind Words.Forgot}" />
+      </Grid>
+    </StackPanel>
+    <StackPanel Grid.Row="1" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="{StaticResource LiteSpace2}">
+      <Button x:Name="SignInButton" Click="OnSignIn" Content="{x:Bind Words.SignIn}" IsEnabled="False" Style="{StaticResource AccentButtonStyle}">
+        <Button.KeyboardAccelerators>
+          <KeyboardAccelerator Key="Enter" />
+        </Button.KeyboardAccelerators>
+      </Button>
+      <Button Click="OnCreate" Content="{x:Bind Words.Create}" />
+    </StackPanel>
+  </Grid>
+</UserControl>

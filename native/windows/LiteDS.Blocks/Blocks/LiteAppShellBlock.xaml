@@ -1,0 +1,25 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteAppShellBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks">
+  <NavigationView x:Name="Navigation" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" IsTitleBarAutoPaddingEnabled="False" MenuItemsSource="{x:Bind Words.Destinations}" OpenPaneLength="200" SelectionChanged="OnSelect">
+    <NavigationView.MenuItemTemplate>
+      <DataTemplate x:DataType="lite:LiteDestination">
+        <NavigationViewItem Content="{x:Bind Name}">
+          <NavigationViewItem.Icon>
+            <FontIcon Glyph="{x:Bind Glyph}" />
+          </NavigationViewItem.Icon>
+        </NavigationViewItem>
+      </DataTemplate>
+    </NavigationView.MenuItemTemplate>
+    <Grid Background="{ThemeResource LiteBgBrush}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <BreadcrumbBar x:Name="PathBar" Margin="24,20,24,0" ItemClicked="OnPath" Visibility="Collapsed" />
+      <ContentPresenter x:Name="PagePresenter" Grid.Row="1" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+    </Grid>
+  </NavigationView>
+</UserControl>

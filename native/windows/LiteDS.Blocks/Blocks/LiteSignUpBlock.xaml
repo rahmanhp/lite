@@ -1,0 +1,25 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteSignUpBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Padding="32,24" Background="{ThemeResource LiteBgBrush}" RowSpacing="{StaticResource LiteSpace6}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Spacing="{StaticResource LiteSpace4}">
+      <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" />
+      <TextBox x:Name="NameField" Header="{x:Bind Words.Name}" TextChanged="OnTyping" />
+      <StackPanel Spacing="{StaticResource LiteSpace1}">
+        <TextBox x:Name="EmailField" Header="{x:Bind Words.Email}" InputScope="EmailSmtpAddress" LostFocus="OnEmailLeft" TextChanged="OnTyping" />
+        <TextBlock x:Name="EmailError" AutomationProperties.LiveSetting="Polite" Foreground="{ThemeResource LiteDangerBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Words.EmailError}" Visibility="Collapsed" />
+      </StackPanel>
+      <PasswordBox x:Name="PasswordField" Header="{x:Bind Words.Password}" PasswordChanged="OnTyping" PlaceholderText="{x:Bind Words.PasswordHint}" />
+      <CheckBox x:Name="Agree" Click="OnTyping" Content="{x:Bind Words.Agree}" />
+    </StackPanel>
+    <StackPanel Grid.Row="1" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="{StaticResource LiteSpace2}">
+      <Button x:Name="CreateButton" Click="OnCreate" Content="{x:Bind Words.Create}" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" />
+      <Button Click="OnCancel" Content="{x:Bind Words.Cancel}" />
+    </StackPanel>
+  </Grid>
+</UserControl>

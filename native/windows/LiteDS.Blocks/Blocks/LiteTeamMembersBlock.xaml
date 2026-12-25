@@ -1,0 +1,56 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteTeamMembersBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks">
+  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}" RowSpacing="{StaticResource LiteSpace4}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Grid ColumnSpacing="8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MaxWidth="220" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <AutoSuggestBox x:Name="Search" AutomationProperties.Name="{x:Bind Words.Search}" PlaceholderText="{x:Bind Words.Search}" QueryIcon="Find" TextChanged="OnSearch" />
+      <ComboBox x:Name="Roles" Grid.Column="1" MinWidth="120" AutomationProperties.Name="{x:Bind Words.Role}" SelectionChanged="OnRole" />
+      <Button Grid.Column="2" HorizontalAlignment="Right" Click="OnInvite" Content="{x:Bind Words.Invite}" Style="{StaticResource AccentButtonStyle}" />
+    </Grid>
+    <ListView x:Name="Members" Grid.Row="1" Margin="-12,0" SelectionMode="None">
+      <ListView.ItemTemplate>
+        <DataTemplate x:DataType="lite:LiteMember">
+          <Grid Padding="0,8" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <PersonPicture Width="32" Height="32" AutomationProperties.AccessibilityView="Raw" DisplayName="{x:Bind Name}" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Text="{x:Bind Name}" />
+              <TextBlock Foreground="{ThemeResource LiteFgMutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind Role}" />
+            </StackPanel>
+            <!-- The color repeats the word. -->
+            <Border Grid.Column="2" Padding="8,2" VerticalAlignment="Center" Background="{ThemeResource LiteSuccessSubtleBrush}" CornerRadius="10" Visibility="{x:Bind IsActive}">
+              <TextBlock Foreground="{ThemeResource LiteSuccessBrush}" Loaded="OnActiveLoaded" Style="{StaticResource CaptionTextBlockStyle}" />
+            </Border>
+            <Border Grid.Column="2" Padding="8,2" VerticalAlignment="Center" Background="{ThemeResource LiteWarningSubtleBrush}" CornerRadius="10" Visibility="{x:Bind IsInvited}">
+              <TextBlock Foreground="{ThemeResource LiteWarningBrush}" Loaded="OnInvitedLoaded" Style="{StaticResource CaptionTextBlockStyle}" />
+            </Border>
+            <Button Grid.Column="3" Width="32" Height="32" Padding="0" Click="OnMore" DataContextChanged="OnRow" Style="{StaticResource SubtleButtonStyle}">
+              <FontIcon FontSize="16" Glyph="&#xE712;" />
+            </Button>
+          </Grid>
+        </DataTemplate>
+      </ListView.ItemTemplate>
+      <ListView.ItemContainerStyle>
+        <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+          <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+      </ListView.ItemContainerStyle>
+    </ListView>
+  </Grid>
+</UserControl>

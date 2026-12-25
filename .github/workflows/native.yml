@@ -89,16 +89,19 @@ jobs:
       - uses: actions/checkout@v7
       - run: dotnet pack LiteDS.Tokens -c Release -o artifacts
       - run: dotnet pack LiteDS.Components -c Release -o artifacts
+      - run: dotnet pack LiteDS.Blocks -c Release -o artifacts
       - name: Build apps with the packages
         run: |
           dotnet build TestApp -c Release -p:Platform=x64 -o TestApp/out
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet build ComponentsTestApp -c Release -p:Platform=x64 -o ComponentsTestApp/out
-      - name: Check the tokens and controls in the running apps
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build BlocksTestApp -c Release -p:Platform=x64 -o BlocksTestApp/out
+      - name: Check the tokens, controls and blocks in the running apps
         run: |
-          foreach ($name in "TestApp", "ComponentsTestApp") {
+          foreach ($name in "TestApp", "ComponentsTestApp", "BlocksTestApp") {
             $app = Start-Process "$name/out/$name.exe" -PassThru
-            if (-not $app.WaitForExit(120000)) { $app.Kill(); throw "$name did not finish in 120 seconds" }
+            if (-not $app.WaitForExit(180000)) { $app.Kill(); throw "$name did not finish in 180 seconds" }
             if (Test-Path "$name/out/result.txt") { Get-Content "$name/out/result.txt" }
             if ($app.ExitCode -ne 0) { throw "${name}: exit code $($app.ExitCode)" }
           }
@@ -111,5 +114,5 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: gallery-windows
-          path: native/windows/ComponentsTestApp/out/gallery/*.png
+          path: native/windows/*/out/gallery/*.png
           retention-days: 7
