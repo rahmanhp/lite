@@ -1,0 +1,27 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteTeamCalendarBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Heading" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="1168" Padding="24" Spacing="{StaticResource LiteSpace3}">
+      <Grid ColumnSpacing="16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock VerticalAlignment="Center" Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
+        <Button Grid.Column="1" Click="OnAdd" Content="{x:Bind Words.Add}" Style="{StaticResource AccentButtonStyle}" />
+      </Grid>
+      <controls:LiteFilterChips x:Name="Chips" CanClear="False" FiltersChanged="OnFilters" />
+      <controls:LiteEventCalendar x:Name="Schedule" CanOpen="True" EventClick="OnEvent" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

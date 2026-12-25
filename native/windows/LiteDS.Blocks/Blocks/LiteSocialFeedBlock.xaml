@@ -1,0 +1,67 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteSocialFeedBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Heading" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Part" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="608" Padding="24" Spacing="{StaticResource LiteSpace4}">
+      <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
+      <Grid ColumnSpacing="12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <PersonPicture Width="40" Height="40" VerticalAlignment="Top" AutomationProperties.AccessibilityView="Raw" DisplayName="{x:Bind Words.You}" />
+        <StackPanel Grid.Column="1" Spacing="8">
+          <TextBox x:Name="Draft" MinHeight="64" AcceptsReturn="True" AutomationProperties.Name="{x:Bind Words.Field}" PlaceholderText="{x:Bind Words.Prompt}" TextChanged="OnDraft" TextWrapping="Wrap" />
+          <Button x:Name="PostButton" HorizontalAlignment="Right" Click="OnPost" Content="{x:Bind Words.Post}" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" />
+        </StackPanel>
+      </Grid>
+      <ItemsControl x:Name="List" IsTabStop="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="lite:LiteSocialPost">
+            <StackPanel Padding="0,16" BorderBrush="{ThemeResource LiteLineBrush}" BorderThickness="0,1,0,0" Loaded="OnPostLoaded" Spacing="{StaticResource LiteSpace3}" Tag="{x:Bind Id}">
+              <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <PersonPicture Width="40" Height="40" AutomationProperties.AccessibilityView="Raw" DisplayName="{x:Bind Name}" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                  <TextBlock Style="{StaticResource Part}" Text="{x:Bind Name}" />
+                  <TextBlock Style="{StaticResource Details}" Text="{x:Bind Details}" />
+                </StackPanel>
+                <ToggleButton x:Name="Save" Grid.Column="2" Click="OnSave" Tag="{x:Bind Id}">
+                  <FontIcon FontSize="16" Glyph="&#xE8A4;" />
+                </ToggleButton>
+              </Grid>
+              <TextBlock Text="{x:Bind Text}" TextWrapping="Wrap" />
+              <controls:LiteCarousel x:Name="Photos" SlideWidth="400" Visibility="{x:Bind HasPhotos}" />
+              <Grid>
+                <controls:LiteReactionBar x:Name="Reactions" Margin="0,0,120,0" ReactionsChanged="OnReactions" Tag="{x:Bind Id}" />
+                <HyperlinkButton x:Name="Comments" HorizontalAlignment="Right" VerticalAlignment="Top" Click="OnComments" Tag="{x:Bind Id}" />
+              </Grid>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

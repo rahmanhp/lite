@@ -1,0 +1,76 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteOrderTrackingBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Box" TargetType="Border">
+      <Setter Property="Padding" Value="16" />
+      <Setter Property="Background" Value="{ThemeResource LiteSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{ThemeResource LiteLineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Heading" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Part" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="928" Padding="24" SizeChanged="OnSize" Spacing="{StaticResource LiteSpace4}">
+      <Grid Padding="16" Background="{ThemeResource LitePrimarySubtleBrush}" ColumnSpacing="16" CornerRadius="8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Width="48" Height="48" Background="{ThemeResource LitePrimaryBrush}" CornerRadius="24">
+          <FontIcon FontSize="20" Foreground="{ThemeResource LitePrimaryFgBrush}" Glyph="&#xE7B8;" />
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
+          <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.Lead}" />
+        </StackPanel>
+      </Grid>
+      <Grid x:Name="Parts" ColumnSpacing="16" RowSpacing="16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition x:Name="Second" Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Border VerticalAlignment="Top" Style="{StaticResource Box}">
+          <StackPanel Spacing="{StaticResource LiteSpace3}">
+            <TextBlock Style="{StaticResource Part}" Text="{x:Bind Words.Route}" />
+            <controls:LiteTimeline Items="{x:Bind Words.Steps}" />
+          </StackPanel>
+        </Border>
+        <Border x:Name="Delivery" Grid.Column="1" VerticalAlignment="Top" Style="{StaticResource Box}">
+          <StackPanel Spacing="{StaticResource LiteSpace3}">
+            <TextBlock Style="{StaticResource Part}" Text="{x:Bind Words.Delivery}" />
+            <controls:LiteKeyValueList Items="{x:Bind Words.Facts}" />
+            <StackPanel Spacing="{StaticResource LiteSpace2}" Visibility="{x:Bind CanChange}">
+              <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.Change}" />
+              <Button HorizontalAlignment="Stretch" Click="OnNeighbor" Content="{x:Bind Words.Neighbor}" />
+              <Button HorizontalAlignment="Stretch" Click="OnOtherDay" Content="{x:Bind Words.OtherDay}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

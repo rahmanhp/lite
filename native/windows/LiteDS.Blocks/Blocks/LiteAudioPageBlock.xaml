@@ -1,0 +1,103 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteAudioPageBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Heading" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Part" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Row" BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="Tile" TargetType="Border">
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Background" Value="{ThemeResource LiteMutedBrush}" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="688" Padding="24" Spacing="{StaticResource LiteSpace4}">
+      <Grid ColumnSpacing="16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Border Width="80" Height="80" Padding="12,8" Background="{ThemeResource LitePrimaryBrush}" CornerRadius="8">
+          <TextBlock x:Name="Letter" VerticalAlignment="Bottom" AutomationProperties.AccessibilityView="Raw" Foreground="{ThemeResource LitePrimaryFgBrush}" Style="{StaticResource TitleTextBlockStyle}" />
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
+          <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.About}" />
+        </StackPanel>
+        <Button x:Name="FollowButton" Grid.Column="2" MinWidth="96" VerticalAlignment="Center" Click="OnFollow" />
+      </Grid>
+      <controls:LiteAudioPlayer x:Name="Player" />
+      <SelectorBar x:Name="Tabs" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.View}" SelectionChanged="OnTab">
+        <SelectorBarItem IsSelected="True" Text="{x:Bind Words.Notes}" />
+        <SelectorBarItem Text="{x:Bind Words.Transcript}" />
+      </SelectorBar>
+      <ItemsControl x:Name="NoteList" IsTabStop="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="x:String">
+            <TextBlock Margin="0,0,0,8" Text="{x:Bind}" TextWrapping="Wrap" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <ItemsControl x:Name="LineList" IsTabStop="False" Visibility="Collapsed">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="controls:LiteKeyValue">
+            <Grid Margin="0,0,0,8" ColumnSpacing="12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="64" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Label}" />
+              <TextBlock Grid.Column="1" Text="{x:Bind Value}" TextWrapping="Wrap" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <TextBlock Style="{StaticResource Part}" Text="{x:Bind Words.More}" />
+      <ListView x:Name="Others" Margin="-12,0" IsItemClickEnabled="True" ItemClick="OnEpisode" ItemContainerStyle="{StaticResource Row}" SelectionMode="None">
+        <ListView.ItemTemplate>
+          <DataTemplate x:DataType="lite:LiteEpisode">
+            <Grid Padding="0,8" ColumnSpacing="12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Tile}">
+                <FontIcon FontSize="14" Glyph="&#xE768;" />
+              </Border>
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="{x:Bind Title}" TextWrapping="Wrap" />
+                <TextBlock Style="{StaticResource Details}" Text="{x:Bind Details}" />
+              </StackPanel>
+              <TextBlock Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource Details}" Text="{x:Bind Length}" />
+            </Grid>
+          </DataTemplate>
+        </ListView.ItemTemplate>
+      </ListView>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

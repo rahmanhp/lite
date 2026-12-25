@@ -77,6 +77,26 @@ public sealed partial class MainWindow : Window
         ("feedback-survey", () => new LiteFeedbackSurveyBlock { Score = 4 }, 480, 440),
         ("feedback-survey-reasons", () => new LiteFeedbackSurveyBlock { Score = 4, Step = 2 }, 480, 440),
         ("feedback-survey-thanks", () => new LiteFeedbackSurveyBlock { Score = 4, Step = 4 }, 480, 440),
+        ("kanban-board", () => new LiteKanbanBoardBlock(), 960, 520),
+        ("project-home", () => new LiteProjectHomeBlock(), 960, 640),
+        ("project-home-narrow", () => new LiteProjectHomeBlock(), 480, 1000),
+        ("team-calendar", () => new LiteTeamCalendarBlock { Today = new DateTime(2026, 12, 16) }, 960, 760),
+        ("file-browser", () => new LiteFileBrowserBlock(), 800, 600),
+        ("task-detail", () => new LiteTaskDetailBlock(), 800, 760),
+        ("task-detail-narrow", () => new LiteTaskDetailBlock(), 480, 1200),
+        ("product-detail", () => new LiteProductDetailBlock(), 800, 760),
+        ("product-detail-narrow", () => new LiteProductDetailBlock { IsSaved = true, IsAdded = true }, 480, 1120),
+        ("orders", () => new LiteOrdersBlock(), 720, 640),
+        ("order-tracking", () => new LiteOrderTrackingBlock(), 800, 560),
+        ("order-tracking-narrow", () => new LiteOrderTrackingBlock(), 480, 860),
+        ("social-feed", () => new LiteSocialFeedBlock(), 608, 860),
+        ("audio-page", () => new LiteAudioPageBlock(), 688, 640),
+        ("video-page", () => new LiteVideoPageBlock(), 1000, 1000),
+        ("video-page-narrow", () => new LiteVideoPageBlock(), 480, 1200),
+        ("editable-sheet", () => new LiteEditableSheetBlock(), 720, 480),
+        ("project-timeline", () => new LiteProjectTimelineBlock { Today = new DateTime(2027, 1, 13) }, 960, 520),
+        ("document-review", () => new LiteDocumentReviewBlock(), 960, 640),
+        ("document-review-narrow", () => new LiteDocumentReviewBlock(), 480, 900),
     ];
 
     /// <summary>The blocks that are a page of an app, with the place they are in.</summary>
@@ -141,6 +161,8 @@ public sealed partial class MainWindow : Window
         ("product-reviews", () => new LiteProductReviewsBlock(), "home", []),
         ("search-page", () => new LiteSearchPageBlock { Query = "launch" }, "home", []),
         ("search-page-none", () => new LiteSearchPageBlock { Query = "wbsite" }, "home", []),
+        ("column-chooser", () => new LiteColumnChooserBlock(), "home", []),
+        ("audit-log", () => new LiteAuditLogBlock(), "home", ["Settings", "Workspace"]),
         ("app-shell", () => new LiteFilteredListBlock(), "favorites", ["Favorites", "Customers"]),
     ];
 
@@ -367,6 +389,8 @@ public sealed partial class MainWindow : Window
         await CheckWorkflow(Expect);
         await CheckInputs(Expect);
         await CheckShop(Expect);
+        await CheckWork(Expect);
+        await CheckMedia(Expect);
     }
 
     private async Task CheckForms(Action<bool, string> expect)
@@ -772,6 +796,105 @@ public sealed partial class MainWindow : Window
         await Press(Button(reviews, "Post review"));
         expect(review is { Stars: 4, Text: "Bright enough." }, "The review is not sent");
         expect(HasText(reviews, "Eko W."), "The filter stays after a new review");
+    }
+
+    private async Task CheckWork(Action<bool, string> expect)
+    {
+        var board = new LiteKanbanBoardBlock();
+        await Show(board, ElementTheme.Light, 960, 520);
+        Tick(Find<LiteFilterChips>(board).First(), 0);
+        await Task.Delay(300);
+        expect(HasText(board, "Menu for small phones") && !HasText(board, "Agree on the colors"), "The board does not show the tasks of one person");
+        expect(HasText(board, "1 of 6 done"), "The board counts only what is in view");
+
+        var files = new LiteFileBrowserBlock();
+        await Show(files, ElementTheme.Light, 800, 600);
+        var manager = Find<LiteFileManager>(files).First();
+        expect(manager.Files.Count == 9, $"The file browser has {manager.Files.Count} files");
+
+        var task = new LiteTaskDetailBlock();
+        await Show(task, ElementTheme.Light, 800, 760);
+        await Press(Button(task, "Mark as done"));
+        expect(task.Task.State == 3 && IsShown(task, "Open again"), $"A done task has the state {task.Task.State}");
+        var step = Find<CheckBox>(task).ElementAt(2);
+        new ToggleButtonAutomationPeer(step).Toggle();
+        await Task.Delay(100);
+        expect(task.Task.Steps[2].Title == "Try it on three real phones", "The steps change their order");
+        expect(task.Task is { Labels.Count: 2, People.Count: 1 }, "The labels or people of a task are lost");
+
+        var columns = new LiteColumnChooserBlock();
+        await Show(columns, ElementTheme.Light, 800, 480);
+        expect(IsShown(columns, "Columns (4)") && HasText(columns, "On track") && !HasText(columns, "$18,000"), "The table has the wrong columns");
+
+        var sheet = new LiteEditableSheetBlock();
+        await Show(sheet, ElementTheme.Light, 720, 480);
+        expect(HasText(sheet, "$49,900") && !Button(sheet, "Save").IsEnabled, "The sheet does not start with its total");
+        var grid = Find<LiteEditableGrid>(sheet).First();
+        await Press(Find<Button>(grid).Last());
+        expect(HasText(sheet, "1 row changed") && Button(sheet, "Save").IsEnabled, "A new row can not be saved");
+        await Press(Button(sheet, "Discard"));
+        expect(HasText(sheet, "Everything is saved") && grid.Rows.Count == 5, "Discard keeps the new row");
+
+        var log = new LiteAuditLogBlock();
+        await Show(log, ElementTheme.Light, 800, 700);
+        log.Query = "bandung";
+        await Task.Delay(300);
+        expect(HasText(log, "2 entries"), "The log is not searched by place");
+
+        var plan = new LiteProjectTimelineBlock();
+        await Show(plan, ElementTheme.Light, 960, 520);
+        expect(Find<InfoBar>(plan).First() is { Severity: InfoBarSeverity.Success } early && early.Message.Contains(" 2 days "), "The plan does not count its spare days");
+        plan.Tasks = [.. plan.Tasks.Select(one => one.Id == "start" ? one with { End = new DateTime(2027, 3, 1) } : one)];
+        expect(Find<InfoBar>(plan).First() is { Severity: InfoBarSeverity.Warning }, "A late plan does not say so");
+
+        var review = new LiteDocumentReviewBlock();
+        await Show(review, ElementTheme.Light, 960, 640);
+        await Press(Button(review, "Approve"));
+        expect(review.IsApproved && HasText(review, "Approved by you"), "The text is not approved");
+        var thread = Find<LiteCommentThread>(review).First();
+        await Press(Find<Button>(thread).First(one => one.Content as string == LiteDataLabels.Current.Resolve));
+        expect(review.Texts[1].IsResolved && HasText(review, "1 open"), "A talk is not settled");
+    }
+
+    private async Task CheckMedia(Action<bool, string> expect)
+    {
+        var product = new LiteProductDetailBlock { IsAdded = true };
+        LiteProductAddEventArgs? added = null;
+        product.AddClick += (_, e) => added = e;
+        await Show(product, ElementTheme.Light, 800, 760);
+        expect(IsShown(product, "In your cart"), "The product does not say that it is in the cart");
+        Find<RadioButtons>(product).First().SelectedIndex = 1;
+        await Task.Delay(200);
+        Find<NumberBox>(product).First().Value = 3;
+        await Press(Button(product, "Add to cart"));
+        expect(added is { ColorId: "sand", Amount: 3 }, "The wrong product goes in the cart");
+
+        var orders = new LiteOrdersBlock();
+        LitePurchaseEventArgs? action = null;
+        orders.ActionClick += (_, e) => action = e;
+        await Show(orders, ElementTheme.Light, 720, 640);
+        await Task.Delay(300);
+        await Press(Button(orders, "Track"));
+        expect(action is { Number: "10482", Action: LitePurchaseAction.Track }, "The first order can not be tracked");
+        var tabs = Find<SelectorBar>(orders).First();
+        tabs.SelectedItem = tabs.Items[2];
+        await Task.Delay(300);
+        expect(HasText(orders, "Delivered on 11 December") && !HasText(orders, "Arrives Tuesday"), "The orders are not filtered");
+
+        var feed = new LiteSocialFeedBlock();
+        string? post = null;
+        feed.PostClick += (_, text) => post = text;
+        await Show(feed, ElementTheme.Light, 608, 860);
+        Find<TextBox>(feed).First().Text = " Hello ";
+        await Task.Delay(100);
+        await Press(Button(feed, "Post"));
+        expect(post == "Hello", $"The post is {post}");
+
+        var audio = new LiteAudioPageBlock();
+        await Show(audio, ElementTheme.Light, 688, 640);
+        expect(Find<LiteAudioPlayer>(audio).First().Title == "A slow morning", "The newest episode is not in the player");
+        await Press(Button(audio, "Follow"));
+        expect(audio.IsFollowing && IsShown(audio, "Following"), "The show is not followed");
     }
 
     /// <summary>Turns a chip on or off as a click does.</summary>
