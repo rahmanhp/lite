@@ -121,6 +121,7 @@ struct BlockPage: View {
       return CGSize(width: 520, height: 560)
     }
     if name == "block-chat-app" || name == "block-assistant-panel" { return CGSize(width: 760, height: 480) }
+    if name == "block-update-required" { return CGSize(width: 520, height: 460) }
     if name == "block-account-switcher" { return CGSize(width: 300, height: 330) }
     return ["block-sign-in", "block-reset-password", "block-two-step", "block-checklist"].contains(name)
       ? CGSize(width: 480, height: 330) : shell.keys.contains(name) ? CGSize(width: 760, height: 440) : CGSize(width: 520, height: 400)

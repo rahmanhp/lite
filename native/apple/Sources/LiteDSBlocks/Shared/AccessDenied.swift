@@ -65,7 +65,7 @@ public struct LiteAccessDeniedBlock: View {
       } else {
         VStack(alignment: .leading, spacing: LiteTokens.Space.s1) {
           Text(content.note).font(.footnote).foregroundStyle(LiteTokens.Color.fgMuted).accessibilityHidden(true)
-          TextField(content.note, text: $note, prompt: Text(content.notePlaceholder), axis: .vertical)
+          TextField(content.note, text: $note, prompt: Text(content.notePlaceholder).foregroundColor(LiteTokens.Color.fgSubtle), axis: .vertical)
             .lineLimit(3...6)
             .padding(.vertical, LiteTokens.Space.s2)
             .liteTextField()

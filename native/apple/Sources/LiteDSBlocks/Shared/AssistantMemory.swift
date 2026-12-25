@@ -82,7 +82,9 @@ public struct LiteAssistantMemoryBlock: View {
           }
         }
         HStack {
-          TextField(content.field, text: $draft, prompt: Text(content.field)).labelsHidden().onSubmit(add)
+          TextField(content.field, text: $draft, prompt: Text(content.field).foregroundColor(LiteTokens.Color.fgSubtle))
+            .labelsHidden()
+            .onSubmit(add)
           Button(content.add, action: add)
             .buttonStyle(.lite(fillsWidth ? .plain : .bordered))
             .disabled(draft.allSatisfy(\.isWhitespace))

@@ -84,7 +84,7 @@ public struct LiteShareConversationBlock: View {
         .buttonStyle(.lite(.filled, fullWidth: true))
         .keyboardShortcut(.defaultAction)
       }
-      .padding(fillsWidth ? LiteTokens.Space.s6 : 0)
+      .padding(LiteTokens.Space.s6)
     }
     .frame(minWidth: 320)
   }
@@ -104,10 +104,3 @@ public struct LiteShareConversationBlock: View {
     )
   }
 }
-
-/// Buttons fill the width of an iPhone screen, not of a window.
-#if os(iOS)
-private let fillsWidth = true
-#else
-private let fillsWidth = false
-#endif

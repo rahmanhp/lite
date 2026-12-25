@@ -54,6 +54,12 @@ public struct LiteSecuritySettingsContent {
 
   public init() {
     #if os(macOS)
+    passkeyList = [LitePasskey(id: "mac", name: "Mac passkey", details: "Added 12 November, last used today")]
+    sessionList = [
+      LiteSession(id: "mac", name: "Lite on Mac", details: "Jakarta, now", systemImage: "laptopcomputer", isCurrent: true),
+      LiteSession(id: "phone", name: "Lite on iPhone", details: "Jakarta, 2 hours ago", systemImage: "iphone"),
+      LiteSession(id: "ipad", name: "Lite on iPad", details: "Bandung, 3 days ago", systemImage: "ipad"),
+    ]
     addPasskey = "Add Passkey…"
     signOut = "Sign Out"
     signOutAll = "Sign Out of All Other Devices"
