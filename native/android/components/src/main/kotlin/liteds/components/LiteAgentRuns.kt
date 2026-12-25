@@ -39,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
@@ -554,10 +555,12 @@ public fun LiteWorkflowCanvas(
         val middle = Offset(room.width / 2f, room.height / 2f)
         go(scale to middle - (middle - pan.targetValue) * (scale / zoom.targetValue))
     }
-    if (!fitted && room.width > 0) {
+    LaunchedEffect(room) {
+        if (fitted || room.width == 0) return@LaunchedEffect
         fitted = true
         val (scale, place) = fit()
-        scope.launch { zoom.snapTo(scale); pan.snapTo(place) }
+        zoom.snapTo(scale)
+        pan.snapTo(place)
     }
     val dots = colors.lineStrong
     Box(
