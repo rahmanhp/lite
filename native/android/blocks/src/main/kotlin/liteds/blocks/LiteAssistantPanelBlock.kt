@@ -86,7 +86,7 @@ public fun LiteAssistantPanelBlock(
             page()
             LiteExtendedFab(
                 { Text(content.open) },
-                { Icon(LiteBlockIcons.Sparkle, contentDescription = null) },
+                { Icon(LiteBlockIcons.Sparkle, content.open) },
                 { onOpenChange(true) },
                 Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(LiteSpace.S4),
             )

@@ -98,7 +98,7 @@ public fun LiteKnowledgeSourcesBlock(
         modifier = modifier,
         topBar = { BackBar(content.title, content.back, onBack) },
         floatingActionButton = {
-            LiteExtendedFab({ Text(content.add) }, { Icon(LiteBlockIcons.Add, contentDescription = null) }, onAdd)
+            LiteExtendedFab({ Text(content.add) }, { Icon(LiteBlockIcons.Add, content.add) }, onAdd)
         },
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {

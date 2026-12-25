@@ -34,7 +34,10 @@ public fun LiteFab(
     }
 }
 
-/** A floating action button with a label. It shrinks to the icon while [expanded] is false, such as during a scroll. */
+/**
+ * A floating action button with a label. It shrinks to the icon while [expanded] is false, such as during a scroll. TalkBack reads
+ * only the icon, so describe the [icon] with the words of the [text].
+ */
 @Composable
 public fun LiteExtendedFab(
     text: @Composable () -> Unit,

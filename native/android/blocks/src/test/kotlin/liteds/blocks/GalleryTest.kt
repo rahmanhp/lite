@@ -31,6 +31,7 @@ import liteds.components.LitePerson
 import liteds.components.LiteReaction
 import liteds.components.LiteRichText
 import liteds.components.LiteThemeChoice
+import liteds.components.rememberLiteCoachmarkState
 import liteds.components.rememberLiteMediaState
 import liteds.tokens.LiteSpace
 import liteds.tokens.LiteTheme
@@ -486,6 +487,50 @@ class GalleryTest(private val dark: Boolean) {
     @Test
     @Config(qualifiers = "w392dp-h1080dp-xhdpi")
     fun aiUsage() = draw("ai-usage") { LiteAiUsageBlock(true, {}, {}, {}) }
+
+    @Test
+    fun limitReached() = draw("limit-reached") { LiteLimitReachedBlock({}, {}, {}) }
+
+    @Test
+    fun productTour() = draw("product-tour") { LiteProductTourBlock({}, {}, {}, tour = rememberLiteCoachmarkState(initialStep = 1)) }
+
+    @Test
+    fun bulkEdit() = draw("bulk-edit") { LiteBulkEditBlock(LiteBulkEditContent().tasks, {}, initialSelection = setOf("copy", "logos")) }
+
+    @Test
+    fun noteEditor() = draw("note-editor") { LiteNoteEditorBlock(LiteNoteEditorContent().notes, {}, false, initialId = "kickoff") }
+
+    @Test
+    @Config(qualifiers = "w960dp-h800dp-xhdpi")
+    fun noteEditorTablet() = draw("note-editor-tablet") { LiteNoteEditorBlock(LiteNoteEditorContent().notes, {}, true, initialId = "kickoff") }
+
+    @Test
+    fun notificationsInbox() = draw("notifications-inbox") { LiteNotificationsInboxBlock(LiteNotificationsInboxContent().items, {}, {}) }
+
+    @Test
+    @Config(qualifiers = "w960dp-h800dp-xhdpi")
+    fun notificationsInboxTablet() = draw("notifications-inbox-tablet") { LiteNotificationsInboxBlock(LiteNotificationsInboxContent().items, {}, {}, initialId = "invite") }
+
+    @Test
+    fun mailInbox() = draw("mail-inbox") { LiteMailInboxBlock(LiteMailInboxContent().mails, {}, {}, {}) }
+
+    @Test
+    @Config(qualifiers = "w960dp-h800dp-xhdpi")
+    fun mailInboxTablet() = draw("mail-inbox-tablet") { LiteMailInboxBlock(LiteMailInboxContent().mails, {}, {}, {}, initialId = "press") }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1000dp-xhdpi")
+    fun planUsage() = draw("plan-usage") { LitePlanUsageBlock({}, {}, {}, {}, {}, {}) }
+
+    @Test
+    fun photoGallery() = draw("photo-gallery") { LitePhotoGalleryBlock(LiteExamplePhotos, {}) }
+
+    @Test
+    fun articleReader() = draw("article-reader") { LiteArticleReaderBlock(true, {}, {}, {}) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1100dp-xhdpi")
+    fun serviceStatus() = draw("service-status") { LiteServiceStatusBlock(false, {}, {}) }
 
     @Test
     fun audioPage() = draw("audio-page") { LiteAudioPageBlock(false, {}, {}) }

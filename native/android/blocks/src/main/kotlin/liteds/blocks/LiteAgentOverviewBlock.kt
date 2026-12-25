@@ -129,7 +129,7 @@ public fun LiteAgentOverviewBlock(
         modifier = modifier,
         topBar = { TitleBar(content.title) },
         bottomBar = bottomBar,
-        floatingActionButton = { LiteExtendedFab({ Text(content.add) }, { Icon(LiteBlockIcons.Add, null) }, onAdd) },
+        floatingActionButton = { LiteExtendedFab({ Text(content.add) }, { Icon(LiteBlockIcons.Add, content.add) }, onAdd) },
     ) { padding ->
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),

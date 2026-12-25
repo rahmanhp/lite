@@ -627,6 +627,88 @@ class BlocksTest {
         compose.onNodeWithText("$71.60", useUnmergedTree = true).assertExists()
     }
 
+    @Test
+    fun aTourStartsWhenAskedAndEndsWithItsLastStep() {
+        show { LiteProductTourBlock({}, {}, {}) }
+        compose.onNodeWithText("Start here").assertDoesNotExist()
+        compose.onNodeWithText("Take the tour").performClick()
+        compose.onNodeWithText("Start here").assertExists()
+        compose.onNodeWithText("Next").performClick()
+        compose.onNodeWithText("Bring your team").assertExists()
+        compose.onNodeWithText("Next").performClick()
+        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithText("Take it again").assertExists()
+    }
+
+    @Test
+    fun manyTasksChangeAtOnceAndComeBack() {
+        var tasks by mutableStateOf(LiteBulkEditContent().tasks)
+        show { LiteBulkEditBlock(tasks, { tasks = it }) }
+        compose.onNodeWithText("Select all").performClick()
+        compose.onNodeWithContentDescription("Archive").performClick()
+        assertEquals(0, tasks.size)
+        compose.onNodeWithText("5 archived").assertExists()
+        compose.onNodeWithText("Undo").performClick()
+        compose.waitForIdle()
+        assertEquals(5, tasks.size)
+    }
+
+    @Test
+    fun aNewNoteOpensEmpty() {
+        var notes by mutableStateOf(LiteNoteEditorContent().notes)
+        show { LiteNoteEditorBlock(notes, { notes = it }, isSaving = false) }
+        compose.onNodeWithContentDescription("New note").performClick()
+        compose.waitForIdle()
+        assertEquals(4, notes.size)
+        assertEquals("own", notes.last().folder)
+        compose.onNodeWithText("Saved").assertExists()
+    }
+
+    @Test
+    fun aMessageIsReadAndAnInviteAnswered() {
+        var items by mutableStateOf(LiteNotificationsInboxContent().items)
+        show { LiteNotificationsInboxBlock(items, { items = it }, {}) }
+        compose.onNodeWithText("Bima invited you to Spring campaign").performClick()
+        compose.waitForIdle()
+        assertEquals(false, items[1].isUnread)
+        compose.onNodeWithText("Decline").performClick()
+        assertEquals(false, items[1].isAccepted)
+        compose.onNodeWithText("You said no. They get a short message.").assertExists()
+    }
+
+    @Test
+    fun aDeletedMailComesBack() {
+        var mails by mutableStateOf(LiteMailInboxContent().mails)
+        show { LiteMailInboxBlock(mails, { mails = it }, {}, {}) }
+        compose.onNodeWithText("Print proofs for Friday", useUnmergedTree = true).performClick()
+        compose.waitForIdle()
+        assertEquals(false, mails[0].isUnread)
+        compose.onNodeWithContentDescription("Delete").performClick()
+        compose.waitForIdle()
+        assertEquals(LiteMailFolder.Trash, mails[0].folder)
+        compose.onNodeWithText("Undo").performClick()
+        compose.waitForIdle()
+        assertEquals(LiteMailFolder.Inbox, mails[0].folder)
+    }
+
+    @Test
+    fun photosAreFilteredAndOpened() {
+        show { LitePhotoGalleryBlock(LiteExamplePhotos, {}) }
+        compose.onNodeWithText("Evening").performClick()
+        compose.onNodeWithContentDescription("Open Green hills at noon").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Open A red evening").performClick()
+        compose.onNodeWithText("Wednesday, 17:55").assertExists()
+    }
+
+    @Test
+    fun peopleAreToldWhenAServiceWorksAgain() {
+        var follows by mutableStateOf(false)
+        show { LiteServiceStatusBlock(follows, { follows = it }, {}) }
+        compose.onNodeWithText("Tell me when it is fixed").performClick()
+        compose.onNodeWithText("We will tell you").assertExists()
+        compose.onNodeWithContentDescription("Last 30 days: 2 slow, 1 with an outage").assertExists()
+    }
+
     private fun field(label: String) = compose.onNode(hasSetTextAction() and hasText(label))
 
     private fun show(content: @Composable () -> Unit) = compose.setContent { LiteMaterialTheme(dark = false) { content() } }
