@@ -538,15 +538,15 @@ class BlocksTest {
 
     @Test
     fun ordersAreFilteredAndOpen() {
-        var did: Pair<String, LiteOrderAction>? = null
+        var did: Pair<String, LitePurchaseAction>? = null
         show { LiteOrdersBlock({ number, action -> did = number to action }, {}) }
         compose.onNodeWithText("Track").performScrollTo().performClick()
-        assertEquals("10482" to LiteOrderAction.Track, did)
+        assertEquals("10482" to LitePurchaseAction.Track, did)
         compose.onAllNodesWithText("Delivered").onFirst().performClick()
         compose.onNodeWithText("Arrives Tuesday").assertDoesNotExist()
         compose.onNodeWithText("Delivered on 11 December").performClick()
         compose.onNodeWithText("Send back").performClick()
-        assertEquals("10391" to LiteOrderAction.SendBack, did)
+        assertEquals("10391" to LitePurchaseAction.SendBack, did)
     }
 
     @Test

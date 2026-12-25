@@ -136,7 +136,51 @@ final class LiteBlocksTests: XCTestCase {
     XCTAssertFalse(LiteBookMeetingBlock.isEmail("ana@example"))
   }
 
+  func testHiddenCardsKeepTheirPlace() {
+    let old = ["a", "b", "c", "d"].map { LiteKanbanCard(id: $0, title: $0) }
+    let new = [old[3], old[0]]
+    let merged = LiteKanbanBoardBlock.merged(new, into: old) { ["a", "d"].contains($0.id) }
+    XCTAssertEqual(merged.map(\.id), ["d", "a", "b", "c"])
+  }
+
+  func testAFolderIsDeletedWithWhatIsInIt() {
+    let files = LiteFileBrowserBlock.removing("design", from: LiteFile.examples)
+    XCTAssertEqual(files.map(\.id), ["contracts", "plan", "budget", "film", "old", "harbor"])
+  }
+
   #if os(macOS)
+  func testABudgetRowSurvivesTheGrid() {
+    let rows = LiteBudgetRow.examples
+    XCTAssertEqual(rows.map(LiteEditableSheetBlock.cells).map(LiteEditableSheetBlock.row), rows)
+    var cells = LiteEditableSheetBlock.cells(rows[0])
+    cells.cells["first"] = "1,250"
+    XCTAssertEqual(LiteEditableSheetBlock.row(cells).first, 1250)
+  }
+
+  func testTheLogIsSearchedAndFiltered() {
+    let entries = LiteAuditEntry.examples
+    XCTAssertEqual(LiteAuditLogBlock.found(entries, query: "bandung", kinds: [], people: []).map(\.id), ["2", "6"])
+    XCTAssertEqual(LiteAuditLogBlock.found(entries, query: "", kinds: [0], people: ["nadia"]).map(\.id), ["5"])
+  }
+
+  func testAPlanKnowsItsSpareDays() {
+    var tasks = LiteProjectTimelineBlock.exampleTasks
+    let goal = LiteProjectTimelineBlock.exampleDay(2, 26)
+    XCTAssertEqual(LiteProjectTimelineBlock.spare(tasks, goal: goal), 2)
+    tasks[5].end = LiteProjectTimelineBlock.exampleDay(3, 1)
+    XCTAssertEqual(LiteProjectTimelineBlock.spare(tasks, goal: goal), -3)
+  }
+
+  func testAPassageIsMarkedUntilItIsResolved() {
+    var part = LiteReviewPart.examples[1]
+    let fills = { (part: LiteReviewPart) in
+      LiteDocumentReviewBlock.marked(part, isActive: false).runs.filter { $0.swiftUI.backgroundColor != nil }.count
+    }
+    XCTAssertEqual(fills(part), 1)
+    part.isResolved = true
+    XCTAssertEqual(fills(part), 0)
+  }
+
   func testAStepComesAfterTheChosenOne() {
     let steps = LiteWorkflowItem.examples
     let new = LiteWorkflowItem(id: "new", kind: .tool, title: "")

@@ -50,15 +50,15 @@ import liteds.tokens.LiteSpace
 import liteds.tokens.LiteTheme
 
 /** Where an order is. */
-public enum class LiteOrderState { OnTheWay, Delivered, SentBack }
+public enum class LitePurchaseState { OnTheWay, Delivered, SentBack }
 
 /** What people can do with an order. */
-public enum class LiteOrderAction { Track, BuyAgain, SendBack, Invoice }
+public enum class LitePurchaseAction { Track, BuyAgain, SendBack, Invoice }
 
 /** One order in [LiteOrdersBlock]. [items] are the products with what they cost. */
-public data class LiteOrder(
+public data class LitePurchase(
     val number: String,
-    val state: LiteOrderState,
+    val state: LitePurchaseState,
     val headline: String,
     val placed: String,
     val total: String,
@@ -85,17 +85,17 @@ public data class LiteOrdersContent(
     val sendBack: String = "Send back",
     val invoice: String = "Invoice",
     val nothing: String = "No orders here.",
-    val orders: List<LiteOrder> = listOf(
-        LiteOrder(
-            "10482", LiteOrderState.OnTheWay, "Arrives Tuesday", "24 December 2026", "$148.00", "Visa ending in 4242",
+    val orders: List<LitePurchase> = listOf(
+        LitePurchase(
+            "10482", LitePurchaseState.OnTheWay, "Arrives Tuesday", "24 December 2026", "$148.00", "Visa ending in 4242",
             "Jl. Melati 12, Bandung", listOf("Desk lamp" to "2 × $39.00", "Wool rug, small" to "$70.00"),
         ),
-        LiteOrder(
-            "10391", LiteOrderState.Delivered, "Delivered on 11 December", "8 December 2026", "$120.00", "Bank transfer",
+        LitePurchase(
+            "10391", LitePurchaseState.Delivered, "Delivered on 11 December", "8 December 2026", "$120.00", "Bank transfer",
             "Jl. Melati 12, Bandung", listOf("Oak shelf" to "$120.00"),
         ),
-        LiteOrder(
-            "10117", LiteOrderState.SentBack, "Money sent on 25 November", "14 November 2026", "$89.00", "Visa ending in 4242",
+        LitePurchase(
+            "10117", LitePurchaseState.SentBack, "Money sent on 25 November", "14 November 2026", "$89.00", "Visa ending in 4242",
             "Pick-up point, Dago", listOf("Floor lamp" to "$89.00"),
         ),
     ),
@@ -105,14 +105,14 @@ public data class LiteOrdersContent(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 public fun LiteOrdersBlock(
-    onAction: (orderNumber: String, action: LiteOrderAction) -> Unit,
+    onAction: (orderNumber: String, action: LitePurchaseAction) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     content: LiteOrdersContent = LiteOrdersContent(),
 ) {
     var filter by rememberSaveable { mutableIntStateOf(0) }
     var open by rememberSaveable { mutableStateOf(content.orders.firstOrNull()?.number) }
-    val shown = content.orders.filter { filter == 0 || it.state == if (filter == 1) LiteOrderState.OnTheWay else LiteOrderState.Delivered }
+    val shown = content.orders.filter { filter == 0 || it.state == if (filter == 1) LitePurchaseState.OnTheWay else LitePurchaseState.Delivered }
 
     Scaffold(
         modifier = modifier,
@@ -149,7 +149,7 @@ public fun LiteOrdersBlock(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun OrderCard(order: LiteOrder, content: LiteOrdersContent, isOpen: Boolean, onOpen: () -> Unit, onAction: (LiteOrderAction) -> Unit) {
+private fun OrderCard(order: LitePurchase, content: LiteOrdersContent, isOpen: Boolean, onOpen: () -> Unit, onAction: (LitePurchaseAction) -> Unit) {
     val colors = LiteTheme.colors
     LiteCard(Modifier.fillMaxWidth(), LiteCardVariant.Outlined, contentPadding = PaddingValues(0.dp)) {
         Row(
@@ -162,9 +162,9 @@ private fun OrderCard(order: LiteOrder, content: LiteOrdersContent, isOpen: Bool
                 Text("${content.number(order.number)} · ${order.total}", color = colors.fgMuted, style = MaterialTheme.typography.bodyMedium)
             }
             when (order.state) {
-                LiteOrderState.OnTheWay -> Pill(content.onTheWay, colors.link, colors.primarySubtle)
-                LiteOrderState.Delivered -> Pill(content.delivered, colors.success, colors.successSubtle)
-                LiteOrderState.SentBack -> Pill(content.sentBack, colors.fgMuted, colors.muted)
+                LitePurchaseState.OnTheWay -> Pill(content.onTheWay, colors.link, colors.primarySubtle)
+                LitePurchaseState.Delivered -> Pill(content.delivered, colors.success, colors.successSubtle)
+                LitePurchaseState.SentBack -> Pill(content.sentBack, colors.fgMuted, colors.muted)
             }
             Icon(if (isOpen) LiteBlockIcons.ChevronUp else LiteBlockIcons.ChevronDown, contentDescription = null, tint = colors.fgMuted)
         }
@@ -190,15 +190,15 @@ private fun OrderCard(order: LiteOrder, content: LiteOrdersContent, isOpen: Bool
                     ),
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(LiteSpace.S2)) {
-                    if (order.state == LiteOrderState.OnTheWay) {
-                        LiteButton({ onAction(LiteOrderAction.Track) }) { Text(content.track) }
+                    if (order.state == LitePurchaseState.OnTheWay) {
+                        LiteButton({ onAction(LitePurchaseAction.Track) }) { Text(content.track) }
                     } else {
-                        LiteButton({ onAction(LiteOrderAction.BuyAgain) }) { Text(content.again) }
+                        LiteButton({ onAction(LitePurchaseAction.BuyAgain) }) { Text(content.again) }
                     }
-                    if (order.state == LiteOrderState.Delivered) {
-                        LiteButton({ onAction(LiteOrderAction.SendBack) }, variant = LiteButtonVariant.Outlined) { Text(content.sendBack) }
+                    if (order.state == LitePurchaseState.Delivered) {
+                        LiteButton({ onAction(LitePurchaseAction.SendBack) }, variant = LiteButtonVariant.Outlined) { Text(content.sendBack) }
                     }
-                    LiteButton({ onAction(LiteOrderAction.Invoice) }, variant = LiteButtonVariant.Text) { Text(content.invoice) }
+                    LiteButton({ onAction(LitePurchaseAction.Invoice) }, variant = LiteButtonVariant.Text) { Text(content.invoice) }
                 }
             }
         }

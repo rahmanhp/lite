@@ -87,6 +87,22 @@ struct BlockPage: View {
     "block-survey-score",
     "block-survey-reasons",
     "block-api-keys",
+    "block-kanban-board",
+    "block-project-home",
+    "block-team-calendar",
+    "block-file-browser",
+    "block-task-detail",
+    "block-product-detail",
+    "block-orders",
+    "block-order-tracking",
+    "block-social-feed",
+    "block-audio-page",
+    "block-video-page",
+    "block-column-chooser",
+    "block-editable-sheet",
+    "block-audit-log",
+    "block-project-timeline",
+    "block-document-review",
     "block-whats-new",
   ].filter { isOnThisSystem($0) }
   let name: String
@@ -95,7 +111,10 @@ struct BlockPage: View {
   /// are only for the Mac.
   private static func isOnThisSystem(_ name: String) -> Bool {
     #if os(iOS)
-    !["block-csv-import", "block-expandable-table", "block-roles-permissions", "block-workflow-builder", "block-api-keys"].contains(name)
+    ![
+      "block-csv-import", "block-expandable-table", "block-roles-permissions", "block-workflow-builder", "block-api-keys",
+      "block-column-chooser", "block-editable-sheet", "block-audit-log", "block-project-timeline", "block-document-review",
+    ].contains(name)
     #else
     name != "block-list-detail"
     #endif
@@ -167,6 +186,7 @@ struct BlockPage: View {
     if ["block-people-directory", "block-search-page", "block-cart", "block-writing-assistant", "block-api-keys"].contains(name) {
       return CGSize(width: 600, height: 560)
     }
+    if DataBlock.names.contains(name) { return CGSize(width: 860, height: 640) }
     if name == "block-product-catalog" || name == "block-book-meeting" { return CGSize(width: 760, height: 640) }
     if name == "block-direct-messages" || name == "block-record-panel" || name == "block-expandable-table" {
       return CGSize(width: 760, height: 440)
@@ -441,6 +461,7 @@ private struct SharedBlock: View {
       "block-book-guest", "block-product-catalog", "block-cart", "block-checkout", "block-product-reviews", "block-search-page",
       "block-survey-score", "block-survey-reasons":
       inputs
+    case let name where DataBlock.names.contains(name): DataBlock(name: name)
     default: assistant
     }
   }
