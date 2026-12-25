@@ -16,8 +16,8 @@
     </Style>
   </UserControl.Resources>
 
-  <ScrollViewer Padding="24" Background="{ThemeResource LiteBgBrush}">
-    <StackPanel Spacing="{StaticResource LiteSpace2}">
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel Padding="24" Spacing="{StaticResource LiteSpace2}">
       <TextBlock Margin="0,0,0,4" AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" />
       <Grid Style="{StaticResource Card}">
         <Grid.ColumnDefinitions>

@@ -32,11 +32,11 @@
     </DataTemplate>
   </UserControl.Resources>
 
-  <ScrollViewer Padding="24" Background="{ThemeResource LiteBgBrush}">
-    <StackPanel MaxWidth="1000" Spacing="{StaticResource LiteSpace2}">
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="1048" Padding="24" Spacing="{StaticResource LiteSpace2}">
       <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
       <TextBlock Style="{StaticResource Section}" Text="{x:Bind Words.Theme}" />
-      <Grid ColumnSpacing="16" MaxWidth="560" HorizontalAlignment="Left">
+      <Grid ColumnSpacing="16" HorizontalAlignment="Left">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="*" />
@@ -44,7 +44,7 @@
         </Grid.ColumnDefinitions>
         <RadioButton x:Name="SystemButton" MinWidth="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" AutomationProperties.Name="{x:Bind Words.System}" Checked="OnTheme" GroupName="LiteTheme">
           <StackPanel Spacing="8">
-            <Border Height="64" BorderBrush="{ThemeResource LiteLineStrongBrush}" BorderThickness="1" CornerRadius="4">
+            <Border Width="96" Height="64" HorizontalAlignment="Left" BorderBrush="{ThemeResource LiteLineStrongBrush}" BorderThickness="1" CornerRadius="4">
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
@@ -59,7 +59,7 @@
         </RadioButton>
         <RadioButton x:Name="LightButton" Grid.Column="1" MinWidth="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" AutomationProperties.Name="{x:Bind Words.Light}" Checked="OnTheme" GroupName="LiteTheme">
           <StackPanel Spacing="8">
-            <Border Height="64" BorderBrush="{ThemeResource LiteLineStrongBrush}" BorderThickness="1" CornerRadius="4">
+            <Border Width="96" Height="64" HorizontalAlignment="Left" BorderBrush="{ThemeResource LiteLineStrongBrush}" BorderThickness="1" CornerRadius="4">
               <ContentControl HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Content="" ContentTemplate="{StaticResource Picture}" IsTabStop="False" RequestedTheme="Light" />
             </Border>
             <TextBlock Text="{x:Bind Words.Light}" />
@@ -67,7 +67,7 @@
         </RadioButton>
         <RadioButton x:Name="DarkButton" Grid.Column="2" MinWidth="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" AutomationProperties.Name="{x:Bind Words.Dark}" Checked="OnTheme" GroupName="LiteTheme">
           <StackPanel Spacing="8">
-            <Border Height="64" BorderBrush="{ThemeResource LiteLineStrongBrush}" BorderThickness="1" CornerRadius="4">
+            <Border Width="96" Height="64" HorizontalAlignment="Left" BorderBrush="{ThemeResource LiteLineStrongBrush}" BorderThickness="1" CornerRadius="4">
               <ContentControl HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Content="" ContentTemplate="{StaticResource Picture}" IsTabStop="False" RequestedTheme="Dark" />
             </Border>
             <TextBlock Text="{x:Bind Words.Dark}" />

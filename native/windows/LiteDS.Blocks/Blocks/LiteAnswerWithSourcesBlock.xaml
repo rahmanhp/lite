@@ -14,8 +14,8 @@
     </Style>
   </UserControl.Resources>
 
-  <ScrollViewer Padding="24" Background="{ThemeResource LiteBgBrush}">
-    <StackPanel MaxWidth="720" Spacing="{StaticResource LiteSpace5}">
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="768" Padding="24" Spacing="{StaticResource LiteSpace5}">
       <chat:LiteMessage Sender="User" Text="{x:Bind Words.Question}" />
       <chat:LiteMessage>
         <StackPanel Spacing="12">

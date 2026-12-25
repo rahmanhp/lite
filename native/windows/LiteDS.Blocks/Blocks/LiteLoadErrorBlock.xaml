@@ -9,8 +9,8 @@
     </Style>
   </UserControl.Resources>
 
-  <ScrollViewer Padding="24" Background="{ThemeResource LiteBgBrush}">
-    <StackPanel MaxWidth="440" VerticalAlignment="Center" Spacing="{StaticResource LiteSpace2}">
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="488" Padding="24" VerticalAlignment="Center" Spacing="{StaticResource LiteSpace2}">
       <Border Width="48" Height="48" HorizontalAlignment="Center" Background="{ThemeResource LiteDangerSubtleBrush}" CornerRadius="8">
         <FontIcon FontSize="20" Foreground="{ThemeResource LiteDangerBrush}" Glyph="&#xE783;" />
       </Border>

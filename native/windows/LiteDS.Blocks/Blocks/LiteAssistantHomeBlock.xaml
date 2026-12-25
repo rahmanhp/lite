@@ -18,8 +18,8 @@
     </Style>
   </UserControl.Resources>
 
-  <ScrollViewer Padding="24" Background="{ThemeResource LiteBgBrush}">
-    <StackPanel MaxWidth="560" Spacing="{StaticResource LiteSpace4}">
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="608" Padding="24" Spacing="{StaticResource LiteSpace4}">
       <StackPanel Margin="0,16,0,0" Spacing="{StaticResource LiteSpace1}">
         <TextBlock HorizontalAlignment="Center" AutomationProperties.HeadingLevel="Level1" HorizontalTextAlignment="Center" Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
         <TextBlock HorizontalAlignment="Center" HorizontalTextAlignment="Center" Style="{StaticResource Muted}" Text="{x:Bind Words.Text}" />

@@ -12,7 +12,7 @@
     </Style>
   </UserControl.Resources>
 
-  <SplitView x:Name="Split" DisplayMode="Inline" OpenPaneLength="300" PaneBackground="{ThemeResource LiteBgBrush}" PaneClosed="OnClosed" PanePlacement="Right" SizeChanged="OnSize">
+  <SplitView x:Name="Split" Background="{ThemeResource LiteBgBrush}" DisplayMode="Inline" OpenPaneLength="300" PaneBackground="{ThemeResource LiteBgBrush}" PaneClosed="OnClosed" PanePlacement="Right" SizeChanged="OnSize">
     <SplitView.Pane>
       <Grid BorderBrush="{ThemeResource LiteLineBrush}" BorderThickness="1,0,0,0">
         <Grid.RowDefinitions>

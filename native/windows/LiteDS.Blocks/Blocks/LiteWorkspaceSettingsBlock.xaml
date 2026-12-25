@@ -21,44 +21,49 @@
     </Style>
   </UserControl.Resources>
 
-  <ScrollViewer Padding="24" Background="{ThemeResource LiteBgBrush}">
-    <StackPanel MaxWidth="1000" Spacing="{StaticResource LiteSpace6}">
-      <StackPanel MaxWidth="480" HorizontalAlignment="Left" Spacing="{StaticResource LiteSpace4}">
-        <StackPanel Spacing="{StaticResource LiteSpace1}">
-          <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
-          <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.Text}" />
-        </StackPanel>
-        <StackPanel Orientation="Horizontal" Spacing="16">
-          <Border Width="64" Height="64" AutomationProperties.AccessibilityView="Raw" Background="{ThemeResource LiteInverseBrush}" CornerRadius="8">
-            <TextBlock x:Name="Letter" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Foreground="{ThemeResource LiteBgBrush}" Style="{StaticResource SubtitleTextBlockStyle}" />
-          </Border>
-          <StackPanel VerticalAlignment="Center" Spacing="4">
-            <Button Click="OnLogo" Content="{x:Bind Words.Logo}" />
-            <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.LogoHint}" />
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="1048" Padding="24" Spacing="{StaticResource LiteSpace6}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" MaxWidth="480" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Spacing="{StaticResource LiteSpace4}">
+          <StackPanel Spacing="{StaticResource LiteSpace1}">
+            <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
+            <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.Text}" />
           </StackPanel>
-        </StackPanel>
-        <TextBox x:Name="NameBox" Header="{x:Bind Words.Name}" TextChanged="OnChange" />
-        <StackPanel Spacing="{StaticResource LiteSpace1}">
-          <TextBlock x:Name="AddressLabel" Margin="0,0,0,4" Text="{x:Bind Words.Address}" />
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Border Padding="12,0" Background="{ThemeResource LiteMutedBrush}" BorderBrush="{ThemeResource LiteLineStrongBrush}" BorderThickness="1,1,0,1" CornerRadius="4,0,0,4">
-              <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource LiteFgMutedBrush}" Text="{x:Bind Words.AddressPrefix}" />
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <Border Width="64" Height="64" AutomationProperties.AccessibilityView="Raw" Background="{ThemeResource LiteInverseBrush}" CornerRadius="8">
+              <TextBlock x:Name="Letter" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Foreground="{ThemeResource LiteBgBrush}" Style="{StaticResource SubtitleTextBlockStyle}" />
             </Border>
-            <TextBox x:Name="AddressBox" Grid.Column="1" AutomationProperties.LabeledBy="{x:Bind AddressLabel}" CornerRadius="0,4,4,0" IsSpellCheckEnabled="False" TextChanged="OnChange" />
-          </Grid>
-          <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.AddressHint}" />
+            <StackPanel VerticalAlignment="Center" Spacing="4">
+              <Button Click="OnLogo" Content="{x:Bind Words.Logo}" />
+              <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.LogoHint}" />
+            </StackPanel>
+          </StackPanel>
+          <TextBox x:Name="NameBox" Header="{x:Bind Words.Name}" TextChanged="OnChange" />
+          <StackPanel Spacing="{StaticResource LiteSpace1}">
+            <TextBlock x:Name="AddressLabel" Margin="0,0,0,4" Text="{x:Bind Words.Address}" />
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Border Padding="12,0" Background="{ThemeResource LiteMutedBrush}" BorderBrush="{ThemeResource LiteLineStrongBrush}" BorderThickness="1,1,0,1" CornerRadius="4,0,0,4">
+                <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource LiteFgMutedBrush}" Text="{x:Bind Words.AddressPrefix}" />
+              </Border>
+              <TextBox x:Name="AddressBox" Grid.Column="1" AutomationProperties.LabeledBy="{x:Bind AddressLabel}" CornerRadius="0,4,4,0" IsSpellCheckEnabled="False" TextChanged="OnChange" />
+            </Grid>
+            <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.AddressHint}" />
+          </StackPanel>
+          <ComboBox x:Name="LanguageBox" MinWidth="240" Header="{x:Bind Words.Language}" ItemsSource="{x:Bind Words.Languages}" SelectionChanged="OnChange" />
+          <Button x:Name="SaveButton" Click="OnSave" Content="{x:Bind Words.Save}" IsEnabled="False" Style="{StaticResource AccentButtonStyle}">
+            <Button.KeyboardAccelerators>
+              <KeyboardAccelerator Key="S" Modifiers="Control" />
+            </Button.KeyboardAccelerators>
+          </Button>
         </StackPanel>
-        <ComboBox x:Name="LanguageBox" MinWidth="240" Header="{x:Bind Words.Language}" ItemsSource="{x:Bind Words.Languages}" SelectionChanged="OnChange" />
-        <Button x:Name="SaveButton" Click="OnSave" Content="{x:Bind Words.Save}" IsEnabled="False" Style="{StaticResource AccentButtonStyle}">
-          <Button.KeyboardAccelerators>
-            <KeyboardAccelerator Key="S" Modifiers="Control" />
-          </Button.KeyboardAccelerators>
-        </Button>
-      </StackPanel>
+      </Grid>
       <Grid Style="{StaticResource Card}">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*" />

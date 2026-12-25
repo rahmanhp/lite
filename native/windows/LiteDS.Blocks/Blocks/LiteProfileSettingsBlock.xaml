@@ -18,27 +18,32 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <ScrollViewer Padding="24">
-      <StackPanel MaxWidth="480" HorizontalAlignment="Left" Spacing="{StaticResource LiteSpace4}">
-        <StackPanel Spacing="{StaticResource LiteSpace1}">
-          <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
-          <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.Text}" />
-        </StackPanel>
-        <StackPanel Orientation="Horizontal" Spacing="16">
-          <PersonPicture x:Name="Picture" Width="64" Height="64" AutomationProperties.AccessibilityView="Raw" />
-          <StackPanel VerticalAlignment="Center" Spacing="4">
-            <Button Click="OnPhoto" Content="{x:Bind Words.ChangePhoto}" />
-            <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.PhotoHint}" />
+    <ScrollViewer>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" MaxWidth="528" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Padding="24" Spacing="{StaticResource LiteSpace4}">
+          <StackPanel Spacing="{StaticResource LiteSpace1}">
+            <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
+            <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.Text}" />
           </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <PersonPicture x:Name="Picture" Width="64" Height="64" AutomationProperties.AccessibilityView="Raw" />
+            <StackPanel VerticalAlignment="Center" Spacing="4">
+              <Button Click="OnPhoto" Content="{x:Bind Words.ChangePhoto}" />
+              <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.PhotoHint}" />
+            </StackPanel>
+          </StackPanel>
+          <TextBox x:Name="NameBox" Header="{x:Bind Words.Name}" TextChanged="OnChange" />
+          <TextBox x:Name="RoleBox" Header="{x:Bind Words.Role}" TextChanged="OnChange" />
+          <StackPanel Spacing="{StaticResource LiteSpace1}">
+            <TextBox x:Name="AboutBox" MinHeight="96" AcceptsReturn="True" Header="{x:Bind Words.About}" MaxLength="{x:Bind Words.AboutLength}" TextChanged="OnChange" TextWrapping="Wrap" />
+            <TextBlock x:Name="AboutLeft" Style="{StaticResource Details}" />
+          </StackPanel>
+          <ComboBox x:Name="ZoneBox" MinWidth="240" Header="{x:Bind Words.TimeZone}" ItemsSource="{x:Bind Words.TimeZones}" SelectionChanged="OnChange" />
         </StackPanel>
-        <TextBox x:Name="NameBox" Header="{x:Bind Words.Name}" TextChanged="OnChange" />
-        <TextBox x:Name="RoleBox" Header="{x:Bind Words.Role}" TextChanged="OnChange" />
-        <StackPanel Spacing="{StaticResource LiteSpace1}">
-          <TextBox x:Name="AboutBox" MinHeight="96" AcceptsReturn="True" Header="{x:Bind Words.About}" MaxLength="{x:Bind Words.AboutLength}" TextChanged="OnChange" TextWrapping="Wrap" />
-          <TextBlock x:Name="AboutLeft" Style="{StaticResource Details}" />
-        </StackPanel>
-        <ComboBox x:Name="ZoneBox" MinWidth="240" Header="{x:Bind Words.TimeZone}" ItemsSource="{x:Bind Words.TimeZones}" SelectionChanged="OnChange" />
-      </StackPanel>
+      </Grid>
     </ScrollViewer>
     <Grid x:Name="SaveBar" Grid.Row="1" Padding="24,12" BorderBrush="{ThemeResource LiteLineBrush}" BorderThickness="0,1,0,0" ColumnSpacing="8" Visibility="Collapsed">
       <Grid.ColumnDefinitions>

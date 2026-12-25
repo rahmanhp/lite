@@ -39,8 +39,8 @@
     </Style>
   </UserControl.Resources>
 
-  <ScrollViewer Padding="24" Background="{ThemeResource LiteBgBrush}">
-    <StackPanel MaxWidth="1000" Spacing="{StaticResource LiteSpace2}">
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="1048" Padding="24" Spacing="{StaticResource LiteSpace2}">
       <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
       <Grid Style="{StaticResource Card}">
         <Grid.ColumnDefinitions>

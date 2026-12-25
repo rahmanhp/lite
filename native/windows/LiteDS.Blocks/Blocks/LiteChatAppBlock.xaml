@@ -12,7 +12,7 @@
     </Style>
   </UserControl.Resources>
 
-  <SplitView x:Name="Split" DisplayMode="Inline" IsPaneOpen="True" OpenPaneLength="240" PaneBackground="{ThemeResource LiteSurfaceBrush}" SizeChanged="OnSize">
+  <SplitView x:Name="Split" Background="{ThemeResource LiteLineBrush}" DisplayMode="Inline" IsPaneOpen="True" OpenPaneLength="240" PaneBackground="{ThemeResource LiteSurfaceBrush}" SizeChanged="OnSize">
     <SplitView.Pane>
       <chat:LiteConversationList x:Name="List" Margin="4,8" AutomationProperties.Name="{x:Bind Words.Conversations}" CanCreate="True" NewClick="OnNew" SelectionChanged="OnSelect" />
     </SplitView.Pane>

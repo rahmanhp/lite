@@ -4,6 +4,7 @@ using System.Linq;
 using LiteDS.Components;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Media;
 
 namespace LiteDS.Blocks;
 
@@ -68,7 +69,13 @@ public sealed partial class LiteAnswerWithSourcesBlock : UserControl
         {
             text.Inlines.Add(new Run { Text = claim.Text + " " });
             if (claim.Source < 0 || claim.Source >= Words.Sources.Count) continue;
-            var mark = new LiteSourceMark { Number = claim.Source + 1, Source = Words.Sources[claim.Source] };
+            // It stands on the line of the text: the transform centers it on the letters.
+            var mark = new LiteSourceMark
+            {
+                Number = claim.Source + 1,
+                Source = Words.Sources[claim.Source],
+                RenderTransform = new TranslateTransform { Y = 5 },
+            };
             mark.SourceClick += OnSource;
             text.Inlines.Add(new InlineUIContainer { Child = mark });
             text.Inlines.Add(new Run { Text = " " });

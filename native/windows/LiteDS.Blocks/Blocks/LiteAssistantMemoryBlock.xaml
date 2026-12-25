@@ -32,8 +32,8 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <ScrollViewer Padding="24">
-      <StackPanel MaxWidth="1000" Spacing="{StaticResource LiteSpace2}">
+    <ScrollViewer>
+      <StackPanel MaxWidth="1048" Padding="24" Spacing="{StaticResource LiteSpace2}">
         <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
         <Grid Margin="0,4,0,0" Style="{StaticResource Card}">
           <Grid.ColumnDefinitions>

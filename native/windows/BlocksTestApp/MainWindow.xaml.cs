@@ -341,7 +341,16 @@ public sealed partial class MainWindow : Window
     }
 
     private static bool IsShown(DependencyObject parent, string name) =>
-        Find<Button>(parent).Any(button => button.Content as string == name && button.ActualWidth > 0);
+        Find<Button>(parent).Any(button => button.Content as string == name && IsVisible(button));
+
+    private static bool IsVisible(DependencyObject? element)
+    {
+        for (; element is not null; element = VisualTreeHelper.GetParent(element))
+        {
+            if (element is UIElement { Visibility: Visibility.Collapsed }) return false;
+        }
+        return true;
+    }
 
     private static Button Button(DependencyObject parent, string name) =>
         Find<Button>(parent).First(button => button.Content as string == name);

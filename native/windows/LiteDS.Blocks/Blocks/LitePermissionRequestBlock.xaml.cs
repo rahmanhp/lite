@@ -29,7 +29,7 @@ public sealed class LitePermissionRequestWords
     [
         new("notifications", "Notifications", "Hear about replies and due dates. No marketing.", "\uEA8F"),
         new("camera", "Camera", "Scan a document straight into a project.", "\uE722"),
-        new("location", "Location", "Find meeting rooms near you, only while the app is open.", "\uE707"),
+        new("location", "Location", "Find meeting rooms near you, only while the app is open.", "\uE81D"),
     ];
     public string Allow { get; set; } = "Allow";
 

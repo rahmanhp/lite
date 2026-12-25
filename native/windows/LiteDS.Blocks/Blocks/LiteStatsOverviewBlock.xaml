@@ -13,8 +13,8 @@
     </Style>
   </UserControl.Resources>
 
-  <ScrollViewer Padding="24" Background="{ThemeResource LiteBgBrush}">
-    <StackPanel Spacing="{StaticResource LiteSpace4}">
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel Padding="24" Spacing="{StaticResource LiteSpace4}">
       <SelectorBar x:Name="Periods" Margin="-12,0,0,0" SelectionChanged="OnPeriod" />
       <ItemsRepeater x:Name="Stats">
         <ItemsRepeater.Layout>
