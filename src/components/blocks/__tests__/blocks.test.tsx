@@ -105,4 +105,33 @@ describe("blocks", () => {
       vi.useRealTimers();
     }
   });
+
+  it("changes the total of the cart and brings a removed product back", () => {
+    const Cart = BLOCKS.cart;
+    render(<Cart />);
+    fireEvent.click(screen.getByRole("button", { name: "One more: Desk lamp" }));
+    // Without delivery, the products and the total are the same.
+    expect(screen.getAllByText("$144.00")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Remove Desk lamp" }));
+    expect(within(screen.getByRole("list", { name: "Products" })).getAllByRole("listitem")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(screen.getAllByText("$144.00")).toHaveLength(2);
+  });
+
+  it("filters the search results while people type", () => {
+    const SearchPage = BLOCKS["search-page"];
+    render(<SearchPage />);
+    expect(screen.getByRole("status")).toHaveTextContent("4 results for “launch”");
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zebra" } });
+    expect(screen.getByRole("status")).toHaveTextContent("Nothing found for “zebra”");
+  });
+
+  it("asks what went wrong after a low score", () => {
+    const FeedbackSurvey = BLOCKS["feedback-survey"];
+    render(<FeedbackSurvey />);
+    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("radio", { name: "2 of 5" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByRole("heading", { name: "What went wrong?" })).toHaveFocus();
+  });
 });
