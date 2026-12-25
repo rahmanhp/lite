@@ -281,15 +281,15 @@ struct DataPage: View {
   private var activity: some View {
     LiteActivityFeed(
       [
-        LiteActivity(
+        LiteFeedItem(
           id: "1", person: ayu, action: "commented on", subject: "Launch plan", time: "9:41 AM", day: "Today", note: "Is this date safe?",
           systemImage: "text.bubble.fill", tone: .blue, isNew: true
         ),
-        LiteActivity(
+        LiteFeedItem(
           id: "2", person: budi, action: "finished", subject: "Price page", time: "9:05 AM", day: "Today", systemImage: "checkmark", tone: .green
         ),
-        LiteActivity(id: "3", person: citra, action: "added 3 files to", subject: "Brand", time: "5:12 PM", day: "Yesterday"),
-        LiteActivity(id: "4", person: dewi, action: "joined the team", time: "11:30 AM", day: "Yesterday"),
+        LiteFeedItem(id: "3", person: citra, action: "added 3 files to", subject: "Brand", time: "5:12 PM", day: "Yesterday"),
+        LiteFeedItem(id: "4", person: dewi, action: "joined the team", time: "11:30 AM", day: "Yesterday"),
       ],
       onOpen: { _ in }
     )

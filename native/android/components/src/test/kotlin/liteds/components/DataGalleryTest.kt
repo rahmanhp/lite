@@ -228,9 +228,9 @@ class DataGalleryTest(private val dark: Boolean) {
     fun activity() = draw("collab-activity") {
         LiteActivityFeed(
             listOf(
-                LiteActivity("1", People[0], "commented on", "Launch plan", "9:41 AM", "Today", "Is this date safe?", ChatIcons.Sparkle, LiteDataTone.Blue, true),
-                LiteActivity("2", People[1], "finished", "Price page", "9:05 AM", "Today", icon = CheckIcon, tone = LiteDataTone.Green),
-                LiteActivity("3", People[2], "added 3 files to", "Brand", "5:12 PM", "Yesterday"),
+                LiteFeedItem("1", People[0], "commented on", "Launch plan", "9:41 AM", "Today", "Is this date safe?", ChatIcons.Sparkle, LiteDataTone.Blue, true),
+                LiteFeedItem("2", People[1], "finished", "Price page", "9:05 AM", "Today", icon = CheckIcon, tone = LiteDataTone.Green),
+                LiteFeedItem("3", People[2], "added 3 files to", "Brand", "5:12 PM", "Yesterday"),
             ),
             onOpen = {},
         )

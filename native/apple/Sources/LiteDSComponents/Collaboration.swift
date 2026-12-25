@@ -489,7 +489,7 @@ private struct CommentRow: View {
 }
 
 /// One thing that happened: a person did something to a subject.
-public struct LiteActivity: Identifiable, Sendable {
+public struct LiteFeedItem: Identifiable, Sendable {
   public let id: String
   public var person: LitePerson
   /// What they did, in lower case: "moved".
@@ -526,11 +526,11 @@ public struct LiteActivity: Identifiable, Sendable {
 /// What people did, newest first: in a project, a file or a shop.
 public struct LiteActivityFeed: View {
   @Environment(\.liteDataLabels) private var labels
-  let activities: [LiteActivity]
-  let onOpen: ((LiteActivity) -> Void)?
+  let activities: [LiteFeedItem]
+  let onOpen: ((LiteFeedItem) -> Void)?
 
   /// - Parameter onOpen: makes the rows buttons that open the subject.
-  public init(_ activities: [LiteActivity], onOpen: ((LiteActivity) -> Void)? = nil) {
+  public init(_ activities: [LiteFeedItem], onOpen: ((LiteFeedItem) -> Void)? = nil) {
     self.activities = activities
     self.onOpen = onOpen
   }
@@ -544,7 +544,7 @@ public struct LiteActivityFeed: View {
     }
   }
 
-  private func row(_ one: LiteActivity) -> some View {
+  private func row(_ one: LiteFeedItem) -> some View {
     HStack(alignment: .top, spacing: LiteTokens.Space.s3) {
       PersonMark(person: one.person, size: 36)
         .overlay(alignment: .bottomTrailing) {
@@ -582,7 +582,7 @@ public struct LiteActivityFeed: View {
     .accessibilityValue(one.isNew ? labels.new : "")
   }
 
-  private func sentence(_ one: LiteActivity) -> Text {
+  private func sentence(_ one: LiteFeedItem) -> Text {
     let start =
       Text(one.person.name).fontWeight(.semibold).foregroundColor(LiteTokens.Color.fg)
       + Text(" \(one.action)").foregroundColor(LiteTokens.Color.fgMuted)

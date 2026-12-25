@@ -1,0 +1,21 @@
+<UserControl
+    x:Class="ComponentsTestApp.ScheduleGallery"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components"
+    Width="1680">
+  <StackPanel Padding="24" Background="{ThemeResource LiteBgBrush}" Spacing="24">
+    <Grid ColumnSpacing="24">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <lite:LiteEventCalendar x:Name="Month" CanOpen="True" />
+      <lite:LiteEventCalendar x:Name="Week" Grid.Column="1" CanOpen="True" View="Week" />
+      <lite:LiteEventCalendar x:Name="Agenda" Grid.Column="2" View="List" />
+    </Grid>
+    <lite:LiteGantt x:Name="Plan" CanMove="True" />
+    <lite:LiteKanban x:Name="Board" CanAdd="True" CanOpen="True" />
+  </StackPanel>
+</UserControl>

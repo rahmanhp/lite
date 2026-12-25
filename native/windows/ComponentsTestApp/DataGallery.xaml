@@ -1,0 +1,66 @@
+<UserControl
+    x:Class="ComponentsTestApp.DataGallery"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components"
+    Width="1680">
+  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}" ColumnSpacing="24">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <StackPanel Spacing="16">
+      <lite:LiteTimeline x:Name="Order" />
+      <lite:LiteTimeline x:Name="Company" />
+      <lite:LiteCarousel x:Name="Places" Label="Places to stay" SlideWidth="220">
+        <Border Height="120" Background="{ThemeResource LitePrimarySubtleBrush}" CornerRadius="8" />
+        <Border Height="120" Background="{ThemeResource LiteSuccessSubtleBrush}" CornerRadius="8" />
+        <Border Height="120" Background="{ThemeResource LiteWarningSubtleBrush}" CornerRadius="8" />
+        <Border Height="120" Background="{ThemeResource LiteMutedBrush}" CornerRadius="8" />
+      </lite:LiteCarousel>
+      <lite:LiteSortableList x:Name="Sorted" Label="Tasks for today" />
+      <lite:LiteRollingNumber x:Name="Number" FontSize="40" FontWeight="SemiBold" Text="$1,280" />
+      <lite:LiteImageCompare Height="180">
+        <lite:LiteImageCompare.Before>
+          <Border Background="{StaticResource LiteAmber300}" />
+        </lite:LiteImageCompare.Before>
+        <lite:LiteImageCompare.After>
+          <Border Background="{StaticResource LiteBlue900}" />
+        </lite:LiteImageCompare.After>
+      </lite:LiteImageCompare>
+      <lite:LiteKeyValueList x:Name="Facts" />
+      <lite:LiteKeyValueList x:Name="Server" Layout="Grid" />
+      <lite:LiteComparisonTable x:Name="Plans" Label="Compare the plans" />
+    </StackPanel>
+
+    <StackPanel Grid.Column="1" Spacing="16">
+      <lite:LiteJsonViewer x:Name="Json" Title="order.json" />
+      <lite:LiteAudioPlayer x:Name="Song" Title="A slow morning" Details="Lite sessions, part 4" Duration="204" />
+      <lite:LiteAudioPlayer Title="Voice message from Budi" Duration="12" />
+      <lite:LiteVideoPlayer Title="Slow colors" Ratio="2.4" />
+      <lite:LiteOrgChart x:Name="Team" CanSelect="True" OpenLevels="3" />
+      <lite:LiteLeaderboard x:Name="Scores" ShowsBars="True" Unit="pts" />
+      <lite:LiteFileManager x:Name="Files" CanAddFolders="True" CanDelete="True" CanMove="True" CanRename="True" />
+      <lite:LiteFileManager x:Name="Shared" Title="Shared" IsGrid="True" />
+    </StackPanel>
+
+    <StackPanel Grid.Column="2" Spacing="16">
+      <lite:LiteEditableGrid x:Name="Stock" CanAddRows="True" Label="Products" />
+      <lite:LiteSwipeDeck x:Name="Deck" CanUndo="True" CardHeight="160">
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Chicken soto" />
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Gado-gado" />
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Satay" />
+      </lite:LiteSwipeDeck>
+      <lite:LiteCommentThread x:Name="Comments" CanDelete="True" CanEdit="True" CanReact="True" CanReply="True" CanResolve="True" Quote="We will launch on 18 January." />
+      <lite:LiteActivityFeed x:Name="Feed" CanOpen="True" />
+      <lite:LitePresenceBar x:Name="Here" CanFollow="True" />
+      <lite:LiteReactionBar x:Name="Reactions" />
+      <lite:LiteLiveCursors x:Name="Cursors">
+        <Border Height="180" Background="{ThemeResource LiteSurfaceBrush}" CornerRadius="8" />
+      </lite:LiteLiveCursors>
+      <lite:LiteVersionHistory x:Name="Versions" CanRestore="True" SelectedId="5" />
+    </StackPanel>
+  </Grid>
+</UserControl>

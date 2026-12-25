@@ -1,8 +1,8 @@
 # LiteDS.Components
 
 Lite Design System components for WinUI 3 (Windows App SDK 1.8): the system controls in Lite colors, in Light and
-Dark, plus 34 controls for AI chat, agents, code and voice, which Windows doesn't have. Keyboard, Narrator and high
-contrast work as Windows does them.
+Dark, plus 58 controls for AI chat, agents, code, voice, data and collaboration, which Windows doesn't have. Keyboard,
+Narrator and high contrast work as Windows does them.
 
 ```bash
 dotnet add package LiteDS.Components
@@ -79,3 +79,22 @@ Give a new list when something changes. For another language, set `LiteAgentLabe
 LiteWebPreview needs the WebView2 Runtime, which is part of Windows 11.
 
 Docs: https://litedesignsystem.vercel.app. Free for personal and commercial work, no reselling: see LICENSE.
+
+## Data and collaboration
+
+LiteTimeline, LiteCarousel, LiteSortableList, LiteRollingNumber, LiteImageCompare, LiteKeyValueList, LiteComparisonTable,
+LiteLeaderboard, LiteOrgChart, LiteJsonViewer, LiteAudioPlayer, LiteVideoPlayer, LiteEventCalendar, LiteGantt, LiteKanban,
+LiteFileManager, LiteEditableGrid, LiteSwipeDeck, LiteCommentThread, LiteActivityFeed, LiteReactionBar, LitePresenceBar,
+LiteLiveCursors and LiteVersionHistory.
+
+```csharp
+Board.Columns =
+[
+    new("todo", "To do", [new("1", "Write the FAQ", Note: "18 Dec")]),
+    new("done", "Done", []),
+];
+Board.CardMoved += (_, move) => Save(move.CardId, move.ColumnId, move.Index);
+```
+
+Everything people can drag also has a menu or works with the keyboard. For another language, set
+`LiteDataLabels.Current` before the first window.

@@ -60,6 +60,17 @@ public sealed partial class MainWindow : Window
             await Save(agents, $"windows-agents-{theme}");
             problems.AddRange(await agents.Check());
 
+            var data = new DataGallery { RequestedTheme = requested };
+            Root.Content = data;
+            await Task.Delay(1500);
+            await Save(data, $"windows-data-{theme}");
+            problems.AddRange(await data.Check());
+
+            var schedule = new ScheduleGallery { RequestedTheme = requested };
+            Root.Content = schedule;
+            await Task.Delay(1500);
+            await Save(schedule, $"windows-schedule-{theme}");
+
             var windows = new ChatWindows { RequestedTheme = requested };
             Root.Content = windows;
             await Task.Delay(1000);

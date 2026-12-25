@@ -10,7 +10,7 @@
 
     <PackageId>LiteDS.Components</PackageId>
     <Title>Lite Design System components</Title>
-    <Description>Lite Design System components for WinUI 3: the system controls in Lite colors, in Light and Dark, plus 34 controls for AI chat, agents, code and voice.</Description>
+    <Description>Lite Design System components for WinUI 3: the system controls in Lite colors, in Light and Dark, plus 58 controls for AI chat, agents, code, voice, data and collaboration.</Description>
     <Authors>Rahman Haryanto</Authors>
     <Copyright>Copyright (c) 2026 Rahman HP</Copyright>
     <PackageTags>lite;design-system;components;winui;windows;xaml</PackageTags>

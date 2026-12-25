@@ -442,7 +442,7 @@ private fun withMentions(text: String, names: List<String>, color: Color): Annot
 
 /** One thing that happened: [person] did [action] to [subject]. */
 @Immutable
-public class LiteActivity(
+public class LiteFeedItem(
     public val id: String,
     public val person: LitePerson,
     /** What they did, in lower case: "moved". */
@@ -466,7 +466,7 @@ public class LiteActivity(
  * @param onOpen makes the subject of an activity open when people tap the row.
  */
 @Composable
-public fun LiteActivityFeed(activities: List<LiteActivity>, modifier: Modifier = Modifier, onOpen: ((LiteActivity) -> Unit)? = null) {
+public fun LiteActivityFeed(activities: List<LiteFeedItem>, modifier: Modifier = Modifier, onOpen: ((LiteFeedItem) -> Unit)? = null) {
     val colors = LiteTheme.colors
     val labels = LocalLiteDataLabels.current
     Column(modifier) {
