@@ -1,0 +1,76 @@
+<NativePreview of="windows/prompt-input" label="A drawing of the prompt input from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LitePromptInput` | `TextBox` that accepts new lines, in a `Border` with Lite buttons |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Empty | A short hint. Send is off (default). |
+| Filled | Send is on, in the primary color. |
+| With files | Files sit above the text. |
+| Writing | Send turns into Stop while the assistant replies. People can already type the next message. |
+
+## Usage
+
+- Enter sends. Shift and Enter start a new line.
+- Empty the text only once the message is really sent, and keep the draft when people leave.
+- Say why a message has to wait in the line under the field.
+
+## Content
+
+<DoDont>
+  <Do caption="Write a short hint."><Sample kind="field">{"Ask anything"}</Sample></Do>
+  <Dont caption="Write rules in the field."><Sample kind="field">{"Min. 10 characters, no files over 5 MB"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the field as “Message”. The hint is not its label.
+- The buttons have names: Add files, Send and Stop.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Focus ring | `{ThemeResource LiteRingBrush}` |
+| Send | `{ThemeResource LitePrimaryBrush}` |
+| Hint | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LitePromptInput x:Name="Prompt"
+                      CanAdd="True"
+                      SendClick="OnSend"
+                      StopClick="OnStop"
+                      AddClick="OnAdd">
+  <lite:LitePromptInput.Tools>
+    <lite:LiteModelPicker x:Name="Models" />
+  </lite:LitePromptInput.Tools>
+</lite:LitePromptInput>
+```
+
+```csharp
+private void OnSend(object? sender, EventArgs e)
+{
+    chat.Send(Prompt.Text);
+    Prompt.Text = "";
+    Prompt.IsWriting = true;
+}
+```

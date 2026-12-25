@@ -1,0 +1,63 @@
+<NativePreview of="windows/tool-call" label="A drawing of the tool call from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteToolCall` | `ProgressRing`, `FontIcon` and a button that opens the data |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Running | A spinner and what is happening now (default). |
+| Done | The result in a few words. |
+| Error | The reason in the danger color, and Try again. |
+| Open | Input and output are visible. |
+
+## Usage
+
+- Write the name for people, not the name of the function.
+- Keep it closed, also after an error. Input and output are for people who want to check.
+- For an action that needs a yes first, use approval.
+
+## Content
+
+<DoDont>
+  <Do caption="Use plain words."><Sample kind="text">{"Search files"}</Sample></Do>
+  <Dont caption="Show the name of the function."><Sample kind="text">{"fs_search_v2()"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The result is announced once, such as “Search files, 3 files”.
+- Input and output are text people can select and copy.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Icon tile | `{ThemeResource LiteMutedBrush}` |
+| Input and output | `{ThemeResource LiteSurfaceBrush}` |
+| Error | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteToolCall ToolName="Search files"
+                   Status="Done"
+                   Details="3 files"
+                   Input="{x:Bind Call.Input}"
+                   Output="{x:Bind Call.Output}" />
+```

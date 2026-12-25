@@ -1,0 +1,60 @@
+<NativePreview of="ios/conversation" label="A drawing of the conversation from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteConversation` | `ScrollView` with a `ScrollViewReader` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Latest | The list follows new text (default). |
+| Scrolled up | The list stays where the reader is. A button goes to the end. |
+| Empty | Your own welcome text and suggestions. |
+
+## Usage
+
+- Load older messages when people reach the start. Their place on the screen stays.
+- Fill an empty conversation with a title and a few suggestions.
+- For earlier chats, use a conversation list.
+
+## Content
+
+<DoDont>
+  <Do caption="Give an empty conversation a start."><Sample kind="title">{"What can I help with?"}</Sample></Do>
+  <Dont caption="Leave the page empty without a hint."><Sample kind="text">{"No messages"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver does not read every word while a reply is written.
+- The button to the newest message is named “Jump to latest”.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Button | `LiteTokens.Color.bg` |
+| Button border | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteConversation(chat.messages, isQuestion: \.isMine, onReachStart: chat.loadOlder) { message in
+  LiteMessage(message.text, from: message.isMine ? .user : .assistant)
+} empty: {
+  LiteSuggestions(["Plan a trip", "Write an email"], onSelect: chat.send)
+}
+```

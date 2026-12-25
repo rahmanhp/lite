@@ -1,0 +1,65 @@
+<NativePreview of="macos/tool-call" label="A drawing of the tool call from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteToolCall` | `ProgressView`, an SF Symbol and a `Button` that opens the data |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Running | A spinner and what is happening now (default). |
+| Done | The result in a few words. |
+| Error | The reason in the danger color, and Try again. |
+| Open | Input and output are visible. |
+
+## Usage
+
+- Write the name for people, not the name of the function.
+- Keep it closed, also after an error. Input and output are for people who want to check.
+- For an action that needs a yes first, use approval.
+
+## Content
+
+<DoDont>
+  <Do caption="Use plain words."><Sample kind="text">{"Search files"}</Sample></Do>
+  <Dont caption="Show the name of the function."><Sample kind="text">{"fs_search_v2()"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The result is announced once, such as “Search files, 3 files”.
+- Input and output are text people can select and copy.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Icon tile | `LiteTokens.Color.muted` |
+| Input and output | `LiteTokens.Color.surface` |
+| Error | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteToolCall(
+  "Search files",
+  status: .done,
+  details: "3 files",
+  input: call.input,
+  output: call.output
+)
+```

@@ -1,0 +1,67 @@
+<NativePreview of="windows/conversation" label="A drawing of the conversation from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteConversation` | `ScrollViewer` with an `ItemsRepeater` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Latest | The list follows new text (default). |
+| Scrolled up | The list stays where the reader is. A button goes to the end. |
+| Empty | Your own welcome text and suggestions. |
+
+## Usage
+
+- Load older messages when people reach the start. Their place on the screen stays.
+- Fill an empty conversation with a title and a few suggestions.
+- For earlier chats, use a conversation list.
+
+## Content
+
+<DoDont>
+  <Do caption="Give an empty conversation a start."><Sample kind="title">{"What can I help with?"}</Sample></Do>
+  <Dont caption="Leave the page empty without a hint."><Sample kind="text">{"No messages"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator does not read every word while a reply is written.
+- The button to the newest message is named “Jump to latest”.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Button | `{ThemeResource LiteBgBrush}` |
+| Button border | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteConversation x:Name="Conversation" ReachedStart="OnReachedStart">
+  <lite:LiteConversation.ItemTemplate>
+    <DataTemplate x:DataType="local:ChatMessage">
+      <lite:LiteMessage Sender="{x:Bind Sender}" Text="{x:Bind Text, Mode=OneWay}" />
+    </DataTemplate>
+  </lite:LiteConversation.ItemTemplate>
+</lite:LiteConversation>
+```
+
+```csharp
+// An ObservableCollection, so new messages show up by themselves
+Conversation.ItemsSource = chat.Messages;
+```

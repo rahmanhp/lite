@@ -1,0 +1,69 @@
+<NativePreview of="windows/approval" label="A drawing of the approval from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteApproval` | Lite `Button`s in a `Border`, not a `ContentDialog` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Waiting | The assistant stops until there is an answer (default). |
+| Approved | The buttons are gone. The card says when it was allowed. |
+| Denied | The buttons are gone. The assistant goes on without the action. |
+
+## Usage
+
+- Name the exact action and who it touches.
+- Turn off Always allow for payments and other actions that need a yes every time.
+- Never choose for people after a while. Keep waiting.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the action."><Sample kind="title">{"Send this email?"}</Sample></Do>
+  <Dont caption="Ask a question without details."><Sample kind="title">{"Continue?"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The question is announced when it appears, and focus stays where people are typing.
+- The title and the details come before the buttons.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Waiting | `{ThemeResource LiteWarningBrush}` |
+| Approved | `{ThemeResource LiteSuccessBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteApproval x:Name="SendEmail"
+                   Title="Send this email?"
+                   Details="To 3 people. This can’t be undone."
+                   Allowed="OnAllowed"
+                   Denied="OnDenied" />
+```
+
+```csharp
+private void OnAllowed(object? sender, LiteApprovalScope scope)
+{
+    SendEmail.Status = LiteApprovalStatus.Approved;
+    SendEmail.Result = "Allowed once, at 9:41";
+}
+```

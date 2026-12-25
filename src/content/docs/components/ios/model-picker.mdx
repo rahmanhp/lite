@@ -1,0 +1,59 @@
+<NativePreview of="ios/model-picker" label="A drawing of the model picker from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteModelPicker` | System `Menu` with `Toggle`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Closed | Only the name of the model in use (default). |
+| Open | All models, with the one in use marked. |
+
+## Usage
+
+- Describe a model by what it is good at, not by its version or size.
+- Keep the choice for the next conversation.
+- Leave it out when there is only one model.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the model in use."><Sample kind="text">{"Lite Pro"}</Sample></Do>
+  <Dont caption="Use a label that hides the choice."><Sample kind="text">{"Settings"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver says the choice before people open it, such as “Model, Lite Pro”.
+- The models are a single choice list, and the one in use is read as selected.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `LiteTokens.Color.fg` |
+| Description | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+let models = [
+  LiteModel(id: "pro", name: "Lite Pro", details: "For hard questions"),
+  LiteModel(id: "fast", name: "Lite Fast", details: "For quick answers"),
+]
+
+LiteModelPicker(models, selection: $model)
+```

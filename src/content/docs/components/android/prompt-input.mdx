@@ -1,0 +1,71 @@
+<NativePreview of="android/prompt-input" label="A drawing of the prompt input from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LitePromptInput` | `BasicTextField` with a `TextFieldState`, in a `Surface` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Empty | A short hint. Send is off (default). |
+| Filled | Send is on, in the primary color. |
+| With files | Files sit above the text. |
+| Writing | Send turns into Stop while the assistant replies. People can already type the next message. |
+
+## Usage
+
+- Place it at the bottom of the conversation, above the keyboard.
+- Empty the text only once the message is really sent, and keep the draft when people leave.
+- Say why a message has to wait in the line under the field.
+
+## Content
+
+<DoDont>
+  <Do caption="Write a short hint."><Sample kind="field">{"Ask anything"}</Sample></Do>
+  <Dont caption="Write rules in the field."><Sample kind="field">{"Min. 10 characters, no files over 5 MB"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the field as “Message”. The hint is not its label.
+- The buttons have names: Add files, Send and Stop.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `colors.bg` |
+| Border | `colors.lineStrong` |
+| Focus ring | `colors.ring` |
+| Send | `colors.primary` |
+| Hint | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+val state = rememberTextFieldState()
+
+LitePromptInput(
+  state = state,
+  onSend = {
+    chat.send(state.text.toString())
+    state.clearText()
+  },
+  writing = chat.isWriting,
+  onStop = chat::stop,
+  onAdd = { pickFiles() },
+  toolbar = { LiteModelPicker(models, model, onSelect = { model = it }) },
+)
+```

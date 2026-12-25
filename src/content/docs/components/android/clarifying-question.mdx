@@ -1,0 +1,61 @@
+<NativePreview of="android/clarifying-question" label="A drawing of the clarifying question from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteClarifyingQuestion` | Rows with `selectable` and `toggleable` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One answer | A new choice replaces the old one (default). |
+| Several answers | More than one answer can be on. |
+| Answered | Only the question and the answer stay. |
+
+## Usage
+
+- Ask only when the answer changes the result, one question at a time.
+- Put the answer you recommend first.
+- For a yes to an action, use approval.
+
+## Content
+
+<DoDont>
+  <Do caption="Write answers that differ clearly."><Sample kind="text">{"By train · By car"}</Sample></Do>
+  <Dont caption="Offer answers that mean the same."><Sample kind="text">{"Fast · Quick"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- One answer works as radio buttons and several as check boxes, so TalkBack says how the choice works.
+- The question is a heading.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `colors.bg` |
+| Border | `colors.line` |
+| Chosen answer | `colors.primary` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteClarifyingQuestion(
+  question = "How do you want to travel?",
+  answers = listOf("By train", "By car"),
+  onSend = { chat.answer(it) },
+  onSkip = chat::skip,
+)
+```

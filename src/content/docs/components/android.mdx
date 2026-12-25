@@ -43,6 +43,27 @@
   <ComponentTile name="Divider" preview="android/divider" to="components/android/divider" />
 </ComponentGrid>
 
+## AI chat
+
+<ComponentGrid>
+  <ComponentTile name="Prompt input" preview="android/prompt-input" to="components/android/prompt-input" />
+  <ComponentTile name="Message" preview="android/message" to="components/android/message" />
+  <ComponentTile name="Conversation" preview="android/conversation" to="components/android/conversation" />
+  <ComponentTile name="Conversation list" preview="android/conversation-list" to="components/android/conversation-list" />
+  <ComponentTile name="Message actions" preview="android/message-actions" to="components/android/message-actions" />
+  <ComponentTile name="Branch switcher" preview="android/branch-switcher" to="components/android/branch-switcher" />
+  <ComponentTile name="Typing indicator" preview="android/typing-indicator" to="components/android/typing-indicator" />
+  <ComponentTile name="Suggestions" preview="android/suggestions" to="components/android/suggestions" />
+  <ComponentTile name="Reasoning" preview="android/reasoning" to="components/android/reasoning" />
+  <ComponentTile name="Tool call" preview="android/tool-call" to="components/android/tool-call" />
+  <ComponentTile name="Approval" preview="android/approval" to="components/android/approval" />
+  <ComponentTile name="Clarifying question" preview="android/clarifying-question" to="components/android/clarifying-question" />
+  <ComponentTile name="Sources" preview="android/sources" to="components/android/sources" />
+  <ComponentTile name="Attachment" preview="android/attachment" to="components/android/attachment" />
+  <ComponentTile name="Model picker" preview="android/model-picker" to="components/android/model-picker" />
+  <ComponentTile name="Context meter" preview="android/context-meter" to="components/android/context-meter" />
+</ComponentGrid>
+
 ## Set up
 
 The components are the Material 3 controls of Jetpack Compose in Lite colors, in the `io.github.rahmanhp:liteds-components` package. It needs Android 6 (API 23). Add it with the latest version from [Maven Central](https://central.sonatype.com/artifact/io.github.rahmanhp/liteds-components), then wrap your app in `LiteMaterialTheme`:
@@ -60,6 +81,8 @@ LiteMaterialTheme {
 ```
 
 Other Material 3 components inside it take the Lite colors, shapes and type too. In Views, use the [tokens](/get-started/develop#packages).
+
+The AI chat components say a few words by themselves, such as “Copied”. For another language, provide your own `LiteChatLabels` once through `LocalLiteChatLabels`.
 
 ## Get the kit
 

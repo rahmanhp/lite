@@ -1,0 +1,59 @@
+<NativePreview of="android/suggestions" label="A drawing of the suggestions from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSuggestions` | `SuggestionChip`s in a `FlowRow` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Row | Short prompts next to each other, above the prompt input (default). |
+| List | Longer prompts under each other, in an empty conversation. |
+
+## Usage
+
+- Offer three or four, each a different kind of task.
+- Start with a verb and stay under six words.
+- For choices that stay on, use a toggle or a chip.
+
+## Content
+
+<DoDont>
+  <Do caption="Write prompts people can send as they are."><Sample kind="text">{"Plan a weekend in Bandung"}</Sample></Do>
+  <Dont caption="Use vague words."><Sample kind="text">{"Something fun"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every suggestion is a button, and its name is the prompt.
+- The arrow in a list is decoration.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `colors.bg` |
+| Border | `colors.line` |
+| Text | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteSuggestions(
+  suggestions = listOf("Plan a trip", "Write an email"),
+  onSelect = chat::send,
+  layout = LiteSuggestionsLayout.List,
+)
+```

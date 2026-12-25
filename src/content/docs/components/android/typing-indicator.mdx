@@ -1,0 +1,53 @@
+<NativePreview of="android/typing-indicator" label="A drawing of the typing indicator from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTypingIndicator` | Three circles with an `InfiniteTransition` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Dots | Three dots in a bubble (default). |
+
+## Usage
+
+- Show it after about 300 ms, so fast replies don’t flash.
+- Place it where the reply will appear, and replace it with the reply in one step.
+- For long work with steps, use reasoning or a tool call.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the name short, for people who hear it."><Sample kind="text">{"Assistant is typing"}</Sample></Do>
+  <Dont caption="Write a status next to the dots."><Sample kind="text">{"Working on your request now…"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack hears one name, “Assistant is typing”. The dots are decoration.
+- With reduced motion, the dots stay still.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bubble | `colors.muted` |
+| Dots | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+if (chat.isWaiting) LiteTypingIndicator()
+```

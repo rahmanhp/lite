@@ -1,0 +1,66 @@
+<NativePreview of="ios/approval" label="A drawing of the approval from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteApproval` | Lite `Button`s in a card, not an alert |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Waiting | The assistant stops until there is an answer (default). |
+| Approved | The buttons are gone. The card says when it was allowed. |
+| Denied | The buttons are gone. The assistant goes on without the action. |
+
+## Usage
+
+- Name the exact action and who it touches.
+- Turn off Always allow for payments and other actions that need a yes every time.
+- Never choose for people after a while. Keep waiting.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the action."><Sample kind="title">{"Send this email?"}</Sample></Do>
+  <Dont caption="Ask a question without details."><Sample kind="title">{"Continue?"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The question is announced when it appears, and focus stays where people are typing.
+- The title and the details come before the buttons.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Waiting | `LiteTokens.Color.warning` |
+| Approved | `LiteTokens.Color.success` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteApproval(
+  "Send this email?",
+  details: "To 3 people. This can’t be undone.",
+  status: status,
+  result: result
+) { scope in
+  allow(scope)
+} onDeny: {
+  deny()
+}
+```

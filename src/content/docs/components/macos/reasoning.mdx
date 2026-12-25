@@ -1,0 +1,57 @@
+<NativePreview of="macos/reasoning" label="A drawing of the reasoning from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteReasoning` | `ProgressView` and a `Button` that opens the steps |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Thinking | A spinner and the word Thinking. |
+| Done | The time it took. The steps are closed. |
+| Open | The steps are visible. |
+
+## Usage
+
+- It closes by itself when the thinking is done, unless people opened it.
+- Show a clear summary, not the raw notes of the model.
+- For work with other apps, use a tool call.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how long it took."><Sample kind="text">{"Thought for 8 seconds"}</Sample></Do>
+  <Dont caption="Use jokes in place of a status."><Sample kind="text">{"Brewing some magic…"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver says if the steps are open or closed.
+- The end of the thinking is announced once. The steps are not read while they are written.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `LiteTokens.Color.fgMuted` |
+| Line | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteReasoning(reply.isThinking ? .thinking : .done, seconds: reply.seconds) {
+  ForEach(reply.steps, id: \.self) { Text($0) }
+}
+```

@@ -1,0 +1,59 @@
+<NativePreview of="android/model-picker" label="A drawing of the model picker from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteModelPicker` | `ModalBottomSheet` with a single choice list |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Closed | Only the name of the model in use (default). |
+| Open | All models, with the one in use marked. |
+
+## Usage
+
+- Describe a model by what it is good at, not by its version or size.
+- Keep the choice for the next conversation.
+- Leave it out when there is only one model.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the model in use."><Sample kind="text">{"Lite Pro"}</Sample></Do>
+  <Dont caption="Use a label that hides the choice."><Sample kind="text">{"Settings"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack says the choice before people open it, such as “Model, Lite Pro”.
+- The models are a single choice list, and the one in use is read as selected.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `colors.fg` |
+| Description | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+val models = listOf(
+  LiteModel("pro", "Lite Pro", "For hard questions"),
+  LiteModel("fast", "Lite Fast", "For quick answers"),
+)
+
+LiteModelPicker(models, selectedId = model, onSelect = { model = it })
+```

@@ -1,0 +1,61 @@
+<NativePreview of="windows/suggestions" label="A drawing of the suggestions from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteSuggestions` | Standard `Button`s in a panel that wraps |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Row | Short prompts next to each other, above the prompt input (default). |
+| List | Longer prompts under each other, in an empty conversation. |
+
+## Usage
+
+- Offer three or four, each a different kind of task.
+- Start with a verb and stay under six words.
+- For choices that stay on, use a toggle or a chip.
+
+## Content
+
+<DoDont>
+  <Do caption="Write prompts people can send as they are."><Sample kind="text">{"Plan a weekend in Bandung"}</Sample></Do>
+  <Dont caption="Use vague words."><Sample kind="text">{"Something fun"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every suggestion is a button, and its name is the prompt.
+- The arrow in a list is decoration.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Text | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteSuggestions x:Name="Suggestions" Layout="List" SuggestionClick="OnSuggestion" />
+```
+
+```csharp
+Suggestions.Suggestions = ["Plan a trip", "Write an email"];
+
+private void OnSuggestion(object? sender, string text) => chat.Send(text);
+```

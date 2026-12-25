@@ -1,0 +1,56 @@
+<NativePreview of="android/context-meter" label="A drawing of the context meter from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteContextMeter` | Material progress indicators with a fixed value |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ring | A small ring with a percentage, in the prompt input (default). |
+| Bar | A bar with the amounts, for a panel or settings. |
+
+## Usage
+
+- The color turns to a warning at 80% and to danger when it is full.
+- Show the ring from about 50%, so it doesn’t worry people early on.
+- When it is full, offer to shorten the conversation or to start a new one.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the amount in numbers."><Sample kind="text">{"64K of 200K"}</Sample></Do>
+  <Dont caption="Use a word people can’t measure."><Sample kind="text">{"Quite full"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the value next to the name “Context”.
+- It is announced once when it gets high and once when it is full, not on every message.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Low | `colors.primary` |
+| High | `colors.warning` |
+| Full | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteContextMeter(used = 64_000, total = 200_000)
+LiteContextMeter(used = 64_000, total = 200_000, variant = LiteContextMeterVariant.Bar)
+```

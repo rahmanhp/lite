@@ -1,0 +1,64 @@
+<NativePreview of="android/approval" label="A drawing of the approval from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteApproval` | Lite buttons in a `Surface`, not a dialog |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Waiting | The assistant stops until there is an answer (default). |
+| Approved | The buttons are gone. The card says when it was allowed. |
+| Denied | The buttons are gone. The assistant goes on without the action. |
+
+## Usage
+
+- Name the exact action and who it touches.
+- Turn off Always allow for payments and other actions that need a yes every time.
+- Never choose for people after a while. Keep waiting.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the action."><Sample kind="title">{"Send this email?"}</Sample></Do>
+  <Dont caption="Ask a question without details."><Sample kind="title">{"Continue?"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The question is announced when it appears, and focus stays where people are typing.
+- The title and the details come before the buttons.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `colors.bg` |
+| Border | `colors.line` |
+| Waiting | `colors.warning` |
+| Approved | `colors.success` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteApproval(
+  title = "Send this email?",
+  details = "To 3 people. This can’t be undone.",
+  status = status,
+  result = result,
+  onAllow = { scope -> allow(scope) },
+  onDeny = ::deny,
+)
+```

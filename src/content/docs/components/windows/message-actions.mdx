@@ -1,0 +1,60 @@
+<NativePreview of="windows/message-actions" label="A drawing of the message actions from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteMessageActions` | Subtle `Button`s and `ToggleButton`s with a `ToolTip` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Muted icons that don’t compete with the reply. |
+| Copied | The copy icon is a check for two seconds. |
+| Good, Bad | The chosen icon gets the primary color. A second press takes it back. |
+
+## Usage
+
+- Show them under a finished reply, not while it is written.
+- Rating and Try again are off until you turn them on.
+- Move other actions to a menu, so the row stays at four.
+
+## Content
+
+<DoDont>
+  <Do caption="Name an action in a word or two."><Sample kind="text">{"Try again"}</Sample></Do>
+  <Dont caption="Name an action in a sentence."><Sample kind="text">{"Click here to get another answer"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every icon has a name: Copy, Good reply, Bad reply and Try again.
+- Narrator says which rating is on, and hears “Copied” after a copy.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Icon | `{ThemeResource LiteFgMutedBrush}` |
+| Chosen | `{ThemeResource LiteLinkBrush}` |
+| Copied | `{ThemeResource LiteSuccessBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteMessageActions Text="{x:Bind Reply.Text}"
+                         CanRate="True"
+                         CanRetry="True"
+                         RatingChanged="OnRatingChanged"
+                         RetryClick="OnRetry" />
+```

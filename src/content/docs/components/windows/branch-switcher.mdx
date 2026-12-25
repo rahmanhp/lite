@@ -1,0 +1,55 @@
+<NativePreview of="windows/branch-switcher" label="A drawing of the branch switcher from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteBranchSwitcher` | Two subtle `Button`s and a `TextBlock` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| First | Previous is off. |
+| Middle | Both buttons work. |
+| Last | Next is off (default for a new version). |
+
+## Usage
+
+- It hides itself when there is one version.
+- A new version also changes the messages under it.
+- Open the newest version first.
+
+## Content
+
+<DoDont>
+  <Do caption="Say the place in numbers."><Sample kind="text">{"2 of 3"}</Sample></Do>
+  <Dont caption="Use words that hide how many there are."><Sample kind="text">{"Older version"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The buttons are named “Previous version” and “Next version”.
+- Narrator hears the new place, such as “2 of 3”.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Icon | `{ThemeResource LiteFgMutedBrush}` |
+| Text | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteBranchSwitcher Count="3" Index="2" IndexChanged="OnVersionChanged" />
+```

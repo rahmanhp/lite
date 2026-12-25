@@ -1,0 +1,56 @@
+<NativePreview of="macos/context-meter" label="A drawing of the context meter from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteContextMeter` | A trimmed `Circle`, or `ProgressView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ring | A small ring with a percentage, in the prompt input (default). |
+| Bar | A bar with the amounts, for a panel or settings. |
+
+## Usage
+
+- The color turns to a warning at 80% and to danger when it is full.
+- Show the ring from about 50%, so it doesn’t worry people early on.
+- When it is full, offer to shorten the conversation or to start a new one.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the amount in numbers."><Sample kind="text">{"64K of 200K"}</Sample></Do>
+  <Dont caption="Use a word people can’t measure."><Sample kind="text">{"Quite full"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the value next to the name “Context”.
+- It is announced once when it gets high and once when it is full, not on every message.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Low | `LiteTokens.Color.primary` |
+| High | `LiteTokens.Color.warning` |
+| Full | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteContextMeter(used: 64_000, total: 200_000)
+LiteContextMeter(used: 64_000, total: 200_000, variant: .bar)
+```

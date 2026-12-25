@@ -1,0 +1,62 @@
+<NativePreview of="android/sources" label="A drawing of the sources from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSources`, `LiteSourceList`, `LiteSourceMark` | `Surface` that opens a `ModalBottomSheet` with a list |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Summary | How many sources there are, under a reply (default). |
+| List | All sources under each other, for a panel. |
+| Mark | A number right after the sentence it supports. |
+
+## Usage
+
+- Put a mark right after the sentence it supports.
+- A page opens in the browser. Handle the click yourself for files.
+- For files people add, use an attachment.
+
+## Content
+
+<DoDont>
+  <Do caption="Show how many sources there are."><Sample kind="text">{"3 sources"}</Sample></Do>
+  <Dont caption="Add a label that says nothing."><Sample kind="text">{"Learn more"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- A mark is named after its source, such as “Source 1, Kyoto travel guide”.
+- The colored letters are decoration.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `colors.bg` |
+| Border | `colors.line` |
+| Mark | `colors.muted` |
+| Address | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+val sources = listOf(
+  LiteSource("Kyoto travel guide", url = "https://example.com/kyoto"),
+  LiteSource("brief.pdf", address = "brief.pdf, page 4"),
+)
+
+LiteSources(sources)
+```

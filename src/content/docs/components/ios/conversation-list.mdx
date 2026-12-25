@@ -1,0 +1,63 @@
+<NativePreview of="ios/conversation-list" label="A drawing of the conversation list from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteConversationList` | `List` with a selection and a `Section` per date |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Chats under Today, Yesterday, Last 7 days and then months. |
+| Selected | The open conversation has a muted background. |
+| Empty | One line that says what will appear here. |
+
+## Usage
+
+- Give a chat a title after the first reply, and let people change it.
+- Put Rename and Delete in the menu of a row, and offer Undo after a delete.
+- Open it from the top bar of the app.
+
+## Content
+
+<DoDont>
+  <Do caption="Use titles that say what it was about."><Sample kind="text">{"Three days in Kyoto"}</Sample></Do>
+  <Dont caption="Leave every title the same."><Sample kind="text">{"New chat (12)"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver says which conversation is open.
+- The menu of a row is named after its chat, such as “Options for Dinner ideas”.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Open conversation | `LiteTokens.Color.muted` |
+| Title | `LiteTokens.Color.fg` |
+| Date | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteConversationList(
+  chats.map { LiteConversationItem(id: $0.id, title: $0.title, date: $0.lastUsed) },
+  selection: $selected,
+  onNew: startChat
+) { chat in
+  Button("Rename") { rename(chat.id) }
+  Button("Delete", role: .destructive) { delete(chat.id) }
+}
+```

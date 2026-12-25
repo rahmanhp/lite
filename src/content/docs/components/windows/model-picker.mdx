@@ -1,0 +1,62 @@
+<NativePreview of="windows/model-picker" label="A drawing of the model picker from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteModelPicker` | `DropDownButton` with a `ListView` in a `Flyout` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Closed | Only the name of the model in use (default). |
+| Open | All models, with the one in use marked. |
+
+## Usage
+
+- Describe a model by what it is good at, not by its version or size.
+- Keep the choice for the next conversation.
+- Leave it out when there is only one model.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the model in use."><Sample kind="text">{"Lite Pro"}</Sample></Do>
+  <Dont caption="Use a label that hides the choice."><Sample kind="text">{"Settings"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator says the choice before people open it, such as “Model, Lite Pro”.
+- The models are a single choice list, and the one in use is read as selected.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `{ThemeResource LiteFgBrush}` |
+| Description | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteModelPicker x:Name="Models" SelectedId="pro" SelectionChanged="OnModelChanged" />
+```
+
+```csharp
+Models.Models =
+[
+    new("pro", "Lite Pro", "For hard questions"),
+    new("fast", "Lite Fast", "For quick answers"),
+];
+```

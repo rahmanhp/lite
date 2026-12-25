@@ -1,0 +1,65 @@
+<NativePreview of="windows/clarifying-question" label="A drawing of the clarifying question from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteClarifyingQuestion` | `RadioButtons` for one answer, a `ListView` with check boxes for more |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One answer | A new choice replaces the old one (default). |
+| Several answers | More than one answer can be on. |
+| Answered | Only the question and the answer stay. |
+
+## Usage
+
+- Ask only when the answer changes the result, one question at a time.
+- Put the answer you recommend first.
+- For a yes to an action, use approval.
+
+## Content
+
+<DoDont>
+  <Do caption="Write answers that differ clearly."><Sample kind="text">{"By train · By car"}</Sample></Do>
+  <Dont caption="Offer answers that mean the same."><Sample kind="text">{"Fast · Quick"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- One answer works as radio buttons and several as check boxes, so Narrator says how the choice works.
+- The question is a heading.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Chosen answer | `{ThemeResource LitePrimaryBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteClarifyingQuestion x:Name="Travel"
+                             Question="How do you want to travel?"
+                             CanSkip="True"
+                             Answered="OnAnswered" />
+```
+
+```csharp
+Travel.Answers = ["By train", "By car"];
+
+private void OnAnswered(object? sender, IReadOnlyList<string> answers) => chat.Answer(answers);
+```

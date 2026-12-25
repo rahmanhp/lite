@@ -234,6 +234,6 @@ export const catalog = {
   overview: {
     getStarted: "Get started",
     automatic: "Automatic",
-    total: "204 in total",
+    total: "268 in total",
   },
 } as const;

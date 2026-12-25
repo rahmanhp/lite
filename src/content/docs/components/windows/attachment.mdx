@@ -1,0 +1,62 @@
+<NativePreview of="windows/attachment" label="A drawing of the attachment from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteAttachment` | `FontIcon` or your own thumbnail, `ProgressRing` and subtle `Button`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | Name, type and size (default). |
+| Uploading | A spinner, and the progress in words. |
+| Error | What went wrong, and a button to try again. |
+
+## Usage
+
+- Show files above the text in the prompt input, in the order they were added.
+- Send only when every file is uploaded.
+- Hide Remove once the message is sent.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what went wrong."><Sample kind="text">{"The file is over 10 MB"}</Sample></Do>
+  <Dont caption="Show the full path of a file."><Sample kind="text">{"/Users/ana/Documents/2026/brief.pdf"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The button is named after the file: “Remove brief.pdf”.
+- Narrator hears when an upload has failed.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Icon tile | `{ThemeResource LiteMutedBrush}` |
+| Error | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteAttachment FileName="brief.pdf"
+                     FileSize="120000"
+                     Status="Uploading"
+                     Progress="0.4"
+                     CanRemove="True"
+                     RemoveClick="OnRemove" />
+```

@@ -49,9 +49,30 @@
   <ComponentTile name="Person picture" preview="windows/person-picture" to="components/windows/person-picture" />
 </ComponentGrid>
 
+## AI chat
+
+<ComponentGrid>
+  <ComponentTile name="Prompt input" preview="windows/prompt-input" to="components/windows/prompt-input" />
+  <ComponentTile name="Message" preview="windows/message" to="components/windows/message" />
+  <ComponentTile name="Conversation" preview="windows/conversation" to="components/windows/conversation" />
+  <ComponentTile name="Conversation list" preview="windows/conversation-list" to="components/windows/conversation-list" />
+  <ComponentTile name="Message actions" preview="windows/message-actions" to="components/windows/message-actions" />
+  <ComponentTile name="Branch switcher" preview="windows/branch-switcher" to="components/windows/branch-switcher" />
+  <ComponentTile name="Typing indicator" preview="windows/typing-indicator" to="components/windows/typing-indicator" />
+  <ComponentTile name="Suggestions" preview="windows/suggestions" to="components/windows/suggestions" />
+  <ComponentTile name="Reasoning" preview="windows/reasoning" to="components/windows/reasoning" />
+  <ComponentTile name="Tool call" preview="windows/tool-call" to="components/windows/tool-call" />
+  <ComponentTile name="Approval" preview="windows/approval" to="components/windows/approval" />
+  <ComponentTile name="Clarifying question" preview="windows/clarifying-question" to="components/windows/clarifying-question" />
+  <ComponentTile name="Sources" preview="windows/sources" to="components/windows/sources" />
+  <ComponentTile name="Attachment" preview="windows/attachment" to="components/windows/attachment" />
+  <ComponentTile name="Model picker" preview="windows/model-picker" to="components/windows/model-picker" />
+  <ComponentTile name="Context meter" preview="windows/context-meter" to="components/windows/context-meter" />
+</ComponentGrid>
+
 ## Set up
 
-There are no new controls to learn: `LiteDS.Components` gives the WinUI 3 controls their Lite colors, in Light and Dark. High contrast stays as the system draws it. Run `dotnet add package LiteDS.Components`, then merge the resources in `App.xaml`, after `XamlControlsResources`:
+`LiteDS.Components` gives the WinUI 3 controls their Lite colors, in Light and Dark, and adds controls for AI chat. High contrast stays as the system draws it. Run `dotnet add package LiteDS.Components`, then merge the resources in `App.xaml`, after `XamlControlsResources`:
 
 ```xml
 <ResourceDictionary.MergedDictionaries>
@@ -60,6 +81,8 @@ There are no new controls to learn: `LiteDS.Components` gives the WinUI 3 contro
   <lite:LiteComponents xmlns:lite="using:LiteDS.Components" />
 </ResourceDictionary.MergedDictionaries>
 ```
+
+The AI chat controls say a few words by themselves, such as “Copied”. For another language, set `LiteChatLabels.Current` once, before the first window opens.
 
 ## Get the kit
 

@@ -1,0 +1,62 @@
+<NativePreview of="macos/attachment" label="A drawing of the attachment from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteAttachment` | An SF Symbol or your own thumbnail, `ProgressView` and `Button`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | Name, type and size (default). |
+| Uploading | A spinner, and the progress in words. |
+| Error | What went wrong, and a button to try again. |
+
+## Usage
+
+- Show files above the text in the prompt input, in the order they were added.
+- Send only when every file is uploaded.
+- Hide Remove once the message is sent.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what went wrong."><Sample kind="text">{"The file is over 10 MB"}</Sample></Do>
+  <Dont caption="Show the full path of a file."><Sample kind="text">{"/Users/ana/Documents/2026/brief.pdf"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The button is named after the file: “Remove brief.pdf”.
+- VoiceOver hears when an upload has failed.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Icon tile | `LiteTokens.Color.muted` |
+| Error | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteAttachment(
+  "brief.pdf",
+  size: 120_000,
+  status: .uploading(0.4),
+  onRemove: { remove(file) }
+)
+```

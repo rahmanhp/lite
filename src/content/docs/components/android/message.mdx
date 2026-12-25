@@ -1,0 +1,64 @@
+<NativePreview of="android/message" label="A drawing of the message from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteMessage` | `Text` with an `AnnotatedString`, in a `Row` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| User | A bubble at the end side. |
+| Assistant | A reply next to the mark of the assistant (default). |
+| Writing | Text that still grows, with a round cursor at the end. |
+| Error | What went wrong and Try again. The text that did arrive stays. |
+
+## Usage
+
+- Give long replies the full width and keep bubbles for people.
+- Keep the line breaks people type.
+- Put message actions and a branch switcher in the actions of a finished reply.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what went wrong, in one sentence."><Sample kind="text">{"The connection was lost."}</Sample></Do>
+  <Dont caption="Show an error code."><Sample kind="text">{"ERR_STREAM_0x4F"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack says who is speaking: “You” or “Assistant”.
+- An error is announced once, and Try again is a normal button.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bubble | `colors.muted` |
+| Text | `colors.fg` |
+| Mark | `colors.primarySubtle` |
+| Error | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteMessage("Can you plan three days in Kyoto?", from = LiteMessageFrom.User)
+
+LiteMessage(
+  text = reply.text,
+  status = if (reply.isDone) LiteMessageStatus.Done else LiteMessageStatus.Writing,
+  actions = { LiteMessageActions(reply.text, onRetry = ::retry) },
+)
+```

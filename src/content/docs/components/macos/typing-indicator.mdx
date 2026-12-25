@@ -1,0 +1,55 @@
+<NativePreview of="macos/typing-indicator" label="A drawing of the typing indicator from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTypingIndicator` | Three `Circle`s with a repeating animation |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Dots | Three dots in a bubble (default). |
+
+## Usage
+
+- Show it after about 300 ms, so fast replies don’t flash.
+- Place it where the reply will appear, and replace it with the reply in one step.
+- For long work with steps, use reasoning or a tool call.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the name short, for people who hear it."><Sample kind="text">{"Assistant is typing"}</Sample></Do>
+  <Dont caption="Write a status next to the dots."><Sample kind="text">{"Working on your request now…"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver hears one name, “Assistant is typing”. The dots are decoration.
+- With reduced motion, the dots stay still.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bubble | `LiteTokens.Color.muted` |
+| Dots | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+if chat.isWaiting {
+  LiteTypingIndicator()
+}
+```

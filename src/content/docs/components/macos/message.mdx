@@ -1,0 +1,62 @@
+<NativePreview of="macos/message" label="A drawing of the message from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteMessage` | `Text` with Markdown support, in an `HStack` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| User | A bubble at the end side. |
+| Assistant | A reply next to the mark of the assistant (default). |
+| Writing | Text that still grows, with a round cursor at the end. |
+| Error | What went wrong and Try again. The text that did arrive stays. |
+
+## Usage
+
+- Give long replies the full width and keep bubbles for people.
+- Keep the line breaks people type.
+- Put message actions and a branch switcher in the actions of a finished reply.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what went wrong, in one sentence."><Sample kind="text">{"The connection was lost."}</Sample></Do>
+  <Dont caption="Show an error code."><Sample kind="text">{"ERR_STREAM_0x4F"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver says who is speaking: “You” or “Assistant”.
+- An error is announced once, and Try again is a normal button.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bubble | `LiteTokens.Color.muted` |
+| Text | `LiteTokens.Color.fg` |
+| Mark | `LiteTokens.Color.primarySubtle` |
+| Error | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteMessage("Can you plan three days in Kyoto?", from: .user)
+
+LiteMessage(reply.text, status: reply.isDone ? .done : .writing) {
+  LiteMessageActions(reply.text, rating: $rating, onRetry: retry)
+}
+```

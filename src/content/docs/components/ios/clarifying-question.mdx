@@ -1,0 +1,61 @@
+<NativePreview of="ios/clarifying-question" label="A drawing of the clarifying question from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteClarifyingQuestion` | `Button` rows that can be selected |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One answer | A new choice replaces the old one (default). |
+| Several answers | More than one answer can be on. |
+| Answered | Only the question and the answer stay. |
+
+## Usage
+
+- Ask only when the answer changes the result, one question at a time.
+- Put the answer you recommend first.
+- For a yes to an action, use approval.
+
+## Content
+
+<DoDont>
+  <Do caption="Write answers that differ clearly."><Sample kind="text">{"By train · By car"}</Sample></Do>
+  <Dont caption="Offer answers that mean the same."><Sample kind="text">{"Fast · Quick"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- One answer works as radio buttons and several as check boxes, so VoiceOver says how the choice works.
+- The question is a heading.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Chosen answer | `LiteTokens.Color.primary` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteClarifyingQuestion(
+  "How do you want to travel?",
+  answers: ["By train", "By car"],
+  onSend: { chat.answer($0) },
+  onSkip: chat.skip
+)
+```

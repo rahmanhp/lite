@@ -47,6 +47,27 @@
   <ComponentTile name="Inset grouped list" preview="ios/inset-grouped-list" to="components/ios/inset-grouped-list" />
 </ComponentGrid>
 
+## AI chat
+
+<ComponentGrid>
+  <ComponentTile name="Prompt input" preview="ios/prompt-input" to="components/ios/prompt-input" />
+  <ComponentTile name="Message" preview="ios/message" to="components/ios/message" />
+  <ComponentTile name="Conversation" preview="ios/conversation" to="components/ios/conversation" />
+  <ComponentTile name="Conversation list" preview="ios/conversation-list" to="components/ios/conversation-list" />
+  <ComponentTile name="Message actions" preview="ios/message-actions" to="components/ios/message-actions" />
+  <ComponentTile name="Branch switcher" preview="ios/branch-switcher" to="components/ios/branch-switcher" />
+  <ComponentTile name="Typing indicator" preview="ios/typing-indicator" to="components/ios/typing-indicator" />
+  <ComponentTile name="Suggestions" preview="ios/suggestions" to="components/ios/suggestions" />
+  <ComponentTile name="Reasoning" preview="ios/reasoning" to="components/ios/reasoning" />
+  <ComponentTile name="Tool call" preview="ios/tool-call" to="components/ios/tool-call" />
+  <ComponentTile name="Approval" preview="ios/approval" to="components/ios/approval" />
+  <ComponentTile name="Clarifying question" preview="ios/clarifying-question" to="components/ios/clarifying-question" />
+  <ComponentTile name="Sources" preview="ios/sources" to="components/ios/sources" />
+  <ComponentTile name="Attachment" preview="ios/attachment" to="components/ios/attachment" />
+  <ComponentTile name="Model picker" preview="ios/model-picker" to="components/ios/model-picker" />
+  <ComponentTile name="Context meter" preview="ios/context-meter" to="components/ios/context-meter" />
+</ComponentGrid>
+
 ## Set up
 
 The components are the system’s own SwiftUI controls in Lite colors, in the `LiteDSComponents` package. It needs iOS or iPadOS 16. In UIKit and AppKit views, use the [tokens](/get-started/develop#packages) of `LiteDS`.
@@ -72,6 +93,8 @@ struct NotesApp: App {
   }
 }
 ```
+
+The AI chat components say a few words by themselves, such as “Copied”. For another language, set your own `LiteChatLabels` once with `.liteChatLabels(_:)`.
 
 ## Get the kit
 

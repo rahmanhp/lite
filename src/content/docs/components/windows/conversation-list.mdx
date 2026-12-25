@@ -1,0 +1,68 @@
+<NativePreview of="windows/conversation-list" label="A drawing of the conversation list from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteConversationList` | Grouped `ListView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Chats under Today, Yesterday, Last 7 days and then months. |
+| Selected | The open conversation has a muted background. |
+| Empty | One line that says what will appear here. |
+
+## Usage
+
+- Give a chat a title after the first reply, and let people change it.
+- Put Rename and Delete in the menu of a row, and offer Undo after a delete.
+- Place it in the sidebar of the window.
+
+## Content
+
+<DoDont>
+  <Do caption="Use titles that say what it was about."><Sample kind="text">{"Three days in Kyoto"}</Sample></Do>
+  <Dont caption="Leave every title the same."><Sample kind="text">{"New chat (12)"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator says which conversation is open.
+- The menu of a row is named after its chat, such as “Options for Dinner ideas”.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Open conversation | `{ThemeResource LiteMutedBrush}` |
+| Title | `{ThemeResource LiteFgBrush}` |
+| Date | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteConversationList x:Name="Chats"
+                           SelectionChanged="OnChatChanged"
+                           NewClick="OnNewChat" />
+```
+
+```csharp
+Chats.Menu = chat =>
+{
+    var rename = new MenuFlyoutItem { Text = "Rename" };
+    rename.Click += (_, _) => Rename(chat.Id);
+    return new MenuFlyout { Items = { rename } };
+};
+Chats.Conversations = chats.Select(chat => new LiteConversationItem(chat.Id, chat.Title, chat.LastUsed)).ToList();
+```

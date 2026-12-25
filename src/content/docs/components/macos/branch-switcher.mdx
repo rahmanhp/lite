@@ -1,0 +1,57 @@
+<NativePreview of="macos/branch-switcher" label="A drawing of the branch switcher from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteBranchSwitcher` | Two borderless `Button`s and a `Text` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| First | Previous is off. |
+| Middle | Both buttons work. |
+| Last | Next is off (default for a new version). |
+
+## Usage
+
+- It hides itself when there is one version.
+- A new version also changes the messages under it.
+- Open the newest version first.
+
+## Content
+
+<DoDont>
+  <Do caption="Say the place in numbers."><Sample kind="text">{"2 of 3"}</Sample></Do>
+  <Dont caption="Use words that hide how many there are."><Sample kind="text">{"Older version"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The buttons are named “Previous version” and “Next version”.
+- VoiceOver hears the new place, such as “2 of 3”.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Icon | `LiteTokens.Color.fgMuted` |
+| Text | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+@State private var version = 0
+
+LiteBranchSwitcher(index: $version, count: replies.count)
+```

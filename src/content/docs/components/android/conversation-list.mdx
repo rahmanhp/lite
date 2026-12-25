@@ -1,0 +1,64 @@
+<NativePreview of="android/conversation-list" label="A drawing of the conversation list from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteConversationList` | `LazyColumn` with a header per date |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Chats under Today, Yesterday, Last 7 days and then months. |
+| Selected | The open conversation has a muted background. |
+| Empty | One line that says what will appear here. |
+
+## Usage
+
+- Give a chat a title after the first reply, and let people change it.
+- Put Rename and Delete in the menu of a row, and offer Undo after a delete.
+- Open it from the top bar of the app.
+
+## Content
+
+<DoDont>
+  <Do caption="Use titles that say what it was about."><Sample kind="text">{"Three days in Kyoto"}</Sample></Do>
+  <Dont caption="Leave every title the same."><Sample kind="text">{"New chat (12)"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack says which conversation is open.
+- The menu of a row is named after its chat, such as “Options for Dinner ideas”.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Open conversation | `colors.muted` |
+| Title | `colors.fg` |
+| Date | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteConversationList(
+  conversations = chats.map { LiteConversationItem(it.id, it.title, it.lastUsed) },
+  selectedId = selected,
+  onSelect = { selected = it },
+  onNew = ::startChat,
+  menu = { chat, close ->
+    DropdownMenuItem(text = { Text("Rename") }, onClick = { close(); rename(chat.id) })
+  },
+)
+```

@@ -1,0 +1,63 @@
+<NativePreview of="android/message-actions" label="A drawing of the message actions from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteMessageActions` | `IconButton` and `IconToggleButton` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Muted icons that don’t compete with the reply. |
+| Copied | The copy icon is a check for two seconds. |
+| Good, Bad | The chosen icon gets the primary color. A second press takes it back. |
+
+## Usage
+
+- Show them under a finished reply, not while it is written.
+- Rating and Try again are off until you turn them on.
+- Move other actions to a menu, so the row stays at four.
+
+## Content
+
+<DoDont>
+  <Do caption="Name an action in a word or two."><Sample kind="text">{"Try again"}</Sample></Do>
+  <Dont caption="Name an action in a sentence."><Sample kind="text">{"Click here to get another answer"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every icon has a name: Copy, Good reply, Bad reply and Try again.
+- TalkBack says which rating is on, and hears “Copied” after a copy.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Icon | `colors.fgMuted` |
+| Chosen | `colors.link` |
+| Copied | `colors.success` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var rating by remember { mutableStateOf<LiteMessageRating?>(null) }
+
+LiteMessageActions(
+  text = reply.text,
+  rating = rating,
+  onRatingChange = { rating = it },
+  onRetry = ::retry,
+)
+```

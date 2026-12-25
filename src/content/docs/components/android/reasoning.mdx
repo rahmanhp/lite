@@ -1,0 +1,60 @@
+<NativePreview of="android/reasoning" label="A drawing of the reasoning from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteReasoning` | Progress indicator and `AnimatedVisibility` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Thinking | A spinner and the word Thinking. |
+| Done | The time it took. The steps are closed. |
+| Open | The steps are visible. |
+
+## Usage
+
+- It closes by itself when the thinking is done, unless people opened it.
+- Show a clear summary, not the raw notes of the model.
+- For work with other apps, use a tool call.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how long it took."><Sample kind="text">{"Thought for 8 seconds"}</Sample></Do>
+  <Dont caption="Use jokes in place of a status."><Sample kind="text">{"Brewing some magic…"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack says if the steps are open or closed.
+- The end of the thinking is announced once. The steps are not read while they are written.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `colors.fgMuted` |
+| Line | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteReasoning(
+  status = if (reply.isThinking) LiteReasoningStatus.Thinking else LiteReasoningStatus.Done,
+  seconds = reply.seconds,
+) {
+  reply.steps.forEach { Text(it) }
+}
+```

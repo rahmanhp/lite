@@ -1,0 +1,56 @@
+<NativePreview of="windows/context-meter" label="A drawing of the context meter from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteContextMeter` | `ProgressRing` or `ProgressBar` with a fixed value |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ring | A small ring with a percentage, in the prompt input (default). |
+| Bar | A bar with the amounts, for a panel or settings. |
+
+## Usage
+
+- The color turns to a warning at 80% and to danger when it is full.
+- Show the ring from about 50%, so it doesn’t worry people early on.
+- When it is full, offer to shorten the conversation or to start a new one.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the amount in numbers."><Sample kind="text">{"64K of 200K"}</Sample></Do>
+  <Dont caption="Use a word people can’t measure."><Sample kind="text">{"Quite full"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the value next to the name “Context”.
+- It is announced once when it gets high and once when it is full, not on every message.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Low | `{ThemeResource LitePrimaryBrush}` |
+| High | `{ThemeResource LiteWarningBrush}` |
+| Full | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteContextMeter Used="64000" Total="200000" />
+<lite:LiteContextMeter Used="64000" Total="200000" Variant="Bar" />
+```

@@ -1,0 +1,64 @@
+<NativePreview of="android/conversation" label="A drawing of the conversation from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteConversation` | `LazyColumn` with its `LazyListState` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Latest | The list follows new text (default). |
+| Scrolled up | The list stays where the reader is. A button goes to the end. |
+| Empty | Your own welcome text and suggestions. |
+
+## Usage
+
+- Load older messages when people reach the start. Their place on the screen stays.
+- Fill an empty conversation with a title and a few suggestions.
+- For earlier chats, use a conversation list.
+
+## Content
+
+<DoDont>
+  <Do caption="Give an empty conversation a start."><Sample kind="title">{"What can I help with?"}</Sample></Do>
+  <Dont caption="Leave the page empty without a hint."><Sample kind="text">{"No messages"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack does not read every word while a reply is written.
+- The button to the newest message is named “Jump to latest”.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `colors.bg` |
+| Button | `colors.bg` |
+| Button border | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteConversation(
+  messages = chat.messages,
+  key = { it.id },
+  isQuestion = { it.isMine },
+  onReachStart = chat::loadOlder,
+  empty = { LiteSuggestions(listOf("Plan a trip", "Write an email"), onSelect = chat::send) },
+) { message ->
+  LiteMessage(message.text, from = if (message.isMine) LiteMessageFrom.User else LiteMessageFrom.Assistant)
+}
+```

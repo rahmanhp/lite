@@ -1,0 +1,65 @@
+<NativePreview of="windows/sources" label="A drawing of the sources from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteSources`, `LiteSourceList`, `LiteSourceMark` | `Button` with a `Flyout` that holds the list |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Summary | How many sources there are, under a reply (default). |
+| List | All sources under each other, for a panel. |
+| Mark | A number right after the sentence it supports. |
+
+## Usage
+
+- Put a mark right after the sentence it supports.
+- A page opens in the browser. Handle the click yourself for files.
+- For files people add, use an attachment.
+
+## Content
+
+<DoDont>
+  <Do caption="Show how many sources there are."><Sample kind="text">{"3 sources"}</Sample></Do>
+  <Dont caption="Add a label that says nothing."><Sample kind="text">{"Learn more"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- A mark is named after its source, such as “Source 1, Kyoto travel guide”.
+- The colored letters are decoration.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Mark | `{ThemeResource LiteMutedBrush}` |
+| Address | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteSources x:Name="Sources" />
+```
+
+```csharp
+Sources.Sources =
+[
+    new("Kyoto travel guide", new Uri("https://example.com/kyoto")),
+    new("brief.pdf", address: "brief.pdf, page 4"),
+];
+```

@@ -1,0 +1,58 @@
+<NativePreview of="ios/message-actions" label="A drawing of the message actions from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteMessageActions` | Borderless `Button`s with SF Symbols |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Muted icons that don’t compete with the reply. |
+| Copied | The copy icon is a check for two seconds. |
+| Good, Bad | The chosen icon gets the primary color. A second press takes it back. |
+
+## Usage
+
+- Show them under a finished reply, not while it is written.
+- Rating and Try again are off until you turn them on.
+- Move other actions to a menu, so the row stays at four.
+
+## Content
+
+<DoDont>
+  <Do caption="Name an action in a word or two."><Sample kind="text">{"Try again"}</Sample></Do>
+  <Dont caption="Name an action in a sentence."><Sample kind="text">{"Click here to get another answer"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every icon has a name: Copy, Good reply, Bad reply and Try again.
+- VoiceOver says which rating is on, and hears “Copied” after a copy.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Icon | `LiteTokens.Color.fgMuted` |
+| Chosen | `LiteTokens.Color.link` |
+| Copied | `LiteTokens.Color.success` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var rating: LiteMessageRating?
+
+LiteMessageActions(reply.text, rating: $rating, onRetry: retry)
+```

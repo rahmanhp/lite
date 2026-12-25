@@ -1,0 +1,72 @@
+<NativePreview of="windows/message" label="A drawing of the message from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteMessage` | `TextBlock` with text selection, or any content you put inside |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| User | A bubble at the end side. |
+| Assistant | A reply next to the mark of the assistant (default). |
+| Writing | Text that still grows, with a round cursor at the end. |
+| Error | What went wrong and Try again. The text that did arrive stays. |
+
+## Usage
+
+- Give long replies the full width and keep bubbles for people.
+- Keep the line breaks people type.
+- Put message actions and a branch switcher in the actions of a finished reply.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what went wrong, in one sentence."><Sample kind="text">{"The connection was lost."}</Sample></Do>
+  <Dont caption="Show an error code."><Sample kind="text">{"ERR_STREAM_0x4F"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator says who is speaking: “You” or “Assistant”.
+- An error is announced once, and Try again is a normal button.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bubble | `{ThemeResource LiteMutedBrush}` |
+| Text | `{ThemeResource LiteFgBrush}` |
+| Mark | `{ThemeResource LitePrimarySubtleBrush}` |
+| Error | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteMessage Sender="User" Text="Can you plan three days in Kyoto?" />
+
+<lite:LiteMessage x:Name="Reply" Status="Writing">
+  <lite:LiteMessage.Actions>
+    <lite:LiteMessageActions CanRate="True" CanRetry="True" />
+  </lite:LiteMessage.Actions>
+</lite:LiteMessage>
+```
+
+```csharp
+// While the reply comes in
+Reply.Text += part;
+
+// At the end
+Reply.Status = LiteMessageStatus.Done;
+```

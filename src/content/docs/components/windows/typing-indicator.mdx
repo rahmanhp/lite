@@ -1,0 +1,53 @@
+<NativePreview of="windows/typing-indicator" label="A drawing of the typing indicator from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTypingIndicator` | Three `Ellipse`s with a `Storyboard` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Dots | Three dots in a bubble (default). |
+
+## Usage
+
+- Show it after about 300 ms, so fast replies don’t flash.
+- Place it where the reply will appear, and replace it with the reply in one step.
+- For long work with steps, use reasoning or a tool call.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the name short, for people who hear it."><Sample kind="text">{"Assistant is typing"}</Sample></Do>
+  <Dont caption="Write a status next to the dots."><Sample kind="text">{"Working on your request now…"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator hears one name, “Assistant is typing”. The dots are decoration.
+- With reduced motion, the dots stay still.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bubble | `{ThemeResource LiteMutedBrush}` |
+| Dots | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteTypingIndicator Visibility="{x:Bind Chat.IsWaiting, Mode=OneWay}" />
+```
