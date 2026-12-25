@@ -1,0 +1,55 @@
+<NativePreview of="ios/border-beam" label="A drawing of the border beam from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `liteBorderBeam` | A modifier that draws on a `Canvas` over your view |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One beam | The one card that matters most. |
+| Two beams | A second one with an offset of 0.5, on the other side. |
+| Reversed | Runs the other way round. |
+
+## Usage
+
+- Use it on one card of a screen, such as the plan you recommend.
+- Give it the same corners as the card.
+- It draws attention, so leave it out where people read or type for long.
+
+## Content
+
+<DoDont>
+  <Do caption="Mark the one card that matters."><Sample kind="text">{"Team plan"}</Sample></Do>
+  <Dont caption="Put it on every card."><Sample kind="text">{"Free, Team and Company"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver skips it, and taps go through it.
+- With Reduce Motion on, the light stands still on the border.
+- Say in words too why the card is special: “Recommended”.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Light | `LiteTokens.Color.link` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+PlanCard(plan)
+  .liteBorderBeam()
+```

@@ -1,0 +1,57 @@
+<NativePreview of="android/text-scramble" label="A drawing of the text scramble from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTextScramble` | One text layout, drawn letter by letter |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| On screen | It plays once, when it comes on the screen. |
+| New text | It plays again with every new text. |
+
+## Usage
+
+- Use it for a short word or code that is new, such as a room number.
+- Keep it under a second, so that people don’t wait to read.
+- A font with letters of the same width looks calmest.
+
+## Content
+
+<DoDont>
+  <Do caption="Scramble a short code."><Sample kind="text">{"Room 4B12"}</Sample></Do>
+  <Dont caption="Scramble a sentence."><Sample kind="text">{"Your order is on its way to you"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the whole text once, not letter by letter.
+- With Remove animations on, the text is right at once.
+- Every letter keeps its own width, so nothing around it moves.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `colors.fg` |
+| Letters that roll | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteTextScramble(
+  text = code,
+  style = MaterialTheme.typography.titleLarge.copy(fontFamily = FontFamily.Monospace),
+)
+```

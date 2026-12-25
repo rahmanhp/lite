@@ -1,0 +1,57 @@
+<NativePreview of="windows/border-beam" label="A drawing of the border beam from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteBorderBeam` | Lines on a `Canvas`, over a card in the same `Grid` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One beam | The one card that matters most. |
+| Two beams | A second one with an offset of 0.5, on the other side. |
+| Reversed | Runs the other way round. |
+
+## Usage
+
+- Use it on one card of a screen, such as the plan you recommend.
+- Give it the same corners as the card.
+- It draws attention, so leave it out where people read or type for long.
+
+## Content
+
+<DoDont>
+  <Do caption="Mark the one card that matters."><Sample kind="text">{"Team plan"}</Sample></Do>
+  <Dont caption="Put it on every card."><Sample kind="text">{"Free, Team and Company"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator skips it, and clicks go through it.
+- With animation effects turned off, the light stands still on the border.
+- Say in words too why the card is special: “Recommended”.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Light | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Grid>
+  <local:PlanCard />
+  <lite:LiteBorderBeam CornerRadius="8" />
+</Grid>
+```

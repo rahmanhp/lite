@@ -1,0 +1,57 @@
+<NativePreview of="windows/blur-fade" label="A drawing of the blur fade from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteBlurFade` | `Opacity` and a `TranslateTransform`. WinUI has no blur for content, so it stays sharp |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Comes up a little while it gets sharp. |
+| Direction | Comes from another side, or stays in its place. |
+| In a group | Each part starts a little later than the one before. |
+| Repeat | Comes in every time it gets on the screen. |
+
+## Usage
+
+- Use it for pictures and cards further down a screen.
+- In a group, start each part 0.08 seconds after the one before, up to about six.
+- Leave out what people need at once, such as the main action.
+
+## Content
+
+<DoDont>
+  <Do caption="Bring in the parts of a page one by one."><Sample kind="text">{"Photo 1, photo 2, photo 3"}</Sample></Do>
+  <Dont caption="Hold back what people came for."><Sample kind="text">{"Pay now"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The content is there for Narrator from the start.
+- With animation effects turned off, it is simply there.
+- It moves once, so it doesn’t pull at people while they read.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Movement | `{StaticResource LitePlatformMotionSlowerMs}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteBlurFade Delay="0.08">
+  <Image Source="Assets/Photo.jpg" />
+</lite:LiteBlurFade>
+```

@@ -1,0 +1,57 @@
+<NativePreview of="windows/particles" label="A drawing of the particles from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteParticles` | An `Ellipse` for each dot on a `Canvas` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | 60 small dots that drift slowly. |
+| Fewer | 20 to 30 on a phone or in a small card. |
+| Still | With a speed of 0, a sky of dots. |
+
+## Usage
+
+- Put them behind a heading or an empty state.
+- Keep them few and slow, so that people look at the content.
+- They draw for every frame while they are on the screen, so use them once.
+
+## Content
+
+<DoDont>
+  <Do caption="Give a quiet moment some life."><Sample kind="text">{"All done for today"}</Sample></Do>
+  <Dont caption="Put them behind work."><Sample kind="text">{"A form with ten fields"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator skips it, and clicks go through it.
+- With animation effects turned off, the dots stand still.
+- They don’t follow the pointer or a finger, so nobody misses anything.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Dots | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Grid>
+  <lite:LiteParticles Count="40" />
+  <local:EmptyState />
+</Grid>
+```

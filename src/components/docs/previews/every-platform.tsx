@@ -1,9 +1,15 @@
 import type { CSSProperties, ReactNode } from "react";
 import { WEB_PREVIEWS } from "./web";
 import { WEB_AGENT_PREVIEWS } from "./web-agents";
+import { WEB_EFFECTS_PREVIEWS } from "./web-effects";
 import { WEB_NAVIGATION_PREVIEWS } from "./web-navigation";
 
-const WEB: Record<string, ReactNode> = { ...WEB_PREVIEWS, ...WEB_AGENT_PREVIEWS, ...WEB_NAVIGATION_PREVIEWS };
+const WEB: Record<string, ReactNode> = {
+  ...WEB_PREVIEWS,
+  ...WEB_AGENT_PREVIEWS,
+  ...WEB_NAVIGATION_PREVIEWS,
+  ...WEB_EFFECTS_PREVIEWS,
+};
 
 /** Corners of each platform at the size of a tile, in the radius variables that the drawings read. */
 const CORNERS: Record<string, CSSProperties> = {

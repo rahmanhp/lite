@@ -1,0 +1,56 @@
+<NativePreview of="windows/shimmer-button" label="A drawing of the shimmer button from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteShimmerButton` | The accent button with a gradient over it |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The one main action of a page. |
+| Full width | `HorizontalAlignment="Stretch"`, for the main action of a small window. |
+| Disabled | The light stops. |
+
+## Usage
+
+- Use it once on a screen, for the action you want most.
+- Leave it out of forms and tools that people use every day.
+- For all other actions, use a normal button.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what happens."><Sample kind="text">{"Start for free"}</Sample></Do>
+  <Dont caption="Say nothing."><Sample kind="text">{"Click here"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- It is a normal button for Narrator and the keyboard.
+- With animation effects turned off, the light stands still.
+- The words stay easy to read while the light passes.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `{ThemeResource LitePrimaryBrush}` |
+| Label and light | `{ThemeResource LitePrimaryFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteShimmerButton Text="Start for free" Click="OnStart" />
+```

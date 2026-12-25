@@ -1,0 +1,61 @@
+<NativePreview of="macos/gradient-text" label="A drawing of the gradient text from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteGradientText` | A `Text` with a `LinearGradient` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Brand | Blue and cyan, for the product itself. |
+| Cool | Cyan and green. |
+| Warm | Red and amber. |
+| Fade | The text color and its quiet version. |
+| Animated | The colors move slowly. |
+
+## Usage
+
+- Use it for one word or line in a large heading.
+- Don’t use it for links, buttons or states: the colors say nothing.
+- One gradient on a screen is enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Color one part of a large heading."><Sample kind="text">{"Build it once"}</Sample></Do>
+  <Dont caption="Color running text."><Sample kind="text">{"Read the terms before you sign"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads it as plain text.
+- All colors are text colors, so they are easy to read in Light and Dark.
+- With Reduce Motion on, the colors stand still.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Brand | `LiteTokens.Color.link` |
+| Brand and Cool | `LiteTokens.Color.info` |
+| Cool | `LiteTokens.Color.success` |
+| Warm | `LiteTokens.Color.danger` |
+| Warm, second color | `LiteTokens.Color.warning` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteGradientText("Build it once", tone: .brand)
+  .font(.largeTitle.bold())
+```

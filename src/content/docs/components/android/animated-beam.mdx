@@ -1,0 +1,67 @@
+<NativePreview of="android/animated-beam" label="A drawing of the animated beam from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteAnimatedBeam` | A `drawBehind` behind your content, with the places of its parts |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Straight | Two things that are next to each other. |
+| Bent | More lines that meet in one place. |
+| Reversed | The answer comes back. |
+| Delayed | The light starts later than on another line. |
+
+## Usage
+
+- Show how things work together: where data comes from and where it goes.
+- Keep it to about six lines.
+- Say the same in words next to it.
+
+## Content
+
+<DoDont>
+  <Do caption="Show where something goes."><Sample kind="text">{"Files → App → Team"}</Sample></Do>
+  <Dont caption="Join things that have nothing to do with each other."><Sample kind="text">{"Price → Weather"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack skips the lines, so describe the picture as a whole.
+- With Remove animations on, only the lines are there, without light.
+- The lines follow the parts when the text grows or the window changes.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line | `colors.line` |
+| Light | `colors.link` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteAnimatedBeam(
+  beams = listOf(
+    LiteBeam(from = "files", to = "app", curve = 40.dp),
+    LiteBeam(from = "app", to = "team"),
+  ),
+) {
+  Row(horizontalArrangement = Arrangement.spacedBy(80.dp)) {
+    FilesIcon(Modifier.beamEnd("files"))
+    AppIcon(Modifier.beamEnd("app"))
+    TeamIcon(Modifier.beamEnd("team"))
+  }
+}
+```

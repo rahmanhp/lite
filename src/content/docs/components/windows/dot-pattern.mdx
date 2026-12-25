@@ -1,0 +1,58 @@
+<NativePreview of="windows/dot-pattern" label="A drawing of the dot pattern from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteDotPattern` | Drawn into one picture, so it stays light |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Dots that fade out towards every edge. |
+| Fade | Fades out towards one side, or not at all. |
+| Shine | A band of light passes over the dots. |
+
+## Usage
+
+- Put it behind a heading or an empty state, not behind running text.
+- Let it fade out, so that it doesn’t end in a hard line.
+- One pattern on a screen is enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Give a heading a calm background."><Sample kind="text">{"Welcome to Lite"}</Sample></Do>
+  <Dont caption="Put it behind a long text."><Sample kind="text">{"Terms of use"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator skips it, and clicks go through it.
+- With animation effects turned off, nothing shines.
+- The dots are quiet enough for text on top to stay easy to read.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Dots | `{ThemeResource LiteLineStrongBrush}` |
+| Light | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Grid>
+  <lite:LiteDotPattern Shines="True" />
+  <local:Hero />
+</Grid>
+```

@@ -1,0 +1,56 @@
+<NativePreview of="ios/shimmer-button" label="A drawing of the shimmer button from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteShimmerButton` | The filled Lite button with a gradient over it |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The one main action of a page. |
+| Full width | The main action of an iPhone screen. |
+| Disabled | The light stops. |
+
+## Usage
+
+- Use it once on a screen, for the action you want most.
+- Leave it out of forms and tools that people use every day.
+- For all other actions, use a normal button.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what happens."><Sample kind="text">{"Start for free"}</Sample></Do>
+  <Dont caption="Say nothing."><Sample kind="text">{"Click here"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- It is a normal button for VoiceOver and the keyboard.
+- With Reduce Motion on, the light stands still.
+- The words stay easy to read while the light passes.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `LiteTokens.Color.primary` |
+| Label and light | `LiteTokens.Color.primaryFg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteShimmerButton("Start for free") { startTrial() }
+```

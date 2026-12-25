@@ -1,0 +1,57 @@
+<NativePreview of="windows/spotlight-card" label="A drawing of the spotlight card from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteSpotlightCard` | A `RadialGradientBrush` that follows the pointer |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | A light of 360 epx under the pointer. |
+| Smaller light | For small cards. |
+
+## Usage
+
+- Use it for a few cards next to each other, such as features.
+- The light is only for looks: a card that opens something also needs a button or link.
+- It needs a pointer. On touch it is a normal card.
+
+## Content
+
+<DoDont>
+  <Do caption="Light up a few cards."><Sample kind="text">{"Three features"}</Sample></Do>
+  <Dont caption="Hide something until people point at it."><Sample kind="text">{"Point here to see the price"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator skips the light, and clicks go through it.
+- The light changes only colors, so it stays on when animation effects are off.
+- The text is easy to read with and without the light.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Light | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteSpotlightCard>
+  <TextBlock Text="Works offline" />
+</lite:LiteSpotlightCard>
+```

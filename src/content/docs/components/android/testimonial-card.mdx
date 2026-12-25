@@ -1,0 +1,62 @@
+<NativePreview of="android/testimonial-card" label="A drawing of the testimonial card from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTestimonialCard` | Lite styles on `Column` and `Text`, with `LiteRating` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Medium | A card in a grid or a row that moves. |
+| Large | One quote in large words, without a box. |
+| Stars | A rating from 1 to 5. |
+| Logo | The company, over the quote. |
+
+## Usage
+
+- Use the words of a real person, and ask before you do.
+- Keep it to two or three sentences.
+- Name the job and company, so people know who speaks.
+
+## Content
+
+<DoDont>
+  <Do caption="Quote what changed for them."><Sample kind="text">{"We plan in one hour now, not five."}</Sample></Do>
+  <Dont caption="Quote praise that says nothing."><Sample kind="text">{"Great product!"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the quote first, then the person in one go.
+- The stars are read as a number: “5 out of 5”.
+- The picture is not read; the name next to it says it.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `colors.bg` |
+| Border | `colors.line` |
+| Quote | `colors.fg` |
+| Job and company | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteTestimonialCard(
+  quote = "We plan in one hour now, not five.",
+  person = LitePerson(id = "ayu", name = "Ayu Pratama", details = "Head of design, Northwind"),
+  rating = 5,
+)
+```

@@ -1,0 +1,63 @@
+<NativePreview of="windows/grid-pattern" label="A drawing of the grid pattern from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteGridPattern` | Drawn into one picture, with rectangles for the filled squares |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Thin lines that fade out towards every edge. |
+| Dashed | Even quieter. |
+| Filled squares | A few squares in a light blue. |
+| Pulse | The filled squares come and go. |
+
+## Usage
+
+- Put it behind a heading or an empty state, not behind running text.
+- Let it fade out, so that it doesn’t end in a hard line.
+- One pattern on a screen is enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Give a heading a calm background."><Sample kind="text">{"Welcome to Lite"}</Sample></Do>
+  <Dont caption="Put it behind a table."><Sample kind="text">{"Rows, columns and more lines"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator skips it, and clicks go through it.
+- With animation effects turned off, the squares stand still.
+- The lines are quiet enough for text on top to stay easy to read.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Lines | `{ThemeResource LiteLineBrush}` |
+| Filled squares | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Grid>
+  <lite:LiteGridPattern x:Name="Lines" Pulses="True" />
+  <local:Hero />
+</Grid>
+```
+
+```csharp
+Lines.Squares = [new(3, 1)];
+```

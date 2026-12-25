@@ -1,0 +1,53 @@
+<NativePreview of="windows/text-shimmer" label="A drawing of the text shimmer from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTextShimmer` | A `TextBlock` with a `LinearGradientBrush` that moves |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | A short line that says what is being done. |
+
+## Usage
+
+- Say what happens: “Reading 24 files” is better than “Loading”.
+- Show it only while the work goes on, and put the result in its place.
+- For a wait with a known end, use a progress bar.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what is being done."><Sample kind="text">{"Reading 24 files"}</Sample></Do>
+  <Dont caption="Leave people guessing."><Sample kind="text">{"Please wait"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the whole text once, not letter by letter.
+- With animation effects turned off, it is plain text in the quiet color.
+- The quiet and the bright color are both easy to read in Light and Dark.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `{ThemeResource LiteFgMutedBrush}` |
+| Light | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteTextShimmer Text="Reading 24 files" />
+```

@@ -1,0 +1,60 @@
+<NativePreview of="android/marquee" label="A drawing of the marquee from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteMarquee` | Copies of a `Row` in a `Layout`, moved by an endless animation |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | A row of logos or short quotes. |
+| Reversed | A second row that runs the other way. |
+| Without fades | A row that goes from edge to edge of the screen. |
+
+## Usage
+
+- Give one round enough time to read along: about 5 seconds for each item.
+- Use it for things people don’t have to read, such as logos. What matters belongs in a list that stands still.
+- One or two moving rows on a screen are enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for logos and short quotes."><Sample kind="text">{"Acme · Lumen · Harbor"}</Sample></Do>
+  <Dont caption="Move something people have to read."><Sample kind="text">{"Your plan ends tomorrow"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- A button stops the row and starts it again.
+- TalkBack hears the items once: the copies are hidden.
+- With Remove animations on, the row stands still and scrolls by hand.
+- Change the words of the button with `LocalLiteEffectLabels`.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Pause button | `colors.bg` |
+| Its border | `colors.line` |
+| Its icon | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteMarquee(durationMillis = 30_000) {
+  companies.forEach { company -> Text(company.name) }
+}
+```

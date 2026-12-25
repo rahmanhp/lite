@@ -1,0 +1,55 @@
+<NativePreview of="macos/particles" label="A drawing of the particles from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteParticles` | Drawn on a `Canvas` for each frame |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | 60 small dots that drift slowly. |
+| Fewer | 20 to 30 on a phone or in a small card. |
+| Still | With a speed of 0, a sky of dots. |
+
+## Usage
+
+- Put them behind a heading or an empty state.
+- Keep them few and slow, so that people look at the content.
+- They draw for every frame while they are on the screen, so use them once.
+
+## Content
+
+<DoDont>
+  <Do caption="Give a quiet moment some life."><Sample kind="text">{"All done for today"}</Sample></Do>
+  <Dont caption="Put them behind work."><Sample kind="text">{"A form with ten fields"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver skips it, and taps go through it.
+- With Reduce Motion on, the dots stand still.
+- They don’t follow the pointer or a finger, so nobody misses anything.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Dots | `LiteTokens.Color.link` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+EmptyState()
+  .background { LiteParticles(count: 40) }
+```

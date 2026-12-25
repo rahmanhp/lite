@@ -1,0 +1,60 @@
+<NativePreview of="windows/confetti" label="A drawing of the confetti from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteConfetti` | Shapes on a `Canvas`, over the content of the window |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| From below | The default, for something that is done. |
+| From a place | Starts where people pressed. |
+
+## Usage
+
+- Use it for a moment that is rare: the first order, a goal, the end of a course.
+- Say in words what went well. The confetti is only on top.
+- Put it on what fills the screen, so nothing cuts it off.
+
+## Content
+
+<DoDont>
+  <Do caption="Celebrate something rare."><Sample kind="text">{"You finished the course"}</Sample></Do>
+  <Dont caption="Celebrate every tap."><Sample kind="text">{"Settings saved"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator skips it, and clicks go through it.
+- With animation effects turned off, nothing flies, so the words have to say it.
+- It is over after 2.6 seconds and never starts by itself.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Pieces | `{StaticResource LiteBlue500}` and four more |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Grid>
+  <local:CoursePage Finished="OnFinished" />
+  <lite:LiteConfetti x:Name="Confetti" />
+</Grid>
+```
+
+```csharp
+private void OnFinished(object sender, EventArgs e) => Confetti.Fire();
+```

@@ -1,0 +1,62 @@
+<NativePreview of="macos/marquee" label="A drawing of the marquee from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteMarquee` | Copies of an `HStack` in a `Layout`, moved by a `TimelineView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | A row of logos or short quotes. |
+| Reversed | A second row that runs the other way. |
+| Without fades | A row that goes from edge to edge of the screen. |
+
+## Usage
+
+- Give one round enough time to read along: about 5 seconds for each item.
+- Use it for things people don’t have to read, such as logos. What matters belongs in a list that stands still.
+- One or two moving rows on a screen are enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for logos and short quotes."><Sample kind="text">{"Acme · Lumen · Harbor"}</Sample></Do>
+  <Dont caption="Move something people have to read."><Sample kind="text">{"Your plan ends tomorrow"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- A button stops the row and starts it again. It shows under the pointer, and the row stops there too.
+- VoiceOver hears the items once: the copies are hidden.
+- With Reduce Motion on, the row stands still and scrolls by hand.
+- Change the words of the button with `.liteEffectLabels(_:)`.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Pause button | `LiteTokens.Color.bg` |
+| Its border | `LiteTokens.Color.line` |
+| Its icon | `LiteTokens.Color.fg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteMarquee(duration: 30) {
+  ForEach(companies) { company in
+    Text(company.name).font(.headline)
+  }
+}
+```

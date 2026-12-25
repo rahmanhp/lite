@@ -1,0 +1,56 @@
+<NativePreview of="android/text-reveal" label="A drawing of the text reveal from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTextReveal` | One text layout, drawn word by word |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Word by word | A headline that comes in once, when it gets on the screen. |
+| With progress | Words get their color with something else, such as how far people scrolled. |
+
+## Usage
+
+- Use it for one headline on a screen.
+- Keep it short: with many words, the last one comes late.
+- Don’t use it for text that people need at once, such as an error.
+
+## Content
+
+<DoDont>
+  <Do caption="Reveal one short headline."><Sample kind="text">{"Plan the week in ten minutes"}</Sample></Do>
+  <Dont caption="Reveal a text people wait for."><Sample kind="text">{"Payment failed"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the whole text once, not letter by letter.
+- With Remove animations on, all words are there at once.
+- Words that still wait for their color are light but easy to read.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteTextReveal(
+  text = "Plan the week in ten minutes",
+  style = MaterialTheme.typography.headlineLarge,
+)
+```

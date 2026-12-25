@@ -1,0 +1,62 @@
+<NativePreview of="windows/typewriter" label="A drawing of the typewriter from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTypewriter` | A `TextBlock` that a `DispatcherQueueTimer` changes, with a cursor |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Loop | Goes through the words again and again. |
+| Once | Stops at the last word. |
+| Without a cursor | Next to other text that moves. |
+
+## Usage
+
+- Put the part that stays in front of it: “Made for designers”.
+- Three to five words are enough. Keep them about the same length.
+- Leave room for the longest word, so nothing jumps.
+
+## Content
+
+<DoDont>
+  <Do caption="Change one word of a line."><Sample kind="text">{"Made for designers"}</Sample></Do>
+  <Dont caption="Type what people have to read."><Sample kind="text">{"To cancel, open Settings"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads all words once, as a list.
+- With animation effects turned off, the first word is simply there.
+- The words are never the only place that says something important.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `{ThemeResource LiteFgBrush}` |
+| Cursor | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<StackPanel Orientation="Horizontal">
+  <TextBlock FontSize="28" Text="Made for " />
+  <lite:LiteTypewriter x:Name="Audience" FontSize="28" />
+</StackPanel>
+```
+
+```csharp
+Audience.Words = ["designers", "writers", "teams"];
+```

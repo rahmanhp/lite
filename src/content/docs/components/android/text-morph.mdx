@@ -1,0 +1,52 @@
+<NativePreview of="android/text-morph" label="A drawing of the text morph from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTextMorph` | A text layout for each letter, drawn at its place |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | A word that turns into the next one. |
+
+## Usage
+
+- Use it for the state of one thing: Save, Saving, Saved.
+- Keep it to one line and a few words.
+- For numbers, use a rolling number.
+
+## Content
+
+<DoDont>
+  <Do caption="Turn one short state into the next."><Sample kind="text">{"Saving · Saved"}</Sample></Do>
+  <Dont caption="Turn one sentence into another."><Sample kind="text">{"We could not find it · Try again later"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the whole text once, not letter by letter.
+- With Remove animations on, the new word simply takes the place of the old one.
+- Tell TalkBack about a new state yourself when people wait for it.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteTextMorph(text = if (isSaved) "Saved" else "Saving")
+```

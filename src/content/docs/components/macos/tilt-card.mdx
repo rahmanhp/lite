@@ -1,0 +1,56 @@
+<NativePreview of="macos/tilt-card" label="A drawing of the tilt card from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTiltCard` | `rotation3DEffect` that follows `onContinuousHover` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Leans up to 8 degrees. |
+| Without glare | For a card with a photo. |
+
+## Usage
+
+- Use it for one card or picture that stands on its own, such as a ticket or a cover.
+- Keep the angle under 12 degrees, so text stays easy to read.
+- It needs a pointer. On touch it is a normal card.
+
+## Content
+
+<DoDont>
+  <Do caption="Tilt one picture or card."><Sample kind="text">{"A concert ticket"}</Sample></Do>
+  <Dont caption="Tilt a card people work in."><Sample kind="text">{"A form"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The content is read as usual by VoiceOver.
+- With Reduce Motion on, it lies flat.
+- Buttons on it still work while it leans.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteTiltCard {
+  TicketView(ticket)
+}
+```

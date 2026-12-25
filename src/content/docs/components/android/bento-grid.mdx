@@ -1,0 +1,66 @@
+<NativePreview of="android/bento-grid" label="A drawing of the bento grid from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteBentoGrid`, `LiteBentoCard` | A `Layout` that packs the cards by the width it gets |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One column | Up to 480 dp wide, such as a phone. Every card is as high as it needs to be. |
+| Two columns | From 480 dp. |
+| Three columns | From 720 dp. |
+| Card as a button | With an action, the whole card opens more. |
+
+## Usage
+
+- Give the most important thing the largest card, and put it first.
+- Keep the picture simple: one idea for each card.
+- Small cards fill the holes next to large ones, so check the order in which people read them.
+
+## Content
+
+<DoDont>
+  <Do caption="Say in the title what people get."><Sample kind="text">{"Works offline"}</Sample></Do>
+  <Dont caption="Use a word that says nothing."><Sample kind="text">{"Powerful"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Titles are headings, so people can jump from card to card.
+- TalkBack reads the cards in the order you give them, whatever their place.
+- Describe a picture that says something the words don’t.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `colors.bg` |
+| Border | `colors.line` |
+| Icon | `colors.link` |
+| Title | `colors.fg` |
+| Text | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteBentoGrid {
+  LiteBentoCard("Plans that adapt", description = "Change one date and the rest follows.", columns = 2) {
+    CalendarPicture()
+  }
+  LiteBentoCard("Works offline", icon = Icons.Outlined.WifiOff)
+  LiteBentoCard("Private", onClick = onOpenPrivacy)
+}
+```

@@ -1,0 +1,56 @@
+<NativePreview of="macos/magnetic-button" label="A drawing of the magnetic button from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteMagneticButton` | The filled Lite button, moved with `onContinuousHover` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The one main action of a page. |
+| Reach | How near the pointer has to be. |
+| Strength | How far the button follows. |
+
+## Usage
+
+- Use it once in a window, with free space around it.
+- Keep the strength low, so the button stays under the pointer.
+- It needs a pointer, so it adds nothing on touch.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what happens."><Sample kind="text">{"Start for free"}</Sample></Do>
+  <Dont caption="Say nothing."><Sample kind="text">{"Click here"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- It is a normal button for VoiceOver and the keyboard.
+- With Reduce Motion on, it stays in its place.
+- It takes no clicks from what is around it.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `LiteTokens.Color.primary` |
+| Label | `LiteTokens.Color.primaryFg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteMagneticButton("Start for free") { startTrial() }
+```

@@ -1,0 +1,63 @@
+<NativePreview of="windows/orbiting-circles" label="A drawing of the orbiting circles from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteOrbitingCircles`, `LiteOrbitRing` | A `Panel` that arranges its elements again for each frame |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One ring | Up to six things around a logo. |
+| Two rings | The inner one runs the other way. |
+| Without lines | On a background that already has a pattern. |
+
+## Usage
+
+- Use it for things that belong to the one in the middle, such as apps that work with yours.
+- Keep it slow: 20 seconds or more for a round.
+- Two rings are enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Show what belongs to the middle."><Sample kind="text">{"Your app and six integrations"}</Sample></Do>
+  <Dont caption="Use it as a menu."><Sample kind="text">{"Buttons that move away"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Things stay upright, so they are easy to recognise.
+- With animation effects turned off, they stand still.
+- Give each icon a name, or describe the picture as a whole.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Orbit | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteOrbitingCircles>
+  <lite:LiteOrbitRing Radius="0.42">
+    <Image Width="40" Source="Assets/Mail.png" />
+    <Image Width="40" Source="Assets/Files.png" />
+    <Image Width="40" Source="Assets/Chat.png" />
+  </lite:LiteOrbitRing>
+  <lite:LiteOrbitingCircles.Center>
+    <Image Width="56" Source="Assets/Logo.png" />
+  </lite:LiteOrbitingCircles.Center>
+</lite:LiteOrbitingCircles>
+```

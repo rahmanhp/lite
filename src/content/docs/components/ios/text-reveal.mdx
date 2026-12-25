@@ -1,0 +1,54 @@
+<NativePreview of="ios/text-reveal" label="A drawing of the text reveal from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTextReveal` | A `Text` for each word in a `Layout` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Word by word | A headline that comes in once, when it gets on the screen. |
+| With progress | Words get their color with something else, such as how far people scrolled. |
+
+## Usage
+
+- Use it for one headline on a screen.
+- Keep it short: with many words, the last one comes late.
+- Don’t use it for text that people need at once, such as an error.
+
+## Content
+
+<DoDont>
+  <Do caption="Reveal one short headline."><Sample kind="text">{"Plan the week in ten minutes"}</Sample></Do>
+  <Dont caption="Reveal a text people wait for."><Sample kind="text">{"Payment failed"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the whole text once, not letter by letter.
+- With Reduce Motion on, all words are there at once.
+- Words that still wait for their color are light but easy to read.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `LiteTokens.Color.fg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteTextReveal("Plan the week in ten minutes")
+  .font(.largeTitle.bold())
+```

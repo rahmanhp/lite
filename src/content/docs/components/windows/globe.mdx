@@ -1,0 +1,64 @@
+<NativePreview of="windows/globe" label="A drawing of the globe from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteGlobe` | Drawn into one picture, with shapes for the places and lines |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Turning | The default. It turns slowly. |
+| Places | Marks for cities or offices. |
+| Lines | Join two places. |
+| Still | With a speed of 0, for a picture of one side. |
+
+## Usage
+
+- Use it to say “all over the world”. To find a place, use a map.
+- Show up to about ten places.
+- List the places in words too when people need them.
+
+## Content
+
+<DoDont>
+  <Do caption="Show that you are in many places."><Sample kind="text">{"Offices in three countries"}</Sample></Do>
+  <Dont caption="Use it to choose a place."><Sample kind="text">{"Pick your city"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Give it a description: Narrator reads it as a picture.
+- With animation effects turned off, it only turns when people drag it.
+- Only a drag to the side turns it, so the page still scrolls.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Earth | `{ThemeResource LiteSurfaceBrush}` |
+| Edge | `{ThemeResource LiteLineBrush}` |
+| Land | `{ThemeResource LiteFgMutedBrush}` |
+| Places and lines | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteGlobe x:Name="Offices" Description="Offices in Jakarta and Tokyo" />
+```
+
+```csharp
+LiteGlobePlace jakarta = new(-6.2, 106.8), tokyo = new(35.7, 139.7);
+Offices.Places = [jakarta, tokyo];
+Offices.Arcs = [new(jakarta, tokyo)];
+```

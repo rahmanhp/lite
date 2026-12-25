@@ -1,0 +1,66 @@
+<NativePreview of="macos/bento-grid" label="A drawing of the bento grid from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteBentoGrid`, `LiteBentoCard` | A `Layout` that packs the cards by the width it gets |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One column | Up to 480 pt wide, such as a phone. Every card is as high as it needs to be. |
+| Two columns | From 480 pt. |
+| Three columns | From 720 pt. |
+| Card as a button | With an action, the whole card opens more. |
+
+## Usage
+
+- Give the most important thing the largest card, and put it first.
+- Keep the picture simple: one idea for each card.
+- Small cards fill the holes next to large ones, so check the order in which people read them.
+
+## Content
+
+<DoDont>
+  <Do caption="Say in the title what people get."><Sample kind="text">{"Works offline"}</Sample></Do>
+  <Dont caption="Use a word that says nothing."><Sample kind="text">{"Powerful"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Titles are headings, so people can jump from card to card.
+- VoiceOver reads the cards in the order you give them, whatever their place.
+- Describe a picture that says something the words don’t.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Icon | `LiteTokens.Color.link` |
+| Title | `LiteTokens.Color.fg` |
+| Text | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteBentoGrid {
+  LiteBentoCard("Plans that adapt", description: "Change one date and the rest follows.", columns: 2) {
+    CalendarPicture()
+  }
+  LiteBentoCard("Works offline", systemImage: "wifi.slash") {}
+  LiteBentoCard("Private", systemImage: "lock", action: { showsPrivacy = true }) {}
+}
+```

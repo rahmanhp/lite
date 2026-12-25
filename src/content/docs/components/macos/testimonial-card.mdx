@@ -1,0 +1,62 @@
+<NativePreview of="macos/testimonial-card" label="A drawing of the testimonial card from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTestimonialCard` | Lite styles on `VStack` and `Text`, with `LiteRating` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Medium | A card in a grid or a row that moves. |
+| Large | One quote in large words, without a box. |
+| Stars | A rating from 1 to 5. |
+| Logo | The company, over the quote. |
+
+## Usage
+
+- Use the words of a real person, and ask before you do.
+- Keep it to two or three sentences.
+- Name the job and company, so people know who speaks.
+
+## Content
+
+<DoDont>
+  <Do caption="Quote what changed for them."><Sample kind="text">{"We plan in one hour now, not five."}</Sample></Do>
+  <Dont caption="Quote praise that says nothing."><Sample kind="text">{"Great product!"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the quote first, then the person in one go.
+- The stars are read as a number: “5 out of 5”.
+- The picture is not read; the name next to it says it.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Quote | `LiteTokens.Color.fg` |
+| Job and company | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteTestimonialCard(
+  "We plan in one hour now, not five.",
+  person: LitePerson(id: "ayu", name: "Ayu Pratama", details: "Head of design, Northwind"),
+  rating: 5
+)
+```

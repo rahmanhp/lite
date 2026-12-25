@@ -1,0 +1,58 @@
+<NativePreview of="android/shimmer-button" label="A drawing of the shimmer button from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteShimmerButton` | The filled Lite button with a gradient over it |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The one main action of a page. |
+| Full width | `Modifier.fillMaxWidth()`, for the main action of a screen. |
+| Disabled | The light stops. |
+
+## Usage
+
+- Use it once on a screen, for the action you want most.
+- Leave it out of forms and tools that people use every day.
+- For all other actions, use a normal button.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what happens."><Sample kind="text">{"Start for free"}</Sample></Do>
+  <Dont caption="Say nothing."><Sample kind="text">{"Click here"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- It is a normal button for TalkBack and the keyboard.
+- With Remove animations on, the light stands still.
+- The words stay easy to read while the light passes.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `colors.primary` |
+| Label and light | `colors.primaryFg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteShimmerButton(onClick = onStart) {
+  Text("Start for free")
+}
+```

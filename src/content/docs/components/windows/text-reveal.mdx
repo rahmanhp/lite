@@ -1,0 +1,54 @@
+<NativePreview of="windows/text-reveal" label="A drawing of the text reveal from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTextReveal` | A `TextBlock` for each word in a `Panel` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Word by word | A headline that comes in once, when it gets on the screen. |
+| With progress | Words get their color with something else, such as how far people scrolled. |
+
+## Usage
+
+- Use it for one headline on a screen.
+- Keep it short: with many words, the last one comes late.
+- Don’t use it for text that people need at once, such as an error.
+
+## Content
+
+<DoDont>
+  <Do caption="Reveal one short headline."><Sample kind="text">{"Plan the week in ten minutes"}</Sample></Do>
+  <Dont caption="Reveal a text people wait for."><Sample kind="text">{"Payment failed"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the whole text once, not letter by letter.
+- With animation effects turned off, all words are there at once.
+- Words that still wait for their color are light but easy to read.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteTextReveal FontSize="40" FontWeight="SemiBold"
+                     Text="Plan the week in ten minutes" />
+```

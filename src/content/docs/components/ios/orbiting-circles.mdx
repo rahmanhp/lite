@@ -1,0 +1,60 @@
+<NativePreview of="ios/orbiting-circles" label="A drawing of the orbiting circles from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteOrbitingCircles`, `LiteOrbitRing` | A `Layout` turned by a `TimelineView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One ring | Up to six things around a logo. |
+| Two rings | The inner one runs the other way. |
+| Without lines | On a background that already has a pattern. |
+
+## Usage
+
+- Use it for things that belong to the one in the middle, such as apps that work with yours.
+- Keep it slow: 20 seconds or more for a round.
+- Two rings are enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Show what belongs to the middle."><Sample kind="text">{"Your app and six integrations"}</Sample></Do>
+  <Dont caption="Use it as a menu."><Sample kind="text">{"Buttons that move away"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Things stay upright, so they are easy to recognise.
+- With Reduce Motion on, they stand still.
+- Give each icon a name, or describe the picture as a whole.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Orbit | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteOrbitingCircles {
+  LiteOrbitRing(radius: 0.42) {
+    ForEach(apps) { AppIcon($0) }
+  }
+} center: {
+  Logo()
+}
+```

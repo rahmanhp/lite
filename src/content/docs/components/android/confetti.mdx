@@ -1,0 +1,59 @@
+<NativePreview of="android/confetti" label="A drawing of the confetti from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteConfetti` | A `Canvas` over your content, with a state that fires |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| From below | The default, for something that is done. |
+| From a place | Starts where people pressed. |
+| Your colors | Give your own `colors`. |
+
+## Usage
+
+- Use it for a moment that is rare: the first order, a goal, the end of a course.
+- Say in words what went well. The confetti is only on top.
+- Put it on what fills the screen, so nothing cuts it off.
+
+## Content
+
+<DoDont>
+  <Do caption="Celebrate something rare."><Sample kind="text">{"You finished the course"}</Sample></Do>
+  <Dont caption="Celebrate every tap."><Sample kind="text">{"Settings saved"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack skips it, and taps go through it.
+- With Remove animations on, nothing flies, so the words have to say it.
+- It is over after 2.6 seconds and never starts by itself.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Pieces | `LitePrimitives.Blue500` and four more |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+val confetti = rememberLiteConfettiState()
+
+Box {
+  CourseScreen(onFinish = { confetti.fire() })
+  LiteConfetti(confetti, Modifier.matchParentSize())
+}
+```

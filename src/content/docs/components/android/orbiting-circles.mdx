@@ -1,0 +1,58 @@
+<NativePreview of="android/orbiting-circles" label="A drawing of the orbiting circles from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteOrbitingCircles`, `Ring` | A `Layout` turned by an endless animation |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One ring | Up to six things around a logo. |
+| Two rings | The inner one runs the other way. |
+| Without lines | On a background that already has a pattern. |
+
+## Usage
+
+- Use it for things that belong to the one in the middle, such as apps that work with yours.
+- Keep it slow: 20 seconds or more for a round.
+- Two rings are enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Show what belongs to the middle."><Sample kind="text">{"Your app and six integrations"}</Sample></Do>
+  <Dont caption="Use it as a menu."><Sample kind="text">{"Buttons that move away"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Things stay upright, so they are easy to recognise.
+- With Remove animations on, they stand still.
+- Give each icon a name, or describe the picture as a whole.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Orbit | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteOrbitingCircles(center = { Logo() }) {
+  Ring(radius = 0.42f) {
+    apps.forEach { AppIcon(it) }
+  }
+}
+```

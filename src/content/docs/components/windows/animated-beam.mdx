@@ -1,0 +1,66 @@
+<NativePreview of="windows/animated-beam" label="A drawing of the animated beam from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteAnimatedBeam` | Shapes on a `Canvas` behind your elements |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Straight | Two things that are next to each other. |
+| Bent | More lines that meet in one place. |
+| Reversed | The answer comes back. |
+| Delayed | The light starts later than on another line. |
+
+## Usage
+
+- Show how things work together: where data comes from and where it goes.
+- Keep it to about six lines.
+- Say the same in words next to it.
+
+## Content
+
+<DoDont>
+  <Do caption="Show where something goes."><Sample kind="text">{"Files → App → Team"}</Sample></Do>
+  <Dont caption="Join things that have nothing to do with each other."><Sample kind="text">{"Price → Weather"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator skips the lines, so describe the picture as a whole.
+- With animation effects turned off, only the lines are there, without light.
+- The lines follow the parts when the text grows or the window changes.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line | `{ThemeResource LiteLineBrush}` |
+| Light | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteAnimatedBeam x:Name="Flow">
+  <StackPanel Orientation="Horizontal" Spacing="80">
+    <local:FilesIcon lite:LiteAnimatedBeam.End="files" />
+    <local:AppIcon lite:LiteAnimatedBeam.End="app" />
+    <local:TeamIcon lite:LiteAnimatedBeam.End="team" />
+  </StackPanel>
+</lite:LiteAnimatedBeam>
+```
+
+```csharp
+Flow.Beams = [new("files", "app", 40), new("app", "team")];
+```

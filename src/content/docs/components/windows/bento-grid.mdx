@@ -1,0 +1,66 @@
+<NativePreview of="windows/bento-grid" label="A drawing of the bento grid from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteBentoGrid`, `LiteBentoCard` | A `Panel` that packs the cards by the width it gets |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One column | Up to 480 epx wide, such as a phone. Every card is as high as it needs to be. |
+| Two columns | From 480 epx. |
+| Three columns | From 720 epx. |
+| Card as a button | With an action, the whole card opens more. |
+
+## Usage
+
+- Give the most important thing the largest card, and put it first.
+- Keep the picture simple: one idea for each card.
+- Small cards fill the holes next to large ones, so check the order in which people read them.
+
+## Content
+
+<DoDont>
+  <Do caption="Say in the title what people get."><Sample kind="text">{"Works offline"}</Sample></Do>
+  <Dont caption="Use a word that says nothing."><Sample kind="text">{"Powerful"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Titles are headings, so people can jump from card to card.
+- Narrator reads the cards in the order you give them, whatever their place.
+- Describe a picture that says something the words don’t.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Icon | `{ThemeResource LiteLinkBrush}` |
+| Title | `{ThemeResource LiteFgBrush}` |
+| Text | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteBentoGrid>
+  <lite:LiteBentoCard Title="Plans that adapt" Description="Change one date and the rest follows." Columns="2">
+    <Image Source="Assets/Calendar.png" Stretch="UniformToFill" />
+  </lite:LiteBentoCard>
+  <lite:LiteBentoCard Title="Works offline" Glyph="&#xEB5E;" />
+  <lite:LiteBentoCard Title="Private" Glyph="&#xE72E;" Click="OnPrivacy" />
+</lite:LiteBentoGrid>
+```

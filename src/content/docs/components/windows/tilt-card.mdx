@@ -1,0 +1,56 @@
+<NativePreview of="windows/tilt-card" label="A drawing of the tilt card from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTiltCard` | A `PlaneProjection` that follows the pointer |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Leans up to 8 degrees. |
+| Without glare | For a card with a photo. |
+
+## Usage
+
+- Use it for one card or picture that stands on its own, such as a ticket or a cover.
+- Keep the angle under 12 degrees, so text stays easy to read.
+- It needs a pointer. On touch it is a normal card.
+
+## Content
+
+<DoDont>
+  <Do caption="Tilt one picture or card."><Sample kind="text">{"A concert ticket"}</Sample></Do>
+  <Dont caption="Tilt a card people work in."><Sample kind="text">{"A form"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The content is read as usual by Narrator.
+- With animation effects turned off, it lies flat.
+- Buttons on it still work while it leans.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteTiltCard>
+  <local:TicketView />
+</lite:LiteTiltCard>
+```

@@ -1,0 +1,62 @@
+<NativePreview of="windows/testimonial-card" label="A drawing of the testimonial card from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTestimonialCard` | Lite styles on `StackPanel`, with a `RatingControl` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Medium | A card in a grid or a row that moves. |
+| Large | One quote in large words, without a box. |
+| Stars | A rating from 1 to 5. |
+| Logo | The company, over the quote. |
+
+## Usage
+
+- Use the words of a real person, and ask before you do.
+- Keep it to two or three sentences.
+- Name the job and company, so people know who speaks.
+
+## Content
+
+<DoDont>
+  <Do caption="Quote what changed for them."><Sample kind="text">{"We plan in one hour now, not five."}</Sample></Do>
+  <Dont caption="Quote praise that says nothing."><Sample kind="text">{"Great product!"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the quote first, then the person in one go.
+- The stars are read as a number: “5 out of 5”.
+- The picture is not read; the name next to it says it.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Quote | `{ThemeResource LiteFgBrush}` |
+| Job and company | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteTestimonialCard x:Name="Quote" Quote="We plan in one hour now, not five." Rating="5" />
+```
+
+```csharp
+Quote.Person = new("ayu", "Ayu Pratama", "Head of design, Northwind");
+```

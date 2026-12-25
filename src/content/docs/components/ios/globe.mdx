@@ -1,0 +1,65 @@
+<NativePreview of="ios/globe" label="A drawing of the globe from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteGlobe` | Drawn on a `Canvas`, with a drag to the side |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Turning | The default. It turns slowly. |
+| Places | Marks for cities or offices. |
+| Lines | Join two places. |
+| Still | With a speed of 0, for a picture of one side. |
+
+## Usage
+
+- Use it to say “all over the world”. To find a place, use a map.
+- Show up to about ten places.
+- List the places in words too when people need them.
+
+## Content
+
+<DoDont>
+  <Do caption="Show that you are in many places."><Sample kind="text">{"Offices in three countries"}</Sample></Do>
+  <Dont caption="Use it to choose a place."><Sample kind="text">{"Pick your city"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Give it a description: VoiceOver reads it as a picture.
+- With Reduce Motion on, it only turns when people drag it.
+- Only a drag to the side turns it, so the page still scrolls.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Earth | `LiteTokens.Color.surface` |
+| Edge | `LiteTokens.Color.line` |
+| Land | `LiteTokens.Color.fgMuted` |
+| Places and lines | `LiteTokens.Color.link` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+let jakarta = LiteGlobePlace(latitude: -6.2, longitude: 106.8)
+let tokyo = LiteGlobePlace(latitude: 35.7, longitude: 139.7)
+
+LiteGlobe(
+  "Offices in Jakarta and Tokyo",
+  places: [jakarta, tokyo],
+  arcs: [LiteGlobeArc(from: jakarta, to: tokyo)]
+)
+```

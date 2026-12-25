@@ -1,0 +1,56 @@
+<NativePreview of="windows/magnetic-button" label="A drawing of the magnetic button from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteMagneticButton` | The accent button, moved with the pointer events of the window |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The one main action of a page. |
+| Reach | How near the pointer has to be. |
+| Strength | How far the button follows. |
+
+## Usage
+
+- Use it once in a window, with free space around it.
+- Keep the strength low, so the button stays under the pointer.
+- It needs a pointer, so it adds nothing on touch.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what happens."><Sample kind="text">{"Start for free"}</Sample></Do>
+  <Dont caption="Say nothing."><Sample kind="text">{"Click here"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- It is a normal button for Narrator and the keyboard.
+- With animation effects turned off, it stays in its place.
+- It takes no clicks from what is around it.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `{ThemeResource LitePrimaryBrush}` |
+| Label | `{ThemeResource LitePrimaryFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteMagneticButton Text="Start for free" Click="OnStart" />
+```

@@ -1,0 +1,52 @@
+<NativePreview of="windows/text-morph" label="A drawing of the text morph from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTextMorph` | A `TextBlock` for each letter on a `Canvas` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | A word that turns into the next one. |
+
+## Usage
+
+- Use it for the state of one thing: Save, Saving, Saved.
+- Keep it to one line and a few words.
+- For numbers, use a rolling number.
+
+## Content
+
+<DoDont>
+  <Do caption="Turn one short state into the next."><Sample kind="text">{"Saving · Saved"}</Sample></Do>
+  <Dont caption="Turn one sentence into another."><Sample kind="text">{"We could not find it · Try again later"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the whole text once, not letter by letter.
+- With animation effects turned off, the new word simply takes the place of the old one.
+- Tell Narrator about a new state yourself when people wait for it.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteTextMorph FontSize="20" Text="{x:Bind Status, Mode=OneWay}" />
+```

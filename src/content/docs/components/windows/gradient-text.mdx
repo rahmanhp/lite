@@ -1,0 +1,60 @@
+<NativePreview of="windows/gradient-text" label="A drawing of the gradient text from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteGradientText` | A `TextBlock` with a `LinearGradientBrush` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Brand | Blue and cyan, for the product itself. |
+| Cool | Cyan and green. |
+| Warm | Red and amber. |
+| Fade | The text color and its quiet version. |
+| Animated | The colors move slowly. |
+
+## Usage
+
+- Use it for one word or line in a large heading.
+- Don’t use it for links, buttons or states: the colors say nothing.
+- One gradient on a screen is enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Color one part of a large heading."><Sample kind="text">{"Build it once"}</Sample></Do>
+  <Dont caption="Color running text."><Sample kind="text">{"Read the terms before you sign"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads it as plain text.
+- All colors are text colors, so they are easy to read in Light and Dark.
+- With animation effects turned off, the colors stand still.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Brand | `{ThemeResource LiteLinkBrush}` |
+| Brand and Cool | `{ThemeResource LiteInfoBrush}` |
+| Cool | `{ThemeResource LiteSuccessBrush}` |
+| Warm | `{ThemeResource LiteDangerBrush}` |
+| Warm, second color | `{ThemeResource LiteWarningBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteGradientText FontSize="40" FontWeight="Bold" Text="Build it once" Tone="Brand" />
+```

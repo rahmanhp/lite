@@ -1,0 +1,55 @@
+<NativePreview of="macos/progressive-blur" label="A drawing of the progressive blur from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteProgressiveBlur` | The system’s material in layers, with masks |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Bottom | Under a bar or button at the end of the screen. |
+| Top | Under the title of a screen. |
+| Side | A row that scrolls sideways. |
+
+## Usage
+
+- Use it where content goes on under something that stays.
+- Keep it as high as the bar on it, plus a little.
+- Leave it out over plain color: there is nothing to blur.
+
+## Content
+
+<DoDont>
+  <Do caption="Blur under a bar that stays."><Sample kind="text">{"A list under the Buy button"}</Sample></Do>
+  <Dont caption="Blur what people are reading."><Sample kind="text">{"The last line of a text"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver skips it, and taps go through it.
+- With Reduce Transparency on, the system makes it solid.
+- Text on the blur needs a color that is easy to read without it.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Color at the edge | `LiteTokens.Color.bg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+ScrollView { Recipe() }
+  .overlay(alignment: .bottom) { LiteProgressiveBlur() }
+```

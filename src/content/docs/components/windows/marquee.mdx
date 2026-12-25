@@ -1,0 +1,68 @@
+<NativePreview of="windows/marquee" label="A drawing of the marquee from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteMarquee` | Copies of a `StackPanel` on a `Canvas` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | A row of logos or short quotes. |
+| Reversed | A second row that runs the other way. |
+| Without fades | A row that goes from edge to edge of the screen. |
+
+## Usage
+
+- Give one round enough time to read along: about 5 seconds for each item.
+- Use it for things people don’t have to read, such as logos. What matters belongs in a list that stands still.
+- One or two moving rows on a screen are enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for logos and short quotes."><Sample kind="text">{"Acme · Lumen · Harbor"}</Sample></Do>
+  <Dont caption="Move something people have to read."><Sample kind="text">{"Your plan ends tomorrow"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- A button stops the row and starts it again. It shows under the pointer and with the keyboard, and the row stops under the pointer too.
+- Narrator hears the items once: the copies are hidden.
+- With animation effects turned off, the row stands still and scrolls by hand.
+- Change the words of the button with `LiteEffectLabels.Current`.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Pause button | `{ThemeResource LiteBgBrush}` |
+| Its border | `{ThemeResource LiteLineBrush}` |
+| Its icon | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteMarquee x:Name="Companies" Duration="30">
+  <lite:LiteMarquee.ItemTemplate>
+    <DataTemplate>
+      <TextBlock Text="{Binding}" />
+    </DataTemplate>
+  </lite:LiteMarquee.ItemTemplate>
+</lite:LiteMarquee>
+```
+
+```csharp
+Companies.ItemsSource = new List<string> { "Acme", "Lumen", "Harbor" };
+```

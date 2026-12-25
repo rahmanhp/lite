@@ -1,0 +1,57 @@
+<NativePreview of="android/particles" label="A drawing of the particles from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteParticles` | Drawn on a `Canvas` for each frame |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | 60 small dots that drift slowly. |
+| Fewer | 20 to 30 on a phone or in a small card. |
+| Still | With a speed of 0, a sky of dots. |
+
+## Usage
+
+- Put them behind a heading or an empty state.
+- Keep them few and slow, so that people look at the content.
+- They draw for every frame while they are on the screen, so use them once.
+
+## Content
+
+<DoDont>
+  <Do caption="Give a quiet moment some life."><Sample kind="text">{"All done for today"}</Sample></Do>
+  <Dont caption="Put them behind work."><Sample kind="text">{"A form with ten fields"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack skips it, and taps go through it.
+- With Remove animations on, the dots stand still.
+- They don’t follow the pointer or a finger, so nobody misses anything.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Dots | `colors.link` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+Box {
+  LiteParticles(Modifier.matchParentSize(), count = 40)
+  EmptyState()
+}
+```

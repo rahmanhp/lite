@@ -1,0 +1,59 @@
+<NativePreview of="macos/grid-pattern" label="A drawing of the grid pattern from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteGridPattern` | Drawn on a `Canvas` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Thin lines that fade out towards every edge. |
+| Dashed | Even quieter. |
+| Filled squares | A few squares in a light blue. |
+| Pulse | The filled squares come and go. |
+
+## Usage
+
+- Put it behind a heading or an empty state, not behind running text.
+- Let it fade out, so that it doesn’t end in a hard line.
+- One pattern on a screen is enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Give a heading a calm background."><Sample kind="text">{"Welcome to Lite"}</Sample></Do>
+  <Dont caption="Put it behind a table."><Sample kind="text">{"Rows, columns and more lines"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver skips it, and taps go through it.
+- With Reduce Motion on, the squares stand still.
+- The lines are quiet enough for text on top to stay easy to read.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Lines | `LiteTokens.Color.line` |
+| Filled squares | `LiteTokens.Color.link` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+Hero()
+  .background {
+    LiteGridPattern(squares: [LiteGridSquare(column: 3, row: 1)], pulses: true)
+  }
+```

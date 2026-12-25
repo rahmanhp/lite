@@ -1,0 +1,58 @@
+<NativePreview of="android/progressive-blur" label="A drawing of the progressive blur from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `Modifier.liteProgressiveBlur` | Layers of the content with a `BlurEffect`. Before Android 12 it only fades out |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Bottom | Under a bar or button at the end of the screen. |
+| Top | Under the title of a screen. |
+| Side | A row that scrolls sideways. |
+
+## Usage
+
+- Use it where content goes on under something that stays.
+- Keep it as high as the bar on it, plus a little.
+- Leave it out over plain color: there is nothing to blur.
+
+## Content
+
+<DoDont>
+  <Do caption="Blur under a bar that stays."><Sample kind="text">{"A list under the Buy button"}</Sample></Do>
+  <Dont caption="Blur what people are reading."><Sample kind="text">{"The last line of a text"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack skips it, and taps go through it.
+- Before Android 12 there is no blur: the content fades into the background.
+- Text on the blur needs a color that is easy to read without it.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Color at the edge | `colors.bg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LazyColumn(
+  Modifier.liteProgressiveBlur(LiteBlurSide.Bottom, size = 96.dp),
+) {
+  items(steps) { Step(it) }
+}
+```

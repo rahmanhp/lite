@@ -1,0 +1,58 @@
+<NativePreview of="windows/animated-list" label="A drawing of the animated list from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteAnimatedList` | A `StackPanel` with the list transitions of Windows |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| At once | Shows what is there, and moves in what is new. |
+| One by one | With an interval, the items come in one after the other. |
+| From the bottom | New items come in at the end, as in a chat. |
+
+## Usage
+
+- Keep it to about five items. For a long list, use a list that scrolls.
+- Use it for things that happen now, such as orders or messages.
+- Leave time to read each item before the next one.
+
+## Content
+
+<DoDont>
+  <Do caption="Show a few things as they happen."><Sample kind="text">{"New order · Payment received"}</Sample></Do>
+  <Dont caption="Move a long list people search in."><Sample kind="text">{"All 240 customers"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the items as a normal list.
+- With animation effects turned off, all items are there at once.
+- Tell Narrator about new items yourself, and not more often than people can listen.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Movement | `{StaticResource LitePlatformMotionSlowerMs}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteAnimatedList x:Name="Orders" />
+```
+
+```csharp
+Orders.Items.Add(new OrderRow(order));
+```

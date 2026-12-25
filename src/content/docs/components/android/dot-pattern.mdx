@@ -1,0 +1,58 @@
+<NativePreview of="android/dot-pattern" label="A drawing of the dot pattern from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteDotPattern` | Drawn on a `Canvas` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Dots that fade out towards every edge. |
+| Fade | Fades out towards one side, or not at all. |
+| Shine | A band of light passes over the dots. |
+
+## Usage
+
+- Put it behind a heading or an empty state, not behind running text.
+- Let it fade out, so that it doesn’t end in a hard line.
+- One pattern on a screen is enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Give a heading a calm background."><Sample kind="text">{"Welcome to Lite"}</Sample></Do>
+  <Dont caption="Put it behind a long text."><Sample kind="text">{"Terms of use"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack skips it, and taps go through it.
+- With Remove animations on, nothing shines.
+- The dots are quiet enough for text on top to stay easy to read.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Dots | `colors.lineStrong` |
+| Light | `colors.link` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+Box {
+  LiteDotPattern(Modifier.matchParentSize(), shines = true)
+  Hero()
+}
+```

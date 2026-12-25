@@ -1,0 +1,64 @@
+<NativePreview of="android/gradient-text" label="A drawing of the gradient text from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteGradientText` | One text layout, drawn with a gradient |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Brand | Blue and cyan, for the product itself. |
+| Cool | Cyan and green. |
+| Warm | Red and amber. |
+| Fade | The text color and its quiet version. |
+| Animated | The colors move slowly. |
+
+## Usage
+
+- Use it for one word or line in a large heading.
+- Don’t use it for links, buttons or states: the colors say nothing.
+- One gradient on a screen is enough.
+
+## Content
+
+<DoDont>
+  <Do caption="Color one part of a large heading."><Sample kind="text">{"Build it once"}</Sample></Do>
+  <Dont caption="Color running text."><Sample kind="text">{"Read the terms before you sign"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads it as plain text.
+- All colors are text colors, so they are easy to read in Light and Dark.
+- With Remove animations on, the colors stand still.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Brand | `colors.link` |
+| Brand and Cool | `colors.info` |
+| Cool | `colors.success` |
+| Warm | `colors.danger` |
+| Warm, second color | `colors.warning` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteGradientText(
+  text = "Build it once",
+  tone = LiteGradientTone.Brand,
+  style = MaterialTheme.typography.displaySmall,
+)
+```

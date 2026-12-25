@@ -1,0 +1,56 @@
+<NativePreview of="android/animated-list" label="A drawing of the animated list from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteAnimatedList` | A `Column` with `AnimatedVisibility` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| At once | Shows what is there, and moves in what is new. |
+| One by one | With an interval, the items come in one after the other. |
+| From the bottom | New items come in at the end, as in a chat. |
+
+## Usage
+
+- Keep it to about five items. For a long list, use a list that scrolls.
+- Use it for things that happen now, such as orders or messages.
+- Leave time to read each item before the next one.
+
+## Content
+
+<DoDont>
+  <Do caption="Show a few things as they happen."><Sample kind="text">{"New order · Payment received"}</Sample></Do>
+  <Dont caption="Move a long list people search in."><Sample kind="text">{"All 240 customers"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the items as a normal list.
+- With Remove animations on, all items are there at once.
+- Tell TalkBack about new items yourself, and not more often than people can listen.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Movement | `LitePlatform.MotionSlower` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteAnimatedList(items = orders, key = { it.id }) { order ->
+  OrderRow(order)
+}
+```
