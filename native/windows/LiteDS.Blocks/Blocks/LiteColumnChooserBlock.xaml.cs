@@ -92,7 +92,7 @@ public sealed partial class LiteColumnChooserBlock : UserControl
     public LiteColumnChooserWords Words { get; set; } = new();
 
     /// <summary>The ids of the columns in view, in their order.</summary>
-    public IReadOnlyList<string> Columns => [.. _fields.Where(field => field.IsShown).Select(field => field.Id)];
+    public IReadOnlyList<string> Columns => [.. _fields.Where(one => one.IsShown).Select(one => one.Id)];
 
     private void Fill()
     {
