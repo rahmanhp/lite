@@ -145,7 +145,7 @@ public sealed partial class AgentGallery : UserControl
     /// <summary>Clicks the last button with this name, as Narrator does. False when there is none.</summary>
     private static async Task<bool> Press(Microsoft.UI.Xaml.DependencyObject root, string name)
     {
-        var button = Buttons(root).LastOrDefault(item => FrameworkElementAutomationPeer.CreatePeerForElement(item).GetName() == name);
+        var button = Buttons(root).LastOrDefault(item => FrameworkElementAutomationPeer.CreatePeerForElement(item)?.GetName() == name);
         if (button is null) return false;
         // Rows that open answer to ExpandCollapse, all others to Invoke.
         var peer = FrameworkElementAutomationPeer.CreatePeerForElement(button);
