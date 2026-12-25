@@ -307,6 +307,7 @@ export const ROUTES = [
   "/blocks/settings",
   "/blocks/screen-states",
   "/blocks/ai-chat",
+  "/blocks/ai-agents",
   "/blocks/billing",
   "/blocks/content",
   "/blocks/marketing",

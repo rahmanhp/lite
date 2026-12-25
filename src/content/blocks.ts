@@ -87,5 +87,13 @@ export const blocks = {
     newsletter: ["Newsletter", "One field, with its own messages"],
     "about-team": ["About and team", "A story, values and every face"],
     "cookie-consent": ["Cookie consent", "Yes and no are equally easy"],
+    "voice-assistant": ["Voice assistant", "A talk out loud, with the words after"],
+    "research-report": ["Research report", "A plan, the work, then the report"],
+    "image-studio": ["Image studio", "Words, shape and style, four results"],
+    "agent-overview": ["Agent overview", "What every agent does right now"],
+    "approvals-inbox": ["Approvals inbox", "A yes or no before agents act"],
+    "agent-workspace": ["Agent workspace", "The conversation beside the result"],
+    "run-trace": ["Run trace", "One run by agent, step and time"],
+    "workflow-builder": ["Workflow builder", "Draw, change and test an automation"],
   },
 } as const;

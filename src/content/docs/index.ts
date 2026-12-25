@@ -309,6 +309,7 @@ export const DOC_CONTENT: Record<string, () => Promise<{ default: MDXContent }>>
   "blocks/settings": () => import("./blocks/settings.mdx"),
   "blocks/screen-states": () => import("./blocks/screen-states.mdx"),
   "blocks/ai-chat": () => import("./blocks/ai-chat.mdx"),
+  "blocks/ai-agents": () => import("./blocks/ai-agents.mdx"),
   "blocks/billing": () => import("./blocks/billing.mdx"),
   "blocks/content": () => import("./blocks/content.mdx"),
   "blocks/marketing": () => import("./blocks/marketing.mdx"),

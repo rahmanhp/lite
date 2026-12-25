@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BLOCKS, type BlockId } from "@/components/blocks";
 import { blocks } from "@/content/blocks";
@@ -21,10 +21,11 @@ describe("blocks", () => {
     expect(Object.keys(blocks.headers).sort()).toEqual([...ids].sort());
   });
 
-  it.each(ids.filter((id) => id !== "confirm-delete" && id !== "toasts"))("renders %s", (id) => {
+  it.each(ids.filter((id) => id !== "confirm-delete" && id !== "toasts"))("renders %s", async (id) => {
     const Block = BLOCKS[id] as React.ComponentType;
     const { container } = render(<Block />);
-    expect(container.firstChild).not.toBeNull();
+    // Blocks that use a library load after the page.
+    await waitFor(() => expect(container.firstChild).not.toBeNull());
   });
 
   it("shows the list or the detail of the adaptive block", () => {
@@ -81,5 +82,27 @@ describe("blocks", () => {
     expect(screen.getByRole("status")).toHaveTextContent("1 unsaved change");
     fireEvent.click(screen.getByRole("button", { name: "Discard" }));
     expect(box).not.toBeChecked();
+  });
+
+  it("moves an answered request out of the approvals inbox", () => {
+    const ApprovalsInbox = BLOCKS["approvals-inbox"];
+    render(<ApprovalsInbox />);
+    fireEvent.click(within(screen.getByRole("group", { name: "Pay invoice 1042?" })).getByRole("button", { name: "Allow once" }));
+    expect(screen.queryByRole("group", { name: "Pay invoice 1042?" })).not.toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Waiting 2" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Answered 1" })).toBeInTheDocument();
+  });
+
+  it("writes the report after the plan is approved", () => {
+    vi.useFakeTimers();
+    try {
+      const ResearchReport = BLOCKS["research-report"];
+      render(<ResearchReport />);
+      fireEvent.click(screen.getByRole("button", { name: "Start" }));
+      for (let i = 0; i < 4; i++) act(() => vi.advanceTimersByTime(1500));
+      expect(screen.getByRole("region", { name: "Same-day delivery in Jakarta" })).toHaveTextContent("Start small");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

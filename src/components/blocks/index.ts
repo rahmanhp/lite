@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { AboutTeam } from "./about-team";
 import { AcceptInvite } from "./accept-invite";
@@ -5,9 +6,12 @@ import { AccessDenied } from "./access-denied";
 import { AccessRequests } from "./access-requests";
 import { AccountSettings } from "./account-settings";
 import { AccountSwitcher } from "./account-switcher";
+import { AgentOverview } from "./agent-overview";
+import { AgentWorkspace } from "./agent-workspace";
 import { AnswerWithSources } from "./answer-with-sources";
 import { AppShell } from "./app-shell";
 import { AppearanceSettings } from "./appearance-settings";
+import { ApprovalsInbox } from "./approvals-inbox";
 import { AssistantHome } from "./assistant-home";
 import { AssistantMemory } from "./assistant-memory";
 import { AssistantPanel } from "./assistant-panel";
@@ -32,6 +36,7 @@ import { Faq } from "./faq";
 import { FeatureGrid } from "./feature-grid";
 import { HelpCenter } from "./help-center";
 import { Hero } from "./hero";
+import { ImageStudio } from "./image-studio";
 import { Integrations } from "./integrations";
 import { InviteTeam } from "./invite-team";
 import { InvoiceTable } from "./invoice-table";
@@ -50,8 +55,10 @@ import { Pricing } from "./pricing";
 import { PrivacyData } from "./privacy-data";
 import { ProfileSettings } from "./profile-settings";
 import { RecordPanel } from "./record-panel";
+import { ResearchReport } from "./research-report";
 import { ResetPassword } from "./reset-password";
 import { RolesPermissions } from "./roles-permissions";
+import { RunTrace } from "./run-trace";
 import { SecuritySettings } from "./security-settings";
 import { SetupSteps } from "./setup-steps";
 import { ShareConversation } from "./share-conversation";
@@ -69,6 +76,10 @@ import { UserProfile } from "./user-profile";
 import { VerifyEmail } from "./verify-email";
 import { Welcome } from "./welcome";
 import { WorkspaceSettings } from "./workspace-settings";
+
+// These two use a library (Motion, React Flow): every blocks page knows all blocks, so only their own page loads it.
+const VoiceAssistant = dynamic(() => import("./voice-assistant").then((m) => m.VoiceAssistant));
+const WorkflowBuilder = dynamic(() => import("./workflow-builder").then((m) => m.WorkflowBuilder));
 
 /** Every block by id; the id is also its file name (`src/components/blocks/<id>.tsx`), shown in the Code tab. */
 export const BLOCKS = {
@@ -142,6 +153,14 @@ export const BLOCKS = {
   newsletter: Newsletter,
   "about-team": AboutTeam,
   "cookie-consent": CookieConsent,
-} satisfies Record<string, ComponentType<never>>;
+  "voice-assistant": VoiceAssistant,
+  "research-report": ResearchReport,
+  "image-studio": ImageStudio,
+  "agent-overview": AgentOverview,
+  "approvals-inbox": ApprovalsInbox,
+  "agent-workspace": AgentWorkspace,
+  "run-trace": RunTrace,
+  "workflow-builder": WorkflowBuilder,
+} satisfies Record<string, ComponentType<never> | ComponentType>;
 
 export type BlockId = keyof typeof BLOCKS;

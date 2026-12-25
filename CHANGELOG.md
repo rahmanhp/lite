@@ -10,7 +10,7 @@ All notable changes to this project will be documented in this file. See [standa
 * Lite tokens as native packages: `LiteDS` for Swift, `io.github.rahmanhp:liteds-tokens` for Android, `LiteDS.Tokens` for Windows and `@liteds/tokens-react-native` for React Native
 * The 157 native component pages show the code with the Lite packages, and each platform page shows how to set them up
 * 16 AI chat components, from Prompt input and Conversation to Tool call, Approval and Sources, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, each with its own page and live demos on the Web
-* 50 new blocks for the Web, 70 in all: settings, screen states, AI chat, billing and content each get their own page, and there is more for sign-in, onboarding, data, marketing and the app around it
+* 58 new blocks for the Web, 78 in all: settings, screen states, AI chat, AI agents, billing and content each get their own page, and there is more for sign-in, onboarding, data, marketing and the app around it
 * 23 new inputs for the Web, from Number, Password, Phone and Tag input to Time, Color, Emoji and People picker, Rich text editor, Signature pad, Transfer list and Split button, each with its own page and live demos
 * The five Lite UI Kits have the 16 AI chat components too and use Lite Sans and Lite Mono; the Figma kits page says how to install the fonts
 * 18 components for AI agents and media on the Web, such as Plan, Task list, Run timeline, Diff viewer, Terminal, Voice input, Image generation and Workflow canvas

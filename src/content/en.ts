@@ -230,7 +230,7 @@ export const en = {
       lead: "Ready-made sections for sign in, dashboards, settings and marketing pages, plus small browser tools for color, type and tokens.",
       blocks: {
         title: "Blocks",
-        text: "Copy a whole section into your project, then make it yours. 70 blocks in twelve categories.",
+        text: "Copy a whole section into your project, then make it yours. 78 blocks in thirteen categories.",
         link: "Browse blocks",
         plans: [
           { name: "Starter", price: "$0", period: "/ month", features: ["Unlimited projects", "Community support"], action: "Get started" },

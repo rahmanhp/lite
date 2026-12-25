@@ -1962,7 +1962,14 @@ export const DOCS: DocSection[] = [
         slug: "ai-chat",
         label: "AI chat",
         description: "Whole screens for an assistant: a chat app, answers people can check, and control over what it knows and remembers.",
-        badge: "7 blocks",
+        badge: "10 blocks",
+        ready: true,
+      },
+      {
+        slug: "ai-agents",
+        label: "AI agents",
+        description: "Screens for agents that work on their own: see what they do, say yes before it matters and find out why a run failed.",
+        badge: "5 blocks",
         ready: true,
       },
       {
