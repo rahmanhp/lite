@@ -1,0 +1,69 @@
+<NativePreview of="ios/mention-input" label="A drawing of the mention input from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteMentionInput`, `LitePerson` | A system text view, with a list of people below it |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Writing | A text field that grows with the text (default). |
+| After an @ | A list of people that gets shorter while people type. |
+| Error | A red border, with the reason below. |
+
+## Usage
+
+- Offer only people who can see the comment.
+- Tell people below the field that a mention sends a message.
+- Load people from a server with the search event.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the whole name."><Sample kind="text">{"@Maya Putri, can you check this?"}</Sample></Do>
+  <Dont caption="Show an id people don’t know."><Sample kind="text">{"@user_4821"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The focus stays in the text while the list is open.
+- VoiceOver says how many people were found.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.lineStrong` |
+| Mention | `LiteTokens.Color.link` |
+| Chosen person | `LiteTokens.Color.muted` |
+| Focus | `LiteTokens.Color.ring` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var comment = ""
+
+LiteMentionInput(
+  "Comment",
+  text: $comment,
+  people: [
+    LitePerson(id: "maya", name: "Maya Putri", details: "Design"),
+    LitePerson(id: "tom", name: "Tom Baker", details: "Engineering"),
+  ],
+  placeholder: "Write a comment",
+  onMentions: { ids in mentioned = ids }
+)
+```

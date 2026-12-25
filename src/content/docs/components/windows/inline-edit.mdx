@@ -1,0 +1,68 @@
+<NativePreview of="windows/inline-edit" label="A drawing of the inline edit from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteInlineEdit` | A button that turns into a `TextBox` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Reading | The text, with a pencil (default). |
+| Editing | A field with a check to save and a cross to cancel. |
+| Saving | A spinner while the new text is on its way. |
+| Not saved | The field stays open with the new text and an error. |
+
+## Usage
+
+- Use it for one short text that people read more than they change, such as a title.
+- Give the empty state a hint, such as “Add a name”.
+- Return true when the text was saved, and false when it was not.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for one short text."><Sample kind="text">{"Trip to Kyoto ✎"}</Sample></Do>
+  <Dont caption="Use it for a whole form."><Sample kind="text">{"Name ✎  Street ✎  City ✎"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The text is a button named “Edit” with the name of the field.
+- Return saves, Escape cancels, and the focus goes back to the text.
+- An error is announced.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `{ThemeResource LiteFgBrush}` |
+| Pencil | `{ThemeResource LiteFgMutedBrush}` |
+| Field | `{ThemeResource LiteBgBrush}` |
+| Focus | `{ThemeResource LiteRingBrush}` |
+| Error | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteInlineEdit x:Name="TripTitle"
+                     Label="Title"
+                     Text="Trip to Kyoto"
+                     IsRequired="True" />
+```
+
+```csharp
+// False keeps the field open
+TripTitle.Save = title => store.RenameAsync(trip, title);
+```

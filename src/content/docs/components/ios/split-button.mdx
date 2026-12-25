@@ -1,0 +1,58 @@
+<NativePreview of="ios/split-button" label="A drawing of the split button from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteSplitButton` | A `Button` and a `Menu` side by side |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Filled | The main action of a view, one at a time (default). |
+| Bordered or tinted | Next to a filled button, or in a toolbar. |
+
+## Usage
+
+- Put the action most people want on the button, and never change it by itself.
+- Keep the menu to other ways to do the same thing.
+- Start every option with a verb.
+
+## Content
+
+<DoDont>
+  <Do caption="Offer other ways to do the same."><Sample kind="button">{"Save ▾ Save as a copy"}</Sample></Do>
+  <Dont caption="Hide unrelated actions."><Sample kind="button">{"Save ▾ Sign out"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- There are two buttons: the action, and one with its own name that opens the menu.
+- VoiceOver reads the menu as the system does.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `LiteTokens.Color.primary` |
+| Text | `LiteTokens.Color.primaryFg` |
+| Menu | `LiteTokens.Color.bg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteSplitButton("Save", action: save) {
+  Button("Save as a copy", action: saveCopy)
+  Button("Save as a template", action: saveTemplate)
+}
+```

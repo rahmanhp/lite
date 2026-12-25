@@ -1,0 +1,64 @@
+<NativePreview of="ios/filter-chips" label="A drawing of the filter chips from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteFilterChips`, `LiteFilterChip`, `LiteFilterChipMenu` | A row of `Toggle`s and `Menu`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| On or off | One filter, with a check when it is on. |
+| With a menu | Several values of one kind. The chip shows the value, or how many are on. |
+| Clear all | Shows when a filter is on. |
+| One row or more | The row scrolls sideways, or wraps where there is room. |
+
+## Usage
+
+- Use one or two words: “Late”, not “Show late tasks”.
+- Put the filters people use most first.
+- Say how many results are left.
+
+## Content
+
+<DoDont>
+  <Do caption="Use one or two words."><Sample kind="button">{"Open now"}</Sample></Do>
+  <Dont caption="Write a sentence."><Sample kind="button">{"Only show places that are open"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver says if a filter is on. A check mark shows it next to the color.
+- Clear all is a button of its own at the end.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Chip | `LiteTokens.Color.bg` |
+| Chip that is on | `LiteTokens.Color.primarySubtle` |
+| Text of a chip that is on | `LiteTokens.Color.link` |
+| Border | `LiteTokens.Color.lineStrong` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var isOpen = false
+@State private var kinds: Set<Int> = []
+
+LiteFilterChips(onClear: clear) {
+  LiteFilterChip("Open now", isOn: $isOpen)
+  LiteFilterChipMenu("Kind", options: ["Temple", "Garden", "Museum"], selection: $kinds)
+}
+```

@@ -1,0 +1,65 @@
+<NativePreview of="android/country-picker" label="A drawing of the country picker from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteCountryPicker` | A field that opens a list with a search |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| All countries | With their names in the language of the device (default). |
+| Fewer countries | `countries` limits the list, such as to where you ship. |
+| Some first | `suggested` puts likely countries at the top. |
+
+## Usage
+
+- Call it “Country or region”, because the list has both.
+- Fill in the country when you know it, and let people change it.
+- The value is the code of two letters, such as `ID`.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the list after what is in it."><Sample kind="text">{"Country or region"}</Sample></Do>
+  <Dont caption="Ask for the code."><Sample kind="field">{"ISO code"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The field reads the label and the chosen country.
+- The search finds names without accents: “turkiye” finds “Türkiye”.
+- Flags are decoration, because the name is next to them.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `colors.bg` |
+| Border | `colors.lineStrong` |
+| Placeholder | `colors.fgMuted` |
+| Chosen country | `colors.link` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var country by remember { mutableStateOf<String?>("ID") }
+
+LiteCountryPicker(
+  country = country,
+  onCountryChange = { country = it },
+  label = "Country or region",
+  suggested = listOf("ID", "SG", "MY"),
+)
+```

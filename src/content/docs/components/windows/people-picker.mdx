@@ -1,0 +1,70 @@
+<NativePreview of="windows/people-picker" label="A drawing of the people picker from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LitePeoplePicker`, `LitePerson` | Tags with a `PersonPicture` and a `TextBox`, with a list in a `Popup` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Several people | Everybody chosen becomes a tag (default). |
+| One person | With a maximum of 1, a new choice replaces the old one. |
+| No picture | The first letters of the name. |
+
+## Usage
+
+- Show something that tells two people with the same name apart, such as a team.
+- Put the people someone works with most at the top.
+- Load people from a server with the search event.
+
+## Content
+
+<DoDont>
+  <Do caption="Tell people with the same name apart."><Sample kind="text">{"Maya Putri · Design"}</Sample></Do>
+  <Dont caption="Show only a first name."><Sample kind="text">{"Maya"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- In the empty field, Backspace removes the last person.
+- Pictures are decoration, because the name is next to them.
+- Every tag has a button that names the person.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `{ThemeResource LiteBgBrush}` |
+| Tag | `{ThemeResource LiteMutedBrush}` |
+| Details | `{ThemeResource LiteFgMutedBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Focus | `{ThemeResource LiteRingBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LitePeoplePicker x:Name="Reviewers"
+                       Header="Reviewers"
+                       PlaceholderText="Add people"
+                       SelectionChanged="OnReviewersChanged" />
+```
+
+```csharp
+Reviewers.People =
+[
+    new("maya", "Maya Putri", "Design"),
+    new("tom", "Tom Baker", "Engineering"),
+];
+```

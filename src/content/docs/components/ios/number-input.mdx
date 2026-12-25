@@ -1,0 +1,66 @@
+<NativePreview of="ios/number-input" label="A drawing of the number input from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteNumberInput` | A `TextField` between two `Button`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Plain | A label, the number and the two buttons (default). |
+| With a unit | `suffix` shows a unit after the number and reads it out. |
+| With a range | A button turns off at the end of the range. |
+| Error | A red border, with the reason below. |
+
+## Usage
+
+- Use it for amounts people change step by step, such as guests or a quantity.
+- Start with the number most people choose, not with an empty field.
+- Say the range below the field when it is not obvious.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for amounts."><Sample kind="text">{"Guests: 2"}</Sample></Do>
+  <Dont caption="Use it for numbers that are names."><Sample kind="text">{"Postal code: 40115"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label, the number and the unit as one control that can go up and down.
+- A number outside the range goes to the nearest end when people leave the field.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.lineStrong` |
+| Focus | `LiteTokens.Color.ring` |
+| Unit | `LiteTokens.Color.fgMuted` |
+| Error | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var guests: Double? = 2
+
+LiteNumberInput(
+  "Guests",
+  value: $guests,
+  in: 1...8,
+  supportingText: "Up to 8 people"
+)
+```

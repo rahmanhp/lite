@@ -1,0 +1,68 @@
+<NativePreview of="android/number-input" label="A drawing of the number input from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteNumberInput` | A `BasicTextField` between two icon buttons |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Plain | A label, the number and the two buttons (default). |
+| With a unit | `suffix` shows a unit after the number and reads it out. |
+| With a range | A button turns off at the end of the range. |
+| Error | A red border, with the reason below. |
+
+## Usage
+
+- Use it for amounts people change step by step, such as guests or a quantity.
+- Start with the number most people choose, not with an empty field.
+- Say the range below the field when it is not obvious.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for amounts."><Sample kind="text">{"Guests: 2"}</Sample></Do>
+  <Dont caption="Use it for numbers that are names."><Sample kind="text">{"Postal code: 40115"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the label, the number and the unit as one control that can go up and down.
+- A number outside the range goes to the nearest end when people leave the field.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `colors.bg` |
+| Border | `colors.lineStrong` |
+| Focus | `colors.ring` |
+| Unit | `colors.fgMuted` |
+| Error | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var guests by remember { mutableStateOf<Double?>(2.0) }
+
+LiteNumberInput(
+  value = guests,
+  onValueChange = { guests = it },
+  label = "Guests",
+  min = 1.0,
+  max = 8.0,
+  supportingText = "Up to 8 people",
+)
+```

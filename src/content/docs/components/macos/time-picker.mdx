@@ -1,0 +1,58 @@
+<NativePreview of="macos/time-picker" label="A drawing of the time picker from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTimePicker`, `LiteTime` | A field that opens the system’s `DatePicker` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| 12 or 24 hours | Follows the setting of the device. |
+| Empty | The field shows no time until people choose one. |
+
+## Usage
+
+- Name the time zone next to the field when people are in different ones.
+- For a few fixed times, such as appointments, show them as a list to choose from.
+- A time has no date. Ask for the date with a date picker.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the time zone when it matters."><Sample kind="text">{"9:30, Jakarta time"}</Sample></Do>
+  <Dont caption="Let people type a time as text."><Sample kind="field">{"HH:MM"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the label and the chosen time.
+- The parts of the picker are the system’s own, so they work as people know them.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.lineStrong` |
+| Selected part | `LiteTokens.Color.primary` |
+| Error | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+@State private var start: LiteTime? = LiteTime(hour: 9, minute: 30)
+
+LiteTimePicker("Starts at", time: $start)
+```

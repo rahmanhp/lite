@@ -1,0 +1,63 @@
+<NativePreview of="android/split-button" label="A drawing of the split button from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSplitButton` | Two buttons side by side, the second with a menu |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Filled | The main action of a view, one at a time (default). |
+| Bordered or tinted | Next to a filled button, or in a toolbar. |
+
+## Usage
+
+- Put the action most people want on the button, and never change it by itself.
+- Keep the menu to other ways to do the same thing.
+- Start every option with a verb.
+
+## Content
+
+<DoDont>
+  <Do caption="Offer other ways to do the same."><Sample kind="button">{"Save ▾ Save as a copy"}</Sample></Do>
+  <Dont caption="Hide unrelated actions."><Sample kind="button">{"Save ▾ Sign out"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- There are two buttons: the action, and one with its own name that opens the menu.
+- TalkBack reads the menu as the system does.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `colors.primary` |
+| Text | `colors.primaryFg` |
+| Menu | `colors.bg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteSplitButton(
+  onClick = ::save,
+  menu = { close ->
+    LiteDropdownMenuItem(text = { Text("Save as a copy") }, onClick = { saveCopy(); close() })
+    LiteDropdownMenuItem(text = { Text("Save as a template") }, onClick = { saveTemplate(); close() })
+  },
+) {
+  Text("Save")
+}
+```

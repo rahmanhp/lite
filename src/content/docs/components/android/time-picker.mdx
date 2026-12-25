@@ -1,0 +1,63 @@
+<NativePreview of="android/time-picker" label="A drawing of the time picker from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTimePicker`, `LiteTimePickerDialog`, `LiteTime` | A field that opens the `TimePicker` of Material 3 in a dialog |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| 12 or 24 hours | Follows the setting of the device. |
+| Empty | The field shows no time until people choose one. |
+| Dialog alone | `LiteTimePickerDialog` opens from your own button. |
+
+## Usage
+
+- Name the time zone next to the field when people are in different ones.
+- For a few fixed times, such as appointments, show them as a list to choose from.
+- A time has no date. Ask for the date with a date picker.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the time zone when it matters."><Sample kind="text">{"9:30, Jakarta time"}</Sample></Do>
+  <Dont caption="Let people type a time as text."><Sample kind="field">{"HH:MM"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the label and the chosen time.
+- The parts of the picker are the system’s own, so they work as people know them.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `colors.bg` |
+| Border | `colors.lineStrong` |
+| Selected part | `colors.primary` |
+| Error | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var start by remember { mutableStateOf<LiteTime?>(LiteTime(9, 30)) }
+
+LiteTimePicker(
+  time = start,
+  onTimeChange = { start = it },
+  label = "Starts at",
+)
+```

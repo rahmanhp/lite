@@ -1,0 +1,61 @@
+<NativePreview of="windows/copy-field" label="A drawing of the copy field from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteCopyField` | A read-only `TextBox`, with a button |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | A link or a code, with a copy button. |
+| Secret | Hidden until people press Show. Copy gives the real text either way. |
+
+## Usage
+
+- Say in the label what the text is, not “Copy this”.
+- If a key is shown only once, say so below it.
+- People can’t change the text, but they can select it.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the text is."><Sample kind="text">{"Invite link"}</Sample></Do>
+  <Dont caption="Say what to do."><Sample kind="text">{"Copy this"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The button says “Copied” for a moment, and Narrator reads it.
+- A hidden text is not read out.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `{ThemeResource LiteSurfaceBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Text | `{ThemeResource LiteFgBrush}` |
+| Copied | `{ThemeResource LiteSuccessBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteCopyField Header="Invite link" Value="https://example.com/i/8f2k" />
+
+<lite:LiteCopyField Header="API key"
+                    Value="{x:Bind Key}"
+                    IsSecret="True"
+                    Description="You see this key only once." />
+```

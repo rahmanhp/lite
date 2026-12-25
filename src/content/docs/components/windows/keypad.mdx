@@ -1,0 +1,68 @@
+<NativePreview of="windows/keypad" label="A drawing of the keypad from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteKeypad` | A `Grid` of `Button`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| A code | Set a length, and a dot shows for each digit. |
+| An amount | Leave the length out and show the value yourself. A decimal point can be added. |
+| Wrong code | The dots shake and turn red. |
+| With your own key | In the free corner, such as a fingerprint. |
+
+## Usage
+
+- Say which code you ask for: “Enter your 4-digit PIN”.
+- After a wrong code, empty the value and say how many tries are left.
+- For a normal number field, use the keyboard of the system.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how many tries are left."><Sample kind="text">{"Wrong PIN. 2 tries left."}</Sample></Do>
+  <Dont caption="Say only that it failed."><Sample kind="text">{"Error"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator hears how many digits are in, never which ones.
+- The number keys of a real keyboard work too.
+- With reduced motion, the dots only turn red.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Key | `{ThemeResource LiteMutedBrush}` |
+| Digit | `{ThemeResource LiteFgBrush}` |
+| Dot | `{ThemeResource LitePrimaryBrush}` |
+| Empty dot | `{ThemeResource LiteLineStrongBrush}` |
+| Wrong code | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteKeypad x:Name="Pin" Length="4" Completed="OnPin" />
+```
+
+```csharp
+private void OnPin(object? sender, string code)
+{
+    Pin.IsInvalid = !vault.Open(code);
+    if (Pin.IsInvalid) Pin.Value = "";
+}
+```

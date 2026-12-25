@@ -1,0 +1,70 @@
+<NativePreview of="windows/filter-chips" label="A drawing of the filter chips from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteFilterChips`, `LiteFilter` | A row of `ToggleButton`s and `DropDownButton`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| On or off | One filter, with a check when it is on. |
+| With a menu | Several values of one kind. The chip shows the value, or how many are on. |
+| Clear all | Shows when a filter is on. |
+
+## Usage
+
+- Use one or two words: “Late”, not “Show late tasks”.
+- Put the filters people use most first.
+- Say how many results are left.
+
+## Content
+
+<DoDont>
+  <Do caption="Use one or two words."><Sample kind="button">{"Open now"}</Sample></Do>
+  <Dont caption="Write a sentence."><Sample kind="button">{"Only show places that are open"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator says if a filter is on. A check mark shows it next to the color.
+- Clear all is a button of its own at the end.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Chip | `{ThemeResource LiteBgBrush}` |
+| Chip that is on | `{ThemeResource LitePrimarySubtleBrush}` |
+| Text of a chip that is on | `{ThemeResource LiteLinkBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteFilterChips x:Name="Filters"
+                      CanClear="True"
+                      FiltersChanged="OnFiltersChanged" />
+```
+
+```csharp
+Filters.Filters =
+[
+    new("open", "Open now"),
+    new("kind", "Kind", ["Temple", "Garden", "Museum"]),
+];
+
+bool isOpen = Filters.Filters[0].IsOn;
+var kinds = Filters.Filters[1].Chosen;
+```

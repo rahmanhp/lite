@@ -1,0 +1,64 @@
+<NativePreview of="windows/country-picker" label="A drawing of the country picker from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteCountryPicker` | A button that opens a list with a search in a `Flyout` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| All countries | With their names in the language of the device (default). |
+| Fewer countries | `countries` limits the list, such as to where you ship. |
+| Some first | `suggested` puts likely countries at the top. |
+
+## Usage
+
+- Call it “Country or region”, because the list has both.
+- Fill in the country when you know it, and let people change it.
+- The value is the code of two letters, such as `ID`.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the list after what is in it."><Sample kind="text">{"Country or region"}</Sample></Do>
+  <Dont caption="Ask for the code."><Sample kind="field">{"ISO code"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The field reads the label and the chosen country.
+- The search finds names without accents: “turkiye” finds “Türkiye”.
+- Flags are decoration. Windows shows two letters instead of a flag.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Placeholder | `{ThemeResource LiteFgMutedBrush}` |
+| Chosen country | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteCountryPicker x:Name="Country"
+                        Header="Country or region"
+                        Country="{x:Bind Address.Country, Mode=TwoWay}" />
+```
+
+```csharp
+Country.Suggested = ["ID", "SG", "MY"];
+```

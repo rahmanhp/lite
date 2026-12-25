@@ -1,0 +1,69 @@
+<NativePreview of="windows/poll" label="A drawing of the poll from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LitePoll`, `LitePollOption` | `RadioButton`s or `CheckBox`es in a card, that turn into bars |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Before the vote | The answers without results, so they don’t lead people. |
+| After the vote | The share of each answer, with a check on your own. |
+| Several answers | Checkboxes instead of one choice. |
+| Closed | Only the results. |
+
+## Usage
+
+- Ask one short question with two to five answers.
+- Keep the answers about the same length.
+- Give the votes of other people. The vote given here is added to them.
+
+## Content
+
+<DoDont>
+  <Do caption="Ask one short question."><Sample kind="text">{"Where shall we go?"}</Sample></Do>
+  <Dont caption="Ask two things at once."><Sample kind="text">{"Where shall we go, and when?"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Nothing is sent before Vote.
+- Narrator reads each result with its share and number of votes.
+- The bars grow, or stand still with reduced motion.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `{ThemeResource LiteBgBrush}` |
+| Bar | `{ThemeResource LiteMutedBrush}` |
+| Bar of your answer | `{ThemeResource LitePrimarySubtleBrush}` |
+| Votes | `{ThemeResource LiteFgMutedBrush}` |
+| Vote | `{ThemeResource LitePrimaryBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LitePoll x:Name="Trip"
+               Question="Where shall we go?"
+               Note="2 days left"
+               Voted="OnVoted" />
+```
+
+```csharp
+Trip.Options = [new("kyoto", "Kyoto", 12), new("osaka", "Osaka", 5)];
+
+private void OnVoted(object? sender, EventArgs e) => poll.Send(Trip.VotedIds);
+```

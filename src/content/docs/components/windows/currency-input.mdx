@@ -1,0 +1,61 @@
+<NativePreview of="windows/currency-input" label="A drawing of the currency input from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteCurrencyInput` | `NumberBox` with a currency format |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The symbol and the separators follow the language of the device. |
+| Without cents | Currencies such as the yen have none. |
+| Error | A red border, with the reason below. |
+
+## Usage
+
+- Name the currency in the label when a screen has more than one: “Price in USD”.
+- Say the lowest and highest amount below the field.
+- The value is a plain number. Keep the currency next to it when you save it.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the currency."><Sample kind="text">{"Price in USD"}</Sample></Do>
+  <Dont caption="Leave it open."><Sample kind="text">{"Amount"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Arrow keys and the clipboard work as in every field.
+- Narrator reads the amount with its currency.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Symbol | `{ThemeResource LiteFgMutedBrush}` |
+| Focus | `{ThemeResource LiteRingBrush}` |
+| Error | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteCurrencyInput Header="Price"
+                        Currency="EUR"
+                        Value="{x:Bind Product.Price, Mode=TwoWay}"
+                        Maximum="5000" />
+```

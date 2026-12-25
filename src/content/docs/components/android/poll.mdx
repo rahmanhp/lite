@@ -1,0 +1,71 @@
+<NativePreview of="android/poll" label="A drawing of the poll from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LitePoll`, `LitePollOption` | Rows to choose from in a card, that turn into bars |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Before the vote | The answers without results, so they don’t lead people. |
+| After the vote | The share of each answer, with a check on your own. |
+| Several answers | Checkboxes instead of one choice. |
+| Closed | Only the results. |
+
+## Usage
+
+- Ask one short question with two to five answers.
+- Keep the answers about the same length.
+- Give the votes of other people. The vote given here is added to them.
+
+## Content
+
+<DoDont>
+  <Do caption="Ask one short question."><Sample kind="text">{"Where shall we go?"}</Sample></Do>
+  <Dont caption="Ask two things at once."><Sample kind="text">{"Where shall we go, and when?"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Nothing is sent before Vote.
+- TalkBack reads each result with its share and number of votes.
+- The bars grow, or stand still with reduced motion.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `colors.bg` |
+| Bar | `colors.muted` |
+| Bar of your answer | `colors.primarySubtle` |
+| Votes | `colors.fgMuted` |
+| Vote | `colors.primary` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var vote by remember { mutableStateOf(emptySet<String>()) }
+
+LitePoll(
+  question = "Where shall we go?",
+  options = listOf(
+    LitePollOption("kyoto", "Kyoto", 12),
+    LitePollOption("osaka", "Osaka", 5),
+  ),
+  voted = vote,
+  onVote = { vote = it },
+  note = "2 days left",
+)
+```

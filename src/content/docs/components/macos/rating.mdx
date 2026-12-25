@@ -1,0 +1,60 @@
+<NativePreview of="macos/rating" label="A drawing of the rating from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteRating`, `LiteRatingIcon` | A row of SF Symbols that can be pressed |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| To give | People press a star, and press it again to take it back. |
+| To read | Shows an average, also a part of a star. |
+| Hearts | For something people love, instead of a score. |
+
+## Usage
+
+- Ask about one thing at a time: the food, or the service.
+- Write the number and how many people rated next to an average.
+- Don’t fill in a score for people. They leave it as it is.
+
+## Content
+
+<DoDont>
+  <Do caption="Write the number next to an average."><Sample kind="text">{"★ 4.6 (128)"}</Sample></Do>
+  <Dont caption="Ask about everything at once."><Sample kind="text">{"Rate your trip, hotel and food"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the score as “4 of 5” and can move it up and down.
+- An average is one picture with a name.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Empty star | `LiteTokens.Color.lineStrong` |
+| Heart | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+// To give
+@State private var stars = 0
+LiteRating(rating: $stars)
+
+// To read
+LiteRating(value: 4.6)
+```

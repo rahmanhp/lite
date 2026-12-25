@@ -1,0 +1,73 @@
+<NativePreview of="android/checkbox-tree" label="A drawing of the checkbox tree from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteCheckboxTree`, `LiteTreeItem` | Rows with a checkbox that open and close |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Checked, not checked | One item, or everything in a branch. |
+| Mixed | A dash when only some of a branch is on. |
+| Closed branch | The number of rows stays small. |
+
+## Usage
+
+- Use it for options in groups, such as folders or permissions.
+- Keep it to two or three levels.
+- Open the branches that have something checked.
+
+## Content
+
+<DoDont>
+  <Do caption="Name a branch after what is in it."><Sample kind="text">{"Email: News, Offers"}</Sample></Do>
+  <Dont caption="Go too deep."><Sample kind="text">{"Settings, Other, More, Extra"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack says whether a row is checked, not checked or mixed.
+- The whole row can be pressed, and the arrow opens the branch.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Checked | `colors.primary` |
+| Outline of a checkbox | `colors.fgMuted` |
+| Label | `colors.fg` |
+| Details | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var checked by remember { mutableStateOf(setOf("news")) }
+
+LiteCheckboxTree(
+  items = listOf(
+    LiteTreeItem(
+      id = "email",
+      label = "Email",
+      children = listOf(
+        LiteTreeItem("news", "News", "Once a week"),
+        LiteTreeItem("offers", "Offers"),
+      ),
+    ),
+  ),
+  checked = checked,
+  onCheckedChange = { checked = it },
+  initiallyOpen = setOf("email"),
+)
+```

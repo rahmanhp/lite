@@ -1,0 +1,64 @@
+<NativePreview of="windows/signature-pad" label="A drawing of the signature pad from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteSignaturePad` | A `Canvas` that follows the pointer, and a `TextBox` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Draw | With a finger, a pen or a pointer. Undo takes back the last line. |
+| Type | The name in a handwriting font. |
+| Empty | A line that shows where to sign. |
+
+## Usage
+
+- Say what people agree to right above the pad.
+- Check first if you need a signature. Often a checkbox is enough.
+- The signature is an SVG, and nothing while the pad is empty.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what people agree to."><Sample kind="text">{"I agree to the rental terms"}</Sample></Do>
+  <Dont caption="Ask for a signature alone."><Sample kind="text">{"Signature required"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Type is always there for people who can’t draw.
+- Narrator says when the pad is signed.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Pad | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Line to sign on | `{ThemeResource LiteLineStrongBrush}` |
+| Ink | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteSignaturePad x:Name="Signature" SvgChanged="OnSigned" />
+```
+
+```csharp
+private void OnSigned(object? sender, EventArgs e)
+{
+    Accept.IsEnabled = Signature.Svg is not null;
+}
+```

@@ -1,0 +1,70 @@
+<NativePreview of="windows/emoji-picker" label="A drawing of the emoji picker from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteEmojiPicker` | A search box and a `GridView` in groups |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | All groups, with a search by name. |
+| Searching | Only what fits the words. |
+
+## Usage
+
+- Open it from a button, for reactions, messages and icons.
+- Use emoji to add feeling, not to replace words.
+- Emoji look different on every system. Don’t count on small details.
+
+## Content
+
+<DoDont>
+  <Do caption="Add feeling to words."><Sample kind="text">{"See you in Kyoto 🎉"}</Sample></Do>
+  <Dont caption="Replace the words."><Sample kind="text">{"👉 📅 ❓"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every emoji has a name that Narrator reads.
+- The buttons of the groups go to their part of the list and have names.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Search field | `{ThemeResource LiteMutedBrush}` |
+| Headings | `{ThemeResource LiteFgMutedBrush}` |
+| Chosen group | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Button Content="Add a reaction">
+  <Button.Flyout>
+    <Flyout x:Name="Reactions">
+      <lite:LiteEmojiPicker EmojiClick="OnEmoji" />
+    </Flyout>
+  </Button.Flyout>
+</Button>
+```
+
+```csharp
+private void OnEmoji(object? sender, string emoji)
+{
+    message.React(emoji);
+    Reactions.Hide();
+}
+```

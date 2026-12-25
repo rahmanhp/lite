@@ -1,0 +1,66 @@
+<NativePreview of="android/currency-input" label="A drawing of the currency input from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteCurrencyInput` | A `BasicTextField` with a currency format |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The symbol and the separators follow the language of the device. |
+| Without cents | Currencies such as the yen have none. |
+| Error | A red border, with the reason below. |
+
+## Usage
+
+- Name the currency in the label when a screen has more than one: “Price in USD”.
+- Say the lowest and highest amount below the field.
+- The value is a plain number. Keep the currency next to it when you save it.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the currency."><Sample kind="text">{"Price in USD"}</Sample></Do>
+  <Dont caption="Leave it open."><Sample kind="text">{"Amount"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The number keyboard opens.
+- TalkBack reads the amount with its currency.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `colors.bg` |
+| Border | `colors.lineStrong` |
+| Symbol | `colors.fgMuted` |
+| Focus | `colors.ring` |
+| Error | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var price by remember { mutableStateOf<Double?>(24.5) }
+
+LiteCurrencyInput(
+  value = price,
+  onValueChange = { price = it },
+  label = "Price",
+  currency = "EUR",
+  max = 5_000.0,
+)
+```

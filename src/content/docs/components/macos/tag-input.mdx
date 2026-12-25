@@ -1,0 +1,66 @@
+<NativePreview of="macos/tag-input" label="A drawing of the tag input from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTagInput` | Tags and a `TextField` that wrap in one field |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Return or a comma adds what was typed. |
+| Not right | `isValid` marks tags that don’t fit, and keeps them so people can fix them. |
+| Full | With a maximum, the field stops at that number of tags. |
+
+## Usage
+
+- Use it when people make up the values. For a fixed list, use a menu or a people picker.
+- Say how to add one when people may not know: “Press Return after each one”.
+- A pasted list with commas or lines becomes many tags.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it when people make up the values."><Sample kind="text">{"Skills: Drawing, Cooking"}</Sample></Do>
+  <Dont caption="Use it for a fixed list."><Sample kind="text">{"Days: Monday, Tuesday"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- In the empty field, Backspace removes the last tag.
+- Every tag has a button that names it: “Remove Design”.
+- VoiceOver hears every tag that is added, removed or already there.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `LiteTokens.Color.bg` |
+| Tag | `LiteTokens.Color.muted` |
+| Tag that is not right | `LiteTokens.Color.dangerSubtle` |
+| Border | `LiteTokens.Color.lineStrong` |
+| Focus | `LiteTokens.Color.ring` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+@State private var topics = ["Design", "Travel"]
+
+LiteTagInput(
+  "Topics",
+  tags: $topics,
+  placeholder: "Add a topic",
+  max: 5
+)
+```

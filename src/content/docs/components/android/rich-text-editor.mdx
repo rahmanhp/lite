@@ -1,0 +1,70 @@
+<NativePreview of="android/rich-text-editor" label="A drawing of the rich text editor from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteRichTextEditor`, `LiteRichText` | A `BasicTextField` with a toolbar |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Empty | A placeholder until people write something. |
+| Writing | A tool lights up when the text at the caret has that style. |
+| Link | A small field for the address. |
+
+## Usage
+
+- Offer it only where the style is kept and shown. For plain text, use a text field.
+- Save the HTML, and clean it on your server before others see it. The Web, iOS, Android and Windows editors read each other’s HTML.
+- “## ” at the start of a line makes a heading and “- ” a list.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for texts people read."><Sample kind="text">{"A post, a note, a description"}</Sample></Do>
+  <Dont caption="Use it for one line."><Sample kind="text">{"First name"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every tool has a name and says if it is on.
+- With a keyboard, the usual shortcuts work, such as B for bold.
+- TalkBack reads the text with the label of the field.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `colors.fg` |
+| Tool that is on | `colors.primarySubtle` |
+| Link | `colors.link` |
+| Quote | `colors.fgMuted` |
+| Code | `colors.muted` |
+| Border | `colors.lineStrong` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var note by remember { mutableStateOf(LiteRichText.fromHtml(saved)) }
+
+LiteRichTextEditor(
+  value = note,
+  onValueChange = {
+    note = it
+    store.save(it.toHtml())
+  },
+  label = "Notes",
+  placeholder = "Write a note",
+)
+```

@@ -1,0 +1,72 @@
+<NativePreview of="android/keypad" label="A drawing of the keypad from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteKeypad` | A grid of big buttons |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| A code | Set a length, and a dot shows for each digit. |
+| An amount | Leave the length out and show the value yourself. A decimal point can be added. |
+| Wrong code | The dots shake and turn red. |
+| With your own key | In the free corner, such as a fingerprint. |
+
+## Usage
+
+- Say which code you ask for: “Enter your 4-digit PIN”.
+- After a wrong code, empty the value and say how many tries are left.
+- For a normal number field, use the keyboard of the system.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how many tries are left."><Sample kind="text">{"Wrong PIN. 2 tries left."}</Sample></Do>
+  <Dont caption="Say only that it failed."><Sample kind="text">{"Error"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack hears how many digits are in, never which ones.
+- The number keys of a real keyboard work too.
+- With reduced motion, the dots only turn red.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Key | `colors.muted` |
+| Digit | `colors.fg` |
+| Dot | `colors.primary` |
+| Empty dot | `colors.lineStrong` |
+| Wrong code | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var pin by remember { mutableStateOf("") }
+var wrong by remember { mutableStateOf(false) }
+
+LiteKeypad(
+  value = pin,
+  onValueChange = { pin = it },
+  length = 4,
+  isError = wrong,
+  onComplete = { code ->
+    wrong = !vault.open(code)
+    if (wrong) pin = ""
+  },
+)
+```

@@ -1,0 +1,65 @@
+<NativePreview of="android/inline-edit" label="A drawing of the inline edit from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteInlineEdit` | Text that turns into a `BasicTextField` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Reading | The text, with a pencil (default). |
+| Editing | A field with a check to save and a cross to cancel. |
+| Saving | A spinner while the new text is on its way. |
+| Not saved | The field stays open with the new text and an error. |
+
+## Usage
+
+- Use it for one short text that people read more than they change, such as a title.
+- Give the empty state a hint, such as “Add a name”.
+- Return true when the text was saved, and false when it was not.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for one short text."><Sample kind="text">{"Trip to Kyoto ✎"}</Sample></Do>
+  <Dont caption="Use it for a whole form."><Sample kind="text">{"Name ✎  Street ✎  City ✎"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The text is a button named “Edit” with the name of the field.
+- The focus goes back to the text after saving.
+- An error is announced.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `colors.fg` |
+| Pencil | `colors.fgMuted` |
+| Field | `colors.bg` |
+| Focus | `colors.ring` |
+| Error | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteInlineEdit(
+  value = trip.title,
+  onSave = { title -> store.rename(trip, title) }, // false keeps the field open
+  label = "Title",
+  required = true,
+)
+```

@@ -1,0 +1,70 @@
+<NativePreview of="macos/poll" label="A drawing of the poll from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LitePoll`, `LitePollOption` | Rows to choose from in a card, that turn into bars |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Before the vote | The answers without results, so they don’t lead people. |
+| After the vote | The share of each answer, with a check on your own. |
+| Several answers | Checkboxes instead of one choice. |
+| Closed | Only the results. |
+
+## Usage
+
+- Ask one short question with two to five answers.
+- Keep the answers about the same length.
+- Give the votes of other people. The vote given here is added to them.
+
+## Content
+
+<DoDont>
+  <Do caption="Ask one short question."><Sample kind="text">{"Where shall we go?"}</Sample></Do>
+  <Dont caption="Ask two things at once."><Sample kind="text">{"Where shall we go, and when?"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Nothing is sent before Vote.
+- VoiceOver reads each result with its share and number of votes.
+- The bars grow, or stand still with reduced motion.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `LiteTokens.Color.bg` |
+| Bar | `LiteTokens.Color.muted` |
+| Bar of your answer | `LiteTokens.Color.primarySubtle` |
+| Votes | `LiteTokens.Color.fgMuted` |
+| Vote | `LiteTokens.Color.primary` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+@State private var vote: Set<String> = []
+
+LitePoll(
+  "Where shall we go?",
+  options: [
+    LitePollOption(id: "kyoto", label: "Kyoto", votes: 12),
+    LitePollOption(id: "osaka", label: "Osaka", votes: 5),
+  ],
+  voted: $vote,
+  note: "2 days left"
+)
+```

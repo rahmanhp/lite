@@ -1,0 +1,69 @@
+<NativePreview of="macos/transfer-list" label="A drawing of the transfer list from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTransferList`, `LiteTransferItem` | Two lists with checkboxes, and `Button`s between them |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Side by side | On wide screens (default). |
+| Above each other | Where there is not enough room. |
+| With search | A search field over each list, for long ones. |
+
+## Usage
+
+- Use it when people choose many items and want to see both sides. For a few options, use checkboxes.
+- Name both lists after what is in them: “Everyone” and “Team”.
+- Keep the order of the second list, because people may expect it.
+
+## Content
+
+<DoDont>
+  <Do caption="Name both lists."><Sample kind="text">{"Hidden columns, Shown columns"}</Sample></Do>
+  <Dont caption="Leave them general."><Sample kind="text">{"List 1, List 2"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The buttons say what they do: “Move selected to Shown”.
+- VoiceOver hears how many items moved and where to.
+- Items that can’t move say so.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| List | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Selected row | `LiteTokens.Color.primarySubtle` |
+| Count | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+@State private var shown = ["name", "size"]
+
+LiteTransferList(
+  [
+    LiteTransferItem(id: "name", label: "Name", isEnabled: false),
+    LiteTransferItem(id: "size", label: "Size"),
+    LiteTransferItem(id: "owner", label: "Owner", details: "Who made it"),
+  ],
+  chosen: $shown,
+  availableTitle: "Hidden",
+  chosenTitle: "Shown"
+)
+```

@@ -1,0 +1,66 @@
+<NativePreview of="android/filter-chips" label="A drawing of the filter chips from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteFilterChips`, `LiteFilterChip`, `LiteFilterChipMenu` | A row of `FilterChip`s, some with a menu |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| On or off | One filter, with a check when it is on. |
+| With a menu | Several values of one kind. The chip shows the value, or how many are on. |
+| Clear all | Shows when a filter is on. |
+| One row or more | The row scrolls sideways, or wraps where there is room. |
+
+## Usage
+
+- Use one or two words: “Late”, not “Show late tasks”.
+- Put the filters people use most first.
+- Say how many results are left.
+
+## Content
+
+<DoDont>
+  <Do caption="Use one or two words."><Sample kind="button">{"Open now"}</Sample></Do>
+  <Dont caption="Write a sentence."><Sample kind="button">{"Only show places that are open"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack says if a filter is on. A check mark shows it next to the color.
+- Clear all is a button of its own at the end.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Chip | `colors.bg` |
+| Chip that is on | `colors.primarySubtle` |
+| Text of a chip that is on | `colors.link` |
+| Border | `colors.lineStrong` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteFilterChips(onClear = ::clear) {
+  LiteFilterChip(selected = open, onClick = { open = !open }, label = { Text("Open now") })
+  LiteFilterChipMenu(
+    label = "Kind",
+    options = listOf("Temple", "Garden", "Museum"),
+    selected = kinds,
+    onSelectedChange = { kinds = it },
+  )
+}
+```

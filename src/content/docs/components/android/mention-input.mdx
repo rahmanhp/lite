@@ -1,0 +1,70 @@
+<NativePreview of="android/mention-input" label="A drawing of the mention input from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteMentionInput`, `LitePerson` | A `BasicTextField`, with a list of people below it |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Writing | A text field that grows with the text (default). |
+| After an @ | A list of people that gets shorter while people type. |
+| Error | A red border, with the reason below. |
+
+## Usage
+
+- Offer only people who can see the comment.
+- Tell people below the field that a mention sends a message.
+- Load people from a server with the search event.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the whole name."><Sample kind="text">{"@Maya Putri, can you check this?"}</Sample></Do>
+  <Dont caption="Show an id people don’t know."><Sample kind="text">{"@user_4821"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The focus stays in the text while the list is open.
+- TalkBack says how many people were found.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `colors.bg` |
+| Border | `colors.lineStrong` |
+| Mention | `colors.link` |
+| Chosen person | `colors.muted` |
+| Focus | `colors.ring` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteMentionInput(
+  value = comment,
+  onValueChange = { text, ids ->
+    comment = text
+    mentioned = ids
+  },
+  people = listOf(
+    LitePerson("maya", "Maya Putri", "Design"),
+    LitePerson("tom", "Tom Baker", "Engineering"),
+  ),
+  label = "Comment",
+  placeholder = "Write a comment",
+)
+```

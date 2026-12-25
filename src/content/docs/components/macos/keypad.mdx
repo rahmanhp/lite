@@ -1,0 +1,71 @@
+<NativePreview of="macos/keypad" label="A drawing of the keypad from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteKeypad` | A `Grid` of `Button`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| A code | Set a length, and a dot shows for each digit. |
+| An amount | Leave the length out and show the value yourself. A decimal point can be added. |
+| Wrong code | The dots shake and turn red. |
+| With your own key | In the free corner, such as a fingerprint. |
+
+## Usage
+
+- Say which code you ask for: “Enter your 4-digit PIN”.
+- After a wrong code, empty the value and say how many tries are left.
+- For a normal number field, use the keyboard of the system.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how many tries are left."><Sample kind="text">{"Wrong PIN. 2 tries left."}</Sample></Do>
+  <Dont caption="Say only that it failed."><Sample kind="text">{"Error"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver hears how many digits are in, never which ones.
+- The number keys of a real keyboard work too.
+- With reduced motion, the dots only turn red.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Key | `LiteTokens.Color.muted` |
+| Digit | `LiteTokens.Color.fg` |
+| Dot | `LiteTokens.Color.primary` |
+| Empty dot | `LiteTokens.Color.lineStrong` |
+| Wrong code | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+@State private var pin = ""
+@State private var isWrong = false
+
+LiteKeypad(
+  value: $pin,
+  length: 4,
+  isInvalid: isWrong,
+  onComplete: { code in
+    isWrong = !vault.open(with: code)
+    if isWrong { pin = "" }
+  }
+)
+```

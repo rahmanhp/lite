@@ -1,0 +1,69 @@
+<NativePreview of="android/phone-input" label="A drawing of the phone input from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LitePhoneInput` | A `BasicTextField` with a button that opens the countries |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The flag, the calling code and the number in groups. |
+| Fewer countries | `countries` limits the list, and `suggested` puts some first. |
+| Error | A red border, with the reason below. |
+
+## Usage
+
+- The value is always the full number, such as `+6281234567890`.
+- Start with the country most people are in.
+- Say why you ask for the number, such as “For delivery updates”.
+- A pasted number with a plus picks its own country, and the 0 people dial at home is left out.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the number is for."><Sample kind="text">{"For delivery updates"}</Sample></Do>
+  <Dont caption="Ask for a format."><Sample kind="text">{"Format: +XX-XXX-XXXX"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The country button is named with the country and its code.
+- After a country is chosen, the focus goes to the number.
+- In the list, people search by name or by code.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `colors.bg` |
+| Border | `colors.lineStrong` |
+| Calling code | `colors.fgMuted` |
+| Focus | `colors.ring` |
+| Error | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var phone by remember { mutableStateOf("") }
+
+LitePhoneInput(
+  value = phone,
+  onValueChange = { phone = it },
+  label = "Phone number",
+  defaultCountry = "ID",
+  suggested = listOf("ID", "SG"),
+  supportingText = "For delivery updates",
+)
+```

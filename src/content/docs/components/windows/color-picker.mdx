@@ -1,0 +1,64 @@
+<NativePreview of="windows/color-picker" label="A drawing of the color picker from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `ColorPicker` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Box or ring | `ColorSpectrumShape` changes the shape of the area. |
+| With opacity | `IsAlphaEnabled` adds a slider for how much shines through. |
+| Compact | `IsMoreButtonVisible` hides the fields until people ask for them. |
+
+## Usage
+
+- Put it in a panel, a sheet or a popover, opened from a button that shows the color.
+- Offer presets when the color has to fit a brand, in an order people can follow.
+- Check the contrast when the color goes under or over text.
+
+## Content
+
+<DoDont>
+  <Do caption="Give a color a name."><Sample kind="text">{"Ocean blue"}</Sample></Do>
+  <Dont caption="Use a color as the only sign."><Sample kind="text">{"Red means late"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The area and the hue can be changed without dragging.
+- The code can be typed or pasted, so nobody has to use the area.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Code field | `{ThemeResource LiteBgBrush}` |
+| Ring of a chosen preset | `{ThemeResource LiteRingBrush}` |
+| Labels | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Button Content="Choose a color">
+  <Button.Flyout>
+    <Flyout>
+      <ColorPicker Color="{x:Bind Brand.Color, Mode=TwoWay}"
+                   IsMoreButtonVisible="True" />
+    </Flyout>
+  </Button.Flyout>
+</Button>
+```

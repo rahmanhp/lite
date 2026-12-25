@@ -1,0 +1,62 @@
+<NativePreview of="windows/phone-input" label="A drawing of the phone input from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LitePhoneInput` | A `TextBox` with a button that opens the countries in a `Flyout` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The flag, the calling code and the number in groups. |
+| Fewer countries | `countries` limits the list, and `suggested` puts some first. |
+| Error | A red border, with the reason below. |
+
+## Usage
+
+- The value is always the full number, such as `+6281234567890`.
+- Start with the country most people are in.
+- Say why you ask for the number, such as “For delivery updates”.
+- A pasted number with a plus picks its own country, and the 0 people dial at home is left out.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the number is for."><Sample kind="text">{"For delivery updates"}</Sample></Do>
+  <Dont caption="Ask for a format."><Sample kind="text">{"Format: +XX-XXX-XXXX"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The country button is named with the country and its code.
+- After a country is chosen, the focus goes to the number.
+- In the list, people search by name or by code.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Calling code | `{ThemeResource LiteFgMutedBrush}` |
+| Focus | `{ThemeResource LiteRingBrush}` |
+| Error | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LitePhoneInput Header="Phone number"
+                     Value="{x:Bind Customer.Phone, Mode=TwoWay}"
+                     Description="For delivery updates" />
+```

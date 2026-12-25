@@ -1,0 +1,67 @@
+<NativePreview of="android/people-picker" label="A drawing of the people picker from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LitePeoplePicker`, `LitePerson` | Tags with pictures and a `BasicTextField`, with a list below |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Several people | Everybody chosen becomes a tag (default). |
+| One person | With a maximum of 1, a new choice replaces the old one. |
+| No picture | The first letters of the name. |
+
+## Usage
+
+- Show something that tells two people with the same name apart, such as a team.
+- Put the people someone works with most at the top.
+- Load people from a server with the search event.
+
+## Content
+
+<DoDont>
+  <Do caption="Tell people with the same name apart."><Sample kind="text">{"Maya Putri · Design"}</Sample></Do>
+  <Dont caption="Show only a first name."><Sample kind="text">{"Maya"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- In the empty field, Backspace removes the last person.
+- Pictures are decoration, because the name is next to them.
+- Every tag has a button that names the person.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `colors.bg` |
+| Tag | `colors.muted` |
+| Details | `colors.fgMuted` |
+| Border | `colors.lineStrong` |
+| Focus | `colors.ring` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var reviewers by remember { mutableStateOf(emptyList<LitePerson>()) }
+
+LitePeoplePicker(
+  people = team,
+  selected = reviewers,
+  onSelectedChange = { reviewers = it },
+  label = "Reviewers",
+  placeholder = "Add people",
+)
+```

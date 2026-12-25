@@ -1,0 +1,65 @@
+<NativePreview of="macos/currency-input" label="A drawing of the currency input from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteCurrencyInput` | A `TextField` with a currency format |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The symbol and the separators follow the language of the device. |
+| Without cents | Currencies such as the yen have none. |
+| Error | A red border, with the reason below. |
+
+## Usage
+
+- Name the currency in the label when a screen has more than one: “Price in USD”.
+- Say the lowest and highest amount below the field.
+- The value is a plain number. Keep the currency next to it when you save it.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the currency."><Sample kind="text">{"Price in USD"}</Sample></Do>
+  <Dont caption="Leave it open."><Sample kind="text">{"Amount"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Arrow keys and the clipboard work as in every field.
+- VoiceOver reads the amount with its currency.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.lineStrong` |
+| Symbol | `LiteTokens.Color.fgMuted` |
+| Focus | `LiteTokens.Color.ring` |
+| Error | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+@State private var price: Double? = 24.5
+
+LiteCurrencyInput(
+  "Price",
+  value: $price,
+  currency: "EUR",
+  in: 0...5_000
+)
+```

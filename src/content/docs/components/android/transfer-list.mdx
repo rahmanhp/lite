@@ -1,0 +1,70 @@
+<NativePreview of="android/transfer-list" label="A drawing of the transfer list from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTransferList`, `LiteTransferItem` | Two lists with checkboxes, and icon buttons between them |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Side by side | On wide screens (default). |
+| Above each other | Where there is not enough room. |
+| With search | A search field over each list, for long ones. |
+
+## Usage
+
+- Use it when people choose many items and want to see both sides. For a few options, use checkboxes.
+- Name both lists after what is in them: “Everyone” and “Team”.
+- Keep the order of the second list, because people may expect it.
+
+## Content
+
+<DoDont>
+  <Do caption="Name both lists."><Sample kind="text">{"Hidden columns, Shown columns"}</Sample></Do>
+  <Dont caption="Leave them general."><Sample kind="text">{"List 1, List 2"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The buttons say what they do: “Move selected to Shown”.
+- TalkBack hears how many items moved and where to.
+- Items that can’t move say so.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| List | `colors.bg` |
+| Border | `colors.line` |
+| Selected row | `colors.primarySubtle` |
+| Count | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var shown by remember { mutableStateOf(listOf("name", "size")) }
+
+LiteTransferList(
+  items = listOf(
+    LiteTransferItem("name", "Name", enabled = false),
+    LiteTransferItem("size", "Size"),
+    LiteTransferItem("owner", "Owner", "Who made it"),
+  ),
+  chosen = shown,
+  onChosenChange = { shown = it },
+  availableTitle = "Hidden",
+  chosenTitle = "Shown",
+)
+```

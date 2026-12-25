@@ -1,0 +1,59 @@
+<NativePreview of="windows/time-picker" label="A drawing of the time picker from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `TimePicker` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| 12 or 24 hours | Follows the setting of the device. |
+| Empty | The field shows no time until people choose one. |
+| Steps | `MinuteIncrement` shows fewer minutes, such as every 15. |
+
+## Usage
+
+- Name the time zone next to the field when people are in different ones.
+- For a few fixed times, such as appointments, show them as a list to choose from.
+- A time has no date. Ask for the date with a date picker.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the time zone when it matters."><Sample kind="text">{"9:30, Jakarta time"}</Sample></Do>
+  <Dont caption="Let people type a time as text."><Sample kind="field">{"HH:MM"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the label and the chosen time.
+- The parts of the picker are the system’s own, so they work as people know them.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Selected part | `{ThemeResource LitePrimaryBrush}` |
+| Error | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<TimePicker Header="Starts at"
+            MinuteIncrement="15"
+            SelectedTime="{x:Bind Event.Start, Mode=TwoWay}" />
+```

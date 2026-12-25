@@ -1,0 +1,69 @@
+<NativePreview of="windows/rich-text-editor" label="A drawing of the rich text editor from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteRichTextEditor`, `LiteRichText` | `RichEditBox` with a toolbar |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Empty | A placeholder until people write something. |
+| Writing | A tool lights up when the text at the caret has that style. |
+| Link | A small field for the address. |
+
+## Usage
+
+- Offer it only where the style is kept and shown. For plain text, use a text field.
+- Save the HTML, and clean it on your server before others see it. The Web, iOS, Android and Windows editors read each other’s HTML.
+- “## ” at the start of a line makes a heading and “- ” a list.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for texts people read."><Sample kind="text">{"A post, a note, a description"}</Sample></Do>
+  <Dont caption="Use it for one line."><Sample kind="text">{"First name"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every tool has a name and says if it is on.
+- The usual shortcuts work, such as B for bold and Z for undo.
+- Narrator reads the text with the label of the field.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `{ThemeResource LiteFgBrush}` |
+| Tool that is on | `{ThemeResource LitePrimarySubtleBrush}` |
+| Link | `{ThemeResource LiteLinkBrush}` |
+| Quote | `{ThemeResource LiteFgMutedBrush}` |
+| Code | `{ThemeResource LiteMutedBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteRichTextEditor x:Name="Notes"
+                         Header="Notes"
+                         PlaceholderText="Write a note"
+                         HtmlChanged="OnNotesChanged" />
+```
+
+```csharp
+Notes.Html = saved;
+
+private void OnNotesChanged(object? sender, EventArgs e) => store.Save(Notes.Html);
+```

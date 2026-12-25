@@ -1,0 +1,59 @@
+<NativePreview of="android/signature-pad" label="A drawing of the signature pad from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSignaturePad` | A `Canvas` that follows the finger, and a text field |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Draw | With a finger, a pen or a pointer. Undo takes back the last line. |
+| Type | The name in a handwriting font. |
+| Empty | A line that shows where to sign. |
+
+## Usage
+
+- Say what people agree to right above the pad.
+- Check first if you need a signature. Often a checkbox is enough.
+- The signature is an SVG, and nothing while the pad is empty.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what people agree to."><Sample kind="text">{"I agree to the rental terms"}</Sample></Do>
+  <Dont caption="Ask for a signature alone."><Sample kind="text">{"Signature required"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Type is always there for people who can’t draw.
+- TalkBack says when the pad is signed.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Pad | `colors.bg` |
+| Border | `colors.lineStrong` |
+| Line to sign on | `colors.lineStrong` |
+| Ink | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteSignaturePad(
+  onSignatureChange = { svg -> contract.signature = svg }, // null while the pad is empty
+)
+```

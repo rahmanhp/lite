@@ -1,0 +1,67 @@
+<NativePreview of="ios/emoji-picker" label="A drawing of the emoji picker from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteEmojiPicker`, `LiteEmojiGroup`, `LiteEmoji` | A search field and a `LazyVGrid` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | All groups, with a search by name. |
+| Searching | Only what fits the words. |
+| Your own groups | `groups` offers other emoji, or puts recent ones first. |
+
+## Usage
+
+- Open it from a button, for reactions, messages and icons.
+- Use emoji to add feeling, not to replace words.
+- Emoji look different on every system. Don’t count on small details.
+
+## Content
+
+<DoDont>
+  <Do caption="Add feeling to words."><Sample kind="text">{"See you in Kyoto 🎉"}</Sample></Do>
+  <Dont caption="Replace the words."><Sample kind="text">{"👉 📅 ❓"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every emoji has a name that VoiceOver reads.
+- The buttons of the groups go to their part of the list and have names.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Search field | `LiteTokens.Color.muted` |
+| Headings | `LiteTokens.Color.fgMuted` |
+| Chosen group | `LiteTokens.Color.link` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var isPicking = false
+
+Button("Add a reaction") { isPicking = true }
+  .buttonStyle(.lite(.bordered))
+  .popover(isPresented: $isPicking) {
+    LiteEmojiPicker { emoji in
+      message.react(with: emoji)
+      isPicking = false
+    }
+    .frame(width: 320, height: 360)
+  }
+```

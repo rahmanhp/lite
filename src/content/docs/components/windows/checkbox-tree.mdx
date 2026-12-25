@@ -1,0 +1,69 @@
+<NativePreview of="windows/checkbox-tree" label="A drawing of the checkbox tree from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `TreeView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Checked, not checked | One item, or everything in a branch. |
+| Mixed | A dash when only some of a branch is on. |
+| Closed branch | The number of rows stays small. |
+
+## Usage
+
+- Use it for options in groups, such as folders or permissions.
+- Keep it to two or three levels.
+- Open the branches that have something checked.
+
+## Content
+
+<DoDont>
+  <Do caption="Name a branch after what is in it."><Sample kind="text">{"Email: News, Offers"}</Sample></Do>
+  <Dont caption="Go too deep."><Sample kind="text">{"Settings, Other, More, Extra"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator says whether a row is checked, not checked or mixed.
+- The arrow keys move, right opens and left closes a branch, and Space checks.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Checked | `{ThemeResource LitePrimaryBrush}` |
+| Outline of a checkbox | `{ThemeResource LiteFgMutedBrush}` |
+| Label | `{ThemeResource LiteFgBrush}` |
+| Details | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<TreeView x:Name="Messages"
+          SelectionMode="Multiple"
+          CanDragItems="False"
+          CanReorderItems="False"
+          SelectionChanged="OnMessagesChanged" />
+```
+
+```csharp
+var email = new TreeViewNode { Content = "Email", IsExpanded = true };
+email.Children.Add(new TreeViewNode { Content = "News" });
+email.Children.Add(new TreeViewNode { Content = "Offers" });
+Messages.RootNodes.Add(email);
+Messages.SelectedNodes.Add(email.Children[0]);
+```

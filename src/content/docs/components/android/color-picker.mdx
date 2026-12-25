@@ -1,0 +1,64 @@
+<NativePreview of="android/color-picker" label="A drawing of the color picker from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteColorPicker` | An area, a row for the hue and a field for the code |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | By eye, or by its code. |
+| With presets | A row of colors you offer. |
+| With opacity | One more slider for how much shines through. |
+
+## Usage
+
+- Put it in a panel, a sheet or a popover, opened from a button that shows the color.
+- Offer presets when the color has to fit a brand, in an order people can follow.
+- Check the contrast when the color goes under or over text.
+
+## Content
+
+<DoDont>
+  <Do caption="Give a color a name."><Sample kind="text">{"Ocean blue"}</Sample></Do>
+  <Dont caption="Use a color as the only sign."><Sample kind="text">{"Red means late"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The area and the hue can be changed without dragging.
+- The code can be typed or pasted, so nobody has to use the area.
+- The chosen preset has a check mark.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Border | `colors.line` |
+| Code field | `colors.bg` |
+| Ring of a chosen preset | `colors.ring` |
+| Labels | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var color by remember { mutableStateOf(Color(0xFF1A4DFF)) }
+
+LiteColorPicker(
+  color = color,
+  onColorChange = { color = it },
+  presets = listOf(Color(0xFFDC2626), Color(0xFF16A34A), Color(0xFF1A4DFF)),
+)
+```

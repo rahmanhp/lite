@@ -1,0 +1,60 @@
+<NativePreview of="android/rating" label="A drawing of the rating from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteRating`, `LiteRatingIcon` | A row of icons that can be pressed |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| To give | People press a star, and press it again to take it back. |
+| To read | Shows an average, also a part of a star. |
+| Hearts | For something people love, instead of a score. |
+
+## Usage
+
+- Ask about one thing at a time: the food, or the service.
+- Write the number and how many people rated next to an average.
+- Don’t fill in a score for people. They leave it as it is.
+
+## Content
+
+<DoDont>
+  <Do caption="Write the number next to an average."><Sample kind="text">{"★ 4.6 (128)"}</Sample></Do>
+  <Dont caption="Ask about everything at once."><Sample kind="text">{"Rate your trip, hotel and food"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the score as “4 of 5” and can move it up and down.
+- An average is one picture with a name.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Empty star | `colors.lineStrong` |
+| Heart | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+// To give
+var stars by remember { mutableIntStateOf(0) }
+LiteRating(value = stars.toFloat(), onValueChange = { stars = it })
+
+// To read
+LiteRating(value = 4.6f)
+```

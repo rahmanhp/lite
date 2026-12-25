@@ -3,6 +3,7 @@ import { AGENT_PREVIEWS } from "./agents";
 import { ANDROID_PREVIEWS } from "./android";
 import { CHAT_PREVIEWS } from "./chat";
 import { DATA_PREVIEWS } from "./data";
+import { INPUT_PREVIEWS } from "./inputs";
 import { IOS_PREVIEWS } from "./ios";
 import { MACOS_PREVIEWS } from "./macos";
 import { WEB_PREVIEWS } from "./web";
@@ -17,6 +18,7 @@ export const PREVIEWS: Record<string, ReactNode> = {
   ...WEB_AGENT_PREVIEWS,
   ...WEB_NAVIGATION_PREVIEWS,
   ...WEB_EFFECTS_PREVIEWS,
+  ...INPUT_PREVIEWS,
   ...IOS_PREVIEWS,
   ...MACOS_PREVIEWS,
   ...ANDROID_PREVIEWS,

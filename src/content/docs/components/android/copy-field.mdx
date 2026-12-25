@@ -1,0 +1,63 @@
+<NativePreview of="android/copy-field" label="A drawing of the copy field from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteCopyField` | Text that can be selected, with an icon button |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | A link or a code, with a copy button. |
+| Secret | Hidden until people press Show. Copy gives the real text either way. |
+
+## Usage
+
+- Say in the label what the text is, not “Copy this”.
+- If a key is shown only once, say so below it.
+- People can’t change the text, but they can select it.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the text is."><Sample kind="text">{"Invite link"}</Sample></Do>
+  <Dont caption="Say what to do."><Sample kind="text">{"Copy this"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The button says “Copied” for a moment, and TalkBack reads it.
+- A hidden text is not read out.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `colors.surface` |
+| Border | `colors.line` |
+| Text | `colors.fg` |
+| Copied | `colors.success` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteCopyField(value = "https://example.com/i/8f2k", label = "Invite link")
+
+LiteCopyField(
+  value = key,
+  label = "API key",
+  secret = true,
+  supportingText = "You see this key only once.",
+)
+```

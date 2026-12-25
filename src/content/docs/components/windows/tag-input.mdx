@@ -1,0 +1,67 @@
+<NativePreview of="windows/tag-input" label="A drawing of the tag input from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTagInput` | Tags and a `TextBox` that wrap in one field |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Return or a comma adds what was typed. |
+| Not right | `isValid` marks tags that don’t fit, and keeps them so people can fix them. |
+| Full | With a maximum, the field stops at that number of tags. |
+
+## Usage
+
+- Use it when people make up the values. For a fixed list, use a menu or a people picker.
+- Say how to add one when people may not know: “Press Return after each one”.
+- A pasted list with commas or lines becomes many tags.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it when people make up the values."><Sample kind="text">{"Skills: Drawing, Cooking"}</Sample></Do>
+  <Dont caption="Use it for a fixed list."><Sample kind="text">{"Days: Monday, Tuesday"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- In the empty field, Backspace removes the last tag.
+- Every tag has a button that names it: “Remove Design”.
+- Narrator hears every tag that is added, removed or already there.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `{ThemeResource LiteBgBrush}` |
+| Tag | `{ThemeResource LiteMutedBrush}` |
+| Tag that is not right | `{ThemeResource LiteDangerSubtleBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Focus | `{ThemeResource LiteRingBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteTagInput x:Name="Topics"
+                   Header="Topics"
+                   PlaceholderText="Add a topic"
+                   MaxCount="5"
+                   TagsChanged="OnTopicsChanged" />
+```
+
+```csharp
+Topics.Tags = ["Design", "Travel"];
+```

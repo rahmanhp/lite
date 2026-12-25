@@ -1,0 +1,59 @@
+<NativePreview of="macos/signature-pad" label="A drawing of the signature pad from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteSignaturePad` | A `Canvas` with a `DragGesture`, and a `TextField` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Draw | With a finger, a pen or a pointer. Undo takes back the last line. |
+| Type | The name in a handwriting font. |
+| Empty | A line that shows where to sign. |
+
+## Usage
+
+- Say what people agree to right above the pad.
+- Check first if you need a signature. Often a checkbox is enough.
+- The signature is an SVG, and nothing while the pad is empty.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what people agree to."><Sample kind="text">{"I agree to the rental terms"}</Sample></Do>
+  <Dont caption="Ask for a signature alone."><Sample kind="text">{"Signature required"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Type is always there for people who can’t draw.
+- VoiceOver says when the pad is signed.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Pad | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.lineStrong` |
+| Line to sign on | `LiteTokens.Color.lineStrong` |
+| Ink | `LiteTokens.Color.fg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteSignaturePad { svg in
+  contract.signature = svg // nil while the pad is empty
+}
+```

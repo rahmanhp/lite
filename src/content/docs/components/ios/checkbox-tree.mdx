@@ -1,0 +1,72 @@
+<NativePreview of="ios/checkbox-tree" label="A drawing of the checkbox tree from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteCheckboxTree`, `LiteTreeItem` | Rows with a checkbox that open and close |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Checked, not checked | One item, or everything in a branch. |
+| Mixed | A dash when only some of a branch is on. |
+| Closed branch | The number of rows stays small. |
+
+## Usage
+
+- Use it for options in groups, such as folders or permissions.
+- Keep it to two or three levels.
+- Open the branches that have something checked.
+
+## Content
+
+<DoDont>
+  <Do caption="Name a branch after what is in it."><Sample kind="text">{"Email: News, Offers"}</Sample></Do>
+  <Dont caption="Go too deep."><Sample kind="text">{"Settings, Other, More, Extra"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver says whether a row is checked, not checked or mixed.
+- The whole row can be pressed, and the arrow opens the branch.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Checked | `LiteTokens.Color.primary` |
+| Outline of a checkbox | `LiteTokens.Color.fgMuted` |
+| Label | `LiteTokens.Color.fg` |
+| Details | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var checked: Set<String> = ["news"]
+
+LiteCheckboxTree(
+  [
+    LiteTreeItem(
+      id: "email",
+      label: "Email",
+      children: [
+        LiteTreeItem(id: "news", label: "News", details: "Once a week"),
+        LiteTreeItem(id: "offers", label: "Offers"),
+      ]
+    ),
+  ],
+  checked: $checked,
+  initiallyOpen: ["email"]
+)
+```

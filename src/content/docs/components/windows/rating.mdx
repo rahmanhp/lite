@@ -1,0 +1,61 @@
+<NativePreview of="windows/rating" label="A drawing of the rating from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `RatingControl` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| To give | People press a star, and press it again to take it back. |
+| To read | Shows an average, also a part of a star. |
+| With a caption | `Caption` stands after the stars, such as the number of ratings. |
+
+## Usage
+
+- Ask about one thing at a time: the food, or the service.
+- Write the number and how many people rated next to an average.
+- Don’t fill in a score for people. They leave it as it is.
+
+## Content
+
+<DoDont>
+  <Do caption="Write the number next to an average."><Sample kind="text">{"★ 4.6 (128)"}</Sample></Do>
+  <Dont caption="Ask about everything at once."><Sample kind="text">{"Rate your trip, hotel and food"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the score as “4 of 5” and can move it up and down.
+- An average is one picture with a name.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Star | `{ThemeResource LitePrimaryBrush}` |
+| Empty star | `{ThemeResource LiteFgMutedBrush}` |
+| Caption | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<!-- To give -->
+<RatingControl Value="{x:Bind Review.Stars, Mode=TwoWay}"
+               AutomationProperties.Name="How was your meal?" />
+
+<!-- To read -->
+<RatingControl Value="4.6" Caption="4.6 (128)" IsReadOnly="True" />
+```

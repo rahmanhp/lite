@@ -1,0 +1,63 @@
+<NativePreview of="android/emoji-picker" label="A drawing of the emoji picker from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteEmojiPicker`, `LiteEmojiGroup`, `LiteEmoji` | A search field and a `LazyVerticalGrid` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | All groups, with a search by name. |
+| Searching | Only what fits the words. |
+| Your own groups | `groups` offers other emoji, or puts recent ones first. |
+
+## Usage
+
+- Open it from a button, for reactions, messages and icons.
+- Use emoji to add feeling, not to replace words.
+- Emoji look different on every system. Don’t count on small details.
+
+## Content
+
+<DoDont>
+  <Do caption="Add feeling to words."><Sample kind="text">{"See you in Kyoto 🎉"}</Sample></Do>
+  <Dont caption="Replace the words."><Sample kind="text">{"👉 📅 ❓"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every emoji has a name that TalkBack reads.
+- The buttons of the groups go to their part of the list and have names.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `colors.bg` |
+| Search field | `colors.muted` |
+| Headings | `colors.fgMuted` |
+| Chosen group | `colors.link` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteEmojiPicker(
+  onSelect = { emoji ->
+    message.react(emoji)
+    picking = false
+  },
+  modifier = Modifier.height(360.dp),
+)
+```

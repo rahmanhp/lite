@@ -1,0 +1,67 @@
+<NativePreview of="android/tag-input" label="A drawing of the tag input from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTagInput` | Tags and a `BasicTextField` that wrap in one field |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | Return or a comma adds what was typed. |
+| Not right | `isValid` marks tags that don’t fit, and keeps them so people can fix them. |
+| Full | With a maximum, the field stops at that number of tags. |
+
+## Usage
+
+- Use it when people make up the values. For a fixed list, use a menu or a people picker.
+- Say how to add one when people may not know: “Press Return after each one”.
+- A pasted list with commas or lines becomes many tags.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it when people make up the values."><Sample kind="text">{"Skills: Drawing, Cooking"}</Sample></Do>
+  <Dont caption="Use it for a fixed list."><Sample kind="text">{"Days: Monday, Tuesday"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- In the empty field, Backspace removes the last tag.
+- Every tag has a button that names it: “Remove Design”.
+- TalkBack hears every tag that is added, removed or already there.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `colors.bg` |
+| Tag | `colors.muted` |
+| Tag that is not right | `colors.dangerSubtle` |
+| Border | `colors.lineStrong` |
+| Focus | `colors.ring` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var topics by remember { mutableStateOf(listOf("Design", "Travel")) }
+
+LiteTagInput(
+  tags = topics,
+  onTagsChange = { topics = it },
+  label = "Topics",
+  placeholder = "Add a topic",
+  max = 5,
+)
+```

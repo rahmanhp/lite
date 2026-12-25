@@ -1,0 +1,70 @@
+<NativePreview of="windows/mention-input" label="A drawing of the mention input from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteMentionInput`, `LitePerson` | `TextBox`, with a list of people in a `Popup` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Writing | A text field that grows with the text (default). |
+| After an @ | A list of people that gets shorter while people type. |
+| Error | A red border, with the reason below. |
+
+## Usage
+
+- Offer only people who can see the comment.
+- Tell people below the field that a mention sends a message.
+- Load people from a server with the search event.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the whole name."><Sample kind="text">{"@Maya Putri, can you check this?"}</Sample></Do>
+  <Dont caption="Show an id people don’t know."><Sample kind="text">{"@user_4821"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The focus stays in the text while the list is open.
+- The arrow keys move in the list, Enter or Tab chooses and Escape closes it.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Field | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineStrongBrush}` |
+| Mention | `{ThemeResource LiteLinkBrush}` |
+| Chosen person | `{ThemeResource LiteMutedBrush}` |
+| Focus | `{ThemeResource LiteRingBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteMentionInput x:Name="Comment"
+                       Header="Comment"
+                       PlaceholderText="Write a comment" />
+```
+
+```csharp
+Comment.People =
+[
+    new("maya", "Maya Putri", "Design"),
+    new("tom", "Tom Baker", "Engineering"),
+];
+
+Notify(Comment.Mentions); // the ids of the people in the text
+```

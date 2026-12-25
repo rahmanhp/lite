@@ -1,0 +1,63 @@
+<NativePreview of="ios/color-picker" label="A drawing of the color picker from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteColorPicker` | An area, a row for the hue and a field for the code |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | By eye, or by its code. |
+| With presets | A row of colors you offer. |
+| With opacity | One more slider for how much shines through. |
+
+## Usage
+
+- Put it in a panel, a sheet or a popover, opened from a button that shows the color.
+- Offer presets when the color has to fit a brand, in an order people can follow.
+- Check the contrast when the color goes under or over text.
+
+## Content
+
+<DoDont>
+  <Do caption="Give a color a name."><Sample kind="text">{"Ocean blue"}</Sample></Do>
+  <Dont caption="Use a color as the only sign."><Sample kind="text">{"Red means late"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The area and the hue can be changed without dragging.
+- The code can be typed or pasted, so nobody has to use the area.
+- The chosen preset has a check mark.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Border | `LiteTokens.Color.line` |
+| Code field | `LiteTokens.Color.bg` |
+| Ring of a chosen preset | `LiteTokens.Color.ring` |
+| Labels | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var color = Color(red: 0.1, green: 0.3, blue: 1)
+
+LiteColorPicker(
+  color: $color,
+  presets: [.red, .orange, .green, .blue]
+)
+```

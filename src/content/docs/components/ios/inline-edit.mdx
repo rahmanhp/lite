@@ -1,0 +1,62 @@
+<NativePreview of="ios/inline-edit" label="A drawing of the inline edit from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteInlineEdit` | A `Button` that turns into a `TextField` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Reading | The text, with a pencil (default). |
+| Editing | A field with a check to save and a cross to cancel. |
+| Saving | A spinner while the new text is on its way. |
+| Not saved | The field stays open with the new text and an error. |
+
+## Usage
+
+- Use it for one short text that people read more than they change, such as a title.
+- Give the empty state a hint, such as “Add a name”.
+- Return true when the text was saved, and false when it was not.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for one short text."><Sample kind="text">{"Trip to Kyoto ✎"}</Sample></Do>
+  <Dont caption="Use it for a whole form."><Sample kind="text">{"Name ✎  Street ✎  City ✎"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The text is a button named “Edit” with the name of the field.
+- The focus goes back to the text after saving.
+- An error is announced.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `LiteTokens.Color.fg` |
+| Pencil | `LiteTokens.Color.fgMuted` |
+| Field | `LiteTokens.Color.bg` |
+| Focus | `LiteTokens.Color.ring` |
+| Error | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteInlineEdit("Title", text: trip.title, isRequired: true) { title in
+  await store.rename(trip, to: title) // false keeps the field open
+}
+```

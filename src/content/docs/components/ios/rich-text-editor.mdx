@@ -1,0 +1,63 @@
+<NativePreview of="ios/rich-text-editor" label="A drawing of the rich text editor from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteRichTextEditor`, `LiteRichText` | A system text view with a toolbar |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Empty | A placeholder until people write something. |
+| Writing | A tool lights up when the text at the caret has that style. |
+| Link | A small field for the address. |
+
+## Usage
+
+- Offer it only where the style is kept and shown. For plain text, use a text field.
+- Save the HTML, and clean it on your server before others see it. The Web, iOS, Android and Windows editors read each other’s HTML.
+- “## ” at the start of a line makes a heading and “- ” a list.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for texts people read."><Sample kind="text">{"A post, a note, a description"}</Sample></Do>
+  <Dont caption="Use it for one line."><Sample kind="text">{"First name"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every tool has a name and says if it is on.
+- With a keyboard, the usual shortcuts work, such as B for bold.
+- VoiceOver reads the text with the label of the field.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text | `LiteTokens.Color.fg` |
+| Tool that is on | `LiteTokens.Color.primarySubtle` |
+| Link | `LiteTokens.Color.link` |
+| Quote | `LiteTokens.Color.fgMuted` |
+| Code | `LiteTokens.Color.muted` |
+| Border | `LiteTokens.Color.lineStrong` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var note = LiteRichText(html: saved)
+
+LiteRichTextEditor("Notes", text: $note, placeholder: "Write a note")
+  .onChange(of: note) { store.save($0.html) }
+```
