@@ -5,7 +5,9 @@ using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
 using LiteDS.Blocks;
+using LiteDS.Components;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -34,6 +36,18 @@ public sealed partial class MainWindow : Window
         ("upgrade", () => new LiteUpgradeBlock(), 480, 480),
         ("feedback", () => new LiteFeedbackBlock(), 480, 400),
         ("not-found", () => new LiteNotFoundBlock(), 480, 320),
+        ("single-sign-on", () => new LiteSingleSignOnBlock { Email = "ana@example.com", CompanyFor = _ => "Lite Design" }, 480, 440),
+        ("accept-invite", () => new LiteAcceptInviteBlock(), 480, 440),
+        ("verify-email", () => new LiteVerifyEmailBlock(), 480, 380),
+        ("account-switcher", () => new LiteAccountSwitcherBlock(), 340, 360),
+        ("access-denied", () => new LiteAccessDeniedBlock(), 480, 480),
+        ("access-denied-sent", () => new LiteAccessDeniedBlock { IsSent = true }, 480, 400),
+        ("update-required", () => new LiteUpdateRequiredBlock(), 480, 480),
+        ("permission-request", () => new LitePermissionRequestBlock { Allowed = ["notifications"] }, 480, 440),
+        ("chat-app", () => ChatApp(Chat), 800, 480),
+        ("chat-app-new", () => ChatApp([]), 800, 480),
+        ("share-conversation", () => new LiteShareConversationBlock(), 480, 620),
+        ("assistant-panel-narrow", () => Panel(), 480, 480),
     ];
 
     /// <summary>The blocks that are a page of an app, with the place they are in.</summary>
@@ -47,8 +61,59 @@ public sealed partial class MainWindow : Window
         ("empty-state", () => new LiteEmptyStateBlock(), "notes", []),
         ("help", () => new LiteHelpBlock(), "home", []),
         ("confirm-delete", () => new LiteConfirmDeleteBlock(), "home", []),
+        ("profile-settings", () => new LiteProfileSettingsBlock(), "home", ["Settings", "Account"]),
+        ("notification-settings", () => new LiteNotificationSettingsBlock { QuietHours = new() { IsOn = true } }, "home", ["Settings", "App"]),
+        ("security-settings", () => new LiteSecuritySettingsBlock(), "home", ["Settings", "Account"]),
+        ("appearance-settings", () => new LiteAppearanceSettingsBlock(), "home", ["Settings", "App"]),
+        ("workspace-settings", () => new LiteWorkspaceSettingsBlock(), "home", ["Settings", "Lite Design"]),
+        ("connected-apps", () => new LiteConnectedAppsBlock(), "home", ["Settings", "App"]),
+        ("privacy-data", () => new LitePrivacyDataBlock { ShowsTips = true }, "home", ["Settings", "Account"]),
+        ("no-results", () => new LiteNoResultsBlock
+        {
+            Query = "wbsite",
+            Filters = ["Active", "Due this week"],
+            Matches = ["Website redesign", "Website copy"],
+        }, "notes", []),
+        ("load-error", () => new LiteLoadErrorBlock { HasFailedAgain = true, ShowsDetails = true }, "notes", []),
+        ("load-error-retrying", () => new LiteLoadErrorBlock { IsRetrying = true }, "notes", []),
+        ("offline", () => new LiteOfflineBlock(), "notes", []),
+        ("offline-syncing", () => new LiteOfflineBlock { Connection = LiteConnection.Syncing }, "notes", []),
+        ("offline-online", () => new LiteOfflineBlock { Connection = LiteConnection.Online }, "notes", []),
+        ("loading-page", () => new LiteLoadingPageBlock(), "home", []),
+        ("assistant-home", () => new LiteAssistantHomeBlock { CanAdd = true }, "home", []),
+        ("answer-with-sources", () => new LiteAnswerWithSourcesBlock(), "home", []),
+        ("assistant-memory", () => new LiteAssistantMemoryBlock(), "home", ["Settings", "Assistant"]),
+        ("knowledge-sources", () => new LiteKnowledgeSourcesBlock(), "home", ["Settings", "Assistant"]),
         ("app-shell", () => new LiteFilteredListBlock(), "favorites", ["Favorites", "Customers"]),
     ];
+
+    private static LiteChatTurn[] Chat =>
+    [
+        new("Plan a launch week for the team plan.", isFromUser: true),
+        new("Start on Monday with one picture and one line. On Wednesday show how a team uses it, and on Friday answer questions."),
+        new("Make Monday shorter.", isFromUser: true),
+        new() { IsWriting = true },
+    ];
+
+    private static LiteChatAppBlock ChatApp(LiteChatTurn[] messages) => new()
+    {
+        Conversations =
+        [
+            new("launch", "Launch week plan", DateTimeOffset.Now),
+            new("names", "Names for the new plan", DateTimeOffset.Now.AddDays(-1)),
+            new("survey", "Survey questions", DateTimeOffset.Now.AddDays(-4)),
+        ],
+        SelectedId = messages.Length > 0 ? "launch" : null,
+        Messages = messages,
+        IsWriting = messages.Length > 0,
+    };
+
+    private static LiteAssistantPanelBlock Panel() => new()
+    {
+        Page = new LiteStatsOverviewBlock(),
+        IsOpen = true,
+        Messages = [new("What needs attention?", isFromUser: true), new("Active users went down this week. The other numbers went up.")],
+    };
 
     public MainWindow()
     {
@@ -84,6 +149,7 @@ public sealed partial class MainWindow : Window
                 await Save(await Show(shell, theme, 800, 480), $"windows-block-{name}-{suffix}");
                 if (block is LiteConfirmDeleteBlock delete) await SaveDialog(delete, suffix);
             }
+            await Save(await Show(Panel(), theme, 1000, 520), $"windows-block-assistant-panel-{suffix}");
             // Narrow, the pane of the app folds.
             var narrow = new LiteAppShellBlock { Page = new LiteStatsOverviewBlock() };
             await Save(await Show(narrow, theme, 480, 480), $"windows-block-app-shell-narrow-{suffix}");
@@ -187,7 +253,95 @@ public sealed partial class MainWindow : Window
         await Press(Button(Dialog(delete), "Delete"));
         await asked;
         Expect(deleted == "app", $"Delete sends {deleted}");
+
+        await CheckForms(Expect);
+        await CheckChats(Expect);
     }
+
+    private async Task CheckForms(Action<bool, string> expect)
+    {
+        var company = new LiteSingleSignOnBlock { CompanyFor = domain => domain == "example.com" ? "Contoso" : null };
+        string? email = null;
+        company.ContinueClick += (_, text) => email = text;
+        await Show(company, ElementTheme.Light, 480, 440);
+        company.Email = "ana@example";
+        await Task.Delay(100);
+        expect(!Button(company, "Continue").IsEnabled, "Single sign-on takes an email without a domain");
+        company.Email = " ana@example.com ";
+        await Task.Delay(100);
+        expect(Find<TextBlock>(company).Any(text => text.Text == "You will continue at Contoso."), "Single sign-on does not name the company");
+        await Press(Button(company, "Continue"));
+        expect(email == "ana@example.com", $"Single sign-on sends {email}");
+
+        var verify = new LiteVerifyEmailBlock { ResendAfter = 1 };
+        await Show(verify, ElementTheme.Light, 480, 380);
+        var resend = Button(verify, "Send it again");
+        await Press(resend);
+        expect(!resend.IsEnabled, "The link can be sent twice at once");
+        await Task.Delay(1500);
+        expect(resend.IsEnabled, "The link cannot be sent again after the wait");
+
+        var profile = new LiteProfileSettingsBlock();
+        await Show(profile, ElementTheme.Light, 600, 560);
+        expect(!IsShown(profile, "Save"), "The profile offers to save without a change");
+        Find<TextBox>(profile).First().Text = "Ana P.";
+        await Task.Delay(200);
+        expect(IsShown(profile, "Save"), "The profile does not offer to save a change");
+        await Press(Button(profile, "Save"));
+        expect(profile.Profile.Name == "Ana P.", $"The profile saves {profile.Profile.Name}");
+        expect(!IsShown(profile, "Save"), "The profile offers to save after it is saved");
+
+        var memory = new LiteAssistantMemoryBlock();
+        await Show(memory, ElementTheme.Light, 600, 560);
+        var first = memory.Memories[0];
+        await Press(Find<Button>(memory).First());
+        expect(memory.Memories.Count == 2, "A memory is not removed");
+        await Press(Button(memory, "Undo"));
+        expect(memory.Memories.Count == 3 && memory.Memories[0] == first, "Undo does not bring the memory back");
+
+        var search = new LiteNoResultsBlock { Query = "wbsite", Filters = ["Active", "Due this week"] };
+        await Show(search, ElementTheme.Light, 600, 480);
+        expect(Find<TextBlock>(search).Any(text => text.Text == "No results for “wbsite”"), "No results does not say what was searched");
+        await Press(Button(search, "Clear filters"));
+        expect(search.Filters.Count == 0, "The filters are not cleared");
+
+        var data = new LitePrivacyDataBlock();
+        bool closed = false;
+        data.Deleted += (_, _) => closed = true;
+        await Show(data, ElementTheme.Light, 600, 560);
+        var asked = data.AskAsync();
+        await Task.Delay(700);
+        expect(!closed, "The account closes before the answer");
+        await Press(Button(Dialog(data), "Delete"));
+        await asked;
+        expect(closed, "The account does not close after Delete");
+    }
+
+    private async Task CheckChats(Action<bool, string> expect)
+    {
+        var chat = ChatApp([]);
+        LiteChatSendEventArgs? sent = null;
+        chat.SendClick += (_, e) => sent = e;
+        await Show(chat, ElementTheme.Light, 800, 480);
+        await Press(Button(chat, "Plan a launch week"));
+        expect(sent is { Text: "Plan a launch week", ModelId: "fast" }, "A suggestion is not sent with the first model");
+        var reply = new LiteChatTurn { IsWriting = true };
+        chat.Messages = [new("Plan a launch week", isFromUser: true), reply];
+        await Task.Delay(300);
+        reply.Text = "Start on Monday.";
+        await Task.Delay(300);
+        expect(Find<LiteMessage>(chat).Any(message => message.Text == "Start on Monday." && message.Visibility == Visibility.Visible),
+            "A reply does not grow in the chat");
+
+        var panel = Panel();
+        await Show(panel, ElementTheme.Light, 1000, 480);
+        await Press(Find<Button>(panel).First(button => AutomationProperties.GetName(button) == "Close assistant"));
+        await Task.Delay(500);
+        expect(!panel.IsOpen, "The assistant does not close");
+    }
+
+    private static bool IsShown(DependencyObject parent, string name) =>
+        Find<Button>(parent).Any(button => button.Content as string == name && button.ActualWidth > 0);
 
     private static Button Button(DependencyObject parent, string name) =>
         Find<Button>(parent).First(button => button.Content as string == name);

@@ -1,0 +1,61 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteChatAppBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks"
+    xmlns:chat="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="IconButton" BasedOn="{StaticResource SubtleButtonStyle}" TargetType="Button">
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+  </UserControl.Resources>
+
+  <SplitView x:Name="Split" DisplayMode="Inline" IsPaneOpen="True" OpenPaneLength="240" PaneBackground="{ThemeResource LiteSurfaceBrush}" SizeChanged="OnSize">
+    <SplitView.Pane>
+      <chat:LiteConversationList x:Name="List" Margin="4,8" AutomationProperties.Name="{x:Bind Words.Conversations}" CanCreate="True" NewClick="OnNew" SelectionChanged="OnSelect" />
+    </SplitView.Pane>
+    <Grid Background="{ThemeResource LiteBgBrush}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <StackPanel Padding="12,8" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="MenuButton" AutomationProperties.Name="{x:Bind Words.Conversations}" Click="OnMenu" Style="{StaticResource IconButton}" ToolTipService.ToolTip="{x:Bind Words.Conversations}" Visibility="Collapsed">
+          <FontIcon FontSize="16" Glyph="&#xE700;" />
+        </Button>
+        <TextBlock x:Name="Title" Margin="4,0" VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level1" Style="{StaticResource BodyStrongTextBlockStyle}" />
+      </StackPanel>
+      <chat:LiteConversation x:Name="Chat" Grid.Row="1">
+        <chat:LiteConversation.ItemTemplate>
+          <DataTemplate x:DataType="lite:LiteChatTurn">
+            <Grid>
+              <chat:LiteMessage Sender="User" Text="{x:Bind Text, Mode=OneWay}" Visibility="{x:Bind IsFromUser}" />
+              <chat:LiteMessage Status="{x:Bind Status, Mode=OneWay}" Text="{x:Bind Text, Mode=OneWay}" Visibility="{x:Bind IsReply, Mode=OneWay}">
+                <chat:LiteMessage.Actions>
+                  <chat:LiteMessageActions Text="{x:Bind Text, Mode=OneWay}" />
+                </chat:LiteMessage.Actions>
+              </chat:LiteMessage>
+              <chat:LiteMessage Visibility="{x:Bind IsWaiting, Mode=OneWay}">
+                <chat:LiteTypingIndicator HorizontalAlignment="Left" />
+              </chat:LiteMessage>
+            </Grid>
+          </DataTemplate>
+        </chat:LiteConversation.ItemTemplate>
+        <chat:LiteConversation.EmptyContent>
+          <StackPanel MaxWidth="480" Spacing="16">
+            <TextBlock HorizontalAlignment="Center" HorizontalTextAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Welcome}" TextWrapping="Wrap" />
+            <chat:LiteSuggestions x:Name="Starters" SuggestionClick="OnSuggestion" />
+          </StackPanel>
+        </chat:LiteConversation.EmptyContent>
+      </chat:LiteConversation>
+      <chat:LitePromptInput x:Name="Prompt" Grid.Row="2" MaxWidth="720" Margin="16,8,16,16" SendClick="OnSend" StopClick="OnStop">
+        <chat:LitePromptInput.Tools>
+          <chat:LiteModelPicker x:Name="Picker" />
+        </chat:LitePromptInput.Tools>
+      </chat:LitePromptInput>
+    </Grid>
+  </SplitView>
+</UserControl>

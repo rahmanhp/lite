@@ -1,0 +1,31 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteVerifyEmailBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <Grid Padding="32,24" Background="{ThemeResource LiteBgBrush}" RowSpacing="{StaticResource LiteSpace6}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel VerticalAlignment="Center" Spacing="{StaticResource LiteSpace3}">
+      <Border Width="48" Height="48" HorizontalAlignment="Center" Background="{ThemeResource LitePrimarySubtleBrush}" CornerRadius="8">
+        <FontIcon FontSize="20" Foreground="{ThemeResource LiteLinkBrush}" Glyph="&#xE715;" />
+      </Border>
+      <TextBlock HorizontalAlignment="Center" AutomationProperties.HeadingLevel="Level1" HorizontalTextAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
+      <TextBlock HorizontalAlignment="Center" HorizontalTextAlignment="Center" Style="{StaticResource Muted}" Text="{x:Bind Words.Text}" />
+      <TextBlock x:Name="SentText" HorizontalAlignment="Center" AutomationProperties.LiveSetting="Polite" Foreground="{ThemeResource LiteSuccessBrush}" Visibility="Collapsed" />
+      <HyperlinkButton HorizontalAlignment="Center" Click="OnChange" Content="{x:Bind Words.Change}" />
+    </StackPanel>
+    <StackPanel Grid.Row="1" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="{StaticResource LiteSpace2}">
+      <Button Click="OnOpen" Content="{x:Bind Words.Open}" Style="{StaticResource AccentButtonStyle}" />
+      <Button x:Name="ResendButton" Click="OnResend" Content="{x:Bind Words.Resend}" />
+    </StackPanel>
+  </Grid>
+</UserControl>

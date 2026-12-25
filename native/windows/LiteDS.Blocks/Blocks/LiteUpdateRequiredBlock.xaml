@@ -1,0 +1,69 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteUpdateRequiredBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <Style x:Key="Card" TargetType="Grid">
+      <Setter Property="Padding" Value="16,12" />
+      <Setter Property="ColumnSpacing" Value="16" />
+      <Setter Property="Background" Value="{ThemeResource LiteSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{ThemeResource LiteLineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <Grid Padding="32,24" Background="{ThemeResource LiteBgBrush}" RowSpacing="{StaticResource LiteSpace6}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel VerticalAlignment="Center" Spacing="{StaticResource LiteSpace3}">
+      <Border Width="48" Height="48" HorizontalAlignment="Center" Background="{ThemeResource LitePrimarySubtleBrush}" CornerRadius="8">
+        <FontIcon FontSize="20" Foreground="{ThemeResource LiteLinkBrush}" Glyph="&#xE896;" />
+      </Border>
+      <TextBlock HorizontalAlignment="Center" AutomationProperties.HeadingLevel="Level1" HorizontalTextAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
+      <TextBlock HorizontalAlignment="Center" HorizontalTextAlignment="Center" Style="{StaticResource Muted}" Text="{x:Bind Words.Text}" />
+      <Grid Margin="0,8,0,0" Style="{StaticResource Card}">
+        <StackPanel Spacing="{StaticResource LiteSpace2}">
+          <Grid>
+            <TextBlock AutomationProperties.HeadingLevel="Level2" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Words.News}" />
+            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource Details}" Text="{x:Bind Words.Versions}" />
+          </Grid>
+          <ItemsControl IsTabStop="False" ItemsSource="{x:Bind Words.Changes}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <Grid Padding="0,2" ColumnSpacing="8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <FontIcon FontSize="12" Foreground="{ThemeResource LiteSuccessBrush}" Glyph="&#xE73E;" />
+                  <TextBlock Grid.Column="1" Text="{x:Bind}" TextWrapping="Wrap" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+    <Grid Grid.Row="1" ColumnSpacing="8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock VerticalAlignment="Center" Style="{StaticResource Details}" Text="{x:Bind Words.Size}" />
+      <Button Grid.Column="1" Click="OnUpdate" Content="{x:Bind Words.Update}" Style="{StaticResource AccentButtonStyle}" />
+      <Button Grid.Column="2" Click="OnHelp" Content="{x:Bind Words.Help}" />
+    </Grid>
+  </Grid>
+</UserControl>

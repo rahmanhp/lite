@@ -1,6 +1,6 @@
 # LiteDS.Blocks
 
-Lite Design System blocks for WinUI 3 (Windows App SDK 1.8): 21 ready screens and dialogs, built from the system
+Lite Design System blocks for WinUI 3 (Windows App SDK 1.8): 46 ready screens and dialogs, built from the system
 controls in Lite colors, in Light and Dark.
 
 ```bash
@@ -42,10 +42,16 @@ signIn.SignInClick += (_, account) => SignIn(account.Email, account.Password);
 
 | Group | Blocks |
 | --- | --- |
-| Authentication | LiteSignInBlock, LiteSignUpBlock, LiteResetPasswordBlock, LiteTwoStepBlock |
+| Authentication | LiteSignInBlock, LiteSignUpBlock, LiteResetPasswordBlock, LiteTwoStepBlock, LiteSingleSignOnBlock, LiteAcceptInviteBlock, LiteVerifyEmailBlock, LiteAccountSwitcherBlock |
 | Onboarding | LiteWelcomeStepsBlock, LiteChoosePlanBlock, LiteInviteTeamBlock, LiteChecklistBlock |
 | App | LiteAppShellBlock, LiteStatsOverviewBlock, LiteRecentActivityBlock, LiteAccountSettingsBlock, LiteFilteredListBlock, LiteTeamMembersBlock |
 | Messages and states | LiteEmptyStateBlock, LiteNotFoundBlock, LiteConfirmDeleteBlock, LiteFeedbackBlock, LiteWhatsNewBlock, LiteUpgradeBlock, LiteHelpBlock |
+| Settings | LiteProfileSettingsBlock, LiteNotificationSettingsBlock, LiteSecuritySettingsBlock, LiteAppearanceSettingsBlock, LiteWorkspaceSettingsBlock, LiteConnectedAppsBlock, LitePrivacyDataBlock |
+| Screen states | LiteNoResultsBlock, LiteLoadErrorBlock, LiteAccessDeniedBlock, LiteOfflineBlock, LiteUpdateRequiredBlock, LiteLoadingPageBlock, LitePermissionRequestBlock |
+| AI chat | LiteChatAppBlock, LiteAssistantHomeBlock, LiteAnswerWithSourcesBlock, LiteAssistantPanelBlock, LiteShareConversationBlock, LiteAssistantMemoryBlock, LiteKnowledgeSourcesBlock |
+
+The AI chat blocks use `LiteChatTurn`: put the turns in an `ObservableCollection`, add the reply at once with `IsWriting`,
+and let its `Text` grow.
 
 Need another layout? Each block is one XAML file with its code: copy it into your app and change it.
 

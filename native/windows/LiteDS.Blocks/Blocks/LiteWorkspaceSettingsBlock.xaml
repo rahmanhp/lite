@@ -1,0 +1,75 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteWorkspaceSettingsBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <Style x:Key="Card" TargetType="Grid">
+      <Setter Property="Padding" Value="16,12" />
+      <Setter Property="ColumnSpacing" Value="16" />
+      <Setter Property="Background" Value="{ThemeResource LiteSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{ThemeResource LiteLineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Padding="24" Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="1000" Spacing="{StaticResource LiteSpace6}">
+      <StackPanel MaxWidth="480" HorizontalAlignment="Left" Spacing="{StaticResource LiteSpace4}">
+        <StackPanel Spacing="{StaticResource LiteSpace1}">
+          <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
+          <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.Text}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <Border Width="64" Height="64" AutomationProperties.AccessibilityView="Raw" Background="{ThemeResource LiteInverseBrush}" CornerRadius="8">
+            <TextBlock x:Name="Letter" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" Foreground="{ThemeResource LiteBgBrush}" Style="{StaticResource SubtitleTextBlockStyle}" />
+          </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="4">
+            <Button Click="OnLogo" Content="{x:Bind Words.Logo}" />
+            <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.LogoHint}" />
+          </StackPanel>
+        </StackPanel>
+        <TextBox x:Name="NameBox" Header="{x:Bind Words.Name}" TextChanged="OnChange" />
+        <StackPanel Spacing="{StaticResource LiteSpace1}">
+          <TextBlock x:Name="AddressLabel" Margin="0,0,0,4" Text="{x:Bind Words.Address}" />
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Padding="12,0" Background="{ThemeResource LiteMutedBrush}" BorderBrush="{ThemeResource LiteLineStrongBrush}" BorderThickness="1,1,0,1" CornerRadius="4,0,0,4">
+              <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource LiteFgMutedBrush}" Text="{x:Bind Words.AddressPrefix}" />
+            </Border>
+            <TextBox x:Name="AddressBox" Grid.Column="1" AutomationProperties.LabeledBy="{x:Bind AddressLabel}" CornerRadius="0,4,4,0" IsSpellCheckEnabled="False" TextChanged="OnChange" />
+          </Grid>
+          <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.AddressHint}" />
+        </StackPanel>
+        <ComboBox x:Name="LanguageBox" MinWidth="240" Header="{x:Bind Words.Language}" ItemsSource="{x:Bind Words.Languages}" SelectionChanged="OnChange" />
+        <Button x:Name="SaveButton" Click="OnSave" Content="{x:Bind Words.Save}" IsEnabled="False" Style="{StaticResource AccentButtonStyle}">
+          <Button.KeyboardAccelerators>
+            <KeyboardAccelerator Key="S" Modifiers="Control" />
+          </Button.KeyboardAccelerators>
+        </Button>
+      </StackPanel>
+      <Grid Style="{StaticResource Card}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="{x:Bind Words.Delete}" TextWrapping="Wrap" />
+          <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.DeleteDetails}" />
+        </StackPanel>
+        <Button Grid.Column="1" Click="OnDelete" Content="{x:Bind Words.DeleteAction}" Foreground="{ThemeResource LiteDangerBrush}" />
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
