@@ -30,6 +30,7 @@ import liteds.components.LiteModalBottomSheet
 import liteds.components.LitePerson
 import liteds.components.LiteReaction
 import liteds.components.LiteRichText
+import liteds.components.LiteThemeChoice
 import liteds.components.rememberLiteMediaState
 import liteds.tokens.LiteSpace
 import liteds.tokens.LiteTheme

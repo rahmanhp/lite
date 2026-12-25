@@ -148,6 +148,24 @@ final class LiteBlocksTests: XCTestCase {
     XCTAssertEqual(files.map(\.id), ["contracts", "plan", "budget", "film", "old", "harbor"])
   }
 
+  func testAGoalIsMeasuredAgainstTheTime() {
+    XCTAssertEqual(LiteGoal.examples.map { $0.state(elapsed: 9 / 13) }, [.onTrack, .behind, .atRisk, .onTrack])
+  }
+
+  func testComparedNumbersAreSumsOrAverages() {
+    let numbers = LiteComparedNumber.examples
+    XCTAssertEqual(numbers[0].total(numbers[0].now), 48_200)
+    XCTAssertEqual(numbers[2].total(numbers[2].now), 36.13, accuracy: 0.01)
+    XCTAssertEqual(numbers[3].change(since: 0), 0.17, accuracy: 0.01)
+  }
+
+  func testTheFunnelFindsItsBiggestLoss() {
+    let groups = LiteFunnelGroup.examples
+    XCTAssertEqual(LiteConversionFunnelBlock.counts(groups, chosen: nil), [4540, 3630, 3200, 2650, 1990])
+    XCTAssertEqual(LiteConversionFunnelBlock.biggestLoss(LiteConversionFunnelBlock.counts(groups, chosen: nil))?.step, 3)
+    XCTAssertEqual(LiteConversionFunnelBlock.biggestLoss(LiteConversionFunnelBlock.counts(groups, chosen: "Computer"))?.step, 0)
+  }
+
   #if os(macOS)
   func testABudgetRowSurvivesTheGrid() {
     let rows = LiteBudgetRow.examples
@@ -155,6 +173,13 @@ final class LiteBlocksTests: XCTestCase {
     var cells = LiteEditableSheetBlock.cells(rows[0])
     cells.cells["first"] = "1,250"
     XCTAssertEqual(LiteEditableSheetBlock.row(cells).first, 1250)
+  }
+
+  func testCohortsCountByTheirPeople() {
+    let average = LiteCohortRetentionBlock.average(LiteCohort.examples)
+    XCTAssertEqual(average.count, 5)
+    XCTAssertEqual(average[0], 1630 / 2435, accuracy: 0.0001)
+    XCTAssertEqual(average[4], 144 / 412, accuracy: 0.0001)
   }
 
   func testTheLogIsSearchedAndFiltered() {

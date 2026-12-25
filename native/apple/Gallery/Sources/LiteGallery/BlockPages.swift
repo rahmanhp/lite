@@ -103,6 +103,13 @@ struct BlockPage: View {
     "block-audit-log",
     "block-project-timeline",
     "block-document-review",
+    "block-analytics-dashboard",
+    "block-metric-detail",
+    "block-goals-progress",
+    "block-period-comparison",
+    "block-conversion-funnel",
+    "block-ai-usage",
+    "block-cohort-retention",
     "block-whats-new",
   ].filter { isOnThisSystem($0) }
   let name: String
@@ -114,6 +121,7 @@ struct BlockPage: View {
     ![
       "block-csv-import", "block-expandable-table", "block-roles-permissions", "block-workflow-builder", "block-api-keys",
       "block-column-chooser", "block-editable-sheet", "block-audit-log", "block-project-timeline", "block-document-review",
+      "block-cohort-retention",
     ].contains(name)
     #else
     name != "block-list-detail"

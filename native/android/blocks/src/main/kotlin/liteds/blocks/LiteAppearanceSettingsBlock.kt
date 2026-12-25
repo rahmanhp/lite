@@ -40,6 +40,7 @@ import liteds.components.LiteCardVariant
 import liteds.components.LiteIconButton
 import liteds.components.LiteListItem
 import liteds.components.LiteSwitch
+import liteds.components.LiteThemeChoice
 import liteds.components.LiteTopAppBar
 import liteds.tokens.LiteBorder
 import liteds.tokens.LiteColors
@@ -49,9 +50,6 @@ import liteds.tokens.LitePlatform
 import liteds.tokens.LiteRadius
 import liteds.tokens.LiteSpace
 import liteds.tokens.LiteTheme
-
-/** The themes people can choose in [LiteAppearanceSettingsBlock]. */
-public enum class LiteThemeChoice { System, Light, Dark }
 
 /** The words of [LiteAppearanceSettingsBlock]. The defaults are an example: replace them with your own. */
 public data class LiteAppearanceSettingsContent(

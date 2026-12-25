@@ -233,7 +233,7 @@ used as a library: someone who duplicates a kit that points to another file's li
 - Kits are design files: no npm package of their own. Web developers use `@liteds/react`; native apps use
   `LiteDSComponents` (SwiftUI for iOS and macOS), `io.github.rahmanhp:liteds-components` (Compose) and
   `LiteDS.Components` (WinUI 3), first out in 0.0.3: the system controls styled with Lite tokens. Whole screens are in
-  `LiteDSBlocks`, `liteds-blocks` and `LiteDS.Blocks` (83 iOS, 92 macOS, 90 Android, 92 Windows), also first out in 0.0.3.
+  `LiteDSBlocks`, `liteds-blocks` and `LiteDS.Blocks` (89 iOS, 99 macOS, 90 Android, 92 Windows), also first out in 0.0.3.
 - Packages: everything under the `@liteds` npm org (owned by Rahman's account). `@lite` was considered (8 Dec 2026) but that npm scope already belongs to another account. Every package shows "Coming soon" in Figma until it is published. `lite-icons` / `lite-icons-react`
   (0.0.0) move to `@liteds/icons` / `@liteds/icons-react` and the old names are deprecated; Lite Logos starts as
   `@liteds/logos` / `@liteds/logos-react`. `@liteds/react` depends on `@liteds/tokens`, `@liteds/css` and

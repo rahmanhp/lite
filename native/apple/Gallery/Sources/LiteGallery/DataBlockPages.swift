@@ -3,12 +3,14 @@ import LiteDSBlocks
 import LiteDSComponents
 import SwiftUI
 
-/// The blocks that use the data and collaboration components.
+/// The blocks that use the data, collaboration and chart components.
 struct DataBlock: View {
   static let names: Set<String> = [
     "block-kanban-board", "block-project-home", "block-team-calendar", "block-file-browser", "block-task-detail",
     "block-product-detail", "block-orders", "block-order-tracking", "block-social-feed", "block-audio-page", "block-video-page",
     "block-column-chooser", "block-editable-sheet", "block-audit-log", "block-project-timeline", "block-document-review",
+    "block-analytics-dashboard", "block-metric-detail", "block-goals-progress", "block-period-comparison",
+    "block-conversion-funnel", "block-ai-usage", "block-cohort-retention",
   ]
   let name: String
   @State private var isOn = true
@@ -71,6 +73,12 @@ struct DataBlock: View {
         commentActions: LiteCommentActions(onReply: { _ in }),
         onOpenVideo: { _ in }
       )
+    case "block-analytics-dashboard": LiteAnalyticsDashboardBlock(periods: LiteAnalyticsPeriod.examples, chosen: 1)
+    case "block-metric-detail": LiteMetricDetailBlock()
+    case "block-goals-progress": LiteGoalsProgressBlock(goals: LiteGoal.examples, elapsed: 9 / 13)
+    case "block-period-comparison": LitePeriodComparisonBlock(numbers: LiteComparedNumber.examples)
+    case "block-conversion-funnel": LiteConversionFunnelBlock(groups: LiteFunnelGroup.examples)
+    case "block-ai-usage": LiteAiUsageBlock(groups: LiteAiUsageGroup.examples, stopsAtBudget: $isOn, onChangeBudget: {})
     default: wide
     }
   }
@@ -84,6 +92,7 @@ struct DataBlock: View {
     switch name {
     case "block-column-chooser": LiteColumnChooserBlock()
     case "block-editable-sheet": LiteEditableSheetBlock(rows: LiteBudgetRow.examples, onSave: { _ in })
+    case "block-cohort-retention": LiteCohortRetentionBlock(cohorts: LiteCohort.examples)
     case "block-audit-log": LiteAuditLogBlock(entries: LiteAuditEntry.examples, onDownload: {})
     case "block-project-timeline":
       LiteProjectTimelineBlock(tasks: $plan, goal: Self.day(2027, 2, 26), today: Self.day(2027, 1, 13))
