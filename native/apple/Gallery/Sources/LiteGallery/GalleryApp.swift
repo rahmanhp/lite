@@ -32,7 +32,7 @@ struct GalleryPage: View {
   static let names = [
     "controls", "input", "list", "chat-messages", "chat-work", "chat-questions", "chat-input", "chat-conversation", "chat-list",
     "navigation",
-  ] + AgentPage.names + BlockPage.names
+  ] + AgentPage.names + DataPage.names + BlockPage.names
   let name: String
 
   var body: some View {
@@ -40,6 +40,8 @@ struct GalleryPage: View {
       BlockPage(name: name)
     } else if name.hasPrefix("agent-") {
       AgentPage(name: name)
+    } else if DataPage.names.contains(name) {
+      DataPage(name: name)
     } else {
       component
     }
