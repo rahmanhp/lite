@@ -102,11 +102,11 @@ public fun LiteTextField(
 }
 
 @Composable
-private fun selectionColors(): TextSelectionColors =
+internal fun selectionColors(): TextSelectionColors =
     TextSelectionColors(handleColor = LiteTheme.colors.link, backgroundColor = LiteTheme.colors.link.copy(alpha = 0.3f))
 
 @Composable
-private fun outlinedColors(): TextFieldColors {
+internal fun outlinedColors(): TextFieldColors {
     val colors = LiteTheme.colors
     return OutlinedTextFieldDefaults.colors(
         focusedTextColor = colors.fg,

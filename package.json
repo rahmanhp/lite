@@ -17,7 +17,7 @@
     "checkpoint": "git push origin dev && git checkout staging && git pull origin staging && git merge dev --no-edit && git push origin staging && git checkout dev",
     "deploy": "git fetch origin && git checkout main && git pull origin main && git merge origin/staging --no-edit && git push origin main && git checkout dev",
     "release": "commit-and-tag-version && git push --follow-tags origin dev",
-    "tokens": "node scripts/build-tokens.js && node scripts/build-windows-components.js",
+    "tokens": "node scripts/build-tokens.js && node scripts/build-windows-components.js && node scripts/build-input-data.js",
     "packages": "node scripts/build-packages.js",
     "plugins:build": "tsx scripts/build-figma-plugins.ts"
   },
