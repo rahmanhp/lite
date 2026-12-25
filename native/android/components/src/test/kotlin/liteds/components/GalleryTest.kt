@@ -400,7 +400,11 @@ class GalleryTest(private val dark: Boolean) {
 }
 
 /** Draws [content] to build/gallery. With [tap], after a click on the element with that name. */
-internal fun ComposeContentTestRule.drawToGallery(name: String, dark: Boolean, tap: String? = null, content: @Composable ColumnScope.() -> Unit) {
+internal fun ComposeContentTestRule.drawToGallery(name: String, dark: Boolean, tap: String? = null, content: @Composable ColumnScope.() -> Unit) =
+    drawToGallery(name, dark, tap, content) {}
+
+/** The same, after [before]. */
+internal fun ComposeContentTestRule.drawToGallery(name: String, dark: Boolean, tap: String? = null, content: @Composable ColumnScope.() -> Unit, before: () -> Unit) {
     setContent {
         LiteMaterialTheme(dark) {
             Column(
@@ -411,6 +415,7 @@ internal fun ComposeContentTestRule.drawToGallery(name: String, dark: Boolean, t
         }
     }
     if (tap != null) onNodeWithContentDescription(tap).performClick()
+    before()
     waitForIdle()
     // The last root is the open menu, dialog or sheet when there is one.
     val view = (onAllNodes(isRoot()).onLast().fetchSemanticsNode().root as ViewRootForTest).view.rootView
