@@ -1,0 +1,65 @@
+<NativePreview of="windows/web-preview" label="A drawing of the web preview from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteWebPreview` | `WebView2` in private mode |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | The page, with Back, Forward and Reload (default). |
+| Loading | A line moves under the header. |
+| Error | What happened and what to do next. |
+| Desktop, Tablet, Phone | The page at that width, scaled down when it does not fit. |
+
+## Usage
+
+- It fills the height you give it. Give it at least 360 points.
+- Inside an artifact panel, use it as the preview of a web page.
+- It needs the WebView2 Runtime, which is part of Windows 11.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the page is."><Sample kind="title">{"Shop"}</Sample></Do>
+  <Dont caption="Use the address as the title."><Sample kind="title">{"localhost:3000"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the title before the page.
+- The sizes say which one is on, and the start of loading is announced.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Behind the page | `{ThemeResource LiteSurfaceBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Address | `{ThemeResource LiteMutedBrush}` |
+| Loading line | `{ThemeResource LitePrimaryBrush}` |
+| Size that is on | `{ThemeResource LitePrimarySubtleBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteWebPreview Title="Shop"
+                     Height="480"
+                     Source="http://localhost:3000"
+                     Address="localhost:3000"
+                     CanSwitchDevice="True"
+                     CanOpen="True"
+                     OpenClick="OnOpen" />
+```

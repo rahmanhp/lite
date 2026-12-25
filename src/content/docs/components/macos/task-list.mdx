@@ -1,0 +1,67 @@
+<NativePreview of="macos/task-list" label="A drawing of the task list from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTaskList`, `LiteTask` | A `Button` that opens and closes, with a row per task |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Not started | A dashed ring. |
+| Working | A turning arc, and what happens now. |
+| Needs you | A hand. Say what you need in the details. |
+| Done | A check, and a line through the title. |
+| Failed, Skipped | A cross with the reason, or a dash. |
+| Closed | One line with the count and the task that runs now. |
+
+## Usage
+
+- Keep it above the prompt input or at the top of the reply, so it stays in view.
+- Do not change the order while it runs. Add new tasks at the end.
+- For what will happen before a yes, use a plan.
+
+## Content
+
+<DoDont>
+  <Do caption="Start with a verb."><Sample kind="text">{"Run the tests"}</Sample></Do>
+  <Dont caption="Use names only the code knows."><Sample kind="text">{"exec_unit_tests"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every mark has its state in words: “Done”, “Working”, “Failed”.
+- A change is announced as a count: “2 of 4 tasks done”.
+- VoiceOver says if the list is open or closed.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Task that runs | `LiteTokens.Color.surface` |
+| Working | `LiteTokens.Color.link` |
+| Done | `LiteTokens.Color.success` |
+| Needs you | `LiteTokens.Color.warning` |
+| Failed | `LiteTokens.Color.danger` |
+| Bar | `LiteTokens.Color.primary` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteTaskList([
+  LiteTask(id: "read", title: "Read the brief", status: .done),
+  LiteTask(id: "compare", title: "Compare the prices", status: .running, details: "Page 3 of 8"),
+  LiteTask(id: "summary", title: "Write the summary"),
+])
+```

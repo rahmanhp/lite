@@ -1,0 +1,68 @@
+<NativePreview of="macos/test-results" label="A drawing of the test results from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTestResults`, `LiteTestSuite`, `LiteTestCase` | A bar, filter `Button`s and a row per test |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Running | How many are done, and an arc on the tests that run. |
+| Failed | How many, and the first error open. |
+| Passed | One line that says so. |
+| Skipped | A dash. It counts, but it is not a problem. |
+
+## Usage
+
+- Group tests by file, in the order they ran.
+- The filters only show results that exist.
+- Keep the error short: what was expected and what came out.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the test checks."><Sample kind="text">{"Removes an item"}</Sample></Do>
+  <Dont caption="Show the name in the code."><Sample kind="text">{"testCart_02_rm"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The headline is announced when a run starts and ends: “1 of 4 tests failed”.
+- Every mark has its result in words.
+- VoiceOver skips the bar, because the headline has the numbers.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Passed | `LiteTokens.Color.success` |
+| Failed | `LiteTokens.Color.danger` |
+| Error | `LiteTokens.Color.dangerSubtle` |
+| Skipped | `LiteTokens.Color.fgSubtle` |
+| Filter that is on | `LiteTokens.Color.primarySubtle` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteTestResults(
+  [
+    LiteTestSuite("CartTests", tests: [
+      LiteTestCase(id: "add", name: "Adds an item", status: .passed, seconds: 0.012),
+      LiteTestCase(id: "remove", name: "Removes an item", status: .failed, error: "Expected 1 item, got 2"),
+    ])
+  ],
+  onRerun: runner.runFailed
+)
+```

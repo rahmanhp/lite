@@ -1,0 +1,66 @@
+<NativePreview of="ios/voice-input" label="A drawing of the voice input from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteVoiceInput` | `Button`s and bars drawn in a `Canvas` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | One round button (default). |
+| Listening | Bars that follow the voice, the time, Cancel and Finish. |
+| Processing | A spinner while the words are written down. |
+| Error | What is wrong and how to fix it. The button tries again. |
+
+## Usage
+
+- The component draws the voice. Your app records it and passes the level, from 0 to 1.
+- Put the words in the prompt input, so people can change them before they send.
+- Ask for the microphone on the first tap, with `NSMicrophoneUsageDescription` in the Info.plist.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how to fix it."><Sample kind="text">{"The microphone is off. Allow it in Settings."}</Sample></Do>
+  <Dont caption="Only say that it failed."><Sample kind="text">{"Microphone error"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The states are announced: “Listening”, then “Writing down what you said”.
+- The bars are decoration, so VoiceOver skips them.
+- Always keep a way to type.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `LiteTokens.Color.primary` |
+| Listening | `LiteTokens.Color.muted` |
+| Bars | `LiteTokens.Color.link` |
+| Time | `LiteTokens.Color.fgMuted` |
+| Error | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteVoiceInput(
+  recorder.status,
+  level: recorder.level,
+  onStart: recorder.start,
+  onCancel: recorder.cancel,
+  onFinish: { Task { draft = await recorder.finish() } }
+)
+```

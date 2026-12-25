@@ -1,0 +1,72 @@
+<NativePreview of="windows/voice-input" label="A drawing of the voice input from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteVoiceInput` | Buttons and bars that follow the level |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | One round button (default). |
+| Listening | Bars that follow the voice, the time, Cancel and Finish. |
+| Processing | A spinner while the words are written down. |
+| Error | What is wrong and how to fix it. The button tries again. |
+
+## Usage
+
+- The component draws the voice. Your app records it and passes the level, from 0 to 1.
+- Put the words in the prompt input, so people can change them before they send.
+- Ask for the microphone on the first click, with the `microphone` capability in a packaged app.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how to fix it."><Sample kind="text">{"The microphone is off. Allow it in Settings."}</Sample></Do>
+  <Dont caption="Only say that it failed."><Sample kind="text">{"Microphone error"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The states are announced: “Listening”, then “Writing down what you said”.
+- The bars are decoration, so Narrator skips them.
+- Always keep a way to type.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `{ThemeResource LitePrimaryBrush}` |
+| Listening | `{ThemeResource LiteMutedBrush}` |
+| Bars | `{ThemeResource LiteLinkBrush}` |
+| Time | `{ThemeResource LiteFgMutedBrush}` |
+| Error | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteVoiceInput x:Name="Voice"
+                     Level="{x:Bind Recorder.Level, Mode=OneWay}"
+                     StartClick="OnStart"
+                     CancelClick="OnCancel"
+                     FinishClick="OnFinish" />
+```
+
+```csharp
+private async void OnStart(object? sender, EventArgs e)
+{
+    var allowed = await recorder.StartAsync();
+    Voice.Status = allowed ? LiteVoiceInputStatus.Listening : LiteVoiceInputStatus.Error;
+}
+```

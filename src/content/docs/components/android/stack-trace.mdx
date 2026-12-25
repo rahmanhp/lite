@@ -1,0 +1,63 @@
+<NativePreview of="android/stack-trace" label="A drawing of the stack trace from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteStackTrace`, `LiteStackExcerpt` | `Text` in Lite Mono and a row per call |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Your own files | The name and the place in full color, as a button when people can open it. |
+| Library calls | Folded into one row that opens. |
+| With an excerpt | The code around the failed line. |
+
+## Usage
+
+- Use it where people fix code. Everyone else needs a short message with what to do next.
+- Pass `stackTraceToString()` as it is. Traces of Kotlin, Java and JavaScript are understood.
+- Put a button such as Fix it below, not inside.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the message of the error."><Sample kind="text">{"The cart is empty"}</Sample></Do>
+  <Dont caption="Add drama."><Sample kind="text">{"Oops! Something exploded"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The row with library calls says if it is open.
+- The failed line has a bar at the side and a tint, so it does not depend on one color.
+- Copy takes the whole text, also the folded calls.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Icon | `colors.dangerSubtle` |
+| Failed line | `colors.dangerSubtle` |
+| Code | `colors.surface` |
+| Your files | `colors.link` |
+| Library calls | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteStackTrace(
+  stack = error.stackTraceToString(),
+  excerpt = LiteStackExcerpt(source, start = 11, line = 12),
+  onOpen = { frame -> editor.open(frame.file, frame.line) },
+)
+```

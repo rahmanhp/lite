@@ -1,0 +1,69 @@
+<NativePreview of="android/diff-viewer" label="A drawing of the diff viewer from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteDiffViewer` | A row of `Text` per line, with an `AnnotatedString` for the changed words |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One column | Removed lines above the added ones (default). The best choice on a narrow screen. |
+| Side by side | The old file on the left and the new one on the right. |
+| Folded | Long parts without changes hide behind a button. |
+| Waiting, Accepted, Rejected | The answer to a change. Waiting shows Accept and Reject. |
+
+## Usage
+
+- Give it two texts and it finds the changes itself. No patch format is needed.
+- Show one viewer per file, with the whole path as the name.
+- Give the side by side view at least 640 points of width.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the whole path."><Sample kind="text">{"src/shop/cart.ts"}</Sample></Do>
+  <Dont caption="Show only a number."><Sample kind="text">{"File 3 of 8"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Added and removed lines have a sign and a word, not only a color.
+- The header says how much changed: “1 line added, 2 lines removed”.
+- Long lines wrap instead of scrolling sideways.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Header and line numbers | `colors.surface` |
+| Added | `colors.successSubtle` |
+| Removed | `colors.dangerSubtle` |
+| Line | `colors.fg` |
+| Border | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteDiffViewer(
+  name = "src/shop/Cart.kt",
+  before = file.before,
+  after = file.after,
+  view = view,
+  onViewChange = { view = it },
+  status = change.status,
+  onAccept = change::accept,
+  onReject = change::reject,
+)
+```

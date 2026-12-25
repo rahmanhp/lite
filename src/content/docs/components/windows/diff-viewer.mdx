@@ -1,0 +1,66 @@
+<NativePreview of="windows/diff-viewer" label="A drawing of the diff viewer from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteDiffViewer` | A row of `TextBlock`s per line, with highlights for the changed words |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One column | Removed lines above the added ones (default). The best choice on a narrow screen. |
+| Side by side | The old file on the left and the new one on the right. |
+| Folded | Long parts without changes hide behind a button. |
+| Waiting, Accepted, Rejected | The answer to a change. Waiting shows Accept and Reject. |
+
+## Usage
+
+- Give it two texts and it finds the changes itself. No patch format is needed.
+- Show one viewer per file, with the whole path as the name.
+- Give the side by side view at least 640 points of width.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the whole path."><Sample kind="text">{"src/shop/cart.ts"}</Sample></Do>
+  <Dont caption="Show only a number."><Sample kind="text">{"File 3 of 8"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Added and removed lines have a sign and a word, not only a color.
+- The header says how much changed: “1 line added, 2 lines removed”.
+- Long lines wrap instead of scrolling sideways.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Header and line numbers | `{ThemeResource LiteSurfaceBrush}` |
+| Added | `{ThemeResource LiteSuccessSubtleBrush}` |
+| Removed | `{ThemeResource LiteDangerSubtleBrush}` |
+| Line | `{ThemeResource LiteFgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteDiffViewer FileName="Shop/Cart.cs"
+                     Before="{x:Bind File.Before}"
+                     After="{x:Bind File.After, Mode=OneWay}"
+                     CanSwitchView="True"
+                     Status="Waiting"
+                     AcceptClick="OnAccept"
+                     RejectClick="OnReject" />
+```

@@ -1,0 +1,69 @@
+<NativePreview of="android/task-list" label="A drawing of the task list from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTaskList`, `LiteTask` | A row that opens and closes, with a row per task |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Not started | A dashed ring. |
+| Working | A turning arc, and what happens now. |
+| Needs you | A hand. Say what you need in the details. |
+| Done | A check, and a line through the title. |
+| Failed, Skipped | A cross with the reason, or a dash. |
+| Closed | One line with the count and the task that runs now. |
+
+## Usage
+
+- Keep it above the prompt input or at the top of the reply, so it stays in view.
+- Do not change the order while it runs. Add new tasks at the end.
+- For what will happen before a yes, use a plan.
+
+## Content
+
+<DoDont>
+  <Do caption="Start with a verb."><Sample kind="text">{"Run the tests"}</Sample></Do>
+  <Dont caption="Use names only the code knows."><Sample kind="text">{"exec_unit_tests"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every mark has its state in words: “Done”, “Working”, “Failed”.
+- A change is announced as a count: “2 of 4 tasks done”.
+- TalkBack says if the list is open or closed.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Task that runs | `colors.surface` |
+| Working | `colors.link` |
+| Done | `colors.success` |
+| Needs you | `colors.warning` |
+| Failed | `colors.danger` |
+| Bar | `colors.primary` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteTaskList(
+  tasks = listOf(
+    LiteTask("read", "Read the brief", LiteWorkStatus.Done),
+    LiteTask("compare", "Compare the prices", LiteWorkStatus.Running, "Page 3 of 8"),
+    LiteTask("summary", "Write the summary"),
+  ),
+)
+```

@@ -64,6 +64,29 @@
   <ComponentTile name="Context meter" preview="android/context-meter" to="components/android/context-meter" />
 </ComponentGrid>
 
+## AI agents and media
+
+<ComponentGrid>
+  <ComponentTile name="Plan" preview="android/plan" to="components/android/plan" />
+  <ComponentTile name="Task list" preview="android/task-list" to="components/android/task-list" />
+  <ComponentTile name="Checkpoint" preview="android/checkpoint" to="components/android/checkpoint" />
+  <ComponentTile name="Queue" preview="android/queue" to="components/android/queue" />
+  <ComponentTile name="Agent card" preview="android/agent-card" to="components/android/agent-card" />
+  <ComponentTile name="Subagent tree" preview="android/subagent-tree" to="components/android/subagent-tree" />
+  <ComponentTile name="Run timeline" preview="android/run-timeline" to="components/android/run-timeline" />
+  <ComponentTile name="Artifact panel" preview="android/artifact-panel" to="components/android/artifact-panel" />
+  <ComponentTile name="Diff viewer" preview="android/diff-viewer" to="components/android/diff-viewer" />
+  <ComponentTile name="Terminal" preview="android/terminal" to="components/android/terminal" />
+  <ComponentTile name="Stack trace" preview="android/stack-trace" to="components/android/stack-trace" />
+  <ComponentTile name="Test results" preview="android/test-results" to="components/android/test-results" />
+  <ComponentTile name="Web preview" preview="android/web-preview" to="components/android/web-preview" />
+  <ComponentTile name="Voice input" preview="android/voice-input" to="components/android/voice-input" />
+  <ComponentTile name="Voice orb" preview="android/voice-orb" to="components/android/voice-orb" />
+  <ComponentTile name="Transcript" preview="android/transcript" to="components/android/transcript" />
+  <ComponentTile name="Image generation" preview="android/image-generation" to="components/android/image-generation" />
+  <ComponentTile name="Workflow canvas" preview="android/workflow-canvas" to="components/android/workflow-canvas" />
+</ComponentGrid>
+
 ## Set up
 
 The components are the Material 3 controls of Jetpack Compose in Lite colors, in the `io.github.rahmanhp:liteds-components` package. It needs Android 6 (API 23). Add it with the latest version from [Maven Central](https://central.sonatype.com/artifact/io.github.rahmanhp/liteds-components), then wrap your app in `LiteMaterialTheme`:
@@ -82,7 +105,7 @@ LiteMaterialTheme {
 
 Other Material 3 components inside it take the Lite colors, shapes and type too. In Views, use the [tokens](/get-started/develop#packages).
 
-The AI chat components say a few words by themselves, such as “Copied”. For another language, provide your own `LiteChatLabels` once through `LocalLiteChatLabels`.
+The components for AI chat and agents say a few words by themselves, such as “Copied”. For another language, provide your own `LiteChatLabels` and `LiteAgentLabels` once, through `LocalLiteChatLabels` and `LocalLiteAgentLabels`.
 
 ## Get the kit
 

@@ -1,0 +1,67 @@
+<NativePreview of="android/subagent-tree" label="A drawing of the subagent tree from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSubagentTree`, `LiteAgentNode` | A row per agent that opens and closes, with lines between them |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The state, the name, the task and the time of each agent. |
+| Picked | A muted row. Show the messages of that agent next to the tree. |
+| Closed | The agents below are hidden. All are open at the start. |
+
+## Usage
+
+- A new agent comes in under the one that started it.
+- Two or three levels are enough. Deeper trees are hard to read on a narrow screen.
+- For how long each step took, use a run timeline.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the agent was asked to do."><Sample kind="text">{"Collect 5 price lists"}</Sample></Do>
+  <Dont caption="Leave people guessing."><Sample kind="text">{"Subagent 3"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads a row as one line: “Research, Done, Found 12 places, 48s”.
+- A row with agents below says if it is open or closed.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Lines | `colors.lineStrong` |
+| Picked | `colors.muted` |
+| Name | `colors.fg` |
+| Task and time | `colors.fgMuted` |
+| Failed | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteSubagentTree(
+  agents = listOf(
+    LiteAgentNode("lead", "Lead", LiteWorkStatus.Running, "Plans the trip", children = listOf(
+      LiteAgentNode("research", "Research", LiteWorkStatus.Done, "Found 12 places", "48s"),
+      LiteAgentNode("write", "Writer", task = "Waits for the others"),
+    )),
+  ),
+  selectedId = selected,
+  onSelect = { selected = it },
+)
+```

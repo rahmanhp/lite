@@ -1,0 +1,71 @@
+<NativePreview of="android/artifact-panel" label="A drawing of the artifact panel from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteArtifactPanel` | A header with icon buttons and a segmented choice, above your own content |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | The kind of work under the title (default). |
+| Writing | The word Writing in the header. The work comes in below. |
+| Versions | A branch switcher shows up from two versions on. |
+| Preview and code | A switch between the two when you set both. |
+
+## Usage
+
+- On a phone, open it over the full screen with a Close button. On a tablet, put it next to the conversation.
+- It fills the height you give it, and only the work scrolls.
+- Use it for work people keep or change. A short answer stays in the message.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the work."><Sample kind="title">{"Landing page"}</Sample></Do>
+  <Dont caption="Name the file format."><Sample kind="title">{"output.html"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the title as the name of the panel.
+- Every icon button has a name, and Copy says when it is done.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Icon tile | `colors.primarySubtle` |
+| Border | `colors.line` |
+| Title | `colors.fg` |
+| Details | `colors.fgMuted` |
+| Code | `colors.surface` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteArtifactPanel(
+  title = "Landing page",
+  details = "Web page",
+  code = page.html,
+  writing = page.isWriting,
+  version = version,
+  versions = page.versions.size,
+  onVersionChange = { version = it },
+  onDownload = ::save,
+  onClose = { open = false },
+) {
+  LiteWebPreview("Landing page", html = page.html)
+}
+```

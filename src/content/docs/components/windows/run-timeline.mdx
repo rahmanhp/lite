@@ -1,0 +1,71 @@
+<NativePreview of="windows/run-timeline" label="A drawing of the run timeline from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteRunTimeline`, `LiteRunSpan` | A row per step, with a bar drawn to scale |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Done | A full bar from the start to the end of the step. |
+| Running | A bar that grows with the time you pass. |
+| Failed | A red bar and a red icon. |
+| Open | The details under the row, such as tokens, input and output. |
+
+## Usage
+
+- Keep the order in which the steps started, and set the depth of a step inside another one.
+- Waiting for a person is a step too. It is often the longest one.
+- Times are in seconds from the start of the run.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what the step does."><Sample kind="text">{"Search the web"}</Sample></Do>
+  <Dont caption="Name the function."><Sample kind="text">{"tool_call_17"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads each step with its kind, its state and its time.
+- The kinds have an icon as well as a color. The axis and the bars are hidden, because the times are in the text.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Model | `{ThemeResource LitePrimaryBrush}` |
+| Tool | `{ThemeResource LiteInfoBrush}` |
+| Agent | `{ThemeResource LiteSuccessBrush}` |
+| Waiting for you | `{ThemeResource LiteWarningBrush}` |
+| Failed | `{ThemeResource LiteDangerBrush}` |
+| Lines | `{ThemeResource LiteLineBrush}` |
+| Times | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteRunTimeline x:Name="Timeline" Now="{x:Bind Run.Seconds, Mode=OneWay}" />
+```
+
+```csharp
+Timeline.Spans =
+[
+    new("plan", "Plan the work", 0, 1.8, LiteRunKind.Model),
+    new("research", "Research", 1.8, 7.2, LiteRunKind.Agent),
+    new("search", "Search the web", 2.1, 4.6, Depth: 1, Details: "12 results"),
+    new("answer", "Write the answer", 7.2, Kind: LiteRunKind.Model),
+];
+```

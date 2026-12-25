@@ -1,0 +1,69 @@
+<NativePreview of="macos/plan" label="A drawing of the plan from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LitePlan`, `LitePlanStep` | A numbered list of `Text` in a card, with Lite `Button`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Writing | Steps come in one by one. There is nothing to press yet. |
+| Ready | Start and Edit plan at the end (default). |
+| Approved | The buttons go away. The plan stays in the conversation as a record. |
+
+## Usage
+
+- Show a plan before work that takes long or changes many things. For one small change, just do it.
+- Use three to seven steps, and put the smaller parts of a step in its details.
+- After Start, show the progress with a task list.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what will happen, in words people know."><Sample kind="text">{"Add dark values to the colors"}</Sample></Do>
+  <Dont caption="Describe the work in general."><Sample kind="text">{"Implementation"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the number of a step with its text.
+- The end of the writing is announced once, not every step.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Number | `LiteTokens.Color.fgMuted` |
+| Border of a number | `LiteTokens.Color.lineStrong` |
+| Details | `LiteTokens.Color.fgMuted` |
+| Start | `LiteTokens.Color.primary` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LitePlan(
+  "Move the shop to a new server",
+  steps: [
+    LitePlanStep(id: "data", title: "Copy the data", details: "About 2 GB, the shop stays open"),
+    LitePlanStep(id: "test", title: "Test every page"),
+    LitePlanStep(id: "address", title: "Switch the address"),
+  ],
+  note: "About an hour",
+  onStart: agent.start,
+  onEdit: { isEditing = true }
+)
+```

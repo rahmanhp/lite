@@ -1,0 +1,76 @@
+<NativePreview of="windows/image-generation" label="A drawing of the image generation from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteImageGeneration`, `LiteGeneratedImage` | A grid with your `ImageSource`s, and dots while they are made |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Waiting | A field of moving dots. |
+| Creating | The picture comes up, with the progress in words. |
+| Done | A press chooses the image. |
+| Error | Only that image fails, and it can be tried again. |
+
+## Usage
+
+- The room for every image is there from the start, so the screen does not jump.
+- One image takes the full width. Two to four go in two columns.
+- Set the ratio to what people asked for.
+
+## Content
+
+<DoDont>
+  <Do caption="Describe what is in the picture."><Sample kind="text">{"A red gate in the snow"}</Sample></Do>
+  <Dont caption="Repeat a file name."><Sample kind="text">{"img_0042.png"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Give every image a description. Say what is really on it.
+- The end is announced once: “4 images are ready”.
+- Narrator says which image is chosen.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Empty room | `{ThemeResource LiteMutedBrush}` |
+| Dots | `{ThemeResource LiteFgSubtleBrush}` |
+| Chosen | `{ThemeResource LiteRingBrush}` |
+| Check | `{ThemeResource LitePrimaryBrush}` |
+| Prompt | `{ThemeResource LiteFgMutedBrush}` |
+| Error | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteImageGeneration x:Name="Images"
+                          Prompt="A quiet street in Kyoto at sunrise"
+                          Ratio="1.33"
+                          CanChoose="True"
+                          CanDownload="True"
+                          CanRetry="True"
+                          DownloadClick="OnDownload"
+                          RetryClick="OnRetry" />
+```
+
+```csharp
+Images.Images =
+[
+    new("1", "A street with lanterns", new BitmapImage(firstUri)),
+    new("2", "A street in the rain", Status: LiteImageStatus.Creating, Progress: 0.4),
+];
+```

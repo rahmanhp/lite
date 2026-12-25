@@ -1,0 +1,70 @@
+<NativePreview of="windows/artifact-panel" label="A drawing of the artifact panel from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteArtifactPanel` | A header with buttons and a `SelectorBar`, above your own content |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | The kind of work under the title (default). |
+| Writing | The word Writing in the header. The work comes in below. |
+| Versions | A branch switcher shows up from two versions on. |
+| Preview and code | A switch between the two when you set both. |
+
+## Usage
+
+- Put it to the right of the conversation, with a line people can drag between the two.
+- It fills the height you give it, and only the work scrolls.
+- Use it for work people keep or change. A short answer stays in the message.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the work."><Sample kind="title">{"Landing page"}</Sample></Do>
+  <Dont caption="Name the file format."><Sample kind="title">{"output.html"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the title as the name of the panel.
+- Every icon button has a name, and Copy says when it is done.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Icon tile | `{ThemeResource LitePrimarySubtleBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Title | `{ThemeResource LiteFgBrush}` |
+| Details | `{ThemeResource LiteFgMutedBrush}` |
+| Code | `{ThemeResource LiteSurfaceBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteArtifactPanel x:Name="Artifact"
+                        Title="Landing page"
+                        Details="Web page"
+                        Code="{x:Bind Page.Html, Mode=OneWay}"
+                        Versions="3"
+                        CanDownload="True"
+                        CanClose="True"
+                        VersionChanged="OnVersionChanged"
+                        DownloadClick="OnDownload"
+                        CloseClick="OnClose">
+  <lite:LiteWebPreview Title="Landing page" Html="{x:Bind Page.Html, Mode=OneWay}" />
+</lite:LiteArtifactPanel>
+```

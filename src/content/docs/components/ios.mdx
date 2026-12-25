@@ -68,6 +68,29 @@
   <ComponentTile name="Context meter" preview="ios/context-meter" to="components/ios/context-meter" />
 </ComponentGrid>
 
+## AI agents and media
+
+<ComponentGrid>
+  <ComponentTile name="Plan" preview="ios/plan" to="components/ios/plan" />
+  <ComponentTile name="Task list" preview="ios/task-list" to="components/ios/task-list" />
+  <ComponentTile name="Checkpoint" preview="ios/checkpoint" to="components/ios/checkpoint" />
+  <ComponentTile name="Queue" preview="ios/queue" to="components/ios/queue" />
+  <ComponentTile name="Agent card" preview="ios/agent-card" to="components/ios/agent-card" />
+  <ComponentTile name="Subagent tree" preview="ios/subagent-tree" to="components/ios/subagent-tree" />
+  <ComponentTile name="Run timeline" preview="ios/run-timeline" to="components/ios/run-timeline" />
+  <ComponentTile name="Artifact panel" preview="ios/artifact-panel" to="components/ios/artifact-panel" />
+  <ComponentTile name="Diff viewer" preview="ios/diff-viewer" to="components/ios/diff-viewer" />
+  <ComponentTile name="Terminal" preview="ios/terminal" to="components/ios/terminal" />
+  <ComponentTile name="Stack trace" preview="ios/stack-trace" to="components/ios/stack-trace" />
+  <ComponentTile name="Test results" preview="ios/test-results" to="components/ios/test-results" />
+  <ComponentTile name="Web preview" preview="ios/web-preview" to="components/ios/web-preview" />
+  <ComponentTile name="Voice input" preview="ios/voice-input" to="components/ios/voice-input" />
+  <ComponentTile name="Voice orb" preview="ios/voice-orb" to="components/ios/voice-orb" />
+  <ComponentTile name="Transcript" preview="ios/transcript" to="components/ios/transcript" />
+  <ComponentTile name="Image generation" preview="ios/image-generation" to="components/ios/image-generation" />
+  <ComponentTile name="Workflow canvas" preview="ios/workflow-canvas" to="components/ios/workflow-canvas" />
+</ComponentGrid>
+
 ## Set up
 
 The components are the system’s own SwiftUI controls in Lite colors, in the `LiteDSComponents` package. It needs iOS or iPadOS 16. In UIKit and AppKit views, use the [tokens](/get-started/develop#packages) of `LiteDS`.
@@ -94,7 +117,7 @@ struct NotesApp: App {
 }
 ```
 
-The AI chat components say a few words by themselves, such as “Copied”. For another language, set your own `LiteChatLabels` once with `.liteChatLabels(_:)`.
+The components for AI chat and agents say a few words by themselves, such as “Copied”. For another language, set your own `LiteChatLabels` and `LiteAgentLabels` once, with `.liteChatLabels(_:)` and `.liteAgentLabels(_:)`.
 
 ## Get the kit
 

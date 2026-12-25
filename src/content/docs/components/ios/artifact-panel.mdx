@@ -1,0 +1,70 @@
+<NativePreview of="ios/artifact-panel" label="A drawing of the artifact panel from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteArtifactPanel` | A header with `Button`s and a segmented `Picker`, above your own view |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | The kind of work under the title (default). |
+| Writing | The word Writing in the header. The work comes in below. |
+| Versions | A branch switcher shows up from two versions on. |
+| Preview and code | A switch between the two when you set both. |
+
+## Usage
+
+- On a phone, open it over the full screen with a Close button. On a tablet, put it next to the conversation.
+- It fills the height you give it, and only the work scrolls.
+- Use it for work people keep or change. A short answer stays in the message.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the work."><Sample kind="title">{"Landing page"}</Sample></Do>
+  <Dont caption="Name the file format."><Sample kind="title">{"output.html"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the title as the name of the panel.
+- Every icon button has a name, and Copy says when it is done.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Icon tile | `LiteTokens.Color.primarySubtle` |
+| Border | `LiteTokens.Color.line` |
+| Title | `LiteTokens.Color.fg` |
+| Details | `LiteTokens.Color.fgMuted` |
+| Code | `LiteTokens.Color.surface` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteArtifactPanel(
+  "Landing page",
+  details: "Web page",
+  code: page.html,
+  isWriting: page.isWriting,
+  version: $version,
+  versions: page.versions.count,
+  onDownload: save,
+  onClose: { isOpen = false }
+) {
+  LiteWebPreview("Landing page", page: .html(page.html))
+}
+```

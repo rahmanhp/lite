@@ -1,0 +1,66 @@
+<NativePreview of="windows/stack-trace" label="A drawing of the stack trace from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteStackTrace`, `LiteStackExcerpt` | `TextBlock`s in Lite Mono and a button per call |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Your own files | The name and the place in full color, as a button when people can open it. |
+| Library calls | Folded into one row that opens. |
+| With an excerpt | The code around the failed line. |
+
+## Usage
+
+- Use it where people fix code. Everyone else needs a short message with what to do next.
+- Pass `exception.ToString()` as it is. Traces of .NET, Java and JavaScript are understood.
+- Put a button such as Fix it below, not inside.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the message of the error."><Sample kind="text">{"The cart is empty"}</Sample></Do>
+  <Dont caption="Add drama."><Sample kind="text">{"Oops! Something exploded"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The row with library calls says if it is open.
+- The failed line has a bar at the side and a tint, so it does not depend on one color.
+- Copy takes the whole text, also the folded calls.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Icon | `{ThemeResource LiteDangerSubtleBrush}` |
+| Failed line | `{ThemeResource LiteDangerSubtleBrush}` |
+| Code | `{ThemeResource LiteSurfaceBrush}` |
+| Your files | `{ThemeResource LiteLinkBrush}` |
+| Library calls | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteStackTrace x:Name="Trace" CanOpen="True" OpenClick="OnOpen" />
+```
+
+```csharp
+Trace.Stack = exception.ToString();
+Trace.Excerpt = new(source, Start: 11, Line: 12);
+
+private void OnOpen(object? sender, LiteStackFrame frame) => editor.Open(frame.File, frame.Line);
+```

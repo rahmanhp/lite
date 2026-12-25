@@ -6,17 +6,17 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Features
 
-* Lite components for native apps, on the system's own controls and in Light and Dark: 38 for iOS and iPadOS and 40 for macOS in SwiftUI (`LiteDSComponents`), 39 for Android in Jetpack Compose (`io.github.rahmanhp:liteds-components`) and 40 for Windows in WinUI 3 (`LiteDS.Components`)
+* Lite components for native apps, on the system's own controls and in Light and Dark: 56 for iOS and iPadOS and 58 for macOS in SwiftUI (`LiteDSComponents`), 57 for Android in Jetpack Compose (`io.github.rahmanhp:liteds-components`) and 58 for Windows in WinUI 3 (`LiteDS.Components`)
 * Lite blocks for native apps, whole screens built from those components for sign-in, onboarding, settings, screen states, AI chat, records, billing, messages and more, in Light and Dark: 54 for iOS and iPadOS and 56 for macOS in SwiftUI (`LiteDSBlocks`), 55 for Android in Jetpack Compose (`io.github.rahmanhp:liteds-blocks`) and 56 for Windows in WinUI 3 (`LiteDS.Blocks`)
 * Lite tokens as native packages: `LiteDS` for Swift, `io.github.rahmanhp:liteds-tokens` for Android, `LiteDS.Tokens` for Windows and `@liteds/tokens-react-native` for React Native
-* The 157 native component pages show the code with the Lite packages, and each platform page shows how to set them up
+* The 229 native component pages show the code with the Lite packages, and each platform page shows how to set them up
 * 16 AI chat components, from Prompt input and Conversation to Tool call, Approval and Sources, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, each with its own page and live demos on the Web
 * 107 new blocks for the Web, 127 in all: settings, screen states, AI chat, AI agents, analytics, collaboration, shop, billing and content each get their own page, and there is more for sign-in, onboarding, data, marketing and the app around it
 * 23 new inputs for the Web, from Number, Password, Phone and Tag input to Time, Color, Emoji and People picker, Rich text editor, Signature pad, Transfer list and Split button, each with its own page and live demos
 * 24 new components for data and working together on the Web, from Kanban, Gantt, Event calendar, Editable grid and File manager to Audio and Video player, Comment thread, Live cursors and Version history, each with its own page and live demos
 * 16 chart components for the Web: Area, Bar, Donut, Sparkline, Radar, Radial, Scatter, Heatmap, Funnel, Gauge, Treemap, Waterfall, Sankey, Candlestick, Bullet and Box plot, with values on hover, on touch and with the arrow keys, and a table for screen readers
 * The five Lite UI Kits have the 16 AI chat components too and use Lite Sans and Lite Mono; the Figma kits page says how to install the fonts
-* 18 components for AI agents and media on the Web, such as Plan, Task list, Run timeline, Diff viewer, Terminal, Voice input, Image generation and Workflow canvas
+* 18 components for AI agents and media, such as Plan, Task list, Run timeline, Diff viewer, Terminal, Voice input, Image generation and Workflow canvas, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, each with its own page
 * 21 components for navigation, overlays and feedback on the Web, such as Tree view, Page header, Dock, Lightbox, Coachmark, Notification center, Filter builder, Image cropper, Swipe row and Theme toggle, each with its own page and live demos
 * Longer durations and springs in the motion tokens
 * The site, the Lite logo and the Figma plugins are set in Lite Sans and Lite Mono, the new fonts of the Lite ecosystem

@@ -1,0 +1,69 @@
+<NativePreview of="ios/run-timeline" label="A drawing of the run timeline from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteRunTimeline`, `LiteRunSpan` | A row per step, with a bar drawn to scale |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Done | A full bar from the start to the end of the step. |
+| Running | A bar that grows with the time you pass. |
+| Failed | A red bar and a red icon. |
+| Open | The details under the row, such as tokens, input and output. |
+
+## Usage
+
+- Keep the order in which the steps started, and set the depth of a step inside another one.
+- Waiting for a person is a step too. It is often the longest one.
+- Times are in seconds from the start of the run.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what the step does."><Sample kind="text">{"Search the web"}</Sample></Do>
+  <Dont caption="Name the function."><Sample kind="text">{"tool_call_17"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads each step with its kind, its state and its time.
+- The kinds have an icon as well as a color. The axis and the bars are hidden, because the times are in the text.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Model | `LiteTokens.Color.primary` |
+| Tool | `LiteTokens.Color.info` |
+| Agent | `LiteTokens.Color.success` |
+| Waiting for you | `LiteTokens.Color.warning` |
+| Failed | `LiteTokens.Color.danger` |
+| Lines | `LiteTokens.Color.line` |
+| Times | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteRunTimeline(
+  [
+    LiteRunSpan(id: "plan", name: "Plan the work", start: 0, end: 1.8, kind: .model),
+    LiteRunSpan(id: "research", name: "Research", start: 1.8, end: 7.2, kind: .agent),
+    LiteRunSpan(id: "search", name: "Search the web", start: 2.1, end: 4.6, depth: 1, details: "12 results"),
+    LiteRunSpan(id: "answer", name: "Write the answer", start: 7.2, kind: .model),
+  ],
+  now: run.seconds
+)
+```

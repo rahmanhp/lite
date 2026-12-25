@@ -1,0 +1,69 @@
+<NativePreview of="android/agent-card" label="A drawing of the agent card from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteAgentCard`, `LiteAgentFact` | `Text` and an icon in a card, with your own buttons |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Idle | Ready for work (default). |
+| Working | A ring around the dot, and what the agent does now. |
+| Needs you | What you need, with the answer as a button. |
+| Done | The result. |
+| Failed | The reason, and a way to start again. |
+
+## Usage
+
+- Use a grid of cards for a team of agents, and a subagent tree when one agent started the others.
+- Two or three facts are enough. The rest belongs on the page of the agent.
+- Use one primary button at most, and only when the agent needs an answer.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what it is for."><Sample kind="text">{"Finds and compares sources"}</Sample></Do>
+  <Dont caption="Show the settings."><Sample kind="text">{"temperature 0.7"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The state is written in words and announced when it changes.
+- The dot is decoration. TalkBack skips it, and it stands still with reduced motion.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Name | `colors.fg` |
+| Role | `colors.fgMuted` |
+| Tools | `colors.muted` |
+| Working | `colors.primarySubtle` |
+| Needs you | `colors.warningSubtle` |
+| Failed | `colors.dangerSubtle` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteAgentCard(
+  name = "Researcher",
+  role = "Finds and compares sources",
+  status = LiteWorkStatus.Running,
+  activity = "Reading 4 pages about Kyoto",
+  tools = listOf("Search", "Browser"),
+  facts = listOf(LiteAgentFact("Time", "1m 12s")),
+  actions = { LiteButton(onClick = agent::stop, variant = LiteButtonVariant.Outlined) { Text("Stop") } },
+)
+```

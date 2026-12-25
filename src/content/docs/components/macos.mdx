@@ -70,6 +70,29 @@
   <ComponentTile name="Context meter" preview="macos/context-meter" to="components/macos/context-meter" />
 </ComponentGrid>
 
+## AI agents and media
+
+<ComponentGrid>
+  <ComponentTile name="Plan" preview="macos/plan" to="components/macos/plan" />
+  <ComponentTile name="Task list" preview="macos/task-list" to="components/macos/task-list" />
+  <ComponentTile name="Checkpoint" preview="macos/checkpoint" to="components/macos/checkpoint" />
+  <ComponentTile name="Queue" preview="macos/queue" to="components/macos/queue" />
+  <ComponentTile name="Agent card" preview="macos/agent-card" to="components/macos/agent-card" />
+  <ComponentTile name="Subagent tree" preview="macos/subagent-tree" to="components/macos/subagent-tree" />
+  <ComponentTile name="Run timeline" preview="macos/run-timeline" to="components/macos/run-timeline" />
+  <ComponentTile name="Artifact panel" preview="macos/artifact-panel" to="components/macos/artifact-panel" />
+  <ComponentTile name="Diff viewer" preview="macos/diff-viewer" to="components/macos/diff-viewer" />
+  <ComponentTile name="Terminal" preview="macos/terminal" to="components/macos/terminal" />
+  <ComponentTile name="Stack trace" preview="macos/stack-trace" to="components/macos/stack-trace" />
+  <ComponentTile name="Test results" preview="macos/test-results" to="components/macos/test-results" />
+  <ComponentTile name="Web preview" preview="macos/web-preview" to="components/macos/web-preview" />
+  <ComponentTile name="Voice input" preview="macos/voice-input" to="components/macos/voice-input" />
+  <ComponentTile name="Voice orb" preview="macos/voice-orb" to="components/macos/voice-orb" />
+  <ComponentTile name="Transcript" preview="macos/transcript" to="components/macos/transcript" />
+  <ComponentTile name="Image generation" preview="macos/image-generation" to="components/macos/image-generation" />
+  <ComponentTile name="Workflow canvas" preview="macos/workflow-canvas" to="components/macos/workflow-canvas" />
+</ComponentGrid>
+
 ## Set up
 
 The components are the system’s own SwiftUI controls in Lite colors, in the `LiteDSComponents` package. It needs macOS 13. In UIKit and AppKit views, use the [tokens](/get-started/develop#packages) of `LiteDS`.
@@ -91,7 +114,7 @@ struct NotesApp: App {
 }
 ```
 
-The AI chat components say a few words by themselves, such as “Copied”. For another language, set your own `LiteChatLabels` once with `.liteChatLabels(_:)`.
+The components for AI chat and agents say a few words by themselves, such as “Copied”. For another language, set your own `LiteChatLabels` and `LiteAgentLabels` once, with `.liteChatLabels(_:)` and `.liteAgentLabels(_:)`.
 
 ## Get the kit
 

@@ -70,9 +70,32 @@
   <ComponentTile name="Context meter" preview="windows/context-meter" to="components/windows/context-meter" />
 </ComponentGrid>
 
+## AI agents and media
+
+<ComponentGrid>
+  <ComponentTile name="Plan" preview="windows/plan" to="components/windows/plan" />
+  <ComponentTile name="Task list" preview="windows/task-list" to="components/windows/task-list" />
+  <ComponentTile name="Checkpoint" preview="windows/checkpoint" to="components/windows/checkpoint" />
+  <ComponentTile name="Queue" preview="windows/queue" to="components/windows/queue" />
+  <ComponentTile name="Agent card" preview="windows/agent-card" to="components/windows/agent-card" />
+  <ComponentTile name="Subagent tree" preview="windows/subagent-tree" to="components/windows/subagent-tree" />
+  <ComponentTile name="Run timeline" preview="windows/run-timeline" to="components/windows/run-timeline" />
+  <ComponentTile name="Artifact panel" preview="windows/artifact-panel" to="components/windows/artifact-panel" />
+  <ComponentTile name="Diff viewer" preview="windows/diff-viewer" to="components/windows/diff-viewer" />
+  <ComponentTile name="Terminal" preview="windows/terminal" to="components/windows/terminal" />
+  <ComponentTile name="Stack trace" preview="windows/stack-trace" to="components/windows/stack-trace" />
+  <ComponentTile name="Test results" preview="windows/test-results" to="components/windows/test-results" />
+  <ComponentTile name="Web preview" preview="windows/web-preview" to="components/windows/web-preview" />
+  <ComponentTile name="Voice input" preview="windows/voice-input" to="components/windows/voice-input" />
+  <ComponentTile name="Voice orb" preview="windows/voice-orb" to="components/windows/voice-orb" />
+  <ComponentTile name="Transcript" preview="windows/transcript" to="components/windows/transcript" />
+  <ComponentTile name="Image generation" preview="windows/image-generation" to="components/windows/image-generation" />
+  <ComponentTile name="Workflow canvas" preview="windows/workflow-canvas" to="components/windows/workflow-canvas" />
+</ComponentGrid>
+
 ## Set up
 
-`LiteDS.Components` gives the WinUI 3 controls their Lite colors, in Light and Dark, and adds controls for AI chat. High contrast stays as the system draws it. Run `dotnet add package LiteDS.Components`, then merge the resources in `App.xaml`, after `XamlControlsResources`:
+`LiteDS.Components` gives the WinUI 3 controls their Lite colors, in Light and Dark, and adds controls for AI chat, agents and media. High contrast stays as the system draws it. Run `dotnet add package LiteDS.Components`, then merge the resources in `App.xaml`, after `XamlControlsResources`:
 
 ```xml
 <ResourceDictionary.MergedDictionaries>
@@ -82,7 +105,7 @@
 </ResourceDictionary.MergedDictionaries>
 ```
 
-The AI chat controls say a few words by themselves, such as “Copied”. For another language, set `LiteChatLabels.Current` once, before the first window opens.
+The controls for AI chat and agents say a few words by themselves, such as “Copied”. For another language, set `LiteChatLabels.Current` and `LiteAgentLabels.Current` once, before the first window opens.
 
 ## Get the kit
 

@@ -1,0 +1,68 @@
+<NativePreview of="windows/queue" label="A drawing of the queue from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteQueue`, `LiteQueueItem` | `ListView` with `CanReorderItems` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The handle, the text and the buttons you set. |
+| Dragging | The row lifts and the others make room. |
+| Empty | The queue goes away. It needs no empty state. |
+
+## Usage
+
+- Put it right above the prompt input, with the same width. The first row is sent first.
+- Long messages are cut after two lines.
+- Edit puts the text back in the prompt input and takes the row away.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the words people wrote."><Sample kind="text">{"Then check it on a phone"}</Sample></Do>
+  <Dont caption="Rewrite the message for them."><Sample kind="text">{"User wants a mobile test"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The order can be changed without dragging, with Move up and Move down.
+- The new place is announced: “Moved to 2 of 3”.
+- Every button has the message in its name.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Row | `{ThemeResource LiteBgBrush}` |
+| Text | `{ThemeResource LiteFgBrush}` |
+| Handle and count | `{ThemeResource LiteFgMutedBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteQueue x:Name="Waiting"
+                CanSendNow="True"
+                CanEdit="True"
+                SendNowClick="OnSendNow"
+                EditClick="OnEdit" />
+```
+
+```csharp
+Waiting.Items = [.. Waiting.Items, new(Guid.NewGuid().ToString(), Prompt.Text)];
+
+private void OnSendNow(object? sender, LiteQueueItem item) => chat.Send(item.Text);
+```

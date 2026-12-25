@@ -1,0 +1,68 @@
+<NativePreview of="android/test-results" label="A drawing of the test results from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTestResults`, `LiteTestSuite`, `LiteTestCase` | A bar, filters and a row per test |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Running | How many are done, and an arc on the tests that run. |
+| Failed | How many, and the first error open. |
+| Passed | One line that says so. |
+| Skipped | A dash. It counts, but it is not a problem. |
+
+## Usage
+
+- Group tests by file, in the order they ran.
+- The filters only show results that exist.
+- Keep the error short: what was expected and what came out.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the test checks."><Sample kind="text">{"Removes an item"}</Sample></Do>
+  <Dont caption="Show the name in the code."><Sample kind="text">{"testCart_02_rm"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The headline is announced when a run starts and ends: “1 of 4 tests failed”.
+- Every mark has its result in words.
+- TalkBack skips the bar, because the headline has the numbers.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Passed | `colors.success` |
+| Failed | `colors.danger` |
+| Error | `colors.dangerSubtle` |
+| Skipped | `colors.fgSubtle` |
+| Filter that is on | `colors.primarySubtle` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteTestResults(
+  suites = listOf(
+    LiteTestSuite("CartTest", listOf(
+      LiteTestCase("add", "Adds an item", LiteTestStatus.Passed, milliseconds = 12),
+      LiteTestCase("remove", "Removes an item", LiteTestStatus.Failed, error = "Expected 1 item, got 2"),
+    )),
+  ),
+  onRerun = runner::runFailed,
+)
+```

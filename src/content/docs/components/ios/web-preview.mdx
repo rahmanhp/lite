@@ -1,0 +1,68 @@
+<NativePreview of="ios/web-preview" label="A drawing of the web preview from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteWebPreview` | `WKWebView` that keeps nothing after it closes |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | The page, with Back, Forward and Reload (default). |
+| Loading | A line moves under the header. |
+| Error | What happened and what to do next. |
+| Desktop, Tablet, Phone | The page at that width, scaled down when it does not fit. |
+
+## Usage
+
+- It fills the height you give it. Give it at least 360 points.
+- Inside an artifact panel, use it as the preview of a web page.
+- For a page on `http://localhost`, set `NSAllowsLocalNetworking` in the Info.plist of the app.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the page is."><Sample kind="title">{"Shop"}</Sample></Do>
+  <Dont caption="Use the address as the title."><Sample kind="title">{"localhost:3000"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the title before the page.
+- The sizes say which one is on, and the start of loading is announced.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Behind the page | `LiteTokens.Color.surface` |
+| Border | `LiteTokens.Color.line` |
+| Address | `LiteTokens.Color.muted` |
+| Loading line | `LiteTokens.Color.primary` |
+| Size that is on | `LiteTokens.Color.primarySubtle` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var device = LiteWebDevice.desktop
+
+LiteWebPreview(
+  "Shop",
+  page: .url(address),
+  address: "localhost:3000",
+  device: $device,
+  onOpen: { openURL(address) }
+)
+.frame(height: 480)
+```

@@ -1,0 +1,66 @@
+<NativePreview of="android/voice-input" label="A drawing of the voice input from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteVoiceInput` | Icon buttons and bars drawn in a `Canvas` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | One round button (default). |
+| Listening | Bars that follow the voice, the time, Cancel and Finish. |
+| Processing | A spinner while the words are written down. |
+| Error | What is wrong and how to fix it. The button tries again. |
+
+## Usage
+
+- The component draws the voice. Your app records it and passes the level, from 0 to 1.
+- Put the words in the prompt input, so people can change them before they send.
+- Ask for `RECORD_AUDIO` on the first tap, never when the screen opens.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how to fix it."><Sample kind="text">{"The microphone is off. Allow it in Settings."}</Sample></Do>
+  <Dont caption="Only say that it failed."><Sample kind="text">{"Microphone error"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The states are announced: “Listening”, then “Writing down what you said”.
+- The bars are decoration, so TalkBack skips them.
+- Always keep a way to type.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `colors.primary` |
+| Listening | `colors.muted` |
+| Bars | `colors.link` |
+| Time | `colors.fgMuted` |
+| Error | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteVoiceInput(
+  status = recorder.status,
+  level = recorder.level,
+  onStart = recorder::start,
+  onCancel = recorder::cancel,
+  onFinish = { scope.launch { draft = recorder.finish() } },
+)
+```

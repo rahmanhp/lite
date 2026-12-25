@@ -1,0 +1,71 @@
+<NativePreview of="android/image-generation" label="A drawing of the image generation from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteImageGeneration`, `LiteGeneratedImage` | A grid with your `Painter`s, and a `Canvas` while they are made |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Waiting | A field of moving dots. |
+| Creating | The picture comes up, with the progress in words. |
+| Done | A press chooses the image. |
+| Error | Only that image fails, and it can be tried again. |
+
+## Usage
+
+- The room for every image is there from the start, so the screen does not jump.
+- One image takes the full width. Two to four go in two columns.
+- Set the ratio to what people asked for.
+
+## Content
+
+<DoDont>
+  <Do caption="Describe what is in the picture."><Sample kind="text">{"A red gate in the snow"}</Sample></Do>
+  <Dont caption="Repeat a file name."><Sample kind="text">{"img_0042.png"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Give every image a description. Say what is really on it.
+- The end is announced once: “4 images are ready”.
+- TalkBack says which image is chosen.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Empty room | `colors.muted` |
+| Dots | `colors.fgSubtle` |
+| Chosen | `colors.ring` |
+| Check | `colors.primary` |
+| Prompt | `colors.fgMuted` |
+| Error | `colors.danger` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteImageGeneration(
+  images = images.map {
+    LiteGeneratedImage(it.id, it.text, it.painter, it.status, it.progress)
+  },
+  prompt = "A quiet street in Kyoto at sunrise",
+  ratio = 4f / 3,
+  selectedId = chosen,
+  onSelect = { chosen = it },
+  onDownload = ::save,
+  onRetry = ::retry,
+)
+```

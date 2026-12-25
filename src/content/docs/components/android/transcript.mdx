@@ -1,0 +1,66 @@
+<NativePreview of="android/transcript" label="A drawing of the transcript from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTranscript`, `LiteTranscriptSegment` | `LazyColumn` that follows the line that plays |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Playing | Words light up as they are said, and the list scrolls along. |
+| Live | New lines come in at the end. Words that can still change are muted. |
+| Scrolled away | The list stays, and Back to now goes back. |
+
+## Usage
+
+- Lines of the same person sit together under one name.
+- Pass the time of the player, in seconds, to light up the words.
+- Let people press a line to play from there.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the name of the person."><Sample kind="text">{"Maya"}</Sample></Do>
+  <Dont caption="Number the voices when you know them."><Sample kind="text">{"Speaker 1"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Each line is a button when people can play from it, with the person, the words and the time in its name.
+- The colors of the people only support their names.
+- With reduced motion, the list jumps instead of scrolling.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Words that were said | `colors.fg` |
+| Words to come | `colors.fgMuted` |
+| Line that plays | `colors.surface` |
+| Back to now | `colors.bg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteTranscript(
+  segments = listOf(
+    LiteTranscriptSegment("1", "Maya", start = 0f, end = 4f, text = "Shall we look at the plan?"),
+    LiteTranscriptSegment("2", "Tom", start = 5f, end = 9f, text = "Yes, I have it open."),
+  ),
+  modifier = Modifier.heightIn(max = 360.dp),
+  time = player.seconds,
+  onSeek = { seconds -> player.seekTo(seconds) },
+)
+```

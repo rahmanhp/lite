@@ -1,0 +1,65 @@
+<NativePreview of="ios/terminal" label="A drawing of the terminal from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTerminal`, `LiteTerminalEntry` | `ScrollView` with `Text` in Lite Mono |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Running | An arc in the header and a blinking cursor. It follows new lines. |
+| Finished | A check in the header. |
+| Failed | A cross and the exit code. |
+| Scrolled up | It stays where the reader is. |
+
+## Usage
+
+- Give a command an exit code when it ends. Until then it counts as running.
+- Colors in the output (ANSI codes) become Lite colors, so they work in Light and Dark.
+- For one step with a short result, use a tool call.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the folder as the title."><Sample kind="text">{"~/shop"}</Sample></Do>
+  <Dont caption="Use the name of the machine."><Sample kind="text">{"ip-10-0-4-17"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Only the start and the end of a command are announced, not every line.
+- Copy gives the plain text, without color codes.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.surface` |
+| Text | `LiteTokens.Color.fg` |
+| Sign before a command | `LiteTokens.Color.link` |
+| Finished | `LiteTokens.Color.success` |
+| Failed | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteTerminal(
+  [
+    LiteTerminalEntry(id: "test", command: "swift test", output: "19 passed", exitCode: 0),
+    LiteTerminalEntry(id: "build", command: "swift build", output: log),
+  ],
+  title: "~/shop"
+)
+```

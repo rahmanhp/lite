@@ -1,0 +1,58 @@
+<NativePreview of="macos/voice-orb" label="A drawing of the voice orb from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteVoiceOrb` | Soft colors in a `Canvas` that turns and swells |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | It breathes slowly. |
+| Listening | It swells with the voice of the person. |
+| Thinking | It gets a little smaller and the colors turn fast. |
+| Speaking | It swells with the voice of the assistant. |
+| Small, Medium, Large | A corner or a call bar, a dialog (default), or a full page. |
+
+## Usage
+
+- Use one orb per screen, in the middle, with a lot of room around it.
+- Pass the level of the microphone while it listens, and of the sound while it speaks.
+- Show the words too, with a transcript.
+
+## Content
+
+<DoDont>
+  <Do caption="Show what happens now."><Sample kind="text">{"Listening"}</Sample></Do>
+  <Dont caption="Make it a button without a name."><Sample kind="text">{"Tap the ball"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver always reads the state in words. Turn the label on to show it to everyone.
+- With reduced motion, the orb stands still and only the words change.
+- The orb is not a button. Put Mute and End next to it.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Ring that follows the voice | `LiteTokens.Color.primary` |
+| Label | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteVoiceOrb(call.status, level: call.level, size: .large, showsLabel: true)
+```

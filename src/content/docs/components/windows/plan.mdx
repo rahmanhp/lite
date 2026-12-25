@@ -1,0 +1,79 @@
+<NativePreview of="windows/plan" label="A drawing of the plan from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LitePlan`, `LitePlanStep` | A numbered list of `TextBlock`s in a `Border`, with Lite buttons |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Writing | Steps come in one by one. There is nothing to press yet. |
+| Ready | Start and Edit plan at the end (default). |
+| Approved | The buttons go away. The plan stays in the conversation as a record. |
+
+## Usage
+
+- Show a plan before work that takes long or changes many things. For one small change, just do it.
+- Use three to seven steps, and put the smaller parts of a step in its details.
+- After Start, show the progress with a task list.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what will happen, in words people know."><Sample kind="text">{"Add dark values to the colors"}</Sample></Do>
+  <Dont caption="Describe the work in general."><Sample kind="text">{"Implementation"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the number of a step with its text.
+- The end of the writing is announced once, not every step.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Number | `{ThemeResource LiteFgMutedBrush}` |
+| Border of a number | `{ThemeResource LiteLineStrongBrush}` |
+| Details | `{ThemeResource LiteFgMutedBrush}` |
+| Start | `{ThemeResource LitePrimaryBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LitePlan x:Name="Plan"
+               Title="Move the shop to a new server"
+               Note="About an hour"
+               CanEdit="True"
+               StartClick="OnStart"
+               EditClick="OnEdit" />
+```
+
+```csharp
+Plan.Steps =
+[
+    new("Copy the data", "About 2 GB, the shop stays open"),
+    new("Test every page"),
+    new("Switch the address"),
+];
+
+private void OnStart(object? sender, EventArgs e)
+{
+    Plan.Status = LitePlanStatus.Approved;
+    agent.Start();
+}
+```

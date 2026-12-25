@@ -1,0 +1,77 @@
+<NativePreview of="android/workflow-canvas" label="A drawing of the workflow canvas from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteWorkflowCanvas`, `LiteWorkflowStep`, `LiteWorkflowLink` | A `Canvas` for the lines and a card per step, with drag and pinch gestures |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Not started | A dashed ring and a gray line. |
+| Working | A blue border, and the line into the step moves. |
+| Needs you, Failed | A border in the warning or danger color, with the reason in the details. |
+| Done | A check. The lines between finished steps turn green. |
+| Chosen | A ring. Show the settings of that step next to the canvas. |
+
+## Usage
+
+- Steps are laid out by themselves. Set a position to place one yourself, and save it when people move it.
+- Use from top to bottom on phones, and from left to right on tablets.
+- It fills the height you give it. Give it at least 360 points.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what the step does."><Sample kind="text">{"Check the stock"}</Sample></Do>
+  <Dont caption="Name the type of the step."><Sample kind="text">{"Node 4"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads a step with its state and where it leads: “Check the stock, Done, leads to Ask the manager and Write the email”.
+- The zoom buttons have names, so nobody needs a pinch.
+- With reduced motion, the lines stand still and zooming is instant.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `colors.surface` |
+| Step | `colors.bg` |
+| Lines | `colors.lineStrong` |
+| Working | `colors.link` |
+| Done | `colors.success` |
+| Needs you | `colors.warning` |
+| Failed | `colors.danger` |
+| Chosen | `colors.ring` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteWorkflowCanvas(
+  steps = listOf(
+    LiteWorkflowStep("order", "New order", "Trigger", LiteWorkStatus.Done),
+    LiteWorkflowStep("stock", "Check the stock", status = LiteWorkStatus.Running),
+    LiteWorkflowStep("email", "Write the email"),
+  ),
+  links = listOf(
+    LiteWorkflowLink("order", "stock"),
+    LiteWorkflowLink("stock", "email", "In stock"),
+  ),
+  modifier = Modifier.height(480.dp),
+  selectedId = selected,
+  onSelect = { selected = it },
+)
+```

@@ -1,0 +1,71 @@
+<NativePreview of="windows/transcript" label="A drawing of the transcript from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteTranscript`, `LiteTranscriptSegment` | `ScrollViewer` that follows the line that plays |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Playing | Words light up as they are said, and the list scrolls along. |
+| Live | New lines come in at the end. Words that can still change are muted. |
+| Scrolled away | The list stays, and Back to now goes back. |
+
+## Usage
+
+- Lines of the same person sit together under one name.
+- Pass the time of the player, in seconds, to light up the words.
+- Let people press a line to play from there.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the name of the person."><Sample kind="text">{"Maya"}</Sample></Do>
+  <Dont caption="Number the voices when you know them."><Sample kind="text">{"Speaker 1"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Each line is a button when people can play from it, with the person, the words and the time in its name.
+- The colors of the people only support their names.
+- With reduced motion, the list jumps instead of scrolling.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Words that were said | `{ThemeResource LiteFgBrush}` |
+| Words to come | `{ThemeResource LiteFgMutedBrush}` |
+| Line that plays | `{ThemeResource LiteSurfaceBrush}` |
+| Back to now | `{ThemeResource LiteBgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteTranscript x:Name="Transcript"
+                     Time="{x:Bind Player.Seconds, Mode=OneWay}"
+                     CanSeek="True"
+                     SeekRequested="OnSeek" />
+```
+
+```csharp
+Transcript.Segments =
+[
+    new("Maya", 0, 4, "Shall we look at the plan?"),
+    new("Tom", 5, 9, "Yes, I have it open."),
+];
+
+private void OnSeek(object? sender, double seconds) => player.SeekTo(seconds);
+```

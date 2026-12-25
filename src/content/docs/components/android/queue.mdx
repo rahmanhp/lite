@@ -1,0 +1,65 @@
+<NativePreview of="android/queue" label="A drawing of the queue from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteQueue`, `LiteQueueItem` | Rows with a handle that follows the finger |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The handle, the text and the buttons you set. |
+| Dragging | The row lifts and the others make room. |
+| Empty | The queue goes away. It needs no empty state. |
+
+## Usage
+
+- Put it right above the prompt input, with the same width. The first row is sent first.
+- Long messages are cut after two lines.
+- Edit puts the text back in the prompt input and takes the row away.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep the words people wrote."><Sample kind="text">{"Then check it on a phone"}</Sample></Do>
+  <Dont caption="Rewrite the message for them."><Sample kind="text">{"User wants a mobile test"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The order can be changed without dragging: TalkBack has the actions “Move up” and “Move down” on every row.
+- The new place is announced: “Moved to 2 of 3”.
+- Every button has the message in its name.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Row | `colors.bg` |
+| Text | `colors.fg` |
+| Handle and count | `colors.fgMuted` |
+| Border | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var waiting by remember { mutableStateOf(emptyList<LiteQueueItem>()) }
+
+LiteQueue(
+  items = waiting,
+  onItemsChange = { waiting = it },
+  onSendNow = { item -> chat.send(item.text) },
+  onEdit = { item -> draft = item.text },
+)
+```

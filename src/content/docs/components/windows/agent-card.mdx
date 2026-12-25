@@ -1,0 +1,74 @@
+<NativePreview of="windows/agent-card" label="A drawing of the agent card from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteAgentCard`, `LiteAgentFact` | `TextBlock`s and a `FontIcon` in a `Border`, with your own buttons |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Idle | Ready for work (default). |
+| Working | A ring around the dot, and what the agent does now. |
+| Needs you | What you need, with the answer as a button. |
+| Done | The result. |
+| Failed | The reason, and a way to start again. |
+
+## Usage
+
+- Use a grid of cards for a team of agents, and a subagent tree when one agent started the others.
+- Two or three facts are enough. The rest belongs on the page of the agent.
+- Use one primary button at most, and only when the agent needs an answer.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what it is for."><Sample kind="text">{"Finds and compares sources"}</Sample></Do>
+  <Dont caption="Show the settings."><Sample kind="text">{"temperature 0.7"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The state is written in words and announced when it changes.
+- The dot is decoration. Narrator skips it, and it stands still with reduced motion.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Name | `{ThemeResource LiteFgBrush}` |
+| Role | `{ThemeResource LiteFgMutedBrush}` |
+| Tools | `{ThemeResource LiteMutedBrush}` |
+| Working | `{ThemeResource LitePrimarySubtleBrush}` |
+| Needs you | `{ThemeResource LiteWarningSubtleBrush}` |
+| Failed | `{ThemeResource LiteDangerSubtleBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteAgentCard x:Name="Researcher"
+                    AgentName="Researcher"
+                    Role="Finds and compares sources"
+                    Status="Running"
+                    Activity="Reading 4 pages about Kyoto">
+  <lite:LiteAgentCard.Actions>
+    <Button Content="Stop" Click="OnStop" />
+  </lite:LiteAgentCard.Actions>
+</lite:LiteAgentCard>
+```
+
+```csharp
+Researcher.Tools = ["Search", "Browser"];
+Researcher.Facts = [new("Time", "1m 12s")];
+```

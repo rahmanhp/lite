@@ -1,0 +1,72 @@
+<NativePreview of="windows/subagent-tree" label="A drawing of the subagent tree from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteSubagentTree`, `LiteAgentNode` | A button per agent that opens and closes, with lines between them |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The state, the name, the task and the time of each agent. |
+| Picked | A muted row. Show the messages of that agent next to the tree. |
+| Closed | The agents below are hidden. All are open at the start. |
+
+## Usage
+
+- A new agent comes in under the one that started it.
+- Two or three levels are enough. Deeper trees are hard to read on a narrow screen.
+- For how long each step took, use a run timeline.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the agent was asked to do."><Sample kind="text">{"Collect 5 price lists"}</Sample></Do>
+  <Dont caption="Leave people guessing."><Sample kind="text">{"Subagent 3"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads a row as one line: “Research, Done, Found 12 places, 48s”.
+- A row with agents below says if it is open or closed.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Lines | `{ThemeResource LiteLineStrongBrush}` |
+| Picked | `{ThemeResource LiteMutedBrush}` |
+| Name | `{ThemeResource LiteFgBrush}` |
+| Task and time | `{ThemeResource LiteFgMutedBrush}` |
+| Failed | `{ThemeResource LiteDangerBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteSubagentTree x:Name="Tree" CanSelect="True" SelectedIdChanged="OnAgentPicked" />
+```
+
+```csharp
+Tree.Agents =
+[
+    new("lead", "Lead", LiteWorkStatus.Running, "Plans the trip")
+    {
+        Children =
+        [
+            new("research", "Research", LiteWorkStatus.Done, "Found 12 places", "48s"),
+            new("write", "Writer", Task: "Waits for the others"),
+        ],
+    },
+];
+```

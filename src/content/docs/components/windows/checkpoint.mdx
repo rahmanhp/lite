@@ -1,0 +1,61 @@
+<NativePreview of="windows/checkpoint" label="A drawing of the checkpoint from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteCheckpoint` | A line with a `TextBlock` and a button that asks once more |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The name, the time and Restore. |
+| Asking | What goes away, with Cancel and Go back. |
+| Restored | A label in place of the button. |
+
+## Usage
+
+- Put it between messages, over the full width of the conversation.
+- Save one before each change to files, not after every message.
+- After going back, hide or mute the messages below it.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the moment."><Sample kind="text">{"Before the dark theme"}</Sample></Do>
+  <Dont caption="Number the versions."><Sample kind="text">{"Checkpoint 14"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Restore asks once more in the same place, with Cancel as the safe answer.
+- The result is announced: “Before the dark theme, Restored”.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line | `{ThemeResource LiteLineBrush}` |
+| Name | `{ThemeResource LiteFgBrush}` |
+| Time | `{ThemeResource LiteFgMutedBrush}` |
+| Restored | `{ThemeResource LitePrimarySubtleBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteCheckpoint Title="Before the redesign"
+                     Details="9:41"
+                     Warning="The 3 messages below go away."
+                     CanRestore="True"
+                     RestoreClick="OnRestore" />
+```

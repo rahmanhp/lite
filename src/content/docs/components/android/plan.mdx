@@ -1,0 +1,69 @@
+<NativePreview of="android/plan" label="A drawing of the plan from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LitePlan`, `LitePlanStep` | A numbered list of `Text` in a card, with `LiteButton`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Writing | Steps come in one by one. There is nothing to press yet. |
+| Ready | Start and Edit plan at the end (default). |
+| Approved | The buttons go away. The plan stays in the conversation as a record. |
+
+## Usage
+
+- Show a plan before work that takes long or changes many things. For one small change, just do it.
+- Use three to seven steps, and put the smaller parts of a step in its details.
+- After Start, show the progress with a task list.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what will happen, in words people know."><Sample kind="text">{"Add dark values to the colors"}</Sample></Do>
+  <Dont caption="Describe the work in general."><Sample kind="text">{"Implementation"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the number of a step with its text.
+- The end of the writing is announced once, not every step.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `colors.bg` |
+| Border | `colors.line` |
+| Number | `colors.fgMuted` |
+| Border of a number | `colors.lineStrong` |
+| Details | `colors.fgMuted` |
+| Start | `colors.primary` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LitePlan(
+  title = "Move the shop to a new server",
+  steps = listOf(
+    LitePlanStep("data", "Copy the data", "About 2 GB, the shop stays open"),
+    LitePlanStep("test", "Test every page"),
+    LitePlanStep("address", "Switch the address"),
+  ),
+  note = "About an hour",
+  onStart = agent::start,
+  onEdit = { editing = true },
+)
+```

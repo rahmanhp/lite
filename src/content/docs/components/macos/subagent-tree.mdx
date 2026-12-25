@@ -1,0 +1,67 @@
+<NativePreview of="macos/subagent-tree" label="A drawing of the subagent tree from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteSubagentTree`, `LiteAgentNode` | A row per agent that opens and closes, with lines between them |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The state, the name, the task and the time of each agent. |
+| Picked | A muted row. Show the messages of that agent next to the tree. |
+| Closed | The agents below are hidden. All are open at the start. |
+
+## Usage
+
+- A new agent comes in under the one that started it.
+- Two or three levels are enough. Deeper trees are hard to read on a narrow screen.
+- For how long each step took, use a run timeline.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the agent was asked to do."><Sample kind="text">{"Collect 5 price lists"}</Sample></Do>
+  <Dont caption="Leave people guessing."><Sample kind="text">{"Subagent 3"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads a row as one line: “Research, Done, Found 12 places, 48s”.
+- A row with agents below says if it is open or closed.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Lines | `LiteTokens.Color.lineStrong` |
+| Picked | `LiteTokens.Color.muted` |
+| Name | `LiteTokens.Color.fg` |
+| Task and time | `LiteTokens.Color.fgMuted` |
+| Failed | `LiteTokens.Color.danger` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteSubagentTree(
+  [
+    LiteAgentNode(id: "lead", name: "Lead", status: .running, task: "Plans the trip", children: [
+      LiteAgentNode(id: "research", name: "Research", status: .done, task: "Found 12 places", time: "48s"),
+      LiteAgentNode(id: "write", name: "Writer", task: "Waits for the others"),
+    ])
+  ],
+  selection: selected,
+  onSelect: { selected = $0 }
+)
+```

@@ -1,0 +1,66 @@
+<NativePreview of="ios/transcript" label="A drawing of the transcript from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTranscript`, `LiteTranscriptSegment` | `ScrollView` that follows the line that plays |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Playing | Words light up as they are said, and the list scrolls along. |
+| Live | New lines come in at the end. Words that can still change are muted. |
+| Scrolled away | The list stays, and Back to now goes back. |
+
+## Usage
+
+- Lines of the same person sit together under one name.
+- Pass the time of the player, in seconds, to light up the words.
+- Let people press a line to play from there.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the name of the person."><Sample kind="text">{"Maya"}</Sample></Do>
+  <Dont caption="Number the voices when you know them."><Sample kind="text">{"Speaker 1"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Each line is a button when people can play from it, with the person, the words and the time in its name.
+- The colors of the people only support their names.
+- With reduced motion, the list jumps instead of scrolling.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Words that were said | `LiteTokens.Color.fg` |
+| Words to come | `LiteTokens.Color.fgMuted` |
+| Line that plays | `LiteTokens.Color.surface` |
+| Back to now | `LiteTokens.Color.bg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteTranscript(
+  [
+    LiteTranscriptSegment(id: "1", speaker: "Maya", start: 0, end: 4, text: "Shall we look at the plan?"),
+    LiteTranscriptSegment(id: "2", speaker: "Tom", start: 5, end: 9, text: "Yes, I have it open."),
+  ],
+  time: player.time,
+  onSeek: { seconds in player.seek(to: seconds) }
+)
+.frame(maxHeight: 360)
+```

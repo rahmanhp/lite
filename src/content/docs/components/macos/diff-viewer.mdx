@@ -1,0 +1,69 @@
+<NativePreview of="macos/diff-viewer" label="A drawing of the diff viewer from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteDiffViewer` | A row of `Text` per line, with an `AttributedString` for the changed words |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One column | Removed lines above the added ones (default). The best choice on a narrow screen. |
+| Side by side | The old file on the left and the new one on the right. |
+| Folded | Long parts without changes hide behind a button. |
+| Waiting, Accepted, Rejected | The answer to a change. Waiting shows Accept and Reject. |
+
+## Usage
+
+- Give it two texts and it finds the changes itself. No patch format is needed.
+- Show one viewer per file, with the whole path as the name.
+- Give the side by side view at least 640 points of width.
+
+## Content
+
+<DoDont>
+  <Do caption="Show the whole path."><Sample kind="text">{"src/shop/cart.ts"}</Sample></Do>
+  <Dont caption="Show only a number."><Sample kind="text">{"File 3 of 8"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Added and removed lines have a sign and a word, not only a color.
+- The header says how much changed: “1 line added, 2 lines removed”.
+- Long lines wrap instead of scrolling sideways.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Header and line numbers | `LiteTokens.Color.surface` |
+| Added | `LiteTokens.Color.successSubtle` |
+| Removed | `LiteTokens.Color.dangerSubtle` |
+| Line | `LiteTokens.Color.fg` |
+| Border | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteDiffViewer(
+  "Sources/Shop/Cart.swift",
+  before: file.before,
+  after: file.after,
+  view: view,
+  onViewChange: { view = $0 },
+  status: change.status,
+  onAccept: change.accept,
+  onReject: change.reject
+)
+```

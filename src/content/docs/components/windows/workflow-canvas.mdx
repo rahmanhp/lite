@@ -1,0 +1,77 @@
+<NativePreview of="windows/workflow-canvas" label="A drawing of the workflow canvas from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteWorkflowCanvas`, `LiteWorkflowStep`, `LiteWorkflowLink` | `ScrollViewer` with zoom, a `Canvas` for the lines and a button per step |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Not started | A dashed ring and a gray line. |
+| Working | A blue border, and the line into the step moves. |
+| Needs you, Failed | A border in the warning or danger color, with the reason in the details. |
+| Done | A check. The lines between finished steps turn green. |
+| Chosen | A ring. Show the settings of that step next to the canvas. |
+
+## Usage
+
+- Steps are laid out by themselves. Set a position to place one yourself, and save it when people move it.
+- Use from left to right in wide windows, and from top to bottom in narrow ones.
+- It fills the height you give it. Give it at least 360 points.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what the step does."><Sample kind="text">{"Check the stock"}</Sample></Do>
+  <Dont caption="Name the type of the step."><Sample kind="text">{"Node 4"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads a step with its state and where it leads: “Check the stock, Done, leads to Ask the manager and Write the email”.
+- The zoom buttons have names, so nobody needs a pinch.
+- With reduced motion, the lines stand still and zooming is instant.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `{ThemeResource LiteSurfaceBrush}` |
+| Step | `{ThemeResource LiteBgBrush}` |
+| Lines | `{ThemeResource LiteLineStrongBrush}` |
+| Working | `{ThemeResource LiteLinkBrush}` |
+| Done | `{ThemeResource LiteSuccessBrush}` |
+| Needs you | `{ThemeResource LiteWarningBrush}` |
+| Failed | `{ThemeResource LiteDangerBrush}` |
+| Chosen | `{ThemeResource LiteRingBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteWorkflowCanvas x:Name="Workflow"
+                         Height="480"
+                         CanSelect="True"
+                         SelectedIdChanged="OnStepPicked" />
+```
+
+```csharp
+Workflow.Steps =
+[
+    new("order", "New order", "Trigger", LiteWorkStatus.Done),
+    new("stock", "Check the stock", Status: LiteWorkStatus.Running),
+    new("email", "Write the email"),
+];
+Workflow.Links = [new("order", "stock"), new("stock", "email", "In stock")];
+```

@@ -1,0 +1,71 @@
+<NativePreview of="macos/agent-card" label="A drawing of the agent card from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteAgentCard`, `LiteAgentFact` | `Text` and an SF Symbol in a card, with your own buttons |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Idle | Ready for work (default). |
+| Working | A ring around the dot, and what the agent does now. |
+| Needs you | What you need, with the answer as a button. |
+| Done | The result. |
+| Failed | The reason, and a way to start again. |
+
+## Usage
+
+- Use a grid of cards for a team of agents, and a subagent tree when one agent started the others.
+- Two or three facts are enough. The rest belongs on the page of the agent.
+- Use one primary button at most, and only when the agent needs an answer.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what it is for."><Sample kind="text">{"Finds and compares sources"}</Sample></Do>
+  <Dont caption="Show the settings."><Sample kind="text">{"temperature 0.7"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The state is written in words and announced when it changes.
+- The dot is decoration. VoiceOver skips it, and it stands still with reduced motion.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Name | `LiteTokens.Color.fg` |
+| Role | `LiteTokens.Color.fgMuted` |
+| Tools | `LiteTokens.Color.muted` |
+| Working | `LiteTokens.Color.primarySubtle` |
+| Needs you | `LiteTokens.Color.warningSubtle` |
+| Failed | `LiteTokens.Color.dangerSubtle` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteAgentCard(
+  "Researcher",
+  role: "Finds and compares sources",
+  status: .running,
+  activity: "Reading 4 pages about Kyoto",
+  tools: ["Search", "Browser"],
+  facts: [LiteAgentFact("Time", value: "1m 12s")]
+) {
+  Button("Stop", action: agent.stop)
+    .buttonStyle(.lite(.bordered))
+}
+```

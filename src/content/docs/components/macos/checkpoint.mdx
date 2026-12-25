@@ -1,0 +1,63 @@
+<NativePreview of="macos/checkpoint" label="A drawing of the checkpoint from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteCheckpoint` | A line with `Text` and a `Button` that asks once more |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Default | The name, the time and Restore. |
+| Asking | What goes away, with Cancel and Go back. |
+| Restored | A label in place of the button. |
+
+## Usage
+
+- Put it between messages, over the full width of the conversation.
+- Save one before each change to files, not after every message.
+- After going back, hide or mute the messages below it.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the moment."><Sample kind="text">{"Before the dark theme"}</Sample></Do>
+  <Dont caption="Number the versions."><Sample kind="text">{"Checkpoint 14"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Restore asks once more in the same place, with Cancel as the safe answer.
+- The result is announced: “Before the dark theme, Restored”.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line | `LiteTokens.Color.line` |
+| Name | `LiteTokens.Color.fg` |
+| Time | `LiteTokens.Color.fgMuted` |
+| Restored | `LiteTokens.Color.primarySubtle` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteCheckpoint(
+  "Before the redesign",
+  details: "9:41",
+  isRestored: restored == checkpoint.id,
+  warning: "The 3 messages below go away.",
+  onRestore: { goBack(to: checkpoint) }
+)
+```

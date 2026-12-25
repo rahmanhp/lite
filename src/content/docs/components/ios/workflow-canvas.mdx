@@ -1,0 +1,77 @@
+<NativePreview of="ios/workflow-canvas" label="A drawing of the workflow canvas from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteWorkflowCanvas`, `LiteWorkflowStep`, `LiteWorkflowLink` | A `Canvas` for the lines and a `Button` per step, with drag and pinch gestures |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Not started | A dashed ring and a gray line. |
+| Working | A blue border, and the line into the step moves. |
+| Needs you, Failed | A border in the warning or danger color, with the reason in the details. |
+| Done | A check. The lines between finished steps turn green. |
+| Chosen | A ring. Show the settings of that step next to the canvas. |
+
+## Usage
+
+- Steps are laid out by themselves. Set a position to place one yourself, and save it when people move it.
+- Use from top to bottom on phones, and from left to right on tablets.
+- It fills the height you give it. Give it at least 360 points.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what the step does."><Sample kind="text">{"Check the stock"}</Sample></Do>
+  <Dont caption="Name the type of the step."><Sample kind="text">{"Node 4"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads a step with its state and where it leads: “Check the stock, Done, leads to Ask the manager and Write the email”.
+- The zoom buttons have names, so nobody needs a pinch.
+- With reduced motion, the lines stand still and zooming is instant.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Background | `LiteTokens.Color.surface` |
+| Step | `LiteTokens.Color.bg` |
+| Lines | `LiteTokens.Color.lineStrong` |
+| Working | `LiteTokens.Color.link` |
+| Done | `LiteTokens.Color.success` |
+| Needs you | `LiteTokens.Color.warning` |
+| Failed | `LiteTokens.Color.danger` |
+| Chosen | `LiteTokens.Color.ring` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteWorkflowCanvas(
+  [
+    LiteWorkflowStep(id: "order", title: "New order", details: "Trigger", status: .done, systemImage: "cart"),
+    LiteWorkflowStep(id: "stock", title: "Check the stock", status: .running),
+    LiteWorkflowStep(id: "email", title: "Write the email"),
+  ],
+  links: [
+    LiteWorkflowLink(from: "order", to: "stock"),
+    LiteWorkflowLink(from: "stock", to: "email", label: "In stock"),
+  ],
+  selection: selected,
+  onSelect: { selected = $0 }
+)
+.frame(height: 480)
+```

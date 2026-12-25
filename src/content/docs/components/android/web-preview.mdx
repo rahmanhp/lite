@@ -1,0 +1,69 @@
+<NativePreview of="android/web-preview" label="A drawing of the web preview from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteWebPreview` | `WebView` in an `AndroidView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | The page, with Back, Forward and Reload (default). |
+| Loading | A line moves under the header. |
+| Error | What happened and what to do next. |
+| Desktop, Tablet, Phone | The page at that width, scaled down when it does not fit. |
+
+## Usage
+
+- It fills the height you give it. Give it at least 360 points.
+- Inside an artifact panel, use it as the preview of a web page.
+- The app needs the `INTERNET` permission for pages from the web.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what the page is."><Sample kind="title">{"Shop"}</Sample></Do>
+  <Dont caption="Use the address as the title."><Sample kind="title">{"localhost:3000"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the title before the page.
+- The sizes say which one is on, and the start of loading is announced.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Behind the page | `colors.surface` |
+| Border | `colors.line` |
+| Address | `colors.muted` |
+| Loading line | `colors.primary` |
+| Size that is on | `colors.primarySubtle` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var device by remember { mutableStateOf(LiteWebDevice.Desktop) }
+
+LiteWebPreview(
+  title = "Shop",
+  modifier = Modifier.height(480.dp),
+  url = "http://10.0.2.2:3000",
+  address = "localhost:3000",
+  device = device,
+  onDeviceChange = { device = it },
+  onOpen = { openInBrowser() },
+)
+```
