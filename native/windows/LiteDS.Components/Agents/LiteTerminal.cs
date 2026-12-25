@@ -86,7 +86,7 @@ public sealed partial class LiteTerminal : UserControl
         AutomationProperties.SetName(_scroll, title);
         bool isFollowing = _isFollowing;
         _scroll.Content = output;
-        var card = _kit.Card(Kit.Column(0, header, _kit.Line(), Kit.Take(_scroll)), 0);
+        var card = _kit.Card(Kit.Column(0, header, _kit.Line(), _kit.Host(_scroll)), 0);
         card.Background = _kit.Brush("LiteSurface");
         Content = card;
         if (!isFollowing) return;

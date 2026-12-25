@@ -188,7 +188,7 @@ public sealed partial class LiteWorkflowCanvas : UserControl
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
         };
-        canvas.Children.Add(Kit.Take(_lines));
+        canvas.Children.Add(_kit.Host(_lines));
         DrawLines();
         foreach (var step in Steps) canvas.Children.Add(Card(step));
         _scroll.Content = canvas;
@@ -209,7 +209,7 @@ public sealed partial class LiteWorkflowCanvas : UserControl
                 _kit.IconButton("\uE9A6", Kit.Words.ShowEverything, ShowEverything)),
         };
         var room = new Grid();
-        room.Children.Add(Kit.Take(_scroll));
+        room.Children.Add(_kit.Host(_scroll));
         room.Children.Add(controls);
         var card = _kit.Card(room, 0);
         card.Background = _kit.Brush("LiteSurface");

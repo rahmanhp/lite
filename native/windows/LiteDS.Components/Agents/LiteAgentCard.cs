@@ -135,7 +135,7 @@ public sealed partial class LiteAgentCard : UserControl
     {
         var facts = Kit.Row(20);
         foreach (var fact in Facts) facts.Children.Add(Kit.Column(2, _kit.Text(fact.Label, "ChatCaption"), Value(fact.Value)));
-        return Kit.Columns("*,Auto", 12, facts, Actions is null ? null : Kit.Take(Actions));
+        return Kit.Columns("*,Auto", 12, facts, Actions is null ? null : _kit.Host(Actions));
     }
 
     private TextBlock Value(string value)

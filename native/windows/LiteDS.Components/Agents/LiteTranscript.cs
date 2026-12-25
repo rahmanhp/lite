@@ -121,8 +121,8 @@ public sealed partial class LiteTranscript : UserControl
         _scroll.Content = lines;
         _back.Content = Kit.Row(8, new FontIcon { Glyph = Kit.Down, FontSize = 12 }, new TextBlock { Text = Kit.Words.BackToNow });
         var body = new Grid();
-        body.Children.Add(Kit.Take(_scroll));
-        body.Children.Add(Kit.Take(_back));
+        body.Children.Add(_kit.Host(_scroll));
+        body.Children.Add(_kit.Host(_back));
         Content = Kit.Say(_kit.Card(body, 0), Kit.Words.Transcript);
     }
 

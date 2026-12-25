@@ -166,7 +166,7 @@ public sealed partial class LiteArtifactPanel : UserControl
 
     private FrameworkElement? Body(bool hasCode)
     {
-        if (!hasCode || (Preview is not null && !ShowsCode)) return Preview is null ? null : Kit.Take(Preview);
+        if (!hasCode || (Preview is not null && !ShowsCode)) return Preview is null ? null : _kit.Host(Preview);
         var code = _kit.Code(Code!);
         code.TextWrapping = TextWrapping.NoWrap;
         code.VerticalAlignment = VerticalAlignment.Top;

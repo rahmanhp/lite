@@ -52,6 +52,7 @@ internal sealed class Kit
 
     private readonly UserControl _owner;
     private readonly Action _update;
+    private readonly Dictionary<FrameworkElement, Border> _hosts = [];
     private List<Control> _buttons = [];
     private bool _isReady;
 
@@ -293,18 +294,11 @@ internal sealed class Kit
     public Border Pill(UIElement content, string background) =>
         new() { Background = Brush(background), CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3, 10, 3), VerticalAlignment = VerticalAlignment.Center, Child = content };
 
-    /// <summary>Takes an element that stays the same out of the old tree, so it can go into the new one.</summary>
-    public static T Take<T>(T element) where T : FrameworkElement
+    /// <summary>Puts an element that stays the same in the new tree, and takes it out of the old one first.</summary>
+    public Border Host(FrameworkElement element)
     {
-        switch (element.Parent)
-        {
-            case Panel panel: panel.Children.Remove(element); break;
-            case Border border: border.Child = null; break;
-            case ScrollViewer scroller: scroller.Content = null; break;
-            case ContentControl control: control.Content = null; break;
-            case UserControl control: control.Content = null; break;
-        }
-        return element;
+        if (_hosts.Remove(element, out var old)) old.Child = null;
+        return _hosts[element] = new Border { Child = element };
     }
 
     /// <summary>Runs an animation while the element is on screen. Does nothing when people turned animations off.</summary>

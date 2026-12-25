@@ -77,7 +77,6 @@ public sealed partial class LiteVoiceOrb : UserControl
     public LiteVoiceOrb()
     {
         _kit = new Kit(this, Update);
-        Loaded += (_, _) => Spin();
         Unloaded += (_, _) => _spin?.Stop();
         _kit.Update();
     }
@@ -114,7 +113,6 @@ public sealed partial class LiteVoiceOrb : UserControl
     private void OnStatusChanged()
     {
         _kit.Changed();
-        Spin();
         this.Announce(Word);
     }
 
@@ -125,6 +123,8 @@ public sealed partial class LiteVoiceOrb : UserControl
         for (int i = 0; i < Clouds.Length; i++)
         {
             var (color, x, y, radius, _) = Clouds[i];
+            // An angle of its own per layer, going on from where the old one is.
+            _turns[i] = new RotateTransform { Angle = _turns[i].Angle };
             var layer = new Grid { Width = side, Height = side, RenderTransform = _turns[i], RenderTransformOrigin = new Point(0.5, 0.5) };
             layer.Children.Add(Glow(_kit.Color(color), x * side, y * side, radius * side, (0, 1), (0.45, 0.85), (1, 0)));
             colors.Children.Add(layer);
@@ -135,9 +135,9 @@ public sealed partial class LiteVoiceOrb : UserControl
         colors.Children.Add(Glow(white, side / 2, side / 2, side / 2, (0.75, 0), (1, 0.25)));
 
         var center = new Vector3((float)side / 2, (float)side / 2, 0);
-        var transition = Kit.Moves ? new Vector3Transition { Duration = TimeSpan.FromMilliseconds(167) } : null;
-        _halo = new Ellipse { Width = side, Height = side, Fill = _kit.Brush("LitePrimary"), CenterPoint = center, ScaleTransition = transition };
-        _ball = new Border { Width = side, Height = side, CornerRadius = new CornerRadius(side / 2), Child = colors, CenterPoint = center, ScaleTransition = transition };
+        static Vector3Transition? Transition() => Kit.Moves ? new Vector3Transition { Duration = TimeSpan.FromMilliseconds(167) } : null;
+        _halo = new Ellipse { Width = side, Height = side, Fill = _kit.Brush("LitePrimary"), CenterPoint = center, ScaleTransition = Transition() };
+        _ball = new Border { Width = side, Height = side, CornerRadius = new CornerRadius(side / 2), Child = colors, CenterPoint = center, ScaleTransition = Transition() };
         var orb = new Grid { Margin = new Thickness(side * 0.12), HorizontalAlignment = HorizontalAlignment.Center };
         orb.Children.Add(_halo);
         orb.Children.Add(_ball);
@@ -146,6 +146,7 @@ public sealed partial class LiteVoiceOrb : UserControl
         Content = Kit.Column(16, orb, label);
         AutomationProperties.SetName(this, Word);
         Swell();
+        Spin();
     }
 
     private static Ellipse Glow(Windows.UI.Color color, double x, double y, double radius, params (double Place, double Opacity)[] stops)

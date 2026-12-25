@@ -200,7 +200,7 @@ public sealed partial class LiteWebPreview : UserControl
             AutomationProperties.SetName(_web, Title);
             _web.Visibility = Shown(!hasFailed && Status == LiteWebPreviewStatus.Ready);
             _web.MaxWidth = Device switch { LiteWebDevice.Tablet => 768, LiteWebDevice.Phone => 375, _ => double.PositiveInfinity };
-            page.Children.Add(Kit.Take(_web));
+            page.Children.Add(_kit.Host(_web));
         }
         if (hasFailed) page.Children.Add(Failure());
         if (isLoading)
