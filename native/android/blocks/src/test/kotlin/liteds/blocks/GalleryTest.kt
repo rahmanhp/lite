@@ -20,9 +20,11 @@ import androidx.compose.ui.test.onLast
 import java.io.File
 import liteds.components.LiteApprovalStatus
 import liteds.components.LiteConversationItem
+import liteds.components.LiteDay
 import liteds.components.LiteGeneratedImage
 import liteds.components.LiteMaterialTheme
 import liteds.components.LiteModalBottomSheet
+import liteds.components.LiteRichText
 import liteds.tokens.LiteSpace
 import liteds.tokens.LiteTheme
 import org.junit.Rule
@@ -354,6 +356,81 @@ class GalleryTest(private val dark: Boolean) {
     @Test
     fun runTrace() = draw("run-trace") { LiteRunTraceBlock({}, {}) }
 
+    @Test
+    fun writingAssistant() = draw("writing-assistant") {
+        val text = LiteRichText.fromHtml(
+            "<p>Hello everyone,</p><p>We would like to inform you that our studio is going to be opening its doors to visitors on 16 " +
+                "January, from 10:00 until 16:00.</p><p>It would be really very nice if you could come.</p>",
+        )
+        val help = LiteRichText.fromHtml(
+            "<p>Hello everyone,</p><p>Our studio is open on <strong>16 January</strong>.</p><ul><li>10:00 to 16:00, come when you like</li>" +
+                "<li>Meet the team and try the tools</li></ul>",
+        )
+        LiteWritingAssistantBlock(text, {}, LiteWritingSuggestion("Add a list", help), {}, {}, {})
+    }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1500dp-xhdpi")
+    fun agentSetup() = draw("agent-setup") { LiteAgentSetupBlock({}, {}, {}) }
+
+    @Test
+    fun peopleDirectory() = draw("people-directory") { LitePeopleDirectoryBlock({}, {}, bottomBar = { Bar() }) }
+
+    @Test
+    fun shareDialog() = draw("share-dialog") {
+        val people = LiteShareDialogContent().people
+        Surface(Modifier.fillMaxSize(), color = LiteTheme.colors.bg) {
+            LiteShareDialogBlock(
+                listOf(LiteShareMember(people[0], null), LiteShareMember(people[1], 2)), { _, _ -> }, { _, _ -> }, {}, true, {},
+                Modifier.statusBarsPadding().padding(top = LiteSpace.S6),
+            )
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1000dp-xhdpi")
+    fun bookMeeting() = draw("book-meeting") { Meeting(null) }
+
+    @Test
+    fun bookMeetingGuest() = draw("book-meeting-guest") { Meeting("9:30") }
+
+    @Test
+    fun productCatalog() = draw("product-catalog") { LiteProductCatalogBlock(mapOf("mug" to 2), {}, {}, bottomBar = { Bar() }) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1200dp-xhdpi")
+    fun cart() = draw("cart") { LiteCartBlock(LiteCartContent().items, {}, {}, {}, {}, discount = 0.1) }
+
+    @Test
+    fun cartEmpty() = draw("cart-empty") { LiteCartBlock(emptyList(), {}, {}, {}, {}) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1700dp-xhdpi")
+    fun checkout() = draw("checkout") { LiteCheckoutBlock(null, {}, {}, {}) }
+
+    @Test
+    fun checkoutPaid() = draw("checkout-paid") { LiteCheckoutBlock("ana@example.com", {}, {}, {}) }
+
+    @Test
+    fun productReviews() = draw("product-reviews") { LiteProductReviewsBlock(LiteProductReviewsContent().reviews, { _, _ -> }, {}) }
+
+    @Test
+    fun searchPage() = draw("search-page") { LiteSearchPageBlock("launch", {}, {}, bottomBar = { Bar() }) }
+
+    @Test
+    fun feedbackSurvey() = draw("feedback-survey") { LiteFeedbackSurveyBlock({}, {}, initialScore = 4) }
+
+    @Test
+    fun feedbackSurveyReasons() = draw("feedback-survey-reasons") { LiteFeedbackSurveyBlock({}, {}, initialStep = 2, initialScore = 4) }
+
+    @Composable
+    private fun Meeting(time: String?) {
+        LiteBookMeetingBlock(
+            LiteDay(2027, 1, 11), { if (LiteDay(2027, 1, 16) <= it && it <= LiteDay(2027, 1, 17)) emptyList() else MeetingTimes }, {},
+            initialDay = LiteDay(2027, 1, 14), initialTime = time,
+        )
+    }
+
     @Composable
     private fun Workspace(showsResult: Boolean) {
         val content = LiteAgentWorkspaceContent()
@@ -385,6 +462,8 @@ class GalleryTest(private val dark: Boolean) {
     }
 
     companion object {
+        private val MeetingTimes = listOf("9:00", "9:30", "10:30", "13:00", "14:30", "16:00")
+
         @JvmStatic
         @Parameters(name = "dark={0}")
         fun themes() = listOf(false, true)

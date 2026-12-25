@@ -23,7 +23,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import liteds.components.LiteDay
 import liteds.components.LiteMaterialTheme
+import liteds.components.LiteRichText
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -330,6 +332,146 @@ class BlocksTest {
         compose.onAllNodesWithText("Chart maker").onFirst().performScrollTo().performClick()
         compose.onNodeWithText("Draw the chart").assertExists()
         compose.onNodeWithText("Plan the report").assertDoesNotExist()
+    }
+
+    @Test
+    fun theSuggestionIsUsedOnlyWhenPeopleSayYes() {
+        var text by mutableStateOf(LiteRichText.fromHtml("<p>A long text</p>"))
+        var suggestion by mutableStateOf<LiteWritingSuggestion?>(null)
+        show {
+            LiteWritingAssistantBlock(
+                text, { text = it }, suggestion, { suggestion = LiteWritingSuggestion(it.name, LiteRichText.fromHtml("<p>Short</p>")) },
+                { suggestion = null }, {},
+            )
+        }
+        compose.onNodeWithText("Shorter").performScrollTo().performClick()
+        assertEquals("A long text", text.text)
+        compose.onNodeWithText("Use this").performScrollTo().performClick()
+        assertEquals("Short", text.text)
+        compose.onNodeWithText("Undo").performScrollTo().performClick()
+        assertEquals("A long text", text.text)
+    }
+
+    @Test
+    fun anAgentIsMadeWithItsLimits() {
+        var made: LiteAgentDraft? = null
+        show { LiteAgentSetupBlock({ made = it }, {}, {}) }
+        compose.onNodeWithText("Send mail").performScrollTo().performClick()
+        compose.onNodeWithText("Create agent").performClick()
+        assertEquals(setOf("mail", "calendar", "send"), made?.toolIds)
+        assertEquals(20, made?.steps)
+        assertEquals(listOf("ana"), made?.approverIds)
+    }
+
+    @Test
+    fun peopleAreFoundByCity() {
+        var mailed = ""
+        show { LitePeopleDirectoryBlock({}, { mailed = it }) }
+        compose.onNode(hasSetTextAction()).performTextInput("surabaya")
+        compose.onNodeWithText("1 person").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Write to Dina Kusuma").performClick()
+        assertEquals("dina", mailed)
+        compose.onNode(hasSetTextAction()).performTextInput("x")
+        compose.onNodeWithText("Clear all").performClick()
+        compose.onNodeWithText("6 people").assertIsDisplayed()
+    }
+
+    @Test
+    fun accessCanBeTakenAway() {
+        var removed = ""
+        val people = LiteShareDialogContent().people
+        show {
+            LiteShareDialogBlock(
+                listOf(LiteShareMember(people[0], null), LiteShareMember(people[1], 2)), { _, _ -> }, { _, _ -> }, { removed = it }, false, {},
+            )
+        }
+        compose.onNodeWithText("Invite").assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Access of Bima Surya").performClick()
+        compose.onNodeWithText("Remove").performClick()
+        assertEquals("bima", removed)
+    }
+
+    @Test
+    fun aMeetingNeedsANameAndAnEmail() {
+        var booking: LiteMeetingBooking? = null
+        show { LiteBookMeetingBlock(LiteDay(2027, 1, 14), { listOf("9:30") }, { booking = it }) }
+        compose.onNodeWithText("9:30").performScrollTo().performClick()
+        compose.onNodeWithText("Book this time").assertIsNotEnabled()
+        field("Your name").performTextInput("Ana")
+        field("Email").performTextInput("ana@example.com")
+        compose.onNodeWithText("Book this time").performScrollTo().performClick()
+        assertEquals(LiteDay(2027, 1, 14), booking?.day)
+        compose.onNodeWithText("The invitation is on its way to ana@example.com.").assertIsDisplayed()
+    }
+
+    @Test
+    fun productsOnSaleAreFiltered() {
+        show { LiteProductCatalogBlock(emptyMap(), {}, {}) }
+        compose.onNodeWithText("On sale").performScrollTo().performClick()
+        compose.onNodeWithText("2 products").assertIsDisplayed()
+        compose.onNodeWithText("Stone mug").assertDoesNotExist()
+    }
+
+    @Test
+    fun aRemovedProductComesBack() {
+        var items by mutableStateOf(LiteCartContent().items)
+        show { LiteCartBlock(items, { items = it }, {}, {}, {}) }
+        compose.onNodeWithContentDescription("Remove Stone mug").performClick()
+        assertEquals(listOf("lamp", "notebook"), items.map { it.id })
+        compose.onNodeWithText("Undo").performClick()
+        assertEquals(listOf("lamp", "mug", "notebook"), items.map { it.id })
+        field("Discount code").performScrollTo().performTextInput("nope")
+        compose.onNodeWithText("Apply").performClick()
+        compose.onNodeWithText("This code does not work. Check the spelling.").assertExists()
+    }
+
+    @Test
+    fun checkoutSendsTheDetails() {
+        var paid: LiteCheckoutDetails? = null
+        show { LiteCheckoutBlock(null, { paid = it }, {}, {}) }
+        compose.onNodeWithText("Pay $92.00").assertIsNotEnabled()
+        compose.onNodeWithText("Pick it up").performScrollTo().performClick()
+        listOf(
+            "Email" to "ana@example.com", "Full name" to "Ana Putri", "Street and number" to "Main street 1", "City" to "Jakarta",
+            "Postal code" to "10110", "Card number" to "4242 4242 4242 4242", "End date" to "0429", "Security code" to "123",
+        ).forEach { (label, text) -> field(label).performScrollTo().performTextInput(text) }
+        compose.onNodeWithText("Pay $84.00").performClick()
+        assertEquals("4242424242424242", paid?.cardNumber)
+        assertEquals("pickup", paid?.deliveryId)
+    }
+
+    @Test
+    fun reviewsAreFilteredByScore() {
+        show { LiteProductReviewsBlock(LiteProductReviewsContent().reviews, { _, _ -> }, {}) }
+        compose.onNodeWithText("3 stars").performClick()
+        compose.onNodeWithText("No one wrote a review with this score yet.").assertExists()
+        compose.onNodeWithText("Show all").performClick()
+        compose.onNodeWithText("Write a review").performClick()
+        compose.onNodeWithText("Post review").assertIsNotEnabled()
+    }
+
+    @Test
+    fun resultsFollowTheWords() {
+        var query by mutableStateOf("launch")
+        show { LiteSearchPageBlock(query, { query = it }, {}) }
+        compose.onNodeWithText("4 results for “launch”").assertIsDisplayed()
+        compose.onNodeWithText("Files 2").performClick()
+        compose.onNodeWithText("2 results for “launch”").assertIsDisplayed()
+        query = "zzz"
+        compose.onNodeWithText("brand").performClick()
+        assertEquals("brand", query)
+    }
+
+    @Test
+    fun theSurveyAsksThreeQuestions() {
+        var sent: LiteSurveyAnswers? = null
+        show { LiteFeedbackSurveyBlock({ sent = it }, {}, initialScore = 2) }
+        compose.onNodeWithText("Next").performClick()
+        compose.onNodeWithText("Too slow").performClick()
+        compose.onNodeWithText("Next").performClick()
+        compose.onNodeWithText("Send").performClick()
+        assertEquals(LiteSurveyAnswers(2, listOf("Too slow"), ""), sent)
+        compose.onNodeWithText("Thank you").assertIsDisplayed()
     }
 
     private fun field(label: String) = compose.onNode(hasSetTextAction() and hasText(label))
