@@ -139,10 +139,12 @@ public struct LiteParticles: View {
   }
 
   public var body: some View {
+    // Read here: a canvas draws later, and a change that only it reads would not draw again.
+    let dots = specks
     Moving { seconds in
       Canvas { context, area in
         let way = 11 * speed * seconds
-        for speck in specks {
+        for speck in dots {
           let x = share(speck.x + cos(speck.way) * way / area.width) * area.width
           let y = share(speck.y + sin(speck.way) * way / area.height) * area.height
           let side = speck.size * size
@@ -411,23 +413,27 @@ public struct LiteGlobe: View {
 }
 
 /// A blur that grows towards one edge, over a picture or a list that scrolls on: `.overlay(alignment: .bottom) {
-/// LiteProgressiveBlur() }`. It is made of the system's material, so it follows Reduce Transparency.
+/// LiteProgressiveBlur() }`. It is made of the system's material, so it follows Reduce Transparency, and ends in the background
+/// color.
 public struct LiteProgressiveBlur: View {
   let edge: Edge
   let size: CGFloat
+  let background: Color
 
   /// - Parameters:
   ///   - edge: Where the blur is strongest.
   ///   - size: How far it reaches in.
-  public init(edge: Edge = .bottom, size: CGFloat = 96) {
+  ///   - background: The color of the page under it.
+  public init(edge: Edge = .bottom, size: CGFloat = 96, background: Color = LiteTokens.Color.bg) {
     self.edge = edge
     self.size = size
+    self.background = background
   }
 
   public var body: some View {
     let isAcross = edge == .leading || edge == .trailing
     ZStack {
-      ForEach(0..<3, id: \.self) { layer in
+      ForEach(0..<2, id: \.self) { layer in
         // Each layer starts nearer to the edge.
         let start = Double(layer) * 0.25
         Rectangle().fill(.ultraThinMaterial).mask {
@@ -436,6 +442,11 @@ public struct LiteProgressiveBlur: View {
           )
         }
       }
+      // The material has a gray of its own, which would show as a box on the page.
+      LinearGradient(
+        stops: [.init(color: background.opacity(0), location: 0), .init(color: background.opacity(0.9), location: 0.75)], startPoint: away,
+        endPoint: towards
+      )
     }
     .frame(width: isAcross ? size : nil, height: isAcross ? nil : size)
     .decorative()

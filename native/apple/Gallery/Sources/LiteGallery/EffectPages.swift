@@ -135,8 +135,11 @@ struct EffectPage: View {
     panel { Color.clear }
       .liteConfetti(trigger: party)
       .task {
-        try? await Task.sleep(nanoseconds: 300_000_000)
-        party += 1
+        // Again and again, so that there is some in the picture.
+        while !Task.isCancelled {
+          party += 1
+          try? await Task.sleep(nanoseconds: 1_000_000_000)
+        }
       }
   }
 
