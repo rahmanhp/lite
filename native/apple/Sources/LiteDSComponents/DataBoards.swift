@@ -627,7 +627,9 @@ public struct LiteEditableGrid: View {
   @ViewBuilder
   private func cell(_ cell: Cell, _ column: LiteGridColumn, value: String) -> some View {
     if column.kind == .check {
-      Toggle("", isOn: Binding { value == "true" } set: { set(cell, to: "\($0)") }).toggleStyle(.liteCheckbox).labelsHidden().disabled(column.isReadOnly)
+      Toggle(isOn: Binding { value == "true" } set: { set(cell, to: "\($0)") }) { CheckMark(state: value == "true" ? .on : .off) }
+        .toggleStyle(RowToggle())
+        .disabled(column.isReadOnly)
     } else if column.isReadOnly {
       Text(value)
         .font(.body)
