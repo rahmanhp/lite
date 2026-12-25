@@ -73,6 +73,20 @@ struct BlockPage: View {
     "block-agent-workspace",
     "block-run-trace",
     "block-workflow-builder",
+    "block-writing-assistant",
+    "block-agent-setup",
+    "block-people-directory",
+    "block-share-dialog",
+    "block-book-meeting",
+    "block-book-guest",
+    "block-product-catalog",
+    "block-cart",
+    "block-checkout",
+    "block-product-reviews",
+    "block-search-page",
+    "block-survey-score",
+    "block-survey-reasons",
+    "block-api-keys",
     "block-whats-new",
   ].filter { isOnThisSystem($0) }
   let name: String
@@ -81,7 +95,7 @@ struct BlockPage: View {
   /// are only for the Mac.
   private static func isOnThisSystem(_ name: String) -> Bool {
     #if os(iOS)
-    !["block-csv-import", "block-expandable-table", "block-roles-permissions", "block-workflow-builder"].contains(name)
+    !["block-csv-import", "block-expandable-table", "block-roles-permissions", "block-workflow-builder", "block-api-keys"].contains(name)
     #else
     name != "block-list-detail"
     #endif
@@ -126,7 +140,8 @@ struct BlockPage: View {
     case "block-loading-page", "block-assistant-home", "block-offline", "block-load-error":
       LiteAppShellBlock { _ in SharedBlock(name: name) }
     case "block-accept-invite", "block-verify-email", "block-update-required", "block-permission-request", "block-chat-app",
-      "block-account-switcher", "block-share-conversation", "block-direct-messages", "block-voice-assistant", "block-voice-ended":
+      "block-account-switcher", "block-share-conversation", "block-direct-messages", "block-voice-assistant", "block-voice-ended",
+      "block-share-dialog", "block-book-meeting", "block-book-guest":
       SharedBlock(name: name)
     default: Pushed { SharedBlock(name: name) }
     }
@@ -139,12 +154,20 @@ struct BlockPage: View {
   @State private var settings = LiteSettings()
   @State private var permissions = LiteRolePermission.examples
   @State private var steps = LiteWorkflowItem.examples
+  @State private var newKey: LiteNewApiKey? = LiteNewApiKey(name: "Website", secret: "lite_example_7Qm2vX9cTb4LpR8s")
 
   static func size(of name: String) -> CGSize {
     let forms = ["block-connected-apps", "block-privacy-data", "block-knowledge-sources", "block-help-center"]
     if name.hasSuffix("-settings") || forms.contains(name) {
       return CGSize(width: 520, height: 560)
     }
+    if ["block-agent-setup", "block-checkout", "block-product-reviews", "block-share-dialog"].contains(name) {
+      return CGSize(width: 560, height: 700)
+    }
+    if ["block-people-directory", "block-search-page", "block-cart", "block-writing-assistant", "block-api-keys"].contains(name) {
+      return CGSize(width: 600, height: 560)
+    }
+    if name == "block-product-catalog" || name == "block-book-meeting" { return CGSize(width: 760, height: 640) }
     if name == "block-direct-messages" || name == "block-record-panel" || name == "block-expandable-table" {
       return CGSize(width: 760, height: 440)
     }
@@ -230,6 +253,8 @@ struct BlockPage: View {
     case "block-expandable-table": LiteExpandableTableBlock(open: ["LT-2041"])
     case "block-roles-permissions": LiteRolesPermissionsBlock(permissions: $permissions)
     case "block-workflow-builder": LiteWorkflowBuilderBlock(steps: $steps, testing: 2, selection: "sort") {}
+    case "block-api-keys":
+      LiteApiKeysBlock(keys: LiteApiKey.examples, newKey: $newKey, onCreate: { _, _ in }, onRemove: { _ in })
     default: SharedBlock(name: name)
     }
   }
@@ -274,6 +299,15 @@ private struct SharedBlock: View {
   @State private var defaultMethod = "card-1"
   @State private var picture: String? = "2"
   @State private var version = 1
+  @State private var invitation = LiteRichText(html: "<p>Hi all, we are holding an open day on Friday 15 January. Please come.</p>")
+  @State private var suggestion: LiteWritingSuggestion? = LiteWritingSuggestion(
+    helpName: "Friendlier",
+    text: LiteRichText(
+      html: "<p>Hi all, on <strong>Friday 15 January</strong> our doors are open, and we would love to see you.</p>"
+    )
+  )
+  @State private var cart = LiteCartItem.examples
+  @State private var word = "launch"
 
   private let voice = LiteVoiceAssistantContent().talk
   private let tasks = LiteAgentWorkspaceContent().tasks
@@ -403,7 +437,40 @@ private struct SharedBlock: View {
       )
     case "block-run-trace": LiteRunTraceBlock(onRunAgain: {})
     case "block-help-center": LiteHelpCenterBlock(onOpenTopic: { _ in }, onOpenArticle: { _ in }, onContact: {})
+    case "block-writing-assistant", "block-agent-setup", "block-people-directory", "block-share-dialog", "block-book-meeting",
+      "block-book-guest", "block-product-catalog", "block-cart", "block-checkout", "block-product-reviews", "block-search-page",
+      "block-survey-score", "block-survey-reasons":
+      inputs
     default: assistant
+    }
+  }
+
+  @ViewBuilder
+  private var inputs: some View {
+    switch name {
+    case "block-writing-assistant": LiteWritingAssistantBlock(text: $invitation, suggestion: $suggestion, onHelp: { _ in })
+    case "block-agent-setup": LiteAgentSetupBlock(onTest: { _ in }, onCreate: { _ in })
+    case "block-people-directory": LitePeopleDirectoryBlock(onOpen: { _ in }, onMail: { _ in })
+    case "block-share-dialog":
+      LiteShareDialogBlock(
+        members: [
+          LiteShareMember(LitePerson(id: "ana", name: "Ana Putri", details: "ana@example.com"), role: nil),
+          LiteShareMember(LitePerson(id: "bima", name: "Bima Surya", details: "bima@example.com"), role: 2),
+        ],
+        isPublic: $isOff,
+        onInvite: { _, _ in },
+        onChangeRole: { _, _ in },
+        onRemove: { _ in }
+      )
+    case "block-book-meeting": LiteBookMeetingBlock(times: { _ in ["9:00", "9:30", "11:00", "13:30", "16:00"] }, onBook: { _ in })
+    case "block-book-guest": LiteBookMeetingBlock(time: "9:30", times: { _ in [] }, onBook: { _ in })
+    case "block-product-catalog": LiteProductCatalogBlock(cart: ["mug": 2], onAdd: { _ in }, onOpen: { _ in })
+    case "block-cart": LiteCartBlock(items: $cart, discount: 0.1, onCheckout: {}, onShop: {})
+    case "block-checkout": LiteCheckoutBlock(paidEmail: nil, onPay: { _ in }, onDone: {})
+    case "block-product-reviews": LiteProductReviewsBlock(reviews: LiteReview.examples, onPost: { _, _ in })
+    case "block-search-page": LiteSearchPageBlock(query: $word, onOpen: { _ in })
+    case "block-survey-score": LiteFeedbackSurveyBlock(score: 4, onSend: { _ in }, onClose: {})
+    default: LiteFeedbackSurveyBlock(step: 2, score: 4, onSend: { _ in }, onClose: {})
     }
   }
 

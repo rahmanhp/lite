@@ -60,6 +60,80 @@ final class LiteBlocksTests: XCTestCase {
     XCTAssertEqual(LiteRunTraceBlock.ids(of: "nobody", in: agents), [])
   }
 
+  func testASuggestionKeepsItsBoldWords() {
+    let line = LiteTextBlock(.bullets, runs: [LiteTextRun("On "), LiteTextRun("Friday", style: LiteTextStyle(isBold: true))])
+    let words = LiteWritingAssistantBlock.words(line)
+    XCTAssertEqual(String(words.characters), "•  On Friday")
+    XCTAssertEqual(words.runs.compactMap(\.inlinePresentationIntent).filter { $0 == .stronglyEmphasized }.count, 1)
+  }
+
+  func testPeopleAreFoundByEveryFilterTogether() {
+    let people = LitePeopleDirectoryContent().people
+    XCTAssertEqual(LitePeopleDirectoryBlock.found(people, query: " engineer ").map(\.id), ["citra", "eko"])
+    XCTAssertEqual(LitePeopleDirectoryBlock.found(people, query: "", teams: ["Design"], isToday: true).map(\.id), ["ana"])
+    XCTAssertEqual(LitePeopleDirectoryBlock.found(people, query: "", teams: ["Design"], cities: ["Surabaya"]).count, 0)
+  }
+
+  func testPeopleWithAccessCannotBeAddedAgain() {
+    let people = LiteShareDialogContent().people
+    let free = LiteShareDialogBlock.free(people, members: [LiteShareMember(people[0], role: nil), LiteShareMember(people[2], role: 1)])
+    XCTAssertEqual(free.map(\.id), ["bima", "dina", "eko"])
+  }
+
+  func testProductsAreSorted() {
+    let products = LiteProductCatalogContent().products
+    XCTAssertEqual(LiteProductCatalogBlock.sorted(products, by: .popular).first?.id, "notebook")
+    XCTAssertEqual(LiteProductCatalogBlock.sorted(products, by: .low).map(\.price), [12, 18, 34, 48, 86, 240])
+    XCTAssertEqual(LiteProductCatalogBlock.sorted(products, by: .high).first?.id, "chair")
+  }
+
+  func testACartCountsEveryPiece() {
+    XCTAssertEqual(LiteCartBlock.subtotal(of: LiteCartItem.examples), 96)
+  }
+
+  func testCardDigitsAreGroupedButKeptPlain() {
+    XCTAssertEqual(LiteCheckoutBlock.digits("4242 42a42 / 1", max: 8), "42424242")
+    XCTAssertEqual(LiteCheckoutBlock.grouped("4242424", by: 4, separator: " "), "4242 424")
+    XCTAssertEqual(LiteCheckoutBlock.grouped("08", by: 2, separator: " / "), "08")
+    XCTAssertEqual(LiteCheckoutBlock.grouped("", by: 2, separator: " / "), "")
+  }
+
+  func testAnOrderNeedsEveryDetail() {
+    var details = LiteCheckoutDetails(
+      email: "ana@example.com",
+      country: "ID",
+      name: "Ana Putri",
+      street: "Jalan Contoh 1",
+      city: "Jakarta",
+      postalCode: "10110",
+      cardNumber: "4242424242424242",
+      cardEnd: "0828",
+      cardCode: "123"
+    )
+    XCTAssertTrue(LiteCheckoutBlock.isComplete(details))
+    details.city = " "
+    XCTAssertFalse(LiteCheckoutBlock.isComplete(details))
+  }
+
+  func testReviewsAreFilteredAndSorted() {
+    let reviews = LiteReview.examples
+    XCTAssertEqual(LiteProductReviewsBlock.shown(reviews, only: nil, order: .low).map(\.stars), [2, 4, 5])
+    XCTAssertEqual(LiteProductReviewsBlock.shown(reviews, only: 4, order: .newest).map(\.id), ["b"])
+    XCTAssertEqual(LiteProductReviewsBlock.shown(reviews, only: 1, order: .newest).count, 0)
+  }
+
+  func testTheFoundWordIsMarkedEveryTime() {
+    let marked = LiteSearchPageBlock.marked("Launch the launch", "LAUNCH")
+    XCTAssertEqual(String(marked.characters), "Launch the launch")
+    XCTAssertEqual(marked.runs.filter { $0.backgroundColor != nil }.count, 2)
+    XCTAssertEqual(LiteSearchPageBlock.found(LiteSearchPageContent().results, query: "brand").map(\.id), ["4", "6"])
+  }
+
+  func testAnEmailForAMeetingNeedsADomain() {
+    XCTAssertTrue(LiteBookMeetingBlock.isEmail(" ana@example.com "))
+    XCTAssertFalse(LiteBookMeetingBlock.isEmail("ana@example"))
+  }
+
   #if os(macOS)
   func testAStepComesAfterTheChosenOne() {
     let steps = LiteWorkflowItem.examples
