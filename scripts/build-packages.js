@@ -1,10 +1,11 @@
 /**
  * Builds the @liteds/* packages into packages/<name>/dist (git-ignored): the token packages and css from tokens/*.json and
- * src/styles/, react from src/components/ui (compiled with tsc). The CLI needs no build. Publish with
+ * src/styles/, react from src/components/ui (compiled with tsc), vue from packages/vue/src (Vite and vue-tsc). The CLI
+ * needs no build. Publish with
  * `npm publish packages/<name>` (dist-tag `next`).
  */
-const { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } = require("node:fs");
-const { join } = require("node:path");
+const { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } = require("node:fs");
+const { dirname, join, relative } = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { ROOT, buildCss, buildSwift, buildKotlin, buildXaml, buildReactNative } = require("./build-tokens.js");
 const { PACKAGES } = require("./package-version.js");
@@ -98,14 +99,84 @@ function react() {
   rmSync(stage, { recursive: true, force: true });
 }
 
-module.exports = { plainCss, tokens, reactNative, css, react };
+/** One module per source file, so a project only bundles what it imports; every npm package stays an import. */
+async function vue() {
+  const root = P("vue");
+  const src = join(root, "src");
+  const dist = join(root, "dist");
+  const stage = join(root, ".stage");
+  fresh(dist);
+  fresh(stage);
+  for (const folder of ["ui", "lib"]) cpSync(join(src, folder), join(stage, folder), { recursive: true });
+  const names = readdirSync(join(stage, "ui")).sort();
+  write(join(stage, "index.ts"), [...names.map((n) => `export * from "./ui/${n}";`), 'export * from "./lib/cn";', ""].join("\n"));
 
-if (require.main === module) {
+  const { build } = await import("vite");
+  const { default: plugin } = await import("@vitejs/plugin-vue");
+  await build({
+    configFile: false,
+    logLevel: "warn",
+    root,
+    plugins: [plugin()],
+    resolve: { alias: { "@/lib": join(stage, "lib"), "@/components": stage } },
+    build: {
+      outDir: dist,
+      emptyOutDir: false,
+      minify: false,
+      target: "es2022",
+      lib: { entry: [join(stage, "index.ts"), ...names.map((n) => join(stage, "ui", n, "index.ts"))], formats: ["es"] },
+      rollupOptions: {
+        external: (id) => !/^[./@]|^\0/.test(id) || /^@(?!\/)/.test(id),
+        output: { preserveModules: true, preserveModulesRoot: stage, entryFileNames: "[name].js" },
+      },
+    },
+  });
+
+  const config = JSON.parse(readFileSync(join(root, "tsconfig.json"), "utf8"));
+  Object.assign(config.compilerOptions, {
+    noEmit: false,
+    declaration: true,
+    emitDeclarationOnly: true,
+    outDir: dist,
+    rootDir: stage,
+    paths: { "@/lib/*": ["./lib/*"], "@/components/*": ["./*"] },
+  });
+  write(join(stage, "tsconfig.json"), JSON.stringify({ ...config, include: ["**/*.ts", "**/*.vue"] }));
+  execFileSync(join(ROOT, "node_modules/.bin/vue-tsc"), ["-p", join(stage, "tsconfig.json")], { stdio: "inherit" });
+  // The aliases mean nothing outside this repo, and Node-style resolution wants whole file names.
+  for (const file of readdirSync(dist, { recursive: true }).filter((f) => f.endsWith(".d.ts"))) {
+    const at = join(dist, file);
+    const full = (spec) => {
+      const target = spec.startsWith("@/lib/")
+        ? join(dist, "lib", spec.slice(6))
+        : spec.startsWith("@/components/")
+          ? join(dist, spec.slice(13))
+          : join(dirname(at), spec);
+      const path = relative(dirname(at), existsSync(`${target}.d.ts`) ? target : join(target, "index")).replaceAll("\\", "/");
+      return `${path.startsWith(".") ? "" : "./"}${path}.js`;
+    };
+    const text = readFileSync(at, "utf8");
+    writeFileSync(at, text.replace(/((?:from |import\(|import )")((?:\.\.?\/|@\/)[^"]+)(")/g, (_, a, spec, b) => a + full(spec) + b));
+  }
+  rmSync(stage, { recursive: true, force: true });
+}
+
+module.exports = { plainCss, tokens, reactNative, css, react, vue };
+
+async function main() {
   tokens();
   reactNative();
   css();
   react();
+  await vue();
   // The license travels with every package (git-ignored copies).
   for (const name of PACKAGES) cpSync(join(ROOT, "LICENSE"), P(name, "LICENSE"));
-  console.log("Built @liteds/tokens, tokens-react-native, css and react into packages/*/dist");
+  console.log("Built @liteds/tokens, tokens-react-native, css, react and vue into packages/*/dist");
+}
+
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
 }

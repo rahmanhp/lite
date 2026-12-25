@@ -50,6 +50,7 @@ next-env.d.ts
 # @liteds/* package builds (npm run packages)
 /packages/*/dist
 /packages/*/LICENSE
+/packages/*/.stage
 
 # Written by `next dev`
 AGENTS.md

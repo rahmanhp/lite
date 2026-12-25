@@ -8,5 +8,7 @@ test("registry serves the index and items as JSON", { tag: "@smoke" }, async ({ 
   const button = await (await request.get("/r/button.json")).json();
   expect(button.files[0].path).toBe("ui/button.tsx");
   expect(button.registryDependencies).toContain("cn");
+  const vue = await (await request.get("/r/vue/button.json")).json();
+  expect(vue.files.map((f: { path: string }) => f.path)).toContain("ui/button/Button.vue");
   expect((await request.get("/r/not-a-component.json")).status()).toBe(404);
 });

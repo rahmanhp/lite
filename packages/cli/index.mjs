@@ -7,7 +7,19 @@ import { dirname, join, resolve } from "node:path";
 
 const REGISTRY = "https://litedesignsystem.vercel.app/r";
 const CONFIG = "lite.json";
-const CSS_CANDIDATES = ["src/app/globals.css", "app/globals.css", "src/index.css", "src/styles.css", "src/styles/globals.css"];
+const CSS_CANDIDATES = [
+  "src/app/globals.css",
+  "app/globals.css",
+  "src/index.css",
+  "src/style.css",
+  "src/styles.css",
+  "src/styles/globals.css",
+  "src/assets/main.css",
+  "app/assets/css/main.css",
+  "assets/css/main.css",
+];
+/** Each framework Lite has code for: the npm packages that tell it is used here. The first is the default. */
+const FRAMEWORKS = { react: ["react", "next"], vue: ["vue", "nuxt"] };
 const HELP = `Lite CLI
 
 Usage:
@@ -19,6 +31,7 @@ Options:
   --cwd <dir>        Project folder (default: the current folder)
   --registry <url>   Registry URL or folder (default: ${REGISTRY})
   --css <file>       Stylesheet that imports Tailwind (init)
+  --framework <name> ${Object.keys(FRAMEWORKS).join(" or ")} (default: read from package.json)
   --overwrite        Replace files that already exist (add)
   --no-install       Skip installing npm packages`;
 
@@ -28,7 +41,7 @@ function parse(argv) {
     const a = argv[i];
     if (a === "--overwrite") opts.overwrite = true;
     else if (a === "--no-install") opts.install = false;
-    else if (a === "--cwd" || a === "--registry" || a === "--css") opts[a.slice(2)] = argv[++i];
+    else if (a === "--cwd" || a === "--registry" || a === "--css" || a === "--framework") opts[a.slice(2)] = argv[++i];
     else if (a === "-h" || a === "--help") opts.help = true;
     else opts._.push(a);
   }
@@ -69,18 +82,46 @@ async function fetchItem(registry, name) {
   return JSON.parse(readFileSync(file, "utf8"));
 }
 
+function frameworkOf(cwd, opts) {
+  const names = Object.keys(FRAMEWORKS);
+  if (opts.framework) {
+    if (!names.includes(opts.framework)) throw new Error(`Lite has no code for "${opts.framework}". Use ${names.join(" or ")}.`);
+    return opts.framework;
+  }
+  const file = join(cwd, "package.json");
+  const pkg = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  const deps = { ...pkg.devDependencies, ...pkg.dependencies };
+  return names.find((name) => FRAMEWORKS[name].some((dep) => deps[dep])) ?? names[0];
+}
+
+/** React is at the root of the registry, every other framework in its own folder. */
+const registryOf = (config, opts) => {
+  const registry = opts.registry ?? config.registry ?? REGISTRY;
+  const framework = opts.framework ?? config.framework ?? "react";
+  return framework === "react" ? registry : `${registry.replace(/\/$/, "")}/${framework}`;
+};
+
+/** The folder that `@/` stands for: `src`, `app` in a Nuxt project, or the project itself. */
+function sourceFolder(cwd) {
+  if (existsSync(join(cwd, "src"))) return "src/";
+  const nuxt = ["nuxt.config.ts", "nuxt.config.js", "nuxt.config.mjs"].some((f) => existsSync(join(cwd, f)));
+  return nuxt && existsSync(join(cwd, "app")) ? "app/" : "";
+}
+
 function init(cwd, opts) {
-  const src = existsSync(join(cwd, "src")) ? "src/" : "";
+  const framework = frameworkOf(cwd, opts);
+  const src = sourceFolder(cwd);
   const css = opts.css ?? CSS_CANDIDATES.find((f) => existsSync(join(cwd, f)));
   const config = {
     $schema: "https://litedesignsystem.vercel.app/schema/config.json",
     registry: opts.registry ?? REGISTRY,
+    framework,
     css: css ?? null,
     dirs: { ui: `${src}components/ui`, blocks: `${src}components/blocks`, lib: `${src}lib` },
     aliases: { ui: "@/components/ui", blocks: "@/components/blocks", lib: "@/lib" },
   };
   writeFileSync(join(cwd, CONFIG), `${JSON.stringify(config, null, 2)}\n`);
-  log(`Wrote ${CONFIG}`);
+  log(`Wrote ${CONFIG} for ${framework === "vue" ? "Vue" : "React"}`);
   if (css) {
     const file = join(cwd, css);
     const text = readFileSync(file, "utf8");
@@ -105,7 +146,7 @@ function rewrite(content, aliases) {
 async function add(cwd, names, opts) {
   if (!names.length) throw new Error("Name at least one item, e.g. `add button`.");
   const config = readConfig(cwd);
-  const registry = opts.registry ?? config.registry;
+  const registry = registryOf(config, opts);
   const items = new Map();
   const queue = ["cn", ...names];
   while (queue.length) {
@@ -135,7 +176,7 @@ async function add(cwd, names, opts) {
 }
 
 async function list(cwd, opts) {
-  const registry = opts.registry ?? (existsSync(join(cwd, CONFIG)) ? readConfig(cwd).registry : REGISTRY);
+  const registry = registryOf(existsSync(join(cwd, CONFIG)) ? readConfig(cwd) : {}, opts);
   const index = await fetchItem(registry, "index");
   for (const type of ["component", "block"]) {
     log(`\n${type === "component" ? "Components" : "Blocks"}:`);

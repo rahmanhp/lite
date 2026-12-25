@@ -186,20 +186,20 @@
     }
   }
 
-  /* Radix measures the content, so the height can animate from and to 0. */
+  /* Radix (React) or Reka (Vue) measures the content, so the height can animate from and to 0. */
   @keyframes collapse-in {
     from {
       height: 0;
       opacity: 0;
     }
     to {
-      height: var(--radix-collapsible-content-height);
+      height: var(--radix-collapsible-content-height, var(--reka-collapsible-content-height));
     }
   }
 
   @keyframes collapse-out {
     from {
-      height: var(--radix-collapsible-content-height);
+      height: var(--radix-collapsible-content-height, var(--reka-collapsible-content-height));
     }
     to {
       height: 0;

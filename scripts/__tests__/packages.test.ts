@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { getRegistry, getRegistryIndex } from "../../src/lib/registry";
+import { FRAMEWORKS, getRegistry, getRegistryIndex } from "../../src/lib/registry";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { plainCss } = require("../build-packages.js");
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -15,7 +15,7 @@ const pkg = (name: string) => JSON.parse(readFileSync(join(ROOT, "packages", nam
 describe("@liteds/* packages", () => {
   it("share the website version and depend on each other at it", () => {
     const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
-    for (const n of ["tokens", "tokens-react-native", "css", "react", "cli"]) expect(pkg(n).version).toBe(v);
+    for (const n of ["tokens", "tokens-react-native", "css", "react", "vue", "cli"]) expect(pkg(n).version).toBe(v);
     expect(pkg("css").dependencies["@liteds/tokens"]).toBe(v);
     expect(pkg("react").dependencies["@liteds/css"]).toBe(v);
   });
@@ -27,9 +27,9 @@ describe("@liteds/* packages", () => {
     expect(next.dependencies["@liteds/icons-react"]).toBe(pkg("react").dependencies["@liteds/icons-react"]);
   });
 
-  it("@liteds/react lists every package its components import", () => {
-    const deps = Object.keys(pkg("react").dependencies);
-    for (const item of getRegistry().filter((i) => i.type !== "block"))
+  it.each(FRAMEWORKS)("@liteds/%s lists every package its components import", (framework) => {
+    const deps = Object.keys(pkg(framework).dependencies);
+    for (const item of getRegistry(framework).filter((i) => i.type !== "block"))
       for (const d of item.dependencies) expect(deps).toContain(d.slice(0, d.lastIndexOf("@")));
   });
 
@@ -39,8 +39,8 @@ describe("@liteds/* packages", () => {
   });
 });
 
-describe("Lite registry", () => {
-  const items = getRegistry();
+describe.each(FRAMEWORKS)("Lite registry for %s", (framework) => {
+  const items = getRegistry(framework);
   const names = new Set(items.map((i) => i.name));
 
   it("has cn, every component and every block, with unique names", () => {
@@ -48,11 +48,26 @@ describe("Lite registry", () => {
     expect(names.size).toBe(items.length);
     expect(items.some((i) => i.name === "button" && i.type === "component")).toBe(true);
     expect(items.some((i) => i.type === "block")).toBe(true);
-    expect(getRegistryIndex().items).toHaveLength(items.length);
+    expect(getRegistryIndex(framework).items).toHaveLength(items.length);
   });
 
   it("resolves every registry dependency", () => {
     for (const item of items) for (const d of item.registryDependencies) expect(names, `${item.name} → ${d}`).toContain(d);
+  });
+
+  it("has every component and block that React has", () => {
+    for (const { name } of getRegistry()) expect(names).toContain(name);
+  });
+
+  it("copies every file that its files import", () => {
+    const paths = new Set(items.flatMap((i) => i.files.map((f) => f.path)));
+    for (const item of items)
+      for (const file of item.files)
+        for (const [, spec] of file.content.matchAll(/from "(\.[^"]+)"/g)) {
+          const target = join(file.path, "..", spec);
+          const found = ["", ".ts", ".tsx", "/index.ts"].some((end) => paths.has(target + end));
+          expect(found, `${file.path} → ${spec}`).toBe(true);
+        }
   });
 });
 
@@ -70,6 +85,8 @@ describe("@liteds/cli", () => {
     mkdirSync(registry);
     for (const item of getRegistry()) writeFileSync(join(registry, `${item.name}.json`), JSON.stringify(item));
     writeFileSync(join(registry, "index.json"), JSON.stringify(getRegistryIndex()));
+    mkdirSync(join(registry, "vue"));
+    for (const item of getRegistry("vue")) writeFileSync(join(registry, "vue", `${item.name}.json`), JSON.stringify(item));
     mkdirSync(join(dir, "src/app"), { recursive: true });
     writeFileSync(join(dir, "src/app/globals.css"), '@import "tailwindcss";\n\nbody {}\n');
   });
@@ -98,6 +115,20 @@ describe("@liteds/cli", () => {
     writeFileSync(join(dir, "lite.json"), JSON.stringify(config));
     cli("add", "badge", "--overwrite");
     expect(readFileSync(join(dir, "src/components/ui/badge.tsx"), "utf8")).toContain('from "~/utils/cn"');
+  });
+
+  it("sets a Vue project up and adds Vue files to it", () => {
+    const app = join(dir, "vue-app");
+    mkdirSync(join(app, "src"), { recursive: true });
+    writeFileSync(join(app, "package.json"), JSON.stringify({ dependencies: { vue: "^3.5.0" } }));
+    const vue = (...args: string[]) =>
+      execFileSync("node", [join(ROOT, "packages/cli/index.mjs"), ...args, "--cwd", app, "--no-install"], { encoding: "utf8" });
+    expect(vue("init", "--registry", registry)).toContain("for Vue");
+    expect(JSON.parse(readFileSync(join(app, "lite.json"), "utf8")).framework).toBe("vue");
+    const out = vue("add", "block-list-detail");
+    for (const f of ["components/blocks/ListDetail.vue", "components/blocks/list-detail.ts", "components/ui/sidebar/index.ts", "lib/cn.ts"])
+      expect(existsSync(join(app, "src", f)), f).toBe(true);
+    expect(out).toMatch(/Skipped: npm install .*reka-ui@/);
   });
 
   it("add fails clearly for an unknown item", () => {

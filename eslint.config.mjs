@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     // @liteds/* package builds (npm run packages):
     "packages/*/dist/**",
+    // Vue code: checked by vue-tsc (npm run typecheck).
+    "packages/vue/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

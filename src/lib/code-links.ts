@@ -8,6 +8,7 @@ const LITE_PACKAGES = [
   "@liteds/tokens-react-native",
   "@liteds/css",
   "@liteds/react",
+  "@liteds/vue",
   "LiteDS",
   "LiteDSComponents",
   "LiteDSBlocks",

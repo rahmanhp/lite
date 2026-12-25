@@ -1,0 +1,69 @@
+{
+  "name": "@liteds/vue",
+  "version": "0.0.3",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://litedesignsystem.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahmanhp/lite.git",
+    "directory": "packages/vue"
+  },
+  "bugs": {
+    "url": "https://github.com/rahmanhp/lite/issues"
+  },
+  "author": "Rahman Haryanto",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "description": "Lite Design System Vue components, accessible and built on Lite tokens.",
+  "keywords": [
+    "lite",
+    "design-system",
+    "vue",
+    "components"
+  ],
+  "type": "module",
+  "files": [
+    "dist",
+    "styles.css",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./*": {
+      "types": "./dist/ui/*/index.d.ts",
+      "default": "./dist/ui/*/index.js"
+    }
+  },
+  "dependencies": {
+    "@dnd-kit/abstract": "^0.5.2",
+    "@dnd-kit/dom": "^0.5.2",
+    "@dnd-kit/vue": "0.5.2",
+    "@liteds/css": "0.0.3",
+    "@liteds/icons-vue": "0.0.2",
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extensions": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "@tiptap/vue-3": "3.35.1",
+    "@vue-flow/core": "^1.48.2",
+    "@vueuse/core": "^15.1.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cobe": "2.1.0",
+    "motion-v": "~2.14.0",
+    "reka-ui": "^2.12.0",
+    "tailwind-merge": "^3.7.3",
+    "vue-input-otp": "^0.4.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  }
+}
