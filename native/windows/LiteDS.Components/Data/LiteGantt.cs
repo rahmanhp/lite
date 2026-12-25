@@ -118,7 +118,7 @@ public sealed partial class LiteGantt : UserControl
             AutomationProperties.SetAccessibilityView(title, AccessibilityView.Raw);
             titles.Children.Add(new Border { Height = RowHeight, Child = title });
         }
-        var plan = new Canvas { Width = DayWidth * count, Height = height };
+        var plan = new Canvas { Width = DayWidth * count, Height = height, HorizontalAlignment = HorizontalAlignment.Left };
         DrawDays(plan, first, count, height);
         DrawLinks(plan, first);
         for (int i = 0; i < Tasks.Count; i++) plan.Children.Add(Bar(Tasks[i], first, i));
@@ -153,9 +153,10 @@ public sealed partial class LiteGantt : UserControl
             bool isMonday = date.DayOfWeek == DayOfWeek.Monday;
             if (Zoom != LiteGanttZoom.Months && date.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday) Line(i * DayWidth, Head, DayWidth, height - Head, "LiteSurface");
             if (Zoom == LiteGanttZoom.Days || Zoom == LiteGanttZoom.Weeks && isMonday || Zoom == LiteGanttZoom.Months && date.Day == 1) Line(i * DayWidth, Head, 1, height - Head, "LiteLine");
-            if (date.Day == 1 || i == 0)
+            int left = Math.Min(count - i, DateTime.DaysInMonth(date.Year, date.Month) - date.Day + 1);
+            // The first month may have only a few days in the plan: no name is better than half a name.
+            if (date.Day == 1 || i == 0 && left * DayWidth >= (Zoom == LiteGanttZoom.Months ? 34 : 130))
             {
-                int left = Math.Min(count - i, DateTime.DaysInMonth(date.Year, date.Month) - date.Day + 1);
                 var name = _kit.Text(date.ToString(Zoom == LiteGanttZoom.Months ? "MMM" : "Y", CultureInfo.CurrentCulture), "ChatCaption", "LiteFg", true);
                 name.MaxWidth = Math.Max(0, left * DayWidth - 8);
                 AutomationProperties.SetAccessibilityView(name, AccessibilityView.Raw);
@@ -210,7 +211,9 @@ public sealed partial class LiteGantt : UserControl
         FrameworkElement shape;
         if (task.IsMilestone)
         {
-            shape = new Border { Width = 14, Height = 14, CornerRadius = new CornerRadius(2), Background = _kit.Brush(task.Tone.Solid()), RenderTransform = new RotateTransform { Angle = 45, CenterX = 7, CenterY = 7 } };
+            // The box around it is as wide as the turned square, or the button cuts its corners.
+            var square = new Border { Width = 14, Height = 14, CornerRadius = new CornerRadius(2), Background = _kit.Brush(task.Tone.Solid()), RenderTransform = new RotateTransform { Angle = 45, CenterX = 7, CenterY = 7 } };
+            shape = new Grid { Width = 24, Height = 24, Children = { square } };
         }
         else
         {

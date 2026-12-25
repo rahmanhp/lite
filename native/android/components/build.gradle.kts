@@ -18,7 +18,12 @@ android {
     testOptions.unitTests {
         isIncludeAndroidResources = true
         // Robolectric draws the components for the tests; Android 16 in it reaches into these parts of the JDK.
-        all { it.jvmArgs("--add-opens=java.base/java.io=ALL-UNNAMED", "--add-opens=java.base/jdk.internal.access=ALL-UNNAMED") }
+        all {
+            it.jvmArgs("--add-opens=java.base/java.io=ALL-UNNAMED", "--add-opens=java.base/jdk.internal.access=ALL-UNNAMED")
+            // Robolectric fetches Android by itself. Google's copy of Maven Central does not turn GitHub's machines away.
+            it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+            it.systemProperty("robolectric.dependency.repo.id", "google")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11

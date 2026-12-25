@@ -118,6 +118,7 @@ public sealed partial class DataGallery : UserControl
         await AgentGallery.Press(Comments, "Resolve");
         Is("a thread closes", Comments.IsResolved);
         Comments.IsResolved = false;
+        Is("the carousel has a dot per slide", ScheduleGallery.Count<PipsPager>(Places) == 1 && ScheduleGallery.Count<Button>(Places) >= 7);
         await AgentGallery.Press(Places, "Next slide");
         await Task.Delay(700);
         Is("the carousel moves", Places.Index == 1);

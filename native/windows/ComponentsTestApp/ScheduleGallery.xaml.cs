@@ -1,7 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using LiteDS.Components;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 
 namespace ComponentsTestApp;
 
@@ -50,6 +54,27 @@ public sealed partial class ScheduleGallery : UserControl
             ], LiteDataTone.Blue, 1),
             new("done", "Done", [], LiteDataTone.Green),
         ];
+    }
+
+    /// <summary>One line per control that does not do what it should. A selector bar makes its items once it is on screen.</summary>
+    internal async Task<List<string>> Check()
+    {
+        var problems = new List<string>();
+        foreach (FrameworkElement control in new FrameworkElement[] { Agenda, Plan })
+        {
+            control.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = false, HorizontalAlignmentRatio = 0, VerticalAlignmentRatio = 0 });
+            await Task.Delay(500);
+            int count = Count<SelectorBarItem>(control);
+            if (count != 3) problems.Add($"{RequestedTheme} schedule: {control.Name} has {count} of 3 views");
+        }
+        return problems;
+    }
+
+    internal static int Count<T>(DependencyObject parent)
+    {
+        int count = parent is T ? 1 : 0;
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++) count += Count<T>(VisualTreeHelper.GetChild(parent, i));
+        return count;
     }
 
     /// <summary>A day of December 2026, or of January 2027 after 31.</summary>

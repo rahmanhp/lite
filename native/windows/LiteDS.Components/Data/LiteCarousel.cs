@@ -25,7 +25,7 @@ public sealed partial class LiteCarousel : UserControl
     private readonly Kit _kit;
     private readonly StackPanel _row = new() { Orientation = Orientation.Horizontal, Spacing = Gap };
     private readonly ScrollViewer _scroll;
-    private readonly PipsPager _pips = new() { HorizontalAlignment = HorizontalAlignment.Center, MaxVisiblePips = 7 };
+    private PipsPager? _pips;
     private readonly ObservableCollection<object> _slides = [];
     private Button? _previous, _next;
     private const double Gap = 12;
@@ -44,7 +44,6 @@ public sealed partial class LiteCarousel : UserControl
             HorizontalSnapPointsAlignment = SnapPointsAlignment.Near,
         };
         _scroll.ViewChanged += (_, _) => OnScrolled();
-        _pips.SelectedIndexChanged += (_, _) => GoTo(_pips.SelectedPageIndex);
         _slides.CollectionChanged += (_, _) => _kit?.Changed();
         _kit = new Kit(this, Update);
         _kit.Update();
@@ -83,10 +82,13 @@ public sealed partial class LiteCarousel : UserControl
         {
             _row.Children.Add(Kit.Say(new Border { Width = SlideWidth, Child = (UIElement)_slides[i] }, DataKit.Words.Slide(i + 1, _slides.Count)));
         }
-        _pips.NumberOfPages = _slides.Count;
+        // A new one each time: the system control loses its dots when it moves to another place.
+        var pips = new PipsPager { HorizontalAlignment = HorizontalAlignment.Center, MaxVisiblePips = 7, NumberOfPages = _slides.Count, SelectedPageIndex = Math.Max(0, Math.Min(Index, _slides.Count - 1)) };
+        pips.SelectedIndexChanged += (_, _) => GoTo(pips.SelectedPageIndex);
+        _pips = pips;
         _previous = _kit.IconButton("\uE76B", DataKit.Words.PreviousSlide, () => GoTo(Index - 1));
         _next = _kit.IconButton("\uE76C", DataKit.Words.NextSlide, () => GoTo(Index + 1));
-        Content = Kit.Say(Kit.Column(8, _kit.Host(_scroll), Kit.Columns("Auto,*,Auto", 8, _previous, _kit.Host(_pips), _next)), Label);
+        Content = Kit.Say(Kit.Column(8, _kit.Host(_scroll), Kit.Columns("Auto,*,Auto", 8, _previous, pips, _next)), Label);
         ShowPlace();
     }
 
@@ -102,7 +104,7 @@ public sealed partial class LiteCarousel : UserControl
 
     private void ShowPlace()
     {
-        if (_previous is null || _next is null) return;
+        if (_previous is null || _next is null || _pips is null) return;
         _previous.IsEnabled = Index > 0;
         _next.IsEnabled = Index < _slides.Count - 1;
         if (Index < _pips.NumberOfPages) _pips.SelectedPageIndex = Index;

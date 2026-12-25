@@ -90,6 +90,7 @@ public sealed partial class MainWindow : Window
             Root.Content = schedule;
             await Task.Delay(1500);
             await Save(schedule, $"windows-schedule-{theme}");
+            problems.AddRange(await schedule.Check());
 
             var windows = new ChatWindows { RequestedTheme = requested };
             Root.Content = windows;

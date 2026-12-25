@@ -479,9 +479,10 @@ public fun LiteGantt(
                 }
                 for (i in 0 until count) {
                     val date = first + i
-                    if (date.day == 1 || i == 0) {
-                        val next = minOf(count, date.month(1) - first)
-                        val room = if (zoom == LiteGanttZoom.Months) 32.dp else 112.dp
+                    val next = minOf(count, date.month(1) - first)
+                    val room = if (zoom == LiteGanttZoom.Months) 32.dp else 112.dp
+                    // The first month may have only a few days in the plan: no name is better than half a name.
+                    if (date.day == 1 || i == 0 && dayWidth * next >= room) {
                         Text(
                             date.text(if (zoom == LiteGanttZoom.Months) "MMM" else "MMMMyyyy", locale),
                             // The name stays in view until its month is over.

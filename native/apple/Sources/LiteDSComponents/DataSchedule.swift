@@ -575,8 +575,9 @@ public struct LiteGantt: View {
     return ZStack(alignment: .topLeading) {
       ForEach(0..<count, id: \.self) { i in
         let date = add(i, to: first)
-        if i == 0 || calendar.component(.day, from: date) == 1 {
-          let next = min(count, i + (calendar.dateInterval(of: .month, for: date).map { days(date, $0.end) } ?? 30))
+        let next = min(count, i + (calendar.dateInterval(of: .month, for: date).map { days(date, $0.end) } ?? 30))
+        // The first month may have only a few days in the plan: no name is better than half a name.
+        if calendar.component(.day, from: date) == 1 || i == 0 && step * CGFloat(next) >= room {
           // The name stays in view until its month is over.
           Text(date.formatted(zoom == .months ? style.month(.abbreviated) : style.month(.wide).year()))
             .font(.caption.weight(.medium))
