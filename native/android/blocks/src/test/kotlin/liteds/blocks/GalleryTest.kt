@@ -2,6 +2,7 @@ package liteds.blocks
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.net.Uri
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -19,12 +20,17 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onLast
 import java.io.File
 import liteds.components.LiteApprovalStatus
+import liteds.components.LiteComment
+import liteds.components.LiteCommentActions
 import liteds.components.LiteConversationItem
 import liteds.components.LiteDay
 import liteds.components.LiteGeneratedImage
 import liteds.components.LiteMaterialTheme
 import liteds.components.LiteModalBottomSheet
+import liteds.components.LitePerson
+import liteds.components.LiteReaction
 import liteds.components.LiteRichText
+import liteds.components.rememberLiteMediaState
 import liteds.tokens.LiteSpace
 import liteds.tokens.LiteTheme
 import org.junit.Rule
@@ -423,6 +429,55 @@ class GalleryTest(private val dark: Boolean) {
     @Test
     fun feedbackSurveyReasons() = draw("feedback-survey-reasons") { LiteFeedbackSurveyBlock({}, {}, initialStep = 2, initialScore = 4) }
 
+    @Test
+    fun kanbanBoard() = draw("kanban-board") { LiteKanbanBoardBlock(LiteExampleBoard, { _, _, _ -> }, {}, {}, {}) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1300dp-xhdpi")
+    fun projectHome() = draw("project-home") { LiteProjectHomeBlock({}, {}, {}, {}, {}) }
+
+    @Test
+    fun teamCalendar() = draw("team-calendar") { LiteTeamCalendarBlock({}, { _, _ -> }, today = LiteDay(2026, 12, 16), bottomBar = { Bar() }) }
+
+    @Test
+    fun fileBrowser() = draw("file-browser") { LiteFileBrowserBlock(LiteExampleFiles, {}, {}, 0.43f, {}, bottomBar = { Bar() }) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1500dp-xhdpi")
+    fun taskDetail() = draw("task-detail") {
+        LiteTaskDetailBlock(ExampleTask, {}, ExampleTalk, LiteCommentActions({}, { _, _ -> }, {}, { _, _ -> }), LitePerson("bima", "Bima Surya"), {})
+    }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1100dp-xhdpi")
+    fun productDetail() = draw("product-detail") { LiteProductDetailBlock({ _, _ -> }, {}, {}, isAdded = false, isSaved = true, {}) }
+
+    @Test
+    fun orders() = draw("orders") { LiteOrdersBlock({ _, _ -> }, {}) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1000dp-xhdpi")
+    fun orderTracking() = draw("order-tracking") { LiteOrderTrackingBlock({}, {}, {}) }
+
+    @Test
+    fun socialFeed() = draw("social-feed") { LiteSocialFeedBlock(LiteSocialFeedContent().posts, {}, {}, {}, bottomBar = { Bar() }) }
+
+    @Test
+    fun audioPage() = draw("audio-page") { LiteAudioPageBlock(false, {}, {}) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1400dp-xhdpi")
+    fun videoPage() = draw("video-page") {
+        LiteVideoPageBlock(
+            rememberLiteMediaState(Uri.EMPTY, 192f), true, {}, listOf(LiteReaction("👍", 840), LiteReaction("❤️", 312, mine = true)), {},
+            listOf(
+                LiteComment("1", LitePerson("nadia", "Nadia Lestari"), "I watch this before every meeting now.", "2 days ago"),
+                LiteComment("2", LitePerson("bima", "Bima Surya"), "How did you get the blue to stay so clear?", "Yesterday"),
+            ),
+            LiteCommentActions({}), LitePerson("raka", "Raka Putra"), {}, {}, poster = ColorPainter(LiteTheme.colors.primary),
+        )
+    }
+
     @Composable
     private fun Meeting(time: String?) {
         LiteBookMeetingBlock(
@@ -463,6 +518,22 @@ class GalleryTest(private val dark: Boolean) {
 
     companion object {
         private val MeetingTimes = listOf("9:00", "9:30", "10:30", "13:00", "14:30", "16:00")
+        private val ExampleTask = LiteTaskDetails(
+            "Menu for small phones", 1,
+            listOf(
+                LiteTaskStep("scroll", "Let the menu scroll", true),
+                LiteTaskStep("button", "Keep the button at the bottom", true),
+                LiteTaskStep("test", "Try it on three real phones"),
+            ),
+            listOf(LiteTaskDetailContent().team[1]), LiteDay(2027, 1, 6), listOf("Code", "Phone"),
+        )
+        private val ExampleTalk = listOf(
+            LiteComment(
+                "1", LitePerson("nadia", "Nadia Lestari"), "On my phone the button sits on top of the last item.", "Yesterday",
+                reactions = listOf(LiteReaction("👀", 1)),
+            ),
+            LiteComment("2", LitePerson("bima", "Bima Surya"), "Found it, the height was fixed. I will push a fix today.", "10:12", isMine = true),
+        )
 
         @JvmStatic
         @Parameters(name = "dark={0}")

@@ -23,8 +23,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import liteds.components.LiteCommentActions
 import liteds.components.LiteDay
 import liteds.components.LiteMaterialTheme
+import liteds.components.LitePerson
 import liteds.components.LiteRichText
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -472,6 +474,101 @@ class BlocksTest {
         compose.onNodeWithText("Send").performClick()
         assertEquals(LiteSurveyAnswers(2, listOf("Too slow"), ""), sent)
         compose.onNodeWithText("Thank you").assertIsDisplayed()
+    }
+
+    @Test
+    fun theBoardShowsTheTasksOfOnePerson() {
+        show { LiteKanbanBoardBlock(LiteExampleBoard, { _, _, _ -> }, {}, {}, {}) }
+        compose.onNodeWithText("1 of 6 done").assertIsDisplayed()
+        compose.onNodeWithText("Nadia").performClick()
+        compose.onNodeWithText("Choose photos for the team page").assertExists()
+        compose.onNodeWithText("Menu for small phones").assertDoesNotExist()
+    }
+
+    @Test
+    fun calendarsGoOffAndEventsOpen() {
+        var said: Pair<String, LiteEventAnswer>? = null
+        show { LiteTeamCalendarBlock({}, { id, answer -> said = id to answer }, today = LiteDay(2026, 12, 16)) }
+        compose.onNodeWithText("Call with Harbor Labs").assertExists()
+        compose.onNodeWithText("Clients").performClick()
+        compose.onNodeWithText("Call with Harbor Labs").assertDoesNotExist()
+        compose.onNodeWithText("Design review").performScrollTo().performClick()
+        compose.onNodeWithText("Join").performClick()
+        assertEquals("review" to LiteEventAnswer.Join, said)
+    }
+
+    @Test
+    fun deletedFoldersComeBack() {
+        var files by mutableStateOf(LiteExampleFiles)
+        show { LiteFileBrowserBlock(files, { files = it }, {}, 0.4f, {}) }
+        compose.onNodeWithContentDescription("Options for Contracts").performScrollTo().performClick()
+        compose.onNodeWithText("Delete").performClick()
+        assertEquals(LiteExampleFiles.size - 2, files.size)
+        compose.onNodeWithText("2 items deleted").assertExists()
+        compose.onNodeWithText("Undo").performClick()
+        compose.waitForIdle()
+        assertEquals(LiteExampleFiles, files)
+    }
+
+    @Test
+    fun aTaskIsDoneAndOpenedAgain() {
+        var task by mutableStateOf(LiteTaskDetails("Menu", 1, listOf(LiteTaskStep("a", "Test it")), emptyList(), LiteDay(2027, 1, 6), emptyList()))
+        show { LiteTaskDetailBlock(task, { task = it }, emptyList(), LiteCommentActions({}), LitePerson("bima", "Bima Surya"), {}) }
+        compose.onNodeWithText("Test it").performClick()
+        compose.onNodeWithText("1 of 1").assertIsDisplayed()
+        compose.onNodeWithText("Mark as done").performClick()
+        assertEquals(3, task.state)
+        compose.onNodeWithText("Open again").performClick()
+        assertEquals(1, task.state)
+        compose.onNodeWithContentDescription("Due, Jan 6, 2027").performScrollTo().performClick()
+        compose.onNodeWithText("Set").performClick()
+        assertEquals(LiteDay(2027, 1, 6), task.due)
+    }
+
+    @Test
+    fun theProductGoesIntoTheCart() {
+        var added: Pair<String, Int>? = null
+        show { LiteProductDetailBlock({ color, amount -> added = color to amount }, {}, {}, added != null, false, {}) }
+        compose.onNodeWithText("Sand").performScrollTo().performClick()
+        compose.onNodeWithText("Size and material").performScrollTo().performClick()
+        compose.onNodeWithText("42 cm").assertExists()
+        compose.onNodeWithText("Add to cart").performClick()
+        assertEquals("sand" to 1, added)
+    }
+
+    @Test
+    fun ordersAreFilteredAndOpen() {
+        var did: Pair<String, LiteOrderAction>? = null
+        show { LiteOrdersBlock({ number, action -> did = number to action }, {}) }
+        compose.onNodeWithText("Track").performScrollTo().performClick()
+        assertEquals("10482" to LiteOrderAction.Track, did)
+        compose.onAllNodesWithText("Delivered").onFirst().performClick()
+        compose.onNodeWithText("Arrives Tuesday").assertDoesNotExist()
+        compose.onNodeWithText("Delivered on 11 December").performClick()
+        compose.onNodeWithText("Send back").performClick()
+        assertEquals("10391" to LiteOrderAction.SendBack, did)
+    }
+
+    @Test
+    fun postsAreWrittenAndSaved() {
+        var posts by mutableStateOf(LiteSocialFeedContent().posts)
+        var sent = ""
+        show { LiteSocialFeedBlock(posts, { posts = it }, { sent = it }, {}) }
+        compose.onNodeWithText("Post").assertIsNotEnabled()
+        field("What did you make today?").performTextInput(" A chair ")
+        compose.onNodeWithText("Post").performClick()
+        assertEquals("A chair", sent)
+        compose.onNodeWithContentDescription("Save the post of Nadia Lestari").performClick()
+        assertEquals(listOf(true, false), posts.map { it.isSaved })
+    }
+
+    @Test
+    fun episodesChangeWithTheirWords() {
+        show { LiteAudioPageBlock(false, {}, {}) }
+        compose.onNodeWithText("Transcript").performScrollTo().performClick()
+        compose.onNodeWithText("Wood remembers").performScrollTo().performClick()
+        compose.onNodeWithText("With a chair that fell apart.").assertExists()
+        compose.onNodeWithText("A slow morning").assertExists()
     }
 
     private fun field(label: String) = compose.onNode(hasSetTextAction() and hasText(label))
