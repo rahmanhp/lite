@@ -66,6 +66,12 @@ public sealed partial class MainWindow : Window
             await Save(inputs, $"windows-inputs-{theme}");
             problems.AddRange(await inputs.Check());
 
+            var navigation = new NavigationGallery { RequestedTheme = requested };
+            Root.Content = navigation;
+            await Task.Delay(1500);
+            await Save(navigation, $"windows-navigation-{theme}");
+            problems.AddRange(await navigation.Check());
+
             var data = new DataGallery { RequestedTheme = requested };
             Root.Content = data;
             await Task.Delay(1500);

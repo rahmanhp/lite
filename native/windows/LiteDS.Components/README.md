@@ -1,8 +1,8 @@
 # LiteDS.Components
 
 Lite Design System components for WinUI 3 (Windows App SDK 1.8): the system controls in Lite colors, in Light and
-Dark, plus 113 controls for AI chat, agents, code, voice, inputs, data, collaboration, charts, effects and landing
-pages, which Windows doesn't have. Keyboard, Narrator and high contrast work as Windows does them.
+Dark, plus 131 controls for AI chat, agents, code, voice, inputs, navigation, overlays, data, collaboration, charts, effects
+and landing pages, which Windows doesn't have. Keyboard, Narrator and high contrast work as Windows does them.
 
 ```bash
 dotnet add package LiteDS.Components
@@ -95,6 +95,22 @@ TimePicker, ColorPicker, RatingControl, SplitButton, and a TreeView with checkbo
 before the first window.
 
 Docs: https://litedesignsystem.vercel.app. Free for personal and commercial work, no reselling: see LICENSE.
+
+## Navigation, overlays and feedback
+
+LiteDock, LitePageHeader, LiteLightbox, LiteCoachmark, LiteNotificationCenter, LiteNotificationList, LiteSpeedDial,
+LiteActionBar, LiteFloatingToolbar, LiteMorphingDialog, LiteImageCropper, LiteHoldToConfirm, LiteSwipeToConfirm,
+LiteUsageMeter, LiteCountdown, LiteStatusIndicator, LiteScrollProgress, LiteScrollToTop, LiteFilterBuilder,
+LiteThemeToggle and LiteThemePicker. For the rest, use what Windows has: TreeView and SwipeControl.
+
+```csharp
+Selection.Actions = [new("Archive", "\uE7B8", Archive), new("Delete", "\uE74D", Delete, LiteDataTone.Red)];
+Pay.Confirm = async () => await Send();
+Tour.Steps = [new(NewButton, "Start here", "A project holds your files, tasks and notes in one place.")];
+Tour.Start();
+```
+
+For another language, set `LiteNavigationLabels.Current` before the first window.
 
 ## Data and collaboration
 

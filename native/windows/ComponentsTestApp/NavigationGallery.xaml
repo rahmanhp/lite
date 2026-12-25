@@ -1,0 +1,68 @@
+<UserControl
+    x:Class="ComponentsTestApp.NavigationGallery"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components"
+    Width="1680">
+  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}" ColumnSpacing="24">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <StackPanel Spacing="16">
+      <lite:LitePageHeader x:Name="Header" Title="Website redesign" Description="New pages for the launch in March, with one design for phones and computers." ShowsBack="True" />
+      <TreeView x:Name="Tree" CanDragItems="False" />
+      <lite:LiteDock x:Name="Dock" />
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <lite:LiteStatusIndicator Text="Online" Tone="Green" Pulses="True" />
+        <lite:LiteStatusIndicator Text="Slow" Tone="Amber" />
+        <lite:LiteStatusIndicator Text="Down" Tone="Red" />
+        <lite:LiteStatusIndicator Text="Away" IsSmall="True" />
+      </StackPanel>
+      <lite:LiteUsageMeter x:Name="Storage" Header="Storage" Limit="100" Note="Starts again on 1 January" Used="48" />
+      <lite:LiteUsageMeter Header="Messages" Limit="1000" Used="870" />
+      <lite:LiteUsageMeter x:Name="Seats" Header="Seats" Limit="5" Used="6" />
+      <lite:LiteCountdown x:Name="Launch" />
+      <lite:LiteCountdown x:Name="Offer" IsInline="True" />
+      <lite:LiteScrollProgress x:Name="Progress" />
+      <Grid Height="120">
+        <ScrollViewer x:Name="Page">
+          <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="Scroll this text to see the line grow." Height="600" />
+        </ScrollViewer>
+        <lite:LiteScrollToTop x:Name="Top" HorizontalAlignment="Right" VerticalAlignment="Bottom" ShowsAfter="100" />
+      </Grid>
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <lite:LiteThemeToggle x:Name="Toggle" Theme="Light" />
+        <lite:LiteThemePicker x:Name="Picker" />
+      </StackPanel>
+    </StackPanel>
+
+    <StackPanel Grid.Column="1" Spacing="16">
+      <lite:LiteSpeedDial x:Name="Create" HorizontalAlignment="Right" IsOpen="True" Label="Create" />
+      <lite:LiteActionBar x:Name="Bar" Count="2" />
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <lite:LiteHoldToConfirm x:Name="Hold" Glyph="&#xE74D;" Text="Hold to delete" />
+        <lite:LiteHoldToConfirm IsEnabled="False" Text="Hold to delete" />
+        <lite:LiteHoldToConfirm IsDangerous="False" Text="Hold to publish" />
+      </StackPanel>
+      <lite:LiteSwipeToConfirm x:Name="Pay" Text="Swipe to pay $24.00" />
+      <lite:LiteSwipeToConfirm IsEnabled="False" Text="Add a card first" />
+      <lite:LiteFloatingToolbar x:Name="Tools" Margin="0,40,0,0" />
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <lite:LiteMorphingDialog x:Name="Place" Width="240" Details="Dieng, Central Java" Title="Hills at dawn" />
+        <lite:LiteNotificationCenter x:Name="Bell" VerticalAlignment="Top" />
+      </StackPanel>
+      <lite:LiteNotificationList x:Name="News" Height="420" />
+      <lite:LiteCoachmark x:Name="Tour" />
+    </StackPanel>
+
+    <StackPanel Grid.Column="2" Spacing="16">
+      <lite:LiteLightbox x:Name="Pictures" Height="400" />
+      <lite:LiteImageCropper x:Name="Face" IsRound="True" />
+      <lite:LiteImageCropper x:Name="Cover" Aspect="1.7777" />
+      <lite:LiteFilterBuilder x:Name="Filter" />
+    </StackPanel>
+  </Grid>
+</UserControl>
