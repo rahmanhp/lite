@@ -587,8 +587,8 @@ public struct LiteWorkflowCanvas: View {
         .frame(width: room.size.width, height: room.size.height)
       }
       .contentShape(Rectangle())
-      .gesture(DragGesture().updating($drag) { $1 = $0.translation }.onEnded { pan = shift(by: $0.translation) })
-      .simultaneousGesture(MagnificationGesture().updating($pinch) { $1 = $0 }.onEnded { zoom = clamped(zoom * $0) })
+      .gesture(DragGesture().updating($drag) { value, drag, _ in drag = value.translation }.onEnded { pan = shift(by: $0.translation) })
+      .simultaneousGesture(MagnificationGesture().updating($pinch) { value, pinch, _ in pinch = value }.onEnded { zoom = clamped(zoom * $0) })
       .overlay(alignment: .bottomLeading) { controls(room.size, bounds: bounds) }
       .onAppear { zoom = fit(room.size, bounds: bounds) }
       .onChange(of: room.size) { zoom = fit($0, bounds: bounds) }
