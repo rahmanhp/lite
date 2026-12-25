@@ -1,0 +1,53 @@
+<UserControl
+    x:Class="ComponentsTestApp.ChartGallery"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components"
+    Width="1680">
+  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}" ColumnSpacing="24">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <StackPanel Spacing="16">
+      <lite:LiteAreaChart x:Name="Visitors" Title="Visitors" Description="January to June" />
+      <lite:LiteAreaChart x:Name="Devices" Title="Visitors by device" IsStacked="True" />
+      <lite:LiteBarChart x:Name="Orders" Title="Orders" Description="New and returning customers" />
+      <lite:LiteBarChart x:Name="Revenue" Title="Revenue by plan" IsStacked="True" />
+      <lite:LiteBarChart x:Name="Profit" Title="Profit" ShowsTable="True" />
+    </StackPanel>
+
+    <StackPanel Grid.Column="1" Spacing="16">
+      <lite:LiteDonutChart x:Name="Sources" Title="Traffic sources" CenterLabel="Visits" Description="Last 30 days" />
+      <lite:LiteRadialChart x:Name="Storage" Title="Storage" Description="Share of each limit in use" Maximum="1" />
+      <lite:LiteRadarChart x:Name="Phones" Title="Phone comparison" Description="Test scores out of 10" Maximum="10" />
+      <lite:LiteGaugeChart x:Name="Speed" Title="Page speed" Description="Score out of 100" Value="84" />
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <lite:LiteSparkline x:Name="Line" Label="Visitors, up 12% in 7 days" />
+        <lite:LiteSparkline x:Name="Area" Kind="Area" Tone="Success" />
+        <lite:LiteSparkline x:Name="Falling" Tone="Danger" />
+        <lite:LiteSparkline x:Name="Bars" Kind="Bar" />
+      </StackPanel>
+    </StackPanel>
+
+    <StackPanel Grid.Column="2" Spacing="16">
+      <lite:LiteScatterChart x:Name="Ratings" Title="Price and rating" XLabel="Price" YLabel="Rating" />
+      <lite:LiteWaterfallChart x:Name="Cash" Title="Cash this quarter" />
+      <lite:LiteCandlestickChart x:Name="Shares" Title="Share price" Description="Two weeks in June" />
+      <lite:LiteBoxPlot x:Name="Delivery" Title="Delivery time" Description="Days from order to door" />
+      <lite:LiteFunnelChart x:Name="Checkout" Title="Checkout" Description="Last 30 days" />
+    </StackPanel>
+
+    <StackPanel Grid.Column="3" Spacing="16">
+      <lite:LiteHeatmap x:Name="Hours" Title="Busy hours" Description="Visits per hour" />
+      <lite:LiteHeatmap x:Name="Return" Title="People who come back" ShowsValues="True" />
+      <lite:LiteBulletChart x:Name="Goals" Title="Goals this quarter" />
+      <lite:LiteTreemap x:Name="Spending" Title="Spending" Description="This year, by category" />
+      <lite:LiteSankeyChart x:Name="Visits" Title="From visit to result" />
+      <lite:LiteDonutChart Title="No data yet" />
+    </StackPanel>
+  </Grid>
+</UserControl>

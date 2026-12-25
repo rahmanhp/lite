@@ -1,8 +1,8 @@
 # LiteDS.Components
 
 Lite Design System components for WinUI 3 (Windows App SDK 1.8): the system controls in Lite colors, in Light and
-Dark, plus 74 controls for AI chat, agents, code, voice, inputs, data and collaboration, which Windows doesn't have.
-Keyboard, Narrator and high contrast work as Windows does them.
+Dark, plus 90 controls for AI chat, agents, code, voice, inputs, data, collaboration and charts, which Windows doesn't
+have. Keyboard, Narrator and high contrast work as Windows does them.
 
 ```bash
 dotnet add package LiteDS.Components
@@ -114,3 +114,18 @@ Board.CardMoved += (_, move) => Save(move.CardId, move.ColumnId, move.Index);
 
 Everything people can drag also has a menu or works with the keyboard. For another language, set
 `LiteDataLabels.Current` before the first window.
+
+## Charts
+
+LiteAreaChart, LiteBarChart, LiteDonutChart, LiteRadialChart, LiteRadarChart, LiteGaugeChart, LiteScatterChart,
+LiteHeatmap, LiteTreemap, LiteFunnelChart, LiteSankeyChart, LiteWaterfallChart, LiteBulletChart, LiteCandlestickChart,
+LiteBoxPlot and LiteSparkline. They need no chart library.
+
+```csharp
+Orders.Series = ["New", "Returning"];
+Orders.Data = [new("Jan", 42, 31), new("Feb", 58, 36), new("Mar", 51, 44)];
+Revenue.Format = LiteChartFormat.Currency("USD", 0);
+```
+
+The mouse, a tap or the arrow keys show the values of a point, and Narrator says them. `ShowsTable` adds a table with
+every number. For another language, set `LiteChartLabels.Current` before the first window.

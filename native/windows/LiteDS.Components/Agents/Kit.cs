@@ -96,9 +96,11 @@ internal sealed class Kit
 
     public Windows.UI.Color Color(string name) => (Windows.UI.Color)Resource(name);
 
+    public bool IsDark => _owner.ActualTheme == ElementTheme.Dark;
+
     private object Resource(string key)
     {
-        string theme = _owner.ActualTheme == ElementTheme.Dark ? "Dark" : "Light";
+        string theme = IsDark ? "Dark" : "Light";
         return Search(Application.Current.Resources, key, theme) ?? throw new InvalidOperationException($"Merge LiteTokens in App.xaml: {key} is missing.");
     }
 

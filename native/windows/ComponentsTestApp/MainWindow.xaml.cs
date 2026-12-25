@@ -72,6 +72,13 @@ public sealed partial class MainWindow : Window
             await Save(data, $"windows-data-{theme}");
             problems.AddRange(await data.Check());
 
+            var charts = new ChartGallery { RequestedTheme = requested };
+            Root.Content = charts;
+            await Task.Delay(1500);
+            problems.AddRange(charts.Check());
+            await Task.Delay(300);
+            await Save(charts, $"windows-charts-{theme}");
+
             var schedule = new ScheduleGallery { RequestedTheme = requested };
             Root.Content = schedule;
             await Task.Delay(1500);
