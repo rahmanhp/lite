@@ -1,0 +1,114 @@
+<UserControl
+    x:Class="ComponentsTestApp.EffectGallery"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components"
+    Width="1680">
+  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}" ColumnSpacing="24">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <StackPanel Spacing="16">
+      <lite:LiteTextReveal x:Name="Reveal" FontSize="24" FontWeight="SemiBold" Text="Words that come in one after the other, once they are on the screen." />
+      <lite:LiteTextReveal FontSize="20" Progress="0.5" Text="Words that get their color while people scroll down the page." />
+      <lite:LiteTextShimmer FontSize="16" Text="Looking through 24 files" />
+      <lite:LiteGradientText FontSize="32" FontWeight="Bold" Text="Build it once" />
+      <lite:LiteGradientText FontSize="32" FontWeight="Bold" Text="Build it once" Tone="Cool" />
+      <lite:LiteGradientText FontSize="32" FontWeight="Bold" IsAnimated="True" Text="Build it once" Tone="Warm" />
+      <lite:LiteGradientText FontSize="32" FontWeight="Bold" Text="Build it once" Tone="Fade" />
+      <lite:LiteTextScramble x:Name="Scramble" FontSize="20" Text="Unlocked in 3 seconds" />
+      <lite:LiteTextMorph x:Name="Morph" FontSize="24" FontWeight="SemiBold" Text="Saving" />
+      <lite:LiteTypewriter x:Name="Typed" FontSize="24" LetterDuration="0.02" />
+      <lite:LiteMarquee x:Name="Marquee">
+        <lite:LiteMarquee.ItemTemplate>
+          <DataTemplate>
+            <Border Padding="16,8" Background="{ThemeResource LiteSurfaceBrush}" CornerRadius="16">
+              <TextBlock Text="{Binding}" />
+            </Border>
+          </DataTemplate>
+        </lite:LiteMarquee.ItemTemplate>
+      </lite:LiteMarquee>
+      <lite:LiteBlurFade Delay="0.1">
+        <TextBlock Text="Comes in once it is on the screen" />
+      </lite:LiteBlurFade>
+      <lite:LiteAnimatedList x:Name="Notes" />
+    </StackPanel>
+
+    <StackPanel Grid.Column="1" Spacing="16">
+      <lite:LiteAnimatedBeam x:Name="Beams">
+        <Grid>
+          <StackPanel HorizontalAlignment="Left" Spacing="24">
+            <Border Width="44" Height="44" lite:LiteAnimatedBeam.End="files" Background="{ThemeResource LiteMutedBrush}" CornerRadius="22" />
+            <Border Width="44" Height="44" lite:LiteAnimatedBeam.End="mail" Background="{ThemeResource LiteMutedBrush}" CornerRadius="22" />
+            <Border Width="44" Height="44" lite:LiteAnimatedBeam.End="chat" Background="{ThemeResource LiteMutedBrush}" CornerRadius="22" />
+          </StackPanel>
+          <Border Width="56" Height="56" HorizontalAlignment="Center" VerticalAlignment="Center" lite:LiteAnimatedBeam.End="app" Background="{ThemeResource LiteMutedBrush}" CornerRadius="28" />
+          <Border Width="44" Height="44" HorizontalAlignment="Right" VerticalAlignment="Center" lite:LiteAnimatedBeam.End="you" Background="{ThemeResource LiteMutedBrush}" CornerRadius="22" />
+        </Grid>
+      </lite:LiteAnimatedBeam>
+      <Grid>
+        <Border Padding="24" BorderBrush="{ThemeResource LiteLineBrush}" BorderThickness="1" CornerRadius="8">
+          <TextBlock HorizontalAlignment="Center" Text="A card with light around it" />
+        </Border>
+        <lite:LiteBorderBeam />
+        <lite:LiteBorderBeam Offset="0.5" />
+      </Grid>
+      <lite:LiteOrbitingCircles x:Name="Orbit" MaxWidth="280">
+        <lite:LiteOrbitRing Radius="0.42">
+          <Border Width="40" Height="40" Background="{ThemeResource LiteMutedBrush}" CornerRadius="20" />
+          <Border Width="40" Height="40" Background="{ThemeResource LiteMutedBrush}" CornerRadius="20" />
+          <Border Width="40" Height="40" Background="{ThemeResource LiteMutedBrush}" CornerRadius="20" />
+        </lite:LiteOrbitRing>
+        <lite:LiteOrbitRing IsReversed="True" Radius="0.24">
+          <Border Width="32" Height="32" Background="{ThemeResource LitePrimarySubtleBrush}" CornerRadius="16" />
+          <Border Width="32" Height="32" Background="{ThemeResource LitePrimarySubtleBrush}" CornerRadius="16" />
+        </lite:LiteOrbitRing>
+        <lite:LiteOrbitingCircles.Center>
+          <Border Width="56" Height="56" Background="{ThemeResource LitePrimaryBrush}" CornerRadius="12" />
+        </lite:LiteOrbitingCircles.Center>
+      </lite:LiteOrbitingCircles>
+      <lite:LiteGlobe x:Name="Globe" Description="Offices in Jakarta, Tokyo and Sydney" />
+    </StackPanel>
+
+    <Grid Grid.Column="2">
+      <StackPanel Spacing="16">
+        <Grid Height="120">
+          <lite:LiteDotPattern Shines="True" />
+          <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Dots" />
+        </Grid>
+        <Grid Height="120">
+          <lite:LiteGridPattern x:Name="Squares" Fade="Bottom" Pulses="True" />
+          <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Lines" />
+        </Grid>
+        <Grid Height="120">
+          <lite:LiteParticles />
+          <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="Particles" />
+        </Grid>
+        <lite:LiteBentoGrid x:Name="Bento" RowHeight="160">
+          <lite:LiteBentoCard Title="Plans that adapt" Columns="2" Description="Change one date and the rest follows." Glyph="&#xE787;">
+            <lite:LiteDotPattern />
+          </lite:LiteBentoCard>
+          <lite:LiteBentoCard Title="Fast" Description="Opens in a blink." Glyph="&#xE945;" />
+          <lite:LiteBentoCard x:Name="Private" Title="Private" Description="Your notes stay yours." Glyph="&#xE72E;" />
+        </lite:LiteBentoGrid>
+        <lite:LiteTestimonialCard x:Name="Quote" Quote="We moved the whole team in one afternoon, and nobody asked to go back." Rating="5" />
+        <lite:LiteTestimonialCard x:Name="Large" Quote="It just works." Size="Large" />
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <lite:LiteShimmerButton x:Name="Shimmer" Text="Start for free" />
+          <lite:LiteShimmerButton IsEnabled="False" Text="Not yet" />
+          <lite:LiteMagneticButton x:Name="Magnet" Text="Come closer" />
+        </StackPanel>
+        <lite:LiteSpotlightCard>
+          <TextBlock Text="The light follows the pointer" />
+        </lite:LiteSpotlightCard>
+        <lite:LiteTiltCard>
+          <TextBlock Margin="20" Text="Leans towards the pointer" />
+        </lite:LiteTiltCard>
+      </StackPanel>
+      <lite:LiteConfetti x:Name="Confetti" />
+    </Grid>
+  </Grid>
+</UserControl>

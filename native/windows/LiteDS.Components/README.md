@@ -1,8 +1,8 @@
 # LiteDS.Components
 
 Lite Design System components for WinUI 3 (Windows App SDK 1.8): the system controls in Lite colors, in Light and
-Dark, plus 90 controls for AI chat, agents, code, voice, inputs, data, collaboration and charts, which Windows doesn't
-have. Keyboard, Narrator and high contrast work as Windows does them.
+Dark, plus 113 controls for AI chat, agents, code, voice, inputs, data, collaboration, charts, effects and landing
+pages, which Windows doesn't have. Keyboard, Narrator and high contrast work as Windows does them.
 
 ```bash
 dotnet add package LiteDS.Components
@@ -129,3 +129,20 @@ Revenue.Format = LiteChartFormat.Currency("USD", 0);
 
 The mouse, a tap or the arrow keys show the values of a point, and Narrator says them. `ShowsTable` adds a table with
 every number. For another language, set `LiteChartLabels.Current` before the first window.
+
+## Effects and landing pages
+
+LiteTextReveal, LiteTextShimmer, LiteTextScramble, LiteTextMorph, LiteTypewriter, LiteGradientText, LiteMarquee,
+LiteBlurFade, LiteAnimatedList, LiteAnimatedBeam, LiteBorderBeam, LiteOrbitingCircles, LiteDotPattern, LiteGridPattern,
+LiteParticles, LiteConfetti, LiteGlobe, LiteBentoGrid, LiteTestimonialCard, LiteShimmerButton, LiteMagneticButton,
+LiteSpotlightCard and LiteTiltCard.
+
+```xml
+<Grid>
+  <lite:LiteDotPattern Shines="True" />
+  <lite:LiteTextReveal FontSize="40" FontWeight="SemiBold" Text="Plan the week in ten minutes" />
+</Grid>
+```
+
+They stand still when people turned off animation effects in Windows. The colors of the text effects are easy to read in
+Light and Dark; the backgrounds take no clicks and Narrator skips them.

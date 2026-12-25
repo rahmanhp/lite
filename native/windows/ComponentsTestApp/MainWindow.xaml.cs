@@ -79,6 +79,13 @@ public sealed partial class MainWindow : Window
             await Task.Delay(300);
             await Save(charts, $"windows-charts-{theme}");
 
+            var effects = new EffectGallery { RequestedTheme = requested };
+            Root.Content = effects;
+            await Task.Delay(1500);
+            await Save(effects, $"windows-effects-{theme}");
+            problems.AddRange(await effects.Check());
+            await Save(effects, $"windows-effects-later-{theme}");
+
             var schedule = new ScheduleGallery { RequestedTheme = requested };
             Root.Content = schedule;
             await Task.Delay(1500);
