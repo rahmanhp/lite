@@ -9,17 +9,21 @@ import { AccountSwitcher } from "./account-switcher";
 import { AgentOverview } from "./agent-overview";
 import { AgentSetup } from "./agent-setup";
 import { AgentWorkspace } from "./agent-workspace";
+import { AiUsage } from "./ai-usage";
+import { AnalyticsDashboard } from "./analytics-dashboard";
 import { AnswerWithSources } from "./answer-with-sources";
 import { ApiKeys } from "./api-keys";
 import { AppShell } from "./app-shell";
 import { AppearanceSettings } from "./appearance-settings";
 import { ApprovalsInbox } from "./approvals-inbox";
+import { ArticleReader } from "./article-reader";
 import { AssistantHome } from "./assistant-home";
 import { AssistantMemory } from "./assistant-memory";
 import { AssistantPanel } from "./assistant-panel";
 import { BillingHistory } from "./billing-history";
 import { BlogList } from "./blog-list";
 import { BookMeeting } from "./book-meeting";
+import { BulkEdit } from "./bulk-edit";
 import { CallToAction } from "./call-to-action";
 import { Cart } from "./cart";
 import { Changelog } from "./changelog";
@@ -28,10 +32,12 @@ import { ChatApp } from "./chat-app";
 import { Checklist } from "./checklist";
 import { Checkout } from "./checkout";
 import { ChoosePlan } from "./choose-plan";
+import { CohortRetention } from "./cohort-retention";
 import { CommandPalette } from "./command-palette";
 import { ConfirmDelete } from "./confirm-delete";
 import { ConnectedApps } from "./connected-apps";
 import { Contact } from "./contact";
+import { ConversionFunnel } from "./conversion-funnel";
 import { CookieConsent } from "./cookie-consent";
 import { CsvImport } from "./csv-import";
 import { DirectMessages } from "./direct-messages";
@@ -40,6 +46,7 @@ import { ExpandableTable } from "./expandable-table";
 import { Faq } from "./faq";
 import { FeatureGrid } from "./feature-grid";
 import { FeedbackSurvey } from "./feedback-survey";
+import { GoalsProgress } from "./goals-progress";
 import { HelpCenter } from "./help-center";
 import { Hero } from "./hero";
 import { ImageStudio } from "./image-studio";
@@ -47,29 +54,39 @@ import { Integrations } from "./integrations";
 import { InviteTeam } from "./invite-team";
 import { InvoiceTable } from "./invoice-table";
 import { KnowledgeSources } from "./knowledge-sources";
+import { LimitReached } from "./limit-reached";
 import { ListDetail } from "./list-detail";
 import { LoadError } from "./load-error";
 import { LoadingPage } from "./loading-page";
+import { MailInbox } from "./mail-inbox";
+import { MetricDetail } from "./metric-detail";
 import { Newsletter } from "./newsletter";
 import { NoResults } from "./no-results";
 import { NotFound } from "./not-found";
 import { NotificationSettings } from "./notification-settings";
+import { NotificationsInbox } from "./notifications-inbox";
 import { Offline } from "./offline";
 import { PaymentMethods } from "./payment-methods";
 import { PeopleDirectory } from "./people-directory";
+import { PeriodComparison } from "./period-comparison";
 import { PermissionRequest } from "./permission-request";
+import { PhotoGallery } from "./photo-gallery";
+import { PlanUsage } from "./plan-usage";
 import { Pricing } from "./pricing";
 import { PrivacyData } from "./privacy-data";
 import { ProductCatalog } from "./product-catalog";
 import { ProductReviews } from "./product-reviews";
+import { ProductTour } from "./product-tour";
 import { ProfileSettings } from "./profile-settings";
 import { RecordPanel } from "./record-panel";
 import { ResearchReport } from "./research-report";
 import { ResetPassword } from "./reset-password";
 import { RolesPermissions } from "./roles-permissions";
 import { RunTrace } from "./run-trace";
+import { SavedViews } from "./saved-views";
 import { SearchPage } from "./search-page";
 import { SecuritySettings } from "./security-settings";
+import { ServiceStatus } from "./service-status";
 import { SetupSteps } from "./setup-steps";
 import { ShareConversation } from "./share-conversation";
 import { ShareDialog } from "./share-dialog";
@@ -85,10 +102,12 @@ import { TwoStep } from "./two-step";
 import { UpdateRequired } from "./update-required";
 import { UserProfile } from "./user-profile";
 import { VerifyEmail } from "./verify-email";
+import { Waitlist } from "./waitlist";
 import { Welcome } from "./welcome";
 import { WorkspaceSettings } from "./workspace-settings";
 
 // These use a library (Motion, React Flow, Tiptap): every blocks page knows all blocks, so only their own page loads it.
+const NoteEditor = dynamic(() => import("./note-editor").then((m) => m.NoteEditor));
 const VoiceAssistant = dynamic(() => import("./voice-assistant").then((m) => m.VoiceAssistant));
 const WorkflowBuilder = dynamic(() => import("./workflow-builder").then((m) => m.WorkflowBuilder));
 const WritingAssistant = dynamic(() => import("./writing-assistant").then((m) => m.WritingAssistant));
@@ -185,6 +204,25 @@ export const BLOCKS = {
   cart: Cart,
   checkout: Checkout,
   "product-reviews": ProductReviews,
+  "analytics-dashboard": AnalyticsDashboard,
+  "metric-detail": MetricDetail,
+  "goals-progress": GoalsProgress,
+  "period-comparison": PeriodComparison,
+  "conversion-funnel": ConversionFunnel,
+  "cohort-retention": CohortRetention,
+  "service-status": ServiceStatus,
+  "limit-reached": LimitReached,
+  "product-tour": ProductTour,
+  "ai-usage": AiUsage,
+  "saved-views": SavedViews,
+  "bulk-edit": BulkEdit,
+  "note-editor": NoteEditor,
+  "notifications-inbox": NotificationsInbox,
+  "mail-inbox": MailInbox,
+  "plan-usage": PlanUsage,
+  "photo-gallery": PhotoGallery,
+  "article-reader": ArticleReader,
+  waitlist: Waitlist,
 } satisfies Record<string, ComponentType<never> | ComponentType>;
 
 export type BlockId = keyof typeof BLOCKS;

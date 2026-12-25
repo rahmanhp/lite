@@ -134,4 +134,49 @@ describe("blocks", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(screen.getByRole("heading", { name: "What went wrong?" })).toHaveFocus();
   });
+
+  it("changes every number of the dashboard with the period", () => {
+    const AnalyticsDashboard = BLOCKS["analytics-dashboard"];
+    render(<AnalyticsDashboard />);
+    expect(screen.getAllByText("24,580").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("radio", { name: "12 months" }));
+    expect(screen.queryByText("24,580")).toBeNull();
+    expect(screen.getByText("121,000 views")).toBeInTheDocument();
+  });
+
+  it("names the step where most people leave, for each device", () => {
+    const ConversionFunnel = BLOCKS["conversion-funnel"];
+    render(<ConversionFunnel />);
+    expect(screen.getByText("Most people leave between Payment and Order")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Computer" }));
+    expect(screen.getByText("Most people leave between Cart and Address")).toBeInTheDocument();
+  });
+
+  it("shows only the customers of a saved view", () => {
+    const SavedViews = BLOCKS["saved-views"];
+    render(<SavedViews />);
+    expect(screen.getByRole("status")).toHaveTextContent("2 customers");
+    fireEvent.click(screen.getByRole("radio", { name: "Large teams" }));
+    expect(screen.getByRole("status")).toHaveTextContent("3 customers");
+    expect(screen.getByText("Riverbank School")).toBeInTheDocument();
+  });
+
+  it("acts on every selected task and takes it back", () => {
+    const BulkEdit = BLOCKS["bulk-edit"];
+    render(<BulkEdit />);
+    fireEvent.click(screen.getByRole("button", { name: "Archive" }));
+    expect(screen.queryByText("Collect customer logos")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(screen.getByText("Collect customer logos")).toBeInTheDocument();
+  });
+
+  it("brings a deleted mail back", () => {
+    const MailInbox = BLOCKS["mail-inbox"];
+    render(<MailInbox />);
+    const mail = screen.getByRole("article", { name: "Print proofs for Friday" });
+    fireEvent.click(within(mail).getByRole("button", { name: "Delete" }));
+    expect(screen.queryByRole("article", { name: "Print proofs for Friday" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(screen.getByRole("article", { name: "Print proofs for Friday" })).toBeInTheDocument();
+  });
 });

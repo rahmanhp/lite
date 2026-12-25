@@ -364,6 +364,7 @@ export const ROUTES = [
   "/blocks/authentication",
   "/blocks/onboarding",
   "/blocks/dashboard",
+  "/blocks/analytics",
   "/blocks/data-and-settings",
   "/blocks/settings",
   "/blocks/screen-states",

@@ -41,7 +41,7 @@ export function CandlestickChart({ data, height = 220, format, locale, labels, .
       table={{ columns: [words.name, words.open, words.high, words.low, words.close], rows: data.map((d) => ({ label: d.label, cells: [d.open, d.high, d.low, d.close].map((value) => write(value)) })) }}
       {...props}
     >
-      <ChartAxes ticks={ticks} tickFormat={axisFormatter(format, locale, max)} height={height} across={data.map((d, i) => ({ at: points[i].x, text: d.label }))}>
+      <ChartAxes thin ticks={ticks} tickFormat={axisFormatter(format, locale, max)} height={height} across={data.map((d, i) => ({ at: points[i].x, text: d.label }))}>
         <ChartPlot title={props.title} hint={words.hint} points={points} track="x" className="h-full">
           {(active) => (
             <>

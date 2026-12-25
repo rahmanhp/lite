@@ -55,7 +55,7 @@ export function AreaChart({ series, data, stacked = false, height = 180, format,
       }}
       {...props}
     >
-      <ChartAxes ticks={ticks} tickFormat={axisFormatter(format, locale, max)} height={height} across={data.map((d, i) => ({ at: x(i), text: d.label }))}>
+      <ChartAxes thin ticks={ticks} tickFormat={axisFormatter(format, locale, max)} height={height} across={data.map((d, i) => ({ at: x(i), text: d.label }))}>
         <ChartPlot title={props.title} hint={words.hint} points={points} track="x" className="h-full">
           {(active) => (
             <>
@@ -66,7 +66,8 @@ export function AreaChart({ series, data, stacked = false, height = 180, format,
                   const bottom = layer.map(([value], i) => `${x(i)},${y(value)}`).reverse();
                   return (
                     <g key={s} className={seriesTone(s)}>
-                      <polygon points={[...top, ...bottom].join(" ")} className={cn("fill-current", stacked ? "opacity-25" : "opacity-10")} />
+                      {/* Fills on top of each other turn muddy, so only the first series has one when they are side by side. */}
+                      {(stacked || s === 0) && <polygon points={[...top, ...bottom].join(" ")} className={cn("fill-current", stacked ? "opacity-25" : "opacity-10")} />}
                       <polyline
                         points={top.join(" ")}
                         className="fill-none stroke-current"

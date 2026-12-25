@@ -366,6 +366,7 @@ export const DOC_CONTENT: Record<string, () => Promise<{ default: MDXContent }>>
   "blocks/authentication": () => import("./blocks/authentication.mdx"),
   "blocks/onboarding": () => import("./blocks/onboarding.mdx"),
   "blocks/dashboard": () => import("./blocks/dashboard.mdx"),
+  "blocks/analytics": () => import("./blocks/analytics.mdx"),
   "blocks/data-and-settings": () => import("./blocks/data-and-settings.mdx"),
   "blocks/settings": () => import("./blocks/settings.mdx"),
   "blocks/screen-states": () => import("./blocks/screen-states.mdx"),

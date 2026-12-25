@@ -2302,12 +2302,19 @@ export const DOCS: DocSection[] = [
         ready: true,
       },
       {
+        slug: "analytics",
+        label: "Analytics",
+        description: "Screens for numbers: a dashboard, one metric in full, goals, periods side by side, funnels, cohorts and the status of your services.",
+        badge: "7 blocks",
+        ready: true,
+      },
+      {
         slug: "data-and-settings",
         figma: "238:4713",
         label: "Data & settings",
         title: "Data and settings",
         description: "Forms and tables that stay readable as they grow: details on demand, clear roles and an import that shows mistakes first.",
-        badge: "8 blocks",
+        badge: "10 blocks",
         ready: true,
       },
       {
@@ -2321,7 +2328,7 @@ export const DOCS: DocSection[] = [
         slug: "screen-states",
         label: "Screen states",
         description: "What people see when there is nothing to show yet: say what happened, keep their work safe and give the next step.",
-        badge: "7 blocks",
+        badge: "9 blocks",
         ready: true,
       },
       {
@@ -2335,21 +2342,21 @@ export const DOCS: DocSection[] = [
         slug: "ai-agents",
         label: "AI agents",
         description: "Screens for agents that work on their own: see what they do, say yes before it matters and find out why a run failed.",
-        badge: "6 blocks",
+        badge: "7 blocks",
         ready: true,
       },
       {
         slug: "collaboration",
         label: "Collaboration",
         description: "Working on the same thing: who can see it, and when to meet about it.",
-        badge: "2 blocks",
+        badge: "5 blocks",
         ready: true,
       },
       {
         slug: "billing",
         label: "Billing",
         description: "Money without surprises: how people pay, what they paid and what to do when a payment fails.",
-        badge: "2 blocks",
+        badge: "3 blocks",
         ready: true,
       },
       {
@@ -2363,7 +2370,7 @@ export const DOCS: DocSection[] = [
         slug: "content",
         label: "Content",
         description: "Screens around people and what they write: profiles, direct messages and a help center.",
-        badge: "5 blocks",
+        badge: "7 blocks",
         ready: true,
       },
       {
@@ -2371,7 +2378,7 @@ export const DOCS: DocSection[] = [
         figma: "238:5047",
         label: "Marketing",
         description: "Sections for product sites, from the header to the footer: a strong hero, honest pricing, articles and ways to get in touch.",
-        badge: "14 blocks",
+        badge: "15 blocks",
         ready: true,
       },
       {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { percent, type ChartFormat } from "./chart-utils";
 
@@ -202,15 +202,27 @@ type ChartAxesProps = {
   across: AxisLabel[];
   /** Height of the plot in pixels. */
   height: number;
+  /** Leaves out every other label where they do not fit. For points in time, not for names. */
+  thin?: boolean;
   children: ReactNode;
 };
 
 const MAX_ACROSS = 7;
+/** Width in pixels that a row of labels needs, and what to do with the labels in a plot that is narrower. */
+const THIN = [
+  { upTo: 200, hide: "", grow: "" },
+  { upTo: 256, hide: "@max-[16rem]:hidden", grow: "@max-[16rem]:max-w-[calc(var(--room)*2)]" },
+  { upTo: 336, hide: "@max-[21rem]:hidden", grow: "@max-[21rem]:max-w-[calc(var(--room)*2)]" },
+  { upTo: Infinity, hide: "@max-[31rem]:hidden", grow: "@max-[31rem]:max-w-[calc(var(--room)*2)]" },
+];
 
 /** Numbers on the left and labels underneath. Long rows of labels show every second, third… one. */
-export function ChartAxes({ ticks, tickFormat, across, height, children }: ChartAxesProps) {
+export function ChartAxes({ ticks, tickFormat, across, height, thin = false, children }: ChartAxesProps) {
   const every = Math.ceil(across.length / MAX_ACROSS);
   const room = (100 / Math.max(across.length, 1)) * every;
+  const shown = across.filter((_, i) => i % every === 0);
+  const longest = Math.max(0, ...shown.map((label) => label.text.length));
+  const { hide, grow } = THIN.find(({ upTo }) => !thin || shown.length * (longest * 6.2 + 10) <= upTo) ?? THIN[0];
   return (
     <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 pt-1.5 text-caption text-fg-muted">
       <div aria-hidden="true" className="flex flex-col-reverse justify-between text-right tabular-nums" style={{ height }}>
@@ -223,23 +235,22 @@ export function ChartAxes({ ticks, tickFormat, across, height, children }: Chart
       <div className="relative" style={{ height }}>
         {children}
       </div>
-      <div aria-hidden="true" className="relative col-start-2 h-4">
-        {across.map(
-          (label, i) =>
-            i % every === 0 && (
-              <span
-                key={i}
-                className="absolute truncate text-center"
-                style={{
-                  left: `${label.at}%`,
-                  maxWidth: `${room}%`,
-                  translate: label.at < 3 ? undefined : label.at > 97 ? "-100%" : "-50%",
-                }}
-              >
-                {label.text}
-              </span>
-            ),
-        )}
+      <div aria-hidden="true" className="relative col-start-2 h-4 @container">
+        {shown.map((label, i) => (
+          <span
+            key={i}
+            className={cn("absolute max-w-(--room) truncate text-center", i % 2 === 1 ? hide : grow)}
+            style={
+              {
+                "--room": `${room}%`,
+                left: `${label.at}%`,
+                translate: label.at < 3 ? undefined : label.at > 97 ? "-100%" : "-50%",
+              } as CSSProperties
+            }
+          >
+            {label.text}
+          </span>
+        ))}
       </div>
     </div>
   );
