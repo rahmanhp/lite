@@ -42,7 +42,7 @@ if [ "$1" = macos ]; then
 else
   device=$2
   if [ "$1" = ipad ]; then
-    pages=(block-list-detail block-chat-app block-assistant-panel)
+    pages=(block-list-detail block-chat-app block-assistant-panel block-record-panel block-direct-messages)
   else
     pages=(controls input list navigation chat-messages chat-work chat-questions chat-input chat-conversation chat-list)
     pages+=(agent-plan agent-queue agent-runs agent-code agent-errors agent-panels agent-voice agent-images agent-workflow)

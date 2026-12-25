@@ -52,14 +52,25 @@ struct BlockPage: View {
     "block-share-conversation",
     "block-assistant-memory",
     "block-knowledge-sources",
+    "block-record-panel",
+    "block-access-requests",
+    "block-payment-methods",
+    "block-billing-history",
+    "block-user-profile",
+    "block-direct-messages",
+    "block-help-center",
+    "block-csv-import",
+    "block-expandable-table",
+    "block-roles-permissions",
     "block-whats-new",
   ].filter { isOnThisSystem($0) }
   let name: String
 
-  /// A Mac app has its sidebar in the App shell block, so the list with its detail is only for iPhone and iPad.
+  /// A Mac app has its sidebar in the App shell block, so the list with its detail is only for iPhone and iPad. The wide tables
+  /// are only for the Mac.
   private static func isOnThisSystem(_ name: String) -> Bool {
     #if os(iOS)
-    true
+    !["block-csv-import", "block-expandable-table", "block-roles-permissions"].contains(name)
     #else
     name != "block-list-detail"
     #endif
@@ -104,7 +115,7 @@ struct BlockPage: View {
     case "block-loading-page", "block-assistant-home", "block-offline", "block-load-error":
       LiteAppShellBlock { _ in SharedBlock(name: name) }
     case "block-accept-invite", "block-verify-email", "block-update-required", "block-permission-request", "block-chat-app",
-      "block-account-switcher", "block-share-conversation":
+      "block-account-switcher", "block-share-conversation", "block-direct-messages":
       SharedBlock(name: name)
     default: Pushed { SharedBlock(name: name) }
     }
@@ -115,11 +126,20 @@ struct BlockPage: View {
   }
   #else
   @State private var settings = LiteSettings()
+  @State private var permissions = LiteRolePermission.examples
 
   static func size(of name: String) -> CGSize {
-    if name.hasSuffix("-settings") || ["block-connected-apps", "block-privacy-data", "block-knowledge-sources"].contains(name) {
+    let forms = ["block-connected-apps", "block-privacy-data", "block-knowledge-sources", "block-help-center"]
+    if name.hasSuffix("-settings") || forms.contains(name) {
       return CGSize(width: 520, height: 560)
     }
+    if name == "block-direct-messages" || name == "block-record-panel" || name == "block-expandable-table" {
+      return CGSize(width: 760, height: 440)
+    }
+    if ["block-access-requests", "block-payment-methods", "block-billing-history", "block-user-profile"].contains(name) {
+      return CGSize(width: 520, height: 500)
+    }
+    if name == "block-csv-import" || name == "block-roles-permissions" { return CGSize(width: 600, height: 440) }
     if name == "block-chat-app" || name == "block-assistant-panel" { return CGSize(width: 760, height: 480) }
     if name == "block-update-required" { return CGSize(width: 520, height: 460) }
     if name == "block-account-switcher" { return CGSize(width: 300, height: 330) }
@@ -190,6 +210,9 @@ struct BlockPage: View {
     case "block-confirm-delete": LiteConfirmDeleteBlock(asking: "website") { _ in }
     case "block-not-found": LiteNotFoundBlock {}
     case "block-whats-new": LiteWhatsNewBlock {}
+    case "block-csv-import": LiteCsvImportBlock(csv: LiteCsvImportContent().exampleText) { _ in }
+    case "block-expandable-table": LiteExpandableTableBlock(open: ["LT-2041"])
+    case "block-roles-permissions": LiteRolesPermissionsBlock(permissions: $permissions)
     default: SharedBlock(name: name)
     }
   }
@@ -231,6 +254,7 @@ private struct SharedBlock: View {
   @State private var rating: LiteMessageRating?
   @State private var memories = LiteMemory.examples
   @State private var sources = LiteKnowledgeSource.examples
+  @State private var defaultMethod = "card-1"
 
   private static func time(_ hour: Int) -> Date {
     Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: Date()) ?? Date()
@@ -286,6 +310,22 @@ private struct SharedBlock: View {
     case "block-loading-page": LiteLoadingPageBlock()
     case "block-permission-request":
       LitePermissionRequestBlock(allowed: ["notifications"], onSetUp: { _ in }, onContinue: {})
+    case "block-record-panel": LiteRecordPanelBlock(openID: "biru", onMessage: { _ in }, onEdit: { _ in })
+    case "block-access-requests": LiteAccessRequestsBlock(onApprove: { _, _ in }, onDecline: { _ in }, onUndo: { _ in })
+    case "block-payment-methods":
+      LitePaymentMethodsBlock(
+        methods: LitePaymentMethod.examples,
+        defaultID: $defaultMethod,
+        onUpdate: { _ in },
+        onRemove: { _ in },
+        onAdd: {}
+      )
+    case "block-billing-history": LiteBillingHistoryBlock(onDownload: { _ in }, onRetry: { _ in })
+    case "block-user-profile":
+      LiteUserProfileBlock(isFollowing: $isOff, onMessage: {}, onOpenSite: {}, onOpenWork: { _ in })
+    case "block-direct-messages":
+      LiteDirectMessagesBlock(chats: LiteDirectChat.examples, openID: "bima", onOpen: { _ in }, onSend: { _, _ in })
+    case "block-help-center": LiteHelpCenterBlock(onOpenTopic: { _ in }, onOpenArticle: { _ in }, onContact: {})
     default: assistant
     }
   }
