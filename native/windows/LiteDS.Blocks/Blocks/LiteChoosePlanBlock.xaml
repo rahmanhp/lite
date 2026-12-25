@@ -12,7 +12,7 @@
       <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" />
       <ItemsControl ItemsSource="{x:Bind Words.Plans}">
         <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="lite:LitePlan">
+          <DataTemplate x:DataType="lite:LitePricingPlan">
             <Border BorderBrush="{ThemeResource LiteLineBrush}" BorderThickness="0,0,0,1">
               <Grid Padding="0,8">
                 <RadioButton Checked="OnChecked" Content="{x:Bind Name}" GroupName="LitePlans" Loaded="OnPlanLoaded" />

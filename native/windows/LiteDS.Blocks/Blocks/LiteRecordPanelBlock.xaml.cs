@@ -142,7 +142,7 @@ public sealed partial class LiteRecordPanelBlock : UserControl
         PreviousButton.IsEnabled = index > 0;
         NextButton.IsEnabled = index < Words.Records.Count - 1;
         RecordName.Text = record.Name;
-        Email.Text = record.Email;
+        RecordEmail.Text = record.Email;
         Facts.ItemsSource = record.Facts.Prepend(new LiteRecordFact(Words.Status, Word(record.Status))).ToList();
         Activity.ItemsSource = record.Activity;
     }

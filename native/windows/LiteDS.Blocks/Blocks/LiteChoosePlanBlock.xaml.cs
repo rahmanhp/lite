@@ -11,7 +11,7 @@ namespace LiteDS.Blocks;
 /// <param name="id">What you use in code.</param>
 /// <param name="name">Its name.</param>
 /// <param name="price">Its price, with how often it is charged.</param>
-public sealed class LitePlan(string id, string name, string price)
+public sealed class LitePricingPlan(string id, string name, string price)
 {
     public string Id { get; } = id;
     public string Name { get; } = name;
@@ -22,7 +22,7 @@ public sealed class LitePlan(string id, string name, string price)
 public sealed class LiteChoosePlanWords
 {
     public string Heading { get; set; } = "Choose a plan";
-    public IReadOnlyList<LitePlan> Plans { get; set; } =
+    public IReadOnlyList<LitePricingPlan> Plans { get; set; } =
     [
         new("free", "Free", "Rp0"),
         new("pro", "Pro", "Rp49.000 / month"),
@@ -54,7 +54,7 @@ public sealed partial class LiteChoosePlanBlock : UserControl
     private void OnPlanLoaded(object sender, RoutedEventArgs e)
     {
         var button = (RadioButton)sender;
-        if (button.DataContext is not LitePlan plan) return;
+        if (button.DataContext is not LitePricingPlan plan) return;
         // Narrator reads the price with the name.
         AutomationProperties.SetName(button, $"{plan.Name}, {plan.Price}");
         button.IsChecked = plan.Id == SelectedId;
@@ -62,7 +62,7 @@ public sealed partial class LiteChoosePlanBlock : UserControl
 
     private void OnChecked(object sender, RoutedEventArgs e)
     {
-        if (((RadioButton)sender).DataContext is LitePlan plan) SelectedId = plan.Id;
+        if (((RadioButton)sender).DataContext is LitePricingPlan plan) SelectedId = plan.Id;
     }
 
     private void OnContinue(object sender, RoutedEventArgs e) => ContinueClick?.Invoke(this, EventArgs.Empty);

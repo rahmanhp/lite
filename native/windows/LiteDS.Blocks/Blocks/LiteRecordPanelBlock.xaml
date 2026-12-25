@@ -90,7 +90,7 @@
           </Grid>
           <StackPanel>
             <TextBlock x:Name="RecordName" AutomationProperties.HeadingLevel="Level2" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
-            <TextBlock x:Name="Email" Style="{StaticResource Details}" />
+            <TextBlock x:Name="RecordEmail" Style="{StaticResource Details}" />
           </StackPanel>
           <ItemsControl x:Name="Facts" IsTabStop="False">
             <ItemsControl.ItemTemplate>

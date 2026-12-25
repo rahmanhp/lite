@@ -39,16 +39,16 @@ import liteds.tokens.LiteSpace
 import liteds.tokens.LiteTheme
 
 /** One plan of [LiteChoosePlanBlock]. Say in [price] how often it is charged. */
-public data class LitePlan(val id: String, val name: String, val details: String, val price: String)
+public data class LitePricingPlan(val id: String, val name: String, val details: String, val price: String)
 
 /** The words of [LiteChoosePlanBlock]. The defaults are an example: replace them with your own. */
 public data class LiteChoosePlanContent(
     val title: String = "Choose a plan",
     val back: String = "Back",
-    val plans: List<LitePlan> = listOf(
-        LitePlan("free", "Free", "For one person", "Rp0"),
-        LitePlan("pro", "Pro", "Unlimited projects", "Rp49.000 / month"),
-        LitePlan("team", "Team", "Shared team spaces", "Rp39.000 / person / month"),
+    val plans: List<LitePricingPlan> = listOf(
+        LitePricingPlan("free", "Free", "For one person", "Rp0"),
+        LitePricingPlan("pro", "Pro", "Unlimited projects", "Rp49.000 / month"),
+        LitePricingPlan("team", "Team", "Shared team spaces", "Rp39.000 / person / month"),
     ),
     val next: String = "Continue",
 )
@@ -88,7 +88,7 @@ public fun LiteChoosePlanBlock(
 }
 
 @Composable
-private fun PlanRow(plan: LitePlan, selected: Boolean, onSelect: () -> Unit) {
+private fun PlanRow(plan: LitePricingPlan, selected: Boolean, onSelect: () -> Unit) {
     val colors = LiteTheme.colors
     val shape = RoundedCornerShape(LitePlatform.RadiusCard)
     Surface(

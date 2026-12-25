@@ -4,7 +4,7 @@ import LiteDSComponents
 import SwiftUI
 
 /// One record of ``LiteRecentActivityBlock``.
-public struct LiteActivity: Identifiable {
+public struct LiteRecentEvent: Identifiable {
   public var id: String
   public var title: String
   public var status: String
@@ -25,10 +25,10 @@ public struct LiteActivity: Identifiable {
 public struct LiteRecentActivityContent {
   public var title = "Activity"
   public var activities = [
-    LiteActivity(id: "1042", title: "Order #1042", status: "Paid", time: "9:20"),
-    LiteActivity(id: "1041", title: "Order #1041", status: "Shipped", time: "8:05"),
-    LiteActivity(id: "1040", title: "Order #1040", status: "Refunded", time: "Yesterday", isAlert: true),
-    LiteActivity(id: "1039", title: "Order #1039", status: "Paid", time: "Yesterday"),
+    LiteRecentEvent(id: "1042", title: "Order #1042", status: "Paid", time: "9:20"),
+    LiteRecentEvent(id: "1041", title: "Order #1041", status: "Shipped", time: "8:05"),
+    LiteRecentEvent(id: "1040", title: "Order #1040", status: "Refunded", time: "Yesterday", isAlert: true),
+    LiteRecentEvent(id: "1039", title: "Order #1039", status: "Paid", time: "Yesterday"),
   ]
   public var seeAll = "See all activity"
 
@@ -67,7 +67,7 @@ public struct LiteRecentActivityBlock: View {
     .liteNavigationBar(content.title)
   }
 
-  private func row(_ activity: LiteActivity) -> some View {
+  private func row(_ activity: LiteRecentEvent) -> some View {
     HStack {
       VStack(alignment: .leading, spacing: 2) {
         Text(activity.title).foregroundStyle(LiteTokens.Color.fg)

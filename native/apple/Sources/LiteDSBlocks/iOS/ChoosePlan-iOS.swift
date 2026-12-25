@@ -4,7 +4,7 @@ import LiteDSComponents
 import SwiftUI
 
 /// One plan of ``LiteChoosePlanBlock``. Say in `price` how often it is charged.
-public struct LitePlan: Identifiable {
+public struct LitePricingPlan: Identifiable {
   public var id: String
   public var name: String
   public var details: String
@@ -25,9 +25,9 @@ public struct LitePlan: Identifiable {
 public struct LiteChoosePlanContent {
   public var title = "Choose a plan"
   public var plans = [
-    LitePlan(id: "free", name: "Free", details: "For one person", price: "Rp0"),
-    LitePlan(id: "team", name: "Team", details: "Up to 10 people", price: "Rp99.000/month", badge: "Recommended"),
-    LitePlan(id: "business", name: "Business", details: "Unlimited people", price: "Rp299.000/month"),
+    LitePricingPlan(id: "free", name: "Free", details: "For one person", price: "Rp0"),
+    LitePricingPlan(id: "team", name: "Team", details: "Up to 10 people", price: "Rp99.000/month", badge: "Recommended"),
+    LitePricingPlan(id: "business", name: "Business", details: "Unlimited people", price: "Rp299.000/month"),
   ]
   public var next: (_ plan: String) -> String = { "Continue with \($0)" }
 
@@ -68,7 +68,7 @@ public struct LiteChoosePlanBlock: View {
     .liteNavigationBar(content.title, largeTitle: false)
   }
 
-  private func card(_ plan: LitePlan) -> some View {
+  private func card(_ plan: LitePricingPlan) -> some View {
     let isSelected = plan.id == selected
     let shape = RoundedRectangle(cornerRadius: LiteTokens.Platform.radiusCard, style: .continuous)
     return Button {

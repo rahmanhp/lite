@@ -27,16 +27,16 @@ import liteds.tokens.LiteSpace
 import liteds.tokens.LiteTheme
 
 /** One record of [LiteRecentActivityBlock]. */
-public data class LiteActivity(val id: String, val title: String, val status: String, val time: String)
+public data class LiteRecentEvent(val id: String, val title: String, val status: String, val time: String)
 
 /** The words of [LiteRecentActivityBlock]. The defaults are an example: replace them with your own. */
 public data class LiteRecentActivityContent(
     val title: String = "Activity",
-    val activities: List<LiteActivity> = listOf(
-        LiteActivity("1042", "Order #1042", "Paid", "9:20"),
-        LiteActivity("1041", "Order #1041", "Shipped", "8:05"),
-        LiteActivity("1040", "Order #1040", "Refunded", "Yesterday"),
-        LiteActivity("1039", "Order #1039", "Paid", "Yesterday"),
+    val activities: List<LiteRecentEvent> = listOf(
+        LiteRecentEvent("1042", "Order #1042", "Paid", "9:20"),
+        LiteRecentEvent("1041", "Order #1041", "Shipped", "8:05"),
+        LiteRecentEvent("1040", "Order #1040", "Refunded", "Yesterday"),
+        LiteRecentEvent("1039", "Order #1039", "Paid", "Yesterday"),
     ),
     val seeAll: String = "See all activity",
 )

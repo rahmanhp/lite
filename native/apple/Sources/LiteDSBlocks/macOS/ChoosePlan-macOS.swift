@@ -4,7 +4,7 @@ import LiteDSComponents
 import SwiftUI
 
 /// One plan of ``LiteChoosePlanBlock``. Say in `price` how often it is charged.
-public struct LitePlan: Identifiable {
+public struct LitePricingPlan: Identifiable {
   public var id: String
   public var name: String
   public var price: String
@@ -21,9 +21,9 @@ public struct LiteChoosePlanContent {
   public var title = "Choose a Plan"
   public var heading = "Choose a plan"
   public var plans = [
-    LitePlan(id: "free", name: "Free", price: "Rp0"),
-    LitePlan(id: "pro", name: "Pro", price: "Rp49.000 / month"),
-    LitePlan(id: "team", name: "Team", price: "Rp39.000 / person / month"),
+    LitePricingPlan(id: "free", name: "Free", price: "Rp0"),
+    LitePricingPlan(id: "pro", name: "Pro", price: "Rp49.000 / month"),
+    LitePricingPlan(id: "team", name: "Team", price: "Rp39.000 / person / month"),
   ]
   public var back = "Back"
   public var next = "Continue"
@@ -73,7 +73,7 @@ public struct LiteChoosePlanBlock: View {
   }
 
   /// A radio button of its own, so the price can sit at the end of the row.
-  private func row(_ plan: LitePlan) -> some View {
+  private func row(_ plan: LitePricingPlan) -> some View {
     HStack {
       Picker(content.heading, selection: $selected) { Text(plan.name).tag(plan.id) }
         .labelsHidden()
