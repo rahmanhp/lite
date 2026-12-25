@@ -52,5 +52,12 @@ next-env.d.ts
 /packages/*/LICENSE
 /packages/*/.stage
 
+# React Native gallery app
+/packages/react-native/node_modules
+/packages/react-native/gallery/node_modules
+/packages/react-native/gallery/dist
+/packages/react-native/gallery/.expo
+/packages/react-native/gallery/expo-env.d.ts
+
 # Written by `next dev`
 AGENTS.md

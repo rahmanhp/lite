@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Lite Gallery",
+    "slug": "lite-gallery",
+    "version": "0.0.0",
+    "scheme": "litegallery",
+    "userInterfaceStyle": "automatic",
+    "orientation": "default",
+    "ios": { "bundleIdentifier": "io.github.rahmanhp.litegallery", "supportsTablet": true },
+    "android": { "package": "io.github.rahmanhp.litegallery" },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": ["expo-audio", "expo-font", "expo-video"]
+  }
+}

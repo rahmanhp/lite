@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "customConditions": ["react-native"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "types": ["jest", "node"],
+    "paths": {
+      "@/lib/*": ["./src/lib/*"],
+      "@/components/ui/*": ["./src/ui/*"],
+      "@/components/blocks/*": ["./src/blocks/*"]
+    }
+  },
+  "include": ["src", "gallery/*.ts", "gallery/*.tsx", "gallery/demos", "__tests__"]
+}

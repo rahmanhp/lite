@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "figma-plugins", "packages/vue"]
+  "exclude": ["node_modules", "figma-plugins", "packages/vue", "packages/react-native"]
 }

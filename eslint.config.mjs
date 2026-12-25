@@ -20,6 +20,8 @@ const eslintConfig = defineConfig([
     "packages/*/dist/**",
     // Vue code: checked by vue-tsc (npm run typecheck).
     "packages/vue/**",
+    // React Native code: checked by its own TypeScript setup (packages/react-native/CONTRIBUTING.md).
+    "packages/react-native/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
