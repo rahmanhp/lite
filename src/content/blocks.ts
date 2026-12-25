@@ -144,5 +144,10 @@ export const blocks = {
     "video-page": ["Video page", "The video, the talk and what is next"],
     "numbers-section": ["Numbers section", "Four numbers that count up once"],
     "plan-comparison": ["Plan comparison", "Every detail, line by line"],
+    "logo-wall": ["Logo wall", "Who trusts you, in one quiet row"],
+    testimonials: ["Testimonials", "One large quote, then many short ones"],
+    "bento-features": ["Bento features", "Cards that show instead of tell"],
+    "app-download": ["App download", "Two stores, a score and the app"],
+    "animated-hero": ["Animated hero", "Words that come up, then the product"],
   },
 } as const;

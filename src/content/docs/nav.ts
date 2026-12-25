@@ -2966,7 +2966,7 @@ export const DOCS: DocSection[] = [
         figma: "238:5047",
         label: "Marketing",
         description: "Sections for product sites, from the header to the footer: a strong hero, honest pricing, articles and ways to get in touch.",
-        badge: "17 blocks",
+        badge: "22 blocks",
         ready: true,
       },
       {

@@ -11,8 +11,10 @@ import { AgentSetup } from "./agent-setup";
 import { AgentWorkspace } from "./agent-workspace";
 import { AiUsage } from "./ai-usage";
 import { AnalyticsDashboard } from "./analytics-dashboard";
+import { AnimatedHero } from "./animated-hero";
 import { AnswerWithSources } from "./answer-with-sources";
 import { ApiKeys } from "./api-keys";
+import { AppDownload } from "./app-download";
 import { AppShell } from "./app-shell";
 import { AppearanceSettings } from "./appearance-settings";
 import { ApprovalsInbox } from "./approvals-inbox";
@@ -22,6 +24,7 @@ import { AssistantMemory } from "./assistant-memory";
 import { AssistantPanel } from "./assistant-panel";
 import { AudioPage } from "./audio-page";
 import { AuditLog } from "./audit-log";
+import { BentoFeatures } from "./bento-features";
 import { BillingHistory } from "./billing-history";
 import { BlogList } from "./blog-list";
 import { BookMeeting } from "./book-meeting";
@@ -63,6 +66,7 @@ import { LimitReached } from "./limit-reached";
 import { ListDetail } from "./list-detail";
 import { LoadError } from "./load-error";
 import { LoadingPage } from "./loading-page";
+import { LogoWall } from "./logo-wall";
 import { MailInbox } from "./mail-inbox";
 import { MetricDetail } from "./metric-detail";
 import { Newsletter } from "./newsletter";
@@ -112,6 +116,7 @@ import { StatCards } from "./stat-cards";
 import { TaskDetail } from "./task-detail";
 import { TeamCalendar } from "./team-calendar";
 import { TeamMembers } from "./team-members";
+import { Testimonials } from "./testimonials";
 import { Toasts } from "./toasts";
 import { TwoStep } from "./two-step";
 import { UpdateRequired } from "./update-required";
@@ -259,6 +264,11 @@ export const BLOCKS = {
   "video-page": VideoPage,
   "numbers-section": NumbersSection,
   "plan-comparison": PlanComparison,
+  "logo-wall": LogoWall,
+  testimonials: Testimonials,
+  "bento-features": BentoFeatures,
+  "app-download": AppDownload,
+  "animated-hero": AnimatedHero,
 } satisfies Record<string, ComponentType<never> | ComponentType>;
 
 export type BlockId = keyof typeof BLOCKS;
