@@ -1,0 +1,45 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Ten days of a share price.">
+  <CandlestickChart {...demo.candlestick} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## When to use
+
+- Prices for people who trade. For everyone else, an [Area chart](/components/web/area-chart) of the closing price is easier to read.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Show 10 to 40 candles; on a phone, up to 20.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+- Days up are hollow and days down are filled, so color is not the only sign.
+
+## Code
+
+```tsx
+import { CandlestickChart } from "@/components/ui/candlestick-chart";
+
+<CandlestickChart
+  title="Share price"
+  format={{ style: "currency", currency: "USD" }}
+  data={[{ label: "2 Jun", open: 42.1, high: 43.4, low: 41.6, close: 43 }]}
+/>
+```
+
+| Prop        | Type                                                                          | Default   |
+| ----------- | ----------------------------------------------------------------------------- | --------- |
+| title       | `string`                                                                      | required  |
+| description | `ReactNode`                                                                   | —         |
+| data        | `{ label: string; open: number; high: number; low: number; close: number }[]` | required  |
+| height      | `number`                                                                      | `220`     |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string`                      | `{}`      |
+| locale      | `string`                                                                      | `"en-US"` |
+| showTable   | `boolean`                                                                     | `false`   |
+| labels      | `Partial<Labels>`                                                             | English   |

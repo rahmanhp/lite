@@ -56,6 +56,21 @@ import { webDataPreviews } from "./web-data";
 
 const c = catalog.web;
 const MENU_ICONS = [PencilStrokeIcon, CopyStrokeIcon, ShareStrokeIcon, TrashStrokeIcon];
+/** Series colors of the chart tiles, the same as in the chart components. */
+const TONES = ["fill-primary", "fill-(--liteds-amber-400)"];
+const STROKES = ["stroke-primary", "stroke-(--liteds-amber-400)", "stroke-(--liteds-cyan-600)"];
+const HEAT = ["bg-primary/10", "bg-primary/25", "bg-primary/45", "bg-primary/60", "bg-primary"];
+
+/** The drawing area of a chart tile, with its baseline. */
+function Plot({ children }: { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 120 49" aria-hidden="true" className="h-16 w-full max-w-40">
+      <path d="M0 48.5H120" className="stroke-line-strong" />
+      {children}
+    </svg>
+  );
+}
+
 const BARS = [40, 65, 50, 80, 60, 90];
 
 /** The assistant's round mark and lines of text, for the AI chat tiles. */
@@ -292,6 +307,178 @@ export const WEB_PREVIEWS: Record<string, ReactNode> = {
         ))}
       </span>
     </span>
+  ),
+  "web/area-chart": (
+    <Plot>
+      <polygon points="0,42 24,34 48,38 72,20 96,24 120,6 120,48 0,48" className="fill-primary opacity-15" />
+      <polyline points="0,42 24,34 48,38 72,20 96,24 120,6" className="fill-none stroke-link" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+    </Plot>
+  ),
+  "web/bar-chart": (
+    <Plot>
+      {[
+        [30, 18],
+        [22, 30],
+        [38, 26],
+        [44, 34],
+      ].map(([a, b], i) => (
+        <g key={i}>
+          <rect x={i * 31 + 2} y={48 - a} width="10" height={a} rx="2" className={TONES[0]} />
+          <rect x={i * 31 + 14} y={48 - b} width="10" height={b} rx="2" className={TONES[1]} />
+        </g>
+      ))}
+    </Plot>
+  ),
+  "web/donut-chart": (
+    <svg viewBox="0 0 36 36" aria-hidden="true" className="size-18 -rotate-90 fill-none">
+      {[
+        [0, 47],
+        [49, 24],
+        [75, 23],
+      ].map(([start, size], i) => (
+        <circle key={i} cx="18" cy="18" r="15" pathLength="100" strokeWidth="5" strokeDasharray={`${size} 100`} strokeDashoffset={-start} className={STROKES[i]} />
+      ))}
+    </svg>
+  ),
+  "web/sparkline": (
+    <span className="flex items-center gap-3 text-h5 text-fg">
+      {c.charts.spark}
+      <svg viewBox="0 0 60 20" aria-hidden="true" className="h-5 w-15 overflow-visible fill-none">
+        <polyline points="0,16 10,12 20,14 30,7 40,10 50,4 60,2" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="stroke-link" />
+        <circle cx="60" cy="2" r="2.5" className="fill-link" />
+      </svg>
+    </span>
+  ),
+  "web/radar-chart": (
+    <svg viewBox="0 0 60 58" aria-hidden="true" className="h-18">
+      {[1, 0.6].map((size) => (
+        <polygon key={size} points="30,2 57,22 47,55 13,55 3,22" transform={`translate(${30 - 30 * size} ${31 - 31 * size}) scale(${size})`} className="fill-none stroke-line-strong" />
+      ))}
+      <polygon points="30,8 50,24 40,46 20,44 10,25" strokeWidth="2" strokeLinejoin="round" className="fill-primary/15 stroke-link" />
+    </svg>
+  ),
+  "web/radial-chart": (
+    <svg viewBox="0 0 48 48" aria-hidden="true" className="size-18 -rotate-90 fill-none">
+      {[
+        [21, 80],
+        [15, 56],
+        [9, 34],
+      ].map(([radius, size], i) => (
+        <g key={radius} strokeWidth="4" className={STROKES[i]}>
+          <circle cx="24" cy="24" r={radius} className="opacity-20" />
+          <circle cx="24" cy="24" r={radius} pathLength="100" strokeDasharray={`${size} 100`} strokeLinecap="round" />
+        </g>
+      ))}
+    </svg>
+  ),
+  "web/scatter-chart": (
+    <Plot>
+      {[
+        [12, 40, 0],
+        [28, 32, 0],
+        [36, 38, 1],
+        [48, 24, 0],
+        [60, 30, 1],
+        [72, 18, 0],
+        [84, 22, 1],
+        [96, 8, 0],
+        [108, 14, 1],
+      ].map(([x, y, tone]) => (
+        <circle key={x} cx={x} cy={y} r="3.5" className={TONES[tone]} />
+      ))}
+    </Plot>
+  ),
+  "web/heatmap": (
+    <span className="grid grid-cols-7 gap-0.5">
+      {[1, 2, 4, 5, 3, 2, 1, 2, 3, 5, 4, 3, 2, 1, 1, 3, 4, 5, 4, 2, 2, 1, 2, 3, 4, 2, 1, 1].map((level, i) => (
+        <span key={i} className={cn("size-4 rounded-sm", HEAT[level - 1])} />
+      ))}
+    </span>
+  ),
+  "web/funnel-chart": (
+    <svg viewBox="0 0 100 60" aria-hidden="true" className="h-18 fill-primary">
+      <path d="M0 0H100L85 13H15ZM15 15H85L72 28H28ZM28 30H72L64 43H36ZM36 45H64V58H36Z" />
+    </svg>
+  ),
+  "web/gauge-chart": (
+    <span className="relative flex justify-center">
+      <svg viewBox="0 0 60 34" aria-hidden="true" className="h-16 fill-none" strokeWidth="6" strokeLinecap="round">
+        <path d="M5 30A25 25 0 0 1 55 30" className="stroke-line" />
+        <path d="M5 30A25 25 0 0 1 55 30" pathLength="100" strokeDasharray="72 200" className="stroke-success" />
+      </svg>
+      <span className="absolute bottom-0 text-h5 text-fg">{c.charts.gauge}</span>
+    </span>
+  ),
+  "web/treemap": (
+    <span className="grid h-18 w-full max-w-36 grid-cols-6 grid-rows-3 gap-0.5 *:rounded-sm *:bg-primary">
+      <span className="col-span-3 row-span-3" />
+      <span className="col-span-3 row-span-1" />
+      <span className="col-span-2 row-span-2" />
+      <span />
+      <span />
+    </span>
+  ),
+  "web/waterfall-chart": (
+    <Plot>
+      <rect x="4" y="22" width="16" height="26" rx="2" className={TONES[0]} />
+      <rect x="28" y="8" width="16" height="14" rx="2" className="fill-success" />
+      <rect x="52" y="8" width="16" height="10" rx="2" className="fill-danger" />
+      <rect x="76" y="18" width="16" height="10" rx="2" className="fill-danger" />
+      <rect x="100" y="28" width="16" height="20" rx="2" className={TONES[0]} />
+    </Plot>
+  ),
+  "web/sankey-chart": (
+    <svg viewBox="0 0 120 56" aria-hidden="true" className="h-16 fill-primary">
+      <path d="M4 0C60 0 60 0 116 0V18C60 18 60 18 4 18ZM4 18C60 18 60 28 116 28V40C60 40 60 30 4 30ZM4 38C60 38 60 40 116 40V56C60 56 60 54 4 54Z" className="opacity-25" />
+      <path d="M0 0H4V30H0ZM0 38H4V54H0ZM116 0H120V18H116ZM116 28H120V56H116Z" />
+    </svg>
+  ),
+  "web/candlestick-chart": (
+    <Plot>
+      {[
+        [30, 14, 1],
+        [20, 14, 1],
+        [22, 10, 0],
+        [14, 16, 1],
+        [8, 10, 1],
+        [12, 14, 0],
+      ].map(([y, height, up], i) => (
+        <g key={i} className={up ? "fill-bg stroke-success" : "fill-danger stroke-danger"}>
+          <path d={`M${i * 20 + 10} ${y - 5}V${y + height + 4}`} />
+          <rect x={i * 20 + 6} y={y} width="8" height={height} />
+        </g>
+      ))}
+    </Plot>
+  ),
+  "web/bullet-chart": (
+    <span className="flex w-full max-w-36 flex-col gap-2">
+      {[
+        [80, 70],
+        [55, 75],
+        [68, 60],
+      ].map(([value, target]) => (
+        <span key={value} className="relative flex h-3.5 items-center rounded-sm bg-line">
+          <span className="h-1.5 rounded-r-sm bg-primary" style={{ width: `${value}%` }} />
+          <span className="absolute inset-y-0.5 w-0.5 bg-fg" style={{ left: `${target}%` }} />
+        </span>
+      ))}
+    </span>
+  ),
+  "web/box-plot": (
+    <Plot>
+      {[
+        [16, 16, 24],
+        [8, 18, 18],
+        [22, 12, 28],
+        [10, 22, 20],
+      ].map(([y, height, middle], i) => (
+        <g key={i} className="stroke-link">
+          <path d={`M${i * 30 + 15} ${y - 6}V${y + height + 6}`} />
+          <rect x={i * 30 + 6} y={y} width="18" height={height} rx="2" className="fill-primary-subtle" />
+          <path d={`M${i * 30 + 6} ${middle}H${i * 30 + 24}`} strokeWidth="2" />
+        </g>
+      ))}
+    </Plot>
   ),
   "web/code-block": (
     <span className="flex w-full max-w-40 flex-col gap-0.5 rounded-sm border border-line bg-surface p-2 font-mono text-caption-xs text-fg">

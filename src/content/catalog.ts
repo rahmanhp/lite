@@ -39,6 +39,7 @@ export const catalog = {
     accordion: ["Can I use Lite for free?", "Does it work with my framework?", "How do I update?"],
     table: { head: ["Invoice", "Status", "Amount"], rows: [["INV-001", "Paid", "$250"], ["INV-002", "Pending", "$150"], ["INV-003", "Paid", "$350"]] },
     chart: "Visitors",
+    charts: { spark: "8,300", gauge: "84" },
     code: ["npx @liteds/cli add button", "npx @liteds/cli add dialog"],
     avatars: ["AP", "AF"],
     more: "+3",

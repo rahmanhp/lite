@@ -1,0 +1,44 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="From cart to order.">
+  <FunnelChart {...demo.funnel} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## When to use
+
+- Steps that people take in one order, such as checkout or sign-up.
+- When people take different paths, use a [Sankey chart](/components/web/sankey-chart).
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Use three to six steps.
+- Name steps by what people do or see: “Payment”, not “Step 3”.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+## Code
+
+```tsx
+import { FunnelChart } from "@/components/ui/funnel-chart";
+
+<FunnelChart
+  title="Checkout"
+  data={[{ label: "Cart", value: 4200 }, { label: "Payment", value: 2310 }, { label: "Order", value: 1890 }]}
+/>
+```
+
+| Prop        | Type                                                     | Default   |
+| ----------- | -------------------------------------------------------- | --------- |
+| title       | `string`                                                 | required  |
+| description | `ReactNode`                                              | —         |
+| data        | `{ label: string; value: number }[]`                     | required  |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string` | `{}`      |
+| locale      | `string`                                                 | `"en-US"` |
+| showTable   | `boolean`                                                | `false`   |
+| labels      | `Partial<Labels>`                                        | English   |

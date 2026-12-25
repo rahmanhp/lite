@@ -1,0 +1,49 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Cash from the start to the end of a quarter.">
+  <WaterfallChart {...demo.waterfall} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## When to use
+
+- Money, stock or people that go up and down between two totals.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Start and end with a total: `total: true`. The end needs no value; the chart adds up the changes.
+- Put gains first, then losses, unless the order in time matters.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+## Code
+
+```tsx
+import { WaterfallChart } from "@/components/ui/waterfall-chart";
+
+<WaterfallChart
+  title="Cash this quarter"
+  data={[
+    { label: "Start", value: 24000, total: true },
+    { label: "Sales", value: 18500 },
+    { label: "Pay", value: -11200 },
+    { label: "End", total: true },
+  ]}
+/>
+```
+
+| Prop        | Type                                                     | Default   |
+| ----------- | -------------------------------------------------------- | --------- |
+| title       | `string`                                                 | required  |
+| description | `ReactNode`                                              | —         |
+| data        | `{ label: string; value?: number; total?: boolean }[]`   | required  |
+| height      | `number`                                                 | `200`     |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string` | `{}`      |
+| locale      | `string`                                                 | `"en-US"` |
+| showTable   | `boolean`                                                | `false`   |
+| labels      | `Partial<Labels>`                                        | English   |

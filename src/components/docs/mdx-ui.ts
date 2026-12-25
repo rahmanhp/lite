@@ -49,6 +49,22 @@ import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbP
 import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { AreaChart } from "@/components/ui/area-chart";
+import { BarChart } from "@/components/ui/bar-chart";
+import { DonutChart } from "@/components/ui/donut-chart";
+import { Sparkline } from "@/components/ui/sparkline";
+import { RadarChart } from "@/components/ui/radar-chart";
+import { RadialChart } from "@/components/ui/radial-chart";
+import { ScatterChart } from "@/components/ui/scatter-chart";
+import { Heatmap } from "@/components/ui/heatmap";
+import { FunnelChart } from "@/components/ui/funnel-chart";
+import { GaugeChart } from "@/components/ui/gauge-chart";
+import { Treemap } from "@/components/ui/treemap";
+import { WaterfallChart } from "@/components/ui/waterfall-chart";
+import { SankeyChart } from "@/components/ui/sankey-chart";
+import { CandlestickChart } from "@/components/ui/candlestick-chart";
+import { BulletChart } from "@/components/ui/bullet-chart";
+import { BoxPlot } from "@/components/ui/box-plot";
 import { Chart } from "@/components/ui/chart";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CopyButton, CodeBlock } from "@/components/ui/code-block";
@@ -206,6 +222,22 @@ export const UI_COMPONENTS = {
   CardContent,
   CardFooter,
   Chart,
+  AreaChart,
+  BarChart,
+  DonutChart,
+  Sparkline,
+  RadarChart,
+  RadialChart,
+  ScatterChart,
+  Heatmap,
+  FunnelChart,
+  GaugeChart,
+  Treemap,
+  WaterfallChart,
+  SankeyChart,
+  CandlestickChart,
+  BulletChart,
+  BoxPlot,
   Checkbox,
   CopyButton,
   CodeBlock,

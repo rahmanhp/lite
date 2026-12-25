@@ -1,0 +1,45 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Delivery time in four regions.">
+  <BoxPlot {...demo.box} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## When to use
+
+- Compare how even or uneven groups are, not only their average.
+- For people who don't know box plots, show the median in a [Bar chart](/components/web/bar-chart).
+
+## Content
+
+- Give every chart a title that says what it measures.
+- The box holds the middle half of the values, the thick line is the median, and the thin lines reach the lowest and highest value.
+- Outliers are single values far from the rest. Leave them out of `min` and `max`.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+## Code
+
+```tsx
+import { BoxPlot } from "@/components/ui/box-plot";
+
+<BoxPlot
+  title="Delivery time"
+  data={[{ label: "North", min: 1, q1: 2, median: 3, q3: 4, max: 6, outliers: [9] }]}
+/>
+```
+
+| Prop        | Type                                                                                                         | Default   |
+| ----------- | ------------------------------------------------------------------------------------------------------------ | --------- |
+| title       | `string`                                                                                                     | required  |
+| description | `ReactNode`                                                                                                  | —         |
+| data        | `{ label: string; min: number; q1: number; median: number; q3: number; max: number; outliers?: number[] }[]` | required  |
+| height      | `number`                                                                                                     | `220`     |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string`                                                     | `{}`      |
+| locale      | `string`                                                                                                     | `"en-US"` |
+| showTable   | `boolean`                                                                                                    | `false`   |
+| labels      | `Partial<Labels>`                                                                                            | English   |

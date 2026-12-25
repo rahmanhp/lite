@@ -1,0 +1,44 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Three goals of a quarter.">
+  <BulletChart {...demo.bullet} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## When to use
+
+- Several goals, each with its own target and scale.
+- `ranges` shades the row behind the bar, such as low, fair and good.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Write the unit in the label or with `format`.
+- Use the same number of ranges in every row.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+## Code
+
+```tsx
+import { BulletChart } from "@/components/ui/bullet-chart";
+
+<BulletChart
+  title="Goals this quarter"
+  data={[{ label: "New customers", value: 270, target: 250, max: 300, ranges: [150, 225] }]}
+/>
+```
+
+| Prop        | Type                                                                                   | Default   |
+| ----------- | -------------------------------------------------------------------------------------- | --------- |
+| title       | `string`                                                                               | required  |
+| description | `ReactNode`                                                                            | —         |
+| data        | `{ label: string; value: number; target?: number; max?: number; ranges?: number[] }[]` | required  |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string`                               | `{}`      |
+| locale      | `string`                                                                               | `"en-US"` |
+| showTable   | `boolean`                                                                              | `false`   |
+| labels      | `Partial<Labels>`                                                                      | English   |

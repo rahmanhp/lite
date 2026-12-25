@@ -1,0 +1,50 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Traffic sources of the last 30 days.">
+  <DonutChart {...demo.donut} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## When to use
+
+- Two to five parts of one whole, when a rough share is enough.
+- To compare parts that are close, use a [Bar chart](/components/web/bar-chart). For more than five, use a [Treemap](/components/web/treemap).
+
+## Colors
+
+Series take their color from their place, always in the same order. The order was checked for color blindness and in Light and Dark. Everything after the fifth is gray.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Sort from large to small.
+- Combine small parts into “Other” and put it last.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+## Code
+
+```tsx
+import { DonutChart } from "@/components/ui/donut-chart";
+
+<DonutChart
+  title="Traffic sources"
+  centerLabel="Visits"
+  data={[{ label: "Search", value: 4820 }, { label: "Direct", value: 2640 }]}
+/>
+```
+
+| Prop        | Type                                                     | Default   |
+| ----------- | -------------------------------------------------------- | --------- |
+| title       | `string`                                                 | required  |
+| description | `ReactNode`                                              | —         |
+| data        | `{ label: string; value: number }[]`                     | required  |
+| centerLabel | `string`                                                 | `"Total"` |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string` | `{}`      |
+| locale      | `string`                                                 | `"en-US"` |
+| showTable   | `boolean`                                                | `false`   |
+| labels      | `Partial<Labels>`                                        | English   |

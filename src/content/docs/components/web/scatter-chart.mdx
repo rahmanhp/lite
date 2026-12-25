@@ -1,0 +1,54 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Price and rating of headphones and speakers.">
+  <ScatterChart {...demo.scatter} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## When to use
+
+- Two measures of many items, such as price and rating.
+- Up to three groups. With more, make one chart per group.
+
+## Colors
+
+Series take their color from their place, always in the same order. The order was checked for color blindness and in Light and Dark. Everything after the fifth is gray.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Name both axes; `xLabel` and `yLabel` are required.
+- Give a point a `label` when people know it by name; the tooltip shows it.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+## Code
+
+```tsx
+import { ScatterChart } from "@/components/ui/scatter-chart";
+
+<ScatterChart
+  title="Price and rating"
+  xLabel="Price"
+  yLabel="Rating"
+  series={[{ name: "Headphones", points: [{ x: 39, y: 3.4 }, { x: 89, y: 4.1 }] }]}
+/>
+```
+
+| Prop        | Type                                                                     | Default   |
+| ----------- | ------------------------------------------------------------------------ | --------- |
+| title       | `string`                                                                 | required  |
+| description | `ReactNode`                                                              | —         |
+| series      | `{ name: string; points: { x: number; y: number; label?: string }[] }[]` | required  |
+| xLabel      | `string`                                                                 | required  |
+| yLabel      | `string`                                                                 | required  |
+| xFormat     | `Intl.NumberFormatOptions` / `(value: number) => string`                 | `{}`      |
+| height      | `number`                                                                 | `220`     |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string`                 | `{}`      |
+| locale      | `string`                                                                 | `"en-US"` |
+| showTable   | `boolean`                                                                | `false`   |
+| labels      | `Partial<Labels>`                                                        | English   |

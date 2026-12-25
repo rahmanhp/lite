@@ -1,0 +1,50 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="From traffic source to page to result.">
+  <SankeyChart {...demo.sankey} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## When to use
+
+- Flows between two to four stages, with up to six blocks in each.
+- When every step follows the one before, use a [Funnel chart](/components/web/funnel-chart).
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Keep names short; they are written inside the plot.
+- Combine small flows into “Other”.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+- Point at a block to light up all its flows.
+
+## Code
+
+```tsx
+import { SankeyChart } from "@/components/ui/sankey-chart";
+
+<SankeyChart
+  title="From visit to result"
+  links={[
+    { from: "Search", to: "Home", value: 420 },
+    { from: "Home", to: "Sign-up", value: 240 },
+    { from: "Home", to: "Left", value: 180 },
+  ]}
+/>
+```
+
+| Prop        | Type                                                     | Default   |
+| ----------- | -------------------------------------------------------- | --------- |
+| title       | `string`                                                 | required  |
+| description | `ReactNode`                                              | —         |
+| links       | `{ from: string; to: string; value: number }[]`          | required  |
+| height      | `number`                                                 | `240`     |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string` | `{}`      |
+| locale      | `string`                                                 | `"en-US"` |
+| showTable   | `boolean`                                                | `false`   |
+| labels      | `Partial<Labels>`                                        | English   |

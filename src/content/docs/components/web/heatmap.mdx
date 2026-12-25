@@ -1,0 +1,52 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Visits per hour, Monday to Friday.">
+  <Heatmap {...demo.heatmap} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="With the number in every cell.">
+  <Heatmap {...demo.heatmapValues} />
+</Preview>
+
+- Without numbers: find a pattern at a glance, such as busy hours.
+- `showValues`: read the numbers too, with eight columns or fewer.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Keep rows and columns in their natural order, such as days and hours.
+- Use `null` for a value that does not exist yet, not 0.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+- The up and down arrow keys move one row.
+
+## Code
+
+```tsx
+import { Heatmap } from "@/components/ui/heatmap";
+
+<Heatmap
+  title="Busy hours"
+  columns={["9", "10", "11"]}
+  rows={[{ label: "Mon", values: [12, 24, 38] }, { label: "Tue", values: [14, 28, 42] }]}
+/>
+```
+
+| Prop        | Type                                                     | Default   |
+| ----------- | -------------------------------------------------------- | --------- |
+| title       | `string`                                                 | required  |
+| description | `ReactNode`                                              | —         |
+| columns     | `string[]`                                               | required  |
+| rows        | `{ label: string; values: (number \| null)[] }[]`        | required  |
+| showValues  | `boolean`                                                | `false`   |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string` | `{}`      |
+| locale      | `string`                                                 | `"en-US"` |
+| showTable   | `boolean`                                                | `false`   |
+| labels      | `Partial<Labels>`                                        | English   |

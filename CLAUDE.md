@@ -96,7 +96,7 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
 - Copy: English only, in `src/content/en.ts` (typed as `Copy`); components never hold strings. One exception, like shadcn: blocks
   (`src/components/blocks/`) keep their example text in a `content` object in their own file, so a copied block works
   on its own; the text of their docs frames stays in `src/content/blocks.ts`. AI chat, AI agent,
-  input, data and collaboration components keep their built-in words ("Send", "Copied") in a `LABELS` object in their own file, with a `labels`
+  input, data, collaboration and chart components keep their built-in words ("Send", "Copied") in a `LABELS` object in their own file, with a `labels`
   prop to change them. No other language
   is planned for now; if one comes, it gets a file of the same shape (see docs/SEO.md).
 - Tokens: `tokens/*.json` (W3C format, the code form of the foundations in the Lite Figma file, the only source)

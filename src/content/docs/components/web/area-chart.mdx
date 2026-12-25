@@ -1,0 +1,61 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Visitors from January to June.">
+  <AreaChart {...demo.area} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Two series, this year and last year.">
+  <AreaChart {...demo.areaTwo} />
+</Preview>
+
+<Preview label="Three stacked series, visitors by device.">
+  <AreaChart {...demo.areaStacked} />
+</Preview>
+
+- One series: a trend on its own. The title says what it is, so there is no legend.
+- Side by side: compare two or three trends.
+- `stacked`: the parts and their total. The top line is the total.
+
+## Colors
+
+Series take their color from their place, always in the same order. The order was checked for color blindness and in Light and Dark. Everything after the fifth is gray.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Put time on the horizontal axis, oldest first.
+- Start at zero. The chart always does, so a small change does not look large.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+## Code
+
+```tsx
+import { AreaChart } from "@/components/ui/area-chart";
+
+<AreaChart
+  title="Visitors"
+  series={["This year", "Last year"]}
+  data={[{ label: "Jan", values: [4200, 3100] }, { label: "Feb", values: [5100, 3600] }]}
+/>
+```
+
+| Prop        | Type                                                     | Default   |
+| ----------- | -------------------------------------------------------- | --------- |
+| title       | `string`                                                 | required  |
+| description | `ReactNode`                                              | —         |
+| series      | `string[]`                                               | required  |
+| data        | `{ label: string; values: number[] }[]`                  | required  |
+| stacked     | `boolean`                                                | `false`   |
+| height      | `number`                                                 | `180`     |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string` | `{}`      |
+| locale      | `string`                                                 | `"en-US"` |
+| showTable   | `boolean`                                                | `false`   |
+| labels      | `Partial<Labels>`                                        | English   |

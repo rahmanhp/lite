@@ -1,0 +1,53 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="A page speed score in the good zone.">
+  <GaugeChart {...demo.gauge} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Without zones.">
+  <GaugeChart {...demo.gaugePlain} />
+</Preview>
+
+- With `zones`: a score that is good or bad.
+- Without: how much of a limit is used.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Give every zone a short label. The color alone does not say what it means.
+- For several scores, use a [Bullet chart](/components/web/bullet-chart); it takes less room.
+
+## Accessibility
+
+- It is a meter: screen readers read the title, the value and the zone.
+
+## Code
+
+```tsx
+import { GaugeChart } from "@/components/ui/gauge-chart";
+
+<GaugeChart
+  title="Page speed"
+  value={84}
+  zones={[
+    { to: 50, tone: "danger", label: "Slow" },
+    { to: 80, tone: "warning", label: "Fair" },
+    { to: 100, tone: "success", label: "Good" },
+  ]}
+/>
+```
+
+| Prop        | Type                                                                        | Default   |
+| ----------- | --------------------------------------------------------------------------- | --------- |
+| title       | `string`                                                                    | required  |
+| description | `ReactNode`                                                                 | —         |
+| value       | `number`                                                                    | required  |
+| min         | `number`                                                                    | `0`       |
+| max         | `number`                                                                    | `100`     |
+| zones       | `{ to: number; tone: "success" \| "warning" \| "danger"; label: string }[]` | —         |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string`                    | `{}`      |
+| locale      | `string`                                                                    | `"en-US"` |

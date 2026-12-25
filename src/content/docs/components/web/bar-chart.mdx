@@ -1,0 +1,59 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Orders from new and returning customers, side by side.">
+  <BarChart {...demo.bar} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Revenue by plan, stacked.">
+  <BarChart {...demo.barStacked} />
+</Preview>
+
+- `grouped`: compare the series with each other.
+- `stacked`: compare the totals and see their parts.
+- For one series without values to read on hover, [Chart](/components/web/chart) is enough.
+
+## Colors
+
+Series take their color from their place, always in the same order. The order was checked for color blindness and in Light and Dark. Everything after the fifth is gray.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Use up to four series side by side; more bars get too thin to compare.
+- Put the most important series first. In a stack it sits on the baseline, where it is easiest to compare.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+## Code
+
+```tsx
+import { BarChart } from "@/components/ui/bar-chart";
+
+<BarChart
+  layout="stacked"
+  title="Revenue by plan"
+  format={{ style: "currency", currency: "USD" }}
+  series={["Starter", "Team"]}
+  data={[{ label: "Jan", values: [2400, 4100] }, { label: "Feb", values: [2600, 4600] }]}
+/>
+```
+
+| Prop        | Type                                                     | Default     |
+| ----------- | -------------------------------------------------------- | ----------- |
+| title       | `string`                                                 | required    |
+| description | `ReactNode`                                              | —           |
+| series      | `string[]`                                               | required    |
+| data        | `{ label: string; values: number[] }[]`                  | required    |
+| layout      | `"grouped"` / `"stacked"`                                | `"grouped"` |
+| height      | `number`                                                 | `180`       |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string` | `{}`        |
+| locale      | `string`                                                 | `"en-US"`   |
+| showTable   | `boolean`                                                | `false`     |
+| labels      | `Partial<Labels>`                                        | English     |

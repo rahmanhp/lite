@@ -5,6 +5,7 @@ import { SiteLogo } from "@/components/site-logo";
 import { preview as copy } from "@/content/preview";
 import { ActionsPreview } from "./actions";
 import { AgentsPreview } from "./agents";
+import { ChartsPreview } from "./charts";
 import { ChatPreview } from "./chat";
 import { DataPreview } from "./data";
 import { DisplayPreview } from "./display";
@@ -140,6 +141,22 @@ const SECTIONS = [
   ["filter-chips", copy.sections.filterChips.title],
   ["poll", copy.sections.poll.title],
   ["split-button", copy.sections.splitButton.title],
+  ["area-chart", copy.sections.areaChart.title],
+  ["bar-chart", copy.sections.barChart.title],
+  ["donut-chart", copy.sections.donutChart.title],
+  ["sparkline", copy.sections.sparkline.title],
+  ["radar-chart", copy.sections.radarChart.title],
+  ["radial-chart", copy.sections.radialChart.title],
+  ["scatter-chart", copy.sections.scatterChart.title],
+  ["heatmap", copy.sections.heatmap.title],
+  ["funnel-chart", copy.sections.funnelChart.title],
+  ["gauge-chart", copy.sections.gaugeChart.title],
+  ["treemap", copy.sections.treemap.title],
+  ["waterfall-chart", copy.sections.waterfallChart.title],
+  ["sankey-chart", copy.sections.sankeyChart.title],
+  ["candlestick-chart", copy.sections.candlestickChart.title],
+  ["bullet-chart", copy.sections.bulletChart.title],
+  ["box-plot", copy.sections.boxPlot.title],
   ["speed-dial", copy.sections.speedDial.title],
   ["action-bar", copy.sections.actionBar.title],
   ["floating-toolbar", copy.sections.floatingToolbar.title],
@@ -224,6 +241,7 @@ export default function PreviewPage() {
         <ChatPreview />
         <AgentsPreview />
         <NewInputsPreview />
+        <ChartsPreview />
         <NewNavigationPreview />
         <NewDataPreview />
       </main>

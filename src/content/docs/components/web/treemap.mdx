@@ -1,0 +1,44 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Spending this year, by category.">
+  <Treemap {...demo.treemap} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## When to use
+
+- Six to twenty parts of one whole.
+- For fewer parts, use a [Donut chart](/components/web/donut-chart).
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Keep names short. A tile too small for its name stays empty, and the tooltip says what it is.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+## Code
+
+```tsx
+import { Treemap } from "@/components/ui/treemap";
+
+<Treemap
+  title="Spending"
+  data={[{ label: "Salaries", value: 48000 }, { label: "Hosting", value: 21000 }]}
+/>
+```
+
+| Prop        | Type                                                     | Default   |
+| ----------- | -------------------------------------------------------- | --------- |
+| title       | `string`                                                 | required  |
+| description | `ReactNode`                                              | —         |
+| data        | `{ label: string; value: number }[]`                     | required  |
+| height      | `number`                                                 | `220`     |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string` | `{}`      |
+| locale      | `string`                                                 | `"en-US"` |
+| showTable   | `boolean`                                                | `false`   |
+| labels      | `Partial<Labels>`                                        | English   |

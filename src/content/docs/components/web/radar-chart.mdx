@@ -1,0 +1,52 @@
+import { chartsDemo as demo } from "@/content/charts-demo";
+
+<Preview label="Test scores of two phones.">
+  <RadarChart {...demo.radar} />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## When to use
+
+- Two or three things, scored on five to eight measures with one scale.
+- To compare exact values, use a [Bar chart](/components/web/bar-chart).
+
+## Colors
+
+Series take their color from their place, always in the same order. The order was checked for color blindness and in Light and Dark. Everything after the fifth is gray.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Keep the names of the measures to one word.
+- Turn measures around so that further out is always better.
+
+## Accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+## Code
+
+```tsx
+import { RadarChart } from "@/components/ui/radar-chart";
+
+<RadarChart
+  title="Phone comparison"
+  max={10}
+  series={["Phone A", "Phone B"]}
+  data={[{ label: "Camera", values: [9, 7] }, { label: "Battery", values: [6, 9] }, { label: "Screen", values: [8, 8] }]}
+/>
+```
+
+| Prop        | Type                                                     | Default        |
+| ----------- | -------------------------------------------------------- | -------------- |
+| title       | `string`                                                 | required       |
+| description | `ReactNode`                                              | —              |
+| series      | `string[]`                                               | required       |
+| data        | `{ label: string; values: number[] }[]`                  | required       |
+| max         | `number`                                                 | a round number |
+| format      | `Intl.NumberFormatOptions` / `(value: number) => string` | `{}`           |
+| locale      | `string`                                                 | `"en-US"`      |
+| showTable   | `boolean`                                                | `false`        |
+| labels      | `Partial<Labels>`                                        | English        |
