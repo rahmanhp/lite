@@ -137,6 +137,8 @@ public struct LiteDiffViewer: View {
       }
       if let status { answer(status) }
     }
+    // As one picture, or every line gets the round corners of the card.
+    .compositingGroup()
     .clipShape(RoundedRectangle(cornerRadius: LiteTokens.Platform.radiusCard, style: .continuous))
     .chatCard()
     .accessibilityElement(children: .contain)
@@ -258,7 +260,11 @@ private struct ScrollSpot: PreferenceKey, Equatable {
   var height: CGFloat = 0
 
   static let defaultValue = ScrollSpot()
-  static func reduce(value: inout ScrollSpot, nextValue: () -> ScrollSpot) { value = nextValue() }
+  static func reduce(value: inout ScrollSpot, nextValue: () -> ScrollSpot) {
+    // Views without a place report the default, which must not win.
+    let next = nextValue()
+    if next.height > 0 { value = next }
+  }
 }
 
 /// The commands an agent runs and what they print. It follows new lines while the end is in view, and stays where the reader
@@ -319,6 +325,7 @@ public struct LiteTerminal: View {
         .coordinateSpace(name: "terminal")
         .frame(height: min(height ?? maxHeight, maxHeight))
         .onPreferenceChange(ScrollSpot.self) { spot in
+          guard spot.height > 0 else { return }
           if spot.height == height {
             // Only a scroll changes the place and not the height.
             isFollowing = spot.bottom <= min(spot.height, maxHeight) + LiteTokens.Space.s6
@@ -330,6 +337,8 @@ public struct LiteTerminal: View {
       }
     }
     .background(LiteTokens.Color.surface)
+    // As one picture, or every line gets the round corners of the card.
+    .compositingGroup()
     .clipShape(RoundedRectangle(cornerRadius: LiteTokens.Platform.radiusCard, style: .continuous))
     .chatCard()
     .accessibilityElement(children: .contain)
@@ -490,6 +499,8 @@ public struct LiteStackTrace: View {
         .accessibilityLabel(labels.calls)
       }
     }
+    // As one picture, or every line gets the round corners of the card.
+    .compositingGroup()
     .clipShape(RoundedRectangle(cornerRadius: LiteTokens.Platform.radiusCard, style: .continuous))
     .chatCard()
     .accessibilityElement(children: .contain)
@@ -511,12 +522,11 @@ public struct LiteStackTrace: View {
                 .padding(.horizontal, LiteTokens.Space.s2)
             }
             .padding(.vertical, 1)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(minWidth: width, maxWidth: .infinity, alignment: .leading)
             .background(hasFailed ? LiteTokens.Color.dangerSubtle : .clear)
           }
         }
         .fixedSize(horizontal: true, vertical: false)
-        .frame(minWidth: width, alignment: .leading)
         .padding(.vertical, LiteTokens.Space.s2)
       }
       .background(LiteTokens.Color.surface)

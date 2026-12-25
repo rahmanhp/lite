@@ -63,15 +63,18 @@ public struct LiteArtifactPanel<Preview: View>: View {
       Rectangle().fill(LiteTokens.Color.line).frame(height: LiteTokens.Border.default)
       ZStack(alignment: .topLeading) {
         if let code, showsCode || !hasPreview {
-          ScrollView([.vertical, .horizontal]) {
-            Text(code)
-              .font(ChatMetrics.code)
-              .foregroundStyle(LiteTokens.Color.fg)
-              .textSelection(.enabled)
-              .fixedSize()
-              .padding(LiteTokens.Space.s4)
+          GeometryReader { room in
+            ScrollView([.vertical, .horizontal]) {
+              Text(code)
+                .font(ChatMetrics.code)
+                .foregroundStyle(LiteTokens.Color.fg)
+                .textSelection(.enabled)
+                .fixedSize()
+                .padding(LiteTokens.Space.s4)
+                // Short code starts at the top too, instead of in the middle.
+                .frame(minWidth: room.size.width, minHeight: room.size.height, alignment: .topLeading)
+            }
           }
-          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
           .background(LiteTokens.Color.surface)
           .transition(.opacity)
         } else {

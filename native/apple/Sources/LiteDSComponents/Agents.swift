@@ -285,23 +285,3 @@ struct Disclosure<Label: View>: View {
     .accessibilityValue([state, isOpen ? labels.expanded : labels.collapsed].compactMap { $0 }.joined(separator: ", "))
   }
 }
-
-private struct ContentHeight: PreferenceKey {
-  static let defaultValue: CGFloat = 0
-  static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
-}
-
-/// As high as its content, up to `maxHeight`; then it scrolls.
-struct HugScroll<Content: View>: View {
-  @State private var height: CGFloat?
-  let maxHeight: CGFloat
-  @ViewBuilder let content: Content
-
-  var body: some View {
-    ScrollView {
-      content.background(GeometryReader { Color.clear.preference(key: ContentHeight.self, value: $0.size.height) })
-    }
-    .frame(height: min(height ?? maxHeight, maxHeight))
-    .onPreferenceChange(ContentHeight.self) { height = $0 }
-  }
-}

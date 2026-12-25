@@ -340,7 +340,11 @@ private struct LinesSpot: PreferenceKey, Equatable {
   var height: CGFloat = 0
 
   static let defaultValue = LinesSpot()
-  static func reduce(value: inout LinesSpot, nextValue: () -> LinesSpot) { value = nextValue() }
+  static func reduce(value: inout LinesSpot, nextValue: () -> LinesSpot) {
+    // Views without a place report the default, which must not win.
+    let next = nextValue()
+    if next.height > 0 { value = next }
+  }
 }
 
 /// What was said, by whom and when. With a recording, it lights up the words as they play, scrolls along, and plays from any
@@ -387,6 +391,7 @@ public struct LiteTranscript: View {
       .coordinateSpace(name: "transcript")
       .frame(maxHeight: min(spot.height > 0 ? spot.height : maxHeight, maxHeight))
       .onPreferenceChange(LinesSpot.self) { next in
+        guard next.height > 0 else { return }
         // Only the reader stops following, not the scroll this view starts.
         if next.height == spot.height, abs(next.top - spot.top) > 2, Date() > ownScroll { isFollowing = false }
         spot = next
