@@ -35,7 +35,7 @@ public sealed partial class LiteSwipeDeck : UserControl
     public static readonly DependencyProperty CanUndoProperty = Property<LiteSwipeDeck, bool>(nameof(CanUndo), false, c => c._kit.Changed());
 
     private readonly Kit _kit;
-    private readonly ObservableCollection<UIElement> _cards = [];
+    private readonly ObservableCollection<object> _cards = [];
     private readonly Grid _pile = new();
     private readonly List<bool> _gone = [];
     private bool _isBusy;
@@ -67,7 +67,7 @@ public sealed partial class LiteSwipeDeck : UserControl
     public bool CanUndo { get => (bool)GetValue(CanUndoProperty); set => SetValue(CanUndoProperty, value); }
 
     /// <summary>The cards, the first one on top.</summary>
-    public IList<UIElement> Cards => _cards;
+    public IList<object> Cards => _cards;
 
     /// <summary>The place of the card on top, from 0. The same as the number of cards when all are gone.</summary>
     public int Index => _gone.Count;

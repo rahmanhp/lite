@@ -26,7 +26,7 @@ public sealed partial class LiteCarousel : UserControl
     private readonly StackPanel _row = new() { Orientation = Orientation.Horizontal, Spacing = Gap };
     private readonly ScrollViewer _scroll;
     private readonly PipsPager _pips = new() { HorizontalAlignment = HorizontalAlignment.Center, MaxVisiblePips = 7 };
-    private readonly ObservableCollection<UIElement> _slides = [];
+    private readonly ObservableCollection<object> _slides = [];
     private Button? _previous, _next;
     private const double Gap = 12;
 
@@ -60,7 +60,7 @@ public sealed partial class LiteCarousel : UserControl
     public double SlideWidth { get => (double)GetValue(SlideWidthProperty); set => SetValue(SlideWidthProperty, value); }
 
     /// <summary>The slides, from left to right.</summary>
-    public IList<UIElement> Slides => _slides;
+    public IList<object> Slides => _slides;
 
     /// <summary>The slide in front, from 0.</summary>
     public int Index { get; private set; }
@@ -81,7 +81,7 @@ public sealed partial class LiteCarousel : UserControl
         }
         for (int i = 0; i < _slides.Count; i++)
         {
-            _row.Children.Add(Kit.Say(new Border { Width = SlideWidth, Child = _slides[i] }, DataKit.Words.Slide(i + 1, _slides.Count)));
+            _row.Children.Add(Kit.Say(new Border { Width = SlideWidth, Child = (UIElement)_slides[i] }, DataKit.Words.Slide(i + 1, _slides.Count)));
         }
         _pips.NumberOfPages = _slides.Count;
         _previous = _kit.IconButton("\uE76B", DataKit.Words.PreviousSlide, () => GoTo(Index - 1));
