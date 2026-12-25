@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -389,30 +390,33 @@ class GalleryTest(private val dark: Boolean) {
     @Composable
     private fun Sample() = Icon(CheckIcon, contentDescription = "Sample")
 
-    private fun draw(name: String, tap: String? = null, content: @Composable ColumnScope.() -> Unit) {
-        compose.setContent {
-            LiteMaterialTheme(dark) {
-                Column(
-                    Modifier.fillMaxSize().background(LiteTheme.colors.bg).padding(LiteSpace.S4),
-                    verticalArrangement = Arrangement.spacedBy(LiteSpace.S3),
-                    content = content,
-                )
-            }
-        }
-        if (tap != null) compose.onNodeWithContentDescription(tap).performClick()
-        compose.waitForIdle()
-        // The last root is the open menu, dialog or sheet when there is one.
-        val view = (compose.onAllNodes(isRoot()).onLast().fetchSemanticsNode().root as ViewRootForTest).view.rootView
-        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-        compose.runOnUiThread { view.draw(Canvas(bitmap)) }
-        val file = File("build/gallery/$name-${if (dark) "dark" else "light"}.png")
-        file.parentFile?.mkdirs()
-        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-    }
+    private fun draw(name: String, tap: String? = null, content: @Composable ColumnScope.() -> Unit) = compose.drawToGallery(name, dark, tap, content)
 
     companion object {
         @JvmStatic
         @Parameters(name = "dark={0}")
         fun themes() = listOf(false, true)
     }
+}
+
+/** Draws [content] to build/gallery. With [tap], after a click on the element with that name. */
+internal fun ComposeContentTestRule.drawToGallery(name: String, dark: Boolean, tap: String? = null, content: @Composable ColumnScope.() -> Unit) {
+    setContent {
+        LiteMaterialTheme(dark) {
+            Column(
+                Modifier.fillMaxSize().background(LiteTheme.colors.bg).padding(LiteSpace.S4),
+                verticalArrangement = Arrangement.spacedBy(LiteSpace.S3),
+                content = content,
+            )
+        }
+    }
+    if (tap != null) onNodeWithContentDescription(tap).performClick()
+    waitForIdle()
+    // The last root is the open menu, dialog or sheet when there is one.
+    val view = (onAllNodes(isRoot()).onLast().fetchSemanticsNode().root as ViewRootForTest).view.rootView
+    val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+    runOnUiThread { view.draw(Canvas(bitmap)) }
+    val file = File("build/gallery/$name-${if (dark) "dark" else "light"}.png")
+    file.parentFile?.mkdirs()
+    file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
 }
