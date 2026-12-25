@@ -91,9 +91,9 @@ public struct LiteFilteredListBlock: View {
       }
       Text(content.count(found.count)).font(.callout).foregroundStyle(LiteTokens.Color.fgMuted)
       Table(found.sorted(using: order), selection: $selected, sortOrder: $order) {
-        TableColumn(Text(content.name), value: \.name)
-        TableColumn(Text(content.city), value: \.city)
-        TableColumn(Text(content.orders), value: \.orders) { Text("\($0.orders)").monospacedDigit() }
+        TableColumn(content.name, value: \.name)
+        TableColumn(content.city, value: \.city)
+        TableColumn(content.orders, value: \.orders) { Text("\($0.orders)").monospacedDigit() }
       }
       .liteTable(alternatingRows: true)
       .contextMenu(forSelectionType: String.self) { _ in
