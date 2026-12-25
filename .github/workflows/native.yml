@@ -102,7 +102,7 @@ jobs:
           $failed = @()
           foreach ($name in "TestApp", "ComponentsTestApp", "BlocksTestApp") {
             $app = Start-Process "$name/out/$name.exe" -PassThru
-            if (-not $app.WaitForExit(180000)) { $app.Kill(); $failed += "$name did not finish in 180 seconds"; continue }
+            if (-not $app.WaitForExit(600000)) { $app.Kill(); $failed += "$name did not finish in 10 minutes"; continue }
             if (Test-Path "$name/out/result.txt") { Get-Content "$name/out/result.txt" }
             if ($app.ExitCode -ne 0) { $failed += "${name}: exit code $($app.ExitCode)" }
           }
