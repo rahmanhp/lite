@@ -12,15 +12,19 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onLast
 import java.io.File
+import liteds.components.LiteApprovalStatus
 import liteds.components.LiteConversationItem
+import liteds.components.LiteGeneratedImage
 import liteds.components.LiteMaterialTheme
 import liteds.components.LiteModalBottomSheet
 import liteds.tokens.LiteSpace
+import liteds.tokens.LiteTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -298,6 +302,65 @@ class GalleryTest(private val dark: Boolean) {
 
     @Composable
     private fun Bar() = LiteAppNavigationBar(LiteAppShellContent().destinations, 0, {})
+
+    @Test
+    fun voiceAssistant() = draw("voice-assistant") {
+        LiteVoiceAssistantBlock(LiteTalkState.Speaking, LiteVoiceAssistantContent().talk.take(2), "0:07", {}, {}, false, {}, level = 0.6f)
+    }
+
+    @Test
+    fun voiceAssistantEnded() = draw("voice-assistant-ended") {
+        LiteVoiceAssistantBlock(LiteTalkState.Ended, LiteVoiceAssistantContent().talk, "0:18", {}, {}, false, {})
+    }
+
+    @Test
+    fun researchPlan() = draw("research-plan") { LiteResearchReportBlock(LiteResearchStage.Plan, 0, {}, {}, {}, {}) }
+
+    @Test
+    fun researchWork() = draw("research-work") { LiteResearchReportBlock(LiteResearchStage.Work, 1, {}, {}, {}, {}) }
+
+    @Test
+    fun researchReport() = draw("research-report") { LiteResearchReportBlock(LiteResearchStage.Report, 0, {}, {}, {}, {}) }
+
+    @Test
+    fun imageStudio() = draw("image-studio") {
+        val colors = LiteTheme.colors
+        val images = listOf("Dawn" to colors.primarySubtle, "Noon" to colors.successSubtle, "Dusk" to colors.warning, "Night" to colors.primary)
+            .map { (name, color) -> LiteGeneratedImage(name, name, ColorPainter(color)) }
+        LiteImageStudioBlock(images, false, {}, {}, "Dawn", {}, {}, {})
+    }
+
+    @Test
+    fun agentOverview() = draw("agent-overview") { LiteAgentOverviewBlock(LiteAgentOverviewContent().agents, {}, {}, {}, {}) }
+
+    @Test
+    fun approvalsInbox() = draw("approvals-inbox") { LiteApprovalsInboxBlock(emptyMap(), { _, _ -> }) }
+
+    @Test
+    fun approvalsDone() = draw("approvals-inbox-done") {
+        LiteApprovalsInboxBlock(LiteApprovalsInboxContent().requests.associate { it.id to LiteApprovalAnswer.Once }, { _, _ -> })
+    }
+
+    @Test
+    fun agentWorkspace() = draw("agent-workspace") { Workspace(false) }
+
+    @Test
+    fun agentWorkspaceResult() = draw("agent-workspace-result") { Workspace(true) }
+
+    @Test
+    @Config(qualifiers = "w1000dp-h700dp-land-xhdpi")
+    fun agentWorkspaceWide() = draw("agent-workspace-wide") { Workspace(false) }
+
+    @Test
+    fun runTrace() = draw("run-trace") { LiteRunTraceBlock({}, {}) }
+
+    @Composable
+    private fun Workspace(showsResult: Boolean) {
+        val content = LiteAgentWorkspaceContent()
+        LiteAgentWorkspaceBlock(
+            content.turns, content.tasks, {}, {}, LiteApprovalStatus.Waiting, {}, 0, 2, {}, initiallyShowsResult = showsResult,
+        )
+    }
 
     private fun draw(name: String, content: @Composable () -> Unit) {
         compose.setContent { LiteMaterialTheme(dark) { content() } }

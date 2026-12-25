@@ -1,6 +1,10 @@
 package liteds.blocks
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -11,10 +15,13 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import liteds.components.LiteMaterialTheme
 import org.junit.Assert.assertEquals
@@ -261,6 +268,68 @@ class BlocksTest {
         compose.onNodeWithText("Getting started").assertDoesNotExist()
         compose.onNodeWithContentDescription("Clear search").performClick()
         compose.onNodeWithText("Getting started").assertIsDisplayed()
+    }
+
+    @Test
+    fun theTalkEndsAndStartsAgain() {
+        var state by mutableStateOf(LiteTalkState.Listening)
+        val said = LiteVoiceAssistantContent().talk
+        show { LiteVoiceAssistantBlock(state, said, "0:18", { state = LiteTalkState.Listening }, { state = LiteTalkState.Ended }, false, {}) }
+        compose.onNodeWithText("End").performClick()
+        compose.onNodeWithText("Ended after 0:18").assertIsDisplayed()
+        compose.onNodeWithText("Start again").performClick()
+        compose.onNodeWithText("End").assertIsDisplayed()
+    }
+
+    @Test
+    fun researchWaitsForAYes() {
+        var stage by mutableStateOf(LiteResearchStage.Plan)
+        show { LiteResearchReportBlock(stage, 1, { stage = LiteResearchStage.Work }, { stage = LiteResearchStage.Plan }, {}, {}) }
+        compose.onNodeWithText("Start").performClick()
+        compose.onNodeWithText("Price lists, up to 5 kg").assertIsDisplayed()
+        compose.onNodeWithText("Stop").performClick()
+        compose.onNodeWithText("About 5 minutes").assertIsDisplayed()
+    }
+
+    @Test
+    fun imagesAreAskedForWithShapeAndStyle() {
+        var asked: LiteImageRequest? = null
+        show { LiteImageStudioBlock(emptyList(), false, { asked = it }, {}, null, {}, {}, {}) }
+        compose.onNodeWithText("Wide").performClick()
+        compose.onNodeWithText("Photo").performClick()
+        compose.onNodeWithText("Create 4 pictures").performClick()
+        assertEquals("Wide", asked?.shape?.name)
+        assertEquals("Photo", asked?.style)
+    }
+
+    @Test
+    fun agentsAreFilteredByState() {
+        var answered = ""
+        show { LiteAgentOverviewBlock(LiteAgentOverviewContent().agents, {}, {}, { answered = it }, {}) }
+        compose.onAllNodesWithText("Needs you").onFirst().performClick()
+        compose.onNodeWithText("Inbox helper").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Answer, Researcher").performClick()
+        assertEquals("research", answered)
+    }
+
+    @Test
+    fun answeredRequestsMoveToTheOtherView() {
+        val answers = mutableStateMapOf<String, LiteApprovalAnswer>()
+        show { LiteApprovalsInboxBlock(answers, { id, answer -> answers[id] = answer }) }
+        compose.onAllNodesWithText("Do not allow").onFirst().performClick()
+        assertEquals(LiteApprovalAnswer.Denied, answers["email"])
+        compose.onNodeWithText("Send this email to Bima Surya?").assertDoesNotExist()
+        compose.onNodeWithText("Answered (1)").performClick()
+        compose.onNodeWithText("Not allowed. The agent was told.").assertIsDisplayed()
+    }
+
+    @Test
+    fun theTraceShowsTheStepsOfOneAgent() {
+        show { LiteRunTraceBlock({}, {}) }
+        compose.onNodeWithText("Plan the report").assertExists()
+        compose.onAllNodesWithText("Chart maker").onFirst().performScrollTo().performClick()
+        compose.onNodeWithText("Draw the chart").assertExists()
+        compose.onNodeWithText("Plan the report").assertDoesNotExist()
     }
 
     private fun field(label: String) = compose.onNode(hasSetTextAction() and hasText(label))
