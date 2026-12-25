@@ -232,7 +232,8 @@ used as a library: someone who duplicates a kit that points to another file's li
   are synced from `Lite` at each release.
 - Kits are design files: no npm package of their own. Web developers use `@liteds/react`; native apps use
   `LiteDSComponents` (SwiftUI for iOS and macOS), `io.github.rahmanhp:liteds-components` (Compose) and
-  `LiteDS.Components` (WinUI 3), first out in 0.0.3: the system controls styled with Lite tokens.
+  `LiteDS.Components` (WinUI 3), first out in 0.0.3: the system controls styled with Lite tokens. Whole screens are in
+  `LiteDSBlocks`, `liteds-blocks` and `LiteDS.Blocks` (47 iOS, 46 macOS, 48 Android, 46 Windows), also first out in 0.0.3.
 - Packages: everything under the `@liteds` npm org (owned by Rahman's account). `@lite` was considered (8 Dec 2026) but that npm scope already belongs to another account. Every package shows "Coming soon" in Figma until it is published. `lite-icons` / `lite-icons-react`
   (0.0.0) move to `@liteds/icons` / `@liteds/icons-react` and the old names are deprecated; Lite Logos starts as
   `@liteds/logos` / `@liteds/logos-react`. `@liteds/react` depends on `@liteds/tokens`, `@liteds/css` and
@@ -511,9 +512,9 @@ website, and `release` moves them together. Each repo moves on its own: when onl
 | `@liteds/logos*` (7 packages) | 0.0.3 in `packages/*` | — | — | 0.0.2 · 0.0.0-next.0 |
 | Lite Fonts (`rahmanhp/litefonts`) | see its own repo | v0.0.0, v0.0.1 | v0.0.1, 25 Dec 2026 | `@liteds/fonts` 0.0.1 |
 
-Native packages have the website's version too: `LiteDS` and `LiteDSComponents` (Swift, the release tag),
-`io.github.rahmanhp:liteds-tokens` and `liteds-components` (Maven Central), `LiteDS.Tokens` and `LiteDS.Components`
-(NuGet) and `@liteds/tokens-react-native` (npm), first out in 0.0.3. How they are built,
+Native packages have the website's version too: `LiteDS`, `LiteDSComponents` and `LiteDSBlocks` (Swift, the release tag),
+`io.github.rahmanhp:liteds-tokens`, `liteds-components` and `liteds-blocks` (Maven Central), `LiteDS.Tokens`,
+`LiteDS.Components` and `LiteDS.Blocks` (NuGet) and `@liteds/tokens-react-native` (npm), first out in 0.0.3. How they are built,
 tested and published: "Native packages" in DEVELOPMENT.md.
 
 Cross-dependencies (pinned exact): the Lite site uses `@liteds/icons-react` 0.0.2 and `@liteds/fonts` 0.0.1; the Lite Icons and Lite Logos sites

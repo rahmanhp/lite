@@ -10,10 +10,13 @@ const LITE_PACKAGES = [
   "@liteds/react",
   "LiteDS",
   "LiteDSComponents",
+  "LiteDSBlocks",
   "io.github.rahmanhp:liteds-tokens",
   "io.github.rahmanhp:liteds-components",
+  "io.github.rahmanhp:liteds-blocks",
   "LiteDS.Tokens",
   "LiteDS.Components",
+  "LiteDS.Blocks",
 ];
 
 /** The Lite Icons and Lite Logos packages, each documented on its own page of that site (`/docs/<page>`). */

@@ -112,16 +112,16 @@ repo. The workflow stamps the license and those links after the build (`scripts/
 
 | Platform | Package | Source | Published to |
 | --- | --- | --- | --- |
-| iOS, iPadOS, macOS | `LiteDS`, `LiteDSComponents` | `Package.swift` (must stay at the root), `native/apple/` | nowhere: apps read the `vX.Y.Z` tag of this repo |
-| Android | `io.github.rahmanhp:liteds-tokens`, `liteds-components` | `native/android/tokens`, `native/android/components` | Maven Central |
-| Windows | `LiteDS.Tokens`, `LiteDS.Components` | `native/windows/LiteDS.Tokens`, `native/windows/LiteDS.Components` | NuGet |
+| iOS, iPadOS, macOS | `LiteDS`, `LiteDSComponents`, `LiteDSBlocks` | `Package.swift` (must stay at the root), `native/apple/` | nowhere: apps read the `vX.Y.Z` tag of this repo |
+| Android | `io.github.rahmanhp:liteds-tokens`, `liteds-components`, `liteds-blocks` | `native/android/tokens`, `components`, `blocks` | Maven Central |
+| Windows | `LiteDS.Tokens`, `LiteDS.Components`, `LiteDS.Blocks` | `native/windows/` + the package name | NuGet |
 
 The token files in them and `LiteComponents.xaml` (Lite colors for the names in `native/windows/winui-colors.json`) are
 written by `npm run tokens`; the rest is by hand. Gradle and MSBuild read the version from
 the root `package.json`, so `release` needs nothing extra. `.github/workflows/native.yml` compiles and tests all three on
 macOS, Ubuntu and Windows when their files change; on Windows it installs the packed `.nupkg` files in
-`native/windows/TestApp` and `ComponentsTestApp` and checks the tokens and controls in the running apps. Each run keeps
-pictures of every component in Light and Dark for 7 days: the artifacts `gallery-apple`, `gallery-android` and
+`native/windows/TestApp`, `ComponentsTestApp` and `BlocksTestApp` and checks them in the running apps. Each run keeps
+pictures of every component and block in Light and Dark for 7 days: the artifacts `gallery-apple`, `gallery-android` and
 `gallery-windows` (`native/apple/Gallery` is the app that draws the Apple ones). Only Android compiles in the cloud sandbox (`cd native/android && ./gradlew
 testDebugUnitTest lintRelease`, with the Android SDK in `ANDROID_HOME`).
 
@@ -130,6 +130,11 @@ Publish only after Rahman's go, after the deploy, with "Publish native packages"
 It uses the `release` environment: `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD`, `GPG_PRIVATE_KEY` and
 `GPG_PASSPHRASE` for Maven Central; NuGet uses Trusted Publishing, with no secret. A version on Maven Central can't be
 changed or removed. Lite Icons and Lite Logos use the same setup.
+
+A block is one file (on Windows one XAML file with its code) that works on its own, so people can copy and edit it: helpers
+are repeated in each file, all words are in one content value with an example as the default, and what people do comes out
+in callbacks or events. Blocks shared by iOS and macOS are in `native/apple/Sources/LiteDSBlocks/Shared`; the ones designed
+per platform are in `iOS` and `macOS`. A new block also goes in the picture app of its platform.
 
 ## Figma plugins
 
