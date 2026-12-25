@@ -60,6 +60,12 @@ public sealed partial class MainWindow : Window
             await Save(agents, $"windows-agents-{theme}");
             problems.AddRange(await agents.Check());
 
+            var inputs = new InputGallery { RequestedTheme = requested };
+            Root.Content = inputs;
+            await Task.Delay(1500);
+            await Save(inputs, $"windows-inputs-{theme}");
+            problems.AddRange(await inputs.Check());
+
             var data = new DataGallery { RequestedTheme = requested };
             Root.Content = data;
             await Task.Delay(1500);

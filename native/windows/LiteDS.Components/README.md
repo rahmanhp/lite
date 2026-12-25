@@ -1,8 +1,8 @@
 # LiteDS.Components
 
 Lite Design System components for WinUI 3 (Windows App SDK 1.8): the system controls in Lite colors, in Light and
-Dark, plus 58 controls for AI chat, agents, code, voice, data and collaboration, which Windows doesn't have. Keyboard,
-Narrator and high contrast work as Windows does them.
+Dark, plus 74 controls for AI chat, agents, code, voice, inputs, data and collaboration, which Windows doesn't have.
+Keyboard, Narrator and high contrast work as Windows does them.
 
 ```bash
 dotnet add package LiteDS.Components
@@ -77,6 +77,22 @@ Tasks.Tasks =
 
 Give a new list when something changes. For another language, set `LiteAgentLabels.Current` before the first window.
 LiteWebPreview needs the WebView2 Runtime, which is part of Windows 11.
+
+## Inputs
+
+LitePasswordInput, LiteTagInput, LitePhoneInput, LiteCurrencyInput, LiteMentionInput, LiteCountryPicker,
+LitePeoplePicker, LiteEmojiPicker, LiteInlineEdit, LiteCopyField, LiteRichTextEditor, LiteSignaturePad, LiteKeypad,
+LiteTransferList, LiteFilterChips and LitePoll. For the rest, use what Windows has: NumberBox, AutoSuggestBox,
+TimePicker, ColorPicker, RatingControl, SplitButton, and a TreeView with checkboxes.
+
+```xml
+<lite:LitePhoneInput Header="Phone number" Value="+6281234567890" />
+<lite:LiteCurrencyInput Header="Price" Currency="EUR" Value="24.5" />
+<lite:LiteRichTextEditor x:Name="Notes" Header="Notes" HtmlChanged="OnNotesChanged" />
+```
+
+`LiteRichText` reads and writes the HTML of the editor in code. For another language, set `LiteInputLabels.Current`
+before the first window.
 
 Docs: https://litedesignsystem.vercel.app. Free for personal and commercial work, no reselling: see LICENSE.
 

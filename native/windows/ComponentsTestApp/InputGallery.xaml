@@ -1,0 +1,55 @@
+<UserControl
+    x:Class="ComponentsTestApp.InputGallery"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Components"
+    Width="1680">
+  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}" ColumnSpacing="24">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <StackPanel Spacing="16">
+      <NumberBox Header="Guests" SpinButtonPlacementMode="Inline" Value="2" />
+      <lite:LitePasswordInput x:Name="Password" Header="New password" Password="kyoto-2026" />
+      <AutoSuggestBox Header="Find a trip" PlaceholderText="Search" QueryIcon="Find" />
+      <lite:LiteTagInput x:Name="Tags" Header="Topics" Description="Press Enter after each one." PlaceholderText="Add a topic" />
+      <lite:LiteTagInput Header="Emails" IsInvalid="True" Description="Add at least one." PlaceholderText="name@example.com" />
+      <lite:LitePhoneInput x:Name="Phone" Header="Phone number" Value="+6281234567890" />
+      <lite:LiteCurrencyInput x:Name="Price" Header="Price" Currency="EUR" Value="1234.5" />
+      <lite:LiteMentionInput x:Name="Mention" Header="Comment" Text="Can you check this, @Budi Santoso?" />
+      <lite:LitePeoplePicker x:Name="People" Header="Reviewers" PlaceholderText="Add people" />
+      <lite:LiteCountryPicker x:Name="Country" Header="Country" Country="ID" />
+      <lite:LiteCountryPicker Header="Ship to" />
+      <TimePicker x:Name="Start" Header="Starts at" />
+      <StackPanel Orientation="Horizontal" Spacing="24">
+        <RatingControl Caption="4 of 5" Value="4" />
+        <SplitButton Content="Save" />
+      </StackPanel>
+    </StackPanel>
+
+    <StackPanel Grid.Column="1" Spacing="16">
+      <lite:LiteRichTextEditor x:Name="Editor" Header="Notes" PlaceholderText="Write something" />
+      <lite:LiteRichTextEditor x:Name="EmptyEditor" Header="Reply" PlaceholderText="Write something" />
+      <lite:LiteInlineEdit Label="Title" Text="Three days in Kyoto" />
+      <lite:LiteCopyField x:Name="Address" Header="Invite link" Value="https://example.com/join/7f3k" />
+      <lite:LiteCopyField x:Name="Secret" Header="API key" Description="Keep it to yourself." IsSecret="True" Value="sk-example-1234" />
+      <lite:LiteFilterChips x:Name="Filters" CanClear="True" />
+      <lite:LitePoll x:Name="Poll" Note="2 days left" Question="Where do we go?" />
+      <lite:LitePoll x:Name="Results" Note="2 days left" Question="When do we go?" />
+      <TreeView x:Name="Tree" CanDragItems="False" SelectionMode="Multiple" />
+    </StackPanel>
+
+    <StackPanel Grid.Column="2" Spacing="16">
+      <lite:LiteTransferList x:Name="Columns" AvailableTitle="Hidden" ChosenTitle="Shown" IsSearchable="True" />
+      <lite:LiteEmojiPicker HorizontalAlignment="Left" />
+      <StackPanel Orientation="Horizontal" Spacing="24">
+        <lite:LiteKeypad x:Name="Code" Width="220" Length="6" Value="12" />
+        <lite:LiteKeypad x:Name="Amount" Width="220" IsDecimal="True" Value="12" />
+      </StackPanel>
+      <lite:LiteSignaturePad x:Name="Sign" />
+    </StackPanel>
+  </Grid>
+</UserControl>
