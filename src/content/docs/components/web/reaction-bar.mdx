@@ -1,0 +1,38 @@
+<Preview label="Press one to join, or add your own.">
+  <ReactionBarDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Before the first reaction.">
+  <ReactionBarDemo empty />
+</Preview>
+
+## Content
+
+- Offer five or six emoji first, picked for your place: a team chat needs others than a shop.
+- Use reactions for a quick answer. A question still needs words.
+
+## Accessibility
+
+- Each reaction is a button that says who chose it and if you did.
+- The panel with emoji opens and closes with the keyboard, and the full list has a search.
+
+## Code
+
+```tsx
+import { ReactionBar } from "@/components/ui/reaction-bar";
+
+<ReactionBar value={reactions} onValueChange={setReactions} />
+```
+
+| Prop          | Type                                                                    | Default    |
+| ------------- | ----------------------------------------------------------------------- | ---------- |
+| value         | `{ emoji: string; count: number; mine?: boolean; people?: string[] }[]` | —          |
+| defaultValue  | `Reaction[]`                                                            | `[]`       |
+| onValueChange | `(value: Reaction[]) => void`                                           | —          |
+| quick         | `string[]`                                                              | five emoji |
+| canAdd        | `boolean`                                                               | `true`     |
+| labels        | `Partial<Labels>`                                                       | English    |

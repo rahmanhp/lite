@@ -12,6 +12,7 @@ import { DocsNavPreview } from "./docs-nav";
 import { FeedbackPreview } from "./feedback";
 import { FormsPreview } from "./forms";
 import { InputsPreview } from "./inputs";
+import { NewDataPreview } from "./new-data";
 import { NewInputsPreview } from "./new-inputs";
 import { NewNavigationPreview } from "./new-navigation";
 import { NavigationPreview } from "./navigation";
@@ -160,6 +161,30 @@ const SECTIONS = [
   ["bottom-tab-bar", copy.sections.bottomTabBar.title],
   ["dock", copy.sections.dock.title],
   ["scroll-progress", copy.sections.scrollProgress.title],
+  ["timeline", copy.sections.timeline.title],
+  ["carousel", copy.sections.carousel.title],
+  ["sortable-list", copy.sections.sortableList.title],
+  ["rolling-number", copy.sections.rollingNumber.title],
+  ["image-compare", copy.sections.imageCompare.title],
+  ["key-value-list", copy.sections.keyValueList.title],
+  ["comparison-table", copy.sections.comparisonTable.title],
+  ["json-viewer", copy.sections.jsonViewer.title],
+  ["audio-player", copy.sections.audioPlayer.title],
+  ["video-player", copy.sections.videoPlayer.title],
+  ["event-calendar", copy.sections.eventCalendar.title],
+  ["gantt", copy.sections.gantt.title],
+  ["kanban", copy.sections.kanban.title],
+  ["org-chart", copy.sections.orgChart.title],
+  ["leaderboard", copy.sections.leaderboard.title],
+  ["file-manager", copy.sections.fileManager.title],
+  ["editable-grid", copy.sections.editableGrid.title],
+  ["swipe-deck", copy.sections.swipeDeck.title],
+  ["comment-thread", copy.sections.commentThread.title],
+  ["activity-feed", copy.sections.activityFeed.title],
+  ["reaction-bar", copy.sections.reactionBar.title],
+  ["presence-bar", copy.sections.presenceBar.title],
+  ["live-cursors", copy.sections.liveCursors.title],
+  ["version-history", copy.sections.versionHistory.title],
 ] as const;
 
 export default function PreviewPage() {
@@ -200,6 +225,7 @@ export default function PreviewPage() {
         <AgentsPreview />
         <NewInputsPreview />
         <NewNavigationPreview />
+        <NewDataPreview />
       </main>
     </div>
   );

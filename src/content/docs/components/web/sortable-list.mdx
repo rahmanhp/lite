@@ -1,0 +1,40 @@
+<Preview label="Drag a row by its dots, or press an arrow.">
+  <SortableListDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Without the buttons, and with a row that stays.">
+  <SortableListDemo plain />
+</Preview>
+
+## Content
+
+- Save the order right away. Nobody should have to press Save after a drag.
+- Say what the order does: “The first one is shown on your profile”.
+- Keep the rows short, so the whole list fits on the screen.
+
+## Accessibility
+
+- Space picks a row up, the arrow keys move it, Space drops it and Escape puts it back. Screen readers hear each place.
+- The arrow buttons are for people who can’t drag. Turn them off only when there is another way.
+- Only the handle starts a drag, so a finger can scroll the list.
+
+## Code
+
+```tsx
+import { SortableList } from "@/components/ui/sortable-list";
+
+<SortableList aria-label="Tasks" items={tasks} onItemsChange={setTasks} />
+```
+
+| Prop          | Type                                                                                     | Default |
+| ------------- | ---------------------------------------------------------------------------------------- | ------- |
+| items         | `{ id: string; label: string; detail?: string; icon?: ReactNode; disabled?: boolean }[]` | —       |
+| defaultItems  | `Item[]`                                                                                 | `[]`    |
+| onItemsChange | `(items: Item[]) => void`                                                                | —       |
+| renderItem    | `(item: Item, index: number) => ReactNode`                                               | —       |
+| moveButtons   | `boolean`                                                                                | `true`  |
+| labels        | `Partial<Labels>`                                                                        | English |

@@ -1,0 +1,50 @@
+<Preview label="Drag a bar, or its end.">
+  <GanttDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Only to look at, by month.">
+  <GanttDemo readOnly />
+</Preview>
+
+## Content
+
+- Start each task with a verb: “Write the brief”.
+- Keep one chart to what fits on a screen or two. Split a big plan in groups.
+- Use a milestone for one day that matters, such as the launch.
+
+## Accessibility
+
+- The left and right arrow keys move a task by a day. With Shift they change its end.
+- Each bar says its name, its dates, how far it is and what it waits for.
+- Screen readers hear the new dates after a move.
+
+## Code
+
+```tsx
+import { Gantt } from "@/components/ui/gantt";
+
+<Gantt
+  tasks={[
+    { id: "brief", name: "Write the brief", start: "2026-12-14", end: "2026-12-15", progress: 100 },
+    { id: "design", name: "Design the pages", start: "2026-12-16", end: "2026-12-24", after: ["brief"] },
+  ]}
+  onTasksChange={setTasks}
+/>
+```
+
+| Prop              | Type                                                                                                                                                    | Default         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| tasks             | `{ id: string; name: string; start: string; end: string; tone?: DataTone; progress?: number; after?: string[]; group?: string; milestone?: boolean }[]` | —               |
+| defaultTasks      | `GanttTask[]`                                                                                                                                           | `[]`            |
+| onTasksChange     | `(tasks: GanttTask[]) => void`                                                                                                                          | —               |
+| zoom, defaultZoom | `"day" \| "week" \| "month"`                                                                                                                            | `"week"`        |
+| onZoomChange      | `(zoom: GanttZoom) => void`                                                                                                                             | —               |
+| onTaskSelect      | `(task: GanttTask) => void`                                                                                                                             | —               |
+| today             | `string`                                                                                                                                                | the current day |
+| readOnly          | `boolean`                                                                                                                                               | `false`         |
+| locale            | `string`                                                                                                                                                | `"en-US"`       |
+| labels            | `Partial<Labels>`                                                                                                                                       | English         |

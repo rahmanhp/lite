@@ -1,0 +1,41 @@
+<Preview label="Recipes for the week.">
+  <SwipeDeckDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Use it for quick choices with two answers. A list is better when people compare.
+- Show enough on the card to decide without opening it.
+- Name both sides after what happens: “Keep” and “Delete”.
+- Always offer Undo, because a throw is easy to do by mistake.
+
+## Accessibility
+
+- The buttons do the same as a swipe. With the focus on the cards, the left and right arrow keys work too, and Backspace takes the last one back.
+- Screen readers hear the choice and the next card.
+- A finger can still scroll the page up and down.
+
+## Code
+
+```tsx
+import { SwipeDeck } from "@/components/ui/swipe-deck";
+
+<SwipeDeck
+  aria-label="Photos to keep"
+  labels={{ left: "Delete", right: "Keep" }}
+  cards={photos.map((photo) => ({ id: photo.id, label: photo.name, content: <Photo {...photo} /> }))}
+  onSwipe={(card, side) => save(card.id, side === "right")}
+/>
+```
+
+| Prop       | Type                                                  | Default             |
+| ---------- | ----------------------------------------------------- | ------------------- |
+| aria-label | `string`                                              | required            |
+| cards      | `{ id: string; label: string; content: ReactNode }[]` | required            |
+| onSwipe    | `(card: SwipeCard, side: "left" \| "right") => void`  | —                   |
+| onUndo     | `(card: SwipeCard) => void`                           | —                   |
+| empty      | `ReactNode`                                           | —                   |
+| icons      | `{ left: ReactNode; right: ReactNode }`               | a cross and a heart |
+| labels     | `Partial<Labels>`                                     | English             |

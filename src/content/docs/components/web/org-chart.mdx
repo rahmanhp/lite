@@ -1,0 +1,46 @@
+<Preview label="A small company.">
+  <OrgChartDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="As a list, for narrow places and big teams.">
+  <OrgChartDemo layout="list" />
+</Preview>
+
+## Content
+
+- Write the role under the name, in two or three words.
+- Open two levels at first. The number on a closed team says how many people are in it.
+- Use the list on phones: the tree scrolls sideways there.
+
+## Accessibility
+
+- It is a list in a list, so screen readers say the level.
+- The buttons say whose team they open and how many people it has.
+- The chart takes the focus, and the arrow keys scroll it.
+
+## Code
+
+```tsx
+import { OrgChart } from "@/components/ui/org-chart";
+
+<OrgChart
+  root={{
+    id: "ratna",
+    name: "Ratna Dewanti",
+    detail: "Chief executive",
+    reports: [{ id: "budi", name: "Budi Santoso", detail: "Head of engineering" }],
+  }}
+/>
+```
+
+| Prop           | Type                                                                                 | Default  |
+| -------------- | ------------------------------------------------------------------------------------ | -------- |
+| root           | `{ id: string; name: string; detail?: string; src?: string; reports?: OrgPerson[] }` | required |
+| layout         | `"tree" \| "list"`                                                                   | `"tree"` |
+| defaultDepth   | `number`                                                                             | `2`      |
+| onPersonSelect | `(person: OrgPerson) => void`                                                        | —        |
+| labels         | `Partial<Labels>`                                                                    | English  |

@@ -1,0 +1,44 @@
+<Preview label="Drag a card, or use its menu.">
+  <KanbanDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Name the columns after the state of the work: “In review”, not “Budi”.
+- Use three to five columns.
+- Set a limit on the column where work piles up. The number turns red above it.
+- Show on a card only what helps to choose the next one.
+
+## Accessibility
+
+- Space picks a card up, the arrow keys move it, Space drops it and Escape puts it back.
+- Every card has a menu that moves it to another column, for people who can’t drag.
+- On a touch screen, hold a card for a moment to move it. A quick swipe scrolls the board.
+
+## Code
+
+```tsx
+import { Kanban } from "@/components/ui/kanban";
+
+<Kanban
+  columns={[
+    { id: "todo", title: "To do" },
+    { id: "doing", title: "In progress", tone: "blue", limit: 2 },
+  ]}
+  cards={cards}
+  onCardsChange={setCards}
+/>
+```
+
+| Prop          | Type                                                                | Default  |
+| ------------- | ------------------------------------------------------------------- | -------- |
+| columns       | `{ id: string; title: string; tone?: DataTone; limit?: number }[]`  | required |
+| cards         | `{ id: string; column: string; title: string; meta?: ReactNode }[]` | —        |
+| defaultCards  | `Card[]`                                                            | `[]`     |
+| onCardsChange | `(cards: Card[]) => void`                                           | —        |
+| renderCard    | `(card: Card) => ReactNode`                                         | —        |
+| onCardSelect  | `(card: Card) => void`                                              | —        |
+| onAdd         | `(column: string) => void`                                          | —        |
+| labels        | `Partial<Labels>`                                                   | English  |

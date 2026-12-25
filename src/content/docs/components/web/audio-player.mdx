@@ -1,0 +1,45 @@
+<Preview label="A song with a bar.">
+  <AudioPlayerDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="With the shape of the sound.">
+  <AudioPlayerDemo kind="wave" />
+</Preview>
+
+<Preview label="One row, for a voice message.">
+  <AudioPlayerDemo kind="compact" />
+</Preview>
+
+## Content
+
+- Never play a sound by itself.
+- Offer the words of an episode or a message as text next to it.
+- Work out `peaks` once, when the file is saved, and store them with it.
+
+## Accessibility
+
+- The position is a slider. The arrow keys move it by 5 seconds, Page up and Page down by 30.
+- All buttons have names, and the position is read as a time: “1:05 of 3:20”.
+- Starting one player stops the others on the page.
+
+## Code
+
+```tsx
+import { AudioPlayer } from "@/components/ui/audio-player";
+
+<AudioPlayer src="/episode-4.mp3" title="Episode 4" artist="Lite sessions" />
+```
+
+| Prop       | Type                             | Default      |
+| ---------- | -------------------------------- | ------------ |
+| src, title | `string`                         | required     |
+| artist     | `string`                         | —            |
+| cover      | `ReactNode`                      | a note       |
+| peaks      | `number[]`                       | —            |
+| size       | `"default" \| "compact"`         | `"default"`  |
+| preload    | `"none" \| "metadata" \| "auto"` | `"metadata"` |
+| labels     | `Partial<Labels>`                | English      |

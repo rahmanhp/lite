@@ -1,0 +1,33 @@
+<Preview label="An order as JSON.">
+  <JsonViewerDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Open one or two levels, so people see the shape first.
+- Use the name of the file or the request as the title.
+- Hide secrets before you pass the data in: people copy and share it.
+
+## Accessibility
+
+- Each branch is a button that says if it is open.
+- Colors only help: the quotes and the words show the kind too.
+- Long lists show 50 entries at first, so the page stays fast.
+
+## Code
+
+```tsx
+import { JsonViewer } from "@/components/ui/json-viewer";
+
+<JsonViewer value={response} title="response.json" defaultDepth={2} />
+```
+
+| Prop         | Type              | Default  |
+| ------------ | ----------------- | -------- |
+| value        | `unknown`         | required |
+| title        | `string`          | `"JSON"` |
+| defaultDepth | `number`          | `1`      |
+| pageSize     | `number`          | `50`     |
+| labels       | `Partial<Labels>` | English  |

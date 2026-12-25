@@ -1,0 +1,35 @@
+<Preview label="What a team did.">
+  <ActivityFeedDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Write one line for each thing: who, what they did, and to what.
+- Join small things of the same kind: “added 3 files”, not three lines.
+- Link the thing that changed, so people can go there.
+
+## Accessibility
+
+- Each day is a heading with a list under it.
+- “New” is read out for items that are not read yet, next to the blue dot.
+- New items come in at the top and don’t take the focus.
+
+## Code
+
+```tsx
+import { ActivityFeed } from "@/components/ui/activity-feed";
+
+<ActivityFeed
+  items={[
+    { id: "1", person: ayu, action: <>commented on <a href="/plan">Launch plan</a></>, time: "9:41 AM", day: "Today" },
+  ]}
+/>
+```
+
+| Prop     | Type                                                                                                                                                                           | Default  |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| items    | `{ id: string; person?: Person; action: ReactNode; time: string; dateTime?: string; day?: string; icon?: ReactNode; tone?: DataTone; detail?: ReactNode; unread?: boolean }[]` | required |
+| pageSize | `number`                                                                                                                                                                       | `10`     |
+| labels   | `Partial<Labels>`                                                                                                                                                              | English  |

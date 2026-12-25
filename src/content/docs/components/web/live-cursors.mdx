@@ -1,0 +1,36 @@
+<Preview label="Two people on one page.">
+  <LiveCursorsDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Use it where people work on the same thing at the same time, such as a board or a drawing.
+- Hide a cursor when its person is away for a while.
+- It only draws. Bring your own connection, and send about ten places a second.
+
+## Accessibility
+
+- The cursors are hidden from screen readers. Use a presence bar to say who is here.
+- They never catch a press: the page under them works as usual.
+- With reduced motion they jump to the new place.
+
+## Code
+
+```tsx
+import { LiveCursors } from "@/components/ui/live-cursors";
+
+<LiveCursors
+  cursors={[{ id: "ayu", name: "Ayu Pratama", x: 32, y: 60, color: "red" }]}
+  onMove={(point) => channel.send(point)}
+>
+  <Board />
+</LiveCursors>
+```
+
+| Prop     | Type                                                                                          | Default  |
+| -------- | --------------------------------------------------------------------------------------------- | -------- |
+| cursors  | `{ id: string; name: string; x: number; y: number; color?: PersonColor; message?: string }[]` | required |
+| onMove   | `(point: { x: number; y: number } \| null) => void`                                           | —        |
+| children | `ReactNode`                                                                                   | —        |

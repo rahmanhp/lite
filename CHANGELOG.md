@@ -13,6 +13,7 @@ All notable changes to this project will be documented in this file. See [standa
 * 16 AI chat components, from Prompt input and Conversation to Tool call, Approval and Sources, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, each with its own page and live demos on the Web
 * 70 new blocks for the Web, 90 in all: settings, screen states, AI chat, AI agents, collaboration, shop, billing and content each get their own page, and there is more for sign-in, onboarding, data, marketing and the app around it
 * 23 new inputs for the Web, from Number, Password, Phone and Tag input to Time, Color, Emoji and People picker, Rich text editor, Signature pad, Transfer list and Split button, each with its own page and live demos
+* 24 new components for data and working together on the Web, from Kanban, Gantt, Event calendar, Editable grid and File manager to Audio and Video player, Comment thread, Live cursors and Version history, each with its own page and live demos
 * The five Lite UI Kits have the 16 AI chat components too and use Lite Sans and Lite Mono; the Figma kits page says how to install the fonts
 * 18 components for AI agents and media on the Web, such as Plan, Task list, Run timeline, Diff viewer, Terminal, Voice input, Image generation and Workflow canvas
 * 21 components for navigation, overlays and feedback on the Web, such as Tree view, Page header, Dock, Lightbox, Coachmark, Notification center, Filter builder, Image cropper, Swipe row and Theme toggle, each with its own page and live demos

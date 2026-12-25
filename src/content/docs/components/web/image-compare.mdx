@@ -1,0 +1,41 @@
+<Preview label="Drag the line, or press anywhere.">
+  <ImageCompareDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Without names, and with the line further left.">
+  <ImageCompareDemo plain />
+</Preview>
+
+## Content
+
+- Use two pictures of the same size, taken from the same place.
+- Put the older one or the one without the change on the left.
+- Change the names when “Before” and “After” don’t fit: “Day” and “Night”.
+
+## Accessibility
+
+- It is a native slider: the arrow keys move the line, and Page up and Page down take bigger steps.
+- Give both pictures an `alt` that says what is different.
+- A finger can still scroll the page up and down.
+
+## Code
+
+```tsx
+import { ImageCompare } from "@/components/ui/image-compare";
+
+<ImageCompare
+  before={<img src="/old.jpg" alt="The kitchen with brown tiles" />}
+  after={<img src="/new.jpg" alt="The kitchen with white walls" />}
+/>
+```
+
+| Prop            | Type              | Default  |
+| --------------- | ----------------- | -------- |
+| before, after   | `ReactNode`       | required |
+| defaultPosition | `number`          | `50`     |
+| tags            | `boolean`         | `true`   |
+| labels          | `Partial<Labels>` | English  |

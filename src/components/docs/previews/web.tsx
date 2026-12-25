@@ -52,6 +52,7 @@ import { TypingIndicator } from "@/components/ui/typing-indicator";
 import { catalog } from "@/content/catalog";
 import { cn } from "@/lib/cn";
 import { FieldBox, Panel, Range, Row, Segments, Tiny, Track } from "./parts";
+import { webDataPreviews } from "./web-data";
 
 const c = catalog.web;
 const MENU_ICONS = [PencilStrokeIcon, CopyStrokeIcon, ShareStrokeIcon, TrashStrokeIcon];
@@ -77,6 +78,7 @@ const HUES = "linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00
 
 /** Figma `Components / Web` tiles: each Lite web component drawn at tile size. */
 export const WEB_PREVIEWS: Record<string, ReactNode> = {
+  ...webDataPreviews,
   "web/button": <Button size="sm">{c.button}</Button>,
   "web/icon-button": (
     <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-fg">
@@ -496,7 +498,7 @@ export const WEB_PREVIEWS: Record<string, ReactNode> = {
     </span>
   ),
   "web/aspect-ratio": (
-    <span className="flex aspect-video w-32 items-center justify-center rounded-md bg-primary-subtle text-caption font-semibold text-link">{c.ratio}</span>
+    <span className="flex aspect-16/9 w-32 items-center justify-center rounded-md bg-primary-subtle text-caption font-semibold text-link">{c.ratio}</span>
   ),
   "web/scroll-area": (
     <span className="flex h-20 w-36 gap-1 rounded-md border border-line p-1.5">

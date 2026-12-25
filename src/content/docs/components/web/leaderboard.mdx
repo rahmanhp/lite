@@ -1,0 +1,44 @@
+<Preview label="Five people. Win points to move up.">
+  <LeaderboardDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="With bars and without a change.">
+  <LeaderboardDemo bars />
+</Preview>
+
+## Content
+
+- Say what the score counts and for how long: “Points this week”.
+- Always show the person who looks, also when they are 24th. Set `rank` for that.
+- Think twice before you rank people at work. A goal for the team is often better.
+
+## Accessibility
+
+- It is an ordered list, and each row starts with the place.
+- “Up 2” and “Down 1” are read out, so the color of the arrow is not needed.
+
+## Code
+
+```tsx
+import { Leaderboard } from "@/components/ui/leaderboard";
+
+<Leaderboard
+  unit="pts"
+  entries={[
+    { id: "ayu", name: "Ayu Pratama", score: 1280, change: 2 },
+    { id: "dewi", name: "Dewi Anggraini", score: 1045, change: 1, you: true },
+  ]}
+/>
+```
+
+| Prop      | Type                                                                                                                          | Default  |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------- | -------- |
+| entries   | `{ id: string; name: string; detail?: string; src?: string; score: number; change?: number; you?: boolean; rank?: number }[]` | required |
+| unit      | `string`                                                                                                                      | —        |
+| bars      | `boolean`                                                                                                                     | `false`  |
+| renderEnd | `(entry: LeaderboardEntry) => ReactNode`                                                                                      | —        |
+| labels    | `Partial<Labels>`                                                                                                             | English  |

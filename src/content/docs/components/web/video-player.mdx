@@ -1,0 +1,39 @@
+<Preview label="A short video with captions.">
+  <VideoPlayerDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Never play a video with sound by itself.
+- Give it a poster that shows what the video is about.
+- Write captions for every video with speech, and for sounds that matter.
+
+## Accessibility
+
+- Space or K plays, the left and right arrow keys move by 5 seconds, M is for sound, C for captions and F for full screen.
+- The controls stay in view while one of them has the focus.
+- The title is the name of the player for screen readers.
+
+## Code
+
+```tsx
+import { VideoPlayer } from "@/components/ui/video-player";
+
+<VideoPlayer
+  src="/tour.mp4"
+  title="A tour of the app"
+  poster="/tour.jpg"
+  captions={[{ src: "/tour.vtt", language: "en", label: "English" }]}
+/>
+```
+
+| Prop       | Type                                                 | Default      |
+| ---------- | ---------------------------------------------------- | ------------ |
+| src, title | `string`                                             | required     |
+| poster     | `string`                                             | —            |
+| captions   | `{ src: string; language: string; label: string }[]` | `[]`         |
+| loop       | `boolean`                                            | `false`      |
+| preload    | `"none" \| "metadata" \| "auto"`                     | `"metadata"` |
+| labels     | `Partial<Labels>`                                    | English      |

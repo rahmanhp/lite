@@ -1,0 +1,53 @@
+<Preview label="Reply, react, edit your own comment or resolve it.">
+  <CommentThreadDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Resolved.">
+  <CommentThreadDemo settled />
+</Preview>
+
+## Content
+
+- Quote the part the comment is about, so it makes sense on its own.
+- Keep resolved threads: people look for the reason later.
+- Write the time as people say it: “2 hours ago”.
+
+## Accessibility
+
+- The comments are a list, and each one starts with who wrote it and when.
+- Ctrl or Cmd with Enter sends a reply. The focus stays in the field.
+- Only your own comments have a menu, and its name says so.
+
+## Code
+
+```tsx
+import { CommentThread } from "@/components/ui/comment-thread";
+
+<CommentThread
+  comments={comments}
+  me={me}
+  people={team}
+  onReply={(text, mentioned) => send(text, mentioned)}
+  resolved={resolved}
+  onResolvedChange={setResolved}
+/>
+```
+
+| Prop             | Type                                                                                                                                        | Default  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| comments         | `{ id: string; author: Person; text: string; time: string; dateTime?: string; edited?: boolean; mine?: boolean; reactions?: Reaction[] }[]` | required |
+| me               | `Person`                                                                                                                                    | —        |
+| people           | `Person[]`                                                                                                                                  | `[]`     |
+| quote            | `string`                                                                                                                                    | —        |
+| resolved         | `boolean`                                                                                                                                   | `false`  |
+| maxReplies       | `number`                                                                                                                                    | `4`      |
+| onReply          | `(text: string, mentioned: string[]) => void`                                                                                               | —        |
+| onEdit           | `(id: string, text: string) => void`                                                                                                        | —        |
+| onDelete         | `(id: string) => void`                                                                                                                      | —        |
+| onReact          | `(id: string, reactions: Reaction[]) => void`                                                                                               | —        |
+| onResolvedChange | `(resolved: boolean) => void`                                                                                                               | —        |
+| labels           | `Partial<Labels>`                                                                                                                           | English  |

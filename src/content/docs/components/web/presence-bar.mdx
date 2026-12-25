@@ -1,0 +1,32 @@
+<Preview label="Press the pictures for the names.">
+  <PresenceBarDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Put it at the top right of the page people share.
+- Say where people are in a few words: “Page 4”.
+- Give each person the same color here and on their cursor.
+
+## Accessibility
+
+- The bar is one button that says how many people are here. The list behind it has their names.
+- “Away” is written in the list, because a paler picture is not enough.
+
+## Code
+
+```tsx
+import { PresenceBar } from "@/components/ui/presence-bar";
+
+<PresenceBar people={people} following={following} onFollow={setFollowing} />
+```
+
+| Prop      | Type                                                                                                                            | Default  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| people    | `{ id: string; name: string; detail?: string; src?: string; color?: PersonColor; state?: "active" \| "idle"; you?: boolean }[]` | required |
+| max       | `number`                                                                                                                        | `4`      |
+| following | `string \| null`                                                                                                                | `null`   |
+| onFollow  | `(id: string \| null) => void`                                                                                                  | —        |
+| labels    | `Partial<Labels>`                                                                                                               | English  |

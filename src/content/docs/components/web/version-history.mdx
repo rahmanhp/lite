@@ -1,0 +1,37 @@
+<Preview label="Choose a version, then restore it.">
+  <VersionHistoryDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Join changes made shortly after each other into one version.
+- Say what changed in a few words, if you know it.
+- Restoring makes a new version. Nothing is lost, so there is no need to ask first.
+
+## Accessibility
+
+- Each version is a button, and the chosen one has `aria-current`. The up and down arrow keys go from one to the next.
+- The restore button says which version it brings back.
+
+## Code
+
+```tsx
+import { VersionHistory } from "@/components/ui/version-history";
+
+<VersionHistory
+  versions={versions}
+  value={chosen}
+  onValueChange={setChosen}
+  onRestore={(version) => restore(version.id)}
+/>
+```
+
+| Prop                | Type                                                                                                                  | Default   |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- | --------- |
+| versions            | `{ id: string; time: string; dateTime?: string; day?: string; authors: Person[]; name?: string; summary?: string }[]` | required  |
+| value, defaultValue | `string`                                                                                                              | the first |
+| onValueChange       | `(id: string) => void`                                                                                                | —         |
+| onRestore           | `(version: Version) => void`                                                                                          | —         |
+| labels              | `Partial<Labels>`                                                                                                     | English   |

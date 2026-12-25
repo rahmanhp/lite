@@ -1,0 +1,55 @@
+<Preview label="A month with events.">
+  <EventCalendarDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A week with hours.">
+  <EventCalendarDemo view="week" />
+</Preview>
+
+<Preview label="A list.">
+  <EventCalendarDemo view="list" />
+</Preview>
+
+## Content
+
+- Start the title with the word people look for: “Dentist”, not “Appointment at the dentist”.
+- Use a color for each kind of event, five at most.
+- Use a date picker when people only choose a day.
+
+## Accessibility
+
+- Each event is a button with its time in its name.
+- On a narrow screen the days are buttons that say how many events they have, and the chosen day is listed under the month.
+- Today is marked with `aria-current`, not only with a color.
+
+## Code
+
+```tsx
+import { EventCalendar } from "@/components/ui/event-calendar";
+
+<EventCalendar
+  events={[
+    { id: "1", title: "Design review", start: "2026-12-16T10:00", end: "2026-12-16T11:30" },
+    { id: "2", title: "Holiday", start: "2026-12-24", end: "2026-12-27", tone: "amber" },
+  ]}
+  onEventSelect={open}
+/>
+```
+
+| Prop               | Type                                                                                             | Default         |
+| ------------------ | ------------------------------------------------------------------------------------------------ | --------------- |
+| events             | `{ id: string; title: string; start: string; end?: string; tone?: DataTone; detail?: string }[]` | required        |
+| defaultDate, today | `string`                                                                                         | the current day |
+| view, defaultView  | `"month" \| "week" \| "list"`                                                                    | `"month"`       |
+| onViewChange       | `(view: CalendarView) => void`                                                                   | —               |
+| onEventSelect      | `(event: CalendarEvent) => void`                                                                 | —               |
+| onDaySelect        | `(day: string) => void`                                                                          | —               |
+| weekStartsOn       | `0 \| 1`                                                                                         | `1`             |
+| hours              | `[number, number]`                                                                               | `[7, 20]`       |
+| locale             | `string`                                                                                         | `"en-US"`       |
+| hour12             | `boolean`                                                                                        | `true`          |
+| labels             | `Partial<Labels>`                                                                                | English         |

@@ -1,0 +1,40 @@
+<Preview label="Three plans.">
+  <ComparisonTableDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Compare two to four things. With more, let people choose which ones.
+- Start with the rows that differ most, and group the others.
+- Write a number or a word where you can: “90 days” says more than a check.
+- Set one column apart at most.
+
+## Accessibility
+
+- Every check and dash also says “Included” or “Not included”.
+- The names of the features stay in view when the table scrolls sideways, and the arrow keys scroll it.
+- Give each button its own name: “Choose Team”.
+
+## Code
+
+```tsx
+import { ComparisonTable } from "@/components/ui/comparison-table";
+
+<ComparisonTable
+  caption="Compare the plans"
+  columns={[
+    { id: "free", name: "Free", detail: "$0" },
+    { id: "team", name: "Team", detail: "$12", badge: "Popular" },
+  ]}
+  groups={[{ title: "Work", rows: [{ label: "Guests", values: { free: false, team: true } }] }]}
+/>
+```
+
+| Prop    | Type                                                                                                  | Default  |
+| ------- | ----------------------------------------------------------------------------------------------------- | -------- |
+| caption | `string`                                                                                              | required |
+| columns | `{ id: string; name: string; detail?: ReactNode; badge?: string; action?: ReactNode }[]`              | required |
+| groups  | `{ title?: string; rows: { label: string; detail?: string; values: Record<string, ReactNode> }[] }[]` | required |
+| labels  | `Partial<Labels>`                                                                                     | English  |

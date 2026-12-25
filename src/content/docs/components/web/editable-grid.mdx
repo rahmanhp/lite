@@ -1,0 +1,43 @@
+<Preview label="Products of a shop. Try a stock below 0.">
+  <EditableGridDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Use it when people change many values one after the other. For one value, use inline edit.
+- Give each column the right type, so a price is always a number.
+- Say in `validate` how to fix a value: “Stock can’t be below 0”.
+
+## Accessibility
+
+- The grid is one Tab stop. The arrow keys go from cell to cell, Enter or typing changes one, and Escape puts it back.
+- Copy, paste and undo work with the usual keys, also from a spreadsheet.
+- A wrong cell is marked for screen readers and says what is wrong.
+
+## Code
+
+```tsx
+import { EditableGrid } from "@/components/ui/editable-grid";
+
+<EditableGrid
+  aria-label="Products"
+  columns={[
+    { key: "product", header: "Product" },
+    { key: "stock", header: "In stock", type: "number" },
+  ]}
+  rows={rows}
+  onRowsChange={setRows}
+/>
+```
+
+| Prop         | Type                                                                                                                                                                                                                         | Default  |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| aria-label   | `string`                                                                                                                                                                                                                     | required |
+| columns      | `{ key: string; header: string; type?: "text" \| "number" \| "select" \| "checkbox"; options?: string[]; width?: number; readOnly?: boolean; format?: (value) => string; validate?: (value, row) => string \| undefined }[]` | required |
+| rows         | `({ id: string } & Record<string, GridValue>)[]`                                                                                                                                                                             | —        |
+| defaultRows  | `GridRow[]`                                                                                                                                                                                                                  | `[]`     |
+| onRowsChange | `(rows: GridRow[]) => void`                                                                                                                                                                                                  | —        |
+| onAddRow     | `() => GridRow`                                                                                                                                                                                                              | —        |
+| labels       | `Partial<Labels>`                                                                                                                                                                                                            | English  |

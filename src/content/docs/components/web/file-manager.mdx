@@ -1,0 +1,47 @@
+<Preview label="Files of a small team.">
+  <FileManagerDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Content
+
+- Ask before you delete for good, or offer to undo it.
+- Write the date as people say it: “Yesterday”, “12 Dec”.
+- Leave out the actions people may not use: without `onDelete` there is no Delete.
+
+## Accessibility
+
+- Folders and files are buttons, and each row has a named menu with all its actions.
+- The headers say how the list is sorted.
+- Rename selects the name without its ending. Enter saves it and Escape puts it back.
+
+## Code
+
+```tsx
+import { FileManager } from "@/components/ui/file-manager";
+
+<FileManager
+  files={[
+    { id: "brand", name: "Brand", kind: "folder" },
+    { id: "plan", name: "Launch plan.txt", kind: "text", size: 18400, parent: "brand" },
+  ]}
+  onOpen={open}
+  onRename={rename}
+  onMove={move}
+  onDelete={remove}
+/>
+```
+
+| Prop                  | Type                                                                                                                                            | Default  |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| files                 | `{ id: string; name: string; kind: FileKind; parent?: string; size?: number; modified?: string; modifiedAt?: string; thumbnail?: ReactNode }[]` | required |
+| folder, defaultFolder | `string \| null`                                                                                                                                | `null`   |
+| onFolderChange        | `(folder: string \| null) => void`                                                                                                              | —        |
+| defaultView           | `"list" \| "grid"`                                                                                                                              | `"list"` |
+| onOpen                | `(file: FileItem) => void`                                                                                                                      | —        |
+| onRename              | `(file: FileItem, name: string) => void`                                                                                                        | —        |
+| onMove                | `(ids: string[], folder: string \| null) => void`                                                                                               | —        |
+| onDelete              | `(ids: string[]) => void`                                                                                                                       | —        |
+| onNewFolder           | `(folder: string \| null) => void`                                                                                                              | —        |
+| labels                | `Partial<Labels>`                                                                                                                               | English  |

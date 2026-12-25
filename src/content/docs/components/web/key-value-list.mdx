@@ -1,0 +1,46 @@
+<Preview label="The facts about an order.">
+  <KeyValueListDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="The value under the name.">
+  <KeyValueListDemo layout="stacked" />
+</Preview>
+
+<Preview label="In columns.">
+  <KeyValueListDemo layout="grid" />
+</Preview>
+
+## Content
+
+- Use names of one or two words, without a colon.
+- Put the facts people look for first.
+- Leave the value out when it is not known. The row then says “Not set”.
+- Use a table when there is more than one thing to compare.
+
+## Accessibility
+
+- It is a description list, so screen readers read each name with its value.
+- The copy button says what it copies, and says when it is done.
+
+## Code
+
+```tsx
+import { KeyValueList } from "@/components/ui/key-value-list";
+
+<KeyValueList
+  items={[
+    { label: "Order number", value: "10482", copy: "10482" },
+    { label: "Total", value: "$148.00" },
+  ]}
+/>
+```
+
+| Prop   | Type                                                                      | Default  |
+| ------ | ------------------------------------------------------------------------- | -------- |
+| items  | `{ label: string; value?: ReactNode; icon?: ReactNode; copy?: string }[]` | required |
+| layout | `"rows" \| "stacked" \| "grid"`                                           | `"rows"` |
+| labels | `Partial<Labels>`                                                         | English  |

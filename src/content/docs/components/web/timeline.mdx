@@ -1,0 +1,44 @@
+<Preview label="The steps of an order.">
+  <TimelineDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Icons, with the time on the left where there is room.">
+  <TimelineDemo company />
+</Preview>
+
+## Content
+
+- Start each title with what happened: “Packed”, “On its way”.
+- Put the item that matters most first: newest first for news, oldest first for a story.
+- Use an activity feed when people did the things and new ones keep coming.
+
+## Accessibility
+
+- The items are an ordered list, and the current one has `aria-current`.
+- Give `dateTime` when the text is short, such as “Tue 8:05”, so machines get the full moment.
+- The icons and dots are decoration. Say the same in words.
+
+## Code
+
+```tsx
+import { Timeline, TimelineItem } from "@/components/ui/timeline";
+
+<Timeline>
+  <TimelineItem title="Packed" time="Mon 15:40">Three items in one box.</TimelineItem>
+  <TimelineItem title="On its way" time="Tue 8:05" state="current" />
+  <TimelineItem title="Delivered" state="upcoming" />
+</Timeline>
+```
+
+| Prop                          | Type                                                           | Default     |
+| ----------------------------- | -------------------------------------------------------------- | ----------- |
+| layout (Timeline)             | `"stacked" \| "split"`                                         | `"stacked"` |
+| title (TimelineItem)          | `ReactNode`                                                    | required    |
+| time, dateTime (TimelineItem) | `string`                                                       | —           |
+| state (TimelineItem)          | `"done" \| "current" \| "upcoming"`                            | `"done"`    |
+| icon (TimelineItem)           | `ReactNode`                                                    | a dot       |
+| tone (TimelineItem)           | `"neutral" \| "blue" \| "green" \| "amber" \| "red" \| "cyan"` | `"neutral"` |
