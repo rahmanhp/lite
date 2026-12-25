@@ -24,6 +24,28 @@ private struct LiteFieldModifier: ViewModifier {
   @FocusState private var isFocused: Bool
   let isInvalid: Bool
 
+  func body(content: Content) -> some View {
+    content
+      .textFieldStyle(.plain)
+      .focused($isFocused)
+      .foregroundStyle(isEnabled ? LiteTokens.Color.fg : LiteTokens.Color.fgSubtle)
+      .padding(.horizontal, LiteTokens.Space.s2)
+      .frame(minHeight: LiteTokens.Platform.sizeTarget)
+      .fieldBox(isFocused: isFocused, isInvalid: isInvalid)
+  }
+}
+
+extension View {
+  /// The box of a field: gray on iOS, with a border on macOS, and a ring while people type in it.
+  func fieldBox(isFocused: Bool, isInvalid: Bool = false) -> some View {
+    modifier(FieldBox(isFocused: isFocused, isInvalid: isInvalid))
+  }
+}
+
+private struct FieldBox: ViewModifier {
+  let isFocused: Bool
+  let isInvalid: Bool
+
   private var shape: RoundedRectangle {
     RoundedRectangle(cornerRadius: LiteTokens.Platform.radiusControl, style: .continuous)
   }
@@ -48,13 +70,12 @@ private struct LiteFieldModifier: ViewModifier {
 
   func body(content: Content) -> some View {
     content
-      .textFieldStyle(.plain)
-      .focused($isFocused)
-      .foregroundStyle(isEnabled ? LiteTokens.Color.fg : LiteTokens.Color.fgSubtle)
-      .padding(.horizontal, LiteTokens.Space.s2)
-      .frame(minHeight: LiteTokens.Platform.sizeTarget)
       .background(background, in: shape)
-      .overlay(shape.strokeBorder(border, lineWidth: isFocused || isInvalid ? LiteTokens.Border.strong : LiteTokens.Border.default))
+      .overlay {
+        shape
+          .strokeBorder(border, lineWidth: isFocused || isInvalid ? LiteTokens.Border.strong : LiteTokens.Border.default)
+          .allowsHitTesting(false)
+      }
   }
 }
 
