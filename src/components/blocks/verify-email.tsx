@@ -63,7 +63,7 @@ export function VerifyEmail() {
         {sent ? content.sent : null}
       </p>
       <p className="text-caption text-fg-muted">
-        {content.hint} <Link href="#">{content.change}</Link>.
+        {content.hint} <Link href="#" className="text-caption">{content.change}</Link>.
       </p>
     </Card>
   );

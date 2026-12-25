@@ -1,10 +1,11 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
-/** Figma `Web / Table`: an r8 `line` frame, a 40px `surface` header and 48px rows split by `line`. Scrolls sideways when narrow. */
+/** Figma `Web / Table`: an r8 `line` frame, a 40px `surface` header and 48px rows split by `line`. Scrolls sideways when narrow
+ * (`relative` keeps screen-reader-only text inside the scroll area). */
 export function Table({ className, containerClassName, ...props }: ComponentProps<"table"> & { containerClassName?: string }) {
   return (
-    <div data-slot="table" className={cn("w-full overflow-x-auto rounded-md border border-line", containerClassName)}>
+    <div data-slot="table" className={cn("relative w-full overflow-x-auto rounded-md border border-line", containerClassName)}>
       <table className={cn("w-full border-collapse text-small text-fg", className)} {...props} />
     </div>
   );

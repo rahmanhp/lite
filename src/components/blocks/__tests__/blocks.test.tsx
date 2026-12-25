@@ -62,4 +62,24 @@ describe("blocks", () => {
     fireEvent.click(screen.getByRole("button", { name: "Undo" }));
     expect(within(list).getAllByRole("listitem")).toHaveLength(3);
   });
+
+  it("imports the example file and names the row to fix", () => {
+    const CsvImport = BLOCKS["csv-import"];
+    render(<CsvImport />);
+    fireEvent.click(screen.getByRole("button", { name: "Try an example file" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByText(/Row 4: “dina.example.com”/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Import 2" }));
+    expect(screen.getByText("Imported 2")).toBeInTheDocument();
+  });
+
+  it("counts unsaved permission changes and drops them", () => {
+    const RolesPermissions = BLOCKS["roles-permissions"];
+    render(<RolesPermissions />);
+    const box = screen.getByRole("checkbox", { name: "Editor: Delete projects" });
+    fireEvent.click(box);
+    expect(screen.getByRole("status")).toHaveTextContent("1 unsaved change");
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    expect(box).not.toBeChecked();
+  });
 });

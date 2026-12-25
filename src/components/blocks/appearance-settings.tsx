@@ -46,7 +46,7 @@ export function AppearanceSettings() {
             <Label
               key={value}
               htmlFor={`appearance-${value}`}
-              className="flex cursor-pointer flex-col items-stretch gap-3 rounded-lg border border-line p-2 font-normal transition-colors hover:bg-muted has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-primary"
+              className="flex cursor-pointer flex-col items-stretch gap-3 rounded-lg border border-line p-2 font-regular transition-colors hover:bg-muted has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-primary"
             >
               <ThemePicture theme={value} />
               <span className="flex items-center gap-2 px-1 pb-1">

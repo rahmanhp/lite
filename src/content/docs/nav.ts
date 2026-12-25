@@ -1418,8 +1418,8 @@ export const DOCS: DocSection[] = [
         figma: "238:4713",
         label: "Data & settings",
         title: "Data and settings",
-        description: "Forms and tables that stay readable as they grow: grouped settings, clear switches and a sticky save bar.",
-        badge: "2 blocks",
+        description: "Forms and tables that stay readable as they grow: details on demand, clear roles and an import that shows mistakes first.",
+        badge: "7 blocks",
         ready: true,
       },
       {
@@ -1444,11 +1444,25 @@ export const DOCS: DocSection[] = [
         ready: true,
       },
       {
+        slug: "billing",
+        label: "Billing",
+        description: "Money without surprises: how people pay, what they paid and what to do when a payment fails.",
+        badge: "2 blocks",
+        ready: true,
+      },
+      {
+        slug: "content",
+        label: "Content",
+        description: "Screens around people and what they write: profiles, direct messages and a help center.",
+        badge: "3 blocks",
+        ready: true,
+      },
+      {
         slug: "marketing",
         figma: "238:5047",
         label: "Marketing",
-        description: "Sections for product sites: a strong hero, features that explain, honest pricing and answers to common questions.",
-        badge: "4 blocks",
+        description: "Sections for product sites, from the header to the footer: a strong hero, honest pricing, articles and ways to get in touch.",
+        badge: "14 blocks",
         ready: true,
       },
       {

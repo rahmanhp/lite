@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
+import { AboutTeam } from "./about-team";
 import { AcceptInvite } from "./accept-invite";
 import { AccessDenied } from "./access-denied";
+import { AccessRequests } from "./access-requests";
 import { AccountSettings } from "./account-settings";
 import { AccountSwitcher } from "./account-switcher";
 import { AnswerWithSources } from "./answer-with-sources";
@@ -9,6 +11,10 @@ import { AppearanceSettings } from "./appearance-settings";
 import { AssistantHome } from "./assistant-home";
 import { AssistantMemory } from "./assistant-memory";
 import { AssistantPanel } from "./assistant-panel";
+import { BillingHistory } from "./billing-history";
+import { BlogList } from "./blog-list";
+import { CallToAction } from "./call-to-action";
+import { Changelog } from "./changelog";
 import { ChartActivity } from "./chart-activity";
 import { ChatApp } from "./chat-app";
 import { Checklist } from "./checklist";
@@ -16,36 +22,50 @@ import { ChoosePlan } from "./choose-plan";
 import { CommandPalette } from "./command-palette";
 import { ConfirmDelete } from "./confirm-delete";
 import { ConnectedApps } from "./connected-apps";
+import { Contact } from "./contact";
+import { CookieConsent } from "./cookie-consent";
+import { CsvImport } from "./csv-import";
+import { DirectMessages } from "./direct-messages";
 import { EmptyProjects } from "./empty-projects";
+import { ExpandableTable } from "./expandable-table";
 import { Faq } from "./faq";
 import { FeatureGrid } from "./feature-grid";
+import { HelpCenter } from "./help-center";
 import { Hero } from "./hero";
+import { Integrations } from "./integrations";
 import { InviteTeam } from "./invite-team";
 import { InvoiceTable } from "./invoice-table";
 import { KnowledgeSources } from "./knowledge-sources";
 import { ListDetail } from "./list-detail";
 import { LoadError } from "./load-error";
 import { LoadingPage } from "./loading-page";
+import { Newsletter } from "./newsletter";
 import { NoResults } from "./no-results";
 import { NotFound } from "./not-found";
 import { NotificationSettings } from "./notification-settings";
 import { Offline } from "./offline";
+import { PaymentMethods } from "./payment-methods";
 import { PermissionRequest } from "./permission-request";
 import { Pricing } from "./pricing";
 import { PrivacyData } from "./privacy-data";
 import { ProfileSettings } from "./profile-settings";
+import { RecordPanel } from "./record-panel";
 import { ResetPassword } from "./reset-password";
+import { RolesPermissions } from "./roles-permissions";
 import { SecuritySettings } from "./security-settings";
 import { SetupSteps } from "./setup-steps";
 import { ShareConversation } from "./share-conversation";
 import { SignIn } from "./sign-in";
 import { SignUp } from "./sign-up";
 import { SingleSignOn } from "./single-sign-on";
+import { SiteFooter } from "./site-footer";
+import { SiteHeader } from "./site-header";
 import { StatCards } from "./stat-cards";
 import { TeamMembers } from "./team-members";
 import { Toasts } from "./toasts";
 import { TwoStep } from "./two-step";
 import { UpdateRequired } from "./update-required";
+import { UserProfile } from "./user-profile";
 import { VerifyEmail } from "./verify-email";
 import { Welcome } from "./welcome";
 import { WorkspaceSettings } from "./workspace-settings";
@@ -102,6 +122,26 @@ export const BLOCKS = {
   "share-conversation": ShareConversation,
   "assistant-memory": AssistantMemory,
   "knowledge-sources": KnowledgeSources,
+  "record-panel": RecordPanel,
+  "csv-import": CsvImport,
+  "expandable-table": ExpandableTable,
+  "roles-permissions": RolesPermissions,
+  "access-requests": AccessRequests,
+  "payment-methods": PaymentMethods,
+  "billing-history": BillingHistory,
+  "user-profile": UserProfile,
+  "direct-messages": DirectMessages,
+  "help-center": HelpCenter,
+  "site-header": SiteHeader,
+  "site-footer": SiteFooter,
+  "call-to-action": CallToAction,
+  integrations: Integrations,
+  "blog-list": BlogList,
+  changelog: Changelog,
+  contact: Contact,
+  newsletter: Newsletter,
+  "about-team": AboutTeam,
+  "cookie-consent": CookieConsent,
 } satisfies Record<string, ComponentType<never>>;
 
 export type BlockId = keyof typeof BLOCKS;

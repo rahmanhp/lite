@@ -220,6 +220,8 @@ export const ROUTES = [
   "/blocks/settings",
   "/blocks/screen-states",
   "/blocks/ai-chat",
+  "/blocks/billing",
+  "/blocks/content",
   "/blocks/marketing",
   "/blocks/app-patterns",
   "/blocks/adaptive",

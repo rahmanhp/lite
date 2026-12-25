@@ -75,7 +75,7 @@ export function AccessDenied() {
         )}
       </div>
       <p className="text-caption text-fg-muted">
-        {content.account} <Link href="#">{content.change}</Link>
+        {content.account} <Link href="#" className="text-caption">{content.change}</Link>
       </p>
     </Card>
   );

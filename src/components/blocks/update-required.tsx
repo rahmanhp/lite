@@ -46,7 +46,7 @@ export function UpdateRequired() {
         <p className="text-caption text-fg-muted">{content.size}</p>
       </div>
       <p className="text-center text-caption text-fg-muted">
-        {content.help} <Link href="#">{content.support}</Link>
+        {content.help} <Link href="#" className="text-caption">{content.support}</Link>
       </p>
     </Card>
   );

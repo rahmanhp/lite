@@ -52,7 +52,7 @@ export function ShareConversation() {
           {Object.entries(content.parts).map(([value, label]) => (
             <div key={value} className="flex items-center gap-2">
               <RadioGroupItem id={`share-${value}`} value={value} />
-              <Label htmlFor={`share-${value}`} className="font-normal">
+              <Label htmlFor={`share-${value}`} className="font-regular">
                 {label}
               </Label>
             </div>

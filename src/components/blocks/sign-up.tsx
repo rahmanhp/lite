@@ -60,7 +60,7 @@ export function SignUp() {
           </Field>
           <div className="flex items-center gap-2">
             <Checkbox id="sign-up-terms" />
-            <Label htmlFor="sign-up-terms" className="font-normal">
+            <Label htmlFor="sign-up-terms" className="font-regular">
               {content.terms}
             </Label>
           </div>

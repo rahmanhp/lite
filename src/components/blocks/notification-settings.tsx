@@ -52,9 +52,9 @@ export function NotificationSettings() {
         <tbody className="divide-y divide-line">
           {content.events.map((event) => (
             <tr key={event.name}>
-              <th scope="row" className="py-3 pr-3 font-normal">
+              <th scope="row" className="py-3 pr-3 font-regular">
                 <span className="block font-medium">{event.name}</span>
-                <span className="block text-caption font-normal text-fg-muted">{event.text}</span>
+                <span className="block text-caption font-regular text-fg-muted">{event.text}</span>
               </th>
               {content.channels.map((channel, i) => (
                 <td key={channel} className="py-3 text-center align-middle">
@@ -89,7 +89,7 @@ export function NotificationSettings() {
 function Hour({ id, label, value }: { id: string; label: string; value: string }) {
   return (
     <div className="flex items-center gap-2">
-      <Label htmlFor={id} className="font-normal text-fg-muted">
+      <Label htmlFor={id} className="font-regular text-fg-muted">
         {label}
       </Label>
       <Select defaultValue={value}>

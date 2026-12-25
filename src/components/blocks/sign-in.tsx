@@ -49,7 +49,7 @@ export function SignIn() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Checkbox id="sign-in-remember" defaultChecked />
-            <Label htmlFor="sign-in-remember" className="font-normal">
+            <Label htmlFor="sign-in-remember" className="font-regular">
               {content.remember}
             </Label>
           </div>

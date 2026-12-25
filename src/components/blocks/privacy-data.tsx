@@ -77,7 +77,7 @@ export function PrivacyData() {
                   setRequested(false);
                 }}
               />
-              <Label htmlFor={`privacy-${part}`} className="font-normal">
+              <Label htmlFor={`privacy-${part}`} className="font-regular">
                 {part}
               </Label>
             </div>
