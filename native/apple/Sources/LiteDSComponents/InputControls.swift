@@ -459,7 +459,7 @@ public struct LiteKeypad<ExtraKey: View>: View {
           if isDecimal {
             key(isOn: isEnabled) { add(".") } label: { Text(verbatim: locale.decimalSeparator ?? ".") }.accessibilityLabel(labels.decimalPoint)
           } else {
-            extraKey.frame(maxWidth: .infinity, minHeight: KeypadMetrics.key)
+            Color.clear.frame(maxWidth: .infinity).frame(height: KeypadMetrics.key).overlay { extraKey }
           }
           digit("0")
           key(isOn: isEnabled && !value.isEmpty) {

@@ -259,7 +259,7 @@ public struct LiteTagInput: View {
               Text(placeholder).foregroundStyle(LiteTokens.Color.fgSubtle).fixedSize().allowsHitTesting(false).accessibilityHidden(true)
             }
           }
-          .frame(width: 140, height: LiteTokens.Platform.sizeTarget - 12)
+          .frame(width: tags.isEmpty || !text.isEmpty ? 140 : 48, height: LiteTokens.Platform.sizeTarget - 12)
       }
       .tagBox(isFocused: isFocused) { isFocused = true }
     }
@@ -493,7 +493,7 @@ public struct LitePeoplePicker: View {
             Text(placeholder).foregroundStyle(LiteTokens.Color.fgSubtle).fixedSize().allowsHitTesting(false).accessibilityHidden(true)
           }
         }
-        .frame(width: 140, height: LiteTokens.Platform.sizeTarget - 12)
+        .frame(width: selection.isEmpty || !query.isEmpty ? 140 : 48, height: LiteTokens.Platform.sizeTarget - 12)
       }
       .tagBox(isFocused: isFocused) { isFocused = true }
       if isFocused { PeopleList(people: found, chosen: Set(selection.map(\.id)), onPick: pick) }
