@@ -463,6 +463,30 @@ class GalleryTest(private val dark: Boolean) {
     fun socialFeed() = draw("social-feed") { LiteSocialFeedBlock(LiteSocialFeedContent().posts, {}, {}, {}, bottomBar = { Bar() }) }
 
     @Test
+    @Config(qualifiers = "w392dp-h1300dp-xhdpi")
+    fun analyticsDashboard() = draw("analytics-dashboard") { LiteAnalyticsDashboardBlock(LiteExamplePeriods, initialPeriod = 1, bottomBar = { Bar() }) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1120dp-xhdpi")
+    fun metricDetail() = draw("metric-detail") { LiteMetricDetailBlock({}) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1200dp-xhdpi")
+    fun goalsProgress() = draw("goals-progress") { LiteGoalsProgressBlock(bottomBar = { Bar() }) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h820dp-xhdpi")
+    fun periodComparison() = draw("period-comparison") { LitePeriodComparisonBlock({}) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h960dp-xhdpi")
+    fun conversionFunnel() = draw("conversion-funnel") { LiteConversionFunnelBlock({}) }
+
+    @Test
+    @Config(qualifiers = "w392dp-h1080dp-xhdpi")
+    fun aiUsage() = draw("ai-usage") { LiteAiUsageBlock(true, {}, {}, {}) }
+
+    @Test
     fun audioPage() = draw("audio-page") { LiteAudioPageBlock(false, {}, {}) }
 
     @Test

@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
@@ -569,6 +570,61 @@ class BlocksTest {
         compose.onNodeWithText("Wood remembers").performScrollTo().performClick()
         compose.onNodeWithText("With a chair that fell apart.").assertExists()
         compose.onNodeWithText("A slow morning").assertExists()
+    }
+
+    @Test
+    fun analyticsChangeWithThePeriod() {
+        show { LiteAnalyticsDashboardBlock(LiteExamplePeriods, initialPeriod = 1) }
+        compose.onAllNodesWithText("24,580", useUnmergedTree = true).assertCountEquals(2)
+        compose.onNodeWithText("7 days").performClick()
+        compose.onAllNodesWithText("5,810", useUnmergedTree = true).assertCountEquals(2)
+        compose.onNodeWithText("3,120 views", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun aMetricAddsUpItsReasons() {
+        show { LiteMetricDetailBlock({}) }
+        compose.onNodeWithText("+$5,900", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("$24,100 · 50%", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("By country").performScrollTo().performClick()
+        compose.onNodeWithText("$19,800 · 41%", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun goalsShowWhatNeedsAttention() {
+        show { LiteGoalsProgressBlock() }
+        compose.onNodeWithText("Dina Kusuma", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Needs attention").performClick()
+        compose.onNodeWithText("Dina Kusuma", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText("Bima Surya", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun periodsAreCompared() {
+        show { LitePeriodComparisonBlock({}) }
+        compose.onNodeWithText("$48,200", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("+13.9%", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Returns", useUnmergedTree = true).performScrollTo().performClick()
+        compose.onAllNodesWithText("Returns", useUnmergedTree = true).assertCountEquals(2)
+    }
+
+    @Test
+    fun theFunnelNamesTheBiggestLoss() {
+        show { LiteConversionFunnelBlock({}) }
+        compose.onNodeWithText("Most people leave between Payment and Order", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("660 people stopped here, 25% of those who got this far.", useUnmergedTree = true).assertExists()
+        compose.onAllNodesWithText("Computer").onFirst().performClick()
+        compose.onNodeWithText("Most people leave between Cart and Address", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun aiCostsAreGrouped() {
+        var stops by mutableStateOf(true)
+        show { LiteAiUsageBlock(stops, { stops = it }, {}, {}) }
+        compose.onNodeWithText("Stop agents at the budget").performScrollTo().performClick()
+        assertEquals(false, stops)
+        compose.onNodeWithText("By person").performScrollTo().performClick()
+        compose.onNodeWithText("$71.60", useUnmergedTree = true).assertExists()
     }
 
     private fun field(label: String) = compose.onNode(hasSetTextAction() and hasText(label))
