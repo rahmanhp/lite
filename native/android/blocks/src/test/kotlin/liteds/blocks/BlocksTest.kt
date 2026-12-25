@@ -4,11 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -187,6 +188,79 @@ class BlocksTest {
         show { LiteChatAppBlock(emptyList(), null, emptyList(), {}, {}, {}, { text, model -> sent = text to model }, {}) }
         compose.onNodeWithText("Plan a launch week").performClick()
         assertEquals("Plan a launch week" to "fast", sent)
+    }
+
+    @Test
+    fun recordsOpenOneAfterAnother() {
+        var edited = ""
+        show { LiteRecordPanelBlock({}, { edited = it }) }
+        compose.onNodeWithText("Studio Biru").performClick()
+        compose.onNodeWithText("1 of 3").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Next customer").performClick()
+        compose.onNodeWithText("2 of 3").assertIsDisplayed()
+        compose.onNodeWithText("Edit").performClick()
+        assertEquals("kopi", edited)
+    }
+
+    @Test
+    fun anAnsweredRequestCanBeUndone() {
+        var approved = "" to ""
+        var undone = ""
+        show { LiteAccessRequestsBlock({ id, role -> approved = id to role }, {}, { undone = it }, {}) }
+        compose.onNodeWithContentDescription("Access for Dina Kusuma: Can view").performClick()
+        compose.onNode(hasText("Can edit") and hasAnyAncestor(isPopup())).performClick()
+        compose.onNodeWithContentDescription("Approve, Dina Kusuma").performClick()
+        assertEquals("dina" to "Can edit", approved)
+        compose.onNodeWithText("2 waiting for you").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Undo, Dina Kusuma").performClick()
+        assertEquals("dina", undone)
+        compose.onNodeWithText("3 waiting for you").assertIsDisplayed()
+    }
+
+    @Test
+    fun theDefaultMethodCanNotBeRemoved() {
+        var removed = ""
+        show { LitePaymentMethodsBlock(LitePaymentMethodsContent().methods, "card-1", {}, {}, { removed = it }, {}, {}) }
+        compose.onNodeWithContentDescription("Actions for Card ending in 4242").performClick()
+        compose.onNodeWithText("Remove").assertDoesNotExist()
+        compose.onNodeWithText("Update").performClick()
+        compose.onNodeWithContentDescription("Actions for Card ending in 1881").performClick()
+        compose.onNodeWithText("Remove").performClick()
+        assertEquals("card-2", removed)
+    }
+
+    @Test
+    fun invoicesShowOneYear() {
+        var paid = ""
+        show { LiteBillingHistoryBlock({}, { paid = it }, {}) }
+        compose.onNodeWithContentDescription("Pay now, invoice of 1 December 2026").performClick()
+        assertEquals("2612", paid)
+        compose.onNodeWithText("2025").performClick()
+        compose.onNodeWithText("1 December 2025").assertIsDisplayed()
+        compose.onNodeWithText("1 December 2026").assertDoesNotExist()
+    }
+
+    @Test
+    fun messagesGoToTheOpenChat() {
+        var opened = ""
+        var sent = "" to ""
+        show { LiteDirectMessagesBlock(LiteDirectMessagesContent().chats, { opened = it }, { id, text -> sent = id to text }) }
+        compose.onNodeWithText("Dina Kusuma").performClick()
+        assertEquals("dina", opened)
+        compose.onNode(hasSetTextAction()).performTextInput(" On it ")
+        compose.onNodeWithContentDescription("Send").performClick()
+        assertEquals("dina" to "On it", sent)
+    }
+
+    @Test
+    fun helpFollowsWhatIsTyped() {
+        show { LiteHelpCenterBlock({}, {}, {}, {}) }
+        compose.onNode(hasSetTextAction()).performTextInput("plan")
+        compose.onNodeWithText("1 for “plan”").assertIsDisplayed()
+        compose.onNodeWithText("Change your plan").assertIsDisplayed()
+        compose.onNodeWithText("Getting started").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Clear search").performClick()
+        compose.onNodeWithText("Getting started").assertIsDisplayed()
     }
 
     private fun field(label: String) = compose.onNode(hasSetTextAction() and hasText(label))

@@ -252,6 +252,43 @@ class GalleryTest(private val dark: Boolean) {
         }
     }
 
+    @Test
+    fun recordPanel() = draw("record-panel") { LiteRecordPanelBlock({}, {}) }
+
+    @Test
+    fun recordPanelOpen() = draw("record-panel-open") { LiteRecordPanelBlock({}, {}, initialId = "biru") }
+
+    @Test
+    fun accessRequests() = draw("access-requests") { LiteAccessRequestsBlock({ _, _ -> }, {}, {}, {}) }
+
+    @Test
+    fun paymentMethods() = draw("payment-methods") {
+        LitePaymentMethodsBlock(LitePaymentMethodsContent().methods, "card-1", {}, {}, {}, {}, {})
+    }
+
+    @Test
+    fun billingHistory() = draw("billing-history") { LiteBillingHistoryBlock({}, {}, {}) }
+
+    @Test
+    fun userProfile() = draw("user-profile") { LiteUserProfileBlock(false, {}, {}, {}, {}, {}) }
+
+    @Test
+    fun directMessages() = draw("direct-messages") { LiteDirectMessagesBlock(LiteDirectMessagesContent().chats, {}, { _, _ -> }) }
+
+    @Test
+    fun directMessagesOpen() = draw("direct-messages-open") {
+        LiteDirectMessagesBlock(LiteDirectMessagesContent().chats, {}, { _, _ -> }, initialId = "bima")
+    }
+
+    @Test
+    @Config(qualifiers = "w880dp-h800dp-xhdpi")
+    fun directMessagesWide() = draw("direct-messages-wide") {
+        LiteDirectMessagesBlock(LiteDirectMessagesContent().chats, {}, { _, _ -> }, initialId = "bima")
+    }
+
+    @Test
+    fun helpCenter() = draw("help-center") { LiteHelpCenterBlock({}, {}, {}, {}) }
+
     private val LaunchChat = listOf(
         LiteChatTurn("1", "We launch on Tuesday. What should I post on Monday?", isFromUser = true),
         LiteChatTurn("2", "Post one picture and one line that says what changes for people. Keep the name and the price for Tuesday."),
