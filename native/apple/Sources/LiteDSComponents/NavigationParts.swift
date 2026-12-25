@@ -52,6 +52,7 @@ public struct LiteNavigationLabels: Sendable {
   public var light = "Light"
   public var dark = "Dark"
   public var system = "System"
+  public var theme = "Theme"
   public var toLight = "Switch to light"
   public var toDark = "Switch to dark"
   public var match = "Match"
