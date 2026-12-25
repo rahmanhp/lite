@@ -48,6 +48,11 @@ public sealed partial class MainWindow : Window
         ("chat-app-new", () => ChatApp([]), 800, 480),
         ("share-conversation", () => new LiteShareConversationBlock(), 480, 620),
         ("assistant-panel-narrow", () => Panel(), 480, 480),
+        ("record-panel-narrow", () => new LiteRecordPanelBlock { SelectedId = "kopi" }, 480, 480),
+        ("direct-messages-narrow", () => new LiteDirectMessagesBlock { SelectedId = "dina" }, 480, 480),
+        ("csv-import", () => new LiteCsvImportBlock(), 560, 480),
+        ("csv-import-match", () => new LiteCsvImportBlock(), 560, 480),
+        ("csv-import-check", () => new LiteCsvImportBlock(), 560, 480),
     ];
 
     /// <summary>The blocks that are a page of an app, with the place they are in.</summary>
@@ -84,6 +89,15 @@ public sealed partial class MainWindow : Window
         ("answer-with-sources", () => new LiteAnswerWithSourcesBlock(), "home", []),
         ("assistant-memory", () => new LiteAssistantMemoryBlock(), "home", ["Settings", "Assistant"]),
         ("knowledge-sources", () => new LiteKnowledgeSourcesBlock(), "home", ["Settings", "Assistant"]),
+        ("record-panel", () => new LiteRecordPanelBlock { SelectedId = "kopi" }, "home", ["Customers"]),
+        ("access-requests", () => new LiteAccessRequestsBlock(), "home", []),
+        ("payment-methods", () => new LitePaymentMethodsBlock(), "home", ["Settings", "Billing"]),
+        ("billing-history", () => new LiteBillingHistoryBlock(), "home", ["Settings", "Billing"]),
+        ("user-profile", () => new LiteUserProfileBlock(), "home", []),
+        ("direct-messages", () => new LiteDirectMessagesBlock { SelectedId = "dina" }, "home", []),
+        ("help-center", () => new LiteHelpCenterBlock(), "home", []),
+        ("expandable-table", () => new LiteExpandableTableBlock { Open = ["LT-2041"] }, "home", []),
+        ("roles-permissions", () => new LiteRolesPermissionsBlock(), "home", ["Settings", "Members"]),
         ("app-shell", () => new LiteFilteredListBlock(), "favorites", ["Favorites", "Customers"]),
     ];
 
@@ -140,7 +154,10 @@ public sealed partial class MainWindow : Window
             string suffix = theme.ToString().ToLowerInvariant();
             foreach (var (name, create, width, height) in Windows)
             {
-                await Save(await Show(create(), theme, width, height), $"windows-block-{name}-{suffix}");
+                var window = await Show(create(), theme, width, height);
+                if (name is "csv-import-match" or "csv-import-check") await Press(Button(window, "Try an example file"));
+                if (name is "csv-import-check") await Press(Button(window, "Continue"));
+                await Save(window, $"windows-block-{name}-{suffix}");
             }
             foreach (var (name, create, place, path) in Pages)
             {
@@ -256,6 +273,8 @@ public sealed partial class MainWindow : Window
 
         await CheckForms(Expect);
         await CheckChats(Expect);
+        await CheckRecords(Expect);
+        await CheckImport(Expect);
     }
 
     private async Task CheckForms(Action<bool, string> expect)
@@ -338,6 +357,81 @@ public sealed partial class MainWindow : Window
         await Press(Find<Button>(panel).First(button => AutomationProperties.GetName(button) == "Close assistant"));
         await Task.Delay(500);
         expect(!panel.IsOpen, "The assistant does not close");
+    }
+
+    private async Task CheckRecords(Action<bool, string> expect)
+    {
+        var records = new LiteRecordPanelBlock { SelectedId = "biru" };
+        string? written = null;
+        records.MessageClick += (_, id) => written = id;
+        await Show(records, ElementTheme.Light, 800, 480);
+        await Press(Find<Button>(records).First(button => AutomationProperties.GetName(button) == "Next customer"));
+        expect(records.SelectedId == "kopi", $"The next record is {records.SelectedId}");
+        await Press(Button(records, "Send message"));
+        expect(written == "kopi", $"The message goes to {written}");
+
+        var requests = new LiteAccessRequestsBlock();
+        LiteAccessRequest? approved = null;
+        requests.ApproveClick += (_, request) => approved = request;
+        await Show(requests, ElementTheme.Light, 800, 600);
+        await Press(Button(requests, "Approve"));
+        expect(approved is { Id: "dina", Role: "Can view", IsApproved: true }, "The first request is not approved");
+        expect(Find<TextBlock>(requests).Any(text => text.Text == "2 waiting for you"), "The requests that wait are not counted again");
+        await Press(Button(requests, "Undo"));
+        expect(requests.Requests[0].IsWaiting, "Undo does not take the answer back");
+
+        var history = new LiteBillingHistoryBlock();
+        await Show(history, ElementTheme.Light, 800, 480);
+        int shown = Find<TextBlock>(history).Count(text => text.Text.EndsWith(" 2026") && IsVisible(text));
+        expect(shown == 3, $"2026 has {shown} invoices");
+
+        var messages = new LiteDirectMessagesBlock { SelectedId = "dina" };
+        LiteDirectSendEventArgs? sent = null;
+        messages.SendClick += (_, e) =>
+        {
+            sent = e;
+            messages.Chats[0].Messages.Add(new(e.Text, "9:15", isMine: true));
+        };
+        await Show(messages, ElementTheme.Light, 800, 480);
+        expect(!messages.Chats[0].IsUnread, "An open chat stays unread");
+        Find<TextBox>(messages).First().Text = " On it. ";
+        await Task.Delay(100);
+        await Press(Button(messages, "Send"));
+        expect(sent is { ChatId: "dina", Text: "On it." }, "The message is not sent to the open chat");
+        expect(messages.Chats[0].Latest == "On it.", "The list does not follow the last message");
+
+        var help = new LiteHelpCenterBlock();
+        await Show(help, ElementTheme.Light, 800, 600);
+        help.Query = "plan";
+        await Task.Delay(300);
+        expect(Find<TextBlock>(help).Any(text => text.Text == "1 for “plan”"), "The help center does not count what it finds");
+
+        var roles = new LiteRolesPermissionsBlock();
+        await Show(roles, ElementTheme.Light, 800, 600);
+        var box = Find<CheckBox>(roles).First(item => AutomationProperties.GetName(item) == "Viewer: Edit projects");
+        new CheckBoxAutomationPeer(box).Toggle();
+        await Task.Delay(200);
+        expect(IsShown(roles, "Save changes"), "The roles do not offer to save a change");
+        await Press(Button(roles, "Save changes"));
+        expect(roles.Permissions[1].Roles.Contains("Viewer"), "The new permission is not saved");
+        expect(!IsShown(roles, "Save changes"), "The roles offer to save after they are saved");
+    }
+
+    private async Task CheckImport(Action<bool, string> expect)
+    {
+        var import = new LiteCsvImportBlock();
+        IReadOnlyList<LiteImportedPerson> people = [];
+        import.ImportClick += (_, ready) => people = ready;
+        await Show(import, ElementTheme.Light, 560, 480);
+        import.Read("empty.csv", "Name,Email\n");
+        await Task.Delay(100);
+        expect(Find<TextBlock>(import).Any(text => text.Text == import.Words.Empty && IsVisible(text)), "An empty file has no message");
+        import.Read("people.csv", "Full name,E-mail,City\r\n\"Putri, Ana\",ana@example.com,Jakarta\r\nBima,bima.example.com,Bandung\r\n");
+        await Task.Delay(300);
+        await Press(Button(import, "Continue"));
+        expect(Find<TextBlock>(import).Any(text => text.Text == "1 person is ready"), "The import does not count who is ready");
+        await Press(Button(import, "Import 1"));
+        expect(people is [{ Name: "Putri, Ana", Email: "ana@example.com", Role: "" }], "The import sends the wrong people");
     }
 
     private static bool IsShown(DependencyObject parent, string name) =>

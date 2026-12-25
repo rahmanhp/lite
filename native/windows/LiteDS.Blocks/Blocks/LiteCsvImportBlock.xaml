@@ -1,0 +1,111 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteCsvImportBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks">
+  <UserControl.Resources>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <Grid Padding="24" Background="{ThemeResource LiteBgBrush}" RowSpacing="{StaticResource LiteSpace4}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <StackPanel Spacing="{StaticResource LiteSpace2}">
+      <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
+      <StackPanel x:Name="Progress" Orientation="Horizontal" Spacing="24" />
+    </StackPanel>
+
+    <Grid x:Name="ChoosePage" Grid.Row="1" RowSpacing="8">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid AllowDrop="True" Background="{ThemeResource LiteSurfaceBrush}" BorderBrush="{ThemeResource LiteLineStrongBrush}" BorderThickness="1" CornerRadius="8" DragOver="OnDragOver" Drop="OnDrop">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+          <FontIcon FontSize="24" Foreground="{ThemeResource LiteFgMutedBrush}" Glyph="&#xE898;" />
+          <TextBlock HorizontalAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Words.Drop}" />
+          <TextBlock HorizontalAlignment="Center" Style="{StaticResource Muted}" Text="{x:Bind Words.Hint}" />
+          <Button HorizontalAlignment="Center" Click="OnBrowse" Content="{x:Bind Words.Browse}" Style="{StaticResource AccentButtonStyle}" />
+        </StackPanel>
+      </Grid>
+      <TextBlock x:Name="Problem" Grid.Row="1" AutomationProperties.LiveSetting="Assertive" Foreground="{ThemeResource LiteDangerBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+      <Button Grid.Row="2" HorizontalAlignment="Center" Click="OnExample" Content="{x:Bind Words.Example}" Style="{StaticResource SubtleButtonStyle}" />
+    </Grid>
+
+    <Grid x:Name="MatchPage" Grid.Row="1" RowSpacing="12" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <FontIcon FontSize="16" Foreground="{ThemeResource LiteFgMutedBrush}" Glyph="&#xE8A5;" />
+        <TextBlock x:Name="FileName" />
+        <TextBlock x:Name="RowCount" Foreground="{ThemeResource LiteFgMutedBrush}" />
+      </StackPanel>
+      <Grid Grid.Row="1" ColumnSpacing="16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="168" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.Column}" />
+        <TextBlock Grid.Column="1" Style="{StaticResource Details}" Text="{x:Bind Words.Sample}" />
+        <TextBlock Grid.Column="2" Style="{StaticResource Details}" Text="{x:Bind Words.Field}" />
+      </Grid>
+      <ScrollViewer Grid.Row="2">
+        <ItemsControl x:Name="Columns" IsTabStop="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="lite:LiteImportColumn">
+              <Grid Padding="0,8" BorderBrush="{ThemeResource LiteLineBrush}" BorderThickness="0,1,0,0" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="168" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource LiteFgMutedBrush}" Text="{x:Bind Sample}" TextTrimming="CharacterEllipsis" />
+                <ComboBox Grid.Column="2" HorizontalAlignment="Stretch" Loaded="OnFieldLoaded" SelectionChanged="OnField" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <TextBlock x:Name="NeedEmail" Grid.Row="3" AutomationProperties.LiveSetting="Polite" Style="{StaticResource Muted}" Text="{x:Bind Words.NeedEmail}" />
+      <Grid Grid.Row="4">
+        <Button Click="OnRestart" Content="{x:Bind Words.Back}" />
+        <Button x:Name="NextButton" HorizontalAlignment="Right" Click="OnNext" Content="{x:Bind Words.Next}" Style="{StaticResource AccentButtonStyle}" />
+      </Grid>
+    </Grid>
+
+    <Grid x:Name="CheckPage" Grid.Row="1" RowSpacing="12" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <FontIcon FontSize="16" Foreground="{ThemeResource LiteSuccessBrush}" Glyph="&#xE930;" />
+        <TextBlock x:Name="Ready" AutomationProperties.LiveSetting="Polite" Style="{StaticResource BodyStrongTextBlockStyle}" />
+      </StackPanel>
+      <InfoBar x:Name="Bad" Grid.Row="1" VerticalAlignment="Top" IsClosable="False" Severity="Warning" />
+      <Grid Grid.Row="2">
+        <Button x:Name="BackButton" Click="OnBack" Content="{x:Bind Words.Back}" />
+        <Button x:Name="ImportButton" HorizontalAlignment="Right" Click="OnImport" Style="{StaticResource AccentButtonStyle}" />
+        <Button x:Name="AgainButton" Click="OnRestart" Content="{x:Bind Words.Again}" />
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>
