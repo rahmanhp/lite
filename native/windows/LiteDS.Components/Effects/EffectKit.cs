@@ -155,13 +155,6 @@ internal static class EffectKit
 
     public static string[] Words(string text) => text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
 
-    /// <summary>The words with the space after each, which keeps its width at the end of a text.</summary>
-    public static IEnumerable<string> Spaced(string text)
-    {
-        string[] words = Words(text);
-        return words.Select((word, i) => i == words.Length - 1 ? word : word + "\u00A0");
-    }
-
     /// <summary>A gradient from one side to the other. The colors have the same distance from each other.</summary>
     public static LinearGradientBrush Gradient(double from, double to, params Windows.UI.Color[] colors)
     {
@@ -172,6 +165,33 @@ internal static class EffectKit
 
     public static Windows.UI.Color Fade(this Windows.UI.Color color, double opacity) =>
         Windows.UI.Color.FromArgb((byte)Math.Round(color.A * Math.Clamp(opacity, 0, 1)), color.R, color.G, color.B);
+}
+
+/// <summary>
+/// The room of one space in the font around it. A text block gives no width to a space at its end, so this takes the difference
+/// between two letters with and without a space.
+/// </summary>
+internal sealed partial class Gap : Panel
+{
+    public Gap()
+    {
+        Opacity = 0;
+        IsHitTestVisible = false;
+        Children.Add(EffectKit.Quiet(new TextBlock { Text = "n n" }));
+        Children.Add(EffectKit.Quiet(new TextBlock { Text = "nn" }));
+    }
+
+    protected override Size MeasureOverride(Size available)
+    {
+        foreach (var child in Children) child.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        return new Size(Math.Max(0, Children[0].DesiredSize.Width - Children[1].DesiredSize.Width), Children[0].DesiredSize.Height);
+    }
+
+    protected override Size ArrangeOverride(Size final)
+    {
+        foreach (var child in Children) child.Arrange(new Rect(0, 0, child.DesiredSize.Width, child.DesiredSize.Height));
+        return final;
+    }
 }
 
 /// <summary>Puts words next to each other and starts a new line when the width runs out. Every word brings the space after it.</summary>

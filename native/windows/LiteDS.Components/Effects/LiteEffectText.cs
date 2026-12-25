@@ -61,12 +61,21 @@ public sealed partial class LiteTextReveal : UserControl
     private void Update()
     {
         _words.Children.Clear();
-        foreach (string word in EffectKit.Spaced(Text))
+        string[] words = EffectKit.Words(Text);
+        for (int i = 0; i < words.Length; i++)
         {
-            var text = EffectKit.Quiet(new TextBlock { Text = word, RenderTransform = new TranslateTransform() });
+            var text = EffectKit.Quiet(new TextBlock { Text = words[i], RenderTransform = new TranslateTransform() });
             var room = new Grid { Children = { text } };
             room.SizeChanged += (_, e) => room.Clip = new RectangleGeometry { Rect = new Rect(0, 0, e.NewSize.Width, e.NewSize.Height) };
             if (!_isShown && !Follows) text.Opacity = 0;
+            if (i < words.Length - 1)
+            {
+                var gap = new Gap();
+                Grid.SetColumn(gap, 1);
+                room.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                room.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                room.Children.Add(gap);
+            }
             _words.Children.Add(room);
         }
         AutomationProperties.SetName(this, Text);
@@ -263,16 +272,18 @@ public sealed partial class LiteTextScramble : UserControl
     {
         _words.Children.Clear();
         _letters.Clear();
-        foreach (string word in EffectKit.Spaced(Text))
+        string[] words = EffectKit.Words(Text);
+        for (int i = 0; i < words.Length; i++)
         {
             var row = new StackPanel { Orientation = Orientation.Horizontal };
-            foreach (char sign in word)
+            foreach (char sign in words[i])
             {
                 TextBlock right = EffectKit.Quiet(new TextBlock { Text = sign.ToString() }), roll = EffectKit.Quiet(new TextBlock { Foreground = _kit.Brush("LiteFgMuted") });
                 // A canvas takes no space, so a wide sign does not push the next letter away.
                 row.Children.Add(new Grid { Children = { right, new Canvas { Children = { roll } } } });
-                if (sign != '\u00A0') _letters.Add((right, roll));
+                _letters.Add((right, roll));
             }
+            if (i < words.Length - 1) row.Children.Add(new Gap());
             _words.Children.Add(row);
         }
         AutomationProperties.SetName(this, Text);
@@ -309,7 +320,7 @@ public sealed partial class LiteTextMorph : UserControl
     public static readonly DependencyProperty TextProperty = Property<LiteTextMorph, string>(nameof(Text), "", c => c.Show(true));
 
     private readonly Canvas _room = new() { HorizontalAlignment = HorizontalAlignment.Left };
-    private readonly Dictionary<string, TextBlock> _letters = [];
+    private readonly Dictionary<string, FrameworkElement> _letters = [];
 
     /// <summary>Creates an empty text.</summary>
     public LiteTextMorph()
@@ -346,7 +357,8 @@ public sealed partial class LiteTextMorph : UserControl
         var added = names.Where(name => !_letters.ContainsKey(name)).ToHashSet();
         foreach (string name in added)
         {
-            var letter = EffectKit.Quiet(new TextBlock { Text = name[0] == ' ' ? "\u00A0" : name[..1], RenderTransform = new TranslateTransform() });
+            FrameworkElement letter = name[0] == ' ' ? new Gap() : EffectKit.Quiet(new TextBlock { Text = name[..1] });
+            letter.RenderTransform = new TranslateTransform();
             _letters[name] = letter;
             _room.Children.Add(letter);
         }

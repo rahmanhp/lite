@@ -71,6 +71,12 @@ public sealed partial class EffectGallery : UserControl
         Is("the newest note is on top", ((StackPanel)Notes.Content).Children.First() == Notes.Items.Last());
         Scramble.Text = "Locked again";
         await Task.Delay(1200);
+        double spaced = Scramble.Content.DesiredSize.Width;
+        Scramble.Text = "Lockedagain";
+        await Task.Delay(100);
+        Is("the words keep the space between them", spaced > Scramble.Content.DesiredSize.Width + 2);
+        Scramble.Text = "Locked again";
+        await Task.Delay(1200);
         return problems;
     }
 }
