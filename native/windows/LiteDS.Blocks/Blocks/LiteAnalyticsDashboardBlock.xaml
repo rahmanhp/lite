@@ -1,0 +1,73 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteAnalyticsDashboardBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Box" TargetType="Border">
+      <Setter Property="Padding" Value="16" />
+      <Setter Property="Background" Value="{ThemeResource LiteSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{ThemeResource LiteLineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style x:Key="Heading" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Part" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="1168" Padding="24" SizeChanged="OnSize" Spacing="{StaticResource LiteSpace4}">
+      <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
+      <SelectorBar x:Name="Tabs" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.Period}" SelectionChanged="OnTab" />
+      <ItemsRepeater x:Name="Cards" ElementPrepared="OnCard">
+        <ItemsRepeater.Layout>
+          <UniformGridLayout ItemsStretch="Fill" MinColumnSpacing="12" MinItemHeight="112" MinItemWidth="192" MinRowSpacing="12" />
+        </ItemsRepeater.Layout>
+        <ItemsRepeater.ItemTemplate>
+          <DataTemplate x:DataType="lite:LiteAnalyticsStat">
+            <Border Style="{StaticResource Box}">
+              <StackPanel Spacing="4">
+                <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Name}" />
+                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind Value}" TextTrimming="CharacterEllipsis" />
+                <Grid>
+                  <TextBlock x:Name="Good" VerticalAlignment="Center" Foreground="{ThemeResource LiteSuccessBrush}" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind ChangeText}" Visibility="{x:Bind IsGood}" />
+                  <TextBlock x:Name="Bad" VerticalAlignment="Center" Foreground="{ThemeResource LiteDangerBrush}" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind ChangeText}" Visibility="{x:Bind IsBad}" />
+                  <controls:LiteSparkline Width="56" Height="24" HorizontalAlignment="Right" Data="{x:Bind Trend}" Tone="Muted" />
+                </Grid>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsRepeater.ItemTemplate>
+      </ItemsRepeater>
+      <controls:LiteAreaChart x:Name="Visitors" Title="{x:Bind Words.Chart}" Series="{x:Bind Words.Series}" />
+      <Grid x:Name="Parts" ColumnSpacing="16" RowSpacing="16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition x:Name="Right" Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <controls:LiteDonutChart x:Name="Sources" Title="{x:Bind Words.Sources}" CenterLabel="{x:Bind Words.Visits}" />
+        <Border x:Name="PagesBox" Grid.Column="1" Style="{StaticResource Box}">
+          <StackPanel Spacing="{StaticResource LiteSpace3}">
+            <TextBlock Style="{StaticResource Part}" Text="{x:Bind Words.Pages}" />
+            <StackPanel x:Name="PageList" Spacing="{StaticResource LiteSpace3}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

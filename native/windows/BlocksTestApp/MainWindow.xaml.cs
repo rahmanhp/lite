@@ -97,6 +97,18 @@ public sealed partial class MainWindow : Window
         ("project-timeline", () => new LiteProjectTimelineBlock { Today = new DateTime(2027, 1, 13) }, 960, 520),
         ("document-review", () => new LiteDocumentReviewBlock(), 960, 640),
         ("document-review-narrow", () => new LiteDocumentReviewBlock(), 480, 900),
+        ("analytics-dashboard", () => new LiteAnalyticsDashboardBlock(), 960, 900),
+        ("analytics-dashboard-narrow", () => new LiteAnalyticsDashboardBlock { SelectedPeriod = 0 }, 480, 1360),
+        ("metric-detail", () => new LiteMetricDetailBlock(), 928, 840),
+        ("metric-detail-narrow", () => new LiteMetricDetailBlock(), 480, 1100),
+        ("goals-progress", () => new LiteGoalsProgressBlock(), 960, 960),
+        ("goals-progress-narrow", () => new LiteGoalsProgressBlock(), 480, 1240),
+        ("period-comparison", () => new LitePeriodComparisonBlock(), 800, 840),
+        ("conversion-funnel", () => new LiteConversionFunnelBlock(), 960, 640),
+        ("conversion-funnel-narrow", () => new LiteConversionFunnelBlock(), 480, 1080),
+        ("ai-usage", () => new LiteAiUsageBlock(), 800, 1040),
+        ("cohort-retention", () => new LiteCohortRetentionBlock(), 1000, 600),
+        ("cohort-retention-narrow", () => new LiteCohortRetentionBlock(), 480, 900),
     ];
 
     /// <summary>The blocks that are a page of an app, with the place they are in.</summary>
@@ -391,6 +403,7 @@ public sealed partial class MainWindow : Window
         await CheckShop(Expect);
         await CheckWork(Expect);
         await CheckMedia(Expect);
+        await CheckCharts(Expect);
     }
 
     private async Task CheckForms(Action<bool, string> expect)
@@ -895,6 +908,52 @@ public sealed partial class MainWindow : Window
         expect(Find<LiteAudioPlayer>(audio).First().Title == "A slow morning", "The newest episode is not in the player");
         await Press(Button(audio, "Follow"));
         expect(audio.IsFollowing && IsShown(audio, "Following"), "The show is not followed");
+    }
+
+    private async Task CheckCharts(Action<bool, string> expect)
+    {
+        var goals = new LiteGoalsProgressBlock();
+        await Show(goals, ElementTheme.Light, 960, 960);
+        await Task.Delay(300);
+        expect(goals.Goals.Select(goal => goal.StateAt(goals.Elapsed)).SequenceEqual(
+            [LiteGoalState.OnTrack, LiteGoalState.Behind, LiteGoalState.AtRisk, LiteGoalState.OnTrack]), "The goals are not measured against the time");
+        await Choose(goals, 1);
+        expect(HasText(goals, "Next: Ask 30 days after sign-up") && !HasText(goals, "Next: Launch the student plan"), "The goals are not filtered");
+
+        var comparison = new LitePeriodComparisonBlock();
+        await Show(comparison, ElementTheme.Light, 800, 840);
+        await Task.Delay(300);
+        expect(HasText(comparison, "$48,200") && HasText(comparison, "Before: $42,300"), "The totals are wrong");
+        Find<ListView>(comparison).First().SelectedIndex = 3;
+        Find<ComboBox>(comparison).First().SelectedIndex = 1;
+        await Task.Delay(300);
+        expect(HasText(comparison, "Before: $32,800"), "The other period is not used");
+        expect(Find<LiteAreaChart>(comparison).First().Title == "Returns", "The chart loses the chosen row with a new period");
+
+        var funnel = new LiteConversionFunnelBlock();
+        await Show(funnel, ElementTheme.Light, 960, 640);
+        await Task.Delay(300);
+        expect(Find<InfoBar>(funnel).First().Title == "Most people leave between Payment and Order", "The biggest loss is not found");
+        await Choose(funnel, 2);
+        expect(Find<InfoBar>(funnel).First().Title == "Most people leave between Cart and Address", "The biggest loss of a group is not found");
+
+        var usage = new LiteAiUsageBlock();
+        bool? stops = null;
+        usage.StopsAtBudgetChanged += (_, value) => stops = value;
+        await Show(usage, ElementTheme.Light, 800, 1040);
+        await Task.Delay(300);
+        expect(stops is null, "The switch reports a change that nobody made");
+        Find<ToggleSwitch>(usage).First().IsOn = false;
+        expect(stops == false && !usage.StopsAtBudget, "Agents still stop at the budget");
+        await Choose(usage, 1);
+        expect(HasText(usage, "Dina Kusuma"), "The costs are not grouped by person");
+    }
+
+    private static async Task Choose(DependencyObject parent, int tab)
+    {
+        var tabs = Find<SelectorBar>(parent).First();
+        tabs.SelectedItem = tabs.Items[tab];
+        await Task.Delay(300);
     }
 
     /// <summary>Turns a chip on or off as a click does.</summary>
