@@ -1,0 +1,39 @@
+<Preview label="Dots that make way for the mouse." className="p-4 sm:px-6 sm:py-8">
+  <ParticlesDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Layout
+
+- The box around it needs `relative`, and the content on top needs `relative` too.
+- `quantity`: about 60 for a card, 100 to 150 for a whole section.
+- Change the color with a text color, such as `text-fg-muted`.
+
+## States
+
+- On the screen: the dots drift. Off the screen: they rest and cost nothing.
+- Near the mouse: they make way. Turn that off with `interactive`.
+
+## Accessibility
+
+- It is hidden from screen readers and never takes a click.
+- With reduced motion the dots stand still.
+
+## Code
+
+```tsx
+import { Particles } from "@/components/ui/particles";
+
+<section className="relative overflow-hidden">
+  <Particles quantity={100} />
+  <div className="relative">…</div>
+</section>
+```
+
+| Prop        | Type          | Default |
+| ----------- | ------------- | ------- |
+| quantity    | `number`      | `60`    |
+| speed       | `number`      | `1`     |
+| size        | `number` (px) | `3`     |
+| interactive | `boolean`     | `true`  |

@@ -1,0 +1,52 @@
+<Preview label="Two quotes with stars." className="p-4 sm:px-6 sm:py-8">
+  <TestimonialCardDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="One quote on its own.">
+  <TestimonialCardDemo large />
+</Preview>
+
+- `size="lg"`: large words without a box, for one strong quote.
+- `rating`: one to five stars. Leave it out when nobody gave stars.
+- `logo`: the logo of the company, above the words.
+
+## Layout
+
+- Two or three next to each other, or many in a [Marquee](/components/web/marquee).
+- Cards in a row are as high as the highest one, and the names stand at the bottom.
+
+## Content
+
+- Use real words from a real person who said yes to it. Never make one up.
+- One to three sentences about one thing that got better.
+- Write the full name and the job. “Ayu P.” is hard to believe.
+
+## Accessibility
+
+- It is a `figure` with a `blockquote`, and the name is its caption.
+- Screen readers hear the stars as “4 of 5 stars”.
+
+## Code
+
+```tsx
+import { TestimonialCard } from "@/components/ui/testimonial-card";
+
+<TestimonialCard name="Ayu Pratama" role="Designer, Studio Kita" rating={5} avatar={<Avatar>…</Avatar>}>
+  We changed one color and every page followed.
+</TestimonialCard>
+```
+
+| Prop     | Type              | Default  |
+| -------- | ----------------- | -------- |
+| children | `ReactNode`       | required |
+| name     | `string`          | required |
+| role     | `ReactNode`       | —        |
+| avatar   | `ReactNode`       | —        |
+| logo     | `ReactNode`       | —        |
+| rating   | `1` to `5`        | —        |
+| size     | `"md"` / `"lg"`   | `"md"`   |
+| labels   | `Partial<Labels>` | English  |

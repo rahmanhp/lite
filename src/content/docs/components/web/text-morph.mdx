@@ -1,0 +1,39 @@
+<Preview label="One text turns into the next.">
+  <TextMorphDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons · Library: Motion
+
+## Variants
+
+<Preview label="In a button, while something is saved.">
+  <TextMorphDemo button />
+</Preview>
+
+- Letters that are in both texts slide to their new place. The others fade.
+- Texts that share letters work best: Save, Saving, Saved.
+
+## Layout
+
+- Give the box around it a fixed or a smallest width, so a button doesn't jump.
+- One line only. It does not break.
+
+## Accessibility
+
+- Screen readers get the text as a whole. Put it in a `status` region if they should hear each change.
+- With reduced motion the letters stay in place and only fade.
+
+## Code
+
+```tsx
+import { TextMorph } from "@/components/ui/text-morph";
+
+<Button onClick={save} className="min-w-24">
+  <TextMorph>{saving ? "Saving" : saved ? "Saved" : "Save"}</TextMorph>
+</Button>
+```
+
+| Prop     | Type                                        | Default  |
+| -------- | ------------------------------------------- | -------- |
+| children | `string`                                    | required |
+| as       | `"span"` / `"p"` / `"h1"` / `"h2"` / `"h3"` | `"span"` |

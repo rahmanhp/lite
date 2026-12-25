@@ -18,6 +18,7 @@ All notable changes to this project will be documented in this file. See [standa
 * The five Lite UI Kits have the 16 AI chat components too and use Lite Sans and Lite Mono; the Figma kits page says how to install the fonts
 * 18 components for AI agents and media, such as Plan, Task list, Run timeline, Diff viewer, Terminal, Voice input, Image generation and Workflow canvas, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, each with its own page
 * 21 components for navigation, overlays and feedback on the Web, such as Tree view, Page header, Dock, Lightbox, Coachmark, Notification center, Filter builder, Image cropper, Swipe row and Theme toggle, each with its own page and live demos
+* 26 components for effects and landing pages on the Web, such as Marquee, Bento grid, Text reveal, Typewriter, Animated beam, Border beam, Particles, Confetti, Globe, Device mock and Testimonial card, each with its own page and live demos. All of them respect the reduced motion setting
 * Longer durations and springs in the motion tokens
 * The site, the Lite logo and the Figma plugins are set in Lite Sans and Lite Mono, the new fonts of the Lite ecosystem
 * Links to Lite Fonts in the footer, the docs sidebar and the Lite ecosystem section on Home

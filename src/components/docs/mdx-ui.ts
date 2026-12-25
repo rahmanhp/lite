@@ -158,6 +158,9 @@ import { TreeView } from "@/components/ui/tree-view";
 import { BottomTabBar, BottomTabBarItem } from "@/components/ui/bottom-tab-bar";
 import { Dock, DockItem, DockSeparator } from "@/components/ui/dock";
 import { ScrollProgress, ScrollToTop } from "@/components/ui/scroll-progress";
+import { GradientText } from "@/components/ui/gradient-text";
+import { RippleButton } from "@/components/ui/ripple-button";
+import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { SplitButton } from "@/components/ui/split-button";
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -470,6 +473,9 @@ export const UI_COMPONENTS = {
   DockSeparator,
   ScrollProgress,
   ScrollToTop,
+  GradientText,
+  RippleButton,
+  ShimmerButton,
 };
 
 /** Lite Icons used inside the live examples, named as in the MDX (`<PlusIcon />`). */

@@ -1,0 +1,49 @@
+<Preview label="One word of a heading in color.">
+  <GradientTextDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Brand, cool, warm and fade.">
+  <GradientText tone="brand" className="text-display-section-mobile sm:text-display-section-tablet">Light</GradientText>
+  <GradientText tone="cool" className="text-display-section-mobile sm:text-display-section-tablet">Light</GradientText>
+  <GradientText tone="warm" className="text-display-section-mobile sm:text-display-section-tablet">Light</GradientText>
+  <GradientText tone="fade" className="text-display-section-mobile sm:text-display-section-tablet">Light</GradientText>
+</Preview>
+
+<Preview label="The colors move slowly.">
+  <GradientText tone="brand" animate className="text-display-section-mobile sm:text-display-section-tablet">Light</GradientText>
+</Preview>
+
+- `brand` for almost everything. `cool` and `warm` for a theme of their own, such as a season.
+- `fade` stays without a color, for a quiet heading.
+
+## Layout
+
+- For large text only, from 24px. Small text is easier to read in one color.
+- Color one word or one line, not the whole heading.
+
+## Accessibility
+
+- Both ends of every gradient have enough contrast in Light and Dark.
+- The color is only decoration. Never let it carry a meaning.
+- With reduced motion the colors stand still.
+
+## Code
+
+```tsx
+import { GradientText } from "@/components/ui/gradient-text";
+
+<h1 className="text-display">
+  Design that feels <GradientText>light</GradientText>
+</h1>
+```
+
+| Prop     | Type                                        | Default   |
+| -------- | ------------------------------------------- | --------- |
+| tone     | `"brand"` / `"cool"` / `"warm"` / `"fade"`  | `"brand"` |
+| animate  | `boolean`                                   | `false`   |
+| duration | `number` (seconds)                          | `8`       |
+| as       | `"span"` / `"p"` / `"h1"` / `"h2"` / `"h3"` | `"span"`  |

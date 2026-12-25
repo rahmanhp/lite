@@ -1,0 +1,40 @@
+<Preview label="Three cards come in, one after the other." className="p-4 sm:px-6 sm:py-8">
+  <BlurFadeDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+- `direction`: the way it moves: `up`, `down`, `left`, `right` or `none`.
+- `repeat`: comes in again every time. Without it, only the first time.
+- `delay`: counts up in a group, by 80 to 120ms for each item.
+
+## Layout
+
+- The space is kept from the start, so the page never jumps.
+- Leave out what people see first, such as the title at the top. It should be there at once.
+
+## Accessibility
+
+- Screen readers can read it before it is on the screen.
+- When something in it gets the focus, it shows at once.
+- With reduced motion and without JavaScript the content is simply there.
+
+## Code
+
+```tsx
+import { BlurFade } from "@/components/ui/blur-fade";
+
+{features.map((feature, i) => (
+  <BlurFade key={feature.title} delay={i * 80}>
+    <FeatureCard {...feature} />
+  </BlurFade>
+))}
+```
+
+| Prop      | Type                                                | Default |
+| --------- | --------------------------------------------------- | ------- |
+| delay     | `number` (ms)                                       | `0`     |
+| direction | `"up"` / `"down"` / `"left"` / `"right"` / `"none"` | `"up"`  |
+| repeat    | `boolean`                                           | `false` |

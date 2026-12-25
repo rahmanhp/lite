@@ -77,6 +77,19 @@
   --animate-loading-bar: loading-bar var(--duration-loop) var(--ease-in-out)
     infinite;
   --animate-dots: dots 2.4s var(--ease-in-out) infinite;
+  /* Effects and landing: rows that run past, orbits, light along a border, a line or a button, a press that spreads, new
+     rows in a list, a moving gradient. A component sets `--effect-duration`. */
+  --animate-marquee: marquee var(--effect-duration, 40s) linear infinite;
+  --animate-marquee-y: marquee-y var(--effect-duration, 40s) linear infinite;
+  --animate-orbit: orbit var(--effect-duration, 20s) linear infinite;
+  --animate-border-beam: border-beam var(--effect-duration, 6s) linear infinite;
+  --animate-beam: beam var(--effect-duration, 3s) var(--ease-in-out) infinite;
+  --animate-sweep: sweep var(--effect-duration, 3s) var(--ease-in-out) infinite;
+  --animate-ripple: ripple var(--duration-slowest) var(--ease-out) forwards;
+  --animate-row-in: row-in var(--duration-spring-gentle)
+    var(--ease-spring-gentle) backwards;
+  --animate-gradient-pan: gradient-pan var(--effect-duration, 8s)
+    var(--ease-in-out) infinite;
 
   @keyframes spin {
     to {
@@ -248,6 +261,81 @@
     }
   }
 
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-100% - var(--marquee-gap, 0px)));
+    }
+  }
+
+  @keyframes marquee-y {
+    to {
+      transform: translateY(calc(-100% - var(--marquee-gap, 0px)));
+    }
+  }
+
+  /* The second turn undoes the first, so the thing on the orbit stays upright. */
+  @keyframes orbit {
+    from {
+      transform: rotate(var(--orbit-from)) translateX(var(--orbit-radius))
+        rotate(calc(var(--orbit-from) * -1));
+    }
+    to {
+      transform: rotate(calc(var(--orbit-from) + 360deg))
+        translateX(var(--orbit-radius))
+        rotate(calc(var(--orbit-from) * -1 - 360deg));
+    }
+  }
+
+  @keyframes border-beam {
+    to {
+      --liteds-angle: 360deg;
+    }
+  }
+
+  @keyframes beam {
+    from {
+      stroke-dashoffset: 0.3;
+    }
+    to {
+      stroke-dashoffset: -1;
+    }
+  }
+
+  @keyframes sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    50%,
+    to {
+      transform: translateX(250%);
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      opacity: 0.3;
+      transform: scale(0);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes row-in {
+    from {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: scale(0.92);
+    }
+  }
+
+  @keyframes gradient-pan {
+    50% {
+      background-position: 100% 0;
+    }
+  }
+
   @keyframes shake {
     20%,
     60% {
@@ -271,6 +359,13 @@
       transform: translateY(1rem);
     }
   }
+}
+
+/* The angle of the light on a border (Border beam). Registered, so it can move smoothly. */
+@property --liteds-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
 /* Text with a band of light that passes over it, while something is being worked on (with `animate-shimmer`). */

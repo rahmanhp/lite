@@ -15,6 +15,7 @@ import { FormsPreview } from "./forms";
 import { InputsPreview } from "./inputs";
 import { NewDataPreview } from "./new-data";
 import { NewInputsPreview } from "./new-inputs";
+import { EffectsPreview } from "./effects";
 import { NewNavigationPreview } from "./new-navigation";
 import { NavigationPreview } from "./navigation";
 import { OverlaysPreview } from "./overlays";
@@ -202,6 +203,32 @@ const SECTIONS = [
   ["presence-bar", copy.sections.presenceBar.title],
   ["live-cursors", copy.sections.liveCursors.title],
   ["version-history", copy.sections.versionHistory.title],
+  ["marquee", copy.sections.marquee.title],
+  ["bento-grid", copy.sections.bentoGrid.title],
+  ["text-reveal", copy.sections.textReveal.title],
+  ["text-shimmer", copy.sections.textShimmer.title],
+  ["text-scramble", copy.sections.textScramble.title],
+  ["text-morph", copy.sections.textMorph.title],
+  ["typewriter", copy.sections.typewriter.title],
+  ["gradient-text", copy.sections.gradientText.title],
+  ["blur-fade", copy.sections.blurFade.title],
+  ["animated-list", copy.sections.animatedList.title],
+  ["animated-beam", copy.sections.animatedBeam.title],
+  ["border-beam", copy.sections.borderBeam.title],
+  ["spotlight-card", copy.sections.spotlightCard.title],
+  ["tilt-card", copy.sections.tiltCard.title],
+  ["magnetic-button", copy.sections.magneticButton.title],
+  ["ripple-button", copy.sections.rippleButton.title],
+  ["shimmer-button", copy.sections.shimmerButton.title],
+  ["dot-pattern", copy.sections.dotPattern.title],
+  ["grid-pattern", copy.sections.gridPattern.title],
+  ["particles", copy.sections.particles.title],
+  ["confetti", copy.sections.confetti.title],
+  ["globe", copy.sections.globe.title],
+  ["device-mock", copy.sections.deviceMock.title],
+  ["progressive-blur", copy.sections.progressiveBlur.title],
+  ["testimonial-card", copy.sections.testimonialCard.title],
+  ["orbiting-circles", copy.sections.orbitingCircles.title],
 ] as const;
 
 export default function PreviewPage() {
@@ -244,6 +271,7 @@ export default function PreviewPage() {
         <ChartsPreview />
         <NewNavigationPreview />
         <NewDataPreview />
+        <EffectsPreview />
       </main>
     </div>
   );

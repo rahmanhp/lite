@@ -1,0 +1,38 @@
+<Preview label="Notes come in at the top.">
+  <AnimatedListDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+- With `interval`: the items come one by one, for a picture of a busy day on a landing page.
+- Without it: the list shows what is there, and a child you add later moves in. For real data.
+- `from="bottom"`: new items come in under the others, as in a log.
+
+## Layout
+
+- Give the box around it a height and `overflow-hidden`, so the page below stays where it is.
+- The first child is the oldest item, at both ends.
+
+## Accessibility
+
+- It is a real list, so give it a name with `aria-label`.
+- For real news, put `aria-live="polite"` on it, so screen readers hear new items.
+- With reduced motion all items are there at once.
+
+## Code
+
+```tsx
+import { AnimatedList } from "@/components/ui/animated-list";
+
+<AnimatedList aria-label="New orders" interval={900}>
+  {orders.map((order) => <OrderRow key={order.id} {...order} />)}
+</AnimatedList>
+```
+
+| Prop     | Type                           | Default  |
+| -------- | ------------------------------ | -------- |
+| children | `ReactNode`, each with a `key` | required |
+| interval | `number` (ms)                  | —        |
+| from     | `"top"` / `"bottom"`           | `"top"`  |

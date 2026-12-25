@@ -1,0 +1,41 @@
+<Preview label="Six parts around one middle." className="p-4 sm:px-6 sm:py-8">
+  <OrbitingCirclesDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Layout
+
+- One or two rings, with two to six things on each.
+- `radius` is a share of the width, so the rings fit on every screen. 45 is the most.
+- Let the outer ring turn slower, or the other way with `reverse`.
+
+## Content
+
+- For things that belong together, such as the parts of a product or the apps it works with.
+- Icons and logos only. Words are hard to read while they move.
+
+## Accessibility
+
+- Each ring is a list. Name the icons in it, and the whole picture with `aria-label`.
+- With reduced motion everything stands still at its place on the ring.
+
+## Code
+
+```tsx
+import { OrbitingCircles, OrbitRing } from "@/components/ui/orbiting-circles";
+
+<OrbitingCircles role="group" aria-label="What is in Lite" center={<Logo />}>
+  <OrbitRing radius={24} duration={16}>…</OrbitRing>
+  <OrbitRing radius={42} duration={30} reverse>…</OrbitRing>
+</OrbitingCircles>
+```
+
+`OrbitRing`:
+
+| Prop     | Type                      | Default |
+| -------- | ------------------------- | ------- |
+| radius   | `number` (% of the width) | `40`    |
+| duration | `number` (seconds)        | `24`    |
+| reverse  | `boolean`                 | `false` |
+| line     | `boolean`                 | `true`  |

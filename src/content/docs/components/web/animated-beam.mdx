@@ -1,0 +1,52 @@
+<Preview label="Three sources, one place, one person." className="p-4 sm:px-6 sm:py-8">
+  <AnimatedBeamDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="There and back.">
+  <AnimatedBeamDemo simple />
+</Preview>
+
+- `curve`: bends the line up, or down with a negative number.
+- `reverse`: the light goes back.
+- Change the color of the light with a text color, such as `text-success`.
+
+## Layout
+
+- The box around both ends needs `relative`. The line follows when the page changes size.
+- The line ends in the middle of both things, so give them a background and `relative z-10`.
+- On a phone, leave out a few sources or stack them.
+
+## Accessibility
+
+- The lines are hidden from screen readers. Say what goes where in a sentence next to the picture.
+- With reduced motion only the lines are left, without the light.
+
+## Code
+
+```tsx
+import { AnimatedBeam } from "@/components/ui/animated-beam";
+
+const box = useRef<HTMLDivElement>(null);
+const files = useRef<HTMLDivElement>(null);
+const app = useRef<HTMLDivElement>(null);
+
+<div ref={box} className="relative flex justify-between">
+  <div ref={files} className="relative z-10 …">…</div>
+  <div ref={app} className="relative z-10 …">…</div>
+  <AnimatedBeam container={box} from={files} to={app} curve={40} />
+</div>
+```
+
+| Prop      | Type                     | Default  |
+| --------- | ------------------------ | -------- |
+| container | `RefObject<HTMLElement>` | required |
+| from      | `RefObject<HTMLElement>` | required |
+| to        | `RefObject<HTMLElement>` | required |
+| curve     | `number` (px)            | `0`      |
+| duration  | `number` (seconds)       | `3`      |
+| delay     | `number` (seconds)       | `0`      |
+| reverse   | `boolean`                | `false`  |

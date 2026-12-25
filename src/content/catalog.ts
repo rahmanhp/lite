@@ -170,6 +170,24 @@ export const catalog = {
       cursors: ["Ayu", "Budi"],
       versions: ["Today, 9:41 AM", "Sent to the client", "Monday, 10:02 AM"],
     },
+    effects: {
+      marquee: ["Studio Kita", "Langit", "Palma"],
+      bento: ["Fast", "Safe", "Open"],
+      reveal: { on: "Good design", off: "is quiet" },
+      shimmer: "Thinking about it",
+      scramble: ["Doors op", "#x &t 9"],
+      morph: ["Save", "Saved"],
+      type: "Made for you",
+      gradient: "Light",
+      notes: ["New order", "Payment received", "New review"],
+      plan: { name: "Pro", price: "$12" },
+      card: "Fast",
+      tilt: "Hills at dawn",
+      buttons: { magnetic: "Come closer", ripple: "Order now", shimmer: "Start for free", confetti: "Finish" },
+      background: "Title",
+      url: "studiokita.example",
+      quote: { text: "We changed one color and every page followed.", name: "Ayu Pratama" },
+    },
   },
   ios: {
     continue: "Continue",
@@ -277,6 +295,6 @@ export const catalog = {
   overview: {
     getStarted: "Get started",
     automatic: "Automatic",
-    total: "401 in total",
+    total: "427 in total",
   },
 } as const;

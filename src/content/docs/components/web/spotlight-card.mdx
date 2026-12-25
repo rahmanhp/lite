@@ -1,0 +1,36 @@
+<Preview label="Move the mouse over the cards." className="p-4 sm:px-6 sm:py-8">
+  <SpotlightCardDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- Hover: a soft light follows the mouse, on the face and on the border.
+- Focus: when something in the card has the focus, the light stands at the top.
+- Touch: the card looks like a normal [Card](/components/web/card).
+
+## Layout
+
+- For a group of equal cards, such as three features.
+- `size`: the width of the light. Take about the width of the card.
+
+## Accessibility
+
+- The light is weak enough that the text keeps its contrast.
+- Nothing is only visible on hover.
+
+## Code
+
+```tsx
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+
+<SpotlightCard>
+  <h3 className="text-h6">Fast</h3>
+  <p className="text-small text-fg-muted">Pages are ready before the first click.</p>
+</SpotlightCard>
+```
+
+| Prop | Type          | Default |
+| ---- | ------------- | ------- |
+| size | `number` (px) | `360`   |

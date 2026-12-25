@@ -1,0 +1,43 @@
+<Preview label="Words on a picture.">
+  <ProgressiveBlurDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="The end of a list that scrolls.">
+  <ProgressiveBlurDemo over="list" />
+</Preview>
+
+- `side`: the edge where the blur is strongest.
+- `size`: how far it reaches in, such as `6rem` or `50%`.
+- `strength`: the strongest blur, 12 to 24px.
+
+## Layout
+
+- The box around it needs `relative` and `overflow-hidden`.
+- Leave space at the end of a list, so the last row can scroll out of the blur.
+- Use it on a picture or a list, not on bars, dialogs or menus. Those are solid in Lite.
+
+## Accessibility
+
+- Blur alone gives no contrast. Put a dark or light gradient under words on a picture.
+- It is hidden from screen readers and never takes a click.
+
+## Code
+
+```tsx
+import { ProgressiveBlur } from "@/components/ui/progressive-blur";
+
+<div className="relative overflow-hidden rounded-xl">
+  <img src={src} alt="Hills at night" />
+  <ProgressiveBlur size="50%" strength={20} />
+</div>
+```
+
+| Prop     | Type                                        | Default    |
+| -------- | ------------------------------------------- | ---------- |
+| side     | `"top"` / `"right"` / `"bottom"` / `"left"` | `"bottom"` |
+| size     | `string`                                    | `"6rem"`   |
+| strength | `number` (px)                               | `16`       |

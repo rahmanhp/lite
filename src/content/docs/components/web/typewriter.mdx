@@ -1,0 +1,47 @@
+<Preview label="A line with a word that changes.">
+  <TypewriterDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="One sentence, typed once.">
+  <TypewriterDemo once />
+</Preview>
+
+- With `loop` it starts again after the last word. Without it the last word stays.
+- `hideCursor`: only the letters.
+
+## Layout
+
+- Put the changing word at the end, or on a line of its own, so the words around it don't move.
+- It starts when it comes on the screen and rests when it is not.
+
+## Content
+
+- Three to five short words that all fit the sentence.
+- The page has to make sense with the first word alone.
+
+## Accessibility
+
+- Screen readers hear all words once, as a list, and never single letters.
+- With reduced motion the first word stands still, without typing.
+
+## Code
+
+```tsx
+import { Typewriter } from "@/components/ui/typewriter";
+
+<h1>
+  Lite is made for <Typewriter words={["websites.", "web apps.", "dashboards."]} />
+</h1>
+```
+
+| Prop       | Type                   | Default  |
+| ---------- | ---------------------- | -------- |
+| words      | `string[]`             | required |
+| speed      | `number` (ms a letter) | `70`     |
+| pause      | `number` (ms)          | `1800`   |
+| loop       | `boolean`              | `true`   |
+| hideCursor | `boolean`              | `false`  |

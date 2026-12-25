@@ -1,0 +1,48 @@
+<Preview label="A shop on a phone.">
+  <DeviceMockDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A browser." className="p-4 sm:px-6 sm:py-8">
+  <DeviceMockDemo device="browser" />
+</Preview>
+
+<Preview label="A laptop." className="p-4 sm:px-6 sm:py-8">
+  <DeviceMockDemo device="laptop" />
+</Preview>
+
+<Preview label="A tablet.">
+  <DeviceMockDemo device="tablet" />
+</Preview>
+
+- `browser`: follows the theme of the page. The other three are always dark.
+- `url`: the address in the browser. Leave it out for an empty bar.
+
+## Layout
+
+- It takes the width of its box and keeps its shape.
+- Put a picture in it, or a small live page. Everything outside the screen is cut off.
+- On a phone, leave 48px free at the top for the camera.
+
+## Accessibility
+
+- The frame says nothing to screen readers. Give the picture in it an `alt`.
+- Don't put a page people have to use in it. It is a picture of a product.
+
+## Code
+
+```tsx
+import { DeviceMock } from "@/components/ui/device-mock";
+
+<DeviceMock device="browser" url="studiokita.example">
+  <img src={src} alt="The dashboard with 128 orders" className="size-full object-cover" />
+</DeviceMock>
+```
+
+| Prop   | Type                                              | Default   |
+| ------ | ------------------------------------------------- | --------- |
+| device | `"phone"` / `"tablet"` / `"laptop"` / `"browser"` | `"phone"` |
+| url    | `ReactNode`                                       | —         |

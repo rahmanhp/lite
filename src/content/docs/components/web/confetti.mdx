@@ -1,0 +1,45 @@
+<Preview label="Press the button to celebrate.">
+  <ConfettiDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="More of it, and wider.">
+  <ConfettiDemo wide />
+</Preview>
+
+- `ConfettiButton`: a [Button](/components/web/button) that throws it from itself.
+- `fireConfetti`: a function for any other moment, such as after a payment.
+
+## Content
+
+- For something people worked for: a goal, a first sale, a finished course.
+- Not for every save. A party every minute is no party.
+
+## Accessibility
+
+- It is hidden from screen readers and never takes a click. Always say in words what went well.
+- With reduced motion nothing is thrown.
+- It ends by itself after less than 3 seconds.
+
+## Code
+
+```tsx
+import { ConfettiButton, fireConfetti } from "@/components/ui/confetti";
+
+<ConfettiButton onClick={finish}>Finish the project</ConfettiButton>
+
+await pay(order);
+fireConfetti({ count: 120, spread: 90 });
+```
+
+`fireConfetti(options)`, and `options` on the button:
+
+| Prop   | Type                        | Default                     |
+| ------ | --------------------------- | --------------------------- |
+| x / y  | `number` (px in the window) | the middle, near the bottom |
+| count  | `number`                    | `90`                        |
+| spread | `number` (degrees)          | `70`                        |
+| colors | `string[]`                  | five Lite colors            |

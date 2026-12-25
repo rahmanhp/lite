@@ -1,0 +1,40 @@
+<Preview label="Move the mouse over the card.">
+  <TiltCardDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A stronger one.">
+  <TiltCardDemo max={16} />
+</Preview>
+
+- `max`: the steepest angle. 6 to 10 degrees look natural.
+- `glare`: a soft light that moves with the angle. Turn it off for a card full of text.
+
+## Layout
+
+- For one thing people look at: a photo, a ticket, a membership card.
+- Not for a form or a long text. Both are hard to use when they move.
+
+## Accessibility
+
+- It only leans for a mouse. On touch screens and with reduced motion the card lies flat.
+- If the card leads somewhere, put a real link in it.
+
+## Code
+
+```tsx
+import { TiltCard } from "@/components/ui/tilt-card";
+
+<TiltCard className="w-64">
+  <img src={src} alt="Hills at dawn" />
+  <div className="p-4">…</div>
+</TiltCard>
+```
+
+| Prop  | Type               | Default |
+| ----- | ------------------ | ------- |
+| max   | `number` (degrees) | `8`     |
+| glare | `boolean`          | `true`  |

@@ -1,0 +1,44 @@
+<Preview label="The plan most people choose.">
+  <BorderBeamDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Two lights, half a round apart.">
+  <BorderBeamDemo double />
+</Preview>
+
+- `length`: how much of the border is lit, from 0 to 1.
+- `offset`: seconds ahead, for a second light in the same box.
+- Change the color with a text color, such as `text-info`.
+
+## Layout
+
+- The box needs `relative` and rounded corners of its own. The light takes them over.
+- Use it on one card of a page, for the one people should see first.
+
+## Accessibility
+
+- The light is decoration. Also say in words why this one stands out, such as “Most popular”.
+- With reduced motion the light rests at the top of the border.
+
+## Code
+
+```tsx
+import { BorderBeam } from "@/components/ui/border-beam";
+
+<Card className="relative">
+  <BorderBeam />
+  …
+</Card>
+```
+
+| Prop     | Type               | Default |
+| -------- | ------------------ | ------- |
+| duration | `number` (seconds) | `6`     |
+| length   | `number`           | `0.25`  |
+| width    | `number` (px)      | `1.5`   |
+| offset   | `number` (seconds) | `0`     |
+| reverse  | `boolean`          | `false` |

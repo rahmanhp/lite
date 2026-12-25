@@ -1,0 +1,70 @@
+/** Example text of the effect and landing page components: their docs demos and the component preview. */
+export const effectsDemo = {
+  again: "Play again",
+  change: "Change the text",
+  marquee: {
+    label: "Companies that use it",
+    companies: ["Studio Kita", "Kopi Pagi", "Langit Labs", "Rumah Buku", "Palma", "Toko Senja"],
+    quotesLabel: "What people say",
+  },
+  quotes: [
+    { name: "Ayu Pratama", initials: "AP", role: "Designer, Studio Kita", text: "We changed one color and every page followed. That used to be a week of work.", rating: 5 },
+    { name: "Budi Santoso", initials: "BS", role: "Developer, Langit Labs", text: "The keyboard just works everywhere. I did not have to add a thing.", rating: 5 },
+    { name: "Citra Lestari", initials: "CL", role: "Founder, Kopi Pagi", text: "Our shop looks like it was made by a team of ten. We are two.", rating: 4 },
+    { name: "Dewi Anggraini", initials: "DA", role: "Editor, Rumah Buku", text: "Calm pages, large words, nothing in the way. Our readers noticed.", rating: 5 },
+  ],
+  bento: {
+    items: [
+      { title: "Light and dark", description: "Both themes come from the same tokens." },
+      { title: "Works with a keyboard", description: "Every control, in the order you expect." },
+      { title: "At home on every screen", description: "From a phone to a wide display, with no extra work." },
+      { title: "Tells you first", description: "Know about a problem before your customers do." },
+    ],
+    keys: ["Tab", "Enter", "Esc"],
+    notice: { title: "Checkout is slow", text: "Started 2 minutes ago" },
+  },
+  reveal: {
+    title: "Good design is quiet. It helps, and then it gets out of the way.",
+    label: "Text that gets its color on scroll",
+    hint: "Scroll down",
+    text: "Every page starts empty. Then come the words, a little space, one color. When nothing is left to take away, it is done, and nobody thinks about the design at all.",
+  },
+  shimmer: { short: "Thinking about it", heading: "Making your site" },
+  scramble: ["Launch in Jakarta", "Doors open at 9:00", "See you on 14 March"],
+  scrambleHover: "Move the mouse over me",
+  morph: ["Save", "Saving", "Saved"],
+  morphLines: ["Design", "Sign up", "Ship it"],
+  typewriter: { before: "Lite is made for", words: ["websites.", "web apps.", "dashboards.", "you."], once: ["Everything is ready."] },
+  gradient: { before: "Design that feels", word: "light" },
+  fade: {
+    items: [
+      { title: "Choose", text: "Pick the parts you need." },
+      { title: "Change", text: "Set your own color and type." },
+      { title: "Ship", text: "Put it online the same day." },
+    ],
+  },
+  list: {
+    label: "New orders",
+    items: [
+      { id: "a", title: "New order", text: "2 bags of coffee, Bandung", time: "now" },
+      { id: "b", title: "Payment received", text: "$48.00 from Ayu", time: "1 min" },
+      { id: "c", title: "New review", text: "5 stars for Morning blend", time: "2 min" },
+      { id: "d", title: "Order sent", text: "Arrives on Tuesday", time: "4 min" },
+      { id: "e", title: "New customer", text: "Citra from Surabaya", time: "6 min" },
+    ],
+  },
+  beam: { sources: ["Files", "Messages", "Calendar"], hub: "Lite", target: "You" },
+  borderBeam: { title: "Pro", price: "$12", unit: "a month", text: "For teams that ship every week.", action: "Try it for free" },
+  spotlight: [
+    { title: "Fast", text: "Pages are ready before the first click." },
+    { title: "Safe", text: "Your data never leaves your region." },
+    { title: "Open", text: "Take everything with you at any time." },
+  ],
+  tilt: { title: "Hills at dawn", text: "Bandung, 5:40 in the morning" },
+  buttons: { magnetic: "Come closer", start: "Get started", order: "Order now", more: "Learn more", shine: "Start for free", upgrade: "Upgrade", confetti: "Finish the project", done: "The project is done. Nice work!", rain: "Celebrate everywhere" },
+  background: { title: "A quiet background", text: "Something to look at, and never in the way of the words." },
+  globe: "Offices in Jakarta, Singapore, Tokyo, Berlin and Austin, with lines from Jakarta to the others",
+  device: { url: "studiokita.example", title: "Good morning, Ayu", text: "Two orders are on their way.", action: "See the orders", stats: [["Orders", "128"], ["Visitors", "4,210"], ["Reviews", "4.9"]] },
+  blur: { label: "Places", items: ["Bandung", "Bogor", "Denpasar", "Jakarta", "Makassar", "Malang", "Medan", "Padang", "Semarang", "Surabaya", "Yogyakarta"] },
+  orbit: { inner: ["Colors", "Type"], outer: ["Code", "Pictures", "Icons", "Motion"], label: "What is in Lite" },
+} as const;

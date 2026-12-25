@@ -1,0 +1,36 @@
+<Preview label="Bring the mouse near the button.">
+  <MagneticButtonDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- Near: the button leans towards the mouse, up to `reach` pixels from its edge.
+- Away: it springs back into its place.
+- Disabled, touch and keyboard: it stays put.
+
+## Layout
+
+- Leave as much free space around it as `reach`, so it never covers its neighbor.
+- For one button on a landing page. In an app, use a normal [Button](/components/web/button).
+
+## Accessibility
+
+- It is a normal button for the keyboard and screen readers.
+- With reduced motion it doesn't move.
+
+## Code
+
+```tsx
+import { MagneticButton } from "@/components/ui/magnetic-button";
+
+<MagneticButton size="lg">Get started</MagneticButton>
+```
+
+Every prop of [Button](/components/web/button), and:
+
+| Prop     | Type             | Default |
+| -------- | ---------------- | ------- |
+| reach    | `number` (px)    | `48`    |
+| strength | `number`, 0 to 1 | `0.3`   |

@@ -1,0 +1,43 @@
+<Preview label="Dots behind a few words." className="p-4 sm:px-6 sm:py-8">
+  <DotPatternDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A light passes over the dots." className="p-4 sm:px-6 sm:py-8">
+  <DotPatternDemo shine />
+</Preview>
+
+- `fade`: `edges` fades all around, and a side such as `bottom` fades towards it.
+- `gap` and `size`: 16px and 2px. Larger dots need more space.
+- Change the color with a text color, such as `text-link`.
+
+## Layout
+
+- The box around it needs `relative`, and the content on top needs `relative` too.
+- Give long text a plain background. Dots behind small words make them hard to read.
+
+## Accessibility
+
+- It is hidden from screen readers and never takes a click.
+- With reduced motion the light goes away and the dots stay.
+
+## Code
+
+```tsx
+import { DotPattern } from "@/components/ui/dot-pattern";
+
+<section className="relative overflow-hidden">
+  <DotPattern />
+  <div className="relative">…</div>
+</section>
+```
+
+| Prop  | Type                                                               | Default   |
+| ----- | ------------------------------------------------------------------ | --------- |
+| gap   | `number` (px)                                                      | `16`      |
+| size  | `number` (px)                                                      | `2`       |
+| fade  | `"edges"` / `"top"` / `"right"` / `"bottom"` / `"left"` / `"none"` | `"edges"` |
+| shine | `boolean`                                                          | `false`   |

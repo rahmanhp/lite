@@ -1,0 +1,52 @@
+<Preview label="Four things a product does." className="p-4 sm:px-6 sm:py-8">
+  <BentoGridDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Layout
+
+- One column on a phone, two from 640px, three from 768px. It looks at its own width, not at the window.
+- `columns` and `rows` make a card larger. Mix sizes, but keep every row full.
+- Small cards that come later fill the holes, so check that the order still makes sense.
+
+## States
+
+- With `href` the whole card is one link and gets a shadow on hover.
+- Without it the card stays flat, so nobody tries to press it.
+
+## Content
+
+- One idea for each card: a picture or a tiny demo, a title of two to five words, and one sentence.
+- Put the most important card first and make it the largest.
+
+## Accessibility
+
+- Each title is an `h3`, so put an `h2` above the grid.
+- The link is named by the title alone, not by everything in the card.
+- Pictures that only decorate get an empty `alt`.
+
+## Code
+
+```tsx
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
+
+<BentoGrid>
+  <BentoCard columns={2} title="At home on every screen" description="From a phone to a wide display." href="/screens">
+    <img src={src} alt="" className="size-full object-cover" />
+  </BentoCard>
+  <BentoCard title="Light and dark" description="Both come from the same tokens." icon={<SunStrokeIcon />} />
+</BentoGrid>
+```
+
+`BentoCard`:
+
+| Prop        | Type            | Default  |
+| ----------- | --------------- | -------- |
+| title       | `ReactNode`     | required |
+| description | `ReactNode`     | —        |
+| icon        | `ReactNode`     | —        |
+| columns     | `1` / `2` / `3` | `1`      |
+| rows        | `1` / `2`       | `1`      |
+| href        | `string`        | —        |
+| children    | `ReactNode`     | —        |

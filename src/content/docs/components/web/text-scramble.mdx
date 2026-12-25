@@ -1,0 +1,41 @@
+<Preview label="The letters roll until the text is right.">
+  <TextScrambleDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="It rolls when the mouse is on it.">
+  <TextScrambleDemo hover />
+</Preview>
+
+- `trigger="view"`: when the text comes on the screen, and every time it changes.
+- `trigger="hover"`: under the mouse. A new text still starts it.
+- `letters`: the signs it picks from, such as only numbers.
+
+## Layout
+
+- Every letter keeps the width of the right one, so nothing around it moves.
+- It looks best in Lite Mono, for a date, a code or a short line.
+
+## Accessibility
+
+- Screen readers only get the right text, never the random signs.
+- With reduced motion the new text is there at once.
+
+## Code
+
+```tsx
+import { TextScramble } from "@/components/ui/text-scramble";
+
+<TextScramble as="p" className="font-mono">Doors open at 9:00</TextScramble>
+```
+
+| Prop     | Type                                        | Default                   |
+| -------- | ------------------------------------------- | ------------------------- |
+| children | `string`                                    | required                  |
+| as       | `"span"` / `"p"` / `"h1"` / `"h2"` / `"h3"` | `"span"`                  |
+| trigger  | `"view"` / `"hover"`                        | `"view"`                  |
+| duration | `number` (ms)                               | `900`                     |
+| letters  | `string`                                    | a to z, numbers and signs |

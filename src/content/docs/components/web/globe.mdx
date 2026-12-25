@@ -1,0 +1,49 @@
+<Preview label="Offices around the world. Drag it to turn it." className="p-4 sm:px-6 sm:py-8">
+  <GlobeDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons · Library: cobe
+
+## Variants
+
+<Preview label="Small, without lines, and still.">
+  <GlobeDemo still />
+</Preview>
+
+- `markers`: places, as latitude and longitude.
+- `arcs`: lines between two places.
+- `speed`: 0 stands still, until somebody drags it.
+- `longitude`: the side that looks at people first.
+
+## Layout
+
+- It is as wide as its box, up to 480px, and always square.
+- At most ten places. For more, use a real map.
+
+## Accessibility
+
+- Name the places in `aria-label`, and write them on the page too.
+- With reduced motion it only moves when people drag it.
+- A finger can still scroll the page up and down over it. Without WebGL a plain round shape is left.
+
+## Code
+
+```tsx
+import { Globe } from "@/components/ui/globe";
+
+<Globe
+  aria-label="Offices in Jakarta and Berlin"
+  markers={[{ location: [-6.2, 106.8], size: 0.07 }, { location: [52.5, 13.4] }]}
+  arcs={[{ from: [-6.2, 106.8], to: [52.5, 13.4] }]}
+/>
+```
+
+| Prop       | Type            | Default  |
+| ---------- | --------------- | -------- |
+| aria-label | `string`        | required |
+| markers    | `GlobeMarker[]` | `[]`     |
+| arcs       | `GlobeArc[]`    | `[]`     |
+| speed      | `number`        | `1`      |
+| longitude  | `number`        | `105`    |
+
+Keep the lists outside of your component, or in `useMemo`: a new list makes a new globe.

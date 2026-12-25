@@ -1,0 +1,36 @@
+<Preview label="Press the button.">
+  <RippleButton>Order now</RippleButton>
+  <RippleButton variant="secondary">Learn more</RippleButton>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- Pressed: a wave spreads from the place of the press and fades.
+- From the keyboard: the wave starts in the middle.
+- Pressed quickly: every press gets its own wave.
+
+## Sizes
+
+<Preview label="Small, medium and large.">
+  <RippleButton size="sm">Order now</RippleButton>
+  <RippleButton>Order now</RippleButton>
+  <RippleButton size="lg">Order now</RippleButton>
+</Preview>
+
+## Accessibility
+
+- The wave is under the words, so they stay easy to read.
+- It only says that the press arrived. Show what happens next as well.
+- With reduced motion there is no wave.
+
+## Code
+
+```tsx
+import { RippleButton } from "@/components/ui/ripple-button";
+
+<RippleButton onClick={order}>Order now</RippleButton>
+```
+
+It takes every prop of [Button](/components/web/button) except `asChild`.

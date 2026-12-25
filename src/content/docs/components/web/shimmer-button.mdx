@@ -1,0 +1,37 @@
+<Preview label="A light passes over the main button.">
+  <ShimmerButton size="lg">Start for free</ShimmerButton>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Also on the quiet button.">
+  <ShimmerButton variant="secondary">Upgrade</ShimmerButton>
+</Preview>
+
+- `duration`: seconds from one pass to the next. Slow is better: 4 to 6.
+
+## Layout
+
+- Use it once on a page, for the one action that matters most.
+- Put a plain secondary button next to it, not a second one with light.
+
+## Accessibility
+
+- The light is under the words and weak, so the contrast stays.
+- With reduced motion there is no light, and it is a normal button.
+
+## Code
+
+```tsx
+import { ShimmerButton } from "@/components/ui/shimmer-button";
+
+<ShimmerButton size="lg">Start for free</ShimmerButton>
+```
+
+Every prop of [Button](/components/web/button) except `asChild`, and:
+
+| Prop     | Type               | Default |
+| -------- | ------------------ | ------- |
+| duration | `number` (seconds) | `4`     |

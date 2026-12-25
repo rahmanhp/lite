@@ -1,0 +1,51 @@
+<Preview label="A row of company names." className="p-4 sm:px-6 sm:py-8">
+  <MarqueeDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Cards with quotes." className="p-4 sm:px-6 sm:py-8">
+  <MarqueeDemo kind="quotes" />
+</Preview>
+
+<Preview label="Two columns that run against each other." className="p-4 sm:px-6 sm:py-8">
+  <MarqueeDemo kind="vertical" />
+</Preview>
+
+- `vertical`: runs upwards. Give the box around it a height.
+- `reverse`: runs the other way.
+- `fade`: the two ends fade out. Turn it off when the row goes from edge to edge.
+
+## Layout
+
+- Set `duration` so that people can read along: about 5 seconds for each card.
+- Use it for things people don't have to read, such as logos. What matters belongs in a list that stands still.
+- One moving row on a page is enough.
+
+## Accessibility
+
+- It stops under the mouse, while something in it has the focus, and with the pause button, which shows on hover, focus and touch.
+- The second copy of the items is hidden from screen readers and the keyboard.
+- With reduced motion it stands still, and people scroll it by hand.
+
+## Code
+
+```tsx
+import { Marquee } from "@/components/ui/marquee";
+
+<Marquee aria-label="Companies that use it" role="group" duration={30} gap="3rem">
+  {logos.map((logo) => <Logo key={logo.name} {...logo} />)}
+</Marquee>
+```
+
+| Prop         | Type               | Default  |
+| ------------ | ------------------ | -------- |
+| duration     | `number` (seconds) | `40`     |
+| gap          | `string`           | `"1rem"` |
+| vertical     | `boolean`          | `false`  |
+| reverse      | `boolean`          | `false`  |
+| fade         | `boolean`          | `true`   |
+| pauseOnHover | `boolean`          | `true`   |
+| labels       | `Partial<Labels>`  | English  |

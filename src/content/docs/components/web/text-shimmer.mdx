@@ -1,0 +1,38 @@
+<Preview label="A line of text while something is being worked on.">
+  <TextShimmerDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A large one, a little slower.">
+  <TextShimmerDemo large />
+</Preview>
+
+- `duration`: seconds for one pass. Large text needs more time.
+
+## Content
+
+- Say what is going on: “Making your site”, not “Loading”.
+- Stop it when the work is done. Light that never ends looks like a page that hangs.
+- For an answer of an assistant, use [Reasoning](/components/web/reasoning).
+
+## Accessibility
+
+- Under the light the text has the color of quiet text, which has enough contrast in Light and Dark.
+- The light says nothing to screen readers. Put the text in a `status` region if they should hear it.
+- With reduced motion the light stands still.
+
+## Code
+
+```tsx
+import { TextShimmer } from "@/components/ui/text-shimmer";
+
+<TextShimmer role="status">Thinking about it</TextShimmer>
+```
+
+| Prop     | Type                                        | Default  |
+| -------- | ------------------------------------------- | -------- |
+| as       | `"span"` / `"p"` / `"h1"` / `"h2"` / `"h3"` | `"span"` |
+| duration | `number` (seconds)                          | `2.4`    |

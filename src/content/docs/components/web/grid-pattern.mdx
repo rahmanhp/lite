@@ -1,0 +1,44 @@
+<Preview label="A grid with squares that come and go." className="p-4 sm:px-6 sm:py-8">
+  <GridPatternDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Broken lines that fade to the bottom." className="p-4 sm:px-6 sm:py-8">
+  <GridPatternDemo dashed />
+</Preview>
+
+- `squares`: the ones to fill, as column and row from the top left.
+- `pulse`: the filled squares come and go, one after the other.
+- `dashed`: broken lines, a little quieter.
+
+## Layout
+
+- The box around it needs `relative`, and the content on top needs `relative` too.
+- Keep filled squares away from the words.
+
+## Accessibility
+
+- It is hidden from screen readers and never takes a click.
+- With reduced motion the squares stay filled.
+
+## Code
+
+```tsx
+import { GridPattern } from "@/components/ui/grid-pattern";
+
+<section className="relative overflow-hidden">
+  <GridPattern squares={[[2, 1], [6, 3]]} pulse />
+  <div className="relative">…</div>
+</section>
+```
+
+| Prop    | Type                                                               | Default   |
+| ------- | ------------------------------------------------------------------ | --------- |
+| size    | `number` (px)                                                      | `40`      |
+| dashed  | `boolean`                                                          | `false`   |
+| squares | `[column, row][]`                                                  | `[]`      |
+| pulse   | `boolean`                                                          | `false`   |
+| fade    | `"edges"` / `"top"` / `"right"` / `"bottom"` / `"left"` / `"none"` | `"edges"` |
