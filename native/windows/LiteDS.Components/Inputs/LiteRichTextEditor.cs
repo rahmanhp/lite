@@ -78,7 +78,7 @@ public sealed partial class LiteRichTextEditor : LiteInputField
     {
         var text = LiteRichText.FromHtml(html);
         _shown = text.ToHtml();
-        _box.Document.SetText(TextSetOptions.FormatRtf, text.ToRtf(TextFont, Channels("LiteLink"), Channels("LiteFgMuted"), Channels("LiteMuted")));
+        _box.Document.SetText(TextSetOptions.FormatRtf, text.ToRtf(TextFont, Channels("LiteLinkColor"), Channels("LiteFgMutedColor"), Channels("LiteMutedColor")));
         _box.Document.ClearUndoRedoHistory();
         ShowBar();
     }
@@ -191,7 +191,7 @@ public sealed partial class LiteRichTextEditor : LiteInputField
             var format = range.CharacterFormat;
             format.Size = kind == LiteTextBlockKind.Heading ? HeadingSize : kind == LiteTextBlockKind.Subheading ? SubheadingSize : TextSize;
             if (isHeading != wasHeading) format.Bold = isHeading ? FormatEffect.On : FormatEffect.Off;
-            if (kind == LiteTextBlockKind.Quote) format.ForegroundColor = Parts.Color("LiteFgMuted");
+            if (kind == LiteTextBlockKind.Quote) format.ForegroundColor = Parts.Color("LiteFgMutedColor");
             else if (old == LiteTextBlockKind.Quote) format.ForegroundColor = TextConstants.AutoColor;
         }
         _box.Document.EndUndoGroup();
@@ -208,7 +208,7 @@ public sealed partial class LiteRichTextEditor : LiteInputField
     private void ToggleCode(bool isCode) => Change(format =>
     {
         format.Name = isCode ? TextFont : CodeFont;
-        format.BackgroundColor = isCode ? TextConstants.AutoColor : Parts.Color("LiteMuted");
+        format.BackgroundColor = isCode ? TextConstants.AutoColor : Parts.Color("LiteMutedColor");
     });
 
     private void SetLink(string? address)
@@ -224,7 +224,7 @@ public sealed partial class LiteRichTextEditor : LiteInputField
             if (range.Length == 0) range.SetText(TextSetOptions.None, address);
             range.Link = $"\"{address}\"";
         }
-        range.CharacterFormat.ForegroundColor = address is null ? TextConstants.AutoColor : Parts.Color("LiteLink");
+        range.CharacterFormat.ForegroundColor = address is null ? TextConstants.AutoColor : Parts.Color("LiteLinkColor");
         range.CharacterFormat.Underline = address is null ? UnderlineType.None : UnderlineType.Single;
         range.Collapse(false);
         Read();

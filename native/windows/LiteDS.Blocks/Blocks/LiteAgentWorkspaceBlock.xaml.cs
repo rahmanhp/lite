@@ -179,16 +179,23 @@ public sealed partial class LiteAgentWorkspaceBlock : UserControl
         Work.Visibility = !_isNarrow || !showsResult ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void OnTurn(FrameworkElement sender, DataContextChangedEventArgs args)
+    private void OnTurnLoaded(object sender, RoutedEventArgs e)
     {
         var row = (StackPanel)sender;
+        Place(row);
+        // The conversation uses a row again for another turn.
+        row.RegisterPropertyChangedCallback(TagProperty, (_, _) => Place(row));
+    }
+
+    /// <summary>Puts the tasks and the question under their turns.</summary>
+    private void Place(StackPanel row)
+    {
         while (row.Children.Count > 2) row.Children.RemoveAt(2);
-        if (args.NewValue is not LiteChatTurn turn) return;
+        if (row.Tag is not LiteChatTurn turn) return;
         FrameworkElement? extra = turn == Messages.ElementAtOrDefault(0) ? _tasks
             : turn == Messages.ElementAtOrDefault(1) ? _question
             : null;
         if (extra is null) return;
-        // A row can be used again for another turn.
         (extra.Parent as Panel)?.Children.Remove(extra);
         row.Children.Add(extra);
     }

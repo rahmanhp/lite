@@ -34,7 +34,7 @@
       <chat:LiteConversation x:Name="Chat">
         <chat:LiteConversation.ItemTemplate>
           <DataTemplate x:DataType="lite:LiteChatTurn">
-            <StackPanel DataContextChanged="OnTurn" Spacing="16">
+            <StackPanel Loaded="OnTurnLoaded" Spacing="16" Tag="{x:Bind}">
               <chat:LiteMessage Sender="User" Text="{x:Bind Text, Mode=OneWay}" Visibility="{x:Bind IsFromUser}" />
               <chat:LiteMessage Status="{x:Bind Status, Mode=OneWay}" Text="{x:Bind Text, Mode=OneWay}" Visibility="{x:Bind IsReply, Mode=OneWay}" />
             </StackPanel>

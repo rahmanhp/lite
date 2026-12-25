@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.Graphics.Imaging;
@@ -67,6 +68,15 @@ public sealed partial class MainWindow : Window
         ("agent-workspace-narrow", () => new LiteAgentWorkspaceBlock(), 480, 560),
         ("workflow-builder", () => new LiteWorkflowBuilderBlock { SelectedId = "sort", TestStep = 2 }, 800, 560),
         ("workflow-builder-narrow", () => new LiteWorkflowBuilderBlock { SelectedId = "form" }, 480, 720),
+        ("share-dialog", () => new LiteShareDialogBlock(), 480, 560),
+        ("book-meeting-narrow", () => Meeting(), 480, 900),
+        ("cart-narrow", () => new LiteCartBlock(), 480, 760),
+        ("cart-empty", () => new LiteCartBlock { Items = [] }, 480, 400),
+        ("checkout-narrow", () => new LiteCheckoutBlock(), 480, 1360),
+        ("checkout-paid", () => new LiteCheckoutBlock { PaidEmail = "ana@example.com" }, 480, 400),
+        ("feedback-survey", () => new LiteFeedbackSurveyBlock { Score = 4 }, 480, 440),
+        ("feedback-survey-reasons", () => new LiteFeedbackSurveyBlock { Score = 4, Step = 2 }, 480, 440),
+        ("feedback-survey-thanks", () => new LiteFeedbackSurveyBlock { Score = 4, Step = 4 }, 480, 440),
     ];
 
     /// <summary>The blocks that are a page of an app, with the place they are in.</summary>
@@ -119,6 +129,18 @@ public sealed partial class MainWindow : Window
         ("agent-overview", () => new LiteAgentOverviewBlock(), "home", []),
         ("approvals-inbox", () => new LiteApprovalsInboxBlock(), "home", []),
         ("run-trace", () => new LiteRunTraceBlock(), "home", ["Runs"]),
+        ("writing-assistant", () => new LiteWritingAssistantBlock { Suggestion = Shorter }, "home", []),
+        ("agent-setup", () => new LiteAgentSetupBlock(), "home", ["Agents"]),
+        ("people-directory", () => new LitePeopleDirectoryBlock(), "home", []),
+        ("api-keys", () => new LiteApiKeysBlock { NewKey = new("Website", "example-key-4kQd") }, "home", ["Settings", "Developer"]),
+        ("book-meeting", () => Meeting(), "home", []),
+        ("book-meeting-details", () => Meeting("10:00"), "home", []),
+        ("product-catalog", () => new LiteProductCatalogBlock { Cart = new Dictionary<string, int> { ["mug"] = 2 } }, "home", []),
+        ("cart", () => new LiteCartBlock { Discount = 0.1 }, "home", []),
+        ("checkout", () => new LiteCheckoutBlock(), "home", []),
+        ("product-reviews", () => new LiteProductReviewsBlock(), "home", []),
+        ("search-page", () => new LiteSearchPageBlock { Query = "launch" }, "home", []),
+        ("search-page-none", () => new LiteSearchPageBlock { Query = "wbsite" }, "home", []),
         ("app-shell", () => new LiteFilteredListBlock(), "favorites", ["Favorites", "Customers"]),
     ];
 
@@ -137,6 +159,12 @@ public sealed partial class MainWindow : Window
         new("Ana", 11, 13.5, "Remind Bima this afternoon, please."),
         new("Assistant", 15, 18.5, "Done. Bima gets a reminder at three."),
     ];
+
+    private static LiteWritingSuggestion Shorter =>
+        new("Make it shorter", "<p>Our studio is open on <strong>16 January</strong>, 10:00 to 16:00. Come and take a print home.</p>");
+
+    /// <summary>The same days in every picture.</summary>
+    private static LiteBookMeetingBlock Meeting(string? time = null) => new() { Today = new DateOnly(2027, 1, 4), Time = time };
 
     /// <summary>Two pictures are there, one is being made and one could not be made.</summary>
     private static LiteImageStudioBlock Studio() => new()
@@ -337,6 +365,8 @@ public sealed partial class MainWindow : Window
         await CheckImport(Expect);
         await CheckAgents(Expect);
         await CheckWorkflow(Expect);
+        await CheckInputs(Expect);
+        await CheckShop(Expect);
     }
 
     private async Task CheckForms(Action<bool, string> expect)
@@ -580,6 +610,179 @@ public sealed partial class MainWindow : Window
         workflow.TestStep = 3;
         expect(Find<TextBlock>(workflow).Any(text => text.Text == "The test went through"), "The end of a test is not told");
     }
+
+    private async Task CheckInputs(Action<bool, string> expect)
+    {
+        var writing = new LiteWritingAssistantBlock();
+        LiteWritingHelp? wanted = null;
+        writing.HelpClick += (_, help) => wanted = help;
+        await Show(writing, ElementTheme.Light, 800, 600);
+        string before = writing.Html;
+        expect(before.Contains("<strong>16 January</strong>"), $"The text loses its bold words: {before}");
+        await Press(Button(writing, writing.Words.Helps[0].Name));
+        expect(wanted == writing.Words.Helps[0], "The wrong help is asked for");
+        writing.Suggestion = Shorter;
+        await Task.Delay(200);
+        await Press(Button(writing, writing.Words.Use));
+        expect(writing.Html == Shorter.Html && writing.Suggestion is null, $"The suggestion is not used: {writing.Html}");
+        await Press(Button(writing, writing.Words.Undo));
+        expect(writing.Html == before, "Undo does not bring the text back");
+
+        var agent = new LiteAgentSetupBlock();
+        LiteAgentDraftEventArgs? draft = null;
+        agent.CreateClick += (_, e) => draft = e;
+        await Show(agent, ElementTheme.Light, 800, 900);
+        await Press(Button(agent, "Create agent"));
+        expect(draft is { Name: "Inbox helper", ToolIds: ["mail", "calendar"] }, "The new agent has the wrong tools");
+
+        var people = new LitePeopleDirectoryBlock();
+        await Show(people, ElementTheme.Light, 800, 600);
+        people.Query = "zzz";
+        await Task.Delay(300);
+        expect(IsShown(people, people.Words.Clear), "Nobody is found and the filters can't be cleared");
+        await Press(Button(people, people.Words.Clear));
+        expect(people.Query == "" && !IsShown(people, people.Words.Clear), "The filters are not cleared");
+
+        var share = new LiteShareDialogBlock();
+        LiteShareInviteEventArgs? invite = null;
+        share.InviteClick += (_, e) => invite = e;
+        await Show(share, ElementTheme.Light, 480, 600);
+        expect(!Button(share, share.Words.Invite).IsEnabled, "Nobody can be invited");
+        Find<LitePeoplePicker>(share).First().Selection = [share.Words.People.First(person => person.Id == "dina")];
+        await Task.Delay(200);
+        if (!Button(share, share.Words.Invite).IsEnabled) expect(false, "A person who is chosen can't be invited");
+        else await Press(Button(share, share.Words.Invite));
+        expect(invite is not null && share.Members.Count == 4, "The invited person is not in the list");
+
+        var keys = new LiteApiKeysBlock();
+        LiteApiKeyEventArgs? asked = null;
+        string? removed = null;
+        keys.CreateClick += (_, e) => asked = e;
+        keys.Removed += (_, id) => removed = id;
+        await Show(keys, ElementTheme.Light, 800, 600);
+        await Press(Button(keys, keys.Words.Create));
+        Find<TextBox>(keys).First(IsVisible).Text = " Shop ";
+        await Task.Delay(100);
+        await Press(Button(keys, keys.Words.Save));
+        expect(asked is { Name: "Shop", Access: LiteKeyAccess.Read }, "The new key has the wrong name or access");
+        var answer = keys.AskAsync(keys.Keys[2]);
+        await Task.Delay(700);
+        await Press(Button(Dialog(keys), keys.Words.Remove));
+        await answer;
+        expect(removed == "old" && keys.Keys.Count == 2, "The key is not removed");
+
+        var meeting = Meeting();
+        LiteMeetingBookingEventArgs? booking = null;
+        meeting.BookClick += (_, e) => booking = e;
+        await Show(meeting, ElementTheme.Light, 900, 600);
+        await Press(Button(meeting, "10:00"));
+        var fields = Find<TextBox>(meeting).Where(IsVisible).ToList();
+        fields[0].Text = "Ana Putri";
+        fields[1].Text = "ana@example.com";
+        await Task.Delay(100);
+        await Press(Button(meeting, meeting.Words.Book));
+        expect(booking is { Time: "10:00", Name: "Ana Putri", Email: "ana@example.com" } && booking.Day == new DateOnly(2027, 1, 4),
+            $"The meeting is booked for {booking?.Day} {booking?.Time}");
+
+        var search = new LiteSearchPageBlock { Query = "launch" };
+        await Show(search, ElementTheme.Light, 800, 600);
+        expect(Find<TextBlock>(search).Any(text => text.Text == "4 results for “launch”"), "The search does not count its results");
+        expect(Find<TextBlock>(search).Any(text => text.TextHighlighters.Count > 0), "The word is not marked");
+        var kinds = Find<LiteFilterChips>(search).First();
+        Tick(kinds, 1);
+        await Task.Delay(300);
+        expect(Find<TextBlock>(search).Any(text => text.Text == "2 results for “launch”"), "The search does not filter by kind");
+
+        var survey = new LiteFeedbackSurveyBlock();
+        LiteSurveyEventArgs? answers = null;
+        survey.SendClick += (_, e) => answers = e;
+        await Show(survey, ElementTheme.Light, 480, 480);
+        expect(!Button(survey, "Next").IsEnabled, "The survey goes on without a score");
+        survey.Score = 2;
+        await Task.Delay(100);
+        await Press(Button(survey, "Next"));
+        Tick(Find<LiteFilterChips>(survey).First(), 0);
+        await Task.Delay(200);
+        await Press(Button(survey, "Next"));
+        await Press(Button(survey, "Send"));
+        expect(answers is { Score: 2, Reasons: ["Too slow"] }, "The survey sends the wrong answers");
+        expect(IsShown(survey, survey.Words.Again), "The survey does not say thank you");
+    }
+
+    private async Task CheckShop(Action<bool, string> expect)
+    {
+        var catalog = new LiteProductCatalogBlock();
+        string? added = null;
+        catalog.AddClick += (_, id) => added = id;
+        await Show(catalog, ElementTheme.Light, 900, 700);
+        await Press(Button(catalog, "Add to cart"));
+        expect(added == "notebook" && catalog.Cart["notebook"] == 1, $"The first product is {added}");
+        expect(IsShown(catalog, "In cart: 1"), "The product does not say that it is in the cart");
+        catalog.Query = "mug";
+        await Task.Delay(300);
+        expect(Find<TextBlock>(catalog).Any(text => text.Text == "1 product"), "The catalog does not count 1 product");
+
+        var cart = new LiteCartBlock { DiscountFor = code => code == "OPENDAY" ? 0.1 : 0 };
+        await Show(cart, ElementTheme.Light, 800, 600);
+        expect(HasText(cart, "$104.00"), "The cart has the wrong total");
+        Find<NumberBox>(cart).First().Value = 2;
+        await Task.Delay(200);
+        expect(HasText(cart, "$144.00") && HasText(cart, "Free"), "A new amount does not change the price");
+        Find<TextBox>(cart).First(box => box.PlaceholderText == cart.Words.Code).Text = "OPENDAY";
+        await Task.Delay(100);
+        await Press(Button(cart, "Apply"));
+        expect(HasText(cart, "$129.60"), "The code does not lower the total");
+        await Press(Find<Button>(cart).First(button => AutomationProperties.GetName(button) == "Remove Stone mug"));
+        expect(cart.Items.Count == 2, "The product is not removed");
+        await Press(Button(cart, "Undo"));
+        expect(cart.Items.Count == 3 && cart.Items[1].Id == "mug", "Undo does not bring the product back to its place");
+
+        var checkout = new LiteCheckoutBlock();
+        LiteCheckoutEventArgs? order = null;
+        checkout.PayClick += (_, e) => order = e;
+        await Show(checkout, ElementTheme.Light, 800, 1300);
+        expect(!Button(checkout, "Pay $92.00").IsEnabled, "An empty form can be paid");
+        foreach (var (header, text) in new[]
+        {
+            (checkout.Words.Email, "ana@example.com"), (checkout.Words.Name, "Ana Putri"), (checkout.Words.Street, "Jalan Melati 1"),
+            (checkout.Words.City, "Jakarta"), (checkout.Words.PostalCode, "12190"), (checkout.Words.Card, "4242424242424242"),
+            (checkout.Words.End, "0129"),
+        })
+        {
+            Find<TextBox>(checkout).First(box => box.Header as string == header).Text = text;
+        }
+        Find<PasswordBox>(checkout).First().Password = "123";
+        Find<RadioButton>(checkout).ElementAt(1).IsChecked = true;
+        await Task.Delay(300);
+        expect(Find<TextBox>(checkout).Any(box => box.Text == "4242 4242 4242 4242"), "The card number is not in groups");
+        await Press(Button(checkout, "Pay $100.00"));
+        expect(order is { DeliveryId: "fast", CardNumber: "4242424242424242", CardEnd: "0129", Country: "ID" }, "The order is wrong");
+
+        var reviews = new LiteProductReviewsBlock();
+        LiteReviewEventArgs? review = null;
+        reviews.PostClick += (_, e) => review = e;
+        await Show(reviews, ElementTheme.Light, 800, 800);
+        Find<ListView>(reviews).First().SelectedIndex = 0;
+        await Task.Delay(300);
+        expect(HasText(reviews, "Only 5 stars") && !HasText(reviews, "Eko W."), "The reviews are not filtered by score");
+        await Press(Button(reviews, "Write a review"));
+        Find<RatingControl>(reviews).First(rating => !rating.IsReadOnly).Value = 4;
+        Find<TextBox>(reviews).First(IsVisible).Text = "Bright enough.";
+        await Task.Delay(100);
+        await Press(Button(reviews, "Post review"));
+        expect(review is { Stars: 4, Text: "Bright enough." }, "The review is not sent");
+        expect(HasText(reviews, "Eko W."), "The filter stays after a new review");
+    }
+
+    /// <summary>Turns a chip on or off as a click does.</summary>
+    private static void Tick(LiteFilterChips chips, int index)
+    {
+        var chip = Find<ToggleButton>(chips).ElementAt(index);
+        new ToggleButtonAutomationPeer(chip).Toggle();
+    }
+
+    private static bool HasText(DependencyObject parent, string words) =>
+        Find<TextBlock>(parent).Any(text => text.Text == words && IsVisible(text));
 
     private static bool IsShown(DependencyObject parent, string name) =>
         Find<Button>(parent).Any(button => button.Content as string == name && IsVisible(button));

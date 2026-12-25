@@ -1,6 +1,8 @@
 import SwiftUI
 import XCTest
 
+import LiteDSComponents
+
 @testable import LiteDSBlocks
 
 @MainActor

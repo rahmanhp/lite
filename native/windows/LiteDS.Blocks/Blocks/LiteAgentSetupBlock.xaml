@@ -1,0 +1,83 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteAgentSetupBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Card" TargetType="Grid">
+      <Setter Property="Padding" Value="16,12" />
+      <Setter Property="ColumnSpacing" Value="16" />
+      <Setter Property="Background" Value="{ThemeResource LiteSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{ThemeResource LiteLineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Heading" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Section" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Margin" Value="0,16,0,4" />
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="688" Padding="24" Spacing="{StaticResource LiteSpace4}">
+      <StackPanel Spacing="{StaticResource LiteSpace1}">
+        <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
+        <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.Lead}" />
+      </StackPanel>
+      <TextBox x:Name="NameBox" Header="{x:Bind Words.Name}" TextChanged="OnText" />
+      <TextBox x:Name="TaskBox" MinHeight="112" AcceptsReturn="True" Header="{x:Bind Words.Task}" TextChanged="OnText" TextWrapping="Wrap" />
+      <ComboBox x:Name="Model" MinWidth="240" Header="{x:Bind Words.Model}" ItemsSource="{x:Bind Words.Models}" />
+      <StackPanel>
+        <TextBlock Style="{StaticResource Section}" Text="{x:Bind Words.Tools}" />
+        <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.ToolsLead}" />
+      </StackPanel>
+      <ItemsControl IsTabStop="False" ItemsSource="{x:Bind Words.ToolList}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="lite:LiteAgentTool">
+            <Grid Margin="0,0,0,4" Style="{StaticResource Card}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{x:Bind Name}" TextWrapping="Wrap" />
+                <TextBlock Style="{StaticResource Details}" Text="{x:Bind Details}" />
+              </StackPanel>
+              <ToggleSwitch Grid.Column="1" MinWidth="0" AutomationProperties.Name="{x:Bind Name}" IsOn="{x:Bind IsOn, Mode=TwoWay}" OffContent="" OnContent="" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <StackPanel>
+        <TextBlock Style="{StaticResource Section}" Text="{x:Bind Words.Limits}" />
+        <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.LimitsLead}" />
+      </StackPanel>
+      <Grid ColumnSpacing="16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <NumberBox x:Name="Steps" Header="{x:Bind Words.Steps}" Maximum="100" Minimum="1" SmallChange="5" SpinButtonPlacementMode="Inline" ValueChanged="OnNumber" Value="20" />
+        <controls:LiteCurrencyInput x:Name="Budget" Grid.Column="1" Currency="{x:Bind Words.Currency}" Header="{x:Bind Words.Budget}" ValueChanged="OnNumber" Value="25" />
+      </Grid>
+      <controls:LitePeoplePicker x:Name="Approvers" Description="{x:Bind Words.ApproversHint}" Header="{x:Bind Words.Approvers}" People="{x:Bind Words.People}" />
+      <StackPanel Margin="0,8,0,0" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="TestButton" Click="OnTest" Content="{x:Bind Words.Test}" />
+        <Button x:Name="CreateButton" Click="OnCreate" Content="{x:Bind Words.Create}" Style="{StaticResource AccentButtonStyle}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

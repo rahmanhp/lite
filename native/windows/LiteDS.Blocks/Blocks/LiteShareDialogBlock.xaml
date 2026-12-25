@@ -1,0 +1,73 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteShareDialogBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Heading" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Section" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Margin" Value="0,16,0,4" />
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="608" Padding="24" Spacing="{StaticResource LiteSpace4}">
+      <StackPanel Spacing="{StaticResource LiteSpace1}">
+        <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
+        <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.Text}" />
+      </StackPanel>
+      <controls:LitePeoplePicker x:Name="Picker" Header="{x:Bind Words.Add}" SelectionChanged="OnPicked" />
+      <Grid ColumnSpacing="8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <ComboBox x:Name="RoleBox" HorizontalAlignment="Stretch" Header="{x:Bind Words.Role}" ItemsSource="{x:Bind Words.Roles}" />
+        <Button x:Name="InviteButton" Grid.Column="1" VerticalAlignment="Bottom" Click="OnInvite" Content="{x:Bind Words.Invite}" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" />
+      </Grid>
+      <StackPanel>
+        <TextBlock Style="{StaticResource Section}" Text="{x:Bind Words.Who}" />
+        <ItemsControl x:Name="List" IsTabStop="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="lite:LiteShareMember">
+              <Grid Padding="0,6" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <PersonPicture Width="32" Height="32" AutomationProperties.AccessibilityView="Raw" DisplayName="{x:Bind Name}" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                  <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Style="{StaticResource Details}" Text="{x:Bind Details}" />
+                </StackPanel>
+                <TextBlock Grid.Column="2" VerticalAlignment="Center" Loaded="OnOwnerLoaded" Style="{StaticResource Muted}" Visibility="{x:Bind IsOwner}" />
+                <DropDownButton Grid.Column="2" VerticalAlignment="Center" DataContextChanged="OnRow" Visibility="{x:Bind CanChange}" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Style="{StaticResource Section}" Text="{x:Bind Words.General}" />
+        <RadioButton x:Name="OnlyPeople" Checked="OnLink" Content="{x:Bind Words.OnlyPeople}" GroupName="Link" IsChecked="True" />
+        <RadioButton x:Name="Anyone" Checked="OnLink" Content="{x:Bind Words.Anyone}" GroupName="Link" />
+        <TextBlock x:Name="LinkText" AutomationProperties.LiveSetting="Polite" Style="{StaticResource Details}" />
+      </StackPanel>
+      <controls:LiteCopyField Header="{x:Bind Words.Link}" Value="{x:Bind Words.Address}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

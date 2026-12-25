@@ -1,0 +1,56 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteWritingAssistantBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Box" TargetType="Border">
+      <Setter Property="Padding" Value="16" />
+      <Setter Property="Background" Value="{ThemeResource LiteSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{ThemeResource LiteLineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Heading" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer Background="{ThemeResource LiteBgBrush}">
+    <StackPanel MaxWidth="768" Padding="24" Spacing="{StaticResource LiteSpace4}">
+      <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
+      <controls:LiteRichTextEditor x:Name="Editor" Header="{x:Bind Words.Text}" HtmlChanged="OnHtml" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <FontIcon FontSize="16" Foreground="{ThemeResource LiteLinkBrush}" Glyph="&#xE99A;" />
+        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Words.Ask}" />
+      </StackPanel>
+      <controls:LiteSuggestions x:Name="Helps" SuggestionClick="OnHelp" />
+      <Border x:Name="Card" Style="{StaticResource Box}" Visibility="Collapsed">
+        <Grid>
+          <controls:LiteTypingIndicator x:Name="Writing" HorizontalAlignment="Left" />
+          <StackPanel x:Name="Ready" Spacing="12">
+            <TextBlock x:Name="From" AutomationProperties.LiveSetting="Polite" Style="{StaticResource Details}" />
+            <RichTextBlock x:Name="Written" TextWrapping="Wrap" />
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+              <Button Click="OnKeep" Content="{x:Bind Words.Keep}" />
+              <Button Click="OnUse" Content="{x:Bind Words.Use}" Style="{StaticResource AccentButtonStyle}" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <StackPanel x:Name="Used" Orientation="Horizontal" Spacing="8" Visibility="Collapsed">
+        <TextBlock VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" Style="{StaticResource Muted}" Text="{x:Bind Words.Used}" />
+        <Button Click="OnUndo" Content="{x:Bind Words.Undo}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
