@@ -62,6 +62,17 @@ struct BlockPage: View {
     "block-csv-import",
     "block-expandable-table",
     "block-roles-permissions",
+    "block-voice-assistant",
+    "block-voice-ended",
+    "block-research-plan",
+    "block-research-work",
+    "block-research-report",
+    "block-image-studio",
+    "block-agent-overview",
+    "block-approvals-inbox",
+    "block-agent-workspace",
+    "block-run-trace",
+    "block-workflow-builder",
     "block-whats-new",
   ].filter { isOnThisSystem($0) }
   let name: String
@@ -70,7 +81,7 @@ struct BlockPage: View {
   /// are only for the Mac.
   private static func isOnThisSystem(_ name: String) -> Bool {
     #if os(iOS)
-    !["block-csv-import", "block-expandable-table", "block-roles-permissions"].contains(name)
+    !["block-csv-import", "block-expandable-table", "block-roles-permissions", "block-workflow-builder"].contains(name)
     #else
     name != "block-list-detail"
     #endif
@@ -115,7 +126,7 @@ struct BlockPage: View {
     case "block-loading-page", "block-assistant-home", "block-offline", "block-load-error":
       LiteAppShellBlock { _ in SharedBlock(name: name) }
     case "block-accept-invite", "block-verify-email", "block-update-required", "block-permission-request", "block-chat-app",
-      "block-account-switcher", "block-share-conversation", "block-direct-messages":
+      "block-account-switcher", "block-share-conversation", "block-direct-messages", "block-voice-assistant", "block-voice-ended":
       SharedBlock(name: name)
     default: Pushed { SharedBlock(name: name) }
     }
@@ -127,6 +138,7 @@ struct BlockPage: View {
   #else
   @State private var settings = LiteSettings()
   @State private var permissions = LiteRolePermission.examples
+  @State private var steps = LiteWorkflowItem.examples
 
   static func size(of name: String) -> CGSize {
     let forms = ["block-connected-apps", "block-privacy-data", "block-knowledge-sources", "block-help-center"]
@@ -139,6 +151,10 @@ struct BlockPage: View {
     if ["block-access-requests", "block-payment-methods", "block-billing-history", "block-user-profile"].contains(name) {
       return CGSize(width: 520, height: 500)
     }
+    let agents = ["block-image-studio", "block-agent-overview", "block-agent-workspace", "block-run-trace", "block-workflow-builder"]
+    if agents.contains(name) { return CGSize(width: 820, height: 560) }
+    if name.hasPrefix("block-research") || name == "block-approvals-inbox" { return CGSize(width: 600, height: 560) }
+    if name.hasPrefix("block-voice") { return CGSize(width: 520, height: 500) }
     if name == "block-csv-import" || name == "block-roles-permissions" { return CGSize(width: 600, height: 440) }
     if name == "block-chat-app" || name == "block-assistant-panel" { return CGSize(width: 760, height: 480) }
     if name == "block-update-required" { return CGSize(width: 520, height: 460) }
@@ -213,6 +229,7 @@ struct BlockPage: View {
     case "block-csv-import": LiteCsvImportBlock(csv: LiteCsvImportContent().exampleText) { _ in }
     case "block-expandable-table": LiteExpandableTableBlock(open: ["LT-2041"])
     case "block-roles-permissions": LiteRolesPermissionsBlock(permissions: $permissions)
+    case "block-workflow-builder": LiteWorkflowBuilderBlock(steps: $steps, testing: 2, selection: "sort") {}
     default: SharedBlock(name: name)
     }
   }
@@ -255,6 +272,24 @@ private struct SharedBlock: View {
   @State private var memories = LiteMemory.examples
   @State private var sources = LiteKnowledgeSource.examples
   @State private var defaultMethod = "card-1"
+  @State private var picture: String? = "2"
+  @State private var version = 1
+
+  private let voice = LiteVoiceAssistantContent().talk
+  private let tasks = LiteAgentWorkspaceContent().tasks
+  private let pictures = (1...4).map { LiteGeneratedImage(id: "\($0)", description: "Quiet hills \($0)", image: Self.hills($0)) }
+
+  /// Three hills, a little different each time.
+  private static func hills(_ number: Int) -> Image {
+    Image(size: CGSize(width: 240, height: 240)) { context in
+      context.fill(Path(CGRect(x: 0, y: 0, width: 240, height: 240)), with: .color(Color(red: 0.86, green: 0.92, blue: 1)))
+      for i in 0..<3 {
+        let shift = CGFloat((i * 90 + number * 55) % 240)
+        let hill = CGRect(x: shift - 200, y: 100 + CGFloat(i) * 40, width: 360, height: 260)
+        context.fill(Path(ellipseIn: hill), with: .color(Color(red: 0.15, green: 0.4, blue: 0.9).opacity(0.3 + Double(i) * 0.2)))
+      }
+    }
+  }
 
   private static func time(_ hour: Int) -> Date {
     Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: Date()) ?? Date()
@@ -267,6 +302,10 @@ private struct SharedBlock: View {
       text: "Post one picture and one line that says what changes for people. Keep the name and the price for Tuesday."
     ),
   ]
+
+  private func research(_ stage: LiteResearchStage) -> some View {
+    LiteResearchReportBlock(stage: stage, onStart: {}, onReset: {}, onOpenSource: { _ in }, onDownload: {})
+  }
 
   var body: some View {
     switch name {
@@ -325,6 +364,44 @@ private struct SharedBlock: View {
       LiteUserProfileBlock(isFollowing: $isOff, onMessage: {}, onOpenSite: {}, onOpenWork: { _ in })
     case "block-direct-messages":
       LiteDirectMessagesBlock(chats: LiteDirectChat.examples, openID: "bima", onOpen: { _ in }, onSend: { _, _ in })
+    case "block-voice-assistant":
+      LiteVoiceAssistantBlock(
+        state: .speaking,
+        said: Array(voice.prefix(2)),
+        time: "0:08",
+        level: 0.6,
+        isMuted: $isOff,
+        onStart: {},
+        onEnd: {}
+      )
+    case "block-voice-ended":
+      LiteVoiceAssistantBlock(state: .ended, said: voice, time: "0:19", isMuted: $isOff, onStart: {}, onEnd: {})
+    case "block-research-plan": research(.plan)
+    case "block-research-work": research(.work(step: 1))
+    case "block-research-report": research(.report)
+    case "block-image-studio":
+      LiteImageStudioBlock(images: pictures, selection: $picture, onCreate: { _ in }, onStop: {}, onMore: { _ in }, onDownload: { _ in })
+    case "block-agent-overview":
+      LiteAgentOverviewBlock(
+        agents: LiteAgentState.examples,
+        onStart: { _ in },
+        onStop: { _ in },
+        onAnswer: { _ in },
+        onAdd: {}
+      )
+    case "block-approvals-inbox": LiteApprovalsInboxBlock(answers: [:], onAnswer: { _, _ in })
+    case "block-agent-workspace":
+      LiteAgentWorkspaceBlock(
+        turns: LiteAgentWorkspaceContent().turns,
+        tasks: tasks,
+        publish: .waiting,
+        version: $version,
+        versions: 2,
+        onPublish: { _ in },
+        onSend: { _ in },
+        onStop: {}
+      )
+    case "block-run-trace": LiteRunTraceBlock(onRunAgain: {})
     case "block-help-center": LiteHelpCenterBlock(onOpenTopic: { _ in }, onOpenArticle: { _ in }, onContact: {})
     default: assistant
     }

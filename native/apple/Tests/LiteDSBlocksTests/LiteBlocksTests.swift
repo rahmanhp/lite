@@ -47,7 +47,27 @@ final class LiteBlocksTests: XCTestCase {
     XCTAssertEqual(LiteHelpCenterBlock.found(articles, query: ""), articles)
   }
 
+  func testTheStepOfAPlanThatRunsIsATask() {
+    let tasks = LiteResearchReportBlock.tasks(LiteResearchReportContent().steps, at: 1)
+    XCTAssertEqual(tasks.map(\.status), [.done, .running, .pending, .pending])
+    XCTAssertEqual(tasks.map { $0.details != nil }, [false, true, false, false])
+  }
+
+  func testAnAgentShowsTheStepsOfTheOnesItStarted() {
+    let agents = LiteRunTraceContent().agents
+    XCTAssertEqual(LiteRunTraceBlock.ids(of: "lead", in: agents), ["lead", "data", "chart"])
+    XCTAssertEqual(LiteRunTraceBlock.ids(of: "chart", in: agents), ["chart"])
+    XCTAssertEqual(LiteRunTraceBlock.ids(of: "nobody", in: agents), [])
+  }
+
   #if os(macOS)
+  func testAStepComesAfterTheChosenOne() {
+    let steps = LiteWorkflowItem.examples
+    let new = LiteWorkflowItem(id: "new", kind: .tool, title: "")
+    XCTAssertEqual(LiteWorkflowBuilderBlock.adding(new, after: "sort", to: steps).map(\.id), ["form", "sort", "new", "ticket", "send"])
+    XCTAssertEqual(LiteWorkflowBuilderBlock.adding(new, after: nil, to: steps).last?.id, "new")
+  }
+
   func testCSVCellsCanHoldCommasQuotesAndLines() {
     let rows = LiteCsvImportBlock.cells(in: "Name, Email\r\n\"Putri, Ana\",ana@example.com\n\n\"A \"\"B\"\"\",\"one\ntwo\"\n")
     XCTAssertEqual(rows, [["Name", "Email"], ["Putri, Ana", "ana@example.com"], ["A \"B\"", "one\ntwo"]])
