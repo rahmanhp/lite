@@ -23,7 +23,8 @@ jobs:
   apple:
     name: Swift (macOS and iOS)
     runs-on: macos-latest
-    timeout-minutes: 60
+    # The pictures take most of it: about 10 seconds for each page in each theme.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
       - run: swift test
@@ -44,6 +45,7 @@ jobs:
           native/apple/Gallery/gallery.sh ios "$device"
           native/apple/Gallery/gallery.sh ipad "$ipad"
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: gallery-apple
           path: native/apple/Gallery/.build/gallery/*.png
