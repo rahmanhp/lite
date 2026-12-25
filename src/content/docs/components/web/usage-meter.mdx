@@ -1,0 +1,52 @@
+<Preview label="Fine, near the limit and full." className="p-4 sm:px-6 sm:py-10">
+  <UsageMeterDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="What the storage is made of." className="p-4 sm:px-6 sm:py-10">
+  <UsageMeterDemo kind="parts" />
+</Preview>
+
+- One bar: how much is used.
+- `parts`: up to five kinds in one bar, with a legend under it.
+
+## States
+
+- Fine: blue.
+- Near the limit: orange, from 80% on. Change it with `warnAt`.
+- Full or over the limit: red, and the text says so.
+
+## Content
+
+- Always write the numbers with their unit: “88 of 100 GB”.
+- Say in `note` when it starts again.
+- Near the limit, offer a way on in `action`, such as Upgrade.
+
+## Accessibility
+
+- It is a `meter` with a name, and screen readers hear the numbers and what is left.
+- The state is in the words too, so nobody has to read the color.
+- For work that goes on, use [Progress](/components/web/progress).
+
+## Code
+
+```tsx
+import { UsageMeter } from "@/components/ui/usage-meter";
+
+<UsageMeter label="Storage" used={88} limit={100} format={(n) => `${n} GB`} note="Starts again on 1 January" />
+```
+
+| Prop   | Type                        | Default  |
+| ------ | --------------------------- | -------- |
+| label  | `string`                    | required |
+| used   | `number`                    | required |
+| limit  | `number`                    | required |
+| format | `(value: number) => string` | `1,240`  |
+| parts  | `UsagePart[]`               | —        |
+| warnAt | `number`                    | `0.8`    |
+| note   | `ReactNode`                 | —        |
+| action | `ReactNode`                 | —        |
+| labels | `Partial<Labels>`           | English  |

@@ -1,0 +1,57 @@
+<Preview label="Five states.">
+  <StatusIndicator tone="success">Online</StatusIndicator>
+  <StatusIndicator tone="warning">Slow</StatusIndicator>
+  <StatusIndicator tone="danger">Down</StatusIndicator>
+  <StatusIndicator tone="info">Updating</StatusIndicator>
+  <StatusIndicator>Offline</StatusIndicator>
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Live, with waves around the dot.">
+  <StatusIndicator tone="danger" pulse>Live</StatusIndicator>
+  <StatusIndicator tone="success" pulse>All systems work</StatusIndicator>
+</Preview>
+
+- `pulse`: for something that happens right now. Use it once on a page.
+- `hideLabel`: the dot alone, when the words stand right next to it. Screen readers still hear them.
+
+## Sizes
+
+<Preview label="Small, medium and large.">
+  <StatusIndicator size="sm" tone="success">Online</StatusIndicator>
+  <StatusIndicator tone="success">Online</StatusIndicator>
+  <StatusIndicator size="lg" tone="success">Online</StatusIndicator>
+</Preview>
+
+## Content
+
+- One or two words: Online, Away, Down.
+- Use the same word for the same state everywhere.
+- For a label on a thing, such as Draft or Paid, use a [Badge](/components/web/badge).
+
+## Accessibility
+
+- The word carries the meaning, and the color only helps to find it.
+- The neutral dot is an open ring, so off looks different from on without color.
+- With reduced motion the waves run once and stop.
+
+## Code
+
+```tsx
+import { StatusIndicator } from "@/components/ui/status-indicator";
+
+<StatusIndicator tone="success" pulse>
+  Online
+</StatusIndicator>
+```
+
+| Prop      | Type                                                            | Default     |
+| --------- | --------------------------------------------------------------- | ----------- |
+| children  | `ReactNode`                                                     | required    |
+| tone      | `"success"` / `"warning"` / `"danger"` / `"info"` / `"neutral"` | `"neutral"` |
+| pulse     | `boolean`                                                       | `false`     |
+| hideLabel | `boolean`                                                       | `false`     |
+| size      | `"sm"` / `"md"` / `"lg"`                                        | `"md"`      |

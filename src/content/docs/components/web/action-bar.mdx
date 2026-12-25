@@ -1,0 +1,48 @@
+<Preview label="Two invoices are selected." className="p-4 sm:px-6 sm:py-10">
+  <ActionBarDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- Nothing selected: the bar is not there, and nothing can reach it.
+- From one on: it comes up from below and counts along.
+- Cleared: it goes away without moving the page.
+
+## Layout
+
+- `fixed` puts it at the bottom of the window, `absolute` at the bottom of a `relative` parent, and `static` where you put it.
+- Leave room under the list, so the bar never covers the last row.
+- Two to four actions. They scroll sideways when they don't fit.
+
+## Content
+
+- Use one verb for each action: Archive, Download, Move.
+- Put Delete last, and ask first if it can't be undone.
+
+## Accessibility
+
+- Screen readers hear how many are selected each time it changes.
+- Escape in the bar clears the selection.
+- Put it right after the list in the page, so Tab goes from the list to the bar.
+
+## Code
+
+```tsx
+import { ActionBar } from "@/components/ui/action-bar";
+
+<ActionBar count={selected.length} onClear={() => setSelected([])}>
+  <Button variant="ghost" size="sm" onClick={archive}>
+    Archive
+  </Button>
+</ActionBar>
+```
+
+| Prop     | Type                                  | Default   |
+| -------- | ------------------------------------- | --------- |
+| count    | `number`                              | required  |
+| onClear  | `() => void`                          | required  |
+| children | `ReactNode`                           | required  |
+| position | `"fixed"` / `"absolute"` / `"static"` | `"fixed"` |
+| labels   | `Partial<Labels>`                     | English   |

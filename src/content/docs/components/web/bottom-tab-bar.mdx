@@ -1,0 +1,51 @@
+<Preview label="The bar of a shop app on a phone.">
+  <BottomTabBarDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- Active: the icon turns solid, in a blue pill, and its name turns blue.
+- `badge`: a count on the icon, or a dot with `badge={true}`. Say what it means in `badgeLabel`.
+
+## Layout
+
+- Three to five places. For more, put the rest behind the last one.
+- It sticks to the bottom and leaves room for the home bar of the phone.
+- Hide it from 768px on and use a [Sidebar](/components/web/sidebar) or a header there: `className="md:hidden"`.
+
+## Content
+
+- One word for each place, such as Home or Orders.
+- Only places, never actions. A button such as New belongs in the page or in a [Speed dial](/components/web/speed-dial).
+
+## Accessibility
+
+- The bar is a `nav` with a name, and the open place is marked with `aria-current`.
+- Every tab is at least 64px high, so it is easy to hit.
+- Names are always visible. An icon alone makes people guess.
+
+## Code
+
+```tsx
+import { BottomTabBar, BottomTabBarItem } from "@/components/ui/bottom-tab-bar";
+
+<BottomTabBar aria-label="Main" className="md:hidden">
+  <BottomTabBarItem asChild label="Home" icon={<HomeStrokeIcon />} activeIcon={<HomeSolidIcon />} active>
+    <Link href="/" />
+  </BottomTabBarItem>
+</BottomTabBar>
+```
+
+`BottomTabBarItem`:
+
+| Prop       | Type        | Default  |
+| ---------- | ----------- | -------- |
+| label      | `string`    | required |
+| icon       | `ReactNode` | required |
+| activeIcon | `ReactNode` | `icon`   |
+| active     | `boolean`   | `false`  |
+| badge      | `ReactNode` | —        |
+| badgeLabel | `string`    | —        |
+| asChild    | `boolean`   | `false`  |

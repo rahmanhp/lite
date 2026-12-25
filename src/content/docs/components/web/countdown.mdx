@@ -1,0 +1,48 @@
+<Preview label="Days, hours, minutes and seconds until a launch." className="p-4 sm:px-6 sm:py-10">
+  <CountdownDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="In a line of text, for a code that runs out.">
+  <CountdownDemo code />
+</Preview>
+
+- `boxes`: large numbers with their names, for a launch or a sale.
+- `inline`: one line such as 00:42, inside a sentence.
+- `units`: leave out the ones you don't need. The first unit takes what is left above it.
+
+## States
+
+- On the server: dashes, because only the browser knows the time there.
+- Ended: it stops at zero and calls `onEnd` once. Say what happens next.
+
+## Content
+
+- Only count down to a real moment. A fake one costs trust.
+- Write the date next to it as well, for people who plan ahead.
+
+## Accessibility
+
+- It is a `timer`, so screen readers can read it at any time but don't hear every second.
+- The numbers have the same width, so nothing moves around.
+- If something runs out, give people a way to get more time.
+
+## Code
+
+```tsx
+import { Countdown } from "@/components/ui/countdown";
+
+<Countdown to="2027-03-14T09:00:00+07:00" onEnd={refresh} />
+<Countdown to={expiresAt} variant="inline" units={["minutes", "seconds"]} />
+```
+
+| Prop    | Type                       | Default   |
+| ------- | -------------------------- | --------- |
+| to      | `Date \| number \| string` | required  |
+| units   | `Unit[]`                   | all four  |
+| variant | `"boxes"` / `"inline"`     | `"boxes"` |
+| onEnd   | `() => void`               | —         |
+| labels  | `Partial<Labels>`          | English   |

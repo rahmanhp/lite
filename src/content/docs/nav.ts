@@ -222,8 +222,8 @@ export const DOCS: DocSection[] = [
         figma: "236:5883",
         label: "Web",
         title: "Lite Web UI Kit",
-        description: "111 components for websites, web apps and dashboards, in React and Figma.",
-        badge: ["111 components", "React"],
+        description: "132 components for websites, web apps and dashboards, in React and Figma.",
+        badge: ["132 components", "React"],
         ready: true,
         pages: [
           {
@@ -267,6 +267,48 @@ export const DOCS: DocSection[] = [
             slug: "link",
             label: "Link",
             description: "Links take people to another page or place. Use them for navigation, and buttons for actions.",
+            ready: true,
+          },
+          {
+            slug: "speed-dial",
+            label: "Speed dial",
+            description: "A speed dial is one round button that opens a few ways to start something, such as a note, a photo or a recording.",
+            ready: true,
+          },
+          {
+            slug: "action-bar",
+            label: "Action bar",
+            description: "An action bar shows what people can do with the rows or files they selected, and goes away with the selection.",
+            ready: true,
+          },
+          {
+            slug: "floating-toolbar",
+            label: "Floating toolbar",
+            description: "A floating toolbar brings tools to the text people select, such as Bold, a link or a comment.",
+            ready: true,
+          },
+          {
+            slug: "hold-to-confirm",
+            label: "Hold to confirm",
+            description: "Hold to confirm is a button that needs a long press, for something that can't be undone.",
+            ready: true,
+          },
+          {
+            slug: "swipe-to-confirm",
+            label: "Swipe to confirm",
+            description: "Swipe to confirm is a handle that people pull across to say yes, such as to a payment on a phone.",
+            ready: true,
+          },
+          {
+            slug: "swipe-row",
+            label: "Swipe row",
+            description: "A swipe row is a list row with actions behind it, such as Archive and Delete, that show when people swipe.",
+            ready: true,
+          },
+          {
+            slug: "theme-toggle",
+            label: "Theme toggle",
+            description: "A theme toggle switches a site between Light and Dark, or lets it follow the device.",
             ready: true,
           },
           {
@@ -480,6 +522,18 @@ export const DOCS: DocSection[] = [
             ready: true,
           },
           {
+            slug: "filter-builder",
+            label: "Filter builder",
+            description: "A filter builder lets people put together their own conditions, joined by all or any, to narrow a long list.",
+            ready: true,
+          },
+          {
+            slug: "image-cropper",
+            label: "Image cropper",
+            description: "An image cropper chooses the part of a picture to use, for a profile photo or a cover.",
+            ready: true,
+          },
+          {
             slug: "alert",
             label: "Alert",
             description: "An alert shows a message inside the page: information, success, a warning or an error.",
@@ -519,6 +573,30 @@ export const DOCS: DocSection[] = [
             slug: "empty-state",
             label: "Empty state",
             description: "An empty state explains why a view has nothing to show yet and gives the next step.",
+            ready: true,
+          },
+          {
+            slug: "notification-center",
+            label: "Notification center",
+            description: "A notification center is a bell that counts what is new and opens the list of messages.",
+            ready: true,
+          },
+          {
+            slug: "status-indicator",
+            label: "Status indicator",
+            description: "A status indicator is a dot with a word that says how something is right now, such as Online or Down.",
+            ready: true,
+          },
+          {
+            slug: "usage-meter",
+            label: "Usage meter",
+            description: "A usage meter shows how much of a limit is used, such as storage, seats or messages, and warns near the end.",
+            ready: true,
+          },
+          {
+            slug: "countdown",
+            label: "Countdown",
+            description: "A countdown shows the time left until a moment, such as a launch, the end of a sale or a code that runs out.",
             ready: true,
           },
           {
@@ -576,6 +654,24 @@ export const DOCS: DocSection[] = [
             ready: true,
           },
           {
+            slug: "lightbox",
+            label: "Lightbox",
+            description: "A lightbox shows pictures over the whole window, with a way to turn, zoom and go back.",
+            ready: true,
+          },
+          {
+            slug: "morphing-dialog",
+            label: "Morphing dialog",
+            description: "A morphing dialog is a card that grows into a dialog, so people see where the details come from.",
+            ready: true,
+          },
+          {
+            slug: "coachmark",
+            label: "Coachmark",
+            description: "A coachmark points at one part of a page at a time and says what it is for, as a short tour.",
+            ready: true,
+          },
+          {
             slug: "tabs",
             label: "Tabs",
             description: "Tabs switch between views of the same content, such as Overview, Activity and Settings.",
@@ -609,6 +705,36 @@ export const DOCS: DocSection[] = [
             slug: "stepper",
             label: "Stepper",
             description: "A stepper shows the steps of a flow, such as checkout, and where people are in it.",
+            ready: true,
+          },
+          {
+            slug: "page-header",
+            label: "Page header",
+            description: "A page header is the top of a page in an app: where you are, what this page is and what you can do here.",
+            ready: true,
+          },
+          {
+            slug: "tree-view",
+            label: "Tree view",
+            description: "A tree view shows things inside other things, such as folders and files, and opens one level at a time.",
+            ready: true,
+          },
+          {
+            slug: "bottom-tab-bar",
+            label: "Bottom tab bar",
+            description: "A bottom tab bar holds the three to five main places of an app on a phone, within reach of the thumb.",
+            ready: true,
+          },
+          {
+            slug: "dock",
+            label: "Dock",
+            description: "A dock is a short row of large icons for the apps or tools people use most. The icon under the mouse grows.",
+            ready: true,
+          },
+          {
+            slug: "scroll-progress",
+            label: "Scroll progress",
+            description: "A scroll progress bar shows how far people are in a long page, with a button to go back to the top.",
             ready: true,
           },
           {

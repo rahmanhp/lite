@@ -1,0 +1,50 @@
+<Preview label="A card that opens into its details.">
+  <MorphingDialogDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons · Library: Motion
+
+## States
+
+- Card: a button with what people need to choose.
+- Open: the same picture and title, larger, with the rest under them.
+- Closed: it shrinks back into the place it came from.
+
+## Layout
+
+- Put the parts that are in both the card and the dialog in a `MorphingDialogPart` with the same `name`.
+- What only the dialog has goes in `MorphingDialogBody`, which fades in a little later.
+- Use it for one thing people look at, such as a photo or a product. For a question or a form, use a [Dialog](/components/web/dialog).
+
+## Accessibility
+
+- It is a real dialog: the focus stays in it, and Escape closes it.
+- `MorphingDialogTitle` names it for screen readers.
+- With reduced motion it opens in place without growing.
+
+## Code
+
+```tsx
+import { MorphingDialog, MorphingDialogTrigger, MorphingDialogContent, MorphingDialogPart, MorphingDialogTitle, MorphingDialogBody } from "@/components/ui/morphing-dialog";
+
+<MorphingDialog>
+  <MorphingDialogTrigger>
+    <MorphingDialogPart name="picture"><img src={src} alt="" /></MorphingDialogPart>
+    <MorphingDialogPart name="title">Hills at dawn</MorphingDialogPart>
+  </MorphingDialogTrigger>
+  <MorphingDialogContent>
+    <MorphingDialogPart name="picture"><img src={src} alt="" /></MorphingDialogPart>
+    <MorphingDialogTitle>Hills at dawn</MorphingDialogTitle>
+    <MorphingDialogBody>…</MorphingDialogBody>
+  </MorphingDialogContent>
+</MorphingDialog>
+```
+
+`MorphingDialog`:
+
+| Prop         | Type                      | Default |
+| ------------ | ------------------------- | ------- |
+| open         | `boolean`                 | —       |
+| onOpenChange | `(open: boolean) => void` | —       |
+
+`MorphingDialogPart` needs a `name`, and `MorphingDialogContent` takes a `closeLabel`.

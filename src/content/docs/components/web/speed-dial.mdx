@@ -1,0 +1,50 @@
+<Preview label="Three ways to start, above the button.">
+  <SpeedDialDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="The actions to the left, as icons only.">
+  <SpeedDialDemo side="left" />
+</Preview>
+
+- `side`: up and down show the names next to the icons. Left and right show the icons only.
+- `icon`: another icon than the plus. It turns by 45 degrees while the actions are open.
+
+## Layout
+
+- Put it in the bottom right corner, 16px from the edges, over the content.
+- Two to five actions. The one people use most is the closest to the button.
+- One on a page, and only for making something new.
+
+## Accessibility
+
+- It is a menu: Enter or Space opens it, the arrow keys move, and Escape closes it.
+- The focus goes back to the button when it closes.
+- The button is 56px and the actions are 44px, so both are easy to hit.
+
+## Code
+
+```tsx
+import { SpeedDial } from "@/components/ui/speed-dial";
+
+<SpeedDial
+  aria-label="Create"
+  className="fixed right-4 bottom-4"
+  actions={[
+    { label: "New note", icon: <NoteTextStrokeIcon />, onSelect: createNote },
+    { label: "Upload a photo", icon: <CameraStrokeIcon />, onSelect: upload },
+  ]}
+/>
+```
+
+| Prop         | Type                                        | Default  |
+| ------------ | ------------------------------------------- | -------- |
+| actions      | `SpeedDialAction[]`                         | required |
+| aria-label   | `string`                                    | required |
+| icon         | `ReactNode`                                 | a plus   |
+| side         | `"top"` / `"bottom"` / `"left"` / `"right"` | `"top"`  |
+| open         | `boolean`                                   | —        |
+| onOpenChange | `(open: boolean) => void`                   | —        |

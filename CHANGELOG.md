@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file. See [standa
 * 23 new inputs for the Web, from Number, Password, Phone and Tag input to Time, Color, Emoji and People picker, Rich text editor, Signature pad, Transfer list and Split button, each with its own page and live demos
 * The five Lite UI Kits have the 16 AI chat components too and use Lite Sans and Lite Mono; the Figma kits page says how to install the fonts
 * 18 components for AI agents and media on the Web, such as Plan, Task list, Run timeline, Diff viewer, Terminal, Voice input, Image generation and Workflow canvas
+* 21 components for navigation, overlays and feedback on the Web, such as Tree view, Page header, Dock, Lightbox, Coachmark, Notification center, Filter builder, Image cropper, Swipe row and Theme toggle, each with its own page and live demos
 * Longer durations and springs in the motion tokens
 * The site, the Lite logo and the Figma plugins are set in Lite Sans and Lite Mono, the new fonts of the Lite ecosystem
 * Links to Lite Fonts in the footer, the docs sidebar and the Lite ecosystem section on Home

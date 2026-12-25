@@ -1,0 +1,47 @@
+<Preview label="Pull the handle to the end.">
+  <SwipeToConfirmDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="Not possible yet.">
+  <SwipeToConfirmDemo disabled />
+</Preview>
+
+- Pulled: the color follows the handle. Let go early and it goes back.
+- Working: a spinner, until the promise from `onConfirm` is done. If it fails, the handle goes back.
+- Done: green, with a check mark.
+
+## Layout
+
+- Give it the full width of a phone, up to 360px.
+- Put it at the bottom, within reach of the thumb.
+- On a computer, use a normal [Button](/components/web/button).
+
+## Content
+
+- Say what happens and how much it costs: “Swipe to pay $24.00”.
+
+## Accessibility
+
+- The handle is a button. Enter, Space and screen readers confirm with one press.
+- A light press with a finger or a mouse only shakes the handle, so nothing happens by accident.
+- Screen readers hear when it works and when it is done.
+
+## Code
+
+```tsx
+import { SwipeToConfirm } from "@/components/ui/swipe-to-confirm";
+
+<SwipeToConfirm label="Swipe to pay $24.00" onConfirm={() => pay(order)} />
+```
+
+| Prop      | Type                             | Default  |
+| --------- | -------------------------------- | -------- |
+| label     | `string`                         | required |
+| onConfirm | `() => void \| Promise<unknown>` | required |
+| icon      | `ReactNode`                      | an arrow |
+| disabled  | `boolean`                        | `false`  |
+| labels    | `Partial<Labels>`                | English  |

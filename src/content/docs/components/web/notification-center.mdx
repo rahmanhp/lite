@@ -1,0 +1,57 @@
+<Preview label="A bell in a header." className="p-4 sm:px-6 sm:py-10">
+  <NotificationCenterDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="The list on its own, for a page." className="p-4 sm:px-6 sm:py-10">
+  <NotificationCenterDemo list />
+</Preview>
+
+- `NotificationCenter`: the bell and the list in a panel.
+- `NotificationList`: the list only, for a page or a side panel.
+
+## States
+
+<Preview label="Nothing yet." className="p-4 sm:px-6 sm:py-10">
+  <NotificationCenterDemo empty />
+</Preview>
+
+- Unread: medium text with a blue dot. The bell counts them, up to 99+.
+- Read: regular text and no dot.
+- All read: the Unread view says that there is nothing left.
+
+## Content
+
+- Say who did what: “Ayu left a comment”. Put the details in the second line.
+- Send only what people need to know. Too many make the bell useless.
+- Put a button in `actions` when people can answer right there.
+
+## Accessibility
+
+- The bell says how many are unread in its name.
+- Each row is one button, and its own actions are separate buttons.
+- Screen readers hear “Unread” before the title, because the dot is only a color.
+
+## Code
+
+```tsx
+import { NotificationCenter } from "@/components/ui/notification-center";
+
+<NotificationCenter
+  items={[{ id: "1", title: "Ayu left a comment", time: "5 min ago", unread: true }]}
+  onSelect={open}
+  onMarkAllRead={markAll}
+/>
+```
+
+| Prop          | Type                             | Default  |
+| ------------- | -------------------------------- | -------- |
+| items         | `NotificationEntry[]`            | required |
+| onSelect      | `(id: string) => void`           | —        |
+| onMarkAllRead | `() => void`                     | —        |
+| footer        | `ReactNode`                      | —        |
+| align         | `"start"` / `"center"` / `"end"` | `"end"`  |
+| labels        | `Partial<Labels>`                | English  |

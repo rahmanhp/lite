@@ -1,0 +1,56 @@
+<Preview label="The header of a project, with tabs." className="p-4 sm:px-6 sm:py-10">
+  <PageHeaderDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="A smaller page with a way back." className="p-4 sm:px-6 sm:py-10">
+  <PageHeaderDemo simple />
+</Preview>
+
+- With tabs: put a [Tabs](/components/web/tabs) list in it as the children. The tabs stand on the line of the header.
+- With `PageHeaderBack`: for a page one level down, when a [Breadcrumb](/components/web/breadcrumb) is too much.
+- `status`, `meta` and `media` are for a state, a few facts and a picture next to the title.
+
+## Layout
+
+- The actions stand beside the title, and go under it when the header is narrower than 640px.
+- Use at most two buttons and one “more” menu. The primary one comes last.
+- Use it once, at the top of the page.
+
+## Content
+
+- The title is the name of the thing: “Website redesign”, not “Project details”.
+- The description is one or two sentences. Leave it out when the title says enough.
+
+## Accessibility
+
+- The title is the `h1` of the page. Change it with `as` when the page has another one.
+- The reading order is the way back, the title, the facts, then the actions, at every width.
+
+## Code
+
+```tsx
+import { PageHeader, PageHeaderBack } from "@/components/ui/page-header";
+
+<PageHeader
+  nav={<PageHeaderBack href="/invoices">All invoices</PageHeaderBack>}
+  title="Invoice 1042"
+  status={<Badge variant="success">Paid</Badge>}
+  actions={<Button>Download</Button>}
+/>
+```
+
+| Prop        | Type                     | Default  |
+| ----------- | ------------------------ | -------- |
+| title       | `ReactNode`              | required |
+| description | `ReactNode`              | —        |
+| nav         | `ReactNode`              | —        |
+| media       | `ReactNode`              | —        |
+| status      | `ReactNode`              | —        |
+| meta        | `ReactNode`              | —        |
+| actions     | `ReactNode`              | —        |
+| as          | `"h1"` / `"h2"` / `"h3"` | `"h1"`   |
+| children    | `ReactNode`              | —        |

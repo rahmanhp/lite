@@ -122,6 +122,26 @@ import { WebPreview } from "@/components/ui/web-preview";
 import { VoiceInput } from "@/components/ui/voice-input";
 import { Transcript } from "@/components/ui/transcript";
 import { ImageGeneration } from "@/components/ui/image-generation";
+import { SpeedDial } from "@/components/ui/speed-dial";
+import { ActionBar } from "@/components/ui/action-bar";
+import { FloatingToolbar, FloatingToolbarButton, FloatingToolbarSeparator } from "@/components/ui/floating-toolbar";
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
+import { SwipeToConfirm } from "@/components/ui/swipe-to-confirm";
+import { SwipeRow } from "@/components/ui/swipe-row";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { FilterBuilder } from "@/components/ui/filter-builder";
+import { ImageCropper } from "@/components/ui/image-cropper";
+import { NotificationList, NotificationCenter } from "@/components/ui/notification-center";
+import { StatusIndicator } from "@/components/ui/status-indicator";
+import { UsageMeter } from "@/components/ui/usage-meter";
+import { Countdown } from "@/components/ui/countdown";
+import { Lightbox } from "@/components/ui/lightbox";
+import { Coachmark } from "@/components/ui/coachmark";
+import { PageHeader, PageHeaderMeta, PageHeaderBack } from "@/components/ui/page-header";
+import { TreeView } from "@/components/ui/tree-view";
+import { BottomTabBar, BottomTabBarItem } from "@/components/ui/bottom-tab-bar";
+import { Dock, DockItem, DockSeparator } from "@/components/ui/dock";
+import { ScrollProgress, ScrollToTop } from "@/components/ui/scroll-progress";
 import { SplitButton } from "@/components/ui/split-button";
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -389,6 +409,35 @@ export const UI_COMPONENTS = {
   FilterChips,
   Poll,
   Keypad,
+  SpeedDial,
+  ActionBar,
+  FloatingToolbar,
+  FloatingToolbarButton,
+  FloatingToolbarSeparator,
+  HoldToConfirm,
+  SwipeToConfirm,
+  SwipeRow,
+  ThemeToggle,
+  FilterBuilder,
+  ImageCropper,
+  NotificationList,
+  NotificationCenter,
+  StatusIndicator,
+  UsageMeter,
+  Countdown,
+  Lightbox,
+  Coachmark,
+  PageHeader,
+  PageHeaderMeta,
+  PageHeaderBack,
+  TreeView,
+  BottomTabBar,
+  BottomTabBarItem,
+  Dock,
+  DockItem,
+  DockSeparator,
+  ScrollProgress,
+  ScrollToTop,
 };
 
 /** Lite Icons used inside the live examples, named as in the MDX (`<PlusIcon />`). */

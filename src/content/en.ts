@@ -104,7 +104,7 @@ export const en = {
     getStarted: "Get started",
     browseComponents: "Browse components",
     stats: [
-      { value: "111", label: "Web components" },
+      { value: "132", label: "Web components" },
       { value: "5", label: "Platforms in one system" },
       { value: "1,253", label: "Icons from Lite Icons" },
       { value: "2", label: "Themes, Light and Dark" },

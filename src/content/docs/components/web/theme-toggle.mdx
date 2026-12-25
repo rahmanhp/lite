@@ -1,0 +1,48 @@
+<Preview label="This one switches the theme of this site.">
+  <ThemeToggleDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Three choices, with and without their names.">
+  <ThemeToggleStill value="light" />
+  <ThemeToggleDemo variant="segmented" showLabels />
+</Preview>
+
+- `button`: one press switches between Light and Dark. Use it in a header.
+- `segmented`: Light, Dark and System next to each other. Use it in the settings.
+- System follows the device, and is the best start for everyone.
+
+## Layout
+
+- Put the button at the end of the header, with the other icon buttons.
+- Load the saved theme before the first paint, so the page never flashes. A small script in the `head` does that.
+
+## Accessibility
+
+- The name of the button says what a press does: “Switch to dark”.
+- The three choices are one group of radio buttons, so the arrow keys move between them.
+- Colors change at once. Only the icon turns, and not with reduced motion.
+
+## Code
+
+```tsx
+import { ThemeToggle, useTheme } from "@/components/ui/theme-toggle";
+
+const [theme, setTheme] = useTheme();
+
+<ThemeToggle value={theme} onValueChange={setTheme} />
+```
+
+| Prop          | Type                              | Default    |
+| ------------- | --------------------------------- | ---------- |
+| value         | `"light"` / `"dark"` / `"system"` | required   |
+| onValueChange | `(theme: Theme) => void`          | required   |
+| variant       | `"button"` / `"segmented"`        | `"button"` |
+| showLabels    | `boolean`                         | `false`    |
+| size          | `"sm"` / `"md"` / `"lg"`          | `"md"`     |
+| labels        | `Partial<Labels>`                 | English    |
+
+`useTheme(storageKey)` saves the choice in the browser and writes it to `data-theme` on the page, which the Lite tokens read.

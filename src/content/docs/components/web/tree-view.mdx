@@ -1,0 +1,51 @@
+<Preview label="The files of a project.">
+  <TreeViewDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Pages without icons, with a count.">
+  <TreeViewDemo icons={false} />
+</Preview>
+
+- Icons: a function gets whether the item is open, so a folder can open too.
+- `detail`: a short text at the end of the row, such as a count.
+- Disabled items stay in the list, but nobody can choose them.
+
+## Layout
+
+- Give it at least 240px. Long names are cut off with dots, and the rows never wrap.
+- Open only the way to the current item at first. A tree with everything open is hard to scan.
+- Rows are 32px high, and 44px on touch screens.
+
+## Accessibility
+
+- The tree is one stop for Tab. The up and down arrows walk through the rows, right opens or goes in, and left closes or goes out.
+- Home and End go to the ends, and typing a letter jumps to the next name that starts with it.
+- Screen readers say the level, the place in the group, and whether an item is open.
+
+## Code
+
+```tsx
+import { TreeView } from "@/components/ui/tree-view";
+
+<TreeView
+  aria-label="Project files"
+  items={[{ id: "src", label: "src", children: [{ id: "page", label: "page.tsx" }] }]}
+  defaultExpanded={["src"]}
+  onValueChange={openFile}
+/>
+```
+
+| Prop                       | Type                      | Default  |
+| -------------------------- | ------------------------- | -------- |
+| items                      | `TreeViewItem[]`              | required |
+| aria-label                 | `string`                  | required |
+| value / defaultValue       | `string`                  | —        |
+| onValueChange              | `(id: string) => void`    | —        |
+| expanded / defaultExpanded | `string[]`                | `[]`     |
+| onExpandedChange           | `(ids: string[]) => void` | —        |
+
+A `TreeViewItem` has `id`, `label`, and if you want `icon`, `detail`, `children` and `disabled`.

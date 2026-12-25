@@ -1,0 +1,44 @@
+<Preview label="Select a few words to see the tools." className="p-4 sm:px-6 sm:py-10">
+  <FloatingToolbarDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- The bar shows while text inside it is selected, and goes away with the selection.
+- `pressed` marks a tool that is on, such as Bold.
+- Near the top of the window it goes under the selection.
+
+## Layout
+
+- Three to six tools. Put the ones people use most first.
+- Use icons for the tools everyone knows, and add a word to the rest.
+- The bar never leaves the width of the text.
+
+## Accessibility
+
+- Text selected with Shift and the arrow keys shows the bar too.
+- Alt + F10 moves to the tools, the arrow keys go from one to the next, and Escape puts the bar away.
+- A tool never takes the selection away from the text.
+- Offer the same tools in another place as well, because not everyone finds the bar.
+
+## Code
+
+```tsx
+import { FloatingToolbar, FloatingToolbarButton } from "@/components/ui/floating-toolbar";
+
+<FloatingToolbar
+  onSelectionChange={setText}
+  toolbar={<FloatingToolbarButton onClick={() => comment(text)}>Comment</FloatingToolbarButton>}
+>
+  <article>…</article>
+</FloatingToolbar>
+```
+
+| Prop              | Type                     | Default  |
+| ----------------- | ------------------------ | -------- |
+| toolbar           | `ReactNode`              | required |
+| children          | `ReactNode`              | required |
+| onSelectionChange | `(text: string) => void` | —        |
+| labels            | `Partial<Labels>`        | English  |

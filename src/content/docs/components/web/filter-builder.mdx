@@ -1,0 +1,54 @@
+<Preview label="Open invoices over 500, from a studio or due soon." className="p-4 sm:px-6 sm:py-10">
+  <FilterBuilderDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="Nothing added yet." className="p-4 sm:px-6 sm:py-10">
+  <FilterBuilderDemo simple />
+</Preview>
+
+- Empty: everything shows, and the text says so.
+- The rules follow the field: a number can be more or less, and a date can be before or after.
+- “Is empty” and “is not empty” need no value, so the field goes away.
+
+## Layout
+
+- Field, rule and value stand in one row, and under each other when it is narrower than 544px.
+- `maxDepth`: 1 for a flat list, 2 for groups in it. More is hard to read.
+- For two or three fixed filters, use [Filter chips](/components/web/filter-chips).
+
+## Accessibility
+
+- Every condition is a group with a number, so people know which one they are in.
+- Every field has a name, also where no label is visible.
+- “All of these” and “any of these” are words, not symbols.
+
+## Code
+
+```tsx
+import { FilterBuilder, type FilterGroup } from "@/components/ui/filter-builder";
+
+const [filters, setFilters] = useState<FilterGroup>({ id: "root", match: "all", rules: [] });
+
+<FilterBuilder
+  fields={[
+    { id: "name", label: "Name", type: "text" },
+    { id: "status", label: "Status", type: "select", options: [{ value: "open", label: "Open" }] },
+  ]}
+  value={filters}
+  onValueChange={setFilters}
+/>
+```
+
+| Prop          | Type                           | Default  |
+| ------------- | ------------------------------ | -------- |
+| fields        | `FilterField[]`                | required |
+| value         | `FilterGroup`                  | required |
+| onValueChange | `(value: FilterGroup) => void` | required |
+| maxDepth      | `number`                       | `2`      |
+| labels        | `Partial<Labels>`              | English  |
+
+A field has the `type` `text`, `number`, `date` or `select`. The value is plain data, so you can save it or send it to a server.

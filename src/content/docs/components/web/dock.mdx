@@ -1,0 +1,57 @@
+<Preview label="A dock with five apps and the trash.">
+  <DockDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+<Preview label="The same dock without the growing icons.">
+  <DockDemo magnify={1} />
+</Preview>
+
+- Hover: the icon grows by `magnify`, and the ones next to it a little less. The name shows above it.
+- Active: a blue icon with a dot under it.
+- `badge`: a count on the corner, for new messages.
+
+## Layout
+
+- Center it at the bottom, 16px or more from the edge.
+- Keep it to seven icons. On a phone, use a [Bottom tab bar](/components/web/bottom-tab-bar).
+- `DockSeparator` puts a line between two groups, such as apps and tools.
+
+## Accessibility
+
+- Each icon has its label as its name, and the label also shows when the icon has the focus.
+- The icons grow only for a mouse. On touch screens and with reduced motion they stay as they are.
+- The open one is marked with `aria-current`.
+
+## Code
+
+```tsx
+import { Dock, DockItem } from "@/components/ui/dock";
+
+<Dock aria-label="Apps" className="fixed bottom-4 left-1/2 -translate-x-1/2">
+  <DockItem asChild label="Home" active>
+    <Link href="/">
+      <HomeStrokeIcon aria-hidden="true" />
+    </Link>
+  </DockItem>
+</Dock>
+```
+
+`Dock`:
+
+| Prop       | Type     | Default  |
+| ---------- | -------- | -------- |
+| aria-label | `string` | required |
+| magnify    | `number` | `1.4`    |
+
+`DockItem`:
+
+| Prop    | Type        | Default  |
+| ------- | ----------- | -------- |
+| label   | `string`    | required |
+| active  | `boolean`   | `false`  |
+| badge   | `ReactNode` | —        |
+| asChild | `boolean`   | `false`  |

@@ -13,6 +13,7 @@ import { FeedbackPreview } from "./feedback";
 import { FormsPreview } from "./forms";
 import { InputsPreview } from "./inputs";
 import { NewInputsPreview } from "./new-inputs";
+import { NewNavigationPreview } from "./new-navigation";
 import { NavigationPreview } from "./navigation";
 import { OverlaysPreview } from "./overlays";
 
@@ -138,6 +139,27 @@ const SECTIONS = [
   ["filter-chips", copy.sections.filterChips.title],
   ["poll", copy.sections.poll.title],
   ["split-button", copy.sections.splitButton.title],
+  ["speed-dial", copy.sections.speedDial.title],
+  ["action-bar", copy.sections.actionBar.title],
+  ["floating-toolbar", copy.sections.floatingToolbar.title],
+  ["hold-to-confirm", copy.sections.holdToConfirm.title],
+  ["swipe-to-confirm", copy.sections.swipeToConfirm.title],
+  ["swipe-row", copy.sections.swipeRow.title],
+  ["theme-toggle", copy.sections.themeToggle.title],
+  ["filter-builder", copy.sections.filterBuilder.title],
+  ["image-cropper", copy.sections.imageCropper.title],
+  ["notification-center", copy.sections.notificationCenter.title],
+  ["status-indicator", copy.sections.statusIndicator.title],
+  ["usage-meter", copy.sections.usageMeter.title],
+  ["countdown", copy.sections.countdown.title],
+  ["lightbox", copy.sections.lightbox.title],
+  ["morphing-dialog", copy.sections.morphingDialog.title],
+  ["coachmark", copy.sections.coachmark.title],
+  ["page-header", copy.sections.pageHeader.title],
+  ["tree-view", copy.sections.treeView.title],
+  ["bottom-tab-bar", copy.sections.bottomTabBar.title],
+  ["dock", copy.sections.dock.title],
+  ["scroll-progress", copy.sections.scrollProgress.title],
 ] as const;
 
 export default function PreviewPage() {
@@ -177,6 +199,7 @@ export default function PreviewPage() {
         <ChatPreview />
         <AgentsPreview />
         <NewInputsPreview />
+        <NewNavigationPreview />
       </main>
     </div>
   );

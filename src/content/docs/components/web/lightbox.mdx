@@ -1,0 +1,45 @@
+<Preview label="Four pictures. Press one to open it." className="p-4 sm:px-6 sm:py-10">
+  <LightboxDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- Open: the picture fills the window, with its caption and a strip of the others.
+- Zoomed: twice the size. Drag it to look around.
+- One picture: no arrows, no counter and no strip.
+
+## Layout
+
+- The arrows show from 640px on. On a phone people swipe.
+- The background is the plain page color, so the picture is all there is.
+- Give small versions in `thumbnail` when the pictures are large.
+
+## Accessibility
+
+- Left and right turn the pictures, plus and minus zoom, and Escape closes.
+- Screen readers hear the number and what the picture shows after each turn.
+- Write in `alt` what the picture shows. The caption is for what it does not show.
+- The focus goes back to the picture people pressed.
+
+## Code
+
+```tsx
+import { Lightbox } from "@/components/ui/lightbox";
+
+const [open, setOpen] = useState<number | null>(null);
+
+<button onClick={() => setOpen(0)}>…</button>
+<Lightbox images={[{ src, alt: "Hills at dawn" }]} index={open} onIndexChange={setOpen} />
+```
+
+| Prop          | Type                              | Default  |
+| ------------- | --------------------------------- | -------- |
+| images        | `LightboxImage[]`                 | required |
+| index         | `number \| null`                  | required |
+| onIndexChange | `(index: number \| null) => void` | required |
+| thumbnails    | `boolean`                         | `true`   |
+| labels        | `Partial<Labels>`                 | English  |
+
+A `LightboxImage` has `src` and `alt`, and if you want `caption` and `thumbnail`.

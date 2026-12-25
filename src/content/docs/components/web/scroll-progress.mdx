@@ -1,0 +1,41 @@
+<Preview label="Scroll the text to see the line and the button." className="p-4 sm:px-6 sm:py-10">
+  <ScrollProgressDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+- `ScrollProgress`: a thin line at the top that grows while people read.
+- `ScrollToTop`: a round button with the progress as a ring. It shows after the first 10%.
+- `useScrollProgress`: the number itself, from 0 to 1, for a design of your own.
+
+## Layout
+
+- Put the line under the header, over the full width.
+- Put the button in the bottom right corner, away from a [Speed dial](/components/web/speed-dial).
+- Use them on long reading pages. On a short page they only distract.
+
+## Accessibility
+
+- The line has the role `progressbar` and a name.
+- The button can't be reached while it is hidden.
+- With reduced motion the page jumps to the top instead of gliding.
+
+## Code
+
+```tsx
+import { ScrollProgress, ScrollToTop } from "@/components/ui/scroll-progress";
+
+<ScrollProgress />
+<article>…</article>
+<ScrollToTop className="fixed right-4 bottom-4" />
+```
+
+| Prop      | Type                     | Default  |
+| --------- | ------------------------ | -------- |
+| target    | `RefObject<HTMLElement>` | the page |
+| showAfter | `number`                 | `0.1`    |
+| labels    | `Partial<Labels>`        | English  |
+
+`showAfter` is for `ScrollToTop` only.

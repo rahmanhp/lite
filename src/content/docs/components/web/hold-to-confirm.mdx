@@ -1,0 +1,51 @@
+<Preview label="Hold the button until it is full.">
+  <HoldToConfirmDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## Variants
+
+<Preview label="Blue, for something big that is not a danger.">
+  <HoldToConfirmDemo tone="primary" />
+</Preview>
+
+- `danger`: for something that is gone afterwards.
+- `primary`: for something big, such as publishing to everyone.
+
+## States
+
+- Holding: the color fills the button from left to right.
+- Let go early: it empties and says “Keep holding”.
+- Done: a check mark for two seconds.
+
+## Content
+
+- Say the action with the hold: “Hold to delete”. Without that word people press once and nothing happens.
+- Use it where a [Dialog](/components/web/dialog) would be too much. For something very large, ask in a dialog.
+
+## Accessibility
+
+- Space and Enter can be held as well.
+- Screen readers and voice control can't hold, so they get “Press again to confirm”.
+- Keep it at 1 to 2 seconds. Longer is hard for people with less strength in their hands.
+
+## Code
+
+```tsx
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
+
+<HoldToConfirm icon={<TrashStrokeIcon aria-hidden="true" />} onConfirm={remove}>
+  Hold to delete
+</HoldToConfirm>
+```
+
+| Prop      | Type                     | Default    |
+| --------- | ------------------------ | ---------- |
+| children  | `ReactNode`              | required   |
+| onConfirm | `() => void`             | required   |
+| duration  | `number`                 | `1200`     |
+| tone      | `"danger"` / `"primary"` | `"danger"` |
+| size      | `"sm"` / `"md"` / `"lg"` | `"md"`     |
+| icon      | `ReactNode`              | —          |
+| labels    | `Partial<Labels>`        | English    |

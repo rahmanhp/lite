@@ -1,0 +1,53 @@
+<Preview label="A tour of three steps." className="p-4 sm:px-6 sm:py-10">
+  <CoachmarkDemo />
+</Preview>
+
+React: `@liteds/react` · Icons: Lite Icons
+
+## States
+
+- First step: Next only. Later ones have Back as well.
+- Last step: Done, which calls `onComplete`.
+- Left early: the × or Escape. Don't start the same tour again by itself.
+
+## Layout
+
+- The card stands next to the lit part, on the `side` you ask for, or on another one when there is no room.
+- The page scrolls to each part by itself.
+- Three to five steps. For more, make a help page.
+
+## Content
+
+- The title says what people can do: “Find anything”.
+- The text is one or two short sentences. Show it the first time people see the page, not each time.
+
+## Accessibility
+
+- The focus goes to Next and stays in the card. When the tour ends, it goes back to where it was.
+- Screen readers hear the title and the text of each step.
+- People can always leave. A press next to the card does not end the tour by accident.
+
+## Code
+
+```tsx
+import { Coachmark } from "@/components/ui/coachmark";
+
+<Coachmark
+  open={open}
+  onOpenChange={setOpen}
+  steps={[
+    { target: "#search", title: "Find anything", description: "Search looks through projects and files." },
+    { target: "#new", title: "Start here", description: "A project holds your files.", side: "left" },
+  ]}
+/>
+```
+
+| Prop         | Type                      | Default  |
+| ------------ | ------------------------- | -------- |
+| steps        | `CoachmarkStep[]`         | required |
+| open         | `boolean`                 | required |
+| onOpenChange | `(open: boolean) => void` | required |
+| step         | `number`                  | —        |
+| onStepChange | `(step: number) => void`  | —        |
+| onComplete   | `() => void`              | —        |
+| labels       | `Partial<Labels>`         | English  |
