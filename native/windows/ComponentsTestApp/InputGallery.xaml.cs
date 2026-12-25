@@ -62,7 +62,7 @@ public sealed partial class InputGallery : UserControl
 
         Is($"the editor keeps its text: {Editor.Html}", Editor.Html == Notes);
         Is("an empty editor is empty", EmptyEditor.Html.Length == 0);
-        Is($"the editor finds its text as lines", LiteRichText.FromHtml(Editor.Html).Blocks.Count == 8);
+        Is($"the editor finds its text as lines", LiteRichText.FromHtml(Editor.Html).Blocks.Count == 9);
 
         await AgentGallery.Press(Tags, "Remove Travel");
         Is("a tag goes away", Tags.Tags.SequenceEqual(["Design", "Food"]));

@@ -132,10 +132,10 @@ public sealed class LiteRichText
     private const string ListMark = @"{\*\pn\pnlvlblt\pnf0\pnindent360{\pntxtb\'b7}}", NumberMark = @"{\*\pn\pnlvlbody\pndec\pnstart1\pnindent360{\pntxta.}}";
 
     /// <summary>The text for a RichEditBox. The colors are link, muted text and the background of code, as red, green and blue.</summary>
-    internal string ToRtf(string font, (byte R, byte G, byte B) link, (byte R, byte G, byte B) muted, (byte R, byte G, byte B) code)
+    internal string ToRtf(string font, (byte R, byte G, byte B) link, (byte R, byte G, byte B) muted, (byte R, byte G, byte B) code, (byte R, byte G, byte B) text)
     {
         static string Color((byte R, byte G, byte B) color) => $@"\red{color.R}\green{color.G}\blue{color.B};";
-        var rtf = new StringBuilder($@"{{\rtf1\ansi\deff0{{\fonttbl{{\f0 {font};}}{{\f1 Cascadia Mono;}}}}{{\colortbl ;{Color(link)}{Color(muted)}{Color(code)}}}");
+        var rtf = new StringBuilder($@"{{\rtf1\ansi\deff0{{\fonttbl{{\f0 {font};}}{{\f1 Cascadia Mono;}}}}{{\colortbl ;{Color(link)}{Color(muted)}{Color(code)}{Color(text)}}}");
         for (int i = 0; i < Blocks.Count; i++)
         {
             var kind = Blocks[i].Kind;
@@ -148,10 +148,10 @@ public sealed class LiteRichText
             });
             string look = kind switch
             {
-                LiteTextBlockKind.Heading => @"\plain\f0\fs30\b",
-                LiteTextBlockKind.Subheading => @"\plain\f0\fs24\b",
+                LiteTextBlockKind.Heading => @"\plain\f0\fs30\b\cf4",
+                LiteTextBlockKind.Subheading => @"\plain\f0\fs24\b\cf4",
                 LiteTextBlockKind.Quote => @"\plain\f0\fs21\cf2",
-                _ => @"\plain\f0\fs21",
+                _ => @"\plain\f0\fs21\cf4",
             };
             rtf.Append(look).Append(' ');
             foreach (var run in Blocks[i].Runs)

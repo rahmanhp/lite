@@ -78,7 +78,7 @@ public sealed partial class LiteRichTextEditor : LiteInputField
     {
         var text = LiteRichText.FromHtml(html);
         _shown = text.ToHtml();
-        _box.Document.SetText(TextSetOptions.FormatRtf, text.ToRtf(TextFont, Channels("LiteLinkColor"), Channels("LiteFgMutedColor"), Channels("LiteMutedColor")));
+        _box.Document.SetText(TextSetOptions.FormatRtf, text.ToRtf(TextFont, Channels("LiteLinkColor"), Channels("LiteFgMutedColor"), Channels("LiteMutedColor"), Channels("LiteFgColor")));
         _box.Document.ClearUndoRedoHistory();
         ShowBar();
     }
