@@ -1,7 +1,9 @@
 package liteds.blocks
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
@@ -104,6 +106,87 @@ class BlocksTest {
         compose.onNodeWithText("Budi Santoso").assertIsDisplayed()
         compose.onNodeWithContentDescription("Back to projects").performClick()
         compose.onNodeWithText("Brand refresh").assertIsDisplayed()
+    }
+
+    @Test
+    fun workEmailNamesTheCompany() {
+        var sent = ""
+        show { LiteSingleSignOnBlock({ sent = it }, {}, {}, {}, companyOf = { if (it == "example.com") "Lite Design" else null }) }
+        compose.onNodeWithText("Continue").assertIsNotEnabled()
+        field("Work email").performTextInput("ana@example.com")
+        compose.onNodeWithText("You will continue at Lite Design.", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("Continue").performClick()
+        assertEquals("ana@example.com", sent)
+    }
+
+    @Test
+    fun linkIsSentAgainAfterAWait() {
+        var sent = 0
+        show { LiteVerifyEmailBlock({}, { sent++ }, {}, {}, resendAfter = 2) }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithText("Send it again").performClick()
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(200)
+        compose.onNodeWithText("Send it again in 2s").assertIsNotEnabled()
+        compose.mainClock.advanceTimeBy(2500)
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(200)
+        compose.onNodeWithText("Send it again").assertIsEnabled()
+        assertEquals(1, sent)
+    }
+
+    @Test
+    fun saveBarShowsOnlyAfterAChange() {
+        var saved: LiteProfile? = null
+        val profile = LiteProfile("Ana", "Designer", "", "Jakarta (GMT+7)")
+        show { LiteProfileSettingsBlock(profile, { saved = it }, {}, {}) }
+        compose.onNodeWithText("Save").assertDoesNotExist()
+        field("Role").performTextInput("Lead ")
+        compose.onNodeWithText("Save").performClick()
+        assertEquals(profile.copy(role = "Lead Designer"), saved)
+        compose.onNodeWithText("Discard").performClick()
+        compose.onNodeWithText("Save").assertDoesNotExist()
+    }
+
+    @Test
+    fun oneChannelChangesAtATime() {
+        var changed: LiteNotificationEvent? = null
+        val events = LiteNotificationSettingsContent().events
+        show { LiteNotificationSettingsBlock(events, { changed = it }, LiteQuietHours(false, "22:00", "07:00"), {}, {}) }
+        compose.onNodeWithContentDescription("Comments by email").performClick()
+        assertEquals(events[2].copy(email = true), changed)
+    }
+
+    @Test
+    fun downloadLeavesOutAPart() {
+        var parts = emptyList<String>()
+        show { LitePrivacyDataBlock(true, {}, false, {}, { parts = it }, {}, {}) }
+        compose.onNodeWithText("Projects").performClick()
+        compose.onNodeWithText("Request download").performClick()
+        assertEquals(listOf("Profile", "Comments"), parts)
+    }
+
+    @Test
+    fun forgottenMemoryComesBack() {
+        val all = LiteAssistantMemoryContent().memories
+        val memories = all.toMutableStateList()
+        show {
+            LiteAssistantMemoryBlock(true, {}, memories, { memories.remove(it) }, { memory, index -> memories.add(index, memory) }, {}, {})
+        }
+        compose.onNodeWithContentDescription("Forget: ${all[1].text}").performClick()
+        assertEquals(2, memories.size)
+        compose.onNodeWithText("Undo").performClick()
+        compose.waitForIdle()
+        assertEquals(all, memories.toList())
+    }
+
+    @Test
+    fun chatSendsWithTheModelAndClears() {
+        var sent = "" to ""
+        show { LiteChatAppBlock(emptyList(), null, emptyList(), {}, {}, {}, { text, model -> sent = text to model }, {}) }
+        compose.onNodeWithText("Plan a launch week").performClick()
+        assertEquals("Plan a launch week" to "fast", sent)
     }
 
     private fun field(label: String) = compose.onNode(hasSetTextAction() and hasText(label))

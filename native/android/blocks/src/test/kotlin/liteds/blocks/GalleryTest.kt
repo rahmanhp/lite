@@ -5,7 +5,11 @@ import android.graphics.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ViewRootForTest
@@ -13,7 +17,9 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onLast
 import java.io.File
+import liteds.components.LiteConversationItem
 import liteds.components.LiteMaterialTheme
+import liteds.components.LiteModalBottomSheet
 import liteds.tokens.LiteSpace
 import org.junit.Rule
 import org.junit.Test
@@ -25,6 +31,7 @@ import org.robolectric.annotation.Config
 /** Draws every block in Light and Dark to build/gallery, to look at. Fails when one can't be drawn. */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @Config(qualifiers = "w392dp-h800dp-xhdpi")
+@OptIn(ExperimentalMaterial3Api::class)
 class GalleryTest(private val dark: Boolean) {
     @get:Rule
     val compose = createComposeRule()
@@ -109,6 +116,148 @@ class GalleryTest(private val dark: Boolean) {
     @Test
     @Config(qualifiers = "w720dp-h800dp-xhdpi")
     fun tabletop() = draw("tabletop") { LiteTabletopBlock(0.6f, {}, false, {}, {}, {}, {}, isTabletop = true) }
+
+    @Test
+    fun singleSignOn() = draw("single-sign-on") {
+        LiteSingleSignOnBlock({}, {}, {}, {}, initialEmail = "ana@example.com", companyOf = { "Lite Design" })
+    }
+
+    @Test
+    fun acceptInvite() = draw("accept-invite") { LiteAcceptInviteBlock({}, {}, {}) }
+
+    @Test
+    fun verifyEmail() = draw("verify-email") { LiteVerifyEmailBlock({}, {}, {}, {}) }
+
+    @Test
+    fun accountSwitcher() = draw("account-switcher") {
+        LiteStatsOverviewBlock(bottomBar = { Bar() })
+        LiteModalBottomSheet({}) { LiteAccountSwitcherBlock("ana", {}, {}, {}) }
+    }
+
+    @Test
+    fun profileSettings() = draw("profile-settings") {
+        val about = "I design the parts of Lite that you never notice."
+        LiteProfileSettingsBlock(LiteProfile("Ana Putri", "Product designer", about, "Jakarta (GMT+7)"), {}, {}, {})
+    }
+
+    @Test
+    fun notificationSettings() = draw("notification-settings") {
+        LiteNotificationSettingsBlock(LiteNotificationSettingsContent().events, {}, LiteQuietHours(true, "22:00", "07:00"), {}, {})
+    }
+
+    @Test
+    fun securitySettings() = draw("security-settings") { LiteSecuritySettingsBlock(true, {}, {}, {}, {}, {}, {}) }
+
+    @Test
+    fun appearanceSettings() = draw("appearance-settings") { LiteAppearanceSettingsBlock(LiteThemeChoice.System, {}, false, {}, {}) }
+
+    @Test
+    fun workspaceSettings() = draw("workspace-settings") {
+        LiteWorkspaceSettingsBlock(LiteWorkspace("Lite Design", "design", "English"), {}, {}, {}, {})
+    }
+
+    @Test
+    fun connectedApps() = draw("connected-apps") { LiteConnectedAppsBlock(LiteConnectedAppsContent().apps, {}, {}, {}) }
+
+    @Test
+    fun privacyData() = draw("privacy-data") { LitePrivacyDataBlock(true, {}, false, {}, {}, {}, {}, isRequested = true) }
+
+    @Test
+    fun noResults() = draw("no-results") {
+        val matches = listOf("Website redesign", "Website copy", "Redesign notes")
+        LiteNoResultsBlock("websit redesing", {}, listOf("Status: Done", "Owner: Ana"), {}, {}, matches, {}, {})
+    }
+
+    @Test
+    fun loadError() = draw("load-error") { LiteLoadErrorBlock({}, showsDetails = true, bottomBar = { Bar() }) }
+
+    @Test
+    fun accessDenied() = draw("access-denied") { LiteAccessDeniedBlock({}, {}, {}) }
+
+    @Test
+    fun accessRequested() = draw("access-denied-sent") { LiteAccessDeniedBlock({}, {}, {}, isSent = true) }
+
+    @Test
+    fun offline() = draw("offline") { LiteOfflineBlock(LiteConnection.Offline, {}, bottomBar = { Bar() }) }
+
+    @Test
+    fun online() = draw("offline-saved") { LiteOfflineBlock(LiteConnection.Online, {}, bottomBar = { Bar() }) }
+
+    @Test
+    fun updateRequired() = draw("update-required") { LiteUpdateRequiredBlock({}, {}) }
+
+    @Test
+    fun loadingPage() = draw("loading-page") { LiteLoadingPageBlock(bottomBar = { Bar() }) }
+
+    @Test
+    fun permissionRequest() = draw("permission-request") { LitePermissionRequestBlock(setOf("notifications"), {}, {}) }
+
+    @Test
+    fun chatApp() = draw("chat-app") { ChatApp(LaunchChat) }
+
+    @Test
+    fun newChat() = draw("chat-app-new") { ChatApp(emptyList()) }
+
+    @Test
+    @Config(qualifiers = "w880dp-h800dp-xhdpi")
+    fun wideChatApp() = draw("chat-app-unfolded") { ChatApp(LaunchChat) }
+
+    @Test
+    fun assistantHome() = draw("assistant-home") { LiteAssistantHomeBlock({}, {}, {}, onAdd = {}, bottomBar = { Bar() }) }
+
+    @Test
+    fun answerWithSources() = draw("answer-with-sources") {
+        Surface(Modifier.fillMaxSize()) { LiteAnswerWithSourcesBlock({}, {}, Modifier.statusBarsPadding()) }
+    }
+
+    @Test
+    fun assistantPanel() = draw("assistant-panel") { AssistantPanel(isOpen = true) }
+
+    @Test
+    fun closedAssistantPanel() = draw("assistant-panel-closed") { AssistantPanel(isOpen = false) }
+
+    @Test
+    @Config(qualifiers = "w880dp-h800dp-xhdpi")
+    fun wideAssistantPanel() = draw("assistant-panel-unfolded") { AssistantPanel(isOpen = true) }
+
+    @Test
+    fun shareConversation() = draw("share-conversation") {
+        LiteModalBottomSheet({}, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) { LiteShareConversationBlock({ _, _ -> }) }
+    }
+
+    @Test
+    fun assistantMemory() = draw("assistant-memory") {
+        LiteAssistantMemoryBlock(true, {}, LiteAssistantMemoryContent().memories, {}, { _, _ -> }, {}, {})
+    }
+
+    @Test
+    fun knowledgeSources() = draw("knowledge-sources") {
+        LiteKnowledgeSourcesBlock(LiteKnowledgeSourcesContent().sources, { _, _ -> }, {}, {}, {})
+    }
+
+    @Composable
+    private fun ChatApp(messages: List<LiteChatTurn>) {
+        val now = System.currentTimeMillis()
+        val chats = listOf("Launch week plan", "Names for the new plan", "Survey questions")
+            .mapIndexed { i, title -> LiteConversationItem(title, title, now - i * i * 86_400_000L * 4) }
+        LiteChatAppBlock(chats, if (messages.isEmpty()) null else chats[0].id, messages, {}, {}, {}, { _, _ -> }, {})
+    }
+
+    @Composable
+    private fun AssistantPanel(isOpen: Boolean) {
+        LiteAssistantPanelBlock(isOpen, {}, ReportChat, {}, {}, isWriting = true) {
+            Surface(Modifier.fillMaxSize()) {
+                Text("Revenue grew 12% compared with the second quarter.", Modifier.statusBarsPadding().padding(LiteSpace.S4))
+            }
+        }
+    }
+
+    private val LaunchChat = listOf(
+        LiteChatTurn("1", "We launch on Tuesday. What should I post on Monday?", isFromUser = true),
+        LiteChatTurn("2", "Post one picture and one line that says what changes for people. Keep the name and the price for Tuesday."),
+    )
+
+    private val ReportChat = listOf(LiteChatTurn("1", "Summarize it", isFromUser = true))
 
     @Composable
     private fun Bar() = LiteAppNavigationBar(LiteAppShellContent().destinations, 0, {})

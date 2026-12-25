@@ -1,7 +1,9 @@
 package liteds.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -88,36 +90,40 @@ public fun LiteExposedDropdownMenu(
     enabled: Boolean = true,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = enabled && it }, modifier = modifier) {
-        LiteTextField(
-            value = selectedIndex?.let(options::getOrNull).orEmpty(),
-            onValueChange = {},
-            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled),
-            label = { Text(label) },
-            supportingText = supportingText?.let { { Text(it) } },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            isError = isError,
-            enabled = enabled,
-            readOnly = true,
-            singleLine = true,
-        )
-        ExposedDropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            shape = MenuShape,
-            containerColor = LiteTheme.colors.bg,
-            border = BorderStroke(LiteBorder.Default, LiteTheme.colors.line),
-        ) {
-            options.forEachIndexed { index, option ->
-                DropdownMenuItem(
-                    text = { Text(option) },
-                    onClick = {
-                        onSelect(index)
-                        expanded = false
-                    },
-                    colors = menuItemColors(),
-                    contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding,
-                )
+    // The field is as wide as the modifier asks, for example with fillMaxWidth.
+    BoxWithConstraints(modifier) {
+        val width = Modifier.widthIn(min = minWidth)
+        ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = enabled && it }, modifier = width) {
+            LiteTextField(
+                value = selectedIndex?.let(options::getOrNull).orEmpty(),
+                onValueChange = {},
+                modifier = width.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled),
+                label = { Text(label) },
+                supportingText = supportingText?.let { { Text(it) } },
+                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+                isError = isError,
+                enabled = enabled,
+                readOnly = true,
+                singleLine = true,
+            )
+            ExposedDropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false },
+                shape = MenuShape,
+                containerColor = LiteTheme.colors.bg,
+                border = BorderStroke(LiteBorder.Default, LiteTheme.colors.line),
+            ) {
+                options.forEachIndexed { index, option ->
+                    DropdownMenuItem(
+                        text = { Text(option) },
+                        onClick = {
+                            onSelect(index)
+                            expanded = false
+                        },
+                        colors = menuItemColors(),
+                        contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding,
+                    )
+                }
             }
         }
     }
