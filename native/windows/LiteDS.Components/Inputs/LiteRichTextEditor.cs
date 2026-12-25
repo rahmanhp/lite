@@ -192,7 +192,7 @@ public sealed partial class LiteRichTextEditor : LiteInputField
             format.Size = kind == LiteTextBlockKind.Heading ? HeadingSize : kind == LiteTextBlockKind.Subheading ? SubheadingSize : TextSize;
             if (isHeading != wasHeading) format.Bold = isHeading ? FormatEffect.On : FormatEffect.Off;
             if (kind == LiteTextBlockKind.Quote) format.ForegroundColor = Parts.Color("LiteFgMutedColor");
-            else if (old == LiteTextBlockKind.Quote) format.ForegroundColor = TextConstants.AutoColor;
+            else if (old == LiteTextBlockKind.Quote) format.ForegroundColor = Parts.Color("LiteFgColor");
         }
         _box.Document.EndUndoGroup();
         Read();
@@ -208,7 +208,7 @@ public sealed partial class LiteRichTextEditor : LiteInputField
     private void ToggleCode(bool isCode) => Change(format =>
     {
         format.Name = isCode ? TextFont : CodeFont;
-        format.BackgroundColor = isCode ? TextConstants.AutoColor : Parts.Color("LiteMutedColor");
+        format.BackgroundColor = isCode ? Parts.Color("LiteFgColor") : Parts.Color("LiteMutedColor");
     });
 
     private void SetLink(string? address)
@@ -224,7 +224,7 @@ public sealed partial class LiteRichTextEditor : LiteInputField
             if (range.Length == 0) range.SetText(TextSetOptions.None, address);
             range.Link = $"\"{address}\"";
         }
-        range.CharacterFormat.ForegroundColor = address is null ? TextConstants.AutoColor : Parts.Color("LiteLinkColor");
+        range.CharacterFormat.ForegroundColor = address is null ? Parts.Color("LiteFgColor") : Parts.Color("LiteLinkColor");
         range.CharacterFormat.Underline = address is null ? UnderlineType.None : UnderlineType.Single;
         range.Collapse(false);
         Read();

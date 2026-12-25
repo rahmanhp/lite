@@ -61,10 +61,10 @@ public fun LiteMultiSegmentedButtons(
 }
 
 @Composable
-private fun segmentedBorder(): BorderStroke = BorderStroke(LiteBorder.Default, LiteTheme.colors.lineStrong)
+internal fun segmentedBorder(): BorderStroke = BorderStroke(LiteBorder.Default, LiteTheme.colors.lineStrong)
 
 @Composable
-private fun segmentedColors(): SegmentedButtonColors {
+internal fun segmentedColors(): SegmentedButtonColors {
     val colors = LiteTheme.colors
     return SegmentedButtonDefaults.colors(
         activeContainerColor = colors.primarySubtle,
