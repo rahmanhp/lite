@@ -591,11 +591,13 @@ private fun SwipeAction(action: LiteAction, modifier: Modifier, onClick: () -> U
         LiteDataTone.Neutral -> colors.fgMuted
         else -> action.tone.solid()
     }
+    // The solid red is dark in both themes; the other tones turn light in Dark.
+    val color = if (action.tone == LiteDataTone.Red) colors.primaryFg else colors.bg
     Column(
         modifier.fillMaxHeight().clipToBounds().background(container).clickable(action.enabled, onClick = onClick),
         Arrangement.spacedBy(2.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
     ) {
-        Icon(action.icon, null, Modifier.size(LitePlatform.IconControl), colors.bg)
-        Text(action.name, color = colors.bg, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelMedium)
+        Icon(action.icon, null, Modifier.size(LitePlatform.IconControl), color)
+        Text(action.name, color = color, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelMedium)
     }
 }
