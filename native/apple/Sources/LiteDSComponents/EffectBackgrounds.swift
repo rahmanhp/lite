@@ -433,19 +433,17 @@ public struct LiteProgressiveBlur: View {
   public var body: some View {
     let isAcross = edge == .leading || edge == .trailing
     ZStack {
-      ForEach(0..<2, id: \.self) { layer in
-        // Each layer starts nearer to the edge.
-        let start = Double(layer) * 0.25
-        Rectangle().fill(.ultraThinMaterial).mask {
-          LinearGradient(
-            stops: [.init(color: .clear, location: start), .init(color: .black, location: start + 0.5)], startPoint: away, endPoint: towards
-          )
-        }
+      Rectangle().fill(.ultraThinMaterial).mask {
+        LinearGradient(
+          stops: [.init(color: .clear, location: 0.05), .init(color: .black, location: 0.5)], startPoint: away, endPoint: towards
+        )
       }
-      // The material has a gray of its own, which would show as a box on the page.
+      // The material has a gray of its own, which would show as a box on the page. So the color of the page grows ahead of it.
       LinearGradient(
-        stops: [.init(color: background.opacity(0), location: 0), .init(color: background.opacity(0.9), location: 0.75)], startPoint: away,
-        endPoint: towards
+        stops: [
+          .init(color: background.opacity(0), location: 0), .init(color: background.opacity(0.6), location: 0.3),
+          .init(color: background.opacity(0.95), location: 0.6), .init(color: background, location: 1),
+        ], startPoint: away, endPoint: towards
       )
     }
     .frame(width: isAcross ? size : nil, height: isAcross ? nil : size)
