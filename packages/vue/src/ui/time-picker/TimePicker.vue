@@ -3,6 +3,7 @@ import { ClockStrokeIcon } from "@liteds/icons-vue";
 import { PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from "reka-ui";
 import { computed, type HTMLAttributes, ref, shallowRef, useTemplateRef, watch } from "vue";
 import { cn } from "@/lib/cn";
+import { openPanel } from "@/lib/focus";
 import { fieldAction, fieldBox, type FieldSize, fieldSizes } from "../input-utils";
 import { floatingPanel } from "../overlay-styles";
 import Column from "./Column.vue";
@@ -168,6 +169,7 @@ function onButtonKeydown(event: KeyboardEvent) {
     <PopoverPortal>
       <PopoverContent
         :aria-label="l.open"
+        @open-auto-focus="openPanel($event, { 'aria-label': l.open })"
         align="start"
         :side-offset="4"
         :collision-padding="16"

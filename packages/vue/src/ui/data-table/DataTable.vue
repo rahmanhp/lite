@@ -116,7 +116,7 @@ function onInputInput(event: Event) {
             v-for="column in columns"
             :key="column.key"
             :aria-sort="column.sortValue ? (dirOf(column.key) ?? 'none') : undefined"
-            :class="cn(column.align === 'end' && 'text-right', column.className)"
+            :class="cn(column.align === 'end' && 'text-right', column.class)"
           >
             <button
               v-if="column.sortValue"
@@ -160,7 +160,7 @@ function onInputInput(event: Event) {
                 @update:model-value="toggle([getRowId(row)], $event === true)"
               />
             </TableCell>
-            <TableCell v-for="column in columns" :key="column.key" :class="cn(column.align === 'end' && 'text-right', column.className)">
+            <TableCell v-for="column in columns" :key="column.key" :class="cn(column.align === 'end' && 'text-right', column.class)">
               <RenderNode :node="column.cell(row)" />
             </TableCell>
           </TableRow>

@@ -18,6 +18,8 @@ const emit = defineEmits<{ change: [rule: FilterRule]; remove: [] }>();
 const field = computed(() => fields.find((one) => one.id === rule.field) ?? fields[0]);
 
 function setField(id: string) {
+  // Reka UI also tells when the same field is picked again; the value stays then.
+  if (id === field.value.id) return;
   const type = fields.find((one) => one.id === id)?.type ?? "text";
   const operator = OPERATORS[type].includes(rule.operator) ? rule.operator : OPERATORS[type][0];
   emit("change", { ...rule, field: id, operator, value: "" });

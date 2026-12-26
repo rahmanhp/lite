@@ -18,8 +18,9 @@ export function generateStaticParams() {
   );
 }
 
-export async function GET(_: Request, { params }: { params: Promise<{ framework: Framework; file: string }> }) {
-  const { framework, file } = await params;
+export async function GET(_: Request, { params }: { params: Promise<{ framework: string; file: string }> }) {
+  const { file, ...rest } = await params;
+  const framework = rest.framework as Framework;
   const item = getRegistry(framework).find((one) => one.name === PREFIX + file.replace(/\.json$/, ""));
   if (!item) return new Response("Not found", { status: 404 });
   // The first file is the block itself; its helper parts come after it.

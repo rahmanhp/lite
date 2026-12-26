@@ -37,7 +37,7 @@ const COLUMNS: DataTableColumn<Invoice>[] = [
     key: "status",
     header: s.table.columns.status,
     cell: (row) => h(Badge, { variant: BADGE[row.status] }, () => [s.table.statuses[row.status]]),
-    className: "w-30",
+    class: "w-30",
   },
   {
     key: "amount",

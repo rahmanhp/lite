@@ -3,6 +3,7 @@ import { CaretUpDownStrokeIcon } from "@liteds/icons-vue";
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, type PopoverTriggerProps } from "reka-ui";
 import { computed, type HTMLAttributes, ref } from "vue";
 import { cn } from "@/lib/cn";
+import { openPanel } from "@/lib/focus";
 import { countryNames, flagOf } from "../countries";
 import { type FieldSize, fieldSizes, useControlled } from "../input-utils";
 import { floatingPanel } from "../overlay-styles";
@@ -87,6 +88,7 @@ function onCountryListPick(code: string) {
     <PopoverPortal>
       <PopoverContent
         :aria-label="l.search"
+        @open-auto-focus="openPanel($event, { 'aria-label': l.search })"
         align="start"
         :side-offset="4"
         :collision-padding="16"

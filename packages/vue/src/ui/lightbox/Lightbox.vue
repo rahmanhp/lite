@@ -159,7 +159,6 @@ function onDialogContentCloseAutoFocus(event: Event) {
             @pointercancel="onPointerUp"
             @dblclick="toggleZoom"
           >
-            <!-- eslint-disable-next-line @next/next/no-img-element -- a plain image, so the component works outside Next.js too -->
             <img
               :key="at"
               :src="image.src"

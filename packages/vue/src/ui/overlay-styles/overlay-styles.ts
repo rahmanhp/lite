@@ -13,7 +13,7 @@ export const menuPanel = `${floatingPanel} flex min-w-56 flex-col gap-0.5 rounde
 export const menuItem =
   "relative flex h-8 cursor-pointer items-center gap-2 rounded-sm px-2 text-small text-fg outline-none select-none data-[highlighted]:bg-muted data-[selected=true]:bg-muted [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-fg-muted";
 
-/** Disabled Radix rows (`data-disabled` with no value; cmdk writes `data-disabled="false"`, see Command). */
+/** Disabled rows (`data-disabled` with no value). */
 export const menuItemDisabled = "data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 /** Danger rows: label and icon in `danger`. */

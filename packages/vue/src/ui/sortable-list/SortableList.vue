@@ -3,6 +3,7 @@ import { type DragEndEvent, DragDropProvider, type DragOverEvent, type DragStart
 import { ArrowDownStrokeIcon, ArrowUpStrokeIcon } from "@liteds/icons-vue";
 import { computed, type HTMLAttributes, ref, shallowRef } from "vue";
 import { cn } from "@/lib/cn";
+import { keepFocus } from "@/lib/focus";
 import { arrayMove, defaultSensors, dragPlugins, upAndDown } from "../drag-utils";
 import { IconButton } from "../icon-button";
 import { fill, useControlled } from "../input-utils";
@@ -55,6 +56,7 @@ const say = (text: string, id: unknown) =>
 const move = (from: number, to: number) => {
   if (to < 0 || to >= items.value.length) return;
   const { label } = items.value[from];
+  keepFocus();
   items.value = arrayMove(items.value, from, to);
   said.value = fill(l.value.moved, { name: label, position: to + 1, total: items.value.length });
 };
@@ -68,6 +70,7 @@ const onDragOver = (event: DragOverEvent) => {
   event.preventDefault();
   const { source, target } = event.operation;
   if (!source || !target || source.id === target.id || at(target.id) < 0) return;
+  keepFocus();
   draft.value = arrayMove(shown.value, at(source.id), at(target.id));
   said.value = say(l.value.moved, source.id);
 };

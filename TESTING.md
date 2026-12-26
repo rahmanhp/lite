@@ -37,6 +37,7 @@ only the specs a change touches. When Actions can't run (billing or quota), run 
 | Figma plugins: generated `code.js` and `ui.html` are fresh, manifests (Lite name, no network), Theme Designer, Token export formats, contrast levels, spacing scale, renamer rules, variant names, Indonesian content | `figma-plugins/__tests__/plugins.test.ts` |
 | Every token output is fresh (CSS, Swift, Kotlin, XAML, token names) | `scripts/__tests__/build-tokens.test.ts` |
 | Vue package: same exports, shared code and block markup as React (`tests/parity`) | `packages/vue/__tests__/parity.test.ts` |
+| Every framework has an example for each Web component | `src/lib/__tests__/frameworks.test.ts` |
 | Web components (jsdom): `cn` merge and the actions (`actions.test.tsx`), form controls, Field wiring and Calendar month and year dropdowns (`forms.test.tsx`), feedback roles (`feedback.test.tsx`), display and disclosure (`display.test.tsx`), overlays, menus and Command (`overlays.test.tsx`), advanced inputs and navigation (`navigation.test.tsx`), Data Table, Code Block and Chart (`data.test.tsx`) | `src/components/ui/__tests__/*.test.tsx` |
 
 ```bash

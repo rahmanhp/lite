@@ -22,7 +22,20 @@ that shared data is equal. A type check alone let dozens of real mistakes throug
 primitive libraries are listed in `markup.ts`; add one only when both mean the same to the reader. `LIBRARY_BLOCKS` names the
 four blocks that are only checked for rendering, with the reason.
 
-The test sees the first render only. Opening, typing, dragging and animation are checked in the browser.
+The test sees the first render only. `tests/parity/browser` shows the same block or preview page in both frameworks, presses
+every control in both and prints where the page differs. It is run by hand, because timers and library attributes always
+leave some lines:
+
+```bash
+PARITY=react npx vite --config tests/parity/browser/vite.config.mts --port 4001
+PARITY=vue npx vite --config tests/parity/browser/vite.config.mts --port 4002
+npx tsx tests/parity/browser/compare.ts blocks/sign-in demos/inputs#calendar   # --ssr also checks hydration
+```
+
+Dragging and animation are looked at by eye.
+
+Docs: each framework has an entry in `src/lib/frameworks.ts` and one example per Web component in its `examples` folder. The
+docs pages then show a tab for it, and blocks load their code from `/code/<framework>/<block>.json`.
 
 Rules:
 
@@ -62,11 +75,21 @@ Easy to get wrong:
 - `$slots.x` is there even when its content is an empty `v-if`: use `isFilled($slots.x)` from `lib/children.ts`.
 - Refs unwrap in templates, so `:is="Icon"`, never `Icon.value`. Numbers in `:style` get no `px`.
 - A statement React runs while rendering becomes a `watch` or a `computed`.
+- `{{ value }}` prints a `VNode` as JSON and crashes: show it with `RenderNode`, or `<component :is>`.
+- `ref` on a component gives the component: use `elementOf()` from `lib/focus.ts`. `autofocus` only works while the page
+  loads: use `v-focus`. React's `onFocus` and `onBlur` bubble: use `@focusin` and `@focusout`.
+- Focus is lost when Vue moves or replaces the element that holds it. Call `keepFocus()` before rows change order, and make
+  two buttons in `v-if` / `v-else` one button with changing props.
+- An effect only follows what it reads right away, not what a timer or an observer reads later: read it first, or use `watch`.
+- A bare `aria-hidden` becomes `aria-hidden=""`: write `aria-hidden="true"`. Keep the content of `<pre>` on one line.
+- Reka UI names a popover after its trigger and leaves the focus outside when nothing in it can take it: use `openPanel()`.
+  Its Select also tells when the same option is picked again.
 - Native attributes come from `interface Props extends /* @vue-ignore */ ButtonHTMLAttributes`; generic components need the
   type inline in `defineProps`, or the declaration files break.
 
 ```bash
 npx tsx scripts/port/vue.ts ui/new-one blocks/new-one   # first draft of a new React file; keeps existing files
+npx tsx scripts/port/examples.ts                        # reads the examples of the docs; then vue.ts examples/<name>
 npx vue-tsc -p packages/vue                             # types
 npx vitest run --project vue                            # parity
 npm run packages                                        # build to packages/vue/dist

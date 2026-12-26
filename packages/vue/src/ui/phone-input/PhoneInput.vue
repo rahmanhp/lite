@@ -3,6 +3,7 @@ import { ChevronDownStrokeIcon } from "@liteds/icons-vue";
 import { PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from "reka-ui";
 import { computed, type HTMLAttributes, ref, useTemplateRef } from "vue";
 import { cn } from "@/lib/cn";
+import { openPanel } from "@/lib/focus";
 import { countryNames, countryOfNumber, flagOf, getCountry } from "../countries";
 import { CountryList } from "../country-picker";
 import { fieldBox, type FieldSize, fieldSizes, fieldText, type InputAttrs, useCaret, useControlled, useShown } from "../input-utils";
@@ -139,6 +140,7 @@ function onCountryListPick(code: string) {
       <!-- After a choice people go on with the number, not with the button. -->
       <PopoverContent
         :aria-label="l.country"
+        @open-auto-focus="openPanel($event, { 'aria-label': l.country })"
         align="start"
         :side-offset="4"
         :collision-padding="16"

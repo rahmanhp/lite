@@ -7,7 +7,7 @@ import { linkVariants } from "./link";
 interface Props extends /* @vue-ignore */ ButtonHTMLAttributes {
   class?: HTMLAttributes["class"];
   tone?: "muted" | "default";
-  /** Render the child (for example Next.js `<Link>`) with the link styles. */
+  /** Render the child (for example `<RouterLink>` or `<NuxtLink>`) with the link styles. */
   asChild?: boolean;
 }
 const { class: className, tone, asChild = false } = defineProps<Props>();

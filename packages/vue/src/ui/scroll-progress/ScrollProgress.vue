@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "vue";
 import { cn } from "@/lib/cn";
 import { LABELS, useScrollProgress } from "./scroll-progress";
 
-/** A thin line that grows while people read. It sticks to the top; use `className` for another place. */
+/** A thin line that grows while people read. It sticks to the top; use `class` for another place. */
 
 interface Props extends /* @vue-ignore */ HTMLAttributes {
   class?: HTMLAttributes["class"];

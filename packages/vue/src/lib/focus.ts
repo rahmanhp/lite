@@ -1,4 +1,4 @@
-import type { ComponentPublicInstance, ObjectDirective } from "vue";
+import { type ComponentPublicInstance, nextTick, type ObjectDirective } from "vue";
 
 /** The element behind a template ref, which holds the component when the ref is on one: `elementOf(undo.value)?.focus()`. */
 export const elementOf = <T extends HTMLElement = HTMLElement>(target: ComponentPublicInstance | HTMLElement | null | undefined) =>
@@ -14,6 +14,17 @@ export const vFocus: ObjectDirective<HTMLElement> = {
     target?.focus();
   },
 };
+
+/**
+ * Call it before a change that puts rows in another order: Vue may move the row that holds the focus, and an element that
+ * moves in the page loses it.
+ */
+export function keepFocus() {
+  const held = document.activeElement;
+  void nextTick(() => {
+    if (held instanceof HTMLElement && held.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
+  });
+}
 
 /**
  * For `@open-auto-focus` of a popover, where Reka does two things differently from a dialog. A panel with its own name

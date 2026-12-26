@@ -7,7 +7,7 @@ export type DataTableColumn<Row> = {
   /** Makes the header a sort button; the value is compared as a number or as text. */
   sortValue?: (row: Row) => number | string;
   align?: "start" | "end";
-  className?: string;
+  class?: string;
 };
 
 export type DataTableLabels = {

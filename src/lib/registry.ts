@@ -80,12 +80,12 @@ export function getRegistry(framework: Framework = "react"): RegistryItem[] {
 
 function readRegistry(framework: Framework): RegistryItem[] {
   const source: Source = SOURCES[framework];
-  const pkg = JSON.parse(readFileSync(join(ROOT, source.pkg), "utf8")) as { dependencies: Record<string, string> };
-  const list = (folder: string) => readdirSync(join(ROOT, folder)).sort();
+  const pkg = JSON.parse(readFileSync(join(/*turbopackIgnore: true*/ ROOT, source.pkg), "utf8")) as { dependencies: Record<string, string> };
+  const list = (folder: string) => readdirSync(join(/*turbopackIgnore: true*/ ROOT, folder)).sort();
   const codeIn = (folder: string) => list(folder).filter((f) => source.code.test(f));
   const file = (kind: "ui" | "blocks" | "lib", path: string): File => ({
     path: `${kind}/${path}`,
-    content: readFileSync(join(ROOT, source[kind], path), "utf8"),
+    content: readFileSync(join(/*turbopackIgnore: true*/ ROOT, source[kind], path), "utf8"),
   });
 
   const item = (type: RegistryType, name: string, files: File[]): RegistryItem => {
@@ -156,7 +156,7 @@ function readRegistry(framework: Framework): RegistryItem[] {
 
 /** The names of the code files in a folder of React blocks. */
 const codeOf = (folder: string) =>
-  readdirSync(join(ROOT, folder))
+  readdirSync(join(/*turbopackIgnore: true*/ ROOT, folder))
     .filter((f) => SOURCES.react.code.test(f) && !f.startsWith("index."))
     .map(nameOf)
     .sort();

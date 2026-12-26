@@ -3,6 +3,7 @@ import { ChevronDownStrokeIcon } from "@liteds/icons-vue";
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, type PopoverTriggerProps } from "reka-ui";
 import { computed, type HTMLAttributes } from "vue";
 import { cn } from "@/lib/cn";
+import { openPanel } from "@/lib/focus";
 import { type FieldSize, fieldSizes, useControlled } from "../input-utils";
 import { floatingPanel } from "../overlay-styles";
 import { LABELS } from "./color-picker";
@@ -62,7 +63,14 @@ const value = useControlled(
     </PopoverTrigger>
     <input v-if="name" type="hidden" :name="name" :value="value" />
     <PopoverPortal>
-      <PopoverContent :aria-label="l.panel" align="start" :side-offset="4" :collision-padding="16" :class="cn(floatingPanel, 'p-3')">
+      <PopoverContent
+        :aria-label="l.panel"
+        align="start"
+        :side-offset="4"
+        :collision-padding="16"
+        :class="cn(floatingPanel, 'p-3')"
+        @open-auto-focus="openPanel($event, { 'aria-label': l.panel })"
+      >
         <ColorPanel :model-value="value || '#1955ff'" @update:model-value="value = $event" :presets="presets" :labels="labels" />
       </PopoverContent>
     </PopoverPortal>

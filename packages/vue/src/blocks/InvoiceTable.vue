@@ -43,7 +43,7 @@ const COLUMNS: DataTableColumn<Invoice>[] = [
     key: "status",
     header: content.columns.status,
     cell: (row) => h(Badge, { variant: BADGE[row.status] }, () => [content.statuses[row.status]]),
-    className: "w-30",
+    class: "w-30",
   },
   { key: "amount", header: content.columns.amount, cell: (row) => money.format(row.amount), sortValue: (row) => row.amount, align: "end" },
 ];
