@@ -57,14 +57,16 @@ internal static class MotionCamera
     public static async Task Drag(FrameworkElement element, double fromX, double fromY, double toX, double toY, int milliseconds, bool isPressed = false)
     {
         var start = element.TransformToVisual(null).TransformPoint(default);
-        void Go(double share) => SetCursorPos((int)(_corner.X + start.X + fromX + ((toX - fromX) * share)), (int)(_corner.Y + start.Y + fromY + ((toY - fromY) * share)));
+        // As input from a mouse: only setting the place of the pointer tells the app nothing.
+        void Go(double share) => mouse_event(
+            0x8001, (int)((_corner.X + start.X + fromX + ((toX - fromX) * share)) * 65536 / GetSystemMetrics(0)) + 1,
+            (int)((_corner.Y + start.Y + fromY + ((toY - fromY) * share)) * 65536 / GetSystemMetrics(1)) + 1, 0, 0);
         Go(0);
         await Task.Delay(30);
         if (isPressed) mouse_event(2, 0, 0, 0, 0);
         for (int step = 1; step <= 12; step++)
         {
             Go(step / 12d);
-            mouse_event(1, 0, 0, 0, 0);
             await Task.Delay(milliseconds / 12);
         }
         if (isPressed) mouse_event(4, 0, 0, 0, 0);
@@ -140,6 +142,7 @@ internal static class MotionCamera
     [DllImport("user32.dll")] private static extern bool SetForegroundWindow(nint window);
     [DllImport("user32.dll")] private static extern bool ClientToScreen(nint window, ref NativePoint point);
     [DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] private static extern int GetSystemMetrics(int index);
     [DllImport("user32.dll")] private static extern void mouse_event(uint flags, int x, int y, uint data, nuint extra);
     [DllImport("user32.dll")] private static extern nint GetDC(nint window);
     [DllImport("user32.dll")] private static extern int ReleaseDC(nint window, nint context);

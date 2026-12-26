@@ -53,7 +53,7 @@ public sealed partial class LiteAudioPlayer : UserControl
         };
         _slider.GotFocus += (_, _) => _ring.BorderBrush = _slider.FocusState == FocusState.Keyboard ? _kit?.Brush("LiteRing") : null;
         _slider.LostFocus += (_, _) => _ring.BorderBrush = null;
-        Unloaded += (_, _) => _media.Close();
+        Kit.Gone(this, _media.Close);
         _kit = new Kit(this, Update);
         _kit.Update();
     }

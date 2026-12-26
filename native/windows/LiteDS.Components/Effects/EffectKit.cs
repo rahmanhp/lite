@@ -102,7 +102,7 @@ internal static class EffectKit
             CompositionTarget.Rendering -= Tick;
             if (Kit.Moves) CompositionTarget.Rendering += Tick;
         };
-        element.Unloaded += (_, _) => CompositionTarget.Rendering -= Tick;
+        Kit.Gone(element, () => CompositionTarget.Rendering -= Tick);
         return element;
     }
 

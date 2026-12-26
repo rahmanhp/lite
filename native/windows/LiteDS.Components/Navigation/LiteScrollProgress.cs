@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 using Windows.System;
@@ -20,17 +21,21 @@ public sealed partial class LiteScrollProgress : UserControl
 
     private readonly Kit _kit;
     private readonly ScrollWatch _watch;
-    private readonly ProgressBar _bar = new() { Maximum = 1, MinHeight = 3, Height = 3 };
+    // Only for Narrator. Its own line comes loose from the start when the value goes down fast.
+    private readonly ProgressBar _bar = new() { Maximum = 1, MinHeight = 3, Height = 3, Opacity = 0 };
+    private readonly ScaleTransform _share = new() { ScaleX = 0 };
 
     /// <summary>Creates it without a place to watch.</summary>
     public LiteScrollProgress()
     {
-        _watch = new ScrollWatch(this, value => _bar.Value = value);
+        _watch = new ScrollWatch(this, value => _share.ScaleX = _bar.Value = value);
         _kit = new Kit(this, () =>
         {
-            _bar.Style = this.Find("ChatBar");
             AutomationProperties.SetName(_bar, NavigationKit.Words.ReadingProgress);
-            Content = _bar;
+            if (_bar.Parent is Grid old) old.Children.Clear();
+            var track = new Border { Height = 1, Background = _kit!.Brush("LiteLineStrong"), VerticalAlignment = VerticalAlignment.Center };
+            var line = new Border { Height = 3, CornerRadius = new CornerRadius(1.5), Background = _kit.Brush("LitePrimary"), RenderTransform = _share };
+            Content = new Grid { Height = 3, Children = { track, line, _bar } };
         });
         _kit.Update();
     }
@@ -112,7 +117,7 @@ internal sealed class ScrollWatch
     public ScrollWatch(FrameworkElement owner, Action<double> changed)
     {
         _changed = changed;
-        owner.Unloaded += (_, _) => Leave();
+        Kit.Gone(owner, Leave);
         owner.Loaded += (_, _) => Enter();
     }
 

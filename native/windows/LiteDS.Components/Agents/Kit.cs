@@ -323,9 +323,18 @@ internal sealed class Kit
         Storyboard.SetTargetProperty(animation, property);
         var storyboard = new Storyboard { Children = { animation } };
         element.Loaded += (_, _) => storyboard.Begin();
-        element.Unloaded += (_, _) => storyboard.Stop();
+        Gone(element, storyboard.Stop);
         return element;
     }
+
+    /// <summary>
+    /// Runs when an element left the screen. An element that moves to another parent says that it is loaded there before it says
+    /// that it left the old one, so that second message doesn't count.
+    /// </summary>
+    public static void Gone(FrameworkElement element, Action action) => element.Unloaded += (_, _) =>
+    {
+        if (!element.IsLoaded) action();
+    };
 
     /// <summary>Fades out and in while something is at work.</summary>
     public static T Pulse<T>(T element) where T : FrameworkElement => Animate(element, element, "Opacity", new DoubleAnimation

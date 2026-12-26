@@ -59,7 +59,7 @@ public sealed partial class LiteCountdown : UserControl
     {
         _timer.Tick += (_, _) => Tick();
         Loaded += (_, _) => Tick();
-        Unloaded += (_, _) => _timer.Stop();
+        Kit.Gone(this, _timer.Stop);
         _kit = new Kit(this, Update);
         _kit.Update();
     }

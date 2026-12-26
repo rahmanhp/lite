@@ -338,15 +338,17 @@ public sealed partial class LiteMagneticButton : UserControl
         Loaded += (_, _) =>
         {
             if (!Kit.Moves) return;
+            _window?.RemoveHandler(PointerMovedEvent, _moved);
+            _window?.RemoveHandler(PointerExitedEvent, _left);
             _window = XamlRoot.Content;
             _window?.AddHandler(PointerMovedEvent, _moved, true);
             _window?.AddHandler(PointerExitedEvent, _left, true);
         };
-        Unloaded += (_, _) =>
+        Kit.Gone(this, () =>
         {
             _window?.RemoveHandler(PointerMovedEvent, _moved);
             _window?.RemoveHandler(PointerExitedEvent, _left);
-        };
+        });
         _kit = new Kit(this, Update);
         _kit.Update();
     }

@@ -77,7 +77,7 @@ public sealed partial class LiteVoiceOrb : UserControl
     public LiteVoiceOrb()
     {
         _kit = new Kit(this, Update);
-        Unloaded += (_, _) => _spin?.Stop();
+        Kit.Gone(this, () => _spin?.Stop());
         _kit.Update();
     }
 

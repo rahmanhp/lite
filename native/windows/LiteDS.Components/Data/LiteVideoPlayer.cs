@@ -33,11 +33,11 @@ public sealed partial class LiteVideoPlayer : UserControl
     {
         _media = new LiteMediaSource(this, Show);
         SizeChanged += (_, _) => Fit();
-        Unloaded += (_, _) =>
+        Kit.Gone(this, () =>
         {
             _media.Close();
             _screen = null;
-        };
+        });
         _kit = new Kit(this, Update);
         _kit.Update();
     }

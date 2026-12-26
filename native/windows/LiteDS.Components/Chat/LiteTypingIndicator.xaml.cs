@@ -18,6 +18,6 @@ public sealed partial class LiteTypingIndicator : UserControl
             this.Announce(AutomationProperties.GetName(this));
             if (new UISettings().AnimationsEnabled) Pulse.Begin();
         };
-        Unloaded += (_, _) => Pulse.Stop();
+        Kit.Gone(this, Pulse.Stop);
     }
 }

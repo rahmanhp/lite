@@ -336,7 +336,7 @@ internal static class MotionScenes
             }, 16, 70),
         new("data-deck", 420, () =>
         {
-            var deck = new LiteSwipeDeck { LeftText = "Skip", RightText = "Save", CardHeight = 260 };
+            var deck = new LiteSwipeDeck { LeftText = "Skip", RightText = "Save", CardHeight = 260, CanUndo = true };
             foreach (string dish in new[] { "Chicken soto", "Gado-gado", "Satay", "Rendang" }) deck.Cards.Add(new TextBlock { Text = dish, FontSize = 24, Margin = new Thickness(24) });
             return deck;
         },

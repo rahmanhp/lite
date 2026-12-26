@@ -110,7 +110,13 @@ public sealed partial class LiteMorphingDialog : UserControl
         double width = Math.Min(480, XamlRoot.Size.Width - 32);
         var body = _kit.Host(Body ?? new Border());
         body.Padding = new Thickness(24, 0, 24, 24);
-        var inside = Kit.Column(0, Head(true), body);
+        var head = Head(true);
+        var words = ((StackPanel)head.Children[^1]).Children;
+        // The title and the line under it start as they are on the card, so nothing jumps.
+        CompositeTransform title = new() { ScaleX = 0.7, ScaleY = 0.7, TranslateX = -8, TranslateY = -8 }, details = new() { TranslateX = -8, TranslateY = -16 };
+        words[0].RenderTransform = title;
+        if (words.Count > 1) words[1].RenderTransform = details;
+        var inside = Kit.Column(0, head, body);
         var close = _kit.IconButton(Kit.Close, NavigationKit.Words.CloseOverlay, () => IsOpen = false);
         (close.HorizontalAlignment, close.VerticalAlignment, close.Margin) = (HorizontalAlignment.Right, VerticalAlignment.Top, new Thickness(8));
         close.Background = _kit.Brush("LiteBg");
@@ -131,6 +137,12 @@ public sealed partial class LiteMorphingDialog : UserControl
             DataKit.Glide(dialog, "(Canvas.Top)", place.Y, time);
             DataKit.Glide(dialog, "Width", place.Width, time);
             DataKit.Glide(dialog, "Height", place.Height, time);
+            DataKit.Glide(title, "ScaleX", 0.7 + (0.3 * shown), time);
+            DataKit.Glide(title, "ScaleY", 0.7 + (0.3 * shown), time);
+            DataKit.Glide(title, "TranslateX", -8 * (1 - shown), time);
+            DataKit.Glide(title, "TranslateY", -8 * (1 - shown), time);
+            DataKit.Glide(details, "TranslateX", -8 * (1 - shown), time);
+            DataKit.Glide(details, "TranslateY", -16 * (1 - shown), time);
             DataKit.Glide(body, "Opacity", shown, time);
             DataKit.Glide(close, "Opacity", shown, time);
             DataKit.Glide(shade, "Opacity", shown, time, done);

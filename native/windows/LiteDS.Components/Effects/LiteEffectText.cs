@@ -31,6 +31,7 @@ public sealed partial class LiteTextReveal : UserControl
     private readonly Kit _kit;
     private readonly WordPanel _words = new();
     private bool _isShown = !Kit.Moves;
+    private string? _built;
 
     /// <summary>Creates an empty text.</summary>
     public LiteTextReveal()
@@ -60,6 +61,13 @@ public sealed partial class LiteTextReveal : UserControl
 
     private void Update()
     {
+        // The words that are still coming in go on when only the theme changed.
+        if (_built == Text)
+        {
+            Color();
+            return;
+        }
+        _built = Text;
         _words.Children.Clear();
         string[] words = EffectKit.Words(Text);
         for (int i = 0; i < words.Length; i++)
@@ -248,7 +256,7 @@ public sealed partial class LiteTextScramble : UserControl
         _timer = DispatcherQueue.CreateTimer();
         _timer.Interval = TimeSpan.FromMilliseconds(45);
         _timer.Tick += (_, _) => Roll();
-        Unloaded += (_, _) => _timer.Stop();
+        Kit.Gone(this, _timer.Stop);
         EffectKit.Seen(this, isSeen =>
         {
             if (!isSeen || _isSeen) return;
@@ -424,7 +432,7 @@ public sealed partial class LiteTypewriter : UserControl
         _timer.IsRepeating = false;
         _timer.Tick += (_, _) => Type();
         Loaded += (_, _) => Start();
-        Unloaded += (_, _) => _timer.Stop();
+        Kit.Gone(this, _timer.Stop);
         _kit = new Kit(this, Update);
         _kit.Update();
     }

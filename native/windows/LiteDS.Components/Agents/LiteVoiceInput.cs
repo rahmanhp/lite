@@ -56,7 +56,7 @@ public sealed partial class LiteVoiceInput : UserControl
         _timer.Interval = TimeSpan.FromMilliseconds(80);
         _timer.Tick += (_, _) => Beat(isNew: true);
         Loaded += (_, _) => Run();
-        Unloaded += (_, _) => _timer.Stop();
+        Kit.Gone(this, _timer.Stop);
         _kit.Update();
     }
 

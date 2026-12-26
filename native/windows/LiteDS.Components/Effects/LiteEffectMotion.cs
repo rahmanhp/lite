@@ -149,7 +149,7 @@ public sealed partial class LiteAnimatedList : UserControl
             Show();
         };
         _items.CollectionChanged += (_, _) => Show();
-        Unloaded += (_, _) => _timer.Stop();
+        Kit.Gone(this, _timer.Stop);
         EffectKit.Seen(this, isSeen =>
         {
             _isSeen = isSeen;

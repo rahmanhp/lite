@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Animation;
 using Windows.Foundation;
 using static LiteDS.Components.ChatParts;
 
@@ -38,7 +39,7 @@ public sealed partial class LiteSwipeDeck : UserControl
     private readonly ObservableCollection<object> _cards = [];
     private readonly Grid _pile = new();
     private readonly List<bool> _gone = [];
-    private Border? _holder;
+    private Border? _holder, _next;
     private bool _isBusy;
 
     /// <summary>Creates an empty pile.</summary>
@@ -77,6 +78,7 @@ public sealed partial class LiteSwipeDeck : UserControl
     {
         // A card can only be in one place, so it leaves the old pile first.
         if (_holder is not null) _holder.Child = null;
+        Cover();
         _holder = null;
         _pile.Children.Clear();
         _pile.Height = CardHeight + 24;
@@ -116,7 +118,7 @@ public sealed partial class LiteSwipeDeck : UserControl
         };
         if (depth > 0)
         {
-            // Only the top card shows what is on it.
+            // Shows what is on it once the card above moves (Uncover).
             AutomationProperties.SetAccessibilityView(card, AccessibilityView.Raw);
             return card;
         }
@@ -148,6 +150,7 @@ public sealed partial class LiteSwipeDeck : UserControl
         card.ManipulationDelta += (_, e) =>
         {
             if (_isBusy) return;
+            Uncover();
             place.TranslateX += e.Delta.Translation.X;
             Draw();
         };
@@ -161,11 +164,41 @@ public sealed partial class LiteSwipeDeck : UserControl
                 Choose(reach > 0);
                 return;
             }
-            DataKit.Glide(place, "TranslateX", 0, done: Draw);
-            DataKit.Glide(place, "Rotation", 0);
             yes.Opacity = no.Opacity = 0;
+            Settle(place, 250);
         };
         return card;
+    }
+
+    /// <summary>Puts the second card's content on it, for as long as people can see it.</summary>
+    private void Uncover()
+    {
+        if (_next is not null || Index + 1 >= _cards.Count) return;
+        _next = new Border { Child = (UIElement)_cards[Index + 1] };
+        ((Border)_pile.Children[^2]).Child = _next;
+    }
+
+    private void Cover()
+    {
+        if (_next is null) return;
+        _next.Child = null;
+        _next = null;
+    }
+
+    /// <summary>Brings the top card back to its place. An animation that ended still holds its value, so it is taken off for the next drag.</summary>
+    private void Settle(CompositeTransform place, double milliseconds)
+    {
+        _isBusy = true;
+        var turn = DataKit.Glide(place, "Rotation", 0, milliseconds);
+        Storyboard? move = null;
+        move = DataKit.Glide(place, "TranslateX", 0, milliseconds, () =>
+        {
+            (place.TranslateX, place.Rotation) = (0, 0);
+            move?.Stop();
+            turn.Stop();
+            Cover();
+            _isBusy = false;
+        });
     }
 
     /// <summary>Sends the top card to a side.</summary>
@@ -187,6 +220,15 @@ public sealed partial class LiteSwipeDeck : UserControl
         }
         _isBusy = true;
         var place = ((Border)_pile.Children[^1]).RenderTransform;
+        Uncover();
+        // The cards behind it come one place forward.
+        for (int depth = 1; depth < _pile.Children.Count; depth++)
+        {
+            var behind = ((Border)_pile.Children[^(depth + 1)]).RenderTransform;
+            DataKit.Glide(behind, "ScaleX", 1 - (depth - 1) * 0.05, 350);
+            DataKit.Glide(behind, "ScaleY", 1 - (depth - 1) * 0.05, 350);
+            DataKit.Glide(behind, "TranslateY", (depth - 1) * 18, 350);
+        }
         DataKit.Glide(place, "Rotation", isRight ? 18 : -18, 350);
         DataKit.Glide(place, "TranslateX", _pile.ActualWidth * (isRight ? 1.5 : -1.5), 350, Done);
     }
@@ -200,7 +242,8 @@ public sealed partial class LiteSwipeDeck : UserControl
         if (Kit.Moves && ((Border)_pile.Children[^1]).RenderTransform is CompositeTransform place)
         {
             place.TranslateX = _pile.ActualWidth * (wasRight ? 1.5 : -1.5);
-            DataKit.Glide(place, "TranslateX", 0, 350);
+            Uncover();
+            Settle(place, 350);
         }
         Undone?.Invoke(this, Index);
     }
