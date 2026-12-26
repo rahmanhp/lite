@@ -56,11 +56,11 @@ Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole 
 LitePageHeader(
   "Website redesign",
   description: "New pages for the launch in March.",
-  meta: [("calendar", "Due 14 March"), ("person.2", "5 people")]
-) {
-  LiteStatusIndicator("On track", tone: .green)
-} actions: {
-  Button("New task") { addTask() }
-    .buttonStyle(.lite(.filled))
-}
+  meta: [("calendar", "Due 14 March"), ("person.2", "5 people")],
+  status: { LiteStatusIndicator("On track", tone: .green) },
+  actions: {
+    Button("New task") { addTask() }
+      .buttonStyle(.lite(.filled))
+  }
+)
 ```

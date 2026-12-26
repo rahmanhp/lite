@@ -125,13 +125,13 @@ struct NavPage: View {
     case "nav-page":
       LitePageHeader(
         "Website redesign", description: "New pages for the launch in March, with one design for phones and computers.",
-        meta: [("calendar", "Due 14 March"), ("person.2", "5 people")], onBack: {}
-      ) {
-        LiteStatusIndicator("On track", tone: .green)
-      } actions: {
-        Button("Share") {}.buttonStyle(.lite(.bordered))
-        Button("New task") {}.buttonStyle(.lite(.filled))
-      }
+        meta: [("calendar", "Due 14 March"), ("person.2", "5 people")], onBack: {},
+        status: { LiteStatusIndicator("On track", tone: .green) },
+        actions: {
+          Button("Share") {}.buttonStyle(.lite(.bordered))
+          Button("New task") {}.buttonStyle(.lite(.filled))
+        }
+      )
       LiteTreeView(
         [
           LiteTreeItem(
@@ -183,7 +183,7 @@ struct NavPage: View {
           LiteAction("Delete", systemImage: "trash", tone: .red) {},
         ]
       ) {}
-      HStack(spacing: LiteTokens.Space.s3) {
+      VStack(alignment: .leading, spacing: LiteTokens.Space.s3) {
         LiteHoldToConfirm("Hold to delete", systemImage: "trash") {}
         LiteHoldToConfirm("Hold to delete") {}.disabled(true)
       }
