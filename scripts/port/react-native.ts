@@ -11,7 +11,7 @@ import ts from "typescript";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { format } from "prettier";
-import { BLOCKS, ROOT, getProgram, hasJsx, listSources, readModule } from "./react";
+import { BLOCKS, EXAMPLES, ROOT, getProgram, hasJsx, listSources, readModule } from "./react";
 import { kebab, lowerFirst, pascal } from "./names";
 
 const OUT = join(ROOT, "packages/react-native/src/blocks");
@@ -476,10 +476,10 @@ class Printer {
 }
 const ROOT_CTX: Ctx = { text: {}, raw: false, row: false };
 
-async function port(name: string, overwrite: boolean) {
-  const file = join(OUT, `${name}.tsx`);
+async function port(name: string, overwrite: boolean, from = BLOCKS, out = OUT) {
+  const file = join(out, `${name}.tsx`);
   if (existsSync(file) && !overwrite) return 0;
-  const { source, imports } = readModule(join(BLOCKS, `${name}.tsx`));
+  const { source, imports } = readModule(join(from, `${name}.tsx`));
   const printer = new Printer(source);
   let body = source.statements
     .filter((s) => !ts.isImportDeclaration(s) && !(ts.isExpressionStatement(s) && ts.isStringLiteral(s.expression)))
@@ -495,14 +495,14 @@ async function port(name: string, overwrite: boolean) {
   const order = (l: string) => (/from "react"/.test(l) ? 1 : /from "react-native"/.test(l) ? 2 : /from "@\//.test(l) ? 3 : 0);
   lines.sort((a, b) => order(a) - order(b) || (order(a) === 3 ? a.split('from "')[1].localeCompare(b.split('from "')[1]) : 0));
   const text = `${lines.join("\n")}\n${body}\n`;
-  let out = text;
+  let done = text;
   try {
-    out = await format(text, { parser: "typescript", printWidth: 140 });
+    done = await format(text, { parser: "typescript", printWidth: 140 });
   } catch (error) {
     console.log(`${name}: ${(error as Error).message.split("\n")[0]}`);
   }
-  mkdirSync(OUT, { recursive: true });
-  writeFileSync(file, out);
+  mkdirSync(out, { recursive: true });
+  writeFileSync(file, done);
   if (printer.todo.length) console.log(`${name} (${pascal(name)}): ${printer.todo.join(" | ")}`);
   return printer.todo.length;
 }
@@ -510,6 +510,11 @@ async function port(name: string, overwrite: boolean) {
 async function main() {
   const args = process.argv.slice(2);
   const wanted = args.filter((a) => !a.startsWith("--"));
+  if (args.includes("--examples")) {
+    // Drafts of the docs examples (scripts/port/examples.ts), to finish by hand.
+    for (const name of listSources(EXAMPLES).filter((n) => existsSync(join(OUT, "../ui", `${n}.tsx`)))) await port(name, true, EXAMPLES, join(ROOT, ".port/react-native"));
+    return;
+  }
   const names = wanted.length ? wanted : listSources(BLOCKS).filter((n) => !LEFT_OUT.has(n));
   let open = 0;
   for (const name of names) open += await port(name, args.includes("--overwrite"));

@@ -1,0 +1,3 @@
+import { ToolCall } from "@/components/ui/tool-call";
+
+<ToolCall name="Search files" status="done" details="3 files found" input={input} output={output} />
