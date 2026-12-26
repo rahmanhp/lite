@@ -297,7 +297,8 @@ internal sealed class Kit
     {
         var bar = Keep(new SelectorBar());
         if (name is not null) AutomationProperties.SetName(bar, name);
-        bar.Loaded += (_, _) =>
+        // Loaded can come before the bar has its parts, the first size can not.
+        bar.SizeChanged += (_, _) =>
         {
             if (Inside(bar) is { Layout: not ChoiceRow } items) items.Layout = new ChoiceRow();
         };
