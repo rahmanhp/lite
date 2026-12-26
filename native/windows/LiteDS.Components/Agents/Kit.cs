@@ -289,10 +289,11 @@ internal sealed class Kit
         return control;
     }
 
-    /// <summary>A bar with choices next to each other.</summary>
+    /// <summary>A bar with choices next to each other. Made in code, so it is no <see cref="LiteSelectorBar"/>.</summary>
     public SelectorBar Choices(string? name = null)
     {
-        var bar = Keep(new LiteSelectorBar());
+        var bar = Keep(new SelectorBar());
+        LiteSelectorBar.ShowAll(bar);
         if (name is not null) AutomationProperties.SetName(bar, name);
         return bar;
     }

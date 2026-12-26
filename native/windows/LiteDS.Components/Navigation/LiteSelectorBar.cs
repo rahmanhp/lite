@@ -8,17 +8,21 @@ namespace LiteDS.Components;
 
 /// <summary>
 /// A <see cref="SelectorBar"/> that always shows all its items. The one of Windows only makes the items it can see, and it
-/// stays at one item when it starts below the edge of a page that scrolls.
+/// stays at one item when it starts below the edge of a page that scrolls. Use it in XAML: made only in code, Windows does
+/// not know which control it is based on and cannot style it.
 /// </summary>
 public partial class LiteSelectorBar : SelectorBar
 {
     /// <summary>Creates it without items.</summary>
-    public LiteSelectorBar()
+    public LiteSelectorBar() => ShowAll(this);
+
+    /// <summary>Makes any bar show all its items.</summary>
+    internal static void ShowAll(SelectorBar bar)
     {
         // Loaded can come before the bar has its parts, the first size can not.
-        SizeChanged += (_, _) =>
+        bar.SizeChanged += (_, _) =>
         {
-            if (Inside(this) is { Layout: not ChoiceRow } items) items.Layout = new ChoiceRow();
+            if (Inside(bar) is { Layout: not ChoiceRow } items) items.Layout = new ChoiceRow();
         };
     }
 
