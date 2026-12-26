@@ -24,7 +24,7 @@ permissions:
   id-token: write # lets npm verify this workflow (Trusted Publishing)
 
 env:
-  PACKAGES: tokens tokens-react-native css react vue svelte astro angular cli
+  PACKAGES: tokens tokens-react-native css react vue svelte astro angular react-native cli
 
 jobs:
   publish:

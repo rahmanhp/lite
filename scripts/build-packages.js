@@ -265,7 +265,32 @@ function angular() {
   rmSync(P("angular", ".stage"), { recursive: true, force: true });
 }
 
-module.exports = { plainCss, tokens, reactNative, css, react, vue, svelte, astro, angular };
+/** Components that need a package most apps don't have, so they are imported on their own: `@liteds/react-native/video-player`. */
+const NATIVE_ALONE = ["audio-player", "video-player", "web-preview"];
+
+/** The source as plain JavaScript. Metro and Babel of the app do the rest, the worklets of Reanimated too. */
+function reactNativeComponents() {
+  const root = P("react-native");
+  const dist = join(root, "dist");
+  const stage = join(root, ".stage");
+  // React Native and the libraries it is compiled against live in the gallery app, with a lockfile of their own.
+  if (!existsSync(join(root, "gallery/node_modules/react-native"))) execFileSync("npm", ["ci"], { cwd: join(root, "gallery"), stdio: "inherit" });
+  fresh(dist);
+  fresh(stage);
+  // Without file extensions, so that Metro finds `web-view.web.js` for the web.
+  const fix = (text) => text.replace(/from "@\/lib\//g, 'from "../lib/').replace(/from "@\/components\/ui\//g, 'from "../ui/');
+  for (const folder of ["ui", "lib"])
+    for (const file of readdirSync(join(root, "src", folder))) write(join(stage, folder, file), fix(readFileSync(join(root, "src", folder, file), "utf8")));
+  const names = readdirSync(join(stage, "ui")).map((f) => f.replace(/\.tsx?$/, "")).filter((name) => !NATIVE_ALONE.includes(name)).sort();
+  write(join(stage, "index.ts"), ['export * from "./lib/theme";', ...names.map((n) => `export * from "./ui/${n}";`), ""].join("\n"));
+  const { compilerOptions } = JSON.parse(readFileSync(join(root, "tsconfig.json"), "utf8"));
+  Object.assign(compilerOptions, { noEmit: false, declaration: true, outDir: dist, rootDir: stage, types: ["node"], paths: {} });
+  write(join(stage, "tsconfig.json"), JSON.stringify({ compilerOptions, include: ["**/*.ts", "**/*.tsx"] }));
+  execFileSync(join(root, "gallery/node_modules/.bin/tsc"), ["-p", join(stage, "tsconfig.json")], { stdio: "inherit" });
+  rmSync(stage, { recursive: true, force: true });
+}
+
+module.exports = { plainCss, tokens, reactNative, css, react, vue, svelte, astro, angular, reactNativeComponents };
 
 async function main() {
   tokens();
@@ -276,9 +301,10 @@ async function main() {
   await svelte();
   astro();
   angular();
+  reactNativeComponents();
   // The license travels with every package (git-ignored copies).
   for (const name of PACKAGES) cpSync(join(ROOT, "LICENSE"), P(name, "LICENSE"));
-  console.log("Built @liteds/tokens, tokens-react-native, css, react, vue, svelte, astro and angular into packages/*/dist");
+  console.log("Built @liteds/tokens, tokens-react-native, css, react, vue, svelte, astro, angular and react-native into packages/*/dist");
 }
 
 if (require.main === module) {

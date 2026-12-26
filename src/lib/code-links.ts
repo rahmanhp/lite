@@ -12,6 +12,7 @@ const LITE_PACKAGES = [
   "@liteds/svelte",
   "@liteds/astro",
   "@liteds/angular",
+  "@liteds/react-native",
   "LiteDS",
   "LiteDSComponents",
   "LiteDSBlocks",
