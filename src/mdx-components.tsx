@@ -7,7 +7,7 @@ import { Callout } from "@/components/docs/callout";
 import { FigmaKits, LogoStats, ReleaseNotes } from "@/components/docs/resources";
 import { CardGrid, DocCard } from "@/components/docs/cards";
 import { ComponentGrid, ComponentTile, NativePreview, PlatformCard, PlatformTabs, Sample } from "@/components/docs/catalog";
-import { DocCode } from "@/components/docs/code";
+import { DocCode, frameworksOf } from "@/components/docs/code";
 import { Do, DoDont, Dont, Preview } from "@/components/docs/demo";
 import {
   Duration,
@@ -189,9 +189,9 @@ export function InlineCode({ className, children, currentHref, ...props }: Compo
   return href ? <A href={href}>{code}</A> : code;
 }
 
-/** The package of each web framework, in the line under the first example of a component page. */
-function WebPackages() {
-  return FRAMEWORK_IDS.map((id, i) => (
+/** The package of each framework that has the component, in the line under the first example of its page. */
+export function WebPackages({ page }: { page?: string }) {
+  return (page ? frameworksOf(page) : FRAMEWORK_IDS).map((id, i) => (
     <Fragment key={id}>
       {i > 0 && " · "}
       {FRAMEWORKS[id].name}: <InlineCode>{FRAMEWORKS[id].package}</InlineCode>

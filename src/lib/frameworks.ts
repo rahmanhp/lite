@@ -1,6 +1,7 @@
 /**
- * The web frameworks Lite has components for, in tab order; React comes first and is the reference. A new framework
- * needs an entry here, its folder in `src/lib/registry.ts` and one example per component in `examples`.
+ * The frameworks Lite has components for, in tab order; React comes first and is the reference. A new framework
+ * needs an entry here, its folder in `src/lib/registry.ts` and one example per component in `examples`. React Native
+ * comes last. It leaves out what only fits a website or a wide screen: those pages and blocks have no tab for it.
  */
 export const FRAMEWORKS = {
   react: { name: "React", package: "@liteds/react", language: "tsx", extension: "tsx", examples: null },
@@ -8,6 +9,7 @@ export const FRAMEWORKS = {
   svelte: { name: "Svelte", package: "@liteds/svelte", language: "svelte", extension: "svelte", examples: "packages/svelte/examples" },
   astro: { name: "Astro", package: "@liteds/astro", language: "astro", extension: "astro", examples: "packages/astro/examples" },
   angular: { name: "Angular", package: "@liteds/angular", language: "angular-ts", extension: "ts", examples: "packages/angular/examples" },
+  "react-native": { name: "React Native", package: "@liteds/react-native", language: "tsx", extension: "tsx", examples: "packages/react-native/examples" },
 } as const;
 
 export type Framework = keyof typeof FRAMEWORKS;

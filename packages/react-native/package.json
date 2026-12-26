@@ -57,7 +57,8 @@
     "react-native-reanimated": ">=4.1",
     "react-native-safe-area-context": ">=5.6",
     "react-native-svg": ">=15.12",
-    "react-native-webview": "*"
+    "react-native-webview": "*",
+    "react-native-worklets": ">=0.5"
   },
   "peerDependenciesMeta": {
     "expo-audio": {

@@ -4,6 +4,7 @@ import { BLOCKS, type BlockId } from "@/components/blocks";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { blocks } from "@/content/blocks";
 import { highlight } from "@/lib/highlight";
+import { frameworksWith } from "@/lib/registry";
 import { BlockCode, BlockCopyButton } from "./block-code";
 
 type BlockPreviewProps = {
@@ -23,6 +24,7 @@ export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
   const [title, subtitle] = blocks.headers[id];
   const source = await readFile(path.join(process.cwd(), "src/components/blocks", `${id}.tsx`), "utf8");
   const code = source.replace(/\n$/, "");
+  const frameworks = frameworksWith(`block-${id}`);
   const t = blocks.frame;
   return (
     <section aria-label={title} className="mt-6 overflow-hidden rounded-lg border border-line">
@@ -37,7 +39,7 @@ export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
               <TabsTrigger value="preview">{t.preview}</TabsTrigger>
               <TabsTrigger value="code">{t.code}</TabsTrigger>
             </TabsList>
-            <BlockCopyButton id={id} code={code} label={t.copyBlock(title)} copiedLabel={t.copied} />
+            <BlockCopyButton id={id} frameworks={frameworks} code={code} label={t.copyBlock(title)} copiedLabel={t.copied} />
           </div>
         </header>
         <TabsContent value="preview" className="pt-0">
@@ -56,7 +58,7 @@ export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
           </div>
         </TabsContent>
         <TabsContent value="code" className="pt-0">
-          <BlockCode id={id} labels={{ frameworks: t.frameworks, loading: t.loading, failed: t.failed }}>
+          <BlockCode id={id} frameworks={frameworks} labels={{ frameworks: t.frameworks, loading: t.loading, failed: t.failed }}>
             {await highlight(code, "tsx")}
           </BlockCode>
         </TabsContent>

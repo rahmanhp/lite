@@ -7,8 +7,8 @@
   "properties": {
     "$schema": { "type": "string" },
     "registry": { "type": "string", "description": "Registry URL or folder" },
-    "framework": { "enum": ["react", "vue", "svelte", "astro", "angular"], "description": "The framework of the code that is added (React when left out)" },
-    "css": { "type": ["string", "null"], "description": "Stylesheet that imports Tailwind and @liteds/css" },
+    "framework": { "enum": ["react", "vue", "svelte", "astro", "angular", "react-native"], "description": "The framework of the code that is added (React when left out)" },
+    "css": { "type": ["string", "null"], "description": "Stylesheet that imports Tailwind and @liteds/css (null for React Native)" },
     "dirs": {
       "type": "object",
       "required": ["ui", "blocks", "lib"],

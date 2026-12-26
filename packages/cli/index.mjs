@@ -22,13 +22,13 @@ const CSS_CANDIDATES = [
   "src/routes/layout.css",
 ];
 /** Each framework Lite has code for: the npm packages that tell it is used here. The first is the default. */
-const FRAMEWORKS = { react: ["react", "next"], vue: ["vue", "nuxt"], svelte: ["svelte", "@sveltejs/kit"], astro: ["astro"], angular: ["@angular/core"] };
-const NAMES = { react: "React", vue: "Vue", svelte: "Svelte", astro: "Astro", angular: "Angular" };
+const FRAMEWORKS = { react: ["react", "next"], vue: ["vue", "nuxt"], svelte: ["svelte", "@sveltejs/kit"], astro: ["astro"], angular: ["@angular/core"], "react-native": ["react-native", "expo"] };
+const NAMES = { react: "React", vue: "Vue", svelte: "Svelte", astro: "Astro", angular: "Angular", "react-native": "React Native" };
 const choices = new Intl.ListFormat("en", { type: "disjunction" }).format(Object.keys(FRAMEWORKS));
 const HELP = `Lite CLI
 
 Usage:
-  npx @liteds/cli init              Set this project up for Lite (lite.json, @liteds/css)
+  npx @liteds/cli init              Set this project up for Lite (lite.json, and @liteds/css on the web)
   npx @liteds/cli add <name...>     Add components or blocks (e.g. add button card block-sign-in)
   npx @liteds/cli list              List everything in the registry
 
@@ -64,7 +64,9 @@ function packageManager(cwd) {
 
 function install(cwd, deps, opts) {
   if (!deps.length) return;
-  const cmd = `${packageManager(cwd)} ${deps.join(" ")}`;
+  // Expo knows which version of a native package fits the app.
+  const command = dependenciesOf(cwd).expo ? "npx expo install" : packageManager(cwd);
+  const cmd = `${command} ${deps.join(" ")}`;
   if (!opts.install) return log(`Skipped: ${cmd}`);
   log(`Running: ${cmd}`);
   execSync(cmd, { cwd, stdio: "inherit" });
@@ -106,6 +108,8 @@ function frameworkOf(cwd, opts) {
   }
   const deps = dependenciesOf(cwd);
   const found = names.filter((name) => FRAMEWORKS[name].some((dep) => deps[dep]));
+  // A React Native app has React too.
+  if (found.includes("react-native")) return "react-native";
   // An Astro project often has another framework next to it, for its islands.
   return found.includes("astro") ? "astro" : (found[0] ?? names[0]);
 }
@@ -140,7 +144,7 @@ function astroConfig(cwd, src) {
   log("Set up JSX and the @/ alias in tsconfig.json");
 }
 
-/** A new Angular project has no `@/` yet, which the code of Lite imports from. The comments in the file stay. */
+/** A new Angular or Expo project has no `@/` yet, which the code of Lite imports from. The comments in the file stay. */
 function addAlias(cwd, src) {
   const file = join(cwd, "tsconfig.json");
   const text = existsSync(file) ? readFileSync(file, "utf8") : "";
@@ -157,7 +161,8 @@ function init(cwd, opts) {
   const kit = framework === "svelte" && Boolean(dependenciesOf(cwd)["@sveltejs/kit"]);
   const src = kit ? "src/lib/" : sourceFolder(cwd);
   const base = !kit ? "@" : readPackage(cwd).imports?.["#lib/*"] ? "#lib" : "$lib";
-  const css = opts.css ?? CSS_CANDIDATES.find((f) => existsSync(join(cwd, f)));
+  const native = framework === "react-native";
+  const css = native ? null : (opts.css ?? CSS_CANDIDATES.find((f) => existsSync(join(cwd, f))));
   const config = {
     $schema: "https://litedesignsystem.vercel.app/schema/config.json",
     registry: opts.registry ?? REGISTRY,
@@ -168,6 +173,12 @@ function init(cwd, opts) {
   };
   writeFileSync(join(cwd, CONFIG), `${JSON.stringify(config, null, 2)}\n`);
   log(`Wrote ${CONFIG} for ${NAMES[framework]}`);
+  if (native) {
+    addAlias(cwd, src);
+    if (!dependenciesOf(cwd).expo) log("Without Expo, also set the @/ alias up in Babel (babel-plugin-module-resolver) and add the plugin of react-native-worklets.");
+    log("Lite is ready. Add components with `npx @liteds/cli add button`, then put LiteProvider from @/lib/theme around your app.");
+    return;
+  }
   if (css) {
     const file = join(cwd, css);
     const text = readFileSync(file, "utf8");

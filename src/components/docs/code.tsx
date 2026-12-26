@@ -38,15 +38,24 @@ export async function DocCode({ children, page }: { children?: ReactNode; page?:
 
 const FRAMEWORK_NAMES = Object.fromEntries(FRAMEWORK_IDS.map((id) => [id, FRAMEWORKS[id].name])) as Record<Framework, string>;
 
+/** The file with the example of a framework for a page, when there is one. */
+function exampleOf(id: Framework, page: string) {
+  const { examples, extension } = FRAMEWORKS[id];
+  const file = examples && path.join(/*turbopackIgnore: true*/ process.cwd(), examples, `${path.basename(page)}.${extension}`);
+  return file && existsSync(file) ? file : null;
+}
+
+/** The frameworks that have the component of a page. */
+export const frameworksOf = (page: string) => FRAMEWORK_IDS.filter((id) => id === "react" || exampleOf(id, page));
+
 /** The React code of a page and the same example in every framework that has one. */
 async function frameworkVariants(react: string, page: string) {
   const variants: Partial<Record<Framework, CodeVariant>> = { react: { code: react, colored: await highlight(react, "tsx") } };
   for (const id of FRAMEWORK_IDS) {
-    const { examples, extension, language } = FRAMEWORKS[id];
-    const file = examples && path.join(/*turbopackIgnore: true*/ process.cwd(), examples, `${path.basename(page)}.${extension}`);
-    if (!file || !existsSync(file)) continue;
+    const file = exampleOf(id, page);
+    if (!file) continue;
     const code = (await readFile(file, "utf8")).replace(/\n$/, "");
-    variants[id] = { code, colored: await highlight(code, language) };
+    variants[id] = { code, colored: await highlight(code, FRAMEWORKS[id].language) };
   }
   return variants;
 }

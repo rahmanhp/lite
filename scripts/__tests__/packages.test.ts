@@ -13,10 +13,27 @@ const { writeVersion } = require("../package-version.js");
 const ROOT = join(__dirname, "../..");
 const pkg = (name: string) => JSON.parse(readFileSync(join(ROOT, "packages", name, "package.json"), "utf8"));
 
+/**
+ * What Lite for React Native leaves out: only a website, a wide screen or a pointer has a use for it. The helper files of
+ * React are in it too, because React Native has its own.
+ */
+const NOT_ON_A_PHONE = (
+  "audio-level breadcrumb chart-parts chart-utils command countries data-table data-utils device-mock dock " +
+  "effect-utils emoji-data fade-mask floating-toolbar hover-card input-utils kbd magnetic-button media-controls " +
+  "nav-drawer navigation-menu overlay-styles page-nav progressive-blur resizable ripple-button scroll-area " +
+  "sidebar spotlight-card tilt-card tooltip workflow-canvas block-about-team block-animated-hero block-api-keys " +
+  "block-app-download block-audit-log block-bento-features block-blog-list block-call-to-action block-changelog " +
+  "block-cohort-retention block-column-chooser block-command-palette block-contact block-cookie-consent " +
+  "block-csv-import block-document-review block-editable-sheet block-expandable-table block-feature-grid " +
+  "block-hero block-integrations block-invoice-table block-logo-wall block-newsletter block-numbers-section " +
+  "block-plan-comparison block-project-timeline block-roles-permissions block-saved-views block-site-footer " +
+  "block-site-header block-testimonials block-waitlist block-workflow-builder"
+).split(" ");
+
 describe("@liteds/* packages", () => {
   it("share the website version and depend on each other at it", () => {
     const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
-    for (const n of ["tokens", "tokens-react-native", "css", "react", "vue", "svelte", "angular", "cli"]) expect(pkg(n).version).toBe(v);
+    for (const n of ["tokens", "tokens-react-native", "css", "react", "vue", "svelte", "angular", "react-native", "cli"]) expect(pkg(n).version).toBe(v);
     expect(pkg("css").dependencies["@liteds/tokens"]).toBe(v);
     expect(pkg("react").dependencies["@liteds/css"]).toBe(v);
   });
@@ -29,9 +46,9 @@ describe("@liteds/* packages", () => {
   });
 
   it.each(FRAMEWORK_IDS)("@liteds/%s lists every package its components import", (framework) => {
-    const deps = Object.keys(pkg(framework).dependencies);
+    const deps = Object.keys({ ...pkg(framework).dependencies, ...pkg(framework).peerDependencies });
     for (const item of getRegistry(framework).filter((i) => i.type !== "block"))
-      for (const d of item.dependencies) expect(deps).toContain(d.slice(0, d.lastIndexOf("@")));
+      for (const d of item.dependencies) expect(deps).toContain(d.replace(/(.)@.*/, "$1"));
   });
 
   it("plain token CSS has no Tailwind theme block", () => {
@@ -57,7 +74,8 @@ describe.each(FRAMEWORK_IDS)("Lite registry for %s", (framework) => {
   });
 
   it("has every component and block that React has", () => {
-    for (const { name } of getRegistry()) expect(names).toContain(name);
+    const missing = getRegistry().map((i) => i.name).filter((name) => !names.has(name));
+    expect(missing).toEqual(framework === "react-native" ? NOT_ON_A_PHONE : []);
   });
 
   it("copies every file that its files import", () => {
@@ -86,7 +104,7 @@ describe("@liteds/cli", () => {
     mkdirSync(registry);
     for (const item of getRegistry()) writeFileSync(join(registry, `${item.name}.json`), JSON.stringify(item));
     writeFileSync(join(registry, "index.json"), JSON.stringify(getRegistryIndex()));
-    for (const framework of ["vue", "svelte", "angular"] as const) {
+    for (const framework of ["vue", "svelte", "angular", "react-native"] as const) {
       mkdirSync(join(registry, framework));
       for (const item of getRegistry(framework)) writeFileSync(join(registry, framework, `${item.name}.json`), JSON.stringify(item));
     }
@@ -177,6 +195,26 @@ describe("@liteds/cli", () => {
     for (const f of ["components/blocks/list-detail.ts", "components/ui/sidebar.ts", "lib/cn.ts", "lib/overlay.ts"])
       expect(existsSync(join(app, "src", f)), f).toBe(true);
     expect(out).toMatch(/Skipped: npm install .*@liteds\/icons-angular@/);
+  });
+
+  it("sets an Expo app up without CSS and adds React Native files to it", () => {
+    const app = join(dir, "expo-app");
+    mkdirSync(join(app, "src"), { recursive: true });
+    writeFileSync(join(app, "package.json"), JSON.stringify({ dependencies: { expo: "~58.0.0", react: "19.3.0", "react-native": "0.88.2" } }));
+    writeFileSync(join(app, "tsconfig.json"), '{\n  "extends": "expo/tsconfig.base",\n  "compilerOptions": {\n    "strict": true\n  }\n}\n');
+    const native = (...args: string[]) =>
+      execFileSync("node", [join(ROOT, "packages/cli/index.mjs"), ...args, "--cwd", app, "--no-install"], { encoding: "utf8" });
+    const start = native("init", "--registry", registry);
+    expect(start).toContain("for React Native");
+    expect(start).not.toMatch(/css|Babel/);
+    expect(readFileSync(join(app, "tsconfig.json"), "utf8")).toContain('"paths": { "@/*": ["./src/*"] }');
+    expect(JSON.parse(readFileSync(join(app, "lite.json"), "utf8"))).toMatchObject({ framework: "react-native", css: null });
+    const out = native("add", "copy-field", "block-sign-in");
+    for (const f of ["components/blocks/sign-in.tsx", "components/ui/box.tsx", "lib/theme.tsx", "lib/clipboard.ts"])
+      expect(existsSync(join(app, "src", f)), f).toBe(true);
+    expect(existsSync(join(app, "src/lib/web-view.tsx"))).toBe(false);
+    // Expo picks the version of a native package; the packages of Lite come with theirs.
+    expect(out).toMatch(/Skipped: npx expo install .*@liteds\/icons-react-native@\S+ react-native-svg expo-clipboard/);
   });
 
   it("add fails clearly for an unknown item", () => {

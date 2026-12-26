@@ -20,7 +20,7 @@ import { getHeadings } from "@/lib/docs";
 import { type DocEntry, getDoc, getPager, READY_DOCS, sectionHref } from "@/lib/docs-nav";
 import { pageSocial } from "@/lib/seo";
 import { SITE } from "@/lib/site";
-import { InlineCode } from "@/mdx-components";
+import { InlineCode, WebPackages } from "@/mdx-components";
 
 type Params = { section: string; slug: string[] };
 
@@ -135,6 +135,7 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
             components={{
               code: (props: ComponentProps<"code">) => <InlineCode {...props} currentHref={entry.href} />,
               pre: (props: ComponentProps<"pre">) => <DocCode {...props} page={entry.key} />,
+              WebPackages: () => <WebPackages page={entry.key} />,
             }}
           />
         </div>

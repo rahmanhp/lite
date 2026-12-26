@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Framework } from "@/lib/frameworks";
+import { FRAMEWORK_IDS, type Framework } from "@/lib/frameworks";
 import { SITE } from "@/lib/site";
 
 /**
@@ -15,7 +15,7 @@ export type RegistryItem = {
   $schema: string;
   name: string;
   type: RegistryType;
-  /** npm packages the files import. */
+  /** npm packages the files import, with their version. Those of React Native have none: it depends on the app (Expo). */
   dependencies: string[];
   /** Other Lite registry items the files import. */
   registryDependencies: string[];
@@ -37,6 +37,8 @@ type Source = {
   blockFile: (name: string) => string;
   /** Items of their own for parts of `lib` and of a component folder that not every project needs, by path. */
   split?: Record<string, RegExp>;
+  /** Packages that another one needs beside it. */
+  needs?: Record<string, string[]>;
 };
 
 const pascal = (name: string) => name.replace(/(^|-)(.)/g, (_, dash, letter: string) => letter.toUpperCase());
@@ -91,14 +93,29 @@ const SOURCES = {
     code: /\.ts$/,
     blockFile: (name) => name,
   },
+  "react-native": {
+    ui: "packages/react-native/src/ui",
+    blocks: "packages/react-native/src/blocks",
+    lib: "packages/react-native/src/lib",
+    pkg: "packages/react-native/package.json",
+    code: /\.tsx?$/,
+    blockFile: (name) => name,
+    // Every component needs the theme. The rest comes with the components that use it, and so do its packages.
+    split: { "lib-$1": /^lib\/(?!theme$)([^/.]+)/ },
+    needs: {
+      "react-native-reanimated": ["react-native-worklets"],
+      "@liteds/icons-react-native": ["react-native-svg"],
+    },
+  },
 } satisfies Record<Framework, Source>;
 
-const FRAMEWORK_PACKAGES = ["react", "react-dom", "astro"];
+const FRAMEWORK_PACKAGES = ["react", "react-dom", "react-native", "astro"];
 /** The files of `src/lib` that go with React code; the `lib` folder of another framework holds nothing else. */
 const REACT_LIB = ["cn.ts", "token-names.ts"];
 
 const nameOf = (file: string) => file.replace(/\.\w+$/, "");
-const imports = (content: string) => [...content.matchAll(/(?:from|import)\s+"([^"]+)"/g)].map((m) => m[1]);
+/** Everything a file imports. `require` counts for packages only. */
+const imports = (content: string) => [...content.matchAll(/(?:from|import)\s+"([^"]+)"|require\("([^."][^"]*)"\)/g)].map((m) => m[1] ?? m[2]);
 
 type File = RegistryItem["files"][number];
 
@@ -114,7 +131,16 @@ export function getRegistry(framework: Framework = "react"): RegistryItem[] {
 
 function readRegistry(framework: Framework): RegistryItem[] {
   const source: Source = SOURCES[framework];
-  const pkg = JSON.parse(readFileSync(join(/*turbopackIgnore: true*/ ROOT, source.pkg), "utf8")) as { dependencies: Record<string, string> };
+  const pkg = JSON.parse(readFileSync(join(/*turbopackIgnore: true*/ ROOT, source.pkg), "utf8")) as {
+    dependencies: Record<string, string>;
+    peerDependencies?: Record<string, string>;
+  };
+  const addPackage = (deps: Set<string>, name: string) => {
+    if (FRAMEWORK_PACKAGES.includes(name)) return;
+    if (pkg.dependencies[name]) deps.add(`${name}@${pkg.dependencies[name]}`);
+    else if (source.needs && pkg.peerDependencies?.[name]) deps.add(name);
+    for (const other of source.needs?.[name] ?? []) addPackage(deps, other);
+  };
   const list = (folder: string, recursive = false) =>
     readdirSync(join(/*turbopackIgnore: true*/ ROOT, folder), { recursive }).map((entry) => String(entry).replaceAll("\\", "/")).sort();
   const codeIn = (folder: string) => list(folder, true).filter((f) => source.code.test(f));
@@ -144,7 +170,7 @@ function readRegistry(framework: Framework): RegistryItem[] {
           if (!own.has(target) && !own.has(nameOf(target))) items.add(itemOf(nameOf(target)));
         } else if (!spec.startsWith("@/")) {
           const root = spec.split("/").slice(0, spec.startsWith("@") ? 2 : 1).join("/");
-          if (!FRAMEWORK_PACKAGES.includes(root) && pkg.dependencies[root]) deps.add(`${root}@${pkg.dependencies[root]}`);
+          addPackage(deps, root);
         }
       }
     }
@@ -216,4 +242,13 @@ export function getRegistryIndex(framework: Framework = "react") {
     homepage: SITE.url,
     items: getRegistry(framework).map(({ name, type, registryDependencies }) => ({ name, type, registryDependencies })),
   };
+}
+
+const withItem = new Map<string, Framework[]>();
+
+/** The frameworks that have an item, in tab order: all of them, except that React Native leaves some out. */
+export function frameworksWith(name: string): Framework[] {
+  const found = withItem.get(name) ?? FRAMEWORK_IDS.filter((id) => id !== "react-native" || getRegistry(id).some((item) => item.name === name));
+  withItem.set(name, found);
+  return found;
 }
