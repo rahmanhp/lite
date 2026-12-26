@@ -22,8 +22,8 @@ const CSS_CANDIDATES = [
   "src/routes/layout.css",
 ];
 /** Each framework Lite has code for: the npm packages that tell it is used here. The first is the default. */
-const FRAMEWORKS = { react: ["react", "next"], vue: ["vue", "nuxt"], svelte: ["svelte", "@sveltejs/kit"], astro: ["astro"] };
-const NAMES = { react: "React", vue: "Vue", svelte: "Svelte", astro: "Astro" };
+const FRAMEWORKS = { react: ["react", "next"], vue: ["vue", "nuxt"], svelte: ["svelte", "@sveltejs/kit"], astro: ["astro"], angular: ["@angular/core"] };
+const NAMES = { react: "React", vue: "Vue", svelte: "Svelte", astro: "Astro", angular: "Angular" };
 const choices = new Intl.ListFormat("en", { type: "disjunction" }).format(Object.keys(FRAMEWORKS));
 const HELP = `Lite CLI
 
@@ -140,6 +140,17 @@ function astroConfig(cwd, src) {
   log("Set up JSX and the @/ alias in tsconfig.json");
 }
 
+/** A new Angular project has no `@/` yet, which the code of Lite imports from. The comments in the file stay. */
+function addAlias(cwd, src) {
+  const file = join(cwd, "tsconfig.json");
+  const text = existsSync(file) ? readFileSync(file, "utf8") : "";
+  if (text.includes('"@/*"')) return;
+  const start = /"compilerOptions"\s*:\s*\{/;
+  if (!start.test(text) || text.includes('"paths"')) return log(`Add "@/*": ["./${src}*"] to the paths in tsconfig.json.`);
+  writeFileSync(file, text.replace(start, (found) => `${found}\n    "paths": { "@/*": ["./${src}*"] },`));
+  log("Added the @/ alias to tsconfig.json");
+}
+
 function init(cwd, opts) {
   const framework = frameworkOf(cwd, opts);
   // SvelteKit keeps shared code in `src/lib`. That is `#lib` in imports since version 3, and `$lib` before.
@@ -168,6 +179,7 @@ function init(cwd, opts) {
     }
   } else log('No stylesheet found: add @import "tailwindcss"; and @import "@liteds/css"; to yours.');
   if (framework === "astro") astroConfig(cwd, src);
+  if (framework === "angular") addAlias(cwd, src);
   install(cwd, ["@liteds/css"], opts);
   log("Lite is ready. Add components with `npx @liteds/cli add button`.");
 }

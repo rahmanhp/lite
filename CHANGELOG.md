@@ -22,6 +22,7 @@ All notable changes to this project will be documented in this file. See [standa
 * Lite for Vue: `@liteds/vue` has all 198 Web components with the same names and props as React, and `npx @liteds/cli add` copies the components and the 132 blocks into a Vue or Nuxt project
 * Lite for Svelte: `@liteds/svelte` has all 198 Web components for Svelte 5 with the same names and props as React, and `npx @liteds/cli add` copies the components and the 132 blocks into a Svelte or SvelteKit project
 * Lite for Astro: `@liteds/astro` has all 198 Web components with the same names and props as React, with no integration to set up and JavaScript only where a component needs it, and `npx @liteds/cli add` copies the components and the 132 blocks into an Astro project
+* Lite for Angular: `@liteds/angular` has all 198 Web components as standalone, signal-based parts with the names and look of the React ones, and `npx @liteds/cli add` copies the components and the 132 blocks into an Angular project. Every code example in the docs has an Angular tab
 * Longer durations and springs in the motion tokens
 * The site, the Lite logo and the Figma plugins are set in Lite Sans and Lite Mono, the new fonts of the Lite ecosystem
 * Links to Lite Fonts in the footer, the docs sidebar and the Lite ecosystem section on Home

@@ -7,7 +7,7 @@ import { markup } from "../markup";
  * Uses the same block or demo in React and in a framework package, step by step, and reports where they part:
  *
  *   PARITY=react npx vite --config tests/parity/browser/vite.config.mts --port 4001
- *   PARITY=vue npx vite --config tests/parity/browser/vite.config.mts --port 4002
+ *   PARITY=vue npx vite --config tests/parity/browser/vite.config.mts --port 4002   (or PARITY=angular)
  *   npx tsx tests/parity/browser/compare.ts [blocks/cart demos/actions#button] [--ssr] [--workers=3]
  *
  * Each control is pressed from a fresh start, then Arrow Down, Enter and Escape; each field is typed in. `--ssr` checks
@@ -57,10 +57,15 @@ async function read(page: Page, scope: string) {
         if (slot === "select-item") for (const name of ["aria-selected", "aria-labelledby", "tabindex", "focused", "data-label", "data-selected", "data-highlighted"]) e.removeAttribute(name);
         if (slot === "select-trigger") for (const name of ["aria-activedescendant", "focused"]) e.removeAttribute(name);
         if (/content$/.test(slot) || e.getAttribute("role") === "listbox") for (const name of ["data-align", "data-side"]) e.removeAttribute(name);
+        if (slot === "select-content") for (const name of ["aria-labelledby", "aria-orientation", "style"]) e.removeAttribute(name);
         if (e.parentElement?.dataset.slot === "select-content") e.removeAttribute("style");
         if (e.hasAttribute("data-bits-floating-content-wrapper")) for (const name of e.getAttributeNames()) e.removeAttribute(name);
+        // The box around controls with arrow keys, which only Radix puts in the order of Tab.
+        if (/^(group|toolbar|radiogroup|tablist)$/.test(e.getAttribute("role") ?? "")) e.removeAttribute("tabindex");
+        if (/^(outline: ?none);?$/.test(e.getAttribute("style") ?? "")) e.removeAttribute("style");
+        if (slot === "switch") e.removeAttribute("value");
         if (e.localName === "textarea") e.textContent = "";
-        for (const name of ["animation-name", "animation-duration", "--nested-dialogs", "pointer-events"]) e.style?.removeProperty(name);
+        for (const name of ["animation-name", "animation-duration", "--nested-dialogs", "pointer-events", "transition-duration"]) e.style?.removeProperty(name);
         // The frame around an open menu or popover: where it ends up is a matter of the positioning library.
         if (e.style?.position === "fixed") e.removeAttribute("style");
       }
@@ -85,6 +90,7 @@ async function read(page: Page, scope: string) {
           const label = field.id && document.querySelector<HTMLElement>(`label[for="${CSS.escape(field.id)}"]`);
           if (label && e.getAttribute("aria-label")?.replace(/\s/g, "") === label.innerText.replace(/\s/g, "")) e.removeAttribute("aria-label");
         });
+        (window as { tidy?: (copy: Element) => void }).tidy?.(copy);
         tidy(copy);
         return copy.outerHTML;
       })

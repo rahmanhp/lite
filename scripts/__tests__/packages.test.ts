@@ -16,7 +16,7 @@ const pkg = (name: string) => JSON.parse(readFileSync(join(ROOT, "packages", nam
 describe("@liteds/* packages", () => {
   it("share the website version and depend on each other at it", () => {
     const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
-    for (const n of ["tokens", "tokens-react-native", "css", "react", "vue", "svelte", "cli"]) expect(pkg(n).version).toBe(v);
+    for (const n of ["tokens", "tokens-react-native", "css", "react", "vue", "svelte", "angular", "cli"]) expect(pkg(n).version).toBe(v);
     expect(pkg("css").dependencies["@liteds/tokens"]).toBe(v);
     expect(pkg("react").dependencies["@liteds/css"]).toBe(v);
   });
@@ -86,7 +86,7 @@ describe("@liteds/cli", () => {
     mkdirSync(registry);
     for (const item of getRegistry()) writeFileSync(join(registry, `${item.name}.json`), JSON.stringify(item));
     writeFileSync(join(registry, "index.json"), JSON.stringify(getRegistryIndex()));
-    for (const framework of ["vue", "svelte"] as const) {
+    for (const framework of ["vue", "svelte", "angular"] as const) {
       mkdirSync(join(registry, framework));
       for (const item of getRegistry(framework)) writeFileSync(join(registry, framework, `${item.name}.json`), JSON.stringify(item));
     }
@@ -162,6 +162,21 @@ describe("@liteds/cli", () => {
     const button = readFileSync(join(next.app, "src/lib/components/ui/button/Button.svelte"), "utf8");
     expect(button).toContain('from "#lib/lite/cn.ts"');
     expect(readFileSync(join(next.app, "src/lib/components/blocks/ListDetail.svelte"), "utf8")).toMatch(/from "#lib\/components\/ui\/[a-z-]+\/index\.ts"/);
+  });
+
+  it("sets an Angular project up with the @/ alias and adds Angular files to it", () => {
+    const app = join(dir, "angular-app");
+    mkdirSync(join(app, "src"), { recursive: true });
+    writeFileSync(join(app, "package.json"), JSON.stringify({ dependencies: { "@angular/core": "^22.0.0" } }));
+    writeFileSync(join(app, "tsconfig.json"), '/* A comment. */\n{\n  "compilerOptions": {\n    "strict": true\n  }\n}\n');
+    const angular = (...args: string[]) =>
+      execFileSync("node", [join(ROOT, "packages/cli/index.mjs"), ...args, "--cwd", app, "--no-install"], { encoding: "utf8" });
+    expect(angular("init", "--registry", registry)).toContain("for Angular");
+    expect(readFileSync(join(app, "tsconfig.json"), "utf8")).toContain('/* A comment. */\n{\n  "compilerOptions": {\n    "paths": { "@/*": ["./src/*"] },');
+    const out = angular("add", "block-list-detail");
+    for (const f of ["components/blocks/list-detail.ts", "components/ui/sidebar.ts", "lib/cn.ts", "lib/overlay.ts"])
+      expect(existsSync(join(app, "src", f)), f).toBe(true);
+    expect(out).toMatch(/Skipped: npm install .*@liteds\/icons-angular@/);
   });
 
   it("add fails clearly for an unknown item", () => {

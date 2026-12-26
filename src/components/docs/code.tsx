@@ -42,8 +42,8 @@ const FRAMEWORK_NAMES = Object.fromEntries(FRAMEWORK_IDS.map((id) => [id, FRAMEW
 async function frameworkVariants(react: string, page: string) {
   const variants: Partial<Record<Framework, CodeVariant>> = { react: { code: react, colored: await highlight(react, "tsx") } };
   for (const id of FRAMEWORK_IDS) {
-    const { examples, language } = FRAMEWORKS[id];
-    const file = examples && path.join(/*turbopackIgnore: true*/ process.cwd(), examples, `${path.basename(page)}.${language}`);
+    const { examples, extension, language } = FRAMEWORKS[id];
+    const file = examples && path.join(/*turbopackIgnore: true*/ process.cwd(), examples, `${path.basename(page)}.${extension}`);
     if (!file || !existsSync(file)) continue;
     const code = (await readFile(file, "utf8")).replace(/\n$/, "");
     variants[id] = { code, colored: await highlight(code, language) };

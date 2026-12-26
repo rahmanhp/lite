@@ -11,6 +11,7 @@ const LITE_PACKAGES = [
   "@liteds/vue",
   "@liteds/svelte",
   "@liteds/astro",
+  "@liteds/angular",
   "LiteDS",
   "LiteDSComponents",
   "LiteDSBlocks",

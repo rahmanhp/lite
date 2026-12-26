@@ -39,6 +39,7 @@ only the specs a change touches. When Actions can't run (billing or quota), run 
 | Vue package: same exports, shared code and block markup as React (`tests/parity`) | `packages/vue/__tests__/parity.test.ts` |
 | Svelte package: the same checks | `packages/svelte/__tests__/parity.test.ts` |
 | Astro package: same exports, shared code and block markup as React, and every example renders | `packages/astro/__tests__/*.test.ts` |
+| Angular package: same exports, shared code and block markup as React (`tests/parity`) | `packages/angular/__tests__/parity.test.ts` |
 | Every framework has an example for each Web component | `src/lib/__tests__/frameworks.test.ts` |
 | Web components (jsdom): `cn` merge and the actions (`actions.test.tsx`), form controls, Field wiring and Calendar month and year dropdowns (`forms.test.tsx`), feedback roles (`feedback.test.tsx`), display and disclosure (`display.test.tsx`), overlays, menus and Command (`overlays.test.tsx`), advanced inputs and navigation (`navigation.test.tsx`), Data Table, Code Block and Chart (`data.test.tsx`) | `src/components/ui/__tests__/*.test.tsx` |
 

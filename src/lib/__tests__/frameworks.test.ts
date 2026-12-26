@@ -7,7 +7,7 @@ const pages = readdirSync("src/content/docs/components/web").map((file) => basen
 
 describe("framework examples", () => {
   it.each(FRAMEWORK_IDS.filter((id) => FRAMEWORKS[id].examples))("%s has an example for every Web component", (id) => {
-    const { examples, language } = FRAMEWORKS[id];
-    expect(pages.filter((page) => !existsSync(join(examples!, `${page}.${language}`)))).toEqual([]);
+    const { examples, extension } = FRAMEWORKS[id];
+    expect(pages.filter((page) => !existsSync(join(examples!, `${page}.${extension}`)))).toEqual([]);
   });
 });

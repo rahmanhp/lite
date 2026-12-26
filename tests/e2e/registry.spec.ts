@@ -14,5 +14,7 @@ test("registry serves the index and items as JSON", { tag: "@smoke" }, async ({ 
   expect(svelte.files.map((f: { path: string }) => f.path)).toContain("ui/button/Button.svelte");
   const astro = await (await request.get("/r/astro/button.json")).json();
   expect(astro.files.map((f: { path: string }) => f.path)).toContain("ui/button/Button.astro");
+  const angular = await (await request.get("/r/angular/button.json")).json();
+  expect(angular.files.map((f: { path: string }) => f.path)).toEqual(["ui/button.ts"]);
   expect((await request.get("/r/not-a-component.json")).status()).toBe(404);
 });

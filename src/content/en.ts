@@ -6,7 +6,7 @@ export const en = {
   meta: {
     title: "Lite Design System — A free design system for every screen",
     description:
-      "Lite Design System is a free design system: design tokens, accessible React, Vue, Svelte and Astro components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
+      "Lite Design System is a free design system: design tokens, accessible React, Vue, Svelte, Astro and Angular components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
     ogTitle: "Lite Design System — A free design system for every screen",
     ogDescription: "Tokens, accessible components, blocks and tools that match one to one in Figma and in code.",
     keywords: [
@@ -15,6 +15,7 @@ export const en = {
       "React components",
       "Vue components",
       "Svelte components",
+      "Angular components",
       "UI kit",
       "design tokens",
       "Tailwind CSS",
@@ -83,7 +84,7 @@ export const en = {
       copy: "Copy code",
       copied: "Copied",
       /** Header of a fenced code block, by its language. */
-      languages: { bash: "Terminal", tsx: "TSX", ts: "TypeScript", css: "CSS", json: "JSON", swift: "Swift", kotlin: "Kotlin", xml: "XAML", csharp: "C#", vue: "Vue", svelte: "Svelte", astro: "Astro" },
+      languages: { bash: "Terminal", tsx: "TSX", ts: "TypeScript", css: "CSS", json: "JSON", swift: "Swift", kotlin: "Kotlin", xml: "XAML", csharp: "C#", vue: "Vue", svelte: "Svelte", astro: "Astro", "angular-ts": "Angular" },
       /** Tabs on an example that is there for more than React; the pick is remembered for every page. */
       framework: "Framework",
       /** Tabs on an install command; the pick is remembered for every page. */
@@ -95,7 +96,7 @@ export const en = {
     meta: {
       title: "Lite Design System — A free design system for every screen",
       description:
-        "A free design system: design tokens, accessible React, Vue, Svelte and Astro components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
+        "A free design system: design tokens, accessible React, Vue, Svelte, Astro and Angular components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
     },
     announcement: { badge: "New", text: "Five Lite UI Kits are now on Figma Community" },
     /**
@@ -165,7 +166,7 @@ export const en = {
       lead: "Each platform keeps its own controls, sizes and type ramp. Color, radius and spacing come from the same Lite tokens, so a product still feels like one product.",
       tabsLabel: "Platforms",
       kits: [
-        { id: "web", tab: "Web", count: "70 components", title: "Lite Web UI Kit", text: "React, Vue, Svelte, Astro and Tailwind. 70 components that match the code props one to one.", link: "Explore Web components", page: "components/web" },
+        { id: "web", tab: "Web", count: "70 components", title: "Lite Web UI Kit", text: "React, Vue, Svelte, Astro, Angular and Tailwind. 70 components that match the code props one to one.", link: "Explore Web components", page: "components/web" },
         { id: "ios", tab: "iOS and iPadOS", count: "38 components", title: "Lite iOS and iPadOS UI Kit", text: "Shaped for iPhone and iPad: 44pt targets, the iOS and iPadOS type ramp and native controls.", link: "Explore iOS and iPadOS components", page: "components/ios" },
         { id: "macos", tab: "macOS", count: "40 components", title: "Lite macOS UI Kit", text: "Compact controls for the Mac: pop-up buttons, steppers and sidebars.", link: "Explore macOS components", page: "components/macos" },
         { id: "android", tab: "Android", count: "39 components", title: "Lite Android UI Kit", text: "Material-shaped controls with Lite color: FAB, chips and segmented buttons.", link: "Explore Android components", page: "components/android" },

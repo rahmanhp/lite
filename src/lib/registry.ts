@@ -83,6 +83,14 @@ const SOURCES = {
     code: /\.(svelte|ts)$/,
     blockFile: (name) => name.replace(/(^|-)(.)/g, (_, dash, letter: string) => letter.toUpperCase()),
   },
+  angular: {
+    ui: "packages/angular/src/ui",
+    blocks: "packages/angular/src/blocks",
+    lib: "packages/angular/src/lib",
+    pkg: "packages/angular/package.json",
+    code: /\.ts$/,
+    blockFile: (name) => name,
+  },
 } satisfies Record<Framework, Source>;
 
 const FRAMEWORK_PACKAGES = ["react", "react-dom", "astro"];

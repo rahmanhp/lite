@@ -24,6 +24,8 @@ const eslintConfig = defineConfig([
     "packages/svelte/**",
     // Astro code: checked by astro check (npm run typecheck).
     "packages/astro/**",
+    // Angular code: checked by ngc (npm run typecheck).
+    "packages/angular/**",
     // React Native code: checked by its own TypeScript setup (packages/react-native/CONTRIBUTING.md).
     "packages/react-native/**",
     // Drafts of scripts/port, not committed:

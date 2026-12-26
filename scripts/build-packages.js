@@ -1,7 +1,8 @@
 /**
  * Builds the @liteds/* packages into packages/<name>/dist (git-ignored): the token packages and css from tokens/*.json and
  * src/styles/, react from src/components/ui (compiled with tsc), vue from packages/vue/src (Vite and vue-tsc), astro from
- * packages/astro/src (the `.astro` files as they are, the rest with tsc). The CLI
+ * packages/astro/src (the `.astro` files as they are, the rest with tsc), angular from packages/angular/src
+ * (ngc). The CLI
  * needs no build. Publish with
  * `npm publish packages/<name>` (dist-tag `next`).
  */
@@ -10,6 +11,7 @@ const { dirname, join, relative } = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { ROOT, buildCss, buildSwift, buildKotlin, buildXaml, buildReactNative } = require("./build-tokens.js");
 const { PACKAGES } = require("./package-version.js");
+const { compileAngular } = require("./build-angular.js");
 
 const P = (...p) => join(ROOT, "packages", ...p);
 const fresh = (dir) => {
@@ -257,7 +259,13 @@ function astro() {
   rmSync(stage, { recursive: true, force: true });
 }
 
-module.exports = { plainCss, tokens, reactNative, css, react, vue, svelte, astro };
+/** Partly compiled, as Angular asks of libraries: the Angular of the project finishes it. */
+function angular() {
+  compileAngular({ dist: P("angular", "dist"), stage: P("angular", ".stage"), folders: ["ui", "lib"], mode: "partial", index: true });
+  rmSync(P("angular", ".stage"), { recursive: true, force: true });
+}
+
+module.exports = { plainCss, tokens, reactNative, css, react, vue, svelte, astro, angular };
 
 async function main() {
   tokens();
@@ -267,9 +275,10 @@ async function main() {
   await vue();
   await svelte();
   astro();
+  angular();
   // The license travels with every package (git-ignored copies).
   for (const name of PACKAGES) cpSync(join(ROOT, "LICENSE"), P(name, "LICENSE"));
-  console.log("Built @liteds/tokens, tokens-react-native, css, react, vue, svelte and astro into packages/*/dist");
+  console.log("Built @liteds/tokens, tokens-react-native, css, react, vue, svelte, astro and angular into packages/*/dist");
 }
 
 if (require.main === module) {

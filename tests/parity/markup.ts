@@ -6,7 +6,7 @@ import { JSDOM } from "jsdom";
  * the attributes that Radix (React) and its counterpart (Reka, Bits…) each add in their own way.
  */
 
-const MADE_UP_ID = /^(_r_|_R_|radix-|reka-|bits-|liv-|liteds-|li\w+-|v-\d|s\d+(-|$)|c\d+(-|$)|«)|(_R_|_r_|-v-\d)/;
+const MADE_UP_ID = /^(_r_|_R_|radix-|reka-|bits-|liv-|liteds-|li\w+-|v-\d|ng-\d|s\d+(-|$)|c\d+(-|$)|«)|(_R_|_r_|-v-\d)/;
 /** Attributes of the primitive libraries that differ and mean the same, or that only their own scripts read. */
 const LIBRARY_ATTRIBUTES =
   /^(data-(liteds.*|active|grace-area-trigger|menu-item|navigation-menu-trigger|orientation|state|max|value|mode|placeholder|hidden|input-otp.*|radix-.*|reka-.*|v-.*)|dir|aria-(required|controls)|textalign)$/;

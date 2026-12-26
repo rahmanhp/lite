@@ -1,0 +1,21 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../../..",
+    "resolveJsonModule": true,
+    "paths": {
+      "@/content/*": ["../../../src/content/*"],
+      "@/lib/*": ["../src/lib/*"],
+      "@/components/ui/*": ["../src/ui/*"],
+      "@/components/blocks/*": ["../src/blocks/*"]
+    },
+    "noEmit": false,
+    "outDir": "../.test/play",
+    "noImplicitAny": false
+  },
+  "include": ["demos/*.ts", "../src/blocks/*.ts"],
+  "angularCompilerOptions": {
+    "strictTemplates": false,
+    "fullTemplateTypeCheck": true
+  }
+}

@@ -31,6 +31,10 @@ export default defineConfig({
         css: { postcss: { plugins: [] } },
         test: { name: "svelte", include: ["packages/svelte/**/*.test.ts"] },
       },
+      {
+        extends: true,
+        test: { name: "angular", include: ["packages/angular/**/*.test.ts"], globalSetup: ["packages/angular/__tests__/compile.ts"] },
+      },
       "packages/astro/vitest.config.ts",
     ],
   },

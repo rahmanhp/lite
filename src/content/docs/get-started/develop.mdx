@@ -1,6 +1,6 @@
 ## Requirements
 
-- React 19, Vue 3.5, Svelte 5 or Astro 7, with TypeScript
+- React 19, Vue 3.5, Svelte 5, Astro 7 or Angular 22, with TypeScript
 - Tailwind CSS v4
 - Node.js 22 or later
 
@@ -16,9 +16,9 @@ npx @liteds/cli init
 npx @liteds/cli add button dialog
 ```
 
-The CLI reads your framework from `package.json` and copies React, Vue, Svelte or Astro code. To choose it yourself, run `init` with `--framework vue`, `--framework svelte` or `--framework astro`.
+The CLI reads your framework from `package.json` and copies React, Vue, Svelte, Astro or Angular code. To choose it yourself, run `init` with `--framework vue`, `--framework svelte`, `--framework astro` or `--framework angular`.
 
-Prefer a package? Install the one for your framework, then import its `styles.css` after `@liteds/css`: `@liteds/react/styles.css`, `@liteds/vue/styles.css`, `@liteds/svelte/styles.css` or `@liteds/astro/styles.css`.
+Prefer a package? Install the one for your framework, then import its `styles.css` after `@liteds/css`: `@liteds/react/styles.css`, `@liteds/vue/styles.css`, `@liteds/svelte/styles.css`, `@liteds/astro/styles.css` or `@liteds/angular/styles.css`.
 
 ## Use a component
 
@@ -93,6 +93,45 @@ import { Switch } from '@/components/ui/switch'
 
 Components with a lot of state, such as Data table, Kanban and the AI chat, are drawn with Preact, which comes with them. On Cloudflare, turn on the `nodejs_compat` flag.
 
+## Angular
+
+The components are standalone, use signals and work without zone.js. Most of them are an attribute on an element you write yourself, so a button stays a `<button>` and a link stays an `<a>`:
+
+```angular-ts
+import { Component, signal } from "@angular/core";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+
+@Component({
+  selector: "app-settings",
+  imports: [Button, Switch],
+  template: `
+    <button liteSwitch [(checked)]="autosave" aria-label="Autosave"></button>
+    <button liteButton variant="secondary" (click)="save()">Save changes</button>
+    <a liteButton href="/pricing">See the plans</a>
+  `,
+})
+export class Settings {
+  protected readonly autosave = signal(true);
+  protected save() {}
+}
+```
+
+| In React | In Angular |
+| -------- | ---------- |
+| `<Button>` | `<button liteButton>`, or `<a liteButton>` for a link |
+| `className` | `class` |
+| `value` and `onValueChange` | `[(value)]` |
+| `open` and `onOpenChange` | `[(open)]` |
+| `defaultValue` | `[value]` |
+| Another callback, such as `onSend` | An output, such as `(send)`, or an input such as `[onDelete]` where the component shows a button only when it is there |
+| An element in a prop, such as `icon={…}` | Text, an icon as `{ icon: trashStrokeIcon }`, or an `<ng-template #ref>` |
+| A list of children, as in Carousel, Marquee and Stepper | The same children, each with `*liteItem="key"` |
+| A panel that opens, such as `<DialogContent>` | `<div *litePortal liteDialogContent>` |
+| `asChild` | Both attributes on one element: `<button liteDialogTrigger liteButton>` |
+
+Icons go on an `<svg>`: `<svg [liteIcon]="trashStrokeIcon"></svg>`, with `Icon` from `@/lib/icon` and the shapes from `@liteds/icons-angular`.
+
 ## Theming and dark mode
 
 Every role is a CSS variable. Lite follows the system setting; change a role once and every component follows.
@@ -120,6 +159,7 @@ The web and React Native packages are free on npm under `@liteds`. Swift, Androi
 | @liteds/vue | Vue components | [npm](https://www.npmjs.com/package/@liteds/vue) |
 | @liteds/svelte | Svelte components | [npm](https://www.npmjs.com/package/@liteds/svelte) |
 | @liteds/astro | Astro components | [npm](https://www.npmjs.com/package/@liteds/astro) |
+| @liteds/angular | Angular components | [npm](https://www.npmjs.com/package/@liteds/angular) |
 
 ### Tokens for native apps
 

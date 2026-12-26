@@ -3,10 +3,11 @@
  * needs an entry here, its folder in `src/lib/registry.ts` and one example per component in `examples`.
  */
 export const FRAMEWORKS = {
-  react: { name: "React", package: "@liteds/react", language: "tsx", examples: null },
-  vue: { name: "Vue", package: "@liteds/vue", language: "vue", examples: "packages/vue/examples" },
-  svelte: { name: "Svelte", package: "@liteds/svelte", language: "svelte", examples: "packages/svelte/examples" },
-  astro: { name: "Astro", package: "@liteds/astro", language: "astro", examples: "packages/astro/examples" },
+  react: { name: "React", package: "@liteds/react", language: "tsx", extension: "tsx", examples: null },
+  vue: { name: "Vue", package: "@liteds/vue", language: "vue", extension: "vue", examples: "packages/vue/examples" },
+  svelte: { name: "Svelte", package: "@liteds/svelte", language: "svelte", extension: "svelte", examples: "packages/svelte/examples" },
+  astro: { name: "Astro", package: "@liteds/astro", language: "astro", extension: "astro", examples: "packages/astro/examples" },
+  angular: { name: "Angular", package: "@liteds/angular", language: "angular-ts", extension: "ts", examples: "packages/angular/examples" },
 } as const;
 
 export type Framework = keyof typeof FRAMEWORKS;

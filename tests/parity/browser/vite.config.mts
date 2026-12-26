@@ -18,13 +18,20 @@ const ALIASES: Record<string, Record<string, string>> = {
   react: { "@/content": at("src/content"), "@/components": at("src/components"), "@/lib": at("src/lib") },
   vue: { "@/content": at("src/content"), "@/components": at("packages/vue/src"), "@/lib/theme": at("src/lib/theme.ts"), "@/lib": at("packages/vue/src/lib") },
   svelte: { "@/content": at("src/content"), "@/components": at("packages/svelte/src"), "@/lib/theme": at("src/lib/theme.ts"), "@/lib": at("packages/svelte/src/lib") },
+  // Compiled first: `npx ngc -p packages/angular/playground`.
+  angular: {
+    "@/content": at("packages/angular/.test/play/src/content"),
+    "@/components": at("packages/angular/.test/play/packages/angular/src"),
+    "@/lib": at("packages/angular/.test/play/packages/angular/src/lib"),
+  },
 };
 const ENTRY: Record<string, string> = {
   react: "/tests/parity/browser/react.tsx",
   vue: "/packages/vue/playground/main.ts",
   svelte: "/packages/svelte/playground/main.ts",
+  angular: "/packages/angular/playground/main.ts",
 };
-const PLUGINS: Record<string, PluginOption[]> = { react: [], vue: [vue()], svelte: [svelte({ configFile: false })] };
+const PLUGINS: Record<string, PluginOption[]> = { react: [], vue: [vue()], svelte: [svelte({ configFile: false })], angular: [] };
 
 const SVELTE_LIBRARIES = ["bits-ui", "@liteds/icons-svelte", "@xyflow/svelte", "paneforge", "@dnd-kit/svelte"];
 
@@ -38,7 +45,9 @@ const page: Plugin = {
       try {
         const item = url.searchParams.get("item") ?? "";
         const html = url.searchParams.has("ssr") ? await (await server.ssrLoadModule(ENTRY[framework])).render(item) : "";
-        const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${framework}</title></head><body><div id="root">${html}</div><script type="module" src="${ENTRY[framework]}"></script></body></html>`;
+        // Angular looks for its mark as the first thing in the body.
+        const mark = html.startsWith("<!--nghm-->") ? "<!--nghm-->" : "";
+        const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${framework}</title></head><body>${mark}<div id="root">${html.slice(mark.length)}</div><script type="module" src="${ENTRY[framework]}"></script></body></html>`;
         response.setHeader("content-type", "text/html");
         response.end(await server.transformIndexHtml(url.pathname, page));
       } catch (error) {
