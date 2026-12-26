@@ -125,21 +125,17 @@ const tab =
           <slot name="preview">{{ preview }}</slot>
         </TabsContent>
         <TabsContent value="code" :tabindex="-1" class="min-h-0 flex-1 animate-fade-in">
-          <pre :tabindex="0" class="h-full overflow-auto p-4 font-mono text-code text-fg focus-visible:-outline-offset-2">
-<code>
-<slot name="codeView"><template v-if="codeView">{{ codeView }}</template><template v-else>{{ code }}</template></slot>
-</code>
-</pre>
+          <!-- prettier-ignore -->
+          <pre :tabindex="0" class="h-full overflow-auto p-4 font-mono text-code text-fg focus-visible:-outline-offset-2"><code><slot name="codeView"><template v-if="codeView">{{ codeView }}</template><template v-else>{{ code }}</template></slot></code></pre>
         </TabsContent>
       </template>
       <div v-else class="min-h-0 flex-1 overflow-auto">
         <slot name="preview"
           ><template v-if="preview">{{ preview }}</template>
-          <pre v-else :tabindex="0" class="h-full overflow-auto p-4 font-mono text-code text-fg focus-visible:-outline-offset-2">
-<code>
-<slot name="codeView"><template v-if="codeView">{{ codeView }}</template><template v-else>{{ code }}</template></slot>
-</code>
-</pre>
+          <template v-else>
+            <!-- prettier-ignore -->
+            <pre :tabindex="0" class="h-full overflow-auto p-4 font-mono text-code text-fg focus-visible:-outline-offset-2"><code><slot name="codeView"><template v-if="codeView">{{ codeView }}</template><template v-else>{{ code }}</template></slot></code></pre>
+          </template>
         </slot>
       </div>
     </section>

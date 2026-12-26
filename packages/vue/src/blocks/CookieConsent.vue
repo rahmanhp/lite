@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vFocus } from "@/lib/focus";
 import { ref, shallowRef } from "vue";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -39,7 +40,7 @@ const save = (kinds: readonly string[]) => {
 <template>
   <div v-if="!open" class="flex flex-wrap items-center gap-3 text-small">
     <p role="status">{{ content.saved }}</p>
-    <Button size="sm" variant="secondary" autofocus @click="open = true">{{ content.change }}</Button>
+    <Button size="sm" variant="secondary" v-focus @click="open = true">{{ content.change }}</Button>
   </div>
   <section v-else aria-labelledby="cookie-title" class="w-full max-w-130 rounded-lg border border-line bg-bg p-5 shadow-lg">
     <h2 id="cookie-title" class="text-body font-semibold">{{ content.title }}</h2>
@@ -65,8 +66,15 @@ const save = (kinds: readonly string[]) => {
     <div class="mt-4 flex flex-wrap gap-2">
       <Button size="sm" variant="secondary" @click="save(content.kinds.map((kind) => kind.id))">{{ content.accept }}</Button>
       <Button size="sm" variant="secondary" @click="save(['needed'])">{{ content.reject }}</Button>
-      <Button v-if="choosing" size="sm" @click="save(on)">{{ content.save }}</Button>
-      <Button v-else size="sm" variant="ghost" :aria-expanded="false" @click="choosing = true">{{ content.choose }}</Button>
+      <!-- One button, so it keeps the focus. -->
+      <Button
+        size="sm"
+        :variant="choosing ? undefined : 'ghost'"
+        :aria-expanded="choosing ? undefined : false"
+        @click="choosing ? save(on) : (choosing = true)"
+      >
+        {{ choosing ? content.save : content.choose }}
+      </Button>
     </div>
   </section>
 </template>

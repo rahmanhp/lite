@@ -16,7 +16,7 @@ interface Props extends /* @vue-ignore */ Omit<HTMLAttributes, "title"> {
   /** In the order they are sent. Renders nothing when it is empty. */
   items: QueueItem[];
   /** Called with the new order after a drag or an arrow key, and without the item after Remove. */
-  "onUpdate:items": (items: QueueItem[]) => void;
+  "onUpdate:items"?: (items: QueueItem[]) => void;
   /** Shows Send now when set. It stops the current reply and sends this one. */
   onSendNow?: (item: QueueItem) => void;
   /** Shows Edit when set. Put the text back in Prompt Input. */
@@ -48,13 +48,13 @@ const move = (index: number, by: -1 | 1) => {
   [next[index], next[to]] = [next[to], next[index]];
   focus = { id: items[index].id, action: "move" };
   news.value = l.value.moved(to + 1, items.length);
-  onItemsChange(next);
+  onItemsChange?.(next);
 };
 const remove = (index: number) => {
   const next = items.filter((_, i) => i !== index);
   const neighbor = next[Math.min(index, next.length - 1)];
   if (neighbor) focus = { id: neighbor.id, action: "remove" };
-  onItemsChange(next);
+  onItemsChange?.(next);
 };
 </script>
 

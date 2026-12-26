@@ -77,15 +77,14 @@ const file = shallowRef({ name: "", rows: [] as string[][] });
 const fields = shallowRef<FieldId[]>([]);
 const error = ref("");
 const imported = ref(false);
-const columnsRows = computed(() => file.value.rows);
+const columns = computed(() => file.value.rows[0] ?? []);
+const rows = computed(() => file.value.rows.slice(1));
 const email = computed(() => fields.value.indexOf("email"));
 // Row numbers as in a spreadsheet, where the column names are row 1.
 const bad = computed(() =>
-  columnsRows.value[1]
-    .map((row, i) => ({ row: i + 2, value: row[email.value] ?? "" }))
-    .filter(({ value }) => !/^\S+@\S+\.\S+$/.test(value)),
+  rows.value.map((row, i) => ({ row: i + 2, value: row[email.value] ?? "" })).filter(({ value }) => !/^\S+@\S+\.\S+$/.test(value)),
 );
-const good = computed(() => columnsRows.value[1].length - bad.value.length);
+const good = computed(() => rows.value.length - bad.value.length);
 
 const read = (name: string, text: string) => {
   const parsed = parse(text);
@@ -127,7 +126,7 @@ async function onFileUploadFiles([next]: File[]) {
       </Button>
     </template>
     <template v-if="step === 1">
-      <FileUploadItem :name="file.name" :detail="content.found(columnsRows[1].length)" @remove="restart" :remove-label="content.remove" />
+      <FileUploadItem :name="file.name" :detail="content.found(rows.length)" @remove="restart" :remove-label="content.remove" />
       <Table>
         <TableHeader>
           <TableRow>
@@ -137,9 +136,9 @@ async function onFileUploadFiles([next]: File[]) {
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow v-for="(column, i) in columnsRows[0]" :key="i">
+          <TableRow v-for="(column, i) in columns" :key="i">
             <TableCell class="font-medium">{{ column }}</TableCell>
-            <TableCell class="text-fg-muted">{{ columnsRows[1][0][i] }}</TableCell>
+            <TableCell class="text-fg-muted">{{ rows[0][i] }}</TableCell>
             <TableCell>
               <!-- A field takes one column: picking it here frees it elsewhere. -->
               <Select

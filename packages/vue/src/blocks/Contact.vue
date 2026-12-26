@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vFocus } from "@/lib/focus";
 import { ChatCircleStrokeIcon, CheckCircleStrokeIcon, EnvelopeStrokeIcon, LocationStrokeIcon } from "@liteds/icons-vue";
 import { ref } from "vue";
 import { Button } from "@/components/ui/button";
@@ -66,7 +67,7 @@ function onFormSubmit(event: SubmitEvent) {
           <CheckCircleStrokeIcon aria-hidden="true" class="size-10 text-success" />
           <p class="text-h5 font-semibold">{{ content.sent }}</p>
           <p class="text-small text-fg-muted">{{ content.sentText(sent) }}</p>
-          <Button size="sm" variant="ghost" class="mt-2" autofocus @click="sent = ''">{{ content.again }}</Button>
+          <Button size="sm" variant="ghost" class="mt-2" v-focus @click="sent = ''">{{ content.again }}</Button>
         </div>
         <form v-else class="flex flex-col gap-4" @submit="onFormSubmit">
           <div class="flex flex-col gap-1.5">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vFocus } from "@/lib/focus";
 import { ArrowLeftStrokeIcon, CheckCircleStrokeIcon, ClockStrokeIcon, GlobeStrokeIcon, VideoCameraStrokeIcon } from "@liteds/icons-vue";
 import { computed, ref, shallowRef } from "vue";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -80,7 +81,7 @@ function onFormSubmit(event: SubmitEvent) {
         <h3 class="text-h5 font-semibold">{{ content.booked }}</h3>
         <p class="text-small font-medium">{{ day.format(date) }}, {{ time }}</p>
         <p class="text-small text-fg-muted">{{ content.bookedText(booked) }}</p>
-        <Button size="sm" variant="ghost" class="mt-2" autofocus @click="reset">{{ content.change }}</Button>
+        <Button size="sm" variant="ghost" class="mt-2" v-focus @click="reset">{{ content.change }}</Button>
       </div>
       <form v-else-if="time" class="flex flex-col gap-4 p-4 @sm:p-6" @submit="onFormSubmit">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -92,7 +93,7 @@ function onFormSubmit(event: SubmitEvent) {
         <div class="grid gap-4 @min-[30rem]:grid-cols-2">
           <div class="flex flex-col gap-1.5">
             <Label for="book-meeting-name">{{ content.name }}</Label>
-            <Input id="book-meeting-name" name="name" autocomplete="name" required autofocus />
+            <Input id="book-meeting-name" name="name" autocomplete="name" required v-focus />
           </div>
           <div class="flex flex-col gap-1.5">
             <Label for="book-meeting-email">{{ content.email }}</Label>

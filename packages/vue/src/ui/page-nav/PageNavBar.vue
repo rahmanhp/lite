@@ -86,7 +86,7 @@ watchPostEffect((onCleanup) => {
               @click="open = false"
               class="group flex h-10 items-center gap-3 rounded-lg px-3 text-small text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current=location]:bg-muted aria-[current=location]:font-medium aria-[current=location]:text-fg"
             >
-              <span aria-hidden class="size-1.5 shrink-0 rounded-full bg-transparent group-aria-[current=location]:bg-fg"></span>
+              <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-transparent group-aria-[current=location]:bg-fg"></span>
               {{ item.label }}
             </a>
           </li>
@@ -104,7 +104,7 @@ watchPostEffect((onCleanup) => {
       <span class="shrink-0 text-caption font-medium text-fg-muted">{{ label }}</span>
       <span class="min-w-0 flex-1 truncate text-small font-medium">{{ activeLabel }}</span>
       <ChevronDownStrokeIcon
-        aria-hidden
+        aria-hidden="true"
         :class="cn('size-4 shrink-0 text-fg-muted transition-transform duration-slow ease-in-out', open && 'rotate-180')"
       />
     </button>

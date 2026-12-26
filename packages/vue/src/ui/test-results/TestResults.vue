@@ -108,12 +108,8 @@ const visible = computed(() =>
                 "
               />
             </button>
-            <pre
-              v-if="toggled[test.id] ?? test.id === firstFailed"
-              class="mt-1 mr-4 mb-2 ml-12 animate-fade-in rounded-md bg-danger-subtle px-3 py-2 font-mono text-caption wrap-anywhere whitespace-pre-wrap text-fg"
-            >
-<RenderNode :node="test.error" />
-</pre>
+            <!-- prettier-ignore -->
+            <pre v-if="toggled[test.id] ?? test.id === firstFailed" class="mt-1 mr-4 mb-2 ml-12 animate-fade-in rounded-md bg-danger-subtle px-3 py-2 font-mono text-caption wrap-anywhere whitespace-pre-wrap text-fg"><RenderNode :node="test.error" /></pre>
           </template>
           <div v-else :class="'flex w-full items-center gap-3 px-4 py-1.5 text-left'">
             <StatusMark :status="MARKS[test.status]" :label="l[test.status]" />

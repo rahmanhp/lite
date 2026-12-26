@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { elementOf, vFocus } from "@/lib/focus";
 import { CheckCircleStrokeIcon, KeyStrokeIcon, PlusStrokeIcon } from "@liteds/icons-vue";
-import { ref, shallowRef, useTemplateRef } from "vue";
+import { type ComponentPublicInstance, ref, shallowRef, useTemplateRef } from "vue";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -61,7 +62,7 @@ const keys = shallowRef(content.keys);
 const creating = ref(false);
 const fresh = ref("");
 let count = 0;
-const create = useTemplateRef<HTMLButtonElement>("create");
+const create = useTemplateRef<ComponentPublicInstance>("create");
 
 function onButtonClick() {
   creating.value = true;
@@ -80,7 +81,7 @@ function onFormSubmit(event: SubmitEvent) {
 
 function onButtonClick2() {
   fresh.value = "";
-  create.value?.focus();
+  elementOf(create.value)?.focus();
 }
 </script>
 
@@ -102,7 +103,7 @@ function onButtonClick2() {
     >
       <div class="flex flex-col gap-1.5">
         <Label for="api-keys-name">{{ content.name }}</Label>
-        <Input id="api-keys-name" name="name" required autofocus autocomplete="off" :placeholder="content.namePlaceholder" />
+        <Input id="api-keys-name" name="name" required v-focus autocomplete="off" :placeholder="content.namePlaceholder" />
       </div>
       <div class="flex flex-col gap-1.5">
         <Label for="api-keys-access">{{ content.access }}</Label>

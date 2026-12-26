@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 import type { ChartCardProps } from "./chart-parts";
-import { formatter, percent, seriesTone, STATUS_TONES, type StatusTone } from "./chart-utils";
+import { formatter, percent, round, seriesTone, STATUS_TONES, type StatusTone } from "./chart-utils";
 
 export type GaugeZone = {
   /** The zone ends at this value and starts where the one before it ends. */
@@ -50,7 +50,7 @@ export function GaugeChart({ value, min = 0, max = 100, zones = [], title, descr
             {length > 0 && <path d={arc} className="fill-none stroke-current" strokeWidth={8} strokeLinecap="round" strokeDasharray={`${length} ${HALF * 2}`} />}
             {zones.slice(0, -1).map((z) => {
               const turn = (place(z.to) / 100) * Math.PI;
-              const at = (radius: number) => [50 - radius * Math.cos(turn), 50 - radius * Math.sin(turn)];
+              const at = (radius: number) => [round(50 - radius * Math.cos(turn)), round(50 - radius * Math.sin(turn))];
               const [x1, y1] = at(R - 4);
               const [x2, y2] = at(R + 4);
               return <line key={z.to} x1={x1} y1={y1} x2={x2} y2={y2} className="stroke-bg" strokeWidth={1.25} />;

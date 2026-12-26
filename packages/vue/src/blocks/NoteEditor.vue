@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PlusStrokeIcon } from "@liteds/icons-vue";
-import { computed, ref, shallowRef, watchPostEffect } from "vue";
+import { computed, ref, shallowRef, watch } from "vue";
 import { Button } from "@/components/ui/button";
 import { InlineEdit } from "@/components/ui/inline-edit";
 import { RichTextEditor } from "@/components/ui/rich-text-editor";
@@ -43,8 +43,8 @@ const saving = ref(false);
 const note = computed(() => notes.value.find((one) => one.id === open.value) ?? notes.value[0]);
 
 // The example only waits. Send the note to your server here, a moment after people stop typing.
-watchPostEffect((onCleanup) => {
-  if (!saving.value) return;
+watch([saving, notes], ([now], _, onCleanup) => {
+  if (!now) return;
   const timer = setTimeout(() => (saving.value = false), 900);
   onCleanup(() => clearTimeout(timer));
 });

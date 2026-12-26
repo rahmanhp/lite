@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/lib/theme": ["../../../src/lib/theme"],
+      "@/lib/*": ["../src/lib/*"],
+      "@/content/*": ["../../../src/content/*"],
+      "@/components/*": ["../src/*"]
+    }
+  },
+  "include": ["./**/*.ts", "./**/*.vue"]
+}

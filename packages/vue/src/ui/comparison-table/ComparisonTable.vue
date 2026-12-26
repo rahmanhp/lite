@@ -78,7 +78,7 @@ const first = "sticky left-0 z-10 bg-bg";
               )
             "
           >
-            {{ row.label }}<span v-if="row.detail" class="block text-caption text-fg-muted">{{ row.detail }}</span>
+            {{ row.label }}<span v-if="row.detail" class="block text-caption text-fg-muted"><RenderNode :node="row.detail" /></span>
           </th>
           <td
             v-for="column in columns"

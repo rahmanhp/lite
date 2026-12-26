@@ -3,6 +3,7 @@ import { CancelStrokeIcon } from "@liteds/icons-vue";
 import { PopoverAnchor, PopoverArrow, PopoverClose, PopoverContent, PopoverPortal, PopoverRoot } from "reka-ui";
 import { computed, type HTMLAttributes, ref, shallowRef, useId, watchPostEffect } from "vue";
 import { cn } from "@/lib/cn";
+import { openPanel } from "@/lib/focus";
 import { Button } from "../button";
 import { iconButtonVariants } from "../icon-button";
 import { fill } from "../input-utils";
@@ -65,6 +66,7 @@ watchPostEffect((onCleanup) => {
 function onPopoverContentOpenAutoFocus(event: Event) {
   opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   event.preventDefault();
+  openPanel(event, { "aria-labelledby": titleId });
   (event.currentTarget as HTMLElement).querySelector<HTMLElement>("[data-coachmark-next]")?.focus();
 }
 

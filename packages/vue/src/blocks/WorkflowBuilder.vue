@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { elementOf } from "@/lib/focus";
 import {
   EnvelopeStrokeIcon,
   FileTextStrokeIcon,
@@ -8,7 +9,7 @@ import {
   TrashStrokeIcon,
   WrenchStrokeIcon,
 } from "@liteds/icons-vue";
-import { computed, h, ref, shallowRef, useTemplateRef, type VNodeChild, watchPostEffect } from "vue";
+import { type ComponentPublicInstance, computed, h, ref, shallowRef, useTemplateRef, type VNodeChild, watchPostEffect } from "vue";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
@@ -60,7 +61,7 @@ const message = ref("");
 // The step the test is at. The example plays it; follow your own run here instead.
 const at = ref<number | null>(null);
 let count = 0;
-const name = useTemplateRef<HTMLInputElement>("name");
+const name = useTemplateRef<ComponentPublicInstance>("name");
 const step = computed(() => steps.value.find((item) => item.id === chosen.value));
 const testing = computed(() => at.value !== null && at.value < steps.value.length);
 const total = computed(() => steps.value.length);
@@ -91,7 +92,7 @@ function onDropdownMenuContentCloseAutoFocus(event: Event) {
   // A new step is named first.
   if (step.value?.title !== content.fresh) return;
   event.preventDefault();
-  name.value?.select();
+  elementOf<HTMLInputElement>(name.value)?.select();
 }
 
 function onButtonClick() {
@@ -108,7 +109,7 @@ function onButtonClick2() {
   chosen.value = before.id;
   at.value = null;
   message.value = content.removed(gone.title);
-  name.value?.focus();
+  elementOf(name.value)?.focus();
 }
 </script>
 

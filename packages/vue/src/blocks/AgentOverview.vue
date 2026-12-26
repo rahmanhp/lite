@@ -75,6 +75,15 @@ const ICONS: Record<string, VNodeChild> = {
   crm: h(UsersStrokeIcon),
 };
 
+const start = { text: content.start, label: content.startLabel, variant: "secondary", next: "running", note: content.started } as const;
+/** The one action of each state. */
+const actionOf = (status: WorkStatus) =>
+  status === "running"
+    ? ({ text: content.stop, label: content.stopLabel, variant: "secondary", next: "skipped", note: content.stopped } as const)
+    : status === "waiting"
+      ? ({ text: content.answer, label: content.answerLabel, variant: undefined, next: "running", note: content.answered } as const)
+      : start;
+
 /** Every agent on one page: what it is for, what it does now, and the one action it needs. Filter by state. */
 
 const agents = shallowRef(content.agents);
@@ -118,28 +127,15 @@ const change = (id: string, status: WorkStatus, activity: string) =>
         >
           <template #icon><RenderNode :node="ICONS[agent.id]" /></template>
           <template #actions
-            ><Button
-              v-if="agent.status === 'running'"
+            ><!-- One button in every state, so it keeps the focus. -->
+            <Button
               size="sm"
-              variant="secondary"
-              :aria-label="content.stopLabel(agent.name)"
-              @click="change(agent.id, 'skipped', content.stopped)"
-              >{{ content.stop }}</Button
-            ><Button
-              v-else-if="agent.status === 'waiting'"
-              size="sm"
-              :aria-label="content.answerLabel(agent.name)"
-              @click="change(agent.id, 'running', content.answered)"
-              >{{ content.answer }}</Button
-            ><Button
-              v-else
-              size="sm"
-              variant="secondary"
-              :aria-label="content.startLabel(agent.name)"
-              @click="change(agent.id, 'running', content.started)"
-              >{{ content.start }}</Button
-            ></template
-          >
+              :variant="actionOf(agent.status).variant"
+              :aria-label="actionOf(agent.status).label(agent.name)"
+              @click="change(agent.id, actionOf(agent.status).next, actionOf(agent.status).note)"
+              >{{ actionOf(agent.status).text }}</Button
+            >
+          </template>
         </AgentCard>
       </li>
     </ul>

@@ -50,7 +50,8 @@ const creating = computed(() => progress.value < 160);
 
 watchPostEffect((onCleanup) => {
   if (!creating.value) return;
-  const timer = setTimeout(() => (progress.value = progress.value + 4), 100);
+  const next = progress.value + 4;
+  const timer = setTimeout(() => (progress.value = next), 100);
   onCleanup(() => clearTimeout(timer));
 });
 

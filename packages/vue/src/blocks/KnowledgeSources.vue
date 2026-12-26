@@ -43,8 +43,9 @@ const done = shallowRef<number[]>(content.sources.map((_, i) => (i === 1 ? 60 : 
 watchPostEffect((onCleanup) => {
   const at = status.value.indexOf("syncing");
   if (at < 0) return;
+  const now = done.value;
   const timer = setTimeout(() => {
-    if (done.value[at] < 100) done.value = done.value.map((value, i) => (i === at ? value + 10 : value));
+    if (now[at] < 100) done.value = now.map((value, i) => (i === at ? value + 10 : value));
     else status.value = status.value.map((value, i) => (i === at ? "ready" : value));
   }, 600);
   onCleanup(() => clearTimeout(timer));

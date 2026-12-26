@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { DotsThreeHorizontalStrokeIcon, PlusStrokeIcon } from "@liteds/icons-vue";
-import { computed, type HTMLAttributes, useId, useTemplateRef, type VNodeChild } from "vue";
+import { computed, type HTMLAttributes, useId, useTemplateRef } from "vue";
 import { cn } from "@/lib/cn";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "../dropdown-menu";
 import { IconButton } from "../icon-button";
-import { RenderNode } from "../render-node";
 import { type ConversationItem, group, LABELS } from "./conversation-list";
 
 /**
@@ -19,15 +18,18 @@ interface Props extends /* @vue-ignore */ HTMLAttributes {
   modelValue?: string;
   /** Shows New chat when set. */
   onNew?: () => void;
-  /** Rows of the menu of a conversation (DropdownMenuItem): rename, share, delete. */
-  menu?: (item: ConversationItem) => VNodeChild;
   /** The day that counts as today. */
   now?: Date;
   /** Language of the month names, such as "en-US". */
   locale?: string;
   labels?: Partial<typeof LABELS>;
 }
-const { class: className, items, modelValue: value, onNew, menu, now, locale = "en-US", labels } = defineProps<Props>();
+const { class: className, items, modelValue: value, onNew, now, locale = "en-US", labels } = defineProps<Props>();
+
+defineSlots<{
+  /** Rows of the menu of a conversation (DropdownMenuItem): rename, share, delete. */
+  menu?: (props: { item: ConversationItem }) => unknown;
+}>();
 const emit = defineEmits<{
   "update:modelValue": [id: string];
 }>();
@@ -87,13 +89,13 @@ const onKeyDown = (event: KeyboardEvent) => {
                 cn(
                   'h-8 min-w-0 flex-1 cursor-pointer rounded-md px-2.5 text-left text-small text-fg',
                   item.id === value && 'font-medium',
-                  menu && 'pr-9',
+                  $slots.menu && 'pr-9',
                 )
               "
             >
               <span class="block truncate">{{ item.title }}</span>
             </button>
-            <DropdownMenu v-if="menu">
+            <DropdownMenu v-if="$slots.menu">
               <DropdownMenuTrigger as-child>
                 <IconButton
                   size="sm"
@@ -110,7 +112,7 @@ const onKeyDown = (event: KeyboardEvent) => {
                 </IconButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <RenderNode :node="menu(item)" />
+                <slot name="menu" :item="item" />
               </DropdownMenuContent>
             </DropdownMenu>
           </li>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { elementOf } from "@/lib/focus";
 import { CancelStrokeIcon, SparkleStrokeIcon } from "@liteds/icons-vue";
-import { ref, shallowRef, useTemplateRef, watchPostEffect } from "vue";
+import { type ComponentPublicInstance, ref, shallowRef, useTemplateRef, watchPostEffect } from "vue";
 import { Button } from "@/components/ui/button";
 import { Conversation } from "@/components/ui/conversation";
 import { IconButton } from "@/components/ui/icon-button";
@@ -33,7 +34,7 @@ const open = ref(true);
 const draft = ref("");
 const turns = shallowRef<{ from: "user" | "assistant"; text: string }[]>([]);
 const thinking = ref(false);
-const opener = useTemplateRef<HTMLButtonElement>("opener");
+const opener = useTemplateRef<ComponentPublicInstance>("opener");
 // The example answers after a moment. Call your model here instead.
 watchPostEffect((onCleanup) => {
   if (!thinking.value) return;
@@ -52,7 +53,7 @@ const send = (text: string) => {
 
 function onIconButtonClick() {
   open.value = false;
-  opener.value?.focus();
+  elementOf(opener.value)?.focus();
 }
 </script>
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vFocus } from "@/lib/focus";
 import { ref } from "vue";
 import { Button } from "../button";
 import { MentionInput } from "../mention-input";
@@ -28,8 +29,8 @@ function onFormKeydown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <form @submit="onFormSubmit" @keydown="onFormKeydown" class="flex flex-col gap-2">
-    <MentionInput v-model="draft" :aria-label="l.editField" autofocus :rows="2" :people="people" />
+  <form v-focus @submit="onFormSubmit" @keydown="onFormKeydown" class="flex flex-col gap-2">
+    <MentionInput v-model="draft" :aria-label="l.editField" :rows="2" :people="people" />
     <div class="flex justify-end gap-2">
       <Button size="sm" variant="ghost" @click="onCancel">{{ l.cancel }}</Button>
       <Button type="submit" size="sm" :disabled="!draft.trim()">{{ l.save }}</Button>

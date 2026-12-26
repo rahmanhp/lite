@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { type HTMLAttributes, useTemplateRef, watchPostEffect } from "vue";
+import { type ComponentPublicInstance, type HTMLAttributes, useTemplateRef, watchPostEffect } from "vue";
 import { cn } from "@/lib/cn";
+import { elementOf } from "@/lib/focus";
 import { Button } from "../button";
 import { isCalm } from "../effect-utils";
 
@@ -22,10 +23,10 @@ interface Props extends /* @vue-ignore */ Inherited {
 }
 const { class: className, reach = 48, strength = 0.3 } = defineProps<Props>();
 
-const ref = useTemplateRef<HTMLButtonElement>("ref");
+const ref = useTemplateRef<ComponentPublicInstance>("ref");
 watchPostEffect((onCleanup) => {
   const onMove = (event: PointerEvent) => {
-    const button = ref.value;
+    const button = elementOf<HTMLButtonElement>(ref.value);
     if (!button || event.pointerType !== "mouse") return;
     // Its own place on the page, without the step it already took.
     const [dx, dy] = (button.style.translate || "0px 0px").split(" ").map(parseFloat);

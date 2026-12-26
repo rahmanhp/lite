@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { elementOf } from "@/lib/focus";
 import { MicrophoneStrokeIcon, PlaySolidIcon } from "@liteds/icons-vue";
-import { computed, ref, useTemplateRef, watchPostEffect } from "vue";
+import { type ComponentPublicInstance, computed, ref, useTemplateRef, watchPostEffect } from "vue";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Toggle } from "@/components/ui/toggle";
@@ -38,7 +39,7 @@ const loudness = (t: number) => Math.max(0, 0.45 + 0.3 * Math.sin(t * 9) + 0.2 *
 const time = ref(0);
 const state = ref<"idle" | "on" | "ended">("idle");
 const muted = ref(false);
-const button = useTemplateRef<HTMLButtonElement>("button");
+const button = useTemplateRef<ComponentPublicInstance>("button");
 const { talk } = content;
 const last = talk[talk.length - 1].end;
 const on = computed(() => state.value === "on" && time.value < last + 1);
@@ -74,7 +75,7 @@ const start = () => {
 function onButtonClick() {
   state.value = "ended";
   // Start again takes the place of End: keep the focus there.
-  requestAnimationFrame(() => button.value?.focus());
+  requestAnimationFrame(() => elementOf(button.value)?.focus());
 }
 </script>
 

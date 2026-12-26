@@ -14,7 +14,6 @@ import { LABELS } from "./reasoning";
 interface Props extends /* @vue-ignore */ CollapsibleRootProps {
   class?: HTMLAttributes["class"];
   open?: boolean;
-  onOpenchange?: (open: boolean) => void;
   status?: "thinking" | "done";
   /** Time shown in the label once it is done. */
   seconds?: number;
@@ -22,15 +21,8 @@ interface Props extends /* @vue-ignore */ CollapsibleRootProps {
   defaultOpen?: boolean;
   labels?: Partial<typeof LABELS>;
 }
-const {
-  class: className,
-  open = undefined,
-  onOpenchange: onOpenChange,
-  status = "done",
-  seconds,
-  defaultOpen = false,
-  labels,
-} = defineProps<Props>();
+const { class: className, open = undefined, status = "done", seconds, defaultOpen = false, labels } = defineProps<Props>();
+const emit = defineEmits<{ "update:open": [open: boolean] }>();
 
 const l = computed(() => ({ ...LABELS, ...labels }));
 const thinking = computed(() => status === "thinking");
@@ -40,7 +32,7 @@ const row = "flex min-h-7 w-fit items-center gap-2 rounded-sm text-left text-sma
 
 function onCollapsibleRootUpdateOpen(next: boolean) {
   choice.value = next;
-  onOpenChange?.(next);
+  emit("update:open", next);
 }
 </script>
 

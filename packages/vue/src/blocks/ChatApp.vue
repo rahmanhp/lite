@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { MenuStrokeIcon } from "@liteds/icons-vue";
-import { computed, h, ref, shallowRef, watchPostEffect } from "vue";
+import { computed, ref, shallowRef, watchPostEffect } from "vue";
 import { Conversation } from "@/components/ui/conversation";
 import { ConversationList } from "@/components/ui/conversation-list";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
@@ -118,6 +118,10 @@ const send = (text: string) => {
 };
 
 const current = computed(() => turns.value[open.value] ?? []);
+const remove = (id: string) => {
+  chats.value = chats.value.filter((item) => item.id !== id);
+  if (id === open.value) show("");
+};
 </script>
 
 <template>
@@ -130,22 +134,12 @@ const current = computed(() => turns.value[open.value] ?? []);
           :model-value="open"
           @update:model-value="show"
           @new="show('')"
-          :menu="
-            (item) =>
-              h(
-                DropdownMenuItem,
-                {
-                  tone: 'danger',
-                  onSelect: () => {
-                    chats = chats.filter((other) => other.id !== item.id);
-                    if (item.id === open) show('');
-                  },
-                },
-                () => [content.delete],
-              )
-          "
           class="h-full w-full overflow-y-auto"
-        />
+        >
+          <template #menu="{ item }">
+            <DropdownMenuItem tone="danger" @select="remove(item.id)">{{ content.delete }}</DropdownMenuItem>
+          </template>
+        </ConversationList>
       </div>
       <div class="flex min-w-0 flex-1 flex-col">
         <header class="flex h-12 shrink-0 items-center gap-2 border-b border-line px-4">
@@ -163,22 +157,12 @@ const current = computed(() => turns.value[open.value] ?? []);
               :model-value="open"
               @update:model-value="show"
               @new="show('')"
-              :menu="
-                (item) =>
-                  h(
-                    DropdownMenuItem,
-                    {
-                      tone: 'danger',
-                      onSelect: () => {
-                        chats = chats.filter((other) => other.id !== item.id);
-                        if (item.id === open) show('');
-                      },
-                    },
-                    () => [content.delete],
-                  )
-              "
               class="h-full w-full overflow-y-auto"
-            />
+            >
+              <template #menu="{ item }">
+                <DropdownMenuItem tone="danger" @select="remove(item.id)">{{ content.delete }}</DropdownMenuItem>
+              </template>
+            </ConversationList>
           </NavDrawer>
           <h2 class="truncate text-small font-semibold">{{ chats.find((item) => item.id === open)?.title ?? content.untitled }}</h2>
         </header>

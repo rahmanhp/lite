@@ -16,17 +16,25 @@ import { CARD, type KanbanCard, type KanbanColumn, LABELS, put } from "./kanban"
 /** Work in columns from start to done. Cards move by mouse, by touch (hold first), with the keys, or from their menu. */
 
 defineOptions({ inheritAttrs: false });
-const { class: className, columns, cards: cardsProp, defaultCards = [], onCardSelect, onAdd, labels } = defineProps<
+const {
+  class: className,
+  columns,
+  cards: cardsProp,
+  defaultCards = [],
+  onCardSelect,
+  onAdd,
+  labels,
+} = defineProps<
   {
-  class?: HTMLAttributes["class"];
-  columns: KanbanColumn[];
-  /** All cards, in the order they have in their columns. */
-  cards?: Card[];
-  defaultCards?: Card[];
-  onCardSelect?: (card: Card) => void;
-  /** Adds a + button to each column. */
-  onAdd?: (column: string) => void;
-  labels?: Partial<typeof LABELS>;
+    class?: HTMLAttributes["class"];
+    columns: KanbanColumn[];
+    /** All cards, in the order they have in their columns. */
+    cards?: Card[];
+    defaultCards?: Card[];
+    onCardSelect?: (card: Card) => void;
+    /** Adds a + button to each column. */
+    onAdd?: (column: string) => void;
+    labels?: Partial<typeof LABELS>;
   } & /* @vue-ignore */ HTMLAttributes
 >();
 const emit = defineEmits<{

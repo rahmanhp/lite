@@ -1,6 +1,6 @@
 import type { Modifiers } from "@dnd-kit/abstract";
 import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
-import { Accessibility, defaultPreset, type DragDropManager, KeyboardSensor, PointerSensor } from "@dnd-kit/dom";
+import { Accessibility, defaultPreset, type DragDropManager, KeyboardSensor, PointerActivationConstraints, PointerSensor } from "@dnd-kit/dom";
 
 /** Shared by Kanban and Sortable List: how @dnd-kit/vue is set up. */
 
@@ -13,9 +13,19 @@ export const dragPlugins = (help: string) => [
   }),
 ];
 
+/** A mouse starts to drag after a few pixels, so a click stays a click; a finger holds first, so the page can scroll. */
+const pointer = PointerSensor.configure({
+  activationConstraints: (event) =>
+    event.pointerType === "mouse"
+      ? [new PointerActivationConstraints.Distance({ value: 5 })]
+      : [new PointerActivationConstraints.Delay({ value: 200, tolerance: 6 })],
+});
+
+export const defaultSensors = [pointer, KeyboardSensor];
+
 /** Space picks up and drops. Enter only drops, so that it can open a card. */
 export const spaceSensors = [
-  PointerSensor,
+  pointer,
   KeyboardSensor.configure({
     keyboardCodes: { ...KeyboardSensor.defaults.keyboardCodes, start: ["Space"], end: ["Space", "Enter"] },
   }),

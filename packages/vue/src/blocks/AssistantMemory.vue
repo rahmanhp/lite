@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { elementOf } from "@/lib/focus";
 import { TrashStrokeIcon } from "@liteds/icons-vue";
-import { ref, shallowRef, useTemplateRef } from "vue";
+import { type ComponentPublicInstance, ref, shallowRef, useTemplateRef } from "vue";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { IconButton } from "@/components/ui/icon-button";
@@ -38,20 +39,20 @@ const memories = shallowRef<Memory[]>([...content.memories]);
 const before = shallowRef<Memory[] | null>(null);
 const draft = ref("");
 let next = content.memories.length + 1;
-const undo = useTemplateRef<HTMLButtonElement>("undo");
-const field = useTemplateRef<HTMLInputElement>("field");
+const undo = useTemplateRef<ComponentPublicInstance>("undo");
+const field = useTemplateRef<ComponentPublicInstance>("field");
 
 function forget(memory: Memory) {
   before.value = memories.value;
   memories.value = memories.value.filter((other) => other.id !== memory.id);
   // The removed button had the focus: Undo is the next thing people may want.
-  requestAnimationFrame(() => undo.value?.focus());
+  requestAnimationFrame(() => elementOf(undo.value)?.focus());
 }
 
 function onButtonClick() {
   if (before.value) memories.value = before.value;
   before.value = null;
-  field.value?.focus();
+  elementOf(field.value)?.focus();
 }
 
 function onFormSubmit(event: SubmitEvent) {

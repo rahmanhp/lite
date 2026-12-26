@@ -140,7 +140,7 @@ const around = (part: Part) => part.text.split(part.quote ?? "");
                     { id: `${part.id}-${now.length}`, author: dina, text: $event, time: 'Now', mine: true },
                   ])
                 "
-                @focus="active = part.id"
+                @focusin="active = part.id"
                 :class="cn('rounded-lg border bg-bg p-3', active === part.id ? 'border-line-strong shadow-sm' : 'border-line')"
               />
             </TabsContent>

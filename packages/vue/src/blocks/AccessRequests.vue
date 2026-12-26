@@ -60,38 +60,34 @@ const waiting = computed(() => content.requests.filter((request) => !answers.val
           <p v-if="request.note" class="mt-2 text-small text-fg-muted">{{ request.note }}</p>
         </div>
         <div class="flex w-full flex-wrap items-center gap-2 pl-13 @min-[34rem]:w-auto @min-[34rem]:pl-0">
-          <template v-if="answers[request.name]">
-            <Badge :variant="answers[request.name] === 'approved' ? 'success' : 'secondary'">{{ content[answers[request.name]!] }}</Badge>
-            <Button
-              size="sm"
-              variant="ghost"
-              :aria-label="content.undoName(request.name)"
-              @click="answers = { ...answers, [request.name]: undefined }"
-            >
-              {{ content.undo }}
-            </Button>
-          </template>
-          <template v-else>
-            <Select :default-value="request.role">
-              <SelectTrigger size="sm" :aria-label="content.role(request.name)" class="w-full @min-[34rem]:w-28">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem v-for="[value, label] in Object.entries(content.roles)" :key="value" :value="value">{{ label }}</SelectItem>
-              </SelectContent>
-            </Select>
-            <Button
-              size="sm"
-              variant="secondary"
-              :aria-label="content.declineName(request.name)"
-              @click="answers = { ...answers, [request.name]: 'declined' }"
-            >
-              {{ content.decline }}
-            </Button>
-            <Button size="sm" :aria-label="content.approveName(request.name)" @click="answers = { ...answers, [request.name]: 'approved' }">
-              {{ content.approve }}
-            </Button>
-          </template>
+          <Badge v-if="answers[request.name]" :variant="answers[request.name] === 'approved' ? 'success' : 'secondary'">{{
+            content[answers[request.name]!]
+          }}</Badge>
+          <Select v-else :default-value="request.role">
+            <SelectTrigger size="sm" :aria-label="content.role(request.name)" class="w-full @min-[34rem]:w-28">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem v-for="[value, label] in Object.entries(content.roles)" :key="value" :value="value">{{ label }}</SelectItem>
+            </SelectContent>
+          </Select>
+          <!-- Decline turns into Undo and keeps the focus. -->
+          <Button
+            size="sm"
+            :variant="answers[request.name] ? 'ghost' : 'secondary'"
+            :aria-label="answers[request.name] ? content.undoName(request.name) : content.declineName(request.name)"
+            @click="answers = { ...answers, [request.name]: answers[request.name] ? undefined : 'declined' }"
+          >
+            {{ answers[request.name] ? content.undo : content.decline }}
+          </Button>
+          <Button
+            v-if="!answers[request.name]"
+            size="sm"
+            :aria-label="content.approveName(request.name)"
+            @click="answers = { ...answers, [request.name]: 'approved' }"
+          >
+            {{ content.approve }}
+          </Button>
         </div>
       </li>
     </ul>

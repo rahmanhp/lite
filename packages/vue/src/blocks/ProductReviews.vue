@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, useTemplateRef } from "vue";
+import { elementOf } from "@/lib/focus";
+import { type ComponentPublicInstance, computed, ref, shallowRef, useTemplateRef } from "vue";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Rating } from "@/components/ui/rating";
@@ -60,7 +61,7 @@ const sort = ref("new");
 const writing = ref(false);
 const stars = ref(0);
 const missing = ref(false);
-const write = useTemplateRef<HTMLButtonElement>("write");
+const write = useTemplateRef<ComponentPublicInstance>("write");
 const shown = computed(() =>
   reviews.value
     .filter((review) => only.value === null || review.stars === only.value)
@@ -70,7 +71,7 @@ const close = () => {
   writing.value = false;
   stars.value = 0;
   missing.value = false;
-  requestAnimationFrame(() => write.value?.focus());
+  requestAnimationFrame(() => elementOf(write.value)?.focus());
 };
 
 function onFormSubmit(event: SubmitEvent) {

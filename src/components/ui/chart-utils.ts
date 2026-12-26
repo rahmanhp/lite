@@ -51,10 +51,13 @@ export const percent = (value: number, min: number, max: number) => (max === min
 
 export const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
+/** Node and the browser differ in the last digits of a sine, which would break hydration. */
+export const round = (value: number) => Math.round(value * 1000) / 1000;
+
 /** A point on a circle; 0 is the top and a full turn is 1. */
 export const polar = (center: number, radius: number, turn: number) => ({
-  x: center + radius * Math.sin(turn * Math.PI * 2),
-  y: center - radius * Math.cos(turn * Math.PI * 2),
+  x: round(center + radius * Math.sin(turn * Math.PI * 2)),
+  y: round(center - radius * Math.cos(turn * Math.PI * 2)),
 });
 
 /** The class of a mark while another one is active. */

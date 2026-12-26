@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
+import { RenderNode } from "@/components/ui/render-node";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 /** Example content: replace it with your own. */
@@ -122,7 +123,7 @@ const customer = computed(() => customers[at.value]);
             class="contents"
           >
             <dt class="text-fg-muted">{{ label }}</dt>
-            <dd>{{ value }}</dd>
+            <dd><RenderNode :node="value" /></dd>
           </div>
         </dl>
         <section aria-labelledby="record-activity" class="border-t border-line pt-4">

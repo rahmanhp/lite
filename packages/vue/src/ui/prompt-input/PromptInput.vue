@@ -112,6 +112,12 @@ const stop = () => {
   emit("stop");
   field.value?.focus();
 };
+function onActionClick(event: MouseEvent) {
+  if (!writing.value) return;
+  // By the time the click ends this is the Send button, which would submit.
+  event.preventDefault();
+  stop();
+}
 const dropsFiles = (transfer: DataTransfer | null) => Boolean(onFilesChange) && transfer !== null && transfer.types.includes("Files");
 
 function onFormSubmit(event: SubmitEvent) {
@@ -233,19 +239,22 @@ function onInputChange(event: Event) {
         <IconButton v-if="onVoice" size="sm" :aria-label="l.voice" :disabled="disabled" class="text-fg-muted" @click="onVoice">
           <MicrophoneStrokeIcon />
         </IconButton>
-        <IconButton v-if="writing" size="sm" :aria-label="l.stop" @click="stop" class="rounded-full bg-inverse text-bg hover:bg-inverse/90">
-          <StopSolidIcon />
-        </IconButton>
+        <!-- One button, so it keeps the focus. -->
         <IconButton
-          v-else
           size="sm"
-          variant="primary"
-          type="submit"
-          :aria-label="l.send"
-          :disabled="!canSend"
-          class="rounded-full disabled:bg-muted disabled:text-fg-subtle disabled:opacity-100"
+          :variant="writing ? undefined : 'primary'"
+          :type="writing ? 'button' : 'submit'"
+          :aria-label="writing ? l.stop : l.send"
+          :disabled="!writing && !canSend"
+          @click="onActionClick"
+          :class="
+            writing
+              ? 'rounded-full bg-inverse text-bg hover:bg-inverse/90'
+              : 'rounded-full disabled:bg-muted disabled:text-fg-subtle disabled:opacity-100'
+          "
         >
-          <ArrowUpStrokeIcon />
+          <StopSolidIcon v-if="writing" />
+          <ArrowUpStrokeIcon v-else />
         </IconButton>
       </div>
     </div>

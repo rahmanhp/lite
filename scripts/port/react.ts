@@ -4,11 +4,16 @@
  */
 import ts from "typescript";
 import { join, relative, resolve } from "node:path";
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 
 export const ROOT = resolve(__dirname, "../..");
 export const UI = join(ROOT, "src/components/ui");
 export const BLOCKS = join(ROOT, "src/components/blocks");
+
+/** Written by `demos.ts`. */
+export const DEMOS = join(ROOT, ".port/demos");
+/** Written by `examples.ts`. */
+export const EXAMPLES = join(ROOT, ".port/examples");
 
 export const listSources = (dir: string) =>
   readdirSync(dir)
@@ -21,7 +26,7 @@ export function getProgram() {
   if (program) return program;
   const config = ts.readConfigFile(join(ROOT, "tsconfig.json"), ts.sys.readFile).config;
   const options = ts.parseJsonConfigFileContent({ ...config, include: [], files: [] }, ts.sys, ROOT).options;
-  const files = [UI, BLOCKS].flatMap((dir) => readdirSync(dir).filter((f) => /\.tsx?$/.test(f)).map((f) => join(dir, f)));
+  const files = [UI, BLOCKS, DEMOS, EXAMPLES].filter(existsSync).flatMap((dir) => readdirSync(dir).filter((f) => /\.tsx?$/.test(f)).map((f) => join(dir, f)));
   program = ts.createProgram(files, { ...options, noEmit: true, incremental: false });
   return program;
 }

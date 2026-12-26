@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { type Edge, MarkerType, type NodeDragEvent, type NodeMouseEvent, useVueFlow, VueFlow } from "@vue-flow/core";
-import { computed, shallowRef, watch } from "vue";
+import { computed, shallowRef, useId, watch } from "vue";
 import Background from "./Background.vue";
 import Controls from "./Controls.vue";
 import Step from "./Step.vue";
@@ -44,7 +44,8 @@ const fresh = computed(() => {
   });
 });
 // Vue Flow keeps the place of a step that was dragged; new data has to keep it too.
-const { getNodes, id: vueFlowId } = useVueFlow();
+const vueFlowId = useId();
+const { getNodes } = useVueFlow(vueFlowId);
 const nodes = shallowRef<StepNode[]>(fresh.value);
 watch([fresh, down], ([next, turnedTo], [, before]) => {
   const old = new Map(getNodes.value.map((node) => [node.id, node.position]));

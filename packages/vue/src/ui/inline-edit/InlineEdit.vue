@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vFocus } from "@/lib/focus";
 import { PencilStrokeIcon } from "@liteds/icons-vue";
 import { computed, type HTMLAttributes, ref, useId, useTemplateRef } from "vue";
 import { cn } from "@/lib/cn";
@@ -89,7 +90,7 @@ function onInputKeydown(event: KeyboardEvent) {
     <span v-if="editing" class="relative flex">
       <input
         v-model="draft"
-        autofocus
+        v-focus
         :aria-label="label"
         :aria-invalid="status === 'error' || undefined"
         :aria-describedby="status === 'error' ? `${id}-error` : undefined"

@@ -3,7 +3,7 @@ import { type DragEndEvent, DragDropProvider, type DragOverEvent, type DragStart
 import { ArrowDownStrokeIcon, ArrowUpStrokeIcon } from "@liteds/icons-vue";
 import { computed, type HTMLAttributes, ref, shallowRef } from "vue";
 import { cn } from "@/lib/cn";
-import { arrayMove, dragPlugins, upAndDown } from "../drag-utils";
+import { arrayMove, defaultSensors, dragPlugins, upAndDown } from "../drag-utils";
 import { IconButton } from "../icon-button";
 import { fill, useControlled } from "../input-utils";
 import { RenderNode } from "../render-node";
@@ -13,14 +13,20 @@ import SortableRow from "./SortableRow.vue";
 /** A list people put in their own order: drag a row by its handle, use the keyboard, or press the arrows. */
 
 defineOptions({ inheritAttrs: false });
-const { class: className, items: itemsProp, defaultItems = [], moveButtons = true, labels } = defineProps<
+const {
+  class: className,
+  items: itemsProp,
+  defaultItems = [],
+  moveButtons = true,
+  labels,
+} = defineProps<
   {
-  class?: HTMLAttributes["class"];
-  items?: Item[];
-  defaultItems?: Item[];
-  /** Up and down buttons, for people who can't drag. Turn them off only when there is another way to set the order. */
-  moveButtons?: boolean;
-  labels?: Partial<typeof LABELS>;
+    class?: HTMLAttributes["class"];
+    items?: Item[];
+    defaultItems?: Item[];
+    /** Up and down buttons, for people who can't drag. Turn them off only when there is another way to set the order. */
+    moveButtons?: boolean;
+    labels?: Partial<typeof LABELS>;
   } & /* @vue-ignore */ HTMLAttributes
 >();
 const emit = defineEmits<{
@@ -76,6 +82,7 @@ const onDragEnd = ({ operation: { source }, canceled }: DragEndEvent) => {
 
 <template>
   <DragDropProvider
+    :sensors="defaultSensors"
     :plugins="dragPlugins(l.help)"
     :modifiers="upAndDown"
     @drag-start="onDragStart"

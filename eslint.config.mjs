@@ -22,6 +22,8 @@ const eslintConfig = defineConfig([
     "packages/vue/**",
     // React Native code: checked by its own TypeScript setup (packages/react-native/CONTRIBUTING.md).
     "packages/react-native/**",
+    // Drafts of scripts/port, not committed:
+    ".port/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

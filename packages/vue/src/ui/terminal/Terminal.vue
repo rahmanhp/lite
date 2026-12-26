@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { TerminalWindowStrokeIcon } from "@liteds/icons-vue";
-import { computed, type HTMLAttributes, useTemplateRef, watchPostEffect } from "vue";
+import { computed, type HTMLAttributes, useTemplateRef, watch } from "vue";
 import { cn } from "@/lib/cn";
 import { CopyButton } from "../code-block";
 import { RenderNode } from "../render-node";
@@ -30,10 +30,13 @@ const last = computed(() => entries[entries.length - 1]);
 const running = computed(() => last.value !== undefined && last.value.exitCode === undefined);
 const text = computed(() => entries.map((entry) => `${prompt} ${entry.command}\n${plain(entry.output ?? "")}`.trimEnd()).join("\n"));
 
-watchPostEffect(() => {
-  void text;
-  if (following && view.value) view.value.scrollTop = view.value.scrollHeight;
-});
+watch(
+  text,
+  () => {
+    if (following && view.value) view.value.scrollTop = view.value.scrollHeight;
+  },
+  { immediate: true, flush: "post" },
+);
 
 function onDivScroll(event: Event) {
   const el = event.currentTarget as HTMLDivElement;
@@ -69,9 +72,8 @@ function onDivScroll(event: Event) {
           <span aria-hidden="true" class="text-link select-none">{{ prompt }}</span>
           <span class="font-medium">{{ entry.command }}</span>
         </p>
-        <pre v-if="entry.output" class="mt-1 wrap-anywhere whitespace-pre-wrap">
-<RenderNode :node="ansi(entry.output)" />
-</pre>
+        <!-- prettier-ignore -->
+        <pre v-if="entry.output" class="mt-1 wrap-anywhere whitespace-pre-wrap"><RenderNode :node="ansi(entry.output)" /></pre>
       </div>
       <span v-if="running" aria-hidden="true" class="mt-1 inline-block h-4 w-2 animate-blink bg-fg align-middle"></span>
     </div>

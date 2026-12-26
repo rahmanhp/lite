@@ -52,6 +52,14 @@ export function markup(html: string): string {
   const walk = (node: ChildNode, depth: number) => {
     const indent = "  ".repeat(depth);
     if (node.nodeType === 3) {
+      // White space counts in code.
+      if (node.parentElement?.closest("pre")) {
+        const raw = JSON.stringify(node.textContent).slice(1, -1);
+        if (text === depth) lines[lines.length - 1] += raw;
+        else if (raw) lines.push(indent + raw);
+        text = depth;
+        return;
+      }
       const words = (node.textContent ?? "").replace(/\s+/g, " ").trim();
       if (!words) return;
       if (text === depth) lines[lines.length - 1] += words;

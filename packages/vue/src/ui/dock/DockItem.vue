@@ -12,7 +12,7 @@ interface Props extends /* @vue-ignore */ ButtonHTMLAttributes {
   /** The page or app that is open now. */
   active?: boolean;
   /** A count on the corner of the icon. */
-  badge?: string;
+  badge?: string | number;
   /** Use the child (a link) as the item; put the icon in it. */
   asChild?: boolean;
 }

@@ -27,7 +27,7 @@ const line = ref("");
 
 watchPostEffect((onCleanup) => {
   const box = container;
-  const [a, b] = [from, to];
+  const [a, b, bend] = [from, to, curve];
   if (!box || !a || !b) return;
   const measure = () => {
     const base = box.getBoundingClientRect();
@@ -38,7 +38,7 @@ watchPostEffect((onCleanup) => {
       );
     };
     const [[x1, y1], [x2, y2]] = [center(a), center(b)];
-    line.value = `M ${x1},${y1} Q ${(x1 + x2) / 2},${(y1 + y2) / 2 - curve} ${x2},${y2}`;
+    line.value = `M ${x1},${y1} Q ${(x1 + x2) / 2},${(y1 + y2) / 2 - bend} ${x2},${y2}`;
   };
   const frame = requestAnimationFrame(measure);
   const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);

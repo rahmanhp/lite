@@ -11,20 +11,20 @@ interface Props extends /* @vue-ignore */ Omit<ButtonHTMLAttributes, "onClick"> 
   class?: HTMLAttributes["class"];
   onClick?: (event: MouseEvent) => void;
   modelValue?: boolean;
-  defaultPressed?: boolean;
+  defaultValue?: boolean;
   /** How many results the filter gives. */
   count?: number;
   /** Shown while the chip is off; the check takes its place. */
   icon?: string;
 }
-const { class: className, onClick, modelValue: pressedProp = undefined, defaultPressed = false, count, icon } = defineProps<Props>();
+const { class: className, onClick, modelValue: pressedProp = undefined, defaultValue = false, count, icon } = defineProps<Props>();
 const emit = defineEmits<{
   "update:modelValue": [pressed: boolean];
 }>();
 
 const pressed = useControlled(
   () => pressedProp,
-  defaultPressed,
+  defaultValue,
   (next) => emit("update:modelValue", next),
 );
 

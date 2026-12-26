@@ -40,13 +40,7 @@ const { title, class: className, code, copyLabel, copiedLabel, copyButton = true
       />
     </template>
     <!-- Focusable so keyboard users can scroll a long line sideways. -->
-    <pre
-      :tabindex="0"
-      :class="cn('overflow-x-auto p-4 focus-visible:-outline-offset-2 font-mono text-code text-fg', !title && copyButton && 'pr-12')"
-    >
-<code>
-<slot>{{ code }}</slot>
-</code>
-</pre>
+    <!-- prettier-ignore -->
+    <pre :tabindex="0" :class="cn('overflow-x-auto p-4 focus-visible:-outline-offset-2 font-mono text-code text-fg', !title && copyButton && 'pr-12')"><code><slot>{{ code }}</slot></code></pre>
   </figure>
 </template>

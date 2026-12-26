@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vFocus } from "@/lib/focus";
 import { CheckCircleStrokeIcon, LockStrokeIcon } from "@liteds/icons-vue";
 import { computed, ref } from "vue";
 import { Button } from "@/components/ui/button";
@@ -70,7 +71,7 @@ function onFormSubmit(event: SubmitEvent) {
     <CheckCircleStrokeIcon aria-hidden="true" class="size-10 text-success" />
     <h2 class="text-h5 font-semibold">{{ content.paid }}</h2>
     <p class="text-small text-fg-muted">{{ content.paidText(paid) }}</p>
-    <Button size="sm" variant="secondary" class="mt-3" autofocus @click="paid = ''">{{ content.again }}</Button>
+    <Button size="sm" variant="secondary" class="mt-3" v-focus @click="paid = ''">{{ content.again }}</Button>
   </div>
   <div v-else class="w-full max-w-240 @container">
     <h2 class="text-h4 font-semibold">{{ content.title }}</h2>

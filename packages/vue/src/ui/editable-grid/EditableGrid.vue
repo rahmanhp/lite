@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { CheckStrokeIcon, PlusStrokeIcon } from "@liteds/icons-vue";
-import { computed, type HTMLAttributes, ref, shallowRef, useTemplateRef, watchPostEffect } from "vue";
+import { computed, type HTMLAttributes, ref, shallowRef, useTemplateRef, watch } from "vue";
 import { cn } from "@/lib/cn";
 import { checkboxVariants } from "../checkbox";
 import { fill, useControlled } from "../input-utils";
@@ -55,10 +55,14 @@ const at = computed<Cell>(() => ({
   column: Math.min(active.value.column, columns.length - 1),
 }));
 const editing = computed(() => draft.value !== null);
-watchPostEffect(() => {
-  if (!follow || editing.value) return;
-  table.value?.querySelector<HTMLElement>(`[data-cell="${at.value.row}-${at.value.column}"]`)?.focus();
-});
+watch(
+  [at, editing],
+  () => {
+    if (!follow || editing.value) return;
+    table.value?.querySelector<HTMLElement>(`[data-cell="${at.value.row}-${at.value.column}"]`)?.focus();
+  },
+  { flush: "post" },
+);
 
 const save = (next: GridRow[]) => {
   past = [...past.slice(-49), rows.value];

@@ -3,6 +3,8 @@
  *
  *   npx tsx scripts/port/vue.ts ui/tag-input blocks/cart    (or `ui`, `blocks` for all of them)
  *
+ * `demos` ports the demos of `/preview` and the docs to `packages/vue/playground/demos`.
+ *
  * It writes to `packages/vue/src` and marks what it could not translate with `TODO(port)`. Files that are already there
  * are kept unless `--overwrite` is given. The rules are in `packages/vue/CONTRIBUTING.md`.
  */
@@ -10,7 +12,9 @@ import ts from "typescript";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { format } from "prettier";
-import { BLOCKS, ROOT, UI, docOf, getProgram, hasJsx, isExported, listSources, readModule, type ComponentInfo, type ModuleInfo } from "./react";
+import { writeDemos } from "./demos";
+import { placeholders, writeExamples } from "./examples";
+import { BLOCKS, DEMOS, EXAMPLES, ROOT, UI, docOf, getProgram, hasJsx, isExported, listSources, readModule, type ComponentInfo, type ModuleInfo } from "./react";
 import { sameText } from "./vue-text";
 import { EVENTS, HTML_ATTRS, REKA, UNITLESS, VOID_TAGS, kebab, lowerFirst, pascal } from "./names";
 
@@ -70,7 +74,11 @@ class Printer {
   /** Depth of `v-for` and inlined functions: their names only exist in the template. */
   templateNames = new Set<ts.Symbol>();
 
-  constructor(public module: ModuleInfo, public isBlock: boolean) {}
+  constructor(
+    public module: ModuleInfo,
+    public isBlock: boolean,
+    public isDemo = false,
+  ) {}
 
   use(from: string, spec: string) {
     if (!this.imports.has(from)) this.imports.set(from, new Set());
@@ -153,7 +161,10 @@ class Printer {
     if (from === "react") return;
     if (from === "radix-ui" || from === "cmdk") return;
     if (from === "@liteds/icons-react") this.use("@liteds/icons-vue", spec);
-    else if (from.startsWith("./") && !this.isBlock) this.use(`../${from.slice(2)}`, spec);
+    else if (this.isDemo && from.startsWith("./")) {
+      if (/^[A-Z]/.test(name)) this.use(`./${name}.vue`, `default:${as}`);
+      else this.use(from, spec);
+    } else if (from.startsWith("./") && !this.isBlock) this.use(`../${from.slice(2)}`, spec);
     else if (from.startsWith("./")) this.use(`./${pascal(from.slice(2))}.vue`, `default:${as}`);
     else this.use(from, spec);
   }
@@ -1398,6 +1409,7 @@ class Printer {
     const aliases: string[] = [];
     const propsTypes = new Set(this.module.components.map((c) => (c.propsTypeNode ? this.text(c.propsTypeNode) : "")));
     for (const s of this.module.rest) {
+      if (this.isDemo && ts.isExportDeclaration(s)) continue;
       const doc = this.lead(s);
       const exported = isExported(s);
       if (ts.isVariableStatement(s)) {
@@ -1498,15 +1510,31 @@ async function write(file: string, text: string, overwrite: boolean) {
   writeFileSync(file, out);
 }
 
-async function port(kind: "ui" | "blocks", name: string, overwrite: boolean) {
-  const dir = kind === "ui" ? UI : BLOCKS;
+type Kind = "ui" | "blocks" | "demos" | "examples";
+const SOURCES: Record<Kind, string> = { ui: UI, blocks: BLOCKS, demos: DEMOS, examples: EXAMPLES };
+
+async function port(kind: Kind, name: string, overwrite: boolean) {
+  const dir = SOURCES[kind];
   const file = [".tsx", ".ts"].map((ext) => join(dir, name + ext)).find(existsSync)!;
   const source = readModule(file);
-  const printer = new Printer(source, kind === "blocks");
+  const printer = new Printer(source, kind !== "ui", kind === "demos");
   const rest = printer.moduleStatements();
   const moduleImports = printer.printImports();
   const keep = printer.keepsRest();
-  const folder = kind === "ui" ? join(OUT, "ui", name) : join(OUT, "blocks");
+  if (kind === "examples") {
+    const left = placeholders(name).join("|");
+    let text = printer.print(source.components[0], "");
+    // Nothing is told about the names that the reader brings, and an example needs no types of its own.
+    if (left) text = text.replace(new RegExp(`^(?:declare )?const (?:${left})(?:: any)? ?(?:=.*)?;\\n`, "gm"), "");
+    // Vue's own imports that only the names left out needed.
+    text = text.replace(/^import \{ ([^}]*) \} from "vue";\n/m, (_, names: string) => {
+      const used = names.split(", ").filter((n) => text.split(n.replace("type ", "")).length > 2);
+      return used.length ? `import { ${used.join(", ")} } from "vue";\n` : "";
+    });
+    await write(join(OUT, "../examples", `${name}.vue`), text.replace(/^\/\/ placeholders:.*\n/gm, ""), overwrite);
+    return printer.todo;
+  }
+  const folder = kind === "ui" ? join(OUT, "ui", name) : kind === "blocks" ? join(OUT, "blocks") : join(OUT, "../playground/demos");
   const blockImports = new Map(printer.imports);
   for (const c of source.components) {
     let text = printer.print(c, rest.text);
@@ -1535,9 +1563,11 @@ async function main() {
   const args = process.argv.slice(2);
   const overwrite = args.includes("--overwrite");
   const wanted = args.filter((a) => !a.startsWith("--"));
-  const items = wanted.flatMap((a): ["ui" | "blocks", string][] => {
-    const [kind, name] = a.split("/") as ["ui" | "blocks", string?];
-    return name ? [[kind, name]] : listSources(kind === "ui" ? UI : BLOCKS).map((n) => [kind, n]);
+  if (wanted.some((a) => a.startsWith("demos"))) writeDemos();
+  if (wanted.some((a) => a.startsWith("examples"))) writeExamples();
+  const items = wanted.flatMap((a): [Kind, string][] => {
+    const [kind, name] = a.split("/") as [Kind, string?];
+    return name ? [[kind, name]] : listSources(SOURCES[kind]).map((n) => [kind, n]);
   });
   let open = 0;
   for (const [kind, name] of items) {

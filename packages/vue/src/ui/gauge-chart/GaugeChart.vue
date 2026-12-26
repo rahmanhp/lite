@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from "vue";
 import { cn } from "@/lib/cn";
-import { type ChartFormat, formatter, percent, seriesTone, STATUS_TONES } from "../chart-utils";
+import { type ChartFormat, formatter, percent, round, seriesTone, STATUS_TONES } from "../chart-utils";
 import { arc, type GaugeZone, HALF, R } from "./gauge-chart";
 
 /** Gauge Chart: one value between its lowest and highest, with zones that say if it is good. */
@@ -27,6 +27,11 @@ const write = computed(() => formatter(format, locale));
 const place = (n: number) => Math.min(100, Math.max(0, percent(n, min, max)));
 const zone = computed(() => zones.find((z) => value <= z.to) ?? zones.at(-1));
 const length = computed(() => (place(value) / 100) * HALF);
+/** Where the end of a zone cuts the arc, at a distance from the middle. */
+const mark = (end: number, radius: number) => {
+  const turn = (place(end) / 100) * Math.PI;
+  return [round(50 - radius * Math.cos(turn)), round(50 - radius * Math.sin(turn))];
+};
 </script>
 
 <template>
@@ -63,30 +68,10 @@ const length = computed(() => (place(value) / 100) * HALF);
           <line
             v-for="z in zones.slice(0, -1)"
             :key="z.to"
-            :x1="
-              ((radius: number) => [
-                50 - radius * Math.cos((place(z.to) / 100) * Math.PI),
-                50 - radius * Math.sin((place(z.to) / 100) * Math.PI),
-              ])(R - 4)[0]
-            "
-            :y1="
-              ((radius: number) => [
-                50 - radius * Math.cos((place(z.to) / 100) * Math.PI),
-                50 - radius * Math.sin((place(z.to) / 100) * Math.PI),
-              ])(R - 4)[1]
-            "
-            :x2="
-              ((radius: number) => [
-                50 - radius * Math.cos((place(z.to) / 100) * Math.PI),
-                50 - radius * Math.sin((place(z.to) / 100) * Math.PI),
-              ])(R + 4)[0]
-            "
-            :y2="
-              ((radius: number) => [
-                50 - radius * Math.cos((place(z.to) / 100) * Math.PI),
-                50 - radius * Math.sin((place(z.to) / 100) * Math.PI),
-              ])(R + 4)[1]
-            "
+            :x1="mark(z.to, R - 4)[0]"
+            :y1="mark(z.to, R - 4)[1]"
+            :x2="mark(z.to, R + 4)[0]"
+            :y2="mark(z.to, R + 4)[1]"
             class="stroke-bg"
             :stroke-width="1.25"
           ></line>

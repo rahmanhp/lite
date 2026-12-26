@@ -27,6 +27,7 @@ import {
 import { IconButton } from "../icon-button";
 import { Input } from "../input";
 import { fill, useControlled } from "../input-utils";
+import { RenderNode } from "../render-node";
 import { ToggleGroup, ToggleGroupItem } from "../toggle-group";
 import { type FileItem, formatSize, KINDS, LABELS, type SortKey } from "./file-manager";
 import NameField from "./NameField.vue";
@@ -369,7 +370,7 @@ const canMove = (ids: string[]) => onMove !== undefined && (folder.value !== nul
           @click="open(file)"
           class="flex h-24 cursor-pointer items-center justify-center overflow-hidden rounded-t-md bg-surface [&_img]:size-full [&_img]:object-cover"
         >
-          <template v-if="file.thumbnail">{{ file.thumbnail }}</template
+          <template v-if="file.thumbnail"><RenderNode :node="file.thumbnail" /></template
           ><component v-else :is="KINDS[file.kind][0]" :class="cn('size-9', KINDS[file.kind][1])" />
         </span>
         <Checkbox

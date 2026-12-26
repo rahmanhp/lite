@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vFocus } from "@/lib/focus";
 import { FileTextStrokeIcon } from "@liteds/icons-vue";
 import { ref, watchPostEffect } from "vue";
 import { ArtifactPanel } from "@/components/ui/artifact-panel";
@@ -63,7 +64,8 @@ const total = plan.steps.length;
 // The example plays the work. Update the tasks from your model here instead.
 watchPostEffect((onCleanup) => {
   if (stage.value !== "work") return;
-  const timer = setTimeout(() => (step.value + 1 < total ? (step.value = step.value + 1) : (stage.value = "report")), 1400);
+  const next = step.value + 1;
+  const timer = setTimeout(() => (next < total ? (step.value = next) : (stage.value = "report")), 1400);
   onCleanup(() => clearTimeout(timer));
 });
 
@@ -96,7 +98,7 @@ const reset = () => {
           }))
         "
       />
-      <Button size="sm" variant="secondary" autofocus @click="reset">{{ content.stop }}</Button>
+      <Button size="sm" variant="secondary" v-focus @click="reset">{{ content.stop }}</Button>
     </div>
     <template v-if="stage === 'report'">
       <div class="h-120">
