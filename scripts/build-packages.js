@@ -2,8 +2,7 @@
  * Builds the @liteds/* packages into packages/<name>/dist (git-ignored): the token packages and css from tokens/*.json and
  * src/styles/, react from src/components/ui (compiled with tsc), vue from packages/vue/src (Vite and vue-tsc), astro from
  * packages/astro/src (the `.astro` files as they are, the rest with tsc), angular from packages/angular/src
- * (ngc). The CLI
- * needs no build. Publish with
+ * (ngc), react-native from packages/react-native/src (tsc of its gallery app). The CLI needs no build. Publish with
  * `npm publish packages/<name>` (dist-tag `next`).
  */
 const { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } = require("node:fs");

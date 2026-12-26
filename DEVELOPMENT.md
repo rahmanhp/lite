@@ -90,12 +90,13 @@ There is no `pre-commit` hook; lint and unit tests run before every push and aga
 
 ## Packages (`@liteds/*`)
 
-`npm run packages` builds `@liteds/tokens`, `@liteds/tokens-react-native`, `@liteds/css`, `@liteds/react`, `@liteds/vue`, `@liteds/svelte`, `@liteds/astro` and `@liteds/angular` into `packages/*/dist` (git-ignored);
+`npm run packages` builds `@liteds/tokens`, `@liteds/tokens-react-native`, `@liteds/css`, `@liteds/react`, `@liteds/vue`, `@liteds/svelte`, `@liteds/astro`, `@liteds/angular` and `@liteds/react-native` into `packages/*/dist` (git-ignored);
 `@liteds/cli` is `packages/cli/index.mjs` as is. The Vue source is in `packages/vue/src`; how it follows React, and how to
 add another framework, is in [packages/vue/CONTRIBUTING.md](packages/vue/CONTRIBUTING.md). The Svelte, Astro and Angular
 sources are in `packages/<framework>/src`, see [packages/svelte/CONTRIBUTING.md](packages/svelte/CONTRIBUTING.md),
 [packages/astro/CONTRIBUTING.md](packages/astro/CONTRIBUTING.md) and
-[packages/angular/CONTRIBUTING.md](packages/angular/CONTRIBUTING.md). Every package has the website's version: `release` moves
+[packages/angular/CONTRIBUTING.md](packages/angular/CONTRIBUTING.md). React Native has no CSS and a gallery app of its own,
+which `npm run packages` installs when it is missing: [packages/react-native/CONTRIBUTING.md](packages/react-native/CONTRIBUTING.md). Every package has the website's version: `release` moves
 `packages/*/package.json` with the site (`.versionrc.js`, `scripts/package-version.js`; dist-tag `latest`; the workflow publishes only versions not on npm yet). Publish only after Rahman's go, from the cloud session, by dispatching the
 "Publish npm packages" workflow (`.github/workflows/publish-npm.yml`, dry run first):
 `gh api -X POST repos/rahmanhp/lite/actions/workflows/publish-npm.yml/dispatches -f ref=main -f 'inputs[dry_run]=false'`,

@@ -181,8 +181,6 @@ plugins below, plus the Lite Icons and Lite Logos plugins (built in their own re
 
 ## 8. Out of scope (for now)
 
-- Svelte, Angular and React Native component packages: they are built later, but shown from the start as
-  "Coming soon" on the packages list (see docs/LITE-DESIGN-SYSTEM.md, Packages).
 - Paid templates, user accounts.
 
 ## 9. Versioning

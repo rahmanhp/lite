@@ -6,7 +6,7 @@ export const en = {
   meta: {
     title: "Lite Design System — A free design system for every screen",
     description:
-      "Lite Design System is a free design system: design tokens, accessible React, Vue, Svelte, Astro and Angular components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
+      "Lite Design System is a free design system: design tokens, accessible React, Vue, Svelte, Astro, Angular and React Native components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
     ogTitle: "Lite Design System — A free design system for every screen",
     ogDescription: "Tokens, accessible components, blocks and tools that match one to one in Figma and in code.",
     keywords: [
@@ -16,6 +16,7 @@ export const en = {
       "Vue components",
       "Svelte components",
       "Angular components",
+      "React Native components",
       "UI kit",
       "design tokens",
       "Tailwind CSS",
@@ -96,7 +97,7 @@ export const en = {
     meta: {
       title: "Lite Design System — A free design system for every screen",
       description:
-        "A free design system: design tokens, accessible React, Vue, Svelte, Astro and Angular components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
+        "A free design system: design tokens, accessible React, Vue, Svelte, Astro, Angular and React Native components, ready-made blocks, tools for designers and Figma kits for Web, iOS and iPadOS, macOS, Android and Windows that match the code one to one.",
     },
     announcement: { badge: "New", text: "Five Lite UI Kits are now on Figma Community" },
     /**

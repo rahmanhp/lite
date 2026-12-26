@@ -3,6 +3,7 @@
 - React 19, Vue 3.5, Svelte 5, Astro 7 or Angular 22, with TypeScript
 - Tailwind CSS v4
 - Node.js 22 or later
+- For apps: React Native 0.81 or later, best with Expo. It needs no Tailwind CSS
 
 ## Install
 
@@ -16,9 +17,9 @@ npx @liteds/cli init
 npx @liteds/cli add button dialog
 ```
 
-The CLI reads your framework from `package.json` and copies React, Vue, Svelte, Astro or Angular code. To choose it yourself, run `init` with `--framework vue`, `--framework svelte`, `--framework astro` or `--framework angular`.
+The CLI reads your framework from `package.json` and copies React, Vue, Svelte, Astro, Angular or React Native code. To choose it yourself, run `init` with `--framework vue`, `--framework svelte`, `--framework astro`, `--framework angular` or `--framework react-native`.
 
-Prefer a package? Install the one for your framework, then import its `styles.css` after `@liteds/css`: `@liteds/react/styles.css`, `@liteds/vue/styles.css`, `@liteds/svelte/styles.css`, `@liteds/astro/styles.css` or `@liteds/angular/styles.css`.
+Prefer a package? On the web, install the one for your framework, then import its `styles.css` after `@liteds/css`: `@liteds/react/styles.css`, `@liteds/vue/styles.css`, `@liteds/svelte/styles.css`, `@liteds/astro/styles.css` or `@liteds/angular/styles.css`.
 
 ## Use a component
 
@@ -132,6 +133,45 @@ export class Settings {
 
 Icons go on an `<svg>`: `<svg [liteIcon]="trashStrokeIcon"></svg>`, with `Icon` from `@/lib/icon` and the shapes from `@liteds/icons-angular`.
 
+## React Native and Expo
+
+179 components and 98 blocks are there for iPhone, iPad and Android, with the names of the React ones and a look, sizes and gestures made for touch. Run the same two commands in an Expo app. The CLI lets Expo pick the versions of the native packages, such as Reanimated and Gesture Handler. Then put `LiteProvider` around your app:
+
+```tsx
+import { useFonts } from "expo-font";
+import { liteSans } from "@liteds/fonts-react-native/sans";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { Button } from "@/components/ui/button";
+import { LiteProvider } from "@/lib/theme";
+
+export default function App() {
+  const [loaded] = useFonts(liteSans);
+  if (!loaded) return null;
+  return (
+    <SafeAreaProvider>
+      <LiteProvider fonts={{ sans: "LiteSans" }}>
+        <Button onPress={save}>Save changes</Button>
+      </LiteProvider>
+    </SafeAreaProvider>
+  );
+}
+```
+
+Lite Sans is optional: install it with `npx expo install @liteds/fonts-react-native expo-font`, or leave `fonts` out for the system font.
+
+Prefer a package? Install `@liteds/react-native` and import from it: `import { Button, LiteProvider } from "@liteds/react-native"`. The audio player, video player and web preview need a package of their own, so import them alone, such as `@liteds/react-native/video-player`.
+
+| In React | In React Native |
+| -------- | --------------- |
+| `className` | Layout props in steps of 4, such as `p={4}` and `gap={2}` on `Box`, or `style` |
+| `<div>`, `<p>` | `<Box>`, `<Text>` |
+| `onClick` | `onPress` |
+| `onChange` | `onValueChange` |
+| CSS variables | `colors` of `LiteProvider`, for Light and Dark |
+| Hover and right-click | A long press |
+
+Parts that need a pointer or a wide screen are not there: Breadcrumb, Command, Data Table, Device Mock, Dock, Floating Toolbar, Hover Card, Kbd, Magnetic Button, Navigation Menu, Progressive Blur, Resizable, Ripple Button, Scroll Area, Sidebar, Spotlight Card, Tilt Card, Tooltip and Workflow Canvas. The same goes for the website sections and the desktop screens among the blocks. A page without a React Native tab has no version for it.
+
 ## Theming and dark mode
 
 Every role is a CSS variable. Lite follows the system setting; change a role once and every component follows.
@@ -160,6 +200,7 @@ The web and React Native packages are free on npm under `@liteds`. Swift, Androi
 | @liteds/svelte | Svelte components | [npm](https://www.npmjs.com/package/@liteds/svelte) |
 | @liteds/astro | Astro components | [npm](https://www.npmjs.com/package/@liteds/astro) |
 | @liteds/angular | Angular components | [npm](https://www.npmjs.com/package/@liteds/angular) |
+| @liteds/react-native | React Native components | [npm](https://www.npmjs.com/package/@liteds/react-native) |
 
 ### Tokens for native apps
 
