@@ -356,7 +356,7 @@ class Printer {
     const key = props.key;
     delete props.key;
     const keyed = key ? ` key={${key}}` : "";
-    const styled = (extra: Props = {}) => {
+    const styled = (extra: Props = {}): Props => {
       const all = { ...style.style, ...extra };
       const own = props.style;
       delete props.style;
