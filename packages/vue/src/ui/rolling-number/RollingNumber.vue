@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, type HTMLAttributes } from "vue";
+import { computed, type HTMLAttributes, shallowRef, useTemplateRef, watch } from "vue";
 import { cn } from "@/lib/cn";
-import { DIGITS } from "./rolling-number";
+import { DIGITS, places } from "./rolling-number";
 
 /**
  * A number whose digits roll to the new value when it changes. Screen readers get the number as plain text. Its size and
@@ -21,10 +21,23 @@ const { class: className, prefix = "", value, format, locale = "en-US", suffix =
 
 const text = computed(() => `${prefix}${new Intl.NumberFormat(locale, format).format(value)}${suffix}`);
 const chars = computed(() => Array.from(text.value));
+
+// A row that also changes places is taken out of the page and put back, which would end the roll before it starts. So the
+// digits turn just after that, from where the browser last drew them.
+const root = useTemplateRef("root");
+const turned = shallowRef(places(chars.value));
+watch(
+  chars,
+  (next) => {
+    root.value?.getBoundingClientRect();
+    turned.value = places(next);
+  },
+  { flush: "post" },
+);
 </script>
 
 <template>
-  <span data-slot="rolling-number" :class="cn('inline-flex tabular-nums', className)">
+  <span ref="root" data-slot="rolling-number" :class="cn('inline-flex tabular-nums', className)">
     <span class="sr-only">{{ text }}</span>
     <!-- Keys count from the end, so the ones stay the ones when the number gets longer. -->
     <template v-for="(char, i) in chars" :key="DIGITS.includes(char) ? chars.length - i : `${chars.length - i}-${char}`">
@@ -33,7 +46,7 @@ const chars = computed(() => Array.from(text.value));
         <span class="invisible">{{ char }}</span>
         <span
           class="absolute inset-x-0 top-0 flex flex-col transition-transform duration-(--duration-slowest) ease-out"
-          :style="{ transform: `translateY(${DIGITS.indexOf(char) * -10}%)`, transitionDelay: `${Math.min(chars.length - i, 6) * 20}ms` }"
+          :style="{ transform: `translateY(${(turned[chars.length - i] ?? DIGITS.indexOf(char)) * -10}%)`, transitionDelay: `${Math.min(chars.length - i, 6) * 20}ms` }"
         >
           <span v-for="d in DIGITS" :key="d">{{ d }}</span>
         </span>

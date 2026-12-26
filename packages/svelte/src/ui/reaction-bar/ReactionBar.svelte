@@ -71,7 +71,9 @@
       <span class="sr-only">{who(reaction)}</span>
       <span aria-hidden="true" class="text-small leading-none">{reaction.emoji}</span>
       <!-- A new number slides in. -->
-      <span aria-hidden="true" class="animate-message-in">{reaction.count}</span>
+      {#key reaction.count}
+        <span aria-hidden="true" class="animate-message-in">{reaction.count}</span>
+      {/key}
     </button>
   {/each}
   {#if canAdd}

@@ -1,8 +1,9 @@
 /** @jsxImportSource preact */
 import type { CSSProperties } from "preact/compat";
+import { useLayoutEffect, useRef } from "preact/hooks";
 import { cn } from "@/lib/cn";
 import type { ComponentProps } from "@/lib/props";
-import { DIGITS } from "./rolling-number";
+import { DIGITS, places } from "./rolling-number";
 
 export type RollingNumberProps = Omit<ComponentProps<"span">, "children"> & {
   value: number;
@@ -19,8 +20,28 @@ export type RollingNumberProps = Omit<ComponentProps<"span">, "children"> & {
 export function RollingNumber({ value, format, locale = "en-US", prefix = "", suffix = "", className, ...props }: RollingNumberProps) {
   const text = `${prefix}${new Intl.NumberFormat(locale, format).format(value)}${suffix}`;
   const chars = Array.from(text);
+  // A row that also changes places can be taken out of the page and put back, which would end the roll before it starts. So
+  // the digits go back to where they were, and turn from there.
+  const root = useRef<HTMLSpanElement>(null);
+  const before = useRef(places(chars));
+  useLayoutEffect(() => {
+    const now = Array.from(text);
+    const [from, to] = [before.current, places(now)];
+    before.current = to;
+    const turn = (at: typeof to) => {
+      for (const [i, part] of [...(root.current?.children ?? [])].slice(1).entries()) {
+        const place = now.length - i;
+        const [old, digit] = [from[place], at[place]];
+        if (old === undefined || digit === undefined || to[place] === undefined || old === to[place]) continue;
+        (part.lastElementChild as HTMLElement).style.transform = `translateY(${digit * -10}%)`;
+      }
+    };
+    turn(from);
+    root.current?.getBoundingClientRect();
+    turn(to);
+  }, [text]);
   return (
-    <span data-slot="rolling-number" className={cn("inline-flex tabular-nums", className)} {...props}>
+    <span ref={root} data-slot="rolling-number" className={cn("inline-flex tabular-nums", className)} {...props}>
       <span className="sr-only">{text}</span>
       {chars.map((char, i) => {
         // Keys count from the end, so the ones stay the ones when the number gets longer.

@@ -29,6 +29,8 @@ the file; extra parts start with the block's name, because all blocks share one 
 Easy to get wrong:
 
 - A value read right after it was set is the new one. React still has the old one.
+- A `key` on one element, which makes React draw it again so its animation plays, is `{#key value}`. In a list, a key with the value in it does the
+  same: leave the value out when the element should stay.
 - A variable named `state` breaks `$state`.
 - `{...rest}` on an element without content swallows `children`: take `children` out of the props and render it.
 - A `class` after `{...props}` replaces the one in it: `class={cn(props.class, "…")}`.

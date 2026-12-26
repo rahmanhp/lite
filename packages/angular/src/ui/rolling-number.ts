@@ -1,7 +1,11 @@
-import { Component, computed, input } from "@angular/core";
+import { afterRenderEffect, Component, computed, ElementRef, inject, input, signal } from "@angular/core";
 import { cn } from "@/lib/cn";
 
 const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
+/** The digits by their place, counted from the end. */
+const places = (chars: string[]) =>
+  Object.fromEntries(chars.flatMap((char, i) => (DIGITS.includes(char) ? [[chars.length - i, DIGITS.indexOf(char)]] : []))) as Record<number, number | undefined>;
 
 /**
  * A number whose digits roll to the new value when it changes. Screen readers get the number as plain text. Its size and
@@ -22,7 +26,7 @@ const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
           <span
             class="absolute inset-x-0 top-0 flex flex-col transition-transform duration-(--duration-slowest) ease-out"
             [style]="{
-              transform: 'translateY(' + DIGITS.indexOf(char) * -10 + '%)',
+              transform: 'translateY(' + (turned()[chars().length - i] ?? DIGITS.indexOf(char)) * -10 + '%)',
               transitionDelay: Math.min(chars().length - i, 6) * 20 + 'ms',
             }"
           >
@@ -50,4 +54,15 @@ export class RollingNumber {
   protected readonly classes = computed(() => cn("inline-flex tabular-nums", this.userClass()));
   protected readonly DIGITS = DIGITS;
   protected readonly Math = Math;
+  protected readonly turned = signal<Record<number, number | undefined>>({});
+  constructor() {
+    const root = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    // A row that also changes places is taken out of the page and put back, which would end the roll before it starts. So
+    // the digits turn just after that, from where the browser last drew them.
+    afterRenderEffect(() => {
+      const next = places(this.chars());
+      root.getBoundingClientRect();
+      this.turned.set(next);
+    });
+  }
 }

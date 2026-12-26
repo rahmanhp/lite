@@ -33,7 +33,7 @@ const ENTRY: Record<string, string> = {
 };
 const PLUGINS: Record<string, PluginOption[]> = { react: [], vue: [vue()], svelte: [svelte({ configFile: false })], angular: [] };
 
-const SVELTE_LIBRARIES = ["bits-ui", "@liteds/icons-svelte", "@xyflow/svelte", "paneforge", "@dnd-kit/svelte"];
+const SVELTE_LIBRARIES = ["bits-ui", "@liteds/icons-svelte", "@xyflow/svelte", "paneforge"];
 
 /** `&ssr` puts the server's HTML in the page, which the entry then hydrates. */
 const page: Plugin = {
