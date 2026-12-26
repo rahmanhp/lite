@@ -237,11 +237,13 @@ public sealed partial class LiteSwipeDeck : UserControl
     {
         if (_isBusy || _gone.Count == 0) return;
         bool wasRight = _gone[^1];
+        // Asked first: the pile has no width right after it is built again.
+        double width = _pile.ActualWidth;
         _gone.RemoveAt(_gone.Count - 1);
         _kit.Update();
-        if (Kit.Moves && ((Border)_pile.Children[^1]).RenderTransform is CompositeTransform place)
+        if (Kit.Moves && width > 0 && ((Border)_pile.Children[^1]).RenderTransform is CompositeTransform place)
         {
-            place.TranslateX = _pile.ActualWidth * (wasRight ? 1.5 : -1.5);
+            place.TranslateX = width * (wasRight ? 1.5 : -1.5);
             Uncover();
             _isBusy = true;
             // The card is new: an animation that starts before it is on the screen would jump to its end.
