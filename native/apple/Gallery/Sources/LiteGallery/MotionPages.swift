@@ -335,7 +335,7 @@ private let data: [MotionScene] = [
       LiteLeaderboard(people(step == 0 ? [1280, 1195, 1110] : [1280, 1195, 1420]), showsBars: true)
     }
   },
-  gallery("data-deck", "data-deck", height: 420, frames: 16, every: 0.08, acts: [.click(at: 0.2, at(294, 370)), .click(at: 0.9, at(258, 370))]),
+  gallery("data-deck", "data-deck", height: 420, frames: 24, every: 0.1, acts: [.click(at: 0.2, at(294, 370)), .click(at: 0.9, at(258, 370))]),
   gallery("data-deck", "data-deck-drag", height: 420, frames: 14, every: 0.1, acts: [
     .drag(at: 0.2, at(260, 150), at(320, 160), seconds: 0.2), .drag(at: 0.8, at(260, 150), at(80, 170), seconds: 0.2),
   ]),
