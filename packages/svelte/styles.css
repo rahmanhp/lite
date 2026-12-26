@@ -1,0 +1,2 @@
+/* Lets Tailwind CSS v4 find the classes @liteds/svelte uses: import it after @liteds/css. */
+@source "./dist";

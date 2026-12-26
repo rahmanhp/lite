@@ -18,10 +18,12 @@ const CSS_CANDIDATES = [
   "src/assets/main.css",
   "app/assets/css/main.css",
   "assets/css/main.css",
+  "src/app.css",
+  "src/routes/layout.css",
 ];
 /** Each framework Lite has code for: the npm packages that tell it is used here. The first is the default. */
-const FRAMEWORKS = { react: ["react", "next"], vue: ["vue", "nuxt"], astro: ["astro"] };
-const NAMES = { react: "React", vue: "Vue", astro: "Astro" };
+const FRAMEWORKS = { react: ["react", "next"], vue: ["vue", "nuxt"], svelte: ["svelte", "@sveltejs/kit"], astro: ["astro"] };
+const NAMES = { react: "React", vue: "Vue", svelte: "Svelte", astro: "Astro" };
 const choices = new Intl.ListFormat("en", { type: "disjunction" }).format(Object.keys(FRAMEWORKS));
 const HELP = `Lite CLI
 
@@ -85,15 +87,24 @@ async function fetchItem(registry, name) {
   return JSON.parse(readFileSync(file, "utf8"));
 }
 
+const readPackage = (cwd) => {
+  const file = join(cwd, "package.json");
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+};
+
+/** The npm packages the project lists. */
+function dependenciesOf(cwd) {
+  const pkg = readPackage(cwd);
+  return { ...pkg.devDependencies, ...pkg.dependencies };
+}
+
 function frameworkOf(cwd, opts) {
   const names = Object.keys(FRAMEWORKS);
   if (opts.framework) {
     if (!names.includes(opts.framework)) throw new Error(`Lite has no code for "${opts.framework}". Use ${choices}.`);
     return opts.framework;
   }
-  const file = join(cwd, "package.json");
-  const pkg = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
-  const deps = { ...pkg.devDependencies, ...pkg.dependencies };
+  const deps = dependenciesOf(cwd);
   const found = names.filter((name) => FRAMEWORKS[name].some((dep) => deps[dep]));
   // An Astro project often has another framework next to it, for its islands.
   return found.includes("astro") ? "astro" : (found[0] ?? names[0]);
@@ -131,15 +142,18 @@ function astroConfig(cwd, src) {
 
 function init(cwd, opts) {
   const framework = frameworkOf(cwd, opts);
-  const src = sourceFolder(cwd);
+  // SvelteKit keeps shared code in `src/lib`. That is `#lib` in imports since version 3, and `$lib` before.
+  const kit = framework === "svelte" && Boolean(dependenciesOf(cwd)["@sveltejs/kit"]);
+  const src = kit ? "src/lib/" : sourceFolder(cwd);
+  const base = !kit ? "@" : readPackage(cwd).imports?.["#lib/*"] ? "#lib" : "$lib";
   const css = opts.css ?? CSS_CANDIDATES.find((f) => existsSync(join(cwd, f)));
   const config = {
     $schema: "https://litedesignsystem.vercel.app/schema/config.json",
     registry: opts.registry ?? REGISTRY,
     framework,
     css: css ?? null,
-    dirs: { ui: `${src}components/ui`, blocks: `${src}components/blocks`, lib: `${src}lib` },
-    aliases: { ui: "@/components/ui", blocks: "@/components/blocks", lib: "@/lib" },
+    dirs: { ui: `${src}components/ui`, blocks: `${src}components/blocks`, lib: kit ? "src/lib/lite" : `${src}lib` },
+    aliases: { ui: `${base}/components/ui`, blocks: `${base}/components/blocks`, lib: kit ? `${base}/lite` : "@/lib" },
   };
   writeFileSync(join(cwd, CONFIG), `${JSON.stringify(config, null, 2)}\n`);
   log(`Wrote ${CONFIG} for ${NAMES[framework]}`);
@@ -158,11 +172,14 @@ function init(cwd, opts) {
   log("Lite is ready. Add components with `npx @liteds/cli add button`.");
 }
 
-function rewrite(content, aliases) {
-  return content
-    .replaceAll('from "@/components/ui/', `from "${aliases.ui}/`)
-    .replaceAll('from "@/components/blocks/', `from "${aliases.blocks}/`)
-    .replaceAll('from "@/lib/', `from "${aliases.lib}/`);
+/** Points the imports at the project's folders. `paths` are the files that come from the registry. */
+function rewrite(content, aliases, paths) {
+  return content.replace(/from "@\/(?:components\/(ui|blocks)|(lib))\/([^"]+)"/g, (_, part, lib, name) => {
+    const alias = aliases[part ?? lib];
+    // An import that starts with # is looked up in package.json, where TypeScript wants the name of the file itself.
+    const end = alias.startsWith("#") ? [".ts", "/index.ts"].find((end) => paths.has(`${part ?? lib}/${name}${end}`)) : "";
+    return `from "${alias}/${name}${end ?? ""}"`;
+  });
 }
 
 async function add(cwd, names, opts) {
@@ -179,6 +196,7 @@ async function add(cwd, names, opts) {
     queue.push(...item.registryDependencies);
   }
   const deps = new Set();
+  const paths = new Set([...items.values()].flatMap((item) => item.files.map((file) => file.path)));
   for (const item of items.values()) {
     item.dependencies.forEach((d) => deps.add(d));
     for (const file of item.files) {
@@ -190,7 +208,7 @@ async function add(cwd, names, opts) {
         continue;
       }
       mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, rewrite(file.content, config.aliases));
+      writeFileSync(target, rewrite(file.content, config.aliases, paths));
       log(`Added ${shown}`);
     }
   }

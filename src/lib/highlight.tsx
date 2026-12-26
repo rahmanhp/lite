@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { createCssVariablesTheme, createHighlighter, createJavaScriptRegexEngine, type Highlighter } from "shiki";
 
 /** Languages the docs highlight; anything else stays plain text. */
-export const CODE_LANGUAGES = ["bash", "tsx", "ts", "css", "json", "swift", "kotlin", "xml", "csharp", "vue", "astro"] as const;
+export const CODE_LANGUAGES = ["bash", "tsx", "ts", "css", "json", "swift", "kotlin", "xml", "csharp", "vue", "svelte", "astro"] as const;
 export type CodeLanguage = (typeof CODE_LANGUAGES)[number];
 
 /** Token colors come from CSS variables (`--liteds-code-*` in globals.css), which point at Lite color tokens. */

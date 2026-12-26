@@ -1,0 +1,112 @@
+<script lang="ts">
+  import { ChevronRightStrokeIcon } from "@liteds/icons-svelte";
+  import { Badge } from "@/components/ui/badge";
+  import { IconButton } from "@/components/ui/icon-button";
+  import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+  import { cn } from "@/lib/cn";
+
+  /** Example content: replace it with your own. */
+  const content = {
+    columns: { details: "Details", order: "Order", customer: "Customer", status: "Status", total: "Total" },
+    toggle: (order: string) => `Items of ${order}`,
+    items: "Items",
+    statuses: { sent: "Sent", packing: "Packing" },
+    orders: [
+      {
+        id: "LT-2041",
+        customer: "Studio Biru",
+        status: "packing",
+        items: [
+          { name: "Notebook, A5", count: 4, price: 12 },
+          { name: "Pen, black", count: 10, price: 2 },
+        ],
+      },
+      { id: "LT-2040", customer: "Kopi Nusantara", status: "sent", items: [{ name: "Poster, 50 by 70", count: 1, price: 35 }] },
+      {
+        id: "LT-2039",
+        customer: "Rute Timur",
+        status: "sent",
+        items: [
+          { name: "Sticker set", count: 3, price: 6 },
+          { name: "Tote bag", count: 2, price: 18 },
+        ],
+      },
+    ],
+  } as const;
+
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+  /** A table whose rows open to show what is inside, so the overview stays short. */
+
+  let open = $state.raw<readonly string[]>([content.orders[0].id]);
+</script>
+
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead class="w-12">
+        <span class="sr-only">{content.columns.details}</span>
+      </TableHead>
+      <TableHead>
+        {content.columns.order}
+      </TableHead>
+      <TableHead>
+        {content.columns.customer}
+      </TableHead>
+      <TableHead>
+        {content.columns.status}
+      </TableHead>
+      <TableHead class="text-right">
+        {content.columns.total}
+      </TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    {#each content.orders as order (order.id)}
+      {@const shown = open.includes(order.id)}
+      {@const total = order.items.reduce((sum, item) => sum + item.count * item.price, 0)}
+      <TableRow>
+        <TableCell>
+          <IconButton
+            size="sm"
+            aria-label={content.toggle(order.id)}
+            aria-expanded={shown}
+            aria-controls={shown ? `items-${order.id}` : undefined}
+            onclick={() => (open = shown ? open.filter((id) => id !== order.id) : [...open, order.id])}
+          >
+            <ChevronRightStrokeIcon class={cn("transition-transform", shown && "rotate-90")} />
+          </IconButton>
+        </TableCell>
+        <TableCell class="font-medium">
+          {order.id}
+        </TableCell>
+        <TableCell class="text-fg-muted">
+          {order.customer}
+        </TableCell>
+        <TableCell>
+          <Badge variant={order.status === "sent" ? "success" : "secondary"}>
+            {content.statuses[order.status]}
+          </Badge>
+        </TableCell>
+        <TableCell class="text-right tabular-nums">
+          {money.format(total)}
+        </TableCell>
+      </TableRow>
+      {#if shown}
+        <TableRow id={`items-${order.id}`} class="bg-surface hover:bg-surface">
+          <TableCell />
+          <TableCell colspan={4}>
+            <ul aria-label={content.items} class="flex flex-col gap-2 py-1">
+              {#each order.items as item (item.name)}
+                <li class="flex justify-between gap-4">
+                  <span>{item.name} <span class="text-fg-muted">× {item.count}</span></span>
+                  <span class="tabular-nums">{money.format(item.count * item.price)}</span>
+                </li>
+              {/each}
+            </ul>
+          </TableCell>
+        </TableRow>
+      {/if}
+    {/each}
+  </TableBody>
+</Table>

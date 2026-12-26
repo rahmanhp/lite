@@ -7,7 +7,7 @@
   "properties": {
     "$schema": { "type": "string" },
     "registry": { "type": "string", "description": "Registry URL or folder" },
-    "framework": { "enum": ["react", "vue", "astro"], "description": "The framework of the code that is added (React when left out)" },
+    "framework": { "enum": ["react", "vue", "svelte", "astro"], "description": "The framework of the code that is added (React when left out)" },
     "css": { "type": ["string", "null"], "description": "Stylesheet that imports Tailwind and @liteds/css" },
     "dirs": {
       "type": "object",

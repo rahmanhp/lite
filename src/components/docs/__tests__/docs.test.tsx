@@ -54,6 +54,7 @@ describe("docs blocks", () => {
     expect(screen.getByRole("tablist", { name: "Framework" })).toBeInTheDocument();
     expect(screen.getByRole("tabpanel", { name: "React" })).toHaveTextContent("<Button>Save</Button>");
     expect(screen.getByRole("tab", { name: "Vue" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Svelte" })).toBeInTheDocument();
     unmount();
     render(await DocCode({ children: fence, page: "resources/license" }));
     expect(screen.queryByRole("tablist")).toBeNull();

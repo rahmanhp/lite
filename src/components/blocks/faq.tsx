@@ -6,7 +6,7 @@ const content = {
   title: "Questions and answers",
   items: [
     { question: "Can I use Lite for free?", answer: "Yes. Lite is free for personal and commercial work." },
-    { question: "Does it work with my framework?", answer: "The tokens are plain CSS variables, so they work anywhere. The components are made for React, Vue and Astro." },
+    { question: "Does it work with my framework?", answer: "The tokens are plain CSS variables, so they work anywhere. The components are made for React, Vue, Svelte and Astro." },
     { question: "How do I update?", answer: "Read what changed in the changelog, then run the command for your package manager." },
     { question: "Can I change the colors?", answer: "Yes. Change the tokens once, and every component follows in Light and Dark." },
     { question: "Where do I report a problem?", answer: "Open an issue in the repo with the steps that lead to it and what you expected." },

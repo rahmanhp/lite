@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
 import tailwind from "@tailwindcss/postcss";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
 import vue from "@vitejs/plugin-vue";
 import { defineConfig, type Plugin, type PluginOption } from "vite";
 
@@ -16,9 +17,16 @@ const at = (path: string) => resolve(root, path);
 const ALIASES: Record<string, Record<string, string>> = {
   react: { "@/content": at("src/content"), "@/components": at("src/components"), "@/lib": at("src/lib") },
   vue: { "@/content": at("src/content"), "@/components": at("packages/vue/src"), "@/lib/theme": at("src/lib/theme.ts"), "@/lib": at("packages/vue/src/lib") },
+  svelte: { "@/content": at("src/content"), "@/components": at("packages/svelte/src"), "@/lib/theme": at("src/lib/theme.ts"), "@/lib": at("packages/svelte/src/lib") },
 };
-const ENTRY: Record<string, string> = { react: "/tests/parity/browser/react.tsx", vue: "/packages/vue/playground/main.ts" };
-const PLUGINS: Record<string, PluginOption[]> = { react: [], vue: [vue()] };
+const ENTRY: Record<string, string> = {
+  react: "/tests/parity/browser/react.tsx",
+  vue: "/packages/vue/playground/main.ts",
+  svelte: "/packages/svelte/playground/main.ts",
+};
+const PLUGINS: Record<string, PluginOption[]> = { react: [], vue: [vue()], svelte: [svelte({ configFile: false })] };
+
+const SVELTE_LIBRARIES = ["bits-ui", "@liteds/icons-svelte", "@xyflow/svelte", "paneforge", "@dnd-kit/svelte"];
 
 /** `&ssr` puts the server's HTML in the page, which the entry then hydrates. */
 const page: Plugin = {
@@ -52,5 +60,6 @@ export default defineConfig({
   resolve: { alias: ALIASES[framework] },
   define: { "process.env.NODE_ENV": '"development"' },
   server: { hmr: false, watch: { ignored: ["**/native/**", "**/.next/**"] } },
-  optimizeDeps: { entries: [ENTRY[framework].slice(1)] },
+  // Svelte code in a package is compiled by the plugin, not bundled ahead.
+  optimizeDeps: { entries: [ENTRY[framework].slice(1)], exclude: framework === "svelte" ? SVELTE_LIBRARIES : [] },
 });

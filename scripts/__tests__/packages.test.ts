@@ -16,7 +16,7 @@ const pkg = (name: string) => JSON.parse(readFileSync(join(ROOT, "packages", nam
 describe("@liteds/* packages", () => {
   it("share the website version and depend on each other at it", () => {
     const v = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
-    for (const n of ["tokens", "tokens-react-native", "css", "react", "vue", "cli"]) expect(pkg(n).version).toBe(v);
+    for (const n of ["tokens", "tokens-react-native", "css", "react", "vue", "svelte", "cli"]) expect(pkg(n).version).toBe(v);
     expect(pkg("css").dependencies["@liteds/tokens"]).toBe(v);
     expect(pkg("react").dependencies["@liteds/css"]).toBe(v);
   });
@@ -86,8 +86,10 @@ describe("@liteds/cli", () => {
     mkdirSync(registry);
     for (const item of getRegistry()) writeFileSync(join(registry, `${item.name}.json`), JSON.stringify(item));
     writeFileSync(join(registry, "index.json"), JSON.stringify(getRegistryIndex()));
-    mkdirSync(join(registry, "vue"));
-    for (const item of getRegistry("vue")) writeFileSync(join(registry, "vue", `${item.name}.json`), JSON.stringify(item));
+    for (const framework of ["vue", "svelte"] as const) {
+      mkdirSync(join(registry, framework));
+      for (const item of getRegistry(framework)) writeFileSync(join(registry, framework, `${item.name}.json`), JSON.stringify(item));
+    }
     mkdirSync(join(dir, "src/app"), { recursive: true });
     writeFileSync(join(dir, "src/app/globals.css"), '@import "tailwindcss";\n\nbody {}\n');
   });
@@ -130,6 +132,36 @@ describe("@liteds/cli", () => {
     for (const f of ["components/blocks/ListDetail.vue", "components/blocks/list-detail.ts", "components/ui/sidebar/index.ts", "lib/cn.ts"])
       expect(existsSync(join(app, "src", f)), f).toBe(true);
     expect(out).toMatch(/Skipped: npm install .*reka-ui@/);
+  });
+
+  it("sets a Svelte and a SvelteKit project up and adds Svelte files to them", () => {
+    const start = (name: string, dependencies: Record<string, string>, imports?: Record<string, string>) => {
+      const app = join(dir, name);
+      mkdirSync(join(app, "src"), { recursive: true });
+      // Both have a svelte.config.js, so only the packages tell them apart.
+      writeFileSync(join(app, "svelte.config.js"), "export default {};\n");
+      writeFileSync(join(app, "package.json"), JSON.stringify({ devDependencies: dependencies, imports }));
+      const run = (...args: string[]) =>
+        execFileSync("node", [join(ROOT, "packages/cli/index.mjs"), ...args, "--cwd", app, "--no-install"], { encoding: "utf8" });
+      expect(run("init", "--registry", registry)).toContain("for Svelte");
+      return { app, out: run("add", "block-list-detail") };
+    };
+    const { app, out } = start("svelte-app", { svelte: "^5.0.0" });
+    for (const f of ["components/blocks/ListDetail.svelte", "components/ui/sidebar/index.ts", "lib/cn.ts"])
+      expect(existsSync(join(app, "src", f)), f).toBe(true);
+    expect(out).toMatch(/Skipped: npm install .*@liteds\/icons-svelte@/);
+
+    const kit = start("kit-app", { svelte: "^5.0.0", "@sveltejs/kit": "^2.0.0" });
+    const block = readFileSync(join(kit.app, "src/lib/components/blocks/ListDetail.svelte"), "utf8");
+    expect(block).toContain('from "$lib/components/ui/');
+    expect(block).not.toContain('from "@/');
+    expect(existsSync(join(kit.app, "src/lib/lite/cn.ts"))).toBe(true);
+
+    // SvelteKit 3 has `#lib` in package.json instead of `$lib`, and TypeScript then wants whole file names.
+    const next = start("kit-3-app", { svelte: "^5.0.0", "@sveltejs/kit": "^3.0.0" }, { "#lib/*": "./src/lib/*" });
+    const button = readFileSync(join(next.app, "src/lib/components/ui/button/Button.svelte"), "utf8");
+    expect(button).toContain('from "#lib/lite/cn.ts"');
+    expect(readFileSync(join(next.app, "src/lib/components/blocks/ListDetail.svelte"), "utf8")).toMatch(/from "#lib\/components\/ui\/[a-z-]+\/index\.ts"/);
   });
 
   it("add fails clearly for an unknown item", () => {

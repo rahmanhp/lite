@@ -33,7 +33,8 @@ const items = wanted.length
   ? wanted
   : [...list("src/components/blocks").map((name) => `blocks/${name}`), ...demos.map((name) => `demos/${name}`)];
 
-const CONTROLS = "button, a[href], input, textarea, select, summary, [tabindex='0'], [role=button], [contenteditable=true]";
+// A group with one stop for Tab can be that stop itself in one library, until the page is ready.
+const CONTROLS = "button, a[href], input, textarea, select, summary, [tabindex='0']:not([role=group], [role=radiogroup], [role=tablist], [role=toolbar]), [role=button], [contenteditable=true]";
 
 /** What a person can see and reach: the part of the page and everything that opened over it. */
 async function read(page: Page, scope: string) {
@@ -47,9 +48,17 @@ async function read(page: Page, scope: string) {
         for (const name of names) e.removeAttribute(name);
         for (const name of e.getAttributeNames()) if (name.startsWith("cmdk-")) e.removeAttribute(name);
         const slot = e.dataset.slot ?? "";
-        if (slot.endsWith("menu-item")) e.removeAttribute("tabindex");
-        if (slot === "tooltip-content") e.removeAttribute("role");
-        if (slot === "select-item") e.removeAttribute("aria-selected");
+        if (/^menuitem/.test(e.getAttribute("role") ?? "")) e.removeAttribute("tabindex");
+        if (e.getAttribute("aria-disabled") === "false") e.removeAttribute("aria-disabled");
+        // Named after its button in one library only.
+        if (e.getAttribute("role") === "menu") e.removeAttribute("aria-labelledby");
+        if (slot === "tooltip-content") for (const name of ["role", "tabindex"]) e.removeAttribute(name);
+        // An open list has the focus on the item in one library, and on the button that names the item in the other.
+        if (slot === "select-item") for (const name of ["aria-selected", "aria-labelledby", "tabindex", "focused", "data-label", "data-selected", "data-highlighted"]) e.removeAttribute(name);
+        if (slot === "select-trigger") for (const name of ["aria-activedescendant", "focused"]) e.removeAttribute(name);
+        if (/content$/.test(slot) || e.getAttribute("role") === "listbox") for (const name of ["data-align", "data-side"]) e.removeAttribute(name);
+        if (e.parentElement?.dataset.slot === "select-content") e.removeAttribute("style");
+        if (e.hasAttribute("data-bits-floating-content-wrapper")) for (const name of e.getAttributeNames()) e.removeAttribute(name);
         if (e.localName === "textarea") e.textContent = "";
         for (const name of ["animation-name", "animation-duration", "--nested-dialogs", "pointer-events"]) e.style?.removeProperty(name);
         // The frame around an open menu or popover: where it ends up is a matter of the positioning library.

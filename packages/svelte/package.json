@@ -1,0 +1,71 @@
+{
+  "name": "@liteds/svelte",
+  "version": "0.0.3",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://litedesignsystem.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahmanhp/lite.git",
+    "directory": "packages/svelte"
+  },
+  "bugs": {
+    "url": "https://github.com/rahmanhp/lite/issues"
+  },
+  "author": "Rahman Haryanto",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "description": "Lite Design System Svelte components, accessible and built on Lite tokens.",
+  "keywords": [
+    "lite",
+    "design-system",
+    "svelte",
+    "components"
+  ],
+  "type": "module",
+  "files": [
+    "dist",
+    "styles.css",
+    "LICENSE"
+  ],
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./*": {
+      "types": "./dist/ui/*/index.d.ts",
+      "svelte": "./dist/ui/*/index.js",
+      "default": "./dist/ui/*/index.js"
+    }
+  },
+  "dependencies": {
+    "@dnd-kit/abstract": "^0.5.2",
+    "@dnd-kit/dom": "^0.5.2",
+    "@dnd-kit/svelte": "0.5.2",
+    "@internationalized/date": "^3.12.4",
+    "@liteds/css": "0.0.3",
+    "@liteds/icons-svelte": "0.0.2",
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extensions": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "@xyflow/svelte": "^2.1.0",
+    "bits-ui": "^2.24.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cobe": "2.1.0",
+    "paneforge": "^1.0.2",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "svelte": "^5.40.0"
+  }
+}

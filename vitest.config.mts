@@ -1,3 +1,4 @@
+import { svelte } from "@sveltejs/vite-plugin-svelte";
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vitest/config";
 
@@ -22,6 +23,13 @@ export default defineConfig({
         extends: true,
         plugins: [vue()],
         test: { name: "vue", include: ["packages/vue/**/*.test.ts"] },
+      },
+      {
+        extends: true,
+        plugins: [svelte()],
+        // Bits UI has styles of its own, which need no Tailwind CSS.
+        css: { postcss: { plugins: [] } },
+        test: { name: "svelte", include: ["packages/svelte/**/*.test.ts"] },
       },
       "packages/astro/vitest.config.ts",
     ],

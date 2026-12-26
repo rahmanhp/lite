@@ -1,0 +1,86 @@
+<script lang="ts">
+  import { Button } from "@/components/ui/button";
+  import { EditableGrid, type GridColumn, type GridRow } from "@/components/ui/editable-grid";
+
+  /** Example content: replace it with your own. */
+  const content = {
+    title: "Budget 2027",
+    lead: "Press a cell and type. Tab goes to the next one.",
+    grid: "Budget by team",
+    total: "Together",
+    saved: "Everything is saved",
+    changed: (count: number) => (count === 1 ? "1 row changed" : `${count} rows changed`),
+    discard: "Discard",
+    save: "Save",
+    low: "Use 0 or more",
+    teams: ["Design", "Engineering", "Marketing", "Support"],
+  };
+
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+  const amount = {
+    type: "number",
+    width: 112,
+    format: (value) => (typeof value === "number" ? money.format(value) : ""),
+    validate: (value) => (Number(value) < 0 ? content.low : undefined),
+  } satisfies Partial<GridColumn>;
+
+  const COLUMNS: GridColumn[] = [
+    { key: "item", header: "Item", width: 168 },
+    { key: "team", header: "Team", type: "select", options: content.teams, width: 136 },
+    { key: "first", header: "Jan to Jun", ...amount },
+    { key: "second", header: "Jul to Dec", ...amount },
+    { key: "agreed", header: "Agreed", type: "checkbox", width: 88 },
+  ];
+
+  const ROWS: GridRow[] = [
+    { id: "tools", item: "Design tools", team: "Design", first: 2400, second: 2400, agreed: true },
+    { id: "servers", item: "Servers", team: "Engineering", first: 9600, second: 11200, agreed: true },
+    { id: "ads", item: "Ads", team: "Marketing", first: 7000, second: 4500, agreed: false },
+    { id: "events", item: "Events", team: "Marketing", first: 3000, second: 8000, agreed: false },
+    { id: "phones", item: "Phone line", team: "Support", first: 900, second: 900, agreed: true },
+  ];
+
+  const sum = (rows: GridRow[], key: string) => rows.reduce((total, row) => total + (Number(row[key]) || 0), 0);
+
+  /** A small spreadsheet with totals. Changes wait in a bar at the bottom until people save or discard them. */
+
+  let saved = $state.raw(ROWS);
+  let rows = $state.raw(ROWS);
+  const changes = $derived(
+    rows.filter((row) => row !== saved.find((one) => one.id === row.id)).length +
+      saved.filter((row) => !rows.some((one) => one.id === row.id)).length,
+  );
+  const [first, second] = $derived([sum(rows, "first"), sum(rows, "second")]);
+</script>
+
+<div class="flex w-full max-w-240 flex-col gap-4 @container">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h2 class="text-h4 font-semibold">{content.title}</h2>
+      <p class="text-small text-fg-muted">{content.lead}</p>
+    </div>
+    <p class="text-small text-fg-muted">
+      {content.total}: <span class="text-body font-semibold text-fg tabular-nums">{money.format(first + second)}</span>
+    </p>
+  </div>
+  <EditableGrid
+    bind:rows
+    aria-label={content.grid}
+    columns={COLUMNS}
+    onAddRow={() => ({ id: `row-${rows.length}-${saved.length}`, item: "", team: content.teams[0], first: 0, second: 0, agreed: false })}
+  />
+  <div class="flex min-h-13 flex-wrap items-center justify-between gap-3 rounded-lg bg-muted px-4 py-2">
+    <p role="status" class="text-small">{changes > 0 ? content.changed(changes) : content.saved}</p>
+    {#if changes > 0}
+      <div class="flex gap-2">
+        <Button size="sm" variant="ghost" onclick={() => (rows = saved)}>
+          {content.discard}
+        </Button>
+        <Button size="sm" onclick={() => (saved = rows)}>
+          {content.save}
+        </Button>
+      </div>
+    {/if}
+  </div>
+</div>

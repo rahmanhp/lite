@@ -162,6 +162,59 @@ async function vue() {
   rmSync(stage, { recursive: true, force: true });
 }
 
+/** Svelte components are compiled in the project that uses them: only the paths change, and TypeScript files become JavaScript. */
+async function svelte() {
+  const ts = require("typescript");
+  const root = P("svelte");
+  const dist = join(root, "dist");
+  const stage = join(root, ".stage");
+  fresh(dist);
+  fresh(stage);
+  for (const folder of ["ui", "lib"]) cpSync(join(root, "src", folder), join(stage, folder), { recursive: true });
+  const names = readdirSync(join(stage, "ui")).sort();
+  write(join(stage, "index.ts"), [...names.map((n) => `export * from "./ui/${n}";`), 'export * from "./lib/cn";', ""].join("\n"));
+
+  for (const file of readdirSync(stage, { recursive: true }).filter((f) => /\.(ts|svelte)$/.test(f))) {
+    const at = join(stage, file);
+    // The aliases mean nothing outside this repo, and Node-style resolution wants whole file names.
+    const full = (spec) => {
+      const target = spec.startsWith("@/lib/")
+        ? join(stage, "lib", spec.slice(6))
+        : spec.startsWith("@/components/")
+          ? join(stage, spec.slice(13))
+          : join(dirname(at), spec);
+      const found = existsSync(`${target}.ts`) ? `${target}.js` : existsSync(join(target, "index.ts")) ? join(target, "index.js") : target;
+      const path = relative(dirname(at), found).replaceAll("\\", "/");
+      return path.startsWith(".") ? path : `./${path}`;
+    };
+    const text = readFileSync(at, "utf8").replace(
+      /((?:from |import\(|import )")((?:\.\.?\/|@\/)[^"]+)(")/g,
+      (_, a, spec, b) => a + full(spec) + b,
+    );
+    writeFileSync(at, text);
+    if (file.endsWith(".svelte")) write(join(dist, file), text);
+    else {
+      const compilerOptions = { target: "ES2022", module: "ESNext", verbatimModuleSyntax: true };
+      write(join(dist, file.replace(/\.ts$/, ".js")), ts.transpileModule(text, { compilerOptions }).outputText);
+    }
+  }
+
+  const config = JSON.parse(readFileSync(join(root, "tsconfig.json"), "utf8"));
+  delete config.compilerOptions.paths;
+  write(join(stage, "tsconfig.json"), JSON.stringify({ ...config, include: ["**/*.ts", "**/*.svelte"] }));
+  const { emitDts } = require("svelte2tsx");
+  await emitDts({
+    libRoot: stage,
+    svelteShimsPath: require.resolve("svelte2tsx/svelte-shims-v4.d.ts"),
+    declarationDir: dist,
+    tsconfig: join(stage, "tsconfig.json"),
+  });
+  // `emitDts` only warns about a file it can write no types for.
+  const bare = readdirSync(dist, { recursive: true }).filter((f) => /\.(js|svelte)$/.test(f) && !existsSync(join(dist, `${f.replace(/\.js$/, "")}.d.ts`)));
+  if (bare.length > 0) throw new Error(`No types for ${bare.join(", ")}`);
+  rmSync(stage, { recursive: true, force: true });
+}
+
 /** Astro compiles `.astro` files in the project that uses them, so they ship as they are; the scripts and Preact parts are compiled. */
 function astro() {
   const root = P("astro");
@@ -204,7 +257,7 @@ function astro() {
   rmSync(stage, { recursive: true, force: true });
 }
 
-module.exports = { plainCss, tokens, reactNative, css, react, vue, astro };
+module.exports = { plainCss, tokens, reactNative, css, react, vue, svelte, astro };
 
 async function main() {
   tokens();
@@ -212,10 +265,11 @@ async function main() {
   css();
   react();
   await vue();
+  await svelte();
   astro();
   // The license travels with every package (git-ignored copies).
   for (const name of PACKAGES) cpSync(join(ROOT, "LICENSE"), P(name, "LICENSE"));
-  console.log("Built @liteds/tokens, tokens-react-native, css, react, vue and astro into packages/*/dist");
+  console.log("Built @liteds/tokens, tokens-react-native, css, react, vue, svelte and astro into packages/*/dist");
 }
 
 if (require.main === module) {

@@ -20,6 +20,8 @@ const eslintConfig = defineConfig([
     "packages/*/dist/**",
     // Vue code: checked by vue-tsc (npm run typecheck).
     "packages/vue/**",
+    // Svelte code: checked by svelte-check, also in npm run typecheck.
+    "packages/svelte/**",
     // Astro code: checked by astro check (npm run typecheck).
     "packages/astro/**",
     // React Native code: checked by its own TypeScript setup (packages/react-native/CONTRIBUTING.md).

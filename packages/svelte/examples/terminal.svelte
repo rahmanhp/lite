@@ -1,0 +1,11 @@
+<script lang="ts">
+  import { Terminal } from "@/components/ui/terminal";
+</script>
+
+<Terminal
+  title="lite-app"
+  entries={[
+    { id: "1", command: "npm install", output: "added 214 packages in 6s", exitCode: 0 },
+    { id: "2", command: "npm test", output },
+  ]}
+/>

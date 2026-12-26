@@ -28,6 +28,8 @@ test("a block and every example follow the framework that was picked", async ({ 
   const main = page.getByRole("main");
   await expect(main.getByRole("tab", { name: "Vue" })).toHaveAttribute("aria-selected", "true");
   await expect(main.getByRole("tabpanel", { name: "Vue" })).toContainText("<template>");
+  await main.getByRole("tab", { name: "Svelte" }).click();
+  await expect(main.getByRole("tabpanel", { name: "Svelte" })).toContainText('<script lang="ts">');
 });
 
 test("the adaptive block follows the width of its canvas", async ({ page }) => {

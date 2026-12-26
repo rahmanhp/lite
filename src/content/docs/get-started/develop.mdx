@@ -1,6 +1,6 @@
 ## Requirements
 
-- React 19, Vue 3.5 or Astro 7, with TypeScript
+- React 19, Vue 3.5, Svelte 5 or Astro 7, with TypeScript
 - Tailwind CSS v4
 - Node.js 22 or later
 
@@ -16,9 +16,9 @@ npx @liteds/cli init
 npx @liteds/cli add button dialog
 ```
 
-The CLI reads your framework from `package.json` and copies React, Vue or Astro code. To choose it yourself, run `init` with `--framework vue` or `--framework astro`.
+The CLI reads your framework from `package.json` and copies React, Vue, Svelte or Astro code. To choose it yourself, run `init` with `--framework vue`, `--framework svelte` or `--framework astro`.
 
-Prefer a package? Install the one for your framework, then import its `styles.css` after `@liteds/css`: `@liteds/react/styles.css`, `@liteds/vue/styles.css` or `@liteds/astro/styles.css`.
+Prefer a package? Install the one for your framework, then import its `styles.css` after `@liteds/css`: `@liteds/react/styles.css`, `@liteds/vue/styles.css`, `@liteds/svelte/styles.css` or `@liteds/astro/styles.css`.
 
 ## Use a component
 
@@ -48,6 +48,20 @@ Every Web component and block is there for Vue, with the same names, variants an
 | Another callback, such as `onSend` | An event, such as `@send` |
 | An element in a prop, such as `icon={…}` | A slot with the same name, such as `#icon` |
 | `asChild` | `as-child` |
+
+## Svelte and SvelteKit
+
+The Svelte components are written with runes, for Svelte 5. They too have the same names, variants and look. The code differs only where Svelte does:
+
+| In React | In Svelte |
+| -------- | --------- |
+| `className` | `class` |
+| `onClick` | `onclick` |
+| `value` and `onValueChange` | `bind:value` |
+| `open` and `onOpenChange` | `bind:open` |
+| `ref` | `bind:ref` |
+| An element in a prop, such as `icon={…}` | A snippet with the same name, such as `{#snippet icon()}` |
+| `asChild` | A `child` snippet that gets the `props` for your own element |
 
 ## Astro
 
@@ -104,6 +118,7 @@ The web and React Native packages are free on npm under `@liteds`. Swift, Androi
 | @liteds/css | Light and Dark themes for Tailwind CSS v4 | [npm](https://www.npmjs.com/package/@liteds/css) |
 | @liteds/react | React components | [npm](https://www.npmjs.com/package/@liteds/react) |
 | @liteds/vue | Vue components | [npm](https://www.npmjs.com/package/@liteds/vue) |
+| @liteds/svelte | Svelte components | [npm](https://www.npmjs.com/package/@liteds/svelte) |
 | @liteds/astro | Astro components | [npm](https://www.npmjs.com/package/@liteds/astro) |
 
 ### Tokens for native apps

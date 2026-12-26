@@ -5,6 +5,7 @@
 export const FRAMEWORKS = {
   react: { name: "React", package: "@liteds/react", language: "tsx", examples: null },
   vue: { name: "Vue", package: "@liteds/vue", language: "vue", examples: "packages/vue/examples" },
+  svelte: { name: "Svelte", package: "@liteds/svelte", language: "svelte", examples: "packages/svelte/examples" },
   astro: { name: "Astro", package: "@liteds/astro", language: "astro", examples: "packages/astro/examples" },
 } as const;
 

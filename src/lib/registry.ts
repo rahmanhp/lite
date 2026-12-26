@@ -75,6 +75,14 @@ const SOURCES = {
       "$1-preact": /^ui\/([^/]+)\/preact$/,
     },
   },
+  svelte: {
+    ui: "packages/svelte/src/ui",
+    blocks: "packages/svelte/src/blocks",
+    lib: "packages/svelte/src/lib",
+    pkg: "packages/svelte/package.json",
+    code: /\.(svelte|ts)$/,
+    blockFile: (name) => name.replace(/(^|-)(.)/g, (_, dash, letter: string) => letter.toUpperCase()),
+  },
 } satisfies Record<Framework, Source>;
 
 const FRAMEWORK_PACKAGES = ["react", "react-dom", "astro"];
