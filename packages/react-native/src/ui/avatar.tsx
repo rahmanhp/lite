@@ -5,12 +5,13 @@ import { useColors, type FontWeight, type TextVariant } from "@/lib/theme";
 import { Box, type BoxProps } from "./box";
 
 const SIZES: Record<number, { variant: TextVariant; weight: FontWeight; icon: number }> = {
+  20: { variant: "captionSm", weight: "medium", icon: 12 },
   24: { variant: "captionSm", weight: "medium", icon: 12 },
   32: { variant: "caption", weight: "semibold", icon: 16 },
   40: { variant: "caption", weight: "semibold", icon: 20 },
   56: { variant: "body", weight: "medium", icon: 28 },
 };
-export type AvatarSize = 24 | 32 | 40 | 56;
+export type AvatarSize = 20 | 24 | 32 | 40 | 56;
 const AvatarContext = createContext<{ size: AvatarSize; loaded: boolean; setLoaded: (loaded: boolean) => void } | null>(null);
 
 export type AvatarProps = Omit<BoxProps, "size"> & { size?: AvatarSize };
