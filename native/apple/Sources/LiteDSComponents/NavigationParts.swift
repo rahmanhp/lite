@@ -128,9 +128,10 @@ extension View {
 
   /// Return and Space do the same as a click, for controls people drag or hold.
   @ViewBuilder
-  func confirmsWithKeys(_ isEnabled: Bool, action: @escaping () -> Void) -> some View {
+  func confirmsWithKeys(_ isEnabled: Bool, shape: some Shape, action: @escaping () -> Void) -> some View {
     if #available(iOS 17, macOS 14, *) {
-      focusable(isEnabled).onKeyPress(keys: [.return, .space]) { _ in
+      // Like a system button: a click gives it no focus ring, the Tab key does.
+      contentShape(.focusEffect, shape).focusable(isEnabled, interactions: .activate).onKeyPress(keys: [.return, .space]) { _ in
         action()
         return .handled
       }
@@ -146,6 +147,22 @@ func tapHand() {
   #if os(iOS)
   UINotificationFeedbackGenerator().notificationOccurred(.success)
   #endif
+}
+
+/// Builds its content again for every step of the way when `share` animates between 0 and 1. For looks that follow the way
+/// itself, and for text and pictures that have to stay together: SwiftUI would move each of them on its own.
+struct Stepwise<Content: View>: View, Animatable {
+  var share: CGFloat
+  @ViewBuilder let content: (CGFloat) -> Content
+
+  var animatableData: CGFloat {
+    get { share }
+    set { share = newValue }
+  }
+
+  var body: some View {
+    content(share).transaction { if share != 0, share != 1 { $0.animation = nil } }
+  }
 }
 
 extension CGFloat {

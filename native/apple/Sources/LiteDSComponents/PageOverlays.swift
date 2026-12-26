@@ -669,20 +669,29 @@ private struct MorphCard: View {
   @State private var height: CGFloat = 0
 
   var body: some View {
-    let share: CGFloat = isGrown ? 1 : 0
-    let shape = RoundedRectangle(cornerRadius: LiteTokens.Platform.radiusCard, style: .continuous)
-    let width = min(room.width - LiteTokens.Space.s4 * 2, 480)
-    let full = min(room.height - LiteTokens.Space.s4 * 2, height)
-    let to = CGRect(x: (room.width - width) / 2, y: (room.height - full) / 2, width: width, height: full)
-    let now = isGrown || reduceMotion ? to : from
     ZStack(alignment: .topLeading) {
-      LiteTokens.Color.materialScrim.ignoresSafeArea().opacity(share).onTapGesture(perform: close).accessibilityHidden(true)
       // Measures how high the open dialog is.
       inside(1).frame(width: width).fixedSize(horizontal: false, vertical: true).hidden()
         .background(GeometryReader { size in Color.clear.onAppear { grow(size.size.height) }.onChange(of: size.size.height) { height = $0 } })
         .accessibilityHidden(true)
         .allowsHitTesting(false)
-      ScrollView { inside(share) }
+      Stepwise(share: isGrown ? 1 : 0) { card($0) }
+    }
+  }
+
+  private var width: CGFloat { min(room.width - LiteTokens.Space.s4 * 2, 480) }
+
+  private func card(_ share: CGFloat) -> some View {
+    let shape = RoundedRectangle(cornerRadius: LiteTokens.Platform.radiusCard, style: .continuous)
+    let full = min(room.height - LiteTokens.Space.s4 * 2, height)
+    let to = CGRect(x: (room.width - width) / 2, y: (room.height - full) / 2, width: width, height: full)
+    let way = reduceMotion ? 1 : share
+    let now = CGRect(
+      x: from.minX.to(to.minX, way), y: from.minY.to(to.minY, way), width: from.width.to(to.width, way), height: from.height.to(to.height, way)
+    )
+    return ZStack(alignment: .topLeading) {
+      LiteTokens.Color.materialScrim.ignoresSafeArea().opacity(share).onTapGesture(perform: close).accessibilityHidden(true)
+      ScrollView { inside(way) }
         .scrollDisabled(height <= full)
         .frame(width: max(0, now.width), height: max(0, now.height))
         .background(LiteTokens.Color.bg)

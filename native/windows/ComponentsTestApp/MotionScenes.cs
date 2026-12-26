@@ -321,9 +321,9 @@ internal static class MotionScenes
             async page =>
             {
                 await Task.Delay(300);
-                ((LiteCarousel)page).Index = 1;
+                await AgentGallery.Press(page, "Next slide");
                 await Task.Delay(600);
-                ((LiteCarousel)page).Index = 3;
+                await AgentGallery.Press(page, "Next slide");
             }, 16, 100),
         new("data-numbers", 300, () => Column(new LiteRollingNumber { Text = "12,480", FontSize = 40 }, new LiteLeaderboard { Entries = Board(1110), ShowsBars = true }),
             async page =>

@@ -172,6 +172,11 @@ private let chat: [MotionScene] = [
       LiteMessage("Which of them", status: step == 0 ? .writing : .done)
     }
   },
+  // Twice as large on the sheet, to see the small arrow turn.
+  MotionScene(
+    name: "chat-chevron", size: CGSize(width: 170, height: 60), frames: 12, every: 0.05, acts: [.click(at: 0.15, at(60, 24))],
+    page: AnyView(LiteReasoning(.done, seconds: 3) { Text("Hours") }.padding(12))
+  ),
   gallery(
     "chat-work", "chat-work-open", height: 420, frames: 14, every: 0.1,
     acts: [.click(at: 0.2, at(80, 68)), .click(at: 0.8, at(470, 235))]
@@ -261,7 +266,13 @@ private let navigation: [MotionScene] = [
       LiteScrollToTop([0, 0.6, 0.02][step]) {}
     }
   },
-  gallery("nav-actions", "nav-speed-dial", height: 310, frames: 16, every: 0.08, acts: [.click(at: 0.1, at(472, 214)), .click(at: 0.6, at(472, 214))]),
+  scene("nav-speed-dial", height: 330, frames: 16, every: 0.08, acts: [.click(at: 0.1, at(464, 284)), .click(at: 0.7, at(464, 284))]) {
+    LiteSpeedDial(
+      "Create", actions: [LiteAction("Folder", systemImage: "folder") {}, LiteAction("Photo", systemImage: "photo") {}, LiteAction("Note", systemImage: "note.text") {}]
+    )
+    .padding(28)
+    .frame(width: 520, height: 330, alignment: .bottomTrailing)
+  },
   scene("nav-action-bar", height: 260, frames: 16, every: 0.08) {
     Steps(times: [0.2, 0.6, 0.9]) { step in
       LiteActionBar(count: [0, 2, 3, 0][step], actions: [LiteAction("Archive", systemImage: "archivebox") {}]) {}
@@ -272,7 +283,7 @@ private let navigation: [MotionScene] = [
         .padding(.top, 60)
     }
   },
-  gallery("nav-actions", "nav-hold", height: 90, top: 375, frames: 20, every: 0.2, acts: [
+  gallery("nav-actions", "nav-hold", height: 90, top: 375, frames: 20, every: 0.28, acts: [
     .press(at: 0.2, at(100, 414), seconds: 0.5), .press(at: 1, at(100, 414), seconds: 1.4),
   ]),
   gallery("nav-actions", "nav-swipe-to-confirm", height: 90, top: 570, frames: 20, every: 0.18, acts: [
@@ -282,7 +293,7 @@ private let navigation: [MotionScene] = [
     .drag(at: 0.2, at(300, 186), at(170, 186), seconds: 0.3), .drag(at: 1, at(300, 186), at(480, 186), seconds: 0.2),
   ]),
   gallery("nav-morph", "nav-morph", height: 760, frames: 16, every: 0.08, acts: [.click(at: 0.2, at(478, 180)), .click(at: 0.9, at(100, 330))]),
-  gallery("nav-coachmark", "nav-coachmark", height: 330, frames: 10, every: 0.1, acts: [.click(at: 0.3, at(300, 234))]),
+  gallery("nav-coachmark", "nav-coachmark", height: 330, frames: 10, every: 0.1, acts: [.click(at: 0.3, at(289, 203))]),
   gallery("nav-lightbox", "nav-lightbox", height: 600, frames: 12, every: 0.1, acts: [.click(at: 0.2, at(488, 282)), .click(at: 0.7, at(444, 32))]),
   gallery("nav-cropper", "nav-cropper", height: 420, frames: 10, every: 0.12, acts: [.drag(at: 0.2, at(260, 160), at(330, 200), seconds: 0.4)]),
 ]
@@ -324,7 +335,7 @@ private let data: [MotionScene] = [
       LiteLeaderboard(people(step == 0 ? [1280, 1195, 1110] : [1280, 1195, 1420]), showsBars: true)
     }
   },
-  gallery("data-deck", "data-deck", height: 420, frames: 16, every: 0.08, acts: [.click(at: 0.2, at(294, 370)), .click(at: 0.8, at(243, 370))]),
+  gallery("data-deck", "data-deck", height: 420, frames: 16, every: 0.08, acts: [.click(at: 0.2, at(294, 370)), .click(at: 0.9, at(258, 370))]),
   gallery("data-deck", "data-deck-drag", height: 420, frames: 14, every: 0.1, acts: [
     .drag(at: 0.2, at(260, 150), at(320, 160), seconds: 0.2), .drag(at: 0.8, at(260, 150), at(80, 170), seconds: 0.2),
   ]),

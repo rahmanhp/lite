@@ -372,7 +372,7 @@ public struct LiteHoldToConfirm: View {
         },
       including: isEnabled ? .all : .none
     )
-    .confirmsWithKeys(isEnabled) { press() }
+    .confirmsWithKeys(isEnabled, shape: RoundedRectangle(cornerRadius: LiteTokens.Platform.radiusControl, style: .continuous)) { press() }
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(label)
     .accessibilityValue(shown == label ? "" : shown)
@@ -471,44 +471,51 @@ public struct LiteSwipeToConfirm: View {
   public var body: some View {
     GeometryReader { size in
       let room = max(1, size.size.width - Self.handle - Self.edge * 2)
-      let fill = phase == .done ? LiteTokens.Color.success : LiteTokens.Color.primary
-      ZStack(alignment: .leading) {
-        Capsule().fill(fill).frame(width: Self.handle + Self.edge * 2 + room * place).opacity(place > 0 ? 1 : 0)
-        Text(shown)
-          .font(.body.weight(.medium))
-          .lineLimit(1)
-          .minimumScaleFactor(0.8)
-          .foregroundStyle(!isEnabled ? LiteTokens.Color.fgSubtle : place > 0.5 ? onFill : LiteTokens.Color.fg)
-          .opacity(phase == .ready ? Double(max(0, 1 - place * 2)) : 1)
-          .padding(.horizontal, Self.handle + LiteTokens.Space.s3)
-          .frame(maxWidth: .infinity)
-        ZStack {
-          Circle().fill(!isEnabled ? LiteTokens.Color.lineStrong : place > 0 ? LiteTokens.Color.bg : LiteTokens.Color.primary)
-          if phase == .working {
-            Working()
-          } else {
-            Image(systemName: phase == .done ? "checkmark" : systemImage)
-              .font(.system(size: 18, weight: .medium))
-              .foregroundStyle(!isEnabled ? LiteTokens.Color.fgMuted : place == 0 ? LiteTokens.Color.primaryFg : fill)
-          }
-        }
-        .frame(width: Self.handle, height: Self.handle)
-        .contentShape(Circle())
-        .offset(x: Self.edge + room * place)
-        .gesture(drag(room), including: isEnabled && phase == .ready ? .all : .none)
-        .simultaneousGesture(TapGesture().onEnded(shake), including: isEnabled && phase == .ready ? .all : .none)
-      }
+      Stepwise(share: place) { track(room, $0) }
       .frame(maxHeight: .infinity)
     }
     .frame(height: 56)
     .background(LiteTokens.Color.muted)
     .clipShape(Capsule())
     .frame(maxWidth: 360)
-    .confirmsWithKeys(isEnabled && phase == .ready) { go() }
+    .confirmsWithKeys(isEnabled && phase == .ready, shape: Capsule()) { go() }
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(shown)
     .accessibilityAddTraits(.isButton)
     .accessibilityAction { go() }
+  }
+
+  private func track(_ room: CGFloat, _ place: CGFloat) -> some View {
+    let fill = phase == .done ? LiteTokens.Color.success : LiteTokens.Color.primary
+    // The handle turns light right at the start, and only gets its color back when it is home again.
+    let left = Double((place / 0.05).between(0, 1))
+    return ZStack(alignment: .leading) {
+      Capsule().fill(fill).frame(width: max(0, Self.handle + Self.edge * 2 + room * place)).opacity(left)
+      Text(shown)
+        .font(.body.weight(.medium))
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .foregroundStyle(!isEnabled ? LiteTokens.Color.fgSubtle : place > 0.5 ? onFill : LiteTokens.Color.fg)
+        .opacity(phase == .ready ? Double(max(0, 1 - place * 2)) : 1)
+        .padding(.horizontal, Self.handle + LiteTokens.Space.s3)
+        .frame(maxWidth: .infinity)
+      ZStack {
+        Circle().fill(isEnabled ? LiteTokens.Color.primary : LiteTokens.Color.lineStrong)
+        if isEnabled { Circle().fill(LiteTokens.Color.bg).opacity(left) }
+        if phase == .working {
+          Working()
+        } else {
+          Image(systemName: phase == .done ? "checkmark" : systemImage)
+            .font(.system(size: 18, weight: .medium))
+            .foregroundStyle(!isEnabled ? LiteTokens.Color.fgMuted : left < 0.5 ? LiteTokens.Color.primaryFg : fill)
+        }
+      }
+      .frame(width: Self.handle, height: Self.handle)
+      .contentShape(Circle())
+      .offset(x: Self.edge + room * place)
+      .gesture(drag(room), including: isEnabled && phase == .ready ? .all : .none)
+      .simultaneousGesture(TapGesture().onEnded(shake), including: isEnabled && phase == .ready ? .all : .none)
+    }
   }
 
   private var shown: String {

@@ -280,7 +280,7 @@ public struct LiteMagneticButton: View {
       .offset(lean)
       .padding(reach)
       .contentShape(Rectangle())
-      .background(GeometryReader { Color.clear.preference(key: SizeKey.self, value: $0.size) })
+      .background(GeometryReader { Color.clear.preference(key: FrameKey.self, value: $0.frame(in: .global)) })
       .modifier(Follow { place, size in
         withAnimation(LiteTokens.Spring.snappy) {
           guard let place, isEnabled, !reduceMotion else { return lean = .zero }
@@ -292,21 +292,26 @@ public struct LiteMagneticButton: View {
   }
 }
 
-private struct SizeKey: PreferenceKey {
-  static let defaultValue = CGSize.zero
-  static func reduce(value: inout CGSize, nextValue: () -> CGSize) { value = nextValue() }
+private struct FrameKey: PreferenceKey {
+  static let defaultValue = CGRect.zero
+  static func reduce(value: inout CGRect, nextValue: () -> CGRect) { value = nextValue() }
 }
 
 /// Tells where the pointer is in the view, and nil when it left.
 private struct Follow: ViewModifier {
-  @State private var size = CGSize.zero
+  @State private var frame = CGRect.zero
   let action: (CGPoint?, CGSize) -> Void
 
   func body(content: Content) -> some View {
     content
-      .onPreferenceChange(SizeKey.self) { size = $0 }
-      .onContinuousHover { phase in
-        if case .active(let place) = phase { action(place, size) } else { action(nil, size) }
+      .onPreferenceChange(FrameKey.self) { frame = $0 }
+      // Measured in the window: a place in a view that leans would lean along, and send the card after its own pointer.
+      .onContinuousHover(coordinateSpace: .global) { phase in
+        if case .active(let place) = phase {
+          action(CGPoint(x: place.x - frame.minX, y: place.y - frame.minY), frame.size)
+        } else {
+          action(nil, frame.size)
+        }
       }
   }
 }
@@ -393,13 +398,14 @@ public struct LiteTiltCard<Content: View>: View {
       .shadow(color: .black.opacity(isHovered ? 0.18 : 0.06), radius: isHovered ? 16 : 2, y: isHovered ? 8 : 1)
       .rotation3DEffect(.degrees(-lean.y * 2 * maximum), axis: (x: 1, y: 0, z: 0), perspective: 0.5)
       .rotation3DEffect(.degrees(lean.x * 2 * maximum), axis: (x: 0, y: 1, z: 0), perspective: 0.5)
+      .contentShape(Rectangle())
       // The outer box stays flat, so the edge of the card can't run away from the pointer.
-      .background(GeometryReader { Color.clear.preference(key: SizeKey.self, value: $0.size) })
+      .background(GeometryReader { Color.clear.preference(key: FrameKey.self, value: $0.frame(in: .global)) })
       .modifier(Follow { place, size in
         guard !reduceMotion else { return }
         withAnimation(LiteTokens.Spring.snappy) {
           isHovered = place != nil
-          lean = place.map { CGPoint(x: $0.x / max(1, size.width) - 0.5, y: $0.y / max(1, size.height) - 0.5) } ?? .zero
+          lean = place.map { CGPoint(x: ($0.x / max(1, size.width)).between(0, 1) - 0.5, y: ($0.y / max(1, size.height)).between(0, 1) - 0.5) } ?? .zero
         }
       })
   }

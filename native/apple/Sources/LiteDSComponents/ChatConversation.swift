@@ -17,6 +17,8 @@ public struct LiteConversation<Message: Identifiable, Row: View, Empty: View>: V
   private final class Memory {
     var position = Position()
     var isAtStart = false
+    /// Until when the list glides to its end.
+    var gliding = Date.distantPast
   }
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -94,7 +96,7 @@ public struct LiteConversation<Message: Identifiable, Row: View, Empty: View>: V
     .overlay(alignment: .bottom) {
       if !isFollowing {
         Button {
-          toEnd(turns, scroll, animated: true)
+          glide(turns, scroll)
         } label: {
           Label(labels.jumpToLatest, systemImage: "arrow.down")
             .labelStyle(.iconOnly)
@@ -112,7 +114,7 @@ public struct LiteConversation<Message: Identifiable, Row: View, Empty: View>: V
         .transition(.opacity)
       }
     }
-    .onChange(of: question) { if $0 != nil { toEnd(turns, scroll, animated: true) } }
+    .onChange(of: question) { if $0 != nil { glide(turns, scroll) } }
     .onChange(of: turns.first?.id) { [first = turns.first?.id] _ in
       // Older messages came in above: stay where people were reading.
       if !isFollowing, let first { scroll.scrollTo(first, anchor: .top) }
@@ -127,11 +129,17 @@ public struct LiteConversation<Message: Identifiable, Row: View, Empty: View>: V
     } else if position.minY > before.minY + 1 {
       if isFollowing { withAnimation(.easeOut(duration: LiteTokens.Platform.motionFast)) { isFollowing = false } }
     } else if isFollowing, position.height != before.height || position.viewport != before.viewport {
-      toEnd(turns, scroll, animated: false)
+      // A new question changes the height while the list glides to it: go on to the new end instead of jumping there.
+      toEnd(turns, scroll, animated: Date() < memory.gliding)
     }
     let isAtStart = position.minY > -8 && !isFollowing
     if isAtStart && !memory.isAtStart { onReachStart?() }
     memory.isAtStart = isAtStart
+  }
+
+  private func glide(_ turns: [Turn<Message>], _ scroll: ScrollViewProxy) {
+    memory.gliding = Date().addingTimeInterval(0.6)
+    toEnd(turns, scroll, animated: true)
   }
 
   private func toEnd(_ turns: [Turn<Message>], _ scroll: ScrollViewProxy, animated: Bool) {
