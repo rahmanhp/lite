@@ -321,7 +321,7 @@ public sealed partial class LiteRichTextEditor : LiteInputField
         content.Opacity = isEnabled ? 1 : 0.4;
         foreach (string moment in new[] { "", "PointerOver", "Pressed", "Disabled" })
         {
-            tool.Resources["ToggleButtonBackground" + moment] = moment is "" or "Disabled" ? new Microsoft.UI.Xaml.Media.SolidColorBrush(Parts.Color("LiteMuted").Fade(0)) : Parts.Brush("LiteMuted");
+            tool.Resources["ToggleButtonBackground" + moment] = moment is "" or "Disabled" ? new Microsoft.UI.Xaml.Media.SolidColorBrush(Parts.Color("LiteMutedColor").Fade(0)) : Parts.Brush("LiteMuted");
             tool.Resources["ToggleButtonBackgroundChecked" + moment] = Parts.Brush("LitePrimarySubtle");
         }
         tool.Click += (_, _) =>
