@@ -3,7 +3,7 @@ import LiteDSBlocks
 import LiteDSComponents
 import SwiftUI
 
-/// The blocks that use the data, collaboration and chart components.
+/// The blocks that use the data, collaboration, chart and navigation components.
 struct DataBlock: View {
   static let names: Set<String> = [
     "block-kanban-board", "block-project-home", "block-team-calendar", "block-file-browser", "block-task-detail",
@@ -11,6 +11,9 @@ struct DataBlock: View {
     "block-column-chooser", "block-editable-sheet", "block-audit-log", "block-project-timeline", "block-document-review",
     "block-analytics-dashboard", "block-metric-detail", "block-goals-progress", "block-period-comparison",
     "block-conversion-funnel", "block-ai-usage", "block-cohort-retention",
+    "block-limit-reached", "block-product-tour", "block-bulk-edit", "block-note-editor", "block-notifications-inbox",
+    "block-mail-inbox", "block-plan-usage", "block-photo-gallery", "block-article-reader", "block-service-status",
+    "block-saved-views",
   ]
   let name: String
   @State private var isOn = true
@@ -20,6 +23,10 @@ struct DataBlock: View {
   @State private var task = LiteTaskDetails.example
   @State private var posts = LiteSocialPost.examples
   @State private var reactions = [LiteReaction("👍", count: 48), LiteReaction("🎉", count: 12, isMine: true)]
+  @State private var tasks = LiteBulkTask.examples
+  @State private var notes = LiteNote.examples
+  @State private var inbox = LiteInboxItem.examples
+  @State private var mails = LiteMail.examples
   @StateObject private var video = LiteMedia(URL(fileURLWithPath: "/dev/null"), duration: 184)
 
   private let ana = LitePerson(id: "ana", name: "Ana Putri")
@@ -79,13 +86,43 @@ struct DataBlock: View {
     case "block-period-comparison": LitePeriodComparisonBlock(numbers: LiteComparedNumber.examples)
     case "block-conversion-funnel": LiteConversionFunnelBlock(groups: LiteFunnelGroup.examples)
     case "block-ai-usage": LiteAiUsageBlock(groups: LiteAiUsageGroup.examples, stopsAtBudget: $isOn, onChangeBudget: {})
+    default: pages
+    }
+  }
+
+  @ViewBuilder
+  private var pages: some View {
+    switch name {
+    case "block-limit-reached": LiteLimitReachedBlock(onReview: {}, onUpgrade: {})
+    case "block-product-tour": LiteProductTourBlock(step: 1, onCreate: {}, onInvite: {}, onOpenReport: {})
+    case "block-bulk-edit": LiteBulkEditBlock(tasks: $tasks, selection: ["copy", "logos"])
+    case "block-note-editor": LiteNoteEditorBlock(notes: $notes, isSaving: false, openID: "kickoff")
+    case "block-notifications-inbox":
+      LiteNotificationsInboxBlock(items: $inbox, openID: Self.isPhone ? nil : "invite", onAction: { _ in })
+    case "block-mail-inbox":
+      LiteMailInboxBlock(mails: $mails, openID: Self.isPhone ? nil : "press", onReply: { _ in }, onForward: { _ in })
+    case "block-plan-usage":
+      LitePlanUsageBlock(onChangePlan: {}, onCancelPlan: {}, onInvite: {}, onMoreExports: {}, onCompare: {})
+    case "block-photo-gallery": LitePhotoGalleryBlock(photos: LiteGalleryPhoto.examples)
+    case "block-article-reader": LiteArticleReaderBlock(isSaved: $isOn, onShare: {})
+    case "block-service-status": LiteServiceStatusBlock(services: LiteService.examples, isFollowing: $isOff)
     default: wide
     }
+  }
+
+  /// An iPhone shows the list first, and the open item after it.
+  @MainActor private static var isPhone: Bool {
+    #if os(iOS)
+    UIDevice.current.userInterfaceIdiom == .phone
+    #else
+    false
+    #endif
   }
 
   #if os(macOS)
   @State private var plan = LiteProjectTimelineBlock.exampleTasks
   @State private var parts = LiteReviewPart.examples
+  @State private var views = LiteSavedView.examples
 
   @ViewBuilder
   private var wide: some View {
@@ -94,6 +131,7 @@ struct DataBlock: View {
     case "block-editable-sheet": LiteEditableSheetBlock(rows: LiteBudgetRow.examples, onSave: { _ in })
     case "block-cohort-retention": LiteCohortRetentionBlock(cohorts: LiteCohort.examples)
     case "block-audit-log": LiteAuditLogBlock(entries: LiteAuditEntry.examples, onDownload: {})
+    case "block-saved-views": LiteSavedViewsBlock(customers: LiteSavedCustomer.examples, views: $views)
     case "block-project-timeline":
       LiteProjectTimelineBlock(tasks: $plan, goal: Self.day(2027, 2, 26), today: Self.day(2027, 1, 13))
     default: LiteDocumentReviewBlock(parts: $parts, isApproved: $isOff, me: ana, onRestore: { _ in })

@@ -166,7 +166,37 @@ final class LiteBlocksTests: XCTestCase {
     XCTAssertEqual(LiteConversionFunnelBlock.biggestLoss(LiteConversionFunnelBlock.counts(groups, chosen: "Computer"))?.step, 0)
   }
 
+  func testMailIsFoundOnlyInTheInbox() {
+    var mails = LiteMail.examples
+    XCTAssertEqual(LiteMailInboxBlock.found(mails, query: " surya ").map(\.id), ["numbers"])
+    mails[0].folder = .archive
+    XCTAssertEqual(LiteMailInboxBlock.found(mails, query: "").map(\.id), ["venue", "numbers", "thanks"])
+  }
+
+  func testAServiceCountsItsBadDays() {
+    let uploads = LiteService.examples[2]
+    XCTAssertEqual(uploads.count(.slow), 2)
+    XCTAssertEqual(uploads.count(.down), 1)
+  }
+
   #if os(macOS)
+  func testASavedViewFiltersTheCustomers() {
+    func found(_ filter: LiteFilterGroup) -> [String] {
+      LiteSavedCustomer.examples.filter { $0.fits(.group(filter)) }.map(\.name)
+    }
+    let views = LiteSavedView.examples
+    XCTAssertEqual(found(views[0].filter).count, 6)
+    XCTAssertEqual(found(views[1].filter), ["Harbor Labs", "Lumen Press"])
+    XCTAssertEqual(found(views[2].filter), ["Northwind Studio", "Harbor Labs", "Riverbank School"])
+    // A rule without a value is not finished yet, so it hides nothing.
+    XCTAssertEqual(found(LiteFilterGroup(items: [.rule(LiteFilterRule(field: "seats", comparison: .less))])).count, 6)
+    let either = [
+      LiteFilterItem.rule(LiteFilterRule(field: "name", comparison: .contains, value: "kopi")),
+      .rule(LiteFilterRule(field: "plan", comparison: .is, value: "Starter")),
+    ]
+    XCTAssertEqual(found(LiteFilterGroup(matchesAll: false, items: either)), ["Kopi Pagi", "Lumen Press"])
+  }
+
   func testABudgetRowSurvivesTheGrid() {
     let rows = LiteBudgetRow.examples
     XCTAssertEqual(rows.map(LiteEditableSheetBlock.cells).map(LiteEditableSheetBlock.row), rows)

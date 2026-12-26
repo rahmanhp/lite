@@ -110,6 +110,17 @@ struct BlockPage: View {
     "block-conversion-funnel",
     "block-ai-usage",
     "block-cohort-retention",
+    "block-limit-reached",
+    "block-product-tour",
+    "block-bulk-edit",
+    "block-note-editor",
+    "block-notifications-inbox",
+    "block-mail-inbox",
+    "block-plan-usage",
+    "block-photo-gallery",
+    "block-article-reader",
+    "block-service-status",
+    "block-saved-views",
     "block-whats-new",
   ].filter { isOnThisSystem($0) }
   let name: String
@@ -121,7 +132,7 @@ struct BlockPage: View {
     ![
       "block-csv-import", "block-expandable-table", "block-roles-permissions", "block-workflow-builder", "block-api-keys",
       "block-column-chooser", "block-editable-sheet", "block-audit-log", "block-project-timeline", "block-document-review",
-      "block-cohort-retention",
+      "block-cohort-retention", "block-saved-views",
     ].contains(name)
     #else
     name != "block-list-detail"
@@ -168,7 +179,8 @@ struct BlockPage: View {
       LiteAppShellBlock { _ in SharedBlock(name: name) }
     case "block-accept-invite", "block-verify-email", "block-update-required", "block-permission-request", "block-chat-app",
       "block-account-switcher", "block-share-conversation", "block-direct-messages", "block-voice-assistant", "block-voice-ended",
-      "block-share-dialog", "block-book-meeting", "block-book-guest":
+      "block-share-dialog", "block-book-meeting", "block-book-guest", "block-note-editor", "block-notifications-inbox",
+      "block-mail-inbox":
       SharedBlock(name: name)
     default: Pushed { SharedBlock(name: name) }
     }

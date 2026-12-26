@@ -46,6 +46,7 @@ else
     pages+=(block-image-studio block-agent-overview block-agent-workspace block-run-trace block-book-meeting block-product-catalog)
     pages+=(block-kanban-board block-project-home block-team-calendar block-task-detail block-product-detail block-video-page)
     pages+=(block-analytics-dashboard block-goals-progress block-conversion-funnel)
+    pages+=(block-note-editor block-notifications-inbox block-mail-inbox block-photo-gallery)
   else
     pages=(controls input list navigation chat-messages chat-work chat-questions chat-input chat-conversation chat-list)
     pages+=(agent-plan agent-queue agent-runs agent-code agent-errors agent-panels agent-voice agent-images agent-workflow)
