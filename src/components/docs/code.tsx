@@ -1,20 +1,32 @@
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { isValidElement, type ReactNode } from "react";
 import { CodeBlock } from "@/components/ui/code-block";
 import { en as copy } from "@/content/en";
+import { FRAMEWORK_IDS, FRAMEWORKS, type Framework } from "@/lib/frameworks";
 import { highlight, isCodeLanguage } from "@/lib/highlight";
 import { isInstallCommand, PACKAGE_MANAGERS, toPackageManager, type PackageManager } from "@/lib/package-manager";
-import { InstallCommand, type InstallVariant } from "./install-command";
+import { type CodeVariant, FrameworkCode, InstallCommand } from "./code-tabs";
 
 /**
  * Fenced code in MDX (```tsx …```) as the Code Block component; the language names its header and, for the languages
  * in `CODE_LANGUAGES`, colors the code at build time. A ```bash fence of only `npm install` / `npx` lines becomes an
- * install command with npm, pnpm, yarn and bun tabs.
+ * install command with npm, pnpm, yarn and bun tabs. A ```tsx fence on a page that has an example for other frameworks
+ * (`packages/vue/examples/button.vue` for `components/web/button`) gets a tab for each of them.
  */
-export async function DocCode({ children }: { children?: ReactNode }) {
+export async function DocCode({ children, page }: { children?: ReactNode; page?: string }) {
   const code = isValidElement<{ className?: string; children?: ReactNode }>(children) ? children.props : null;
   const text = typeof code?.children === "string" ? code.children.replace(/\n$/, "") : "";
   const language = code?.className?.replace("language-", "");
   if (language === "bash" && isInstallCommand(text)) return <DocInstallCommand command={text} className="mt-5" />;
+  if (language === "tsx" && page) {
+    const variants = await frameworkVariants(text, page);
+    if (Object.keys(variants).length > 1) {
+      const t = copy.docs.code;
+      return <FrameworkCode variants={variants} label={t.framework} names={FRAMEWORK_NAMES} copyLabel={t.copy} copiedLabel={t.copied} className="mt-5" />;
+    }
+  }
   const title = language && language in copy.docs.code.languages ? copy.docs.code.languages[language as keyof typeof copy.docs.code.languages] : undefined;
   const colored = isCodeLanguage(language) ? await highlight(text, language) : undefined;
   return (
@@ -22,6 +34,21 @@ export async function DocCode({ children }: { children?: ReactNode }) {
       {colored}
     </CodeBlock>
   );
+}
+
+const FRAMEWORK_NAMES = Object.fromEntries(FRAMEWORK_IDS.map((id) => [id, FRAMEWORKS[id].name])) as Record<Framework, string>;
+
+/** The React code of a page and the same example in every framework that has one. */
+async function frameworkVariants(react: string, page: string) {
+  const variants: Partial<Record<Framework, CodeVariant>> = { react: { code: react, colored: await highlight(react, "tsx") } };
+  for (const id of FRAMEWORK_IDS) {
+    const { examples, language } = FRAMEWORKS[id];
+    const file = examples && path.join(process.cwd(), examples, `${path.basename(page)}.${language}`);
+    if (!file || !existsSync(file)) continue;
+    const code = (await readFile(file, "utf8")).replace(/\n$/, "");
+    variants[id] = { code, colored: await highlight(code, language) };
+  }
+  return variants;
 }
 
 /** An npm command shown for every package manager, each colored at build time. */
@@ -32,7 +59,7 @@ export async function DocInstallCommand({ command, className }: { command: strin
       return [pm, { code, colored: await highlight(code, "bash") }] as const;
     }),
   );
-  const variants = Object.fromEntries(entries) as Record<PackageManager, InstallVariant>;
+  const variants = Object.fromEntries(entries) as Record<PackageManager, CodeVariant>;
   const t = copy.docs.code;
   return (
     <InstallCommand

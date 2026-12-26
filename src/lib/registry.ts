@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { Framework } from "@/lib/frameworks";
 import { SITE } from "@/lib/site";
 
 /**
@@ -54,10 +55,9 @@ const SOURCES = {
     code: /\.(vue|ts)$/,
     blockFile: (name) => name.replace(/(^|-)(.)/g, (_, dash, letter: string) => letter.toUpperCase()),
   },
-} satisfies Record<string, Source>;
+} satisfies Record<Framework, Source>;
 
-export type Framework = keyof typeof SOURCES;
-export const FRAMEWORKS = Object.keys(SOURCES) as Framework[];
+
 
 const FRAMEWORK_PACKAGES = ["react", "react-dom"];
 /** The files of `src/lib` that go with React code; the `lib` folder of another framework holds nothing else. */

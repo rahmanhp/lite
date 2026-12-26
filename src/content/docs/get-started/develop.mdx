@@ -1,6 +1,6 @@
 ## Requirements
 
-- React 19 and TypeScript
+- React 19 or Vue 3.5, with TypeScript
 - Tailwind CSS v4
 - Node.js 22 or later
 
@@ -16,7 +16,9 @@ npx @liteds/cli init
 npx @liteds/cli add button dialog
 ```
 
-Prefer a package? `npm install @liteds/react`, then import `@liteds/react/styles.css` after `@liteds/css`.
+The CLI reads your framework from `package.json` and copies React or Vue code. To choose it yourself, run `init` with `--framework vue`.
+
+Prefer a package? Install the one for your framework, then import its `styles.css` after `@liteds/css`: `@liteds/react/styles.css` or `@liteds/vue/styles.css`.
 
 ## Use a component
 
@@ -32,6 +34,20 @@ export function Save() {
   <Button>Save changes</Button>
   <Button variant="secondary">Cancel</Button>
 </Preview>
+
+## Vue and Nuxt
+
+Every Web component and block is there for React and Vue, with the same names, variants and look. Pick Vue on any code example and the whole site follows. The code differs only where Vue does:
+
+| In React | In Vue |
+| -------- | ------ |
+| `className` | `class` |
+| `value` and `onValueChange` | `v-model` |
+| `open` and `onOpenChange` | `v-model:open` |
+| `defaultValue` | `default-value` |
+| Another callback, such as `onSend` | An event, such as `@send` |
+| An element in a prop, such as `icon={…}` | A slot with the same name, such as `#icon` |
+| `asChild` | `as-child` |
 
 ## Theming and dark mode
 
@@ -57,6 +73,7 @@ The web and React Native packages are free on npm under `@liteds`. Swift, Androi
 | @liteds/tokens-react-native | Tokens for React Native, with Light and Dark | [npm](https://www.npmjs.com/package/@liteds/tokens-react-native) |
 | @liteds/css | Light and Dark themes for Tailwind CSS v4 | [npm](https://www.npmjs.com/package/@liteds/css) |
 | @liteds/react | React components | [npm](https://www.npmjs.com/package/@liteds/react) |
+| @liteds/vue | Vue components | [npm](https://www.npmjs.com/package/@liteds/vue) |
 
 ### Tokens for native apps
 

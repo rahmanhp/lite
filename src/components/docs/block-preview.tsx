@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { BLOCKS, type BlockId } from "@/components/blocks";
-import { CodeBlock, CopyButton } from "@/components/ui/code-block";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { blocks } from "@/content/blocks";
 import { highlight } from "@/lib/highlight";
+import { BlockCode, BlockCopyButton } from "./block-code";
 
 type BlockPreviewProps = {
   id: BlockId;
@@ -16,7 +16,7 @@ type BlockPreviewProps = {
 
 /**
  * One block on its docs page (Figma `BlockPreview`): a header with title and subtitle, Preview and Code tabs, and the
- * block on a surface canvas. The Code tab shows the block's own file, read and colored at build time.
+ * block on a surface canvas. The Code tab shows the block's own file in the picked framework.
  */
 export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
   const Block = BLOCKS[id] as React.ComponentType<Record<string, unknown>>;
@@ -37,7 +37,7 @@ export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
               <TabsTrigger value="preview">{t.preview}</TabsTrigger>
               <TabsTrigger value="code">{t.code}</TabsTrigger>
             </TabsList>
-            <CopyButton text={code} label={t.copyBlock(title)} copiedLabel={t.copied} />
+            <BlockCopyButton id={id} code={code} label={t.copyBlock(title)} copiedLabel={t.copied} />
           </div>
         </header>
         <TabsContent value="preview" className="pt-0">
@@ -56,9 +56,9 @@ export async function BlockPreview({ id, width, props }: BlockPreviewProps) {
           </div>
         </TabsContent>
         <TabsContent value="code" className="pt-0">
-          <CodeBlock code={code} title={t.file(id)} copyLabel={t.copy} copiedLabel={t.copied} copyButton={false} className="rounded-none border-0 [&_pre]:max-h-120">
+          <BlockCode id={id} labels={{ frameworks: t.frameworks, loading: t.loading, failed: t.failed }}>
             {await highlight(code, "tsx")}
-          </CodeBlock>
+          </BlockCode>
         </TabsContent>
       </Tabs>
     </section>

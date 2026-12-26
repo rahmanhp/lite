@@ -3,7 +3,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { FRAMEWORKS, getRegistry, getRegistryIndex } from "../../src/lib/registry";
+import { FRAMEWORK_IDS } from "../../src/lib/frameworks";
+import { getRegistry, getRegistryIndex } from "../../src/lib/registry";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { plainCss } = require("../build-packages.js");
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -27,7 +28,7 @@ describe("@liteds/* packages", () => {
     expect(next.dependencies["@liteds/icons-react"]).toBe(pkg("react").dependencies["@liteds/icons-react"]);
   });
 
-  it.each(FRAMEWORKS)("@liteds/%s lists every package its components import", (framework) => {
+  it.each(FRAMEWORK_IDS)("@liteds/%s lists every package its components import", (framework) => {
     const deps = Object.keys(pkg(framework).dependencies);
     for (const item of getRegistry(framework).filter((i) => i.type !== "block"))
       for (const d of item.dependencies) expect(deps).toContain(d.slice(0, d.lastIndexOf("@")));
@@ -39,7 +40,7 @@ describe("@liteds/* packages", () => {
   });
 });
 
-describe.each(FRAMEWORKS)("Lite registry for %s", (framework) => {
+describe.each(FRAMEWORK_IDS)("Lite registry for %s", (framework) => {
   const items = getRegistry(framework);
   const names = new Set(items.map((i) => i.name));
 

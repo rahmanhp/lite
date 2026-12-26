@@ -1,10 +1,11 @@
-import { FRAMEWORKS, getRegistry, getRegistryIndex, type Framework } from "@/lib/registry";
+import { FRAMEWORK_IDS, type Framework } from "@/lib/frameworks";
+import { getRegistry, getRegistryIndex } from "@/lib/registry";
 
 /** The Lite registry as static JSON: `/r/index.json` and `/r/<name>.json` for React, `/r/vue/<name>.json` for Vue. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return FRAMEWORKS.flatMap((framework) =>
+  return FRAMEWORK_IDS.flatMap((framework) =>
     ["index", ...getRegistry(framework).map((i) => i.name)].map((name) => ({
       path: [...(framework === "react" ? [] : [framework]), `${name}.json`],
     })),

@@ -6,10 +6,24 @@ test("a block shows its preview, its own code and a copy button", { tag: "@smoke
   await expect(frame.getByRole("heading", { name: "Sign in to Lite" })).toBeVisible();
   await expect(frame.getByRole("button", { name: "Copy Sign in code" })).toBeVisible();
   await frame.getByRole("tab", { name: "Code" }).click();
-  await expect(frame.getByText("sign-in.tsx")).toBeVisible();
   // The copied file is self-contained: example text lives in the block, not in the site's content files.
-  await expect(frame.locator("pre")).toContainText("const content = {");
-  await expect(frame.locator("pre")).not.toContainText("@/content/");
+  const code = frame.getByRole("tabpanel", { name: "React" });
+  await expect(code).toContainText("const content = {");
+  await expect(code).not.toContainText("@/content/");
+});
+
+test("a block and every example follow the framework that was picked", async ({ page }) => {
+  await page.goto("/blocks/authentication");
+  const frame = page.getByRole("region", { name: "Sign in", exact: true });
+  await frame.getByRole("tab", { name: "Code" }).click();
+  await frame.getByRole("tab", { name: "Vue" }).click();
+  await expect(frame.getByRole("tabpanel", { name: "Vue" })).toContainText('<script setup lang="ts">');
+  expect(await page.evaluate(() => localStorage.getItem("liteds:framework"))).toBe("vue");
+
+  await page.goto("/components/web/button");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("tab", { name: "Vue" })).toHaveAttribute("aria-selected", "true");
+  await expect(main.getByRole("tabpanel", { name: "Vue" })).toContainText("<template>");
 });
 
 test("the adaptive block follows the width of its canvas", async ({ page }) => {

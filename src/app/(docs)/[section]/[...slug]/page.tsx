@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Badge } from "@/components/ui/badge";
 import { PageNav } from "@/components/ui/page-nav";
+import { DocCode } from "@/components/docs/code";
 import { DOC_CONTENT } from "@/content/docs";
 import { en as copy } from "@/content/en";
 import { getHeadings } from "@/lib/docs";
@@ -130,7 +131,12 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
 
         <div className="mt-12">
           {/* Inline code links to its docs page, but never to the page it is on. */}
-          <Content components={{ code: (props: ComponentProps<"code">) => <InlineCode {...props} currentHref={entry.href} /> }} />
+          <Content
+            components={{
+              code: (props: ComponentProps<"code">) => <InlineCode {...props} currentHref={entry.href} />,
+              pre: (props: ComponentProps<"pre">) => <DocCode {...props} page={entry.key} />,
+            }}
+          />
         </div>
 
         {(prev || next) && (

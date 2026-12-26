@@ -2,7 +2,7 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { InstallCommand } from "@/components/docs/install-command";
+import { InstallCommand } from "@/components/docs/code-tabs";
 import { en as copy } from "@/content/en";
 import { PACKAGE_MANAGER_STORAGE_KEY, PACKAGE_MANAGERS, toPackageManager, type PackageManager } from "@/lib/package-manager";
 

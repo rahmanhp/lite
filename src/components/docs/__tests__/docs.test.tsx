@@ -48,6 +48,17 @@ describe("docs blocks", () => {
     expect(container.querySelector('pre code span[style*="--liteds-code-"]')).not.toBeNull();
   });
 
+  it("shows an example in each framework that has it, only on that component's page", async () => {
+    const fence = <code className="language-tsx">{"<Button>Save</Button>\n"}</code>;
+    const { unmount } = render(await DocCode({ children: fence, page: "components/web/button" }));
+    expect(screen.getByRole("tablist", { name: "Framework" })).toBeInTheDocument();
+    expect(screen.getByRole("tabpanel", { name: "React" })).toHaveTextContent("<Button>Save</Button>");
+    expect(screen.getByRole("tab", { name: "Vue" })).toBeInTheDocument();
+    unmount();
+    render(await DocCode({ children: fence, page: "resources/license" }));
+    expect(screen.queryByRole("tablist")).toBeNull();
+  });
+
   it("labels preview stages and keeps their components usable", () => {
     render(
       <Preview label="Two buttons.">

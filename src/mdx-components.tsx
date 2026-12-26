@@ -1,7 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { LinkStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import { type ComponentProps, Fragment, type ReactNode } from "react";
 import { BlockPreview } from "@/components/docs/block-preview";
 import { Callout } from "@/components/docs/callout";
 import { FigmaKits, LogoStats, ReleaseNotes } from "@/components/docs/resources";
@@ -137,6 +137,7 @@ import {
 } from "@/components/docs/live-effects";
 import { DOC_ICONS, UI_COMPONENTS } from "@/components/docs/mdx-ui";
 import { ElevationCard, Swatch, Swatches, TypeSample } from "@/components/docs/tokens";
+import { FRAMEWORK_IDS, FRAMEWORKS } from "@/lib/frameworks";
 import { SiteLogo } from "@/components/site-logo";
 import { ContrastChecker } from "@/components/tools/contrast-checker";
 import { PaletteGenerator } from "@/components/tools/palette-generator";
@@ -186,6 +187,16 @@ export function InlineCode({ className, children, currentHref, ...props }: Compo
     </code>
   );
   return href ? <A href={href}>{code}</A> : code;
+}
+
+/** The package of each web framework, in the line under the first example of a component page. */
+function WebPackages() {
+  return FRAMEWORK_IDS.map((id, i) => (
+    <Fragment key={id}>
+      {i > 0 && " · "}
+      {FRAMEWORKS[id].name}: <InlineCode>{FRAMEWORKS[id].package}</InlineCode>
+    </Fragment>
+  ));
 }
 
 /** Inline code text with a line-break chance (`<wbr>`) before each dot and after each slash. */
@@ -252,6 +263,7 @@ const components: MDXComponents = {
   PlatformCard,
   PlatformTabs,
   BlockPreview,
+  WebPackages,
   FigmaKits,
   LogoStats,
   ReleaseNotes,

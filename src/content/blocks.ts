@@ -7,10 +7,11 @@ export const blocks = {
   frame: {
     preview: "Preview",
     code: "Code",
-    copy: "Copy code",
     copyBlock: (title: string) => `Copy ${title} code`,
     copied: "Copied",
-    file: (name: string) => `${name}.tsx`,
+    frameworks: "Framework",
+    loading: "Loading the code…",
+    failed: "The code did not load. Check your connection and pick the framework again.",
     views: "Block view",
     canvas: (title: string) => `${title} preview`,
   },
