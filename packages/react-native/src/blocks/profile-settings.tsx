@@ -109,31 +109,34 @@ export function ProfileSettings() {
               </Select>
             </Field>
           </Box>
-          <Box row wrap align="center" justify="between" gap={3} borderTop bg="surface" px={4} py={3} aria-live="polite">
-            {changed ? (
-              <>
-                <Text variant="small" color="fgMuted">
-                  {content.unsaved}
-                </Text>
-                <Box row gap={2} shrink>
-                  <Button size="sm" variant="ghost" onPress={() => setDraft(saved)}>
-                    {content.discard}
-                  </Button>
-                  <Button
-                    size="sm"
-                    onPress={() => {
-                      setSaved(draft);
-                      setMessage(content.saved);
-                    }}
-                  >
-                    {content.save}
-                  </Button>
-                </Box>
-              </>
-            ) : (
-              message || null
-            )}
-          </Box>
+          {changed && (
+            <Box row wrap align="center" justify="between" gap={3} borderTop bg="surface" px={4} py={3} aria-live="polite">
+              <Text variant="small" color="fgMuted">
+                {content.unsaved}
+              </Text>
+              <Box row gap={2} shrink>
+                <Button size="sm" variant="ghost" onPress={() => setDraft(saved)}>
+                  {content.discard}
+                </Button>
+                <Button
+                  size="sm"
+                  onPress={() => {
+                    setSaved(draft);
+                    setMessage(content.saved);
+                  }}
+                >
+                  {content.save}
+                </Button>
+              </Box>
+            </Box>
+          )}
+          {message !== "" && !changed && (
+            <Box borderTop bg="surface" px={4} py={3}>
+              <Text variant="small" color="fgMuted" aria-live="polite">
+                {message}
+              </Text>
+            </Box>
+          )}
         </Box>
       </Card>
     </Box>

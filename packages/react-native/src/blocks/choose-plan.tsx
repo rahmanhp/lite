@@ -39,39 +39,32 @@ export function ChoosePlan() {
       </Box>
       <Box mt={6} gap={4}>
         {content.plans.map((plan) => (
-          <Box key={plan.name}>
-            <Card
-              h="100%"
-              gap={4}
-              border={plan.recommended ? "primary" : undefined} /* TODO(port): ring-1 */ /* TODO(port): ring-primary */
-            >
-              <Box row minH={24} align="center" justify="between" gap={2}>
-                <Text variant="body" weight="semibold" role="heading">
-                  {plan.name}
-                </Text>
-                {plan.recommended && <Badge self="center">{content.recommended}</Badge>}
-              </Box>
-              <Text>
-                <Text variant="h3" weight="semibold">
-                  {plan.price}
-                </Text>
-                <Text variant="small" color="fgMuted">
-                  {" "}
-                  {content.perMonth}
-                </Text>
+          <Card key={plan.name} gap={4} {...(plan.recommended && { border: "primary" })}>
+            <Box row minH={24} align="center" justify="between" gap={2}>
+              <Text variant="body" weight="semibold" role="heading">
+                {plan.name}
               </Text>
-              <Separator />
-              <Box flex gap={2}>
-                {plan.features.map((feature) => (
-                  <Box key={feature} row align="center" gap={2}>
-                    <Icon as={CheckStrokeIcon} size={16} color="success" />
-                    <Text variant="small">{feature}</Text>
-                  </Box>
-                ))}
-              </Box>
-              <Button variant={plan.recommended ? "primary" : "secondary"}>{plan.action}</Button>
-            </Card>
-          </Box>
+              {plan.recommended && <Badge self="center">{content.recommended}</Badge>}
+            </Box>
+            <Text>
+              <Text variant="h3" weight="semibold">
+                {plan.price}
+              </Text>
+              <Text variant="small" color="fgMuted">
+                {content.perMonth}
+              </Text>
+            </Text>
+            <Separator />
+            <Box flex gap={2}>
+              {plan.features.map((feature) => (
+                <Box key={feature} row align="center" gap={2}>
+                  <Icon as={CheckStrokeIcon} size={16} color="success" />
+                  <Text variant="small">{feature}</Text>
+                </Box>
+              ))}
+            </Box>
+            <Button variant={plan.recommended ? "primary" : "secondary"}>{plan.action}</Button>
+          </Card>
         ))}
       </Box>
     </Box>

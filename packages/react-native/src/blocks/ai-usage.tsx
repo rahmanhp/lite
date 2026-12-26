@@ -85,7 +85,7 @@ export function AiUsage() {
               {content.stopText}
             </Text>
           </Box>
-          <Switch checked={stop} onCheckedChange={setStop} />
+          <Switch aria-label={content.stop} checked={stop} onCheckedChange={setStop} />
         </Box>
       </Card>
       <BarChart

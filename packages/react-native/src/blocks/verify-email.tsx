@@ -51,11 +51,9 @@ export function VerifyEmail() {
       <Box w="100%" gap={2}>
         <Button>{content.open}</Button>
         <Button
-          tabular
           variant="secondary"
-          aria-disabled={seconds > 0 || undefined}
+          disabled={seconds > 0}
           onPress={() => {
-            if (seconds > 0) return;
             setSent(true);
             setSeconds(WAIT);
           }}

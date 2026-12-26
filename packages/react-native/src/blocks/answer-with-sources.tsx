@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Card } from "@/components/ui/card";
-import { MessageActions, type MessageRating } from "@/components/ui/message-actions";
 import { Message } from "@/components/ui/message";
+import { MessageActions, type MessageRating } from "@/components/ui/message-actions";
 import { Reasoning } from "@/components/ui/reasoning";
 import { SourceMark, Sources, type Source } from "@/components/ui/sources";
 import { Suggestion, Suggestions } from "@/components/ui/suggestions";

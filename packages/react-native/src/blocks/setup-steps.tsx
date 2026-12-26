@@ -28,7 +28,7 @@ const CURRENT = 1;
 export function SetupSteps() {
   return (
     <Card w="100%" maxW={560} gap={5} p={6}>
-      <Stepper aria-label={content.label}>
+      <Stepper gap={2} aria-label={content.label}>
         {content.steps.map((step, i) => (
           <Step
             key={step}

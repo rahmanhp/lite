@@ -38,8 +38,7 @@ export function AssistantMemory() {
   const [before, setBefore] = useState<Memory[] | null>(null);
   const [draft, setDraft] = useState("");
   const next = useRef(content.memories.length + 1);
-  const undo = useRef<HTMLButtonElement>(null);
-  const field = useRef<HTMLInputElement>(null);
+
   return (
     <Card w="100%" maxW={560} gap={5} p={4}>
       <Box gap={1}>
@@ -55,7 +54,7 @@ export function AssistantMemory() {
             {content.useText}
           </Text>
         </Box>
-        <Switch defaultChecked />
+        <Switch aria-label={content.use} defaultChecked />
       </Box>
       {memories.length > 0 ? (
         <Box divide aria-label={content.list} role="list">
@@ -74,8 +73,6 @@ export function AssistantMemory() {
                 onPress={() => {
                   setBefore(memories);
                   setMemories(memories.filter((other) => other.id !== memory.id));
-                  // The removed button had the focus: Undo is the next thing people may want.
-                  requestAnimationFrame(() => undo.current?.focus());
                 }}
               >
                 <TrashStrokeIcon />
@@ -93,13 +90,11 @@ export function AssistantMemory() {
           <Box row align="center" justify="between" gap={3} radius="md" bg="muted" py={1.5} pr={1.5} pl={3}>
             <Text variant="small">{content.forgotten}</Text>
             <Button
-              ref={undo}
               size="sm"
               variant="ghost"
               onPress={() => {
                 setMemories(before);
                 setBefore(null);
-                field.current?.focus();
               }}
             >
               {content.undo}
@@ -109,7 +104,6 @@ export function AssistantMemory() {
       </Box>
       <Box row gap={2}>
         <Input
-          ref={field}
           aria-label={content.field}
           placeholder={content.placeholder}
           value={draft}

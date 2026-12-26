@@ -89,14 +89,14 @@ export function UserProfile() {
           </Text>
         </Box>
       </Box>
-      <Box cols={3} radius="card" border py={3} /* TODO(port): divide-x */>
+      <Box row radius="card" border py={3}>
         {facts.map(([label, value]) => (
-          <Box key={label} row px={2} /* TODO(port): flex-col-reverse */>
-            <Text align="center" variant="caption" color="fgMuted">
-              {label}
-            </Text>
+          <Box key={label} flex px={2}>
             <Text align="center" variant="h5" weight="semibold" tabular>
               {number.format(value)}
+            </Text>
+            <Text align="center" variant="caption" color="fgMuted">
+              {label}
             </Text>
           </Box>
         ))}

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { RichTextEditor, richTextStyles } from "@/components/ui/rich-text-editor";
+import { RichTextEditor, RichText } from "@/components/ui/rich-text-editor";
 import { Suggestion, Suggestions } from "@/components/ui/suggestions";
 import { Text } from "@/components/ui/text";
 import { TypingIndicator } from "@/components/ui/typing-indicator";
@@ -85,7 +85,9 @@ export function WritingAssistant() {
                   {content.suggestion(help)}
                 </Text>
               </Box>
-              <Box p={4} dangerouslySetInnerHTML={{ __html: content.helps[help] }} /* TODO(port): richTextStyles */></Box>
+              <Box p={4}>
+                <RichText html={content.helps[help]!} />
+              </Box>
               <Box row justify="end" gap={2} borderTop p={3}>
                 <Button size="sm" variant="ghost" onPress={close}>
                   {content.drop}

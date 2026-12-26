@@ -111,7 +111,7 @@ export function RunTrace() {
             {content.again}
           </Button>
         </Box>
-        <Box cols={2} borderTop borderBottom bg="line" /* TODO(port): gap-px */>
+        <Box cols={2} borderTop borderBottom>
           {content.facts.map((fact) => (
             <Box key={fact.label} bg="bg" px={4} py={3}>
               <Text variant="caption" color="fgMuted">

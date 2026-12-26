@@ -67,7 +67,7 @@ export function AccessRequests() {
                   </Text>
                 )}
               </Box>
-              <Box row wrap align="center" gap={2} pl={13} flex>
+              <Box row wrap align="center" gap={2} pl={13} w="100%">
                 {answer ? (
                   <>
                     <Badge variant={answer === "approved" ? "success" : "secondary"} self="center">

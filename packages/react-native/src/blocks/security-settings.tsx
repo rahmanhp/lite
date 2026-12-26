@@ -51,7 +51,7 @@ export function SecuritySettings() {
             {content.twoStepText}
           </Text>
         </Box>
-        <Switch defaultChecked />
+        <Switch aria-label={content.twoStep} defaultChecked />
       </Box>
       <Box gap={3}>
         <Box row align="center" justify="between" gap={3}>

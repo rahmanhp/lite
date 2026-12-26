@@ -1,5 +1,5 @@
 import { CancelStrokeIcon, SparkleStrokeIcon } from "@liteds/icons-react-native";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { Conversation } from "@/components/ui/conversation";
@@ -34,7 +34,7 @@ export function AssistantPanel() {
   const [draft, setDraft] = useState("");
   const [turns, setTurns] = useState<{ from: "user" | "assistant"; text: string }[]>([]);
   const [thinking, setThinking] = useState(false);
-  const opener = useRef<HTMLButtonElement>(null);
+
   // The example answers after a moment. Call your model here instead.
   useEffect(() => {
     if (!thinking) return;
@@ -52,11 +52,11 @@ export function AssistantPanel() {
   };
   return (
     <Box w="100%">
-      <Box row h={480} radius="card" border bg="bg" style={{ overflow: "hidden" }}>
+      <Box h={480} radius="card" border bg="bg" style={{ overflow: "hidden" }}>
         <Box flex gap={4} p={4}>
           <Box row wrap align="center" justify="between" gap={3}>
             <Text variant="h4">{content.title}</Text>
-            <Button ref={opener} size="sm" variant="secondary" aria-expanded={open} onPress={() => setOpen(!open)}>
+            <Button size="sm" variant="secondary" aria-expanded={open} onPress={() => setOpen(!open)}>
               <SparkleStrokeIcon />
               {content.open}
             </Button>
@@ -68,7 +68,7 @@ export function AssistantPanel() {
           ))}
         </Box>
         {open && (
-          <Box bg="bg" shrink aria-label={content.panel} style={{ position: "absolute", inset: 0 }}>
+          <Box bg="bg" fill aria-label={content.panel}>
             <Box row h={48} align="center" justify="between" gap={2} borderBottom pr={2} pl={4}>
               <Text variant="small" weight="semibold" role="heading">
                 {content.panel}
@@ -78,7 +78,6 @@ export function AssistantPanel() {
                 aria-label={content.close}
                 onPress={() => {
                   setOpen(false);
-                  opener.current?.focus();
                 }}
               >
                 <CancelStrokeIcon />
@@ -88,11 +87,9 @@ export function AssistantPanel() {
               flex
               empty={
                 <>
-                  <Box>
-                    <Text variant="small" weight="medium">
-                      {content.welcome}
-                    </Text>
-                  </Box>
+                  <Text variant="small" weight="medium">
+                    {content.welcome}
+                  </Text>
                   <Suggestions justify="center" aria-label={content.suggestionsLabel}>
                     {content.suggestions.map((text) => (
                       <Suggestion key={text} onSelect={send}>

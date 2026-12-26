@@ -12,8 +12,7 @@ const raka = { id: "raka", name: "Raka Putra" };
 
 /** Example content: replace it with your own. The files are a short sample that comes with Lite. */
 const content = {
-  src: "/demo/waves.mp4",
-  captions: [{ src: "/demo/waves.vtt", language: "en", label: "English" }],
+  src: "https://litedesignsystem.vercel.app/demo/waves.mp4",
   title: "Slow colors",
   detail: "12,480 views · 18 December 2026",
   author: "Studio Kopi",
@@ -25,10 +24,10 @@ const content = {
   reply: "Write a comment",
   next: "Up next",
   list: [
-    { title: "Ink in water", detail: "4 min", color: "bg-primary" },
-    { title: "The making of", detail: "9 min", color: "bg-warning" },
-    { title: "Paper folds", detail: "3 min", color: "bg-success" },
-  ],
+    { title: "Ink in water", detail: "4 min", color: "primary" },
+    { title: "The making of", detail: "9 min", color: "warning" },
+    { title: "Paper folds", detail: "3 min", color: "success" },
+  ] as const,
   comments: [
     {
       id: "1",
@@ -49,7 +48,7 @@ export function VideoPage() {
     <Box w="100%" maxW={1120}>
       <Box gap={6}>
         <Box shrink gap={4}>
-          <VideoPlayer src={content.src} title={content.title} captions={content.captions} />
+          <VideoPlayer src={content.src} title={content.title} />
           <Box>
             <Text variant="h5">{content.title}</Text>
             <Text variant="small" color="fgMuted">
@@ -99,7 +98,7 @@ export function VideoPage() {
             {content.list.map((video) => (
               <Box key={video.title}>
                 <Pressable row align="center" gap={3} radius="md">
-                  <Box w={112} radius="md" aria-hidden style={{ aspectRatio: 16 / 9, opacity: 0.8 }} /* TODO(port): video.color */></Box>
+                  <Box w={112} radius="md" aria-hidden bg={video.color} style={{ aspectRatio: 16 / 9, opacity: 0.8 }} />
                   <Box shrink>
                     <Text variant="small" weight="medium">
                       {video.title}

@@ -10,6 +10,7 @@ import { AgentWorkspace } from "@/components/blocks/agent-workspace";
 import { AiUsage } from "@/components/blocks/ai-usage";
 import { AnalyticsDashboard } from "@/components/blocks/analytics-dashboard";
 import { AnswerWithSources } from "@/components/blocks/answer-with-sources";
+import { AppShell } from "@/components/blocks/app-shell";
 import { AppearanceSettings } from "@/components/blocks/appearance-settings";
 import { ApprovalsInbox } from "@/components/blocks/approvals-inbox";
 import { ArticleReader } from "@/components/blocks/article-reader";
@@ -22,6 +23,7 @@ import { BookMeeting } from "@/components/blocks/book-meeting";
 import { BulkEdit } from "@/components/blocks/bulk-edit";
 import { Cart } from "@/components/blocks/cart";
 import { ChartActivity } from "@/components/blocks/chart-activity";
+import { ChatApp } from "@/components/blocks/chat-app";
 import { Checklist } from "@/components/blocks/checklist";
 import { Checkout } from "@/components/blocks/checkout";
 import { ChoosePlan } from "@/components/blocks/choose-plan";
@@ -40,6 +42,7 @@ import { InviteTeam } from "@/components/blocks/invite-team";
 import { KanbanBoard } from "@/components/blocks/kanban-board";
 import { KnowledgeSources } from "@/components/blocks/knowledge-sources";
 import { LimitReached } from "@/components/blocks/limit-reached";
+import { ListDetail } from "@/components/blocks/list-detail";
 import { LoadError } from "@/components/blocks/load-error";
 import { LoadingPage } from "@/components/blocks/loading-page";
 import { MailInbox } from "@/components/blocks/mail-inbox";
@@ -82,6 +85,7 @@ import { SingleSignOn } from "@/components/blocks/single-sign-on";
 import { SocialFeed } from "@/components/blocks/social-feed";
 import { StatCards } from "@/components/blocks/stat-cards";
 import { TaskDetail } from "@/components/blocks/task-detail";
+import { TeamCalendar } from "@/components/blocks/team-calendar";
 import { TeamMembers } from "@/components/blocks/team-members";
 import { Toasts } from "@/components/blocks/toasts";
 import { TwoStep } from "@/components/blocks/two-step";
@@ -107,6 +111,7 @@ export const blocks: Record<string, ComponentType> = {
   "block-ai-usage": AiUsage,
   "block-analytics-dashboard": AnalyticsDashboard,
   "block-answer-with-sources": AnswerWithSources,
+  "block-app-shell": AppShell,
   "block-appearance-settings": AppearanceSettings,
   "block-approvals-inbox": ApprovalsInbox,
   "block-article-reader": ArticleReader,
@@ -119,6 +124,7 @@ export const blocks: Record<string, ComponentType> = {
   "block-bulk-edit": BulkEdit,
   "block-cart": Cart,
   "block-chart-activity": ChartActivity,
+  "block-chat-app": ChatApp,
   "block-checklist": Checklist,
   "block-checkout": Checkout,
   "block-choose-plan": ChoosePlan,
@@ -137,6 +143,7 @@ export const blocks: Record<string, ComponentType> = {
   "block-kanban-board": KanbanBoard,
   "block-knowledge-sources": KnowledgeSources,
   "block-limit-reached": LimitReached,
+  "block-list-detail": ListDetail,
   "block-load-error": LoadError,
   "block-loading-page": LoadingPage,
   "block-mail-inbox": MailInbox,
@@ -179,6 +186,7 @@ export const blocks: Record<string, ComponentType> = {
   "block-social-feed": SocialFeed,
   "block-stat-cards": StatCards,
   "block-task-detail": TaskDetail,
+  "block-team-calendar": TeamCalendar,
   "block-team-members": TeamMembers,
   "block-toasts": Toasts,
   "block-two-step": TwoStep,

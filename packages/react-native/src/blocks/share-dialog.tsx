@@ -67,7 +67,7 @@ export function ShareDialog() {
     </SelectItem>
   ));
   return (
-    <Card w="100%" maxW={480} align="center" justify="between" gap={4} p={4}>
+    <Card row w="100%" maxW={480} align="center" justify="between" gap={4} p={4}>
       <Box shrink>
         <Text truncate variant="small" weight="semibold" role="heading">
           {content.file}
@@ -78,7 +78,7 @@ export function ShareDialog() {
       </Box>
       <Dialog onOpenChange={() => setMessage("")}>
         <DialogTrigger asChild>
-          <Button size="sm">
+          <Button self="center" size="sm">
             <ShareStrokeIcon />
             {content.open}
           </Button>

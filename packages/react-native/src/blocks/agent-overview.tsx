@@ -3,7 +3,6 @@ import { useState, type ReactNode } from "react";
 import { AgentCard } from "@/components/ui/agent-card";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
 import type { WorkStatus } from "@/components/ui/status-mark";
 import { Text } from "@/components/ui/text";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -69,10 +68,10 @@ const content = {
   ] as Agent[],
 };
 const ICONS: Record<string, ReactNode> = {
-  inbox: <Icon as={EnvelopeStrokeIcon} size={20} />,
-  research: <Icon as={MagnifyingStrokeIcon} size={20} />,
-  notes: <Icon as={FileTextStrokeIcon} size={20} />,
-  crm: <Icon as={UsersStrokeIcon} size={20} />,
+  inbox: <EnvelopeStrokeIcon />,
+  research: <MagnifyingStrokeIcon />,
+  notes: <FileTextStrokeIcon />,
+  crm: <UsersStrokeIcon />,
 };
 
 /** Every agent on one page: what it is for, what it does now, and the one action it needs. Filter by state. */
@@ -106,46 +105,47 @@ export function AgentOverview() {
       </ToggleGroup>
       <Box mt={4} gap={4} role="list">
         {shown.map((agent) => (
-          <Box key={agent.id} row>
-            <AgentCard
-              icon={ICONS[agent.id]}
-              status={agent.status}
-              activity={agent.activity}
-              facts={[
-                { label: content.runs, value: agent.runs },
-                { label: content.time, value: agent.time },
-              ]}
-              actions={
-                agent.status === "running" ? (
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    aria-label={content.stopLabel(agent.name)}
-                    onPress={() => change(agent.id, "skipped", content.stopped)}
-                  >
-                    {content.stop}
-                  </Button>
-                ) : agent.status === "waiting" ? (
-                  <Button
-                    size="sm"
-                    aria-label={content.answerLabel(agent.name)}
-                    onPress={() => change(agent.id, "running", content.answered)}
-                  >
-                    {content.answer}
-                  </Button>
-                ) : (
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    aria-label={content.startLabel(agent.name)}
-                    onPress={() => change(agent.id, "running", content.started)}
-                  >
-                    {content.start}
-                  </Button>
-                )
-              }
-            />
-          </Box>
+          <AgentCard
+            key={agent.id}
+            name={agent.name}
+            role={agent.role}
+            icon={ICONS[agent.id]}
+            status={agent.status}
+            activity={agent.activity}
+            facts={[
+              { label: content.runs, value: agent.runs },
+              { label: content.time, value: agent.time },
+            ]}
+            actions={
+              agent.status === "running" ? (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  aria-label={content.stopLabel(agent.name)}
+                  onPress={() => change(agent.id, "skipped", content.stopped)}
+                >
+                  {content.stop}
+                </Button>
+              ) : agent.status === "waiting" ? (
+                <Button
+                  size="sm"
+                  aria-label={content.answerLabel(agent.name)}
+                  onPress={() => change(agent.id, "running", content.answered)}
+                >
+                  {content.answer}
+                </Button>
+              ) : (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  aria-label={content.startLabel(agent.name)}
+                  onPress={() => change(agent.id, "running", content.started)}
+                >
+                  {content.start}
+                </Button>
+              )
+            }
+          />
         ))}
       </Box>
       {shown.length === 0 && (

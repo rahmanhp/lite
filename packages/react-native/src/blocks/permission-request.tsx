@@ -56,9 +56,7 @@ export function PermissionRequest() {
                 variant={on ? "ghost" : "secondary"}
                 aria-label={content.label(permission.name)}
                 aria-pressed={on}
-                onPress={() =>
-                  setAllowed(on ? allowed.filter((name) => name !== permission.name) : [...allowed, permission.name])
-                } /* TODO(port): on ? "text-success" : undefined */
+                onPress={() => setAllowed(on ? allowed.filter((name) => name !== permission.name) : [...allowed, permission.name])}
               >
                 {on && <CheckCircleStrokeIcon />}
                 {on ? content.allowed : content.allow}

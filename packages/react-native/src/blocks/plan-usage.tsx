@@ -87,7 +87,7 @@ export function PlanUsage() {
         ))}
       </Card>
       <Box row wrap align="center" justify="between" gap={4} radius="card" bg="primarySubtle" p={5}>
-        <Box flex /* TODO(port): basis-65 */>
+        <Box shrink>
           <Text variant="body" weight="semibold" role="heading">
             {content.next}
           </Text>

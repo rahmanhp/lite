@@ -1,5 +1,5 @@
 import { CheckCircleStrokeIcon } from "@liteds/icons-react-native";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -37,16 +37,7 @@ export function FeedbackSurvey() {
   const [score, setScore] = useState(0);
   const [reasons, setReasons] = useState<string[]>([]);
   const [text, setText] = useState("");
-  const heading = useRef<HTMLHeadingElement>(null);
-  const moved = useRef(false);
-  // The next question takes the focus, so keyboard and screen reader users start at the top of it.
-  useEffect(() => {
-    if (moved.current) heading.current?.focus();
-  }, [step]);
-  const go = (to: number) => {
-    moved.current = true;
-    setStep(to);
-  };
+
   const happy = score >= 4;
   const title = step === 1 ? content.score : step === 2 ? (happy ? content.high : content.low) : step === 3 ? content.text : content.thanks;
   const hint = step === 1 ? content.scoreHint : step === 2 ? content.reasonsHint : step === 3 ? content.textHint : content.thanksText;
@@ -60,10 +51,10 @@ export function FeedbackSurvey() {
           <Progress value={((step - 1) / STEPS) * 100} aria-label={content.progress(step, STEPS)} />
         </Box>
       )}
-      <Box align={step > STEPS ? "center" : undefined} gap={step > STEPS ? 6 : 6} py={step > STEPS ? 6 : undefined}>
-        <Box align={step > STEPS ? "center" : undefined} gap={step > STEPS ? 1 : 1}>
+      <Box align={step > STEPS ? "center" : undefined} gap={6} py={step > STEPS ? 6 : undefined}>
+        <Box align={step > STEPS ? "center" : undefined} gap={1}>
           {step > STEPS && <Icon as={CheckCircleStrokeIcon} size={40} color="success" />}
-          <Text align={step > STEPS ? "center" : undefined} variant="h5" ref={heading}>
+          <Text align={step > STEPS ? "center" : undefined} variant="h5" aria-live="polite">
             {title}
           </Text>
           <Text align={step > STEPS ? "center" : undefined} variant="small" color="fgMuted">
@@ -81,7 +72,7 @@ export function FeedbackSurvey() {
           />
         )}
         {step === 2 && (
-          <FilterChips aria-label={title}>
+          <FilterChips wrap aria-label={title}>
             {(happy ? content.highReasons : content.lowReasons).map((reason) => (
               <FilterChip
                 key={reason}
@@ -93,26 +84,21 @@ export function FeedbackSurvey() {
             ))}
           </FilterChips>
         )}
-        {step === 3 && <Textarea rows={4} value={text} onValueChange={(value) => setText(value)} />}
+        {step === 3 && <Textarea rows={4} aria-label={title} value={text} onValueChange={setText} />}
         {step > STEPS ? (
-          <Button size="sm" variant="ghost" onPress={() => go(1)}>
+          <Button size="sm" variant="ghost" onPress={() => setStep(1)}>
             {content.again}
           </Button>
         ) : (
           <Box row justify="between" gap={2}>
             {step > 1 ? (
-              <Button variant="ghost" onPress={() => go(step - 1)}>
+              <Button variant="ghost" onPress={() => setStep(step - 1)}>
                 {content.back}
               </Button>
             ) : (
-              <Box shrink></Box>
+              <Box />
             )}
-            <Button
-              disabled={step === 1 && score === 0}
-              onPress={() => {
-                go(step + 1);
-              }}
-            >
+            <Button disabled={step === 1 && score === 0} onPress={() => setStep(step + 1)}>
               {step === STEPS ? content.send : content.next}
             </Button>
           </Box>

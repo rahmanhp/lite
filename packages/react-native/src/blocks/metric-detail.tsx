@@ -60,7 +60,7 @@ export function MetricDetail() {
   const [split, setSplit] = useState<string>("plan");
   return (
     <Box w="100%" maxW={880} gap={4}>
-      <PageHeader as="h2" nav={<PageHeaderBack>{content.back}</PageHeaderBack>} title={content.title} description={content.about} />
+      <PageHeader nav={<PageHeaderBack>{content.back}</PageHeaderBack>} title={content.title} description={content.about} />
       <Box row wrap align="center" gap={3}>
         <Text variant="h2" weight="semibold">
           {content.value}

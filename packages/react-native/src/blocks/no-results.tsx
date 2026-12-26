@@ -4,7 +4,6 @@ import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state";
 import { Icon } from "@/components/ui/icon";
-import { Input } from "@/components/ui/input";
 import { Pressable } from "@/components/ui/pressable";
 import { SearchInput } from "@/components/ui/search-input";
 import { Text } from "@/components/ui/text";

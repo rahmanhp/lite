@@ -2,10 +2,12 @@ import { useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { Pressable } from "@/components/ui/pressable";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useLiteTheme } from "@/lib/theme";
 
 /** Example content: replace it with your own. */
 const content = {
@@ -23,12 +25,13 @@ const content = {
     { title: "Mobile app", text: "Due 3 February" },
   ],
 } as const;
-const SIZE = { small: "text-caption", default: "text-small", large: "text-body" } as const;
+const SIZE = { small: "caption", default: "small", large: "body" } as const;
 type Size = keyof typeof SIZE;
 
 /** Theme, text size and density, with a preview that follows each choice before it is used. */
 export function AppearanceSettings() {
   const [size, setSize] = useState<Size>("default");
+  const [theme, setTheme] = useState("system");
   const [compact, setCompact] = useState(false);
   return (
     <Card w="100%" maxW={640} gap={6} p={4}>
@@ -42,15 +45,24 @@ export function AppearanceSettings() {
         <Text variant="small" weight="medium">
           {content.theme}
         </Text>
-        <RadioGroup cols={1} defaultValue="system">
+        <RadioGroup row gap={2} aria-label={content.theme} value={theme} onValueChange={setTheme}>
           {Object.entries(content.themes).map(([value, label]) => (
-            <Label key={value} align="stretch" gap={3} radius="card" border p={2}>
+            <Pressable
+              key={value}
+              flex
+              gap={3}
+              radius="card"
+              border={theme === value ? "primary" : true}
+              bg={theme === value ? "primarySubtle" : undefined}
+              p={2}
+              accessible={false}
+              onPress={() => setTheme(value)}
+            >
               <ThemePicture theme={value} />
-              <Box row align="center" gap={2} px={1} pb={1}>
-                <RadioGroupItem value={value} />
-                <Text>{label}</Text>
-              </Box>
-            </Label>
+              <RadioGroupItem value={value} gap={2}>
+                <Text variant="small">{label}</Text>
+              </RadioGroupItem>
+            </Pressable>
           ))}
         </RadioGroup>
       </Box>
@@ -73,7 +85,7 @@ export function AppearanceSettings() {
             {content.densityText}
           </Text>
         </Box>
-        <Switch checked={compact} onCheckedChange={setCompact} />
+        <Switch aria-label={content.density} checked={compact} onCheckedChange={setCompact} />
       </Box>
       <Box radius="card" border aria-label={content.preview} style={{ overflow: "hidden" }}>
         <Box borderBottom bg="surface" px={4} py={2}>
@@ -81,11 +93,15 @@ export function AppearanceSettings() {
             {content.preview}
           </Text>
         </Box>
-        <Box divide /* TODO(port): SIZE[size] */>
+        <Box divide>
           {content.rows.map((row) => (
             <Box key={row.title} row justify="between" gap={3} px={4} py={compact ? 1.5 : 3}>
-              <Text weight="medium">{row.title}</Text>
-              <Text color="fgMuted">{row.text}</Text>
+              <Text variant={SIZE[size]} weight="medium">
+                {row.title}
+              </Text>
+              <Text variant={SIZE[size]} color="fgMuted">
+                {row.text}
+              </Text>
             </Box>
           ))}
         </Box>
@@ -96,13 +112,14 @@ export function AppearanceSettings() {
 
 /** A small window in Light, Dark, or half of each. `inverse` is dark in Light and light in Dark, so the pictures stay the same in both. */
 function ThemePicture({ theme }: { theme: string }) {
+  const { dark } = useLiteTheme();
   return (
     <Box row h={64} radius="md" border aria-hidden style={{ overflow: "hidden" }}>
       {(theme === "system" ? ["light", "dark"] : [theme]).map((mode) => (
-        <Box key={mode} flex gap={1.5} p={2} bg={mode === "light" ? "bg" : "inverse"}>
-          <Box h={6} w="66.67%" radius="full" bg="current"></Box>
-          <Box h={6} radius="full" bg="current" style={{ opacity: 0.25 }}></Box>
-          <Box h={12} w={24} radius="sm" bg="primary" style={{ marginTop: "auto" }}></Box>
+        <Box key={mode} flex gap={1.5} p={2} bg={(mode === "light") !== dark ? "bg" : "inverse"}>
+          <Box h={6} w="66.67%" radius="full" bg={(mode === "light") !== dark ? "fg" : "bg"} />
+          <Box h={6} radius="full" bg={(mode === "light") !== dark ? "fg" : "bg"} style={{ opacity: 0.25 }} />
+          <Box h={12} w={24} radius="sm" bg="primary" style={{ marginTop: "auto" }} />
         </Box>
       ))}
     </Box>

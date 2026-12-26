@@ -71,7 +71,6 @@ export function ProjectHome() {
   return (
     <Box w="100%" maxW={960} gap={4}>
       <PageHeader
-        as="h2"
         title={content.title}
         description={content.about}
         status={<Badge variant="success">{content.state}</Badge>}

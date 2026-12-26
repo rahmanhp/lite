@@ -47,39 +47,36 @@ export function Pricing() {
         {content.plans.map((plan) => {
           const popular = "popular" in plan && plan.popular;
           return (
-            <Box key={plan.name}>
-              <Card h="100%" gap={4} border={popular ? "primary" : undefined} /* TODO(port): border-2 */>
-                <Box row align="center" justify="between" gap={2}>
-                  <Text variant="body" weight="semibold" role="heading">
-                    {plan.name}
-                  </Text>
-                  {popular && <Badge self="center">{content.popular}</Badge>}
-                </Box>
-                <Box>
-                  <Text variant="h3" weight="semibold">
-                    {plan.price}
-                  </Text>
-                  {plan.monthly && (
-                    <Text variant="small" color="fgMuted">
-                      {" "}
-                      {content.perMonth}
-                    </Text>
-                  )}
-                </Box>
-                <Text variant="small" color="fgMuted">
-                  {plan.text}
+            <Card key={plan.name} gap={4} {...(popular && { border: "primary", style: { borderWidth: 2 } })}>
+              <Box row align="center" justify="between" gap={2}>
+                <Text variant="body" weight="semibold" role="heading">
+                  {plan.name}
                 </Text>
-                <Box flex gap={2}>
-                  {plan.features.map((feature) => (
-                    <Box key={feature} row align="center" gap={2}>
-                      <Icon as={CheckStrokeIcon} size={16} color="success" />
-                      <Text variant="small">{feature}</Text>
-                    </Box>
-                  ))}
-                </Box>
-                <Button variant={popular ? "primary" : "secondary"}>{plan.action}</Button>
-              </Card>
-            </Box>
+                {popular && <Badge self="center">{content.popular}</Badge>}
+              </Box>
+              <Box row align="end" gap={1}>
+                <Text variant="h3" weight="semibold">
+                  {plan.price}
+                </Text>
+                {plan.monthly && (
+                  <Text variant="small" color="fgMuted">
+                    {content.perMonth}
+                  </Text>
+                )}
+              </Box>
+              <Text variant="small" color="fgMuted">
+                {plan.text}
+              </Text>
+              <Box flex gap={2}>
+                {plan.features.map((feature) => (
+                  <Box key={feature} row align="center" gap={2}>
+                    <Icon as={CheckStrokeIcon} size={16} color="success" />
+                    <Text variant="small">{feature}</Text>
+                  </Box>
+                ))}
+              </Box>
+              <Button variant={popular ? "primary" : "secondary"}>{plan.action}</Button>
+            </Card>
           );
         })}
       </Box>

@@ -1,7 +1,7 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Pressable } from "@/components/ui/pressable";
 import { Rating } from "@/components/ui/rating";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -61,15 +61,16 @@ export function ProductReviews() {
   const [writing, setWriting] = useState(false);
   const [stars, setStars] = useState(0);
   const [missing, setMissing] = useState(false);
-  const write = useRef<HTMLButtonElement>(null);
+  const [text, setText] = useState("");
   const shown = reviews
     .filter((review) => only === null || review.stars === only)
-    .toSorted((a, b) => (sort === "high" ? b.stars - a.stars : sort === "low" ? a.stars - b.stars : 0));
+    .slice()
+    .sort((a, b) => (sort === "high" ? b.stars - a.stars : sort === "low" ? a.stars - b.stars : 0));
   const close = () => {
     setWriting(false);
     setStars(0);
+    setText("");
     setMissing(false);
-    requestAnimationFrame(() => write.current?.focus());
   };
   return (
     <Box w="100%" maxW={960}>
@@ -98,7 +99,9 @@ export function ProductReviews() {
                   gap={3}
                   radius="md"
                   px={2}
-                  py={1}
+                  mx={-2}
+                  style={{ minHeight: 40 }}
+                  bg={only === score ? "muted" : undefined}
                   aria-pressed={only === score}
                   onPress={() => setOnly(only === score ? null : score)}
                 >
@@ -116,7 +119,7 @@ export function ProductReviews() {
             })}
           </Box>
           {!writing && (
-            <Button ref={write} variant="secondary" onPress={() => setWriting(true)}>
+            <Button variant="secondary" onPress={() => setWriting(true)}>
               {content.write}
             </Button>
           )}
@@ -142,10 +145,10 @@ export function ProductReviews() {
                   </Text>
                 ) : null}
               </Box>
-              <Box gap={1.5}>
-                <Label>{content.text}</Label>
-                <Textarea rows={3} placeholder={content.placeholder} />
-              </Box>
+              <Field gap={1.5}>
+                <FieldLabel>{content.text}</FieldLabel>
+                <Textarea rows={3} placeholder={content.placeholder} value={text} onValueChange={setText} />
+              </Field>
               <Box row justify="end" gap={2}>
                 <Button size="sm" variant="ghost" onPress={close}>
                   {content.cancel}
@@ -154,8 +157,11 @@ export function ProductReviews() {
                   size="sm"
                   onPress={() => {
                     if (stars === 0) return setMissing(true);
-                    const text = String(new FormData(event.currentTarget).get("text"));
-                    setReviews([{ id: `you-${reviews.length}`, name: content.you, date: content.now, stars, text }, ...reviews]);
+
+                    setReviews([
+                      { id: `you-${reviews.length}`, name: content.you, date: content.now, stars, text: text.trim() },
+                      ...reviews,
+                    ]);
                     setOnly(null);
                     setSort("new");
                     close();
@@ -210,7 +216,7 @@ export function ProductReviews() {
               ))}
             </Box>
           ) : (
-            <Text align="center" variant="small" color="fgMuted">
+            <Text align="center" variant="small" color="fgMuted" style={{ paddingVertical: 40 }}>
               {content.none}
             </Text>
           )}

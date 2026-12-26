@@ -21,32 +21,28 @@ const VISITORS = [42, 58, 51, 74, 66, 88];
 /** A chart of the main number beside the latest activity; stacked on narrow screens. */
 export function ChartActivity() {
   return (
-    <Box w="100%">
-      <Box gap={4}>
-        <Card>
-          <Chart title={content.chart} series={content.series} data={content.months.map((label, i) => ({ label, value: VISITORS[i] }))} />
-        </Card>
-        <Card>
-          <CardTitle>{content.activityTitle}</CardTitle>
-          <Box gap={4}>
-            {content.activity.map((item) => (
-              <Box key={item.text} row align="center" gap={3}>
-                <Avatar size={32}>
-                  <AvatarFallback>{item.initials}</AvatarFallback>
-                </Avatar>
-                <Box shrink>
-                  <Text variant="small" weight="medium">
-                    {item.text}
-                  </Text>
-                  <Text variant="caption" color="fgMuted">
-                    {item.time}
-                  </Text>
-                </Box>
+    <Box w="100%" gap={4}>
+      <Chart title={content.chart} series={content.series} data={content.months.map((label, i) => ({ label, value: VISITORS[i] }))} />
+      <Card>
+        <CardTitle>{content.activityTitle}</CardTitle>
+        <Box gap={4}>
+          {content.activity.map((item) => (
+            <Box key={item.text} row align="center" gap={3}>
+              <Avatar size={32}>
+                <AvatarFallback>{item.initials}</AvatarFallback>
+              </Avatar>
+              <Box shrink>
+                <Text variant="small" weight="medium">
+                  {item.text}
+                </Text>
+                <Text variant="caption" color="fgMuted">
+                  {item.time}
+                </Text>
               </Box>
-            ))}
-          </Box>
-        </Card>
-      </Box>
+            </Box>
+          ))}
+        </Box>
+      </Card>
     </Box>
   );
 }

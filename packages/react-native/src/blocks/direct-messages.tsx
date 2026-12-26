@@ -1,5 +1,6 @@
 import { ArrowLeftStrokeIcon, PaperPlaneRightStrokeIcon } from "@liteds/icons-react-native";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type ComponentRef } from "react";
+import { ScrollView } from "react-native";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Box } from "@/components/ui/box";
 import { IconButton } from "@/components/ui/icon-button";
@@ -55,38 +56,40 @@ const content = {
 } as const;
 type Message = { mine: boolean; text: string; time: string };
 
-/** Conversations between people: the list and the open chat side by side, or one at a time on narrow screens. */
+/** Conversations between people: the list, and the open chat with a way back. */
 export function DirectMessages() {
   const [open, setOpen] = useState<string>(content.chats[0].id);
-  // On narrow screens only one side shows: the list, or the open chat.
+  // One side at a time: the list, or the open chat.
   const [reading, setReading] = useState(false);
   const [read, setRead] = useState<readonly string[]>([]);
   const [sent, setSent] = useState<Record<string, Message[]>>({});
   const [draft, setDraft] = useState("");
-  const end = useRef<HTMLDivElement>(null);
+  const end = useRef<ComponentRef<typeof ScrollView>>(null);
   const chat = content.chats.find((item) => item.id === open) ?? content.chats[0];
   const messages: Message[] = [...chat.messages, ...(sent[open] ?? [])];
-  useEffect(() => {
-    if (end.current) end.current.scrollTop = end.current.scrollHeight;
-  }, [messages.length, open]);
+  const send = () => {
+    if (!draft.trim()) return;
+    setSent({ ...sent, [open]: [...(sent[open] ?? []), { mine: true, text: draft.trim(), time: content.now }] });
+    setDraft("");
+  };
   return (
     <Box w="100%">
-      <Box row h={480} radius="card" border bg="bg" style={{ overflow: "hidden" }}>
-        <Box flex>
-          <Box row h={56} align="center" borderBottom px={4}>
-            <Text variant="body" weight="semibold">
-              {content.title}
-            </Text>
-          </Box>
-          <Box flex p={2}>
-            {content.chats.map((item) => {
-              const last = sent[item.id]?.at(-1) ?? item.messages[item.messages.length - 1];
-              const unread = item.unread && !read.includes(item.id);
-              return (
-                <Box key={item.id}>
+      <Box h={480} radius="card" border bg="bg" style={{ overflow: "hidden" }}>
+        {!reading ? (
+          <Box flex>
+            <Box row h={56} align="center" borderBottom px={4}>
+              <Text variant="body" weight="semibold">
+                {content.title}
+              </Text>
+            </Box>
+            <Box flex p={2}>
+              {content.chats.map((item) => {
+                const last = sent[item.id]?.at(-1) ?? item.messages[item.messages.length - 1];
+                const unread = item.unread && !read.includes(item.id);
+                return (
                   <Pressable
+                    key={item.id}
                     row
-                    w="100%"
                     align="center"
                     gap={3}
                     radius="md"
@@ -125,29 +128,28 @@ export function DirectMessages() {
                       </Box>
                     </Box>
                   </Pressable>
-                </Box>
-              );
-            })}
+                );
+              })}
+            </Box>
           </Box>
-        </Box>
-        <Box flex aria-label={chat.name}>
-          <Box row h={56} align="center" gap={2} borderBottom px={4}>
-            <IconButton ml={-2} size="sm" aria-label={content.back} onPress={() => setReading(false)}>
-              <ArrowLeftStrokeIcon />
-            </IconButton>
-            <Text truncate variant="small" weight="semibold" role="heading">
-              {chat.name}
-            </Text>
-          </Box>
-          <Box flex p={4} ref={end} aria-label={chat.name}>
-            <Box gap={3}>
+        ) : (
+          <Box flex aria-label={chat.name}>
+            <Box row h={56} align="center" gap={2} borderBottom px={4}>
+              <IconButton ml={-2} aria-label={content.back} onPress={() => setReading(false)}>
+                <ArrowLeftStrokeIcon />
+              </IconButton>
+              <Text truncate variant="small" weight="semibold" role="heading">
+                {chat.name}
+              </Text>
+            </Box>
+            <ScrollView
+              ref={end}
+              style={{ flex: 1 }}
+              contentContainerStyle={{ padding: 16, gap: 12 }}
+              onContentSizeChange={() => end.current?.scrollToEnd({ animated: false })}
+            >
               {messages.map((message, i) => (
-                <Box
-                  key={i}
-                  gap={1}
-                  align={message.mine ? "end" : "start"}
-                  self={message.mine ? "end" : undefined} /* TODO(port): max-w-4/5 */
-                >
+                <Box key={i} gap={1} align={message.mine ? "end" : "start"} self={message.mine ? "end" : "start"} maxW="80%">
                   <Box radius="card" px={3} py={2} bg={message.mine ? "primary" : "muted"}>
                     <Text variant="small" color={message.mine ? "primaryFg" : undefined}>
                       {message.text}
@@ -158,22 +160,23 @@ export function DirectMessages() {
                   </Text>
                 </Box>
               ))}
+            </ScrollView>
+            <Box row gap={2} borderTop p={3}>
+              <Input
+                aria-label={content.field(chat.name)}
+                placeholder={content.placeholder}
+                autoComplete="off"
+                value={draft}
+                onValueChange={setDraft}
+                onSubmitEditing={send}
+                style={{ flex: 1 }}
+              />
+              <IconButton variant="primary" aria-label={content.send} onPress={send}>
+                <PaperPlaneRightStrokeIcon />
+              </IconButton>
             </Box>
           </Box>
-          <Box row gap={2} borderTop p={3}>
-            <Input
-              aria-label={content.field(chat.name)}
-              placeholder={content.placeholder}
-              autoComplete="off"
-              value={draft}
-              onValueChange={(value) => setDraft(value)}
-              style={{ flex: 1 }}
-            />
-            <IconButton variant="primary" aria-label={content.send}>
-              <PaperPlaneRightStrokeIcon />
-            </IconButton>
-          </Box>
-        </Box>
+        )}
       </Box>
     </Box>
   );

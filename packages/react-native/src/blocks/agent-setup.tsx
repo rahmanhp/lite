@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { CurrencyInput } from "@/components/ui/currency-input";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NumberInput } from "@/components/ui/number-input";
@@ -56,10 +57,11 @@ const content = {
 export function AgentSetup() {
   const { job, tools, limits } = content;
   const [message, setMessage] = useState("");
-  const section = "grid gap-4 border-b border-line p-4 @sm:grid-cols-[12rem_1fr] @sm:gap-8 @sm:p-6";
+  const [name, setName] = useState<string>(job.nameValue);
+
   return (
     <Box w="100%" maxW={800}>
-      <Box radius="card" border bg="bg" onChange={() => setMessage("")}>
+      <Box radius="card" border bg="bg">
         <Box borderBottom p={4}>
           <Text variant="h5">{content.title}</Text>
           <Text variant="small" color="fgMuted" style={{ marginTop: 4 }}>
@@ -71,16 +73,22 @@ export function AgentSetup() {
             {job.title}
           </Text>
           <Box shrink gap={4}>
-            <Box gap={1.5}>
-              <Label>{job.name}</Label>
-              <Input defaultValue={job.nameValue} />
-            </Box>
-            <Box gap={1.5}>
-              <Label>{job.task}</Label>
+            <Field gap={1.5}>
+              <FieldLabel>{job.name}</FieldLabel>
+              <Input
+                value={name}
+                onValueChange={(value) => {
+                  setName(value);
+                  setMessage("");
+                }}
+              />
+            </Field>
+            <Field gap={1.5}>
+              <FieldLabel>{job.task}</FieldLabel>
               <Textarea rows={4} defaultValue={job.taskValue} />
-            </Box>
-            <Box gap={1.5}>
-              <Label>{job.model}</Label>
+            </Field>
+            <Field gap={1.5}>
+              <FieldLabel>{job.model}</FieldLabel>
               <Select defaultValue="fast">
                 <SelectTrigger>
                   <SelectValue />
@@ -93,7 +101,7 @@ export function AgentSetup() {
                   ))}
                 </SelectContent>
               </Select>
-            </Box>
+            </Field>
           </Box>
         </Box>
         <Box gap={4} borderBottom p={4}>
@@ -114,7 +122,7 @@ export function AgentSetup() {
                     {tool.text}
                   </Text>
                 </Box>
-                <Switch defaultChecked={tool.on} />
+                <Switch aria-label={tool.name} defaultChecked={tool.on} />
               </Box>
             ))}
           </Box>
@@ -129,42 +137,31 @@ export function AgentSetup() {
             </Text>
           </Box>
           <Box shrink gap={4}>
-            <Box gap={1.5}>
-              <Label>{limits.steps}</Label>
+            <Field gap={1.5}>
+              <FieldLabel>{limits.steps}</FieldLabel>
               <NumberInput defaultValue={20} min={1} max={100} step={5} />
-            </Box>
-            <Box gap={1.5}>
-              <Label>{limits.budget}</Label>
+            </Field>
+            <Field gap={1.5}>
+              <FieldLabel>{limits.budget}</FieldLabel>
               <CurrencyInput currency="USD" locale="en-US" decimals={0} defaultValue={25} min={0} />
-            </Box>
-            <Box gap={1.5}>
-              <Label>{limits.people}</Label>
+            </Field>
+            <Field gap={1.5}>
+              <FieldLabel>{limits.people}</FieldLabel>
               <PeoplePicker people={content.people} defaultValue={["ana"]} placeholder={limits.peoplePlaceholder} />
               <Text variant="caption" color="fgMuted">
                 {limits.peopleHint}
               </Text>
-            </Box>
+            </Field>
           </Box>
         </Box>
         <Box row wrap align="center" justify="end" gap={3} p={4}>
           <Text variant="small" color="success" aria-live="polite" style={{ marginEnd: "auto" }}>
             {message || null}
           </Text>
-          <Button
-            variant="secondary"
-            onPress={() => {
-              setMessage(content.saved(String(new FormData(event.currentTarget).get("name"))));
-            }}
-          >
+          <Button variant="secondary" onPress={() => setMessage(content.saved(name))}>
             {content.test}
           </Button>
-          <Button
-            onPress={() => {
-              setMessage(content.saved(String(new FormData(event.currentTarget).get("name"))));
-            }}
-          >
-            {content.save}
-          </Button>
+          <Button onPress={() => setMessage(content.saved(name))}>{content.save}</Button>
         </Box>
       </Box>
     </Box>

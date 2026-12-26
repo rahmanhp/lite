@@ -7,6 +7,7 @@ import {
   TrashStrokeIcon,
 } from "@liteds/icons-react-native";
 import { useState } from "react";
+import { ScrollView } from "react-native";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
@@ -81,7 +82,7 @@ type Gone = { id: string; how: keyof typeof content.gone };
 /** A mailbox: search, read and answer. Swipe a mail to archive or delete it, and bring it back when it was a slip. */
 export function MailInbox() {
   const [open, setOpen] = useState(content.mails[0].id);
-  // On narrow screens only one side shows: the list, or the open mail.
+  // One side at a time: the list, or the open one.
   const [reading, setReading] = useState(false);
   const [query, setQuery] = useState("");
   const [read, setRead] = useState<string[]>([content.mails[0].id]);
@@ -98,82 +99,85 @@ export function MailInbox() {
   };
   return (
     <Box w="100%">
-      <Box row h={480} radius="card" border bg="bg" style={{ overflow: "hidden" }}>
-        <Box flex>
-          <Box gap={3} borderBottom p={3}>
-            <Box px={1}>
-              <Text variant="body" weight="semibold">
-                {content.title}
-              </Text>
-            </Box>
-            <SearchInput aria-label={content.search} placeholder={content.search} value={query} onValueChange={setQuery} />
-          </Box>
-          <Box flex divide /* TODO(port): overflow-x-hidden */>
-            {mails.map((one) => (
-              <Box key={one.id}>
-                <SwipeRow
-                  leading={[
-                    { label: content.archive, icon: <ArchiveStrokeIcon />, tone: "success", onSelect: () => drop(one.id, "archive") },
-                  ]}
-                  trailing={[{ label: content.remove, icon: <TrashStrokeIcon />, tone: "danger", onSelect: () => drop(one.id, "remove") }]}
-                >
-                  <Pressable
-                    w="100%"
-                    gap={0.5}
-                    px={4}
-                    py={3}
-                    onPress={() => {
-                      setOpen(one.id);
-                      setRead([...read, one.id]);
-                      setReading(true);
-                    }}
-                  >
-                    <Box row align="center" gap={2}>
-                      {one.unread && !read.includes(one.id) && <Box size={8} radius="full" bg="primary"></Box>}
-                      <Text align="left" truncate variant="small" weight="semibold" style={{ flex: 1 }}>
-                        {one.from}
-                      </Text>
-                      <Text align="left" variant="caption" color="fgMuted" style={{ flexShrink: 0 }}>
-                        {one.time}
-                      </Text>
-                    </Box>
-                    <Text align="left" truncate variant="small">
-                      {one.subject}
-                    </Text>
-                    <Text align="left" truncate variant="caption" color="fgMuted">
-                      {one.text[0]}
-                    </Text>
-                  </Pressable>
-                </SwipeRow>
-              </Box>
-            ))}
-            {mails.length === 0 && (
-              <Box px={4} py={10}>
-                <Text align="center" variant="small" color="fgMuted">
-                  {content.nothing}
+      <Box h={520} radius="card" border bg="bg" style={{ overflow: "hidden" }}>
+        {!reading || !mail ? (
+          <Box flex>
+            <Box gap={3} borderBottom p={3}>
+              <Box px={1}>
+                <Text variant="body" weight="semibold">
+                  {content.title}
                 </Text>
               </Box>
-            )}
+              <SearchInput aria-label={content.search} placeholder={content.search} value={query} onValueChange={setQuery} />
+            </Box>
+            <ScrollView style={{ flex: 1 }}>
+              {mails.map((one) => (
+                <Box key={one.id} borderBottom>
+                  <SwipeRow
+                    leading={[
+                      { label: content.archive, icon: <ArchiveStrokeIcon />, tone: "success", onSelect: () => drop(one.id, "archive") },
+                    ]}
+                    trailing={[
+                      { label: content.remove, icon: <TrashStrokeIcon />, tone: "danger", onSelect: () => drop(one.id, "remove") },
+                    ]}
+                  >
+                    <Pressable
+                      w="100%"
+                      gap={0.5}
+                      px={4}
+                      py={3}
+                      onPress={() => {
+                        setOpen(one.id);
+                        setRead([...read, one.id]);
+                        setReading(true);
+                      }}
+                    >
+                      <Box row align="center" gap={2}>
+                        {one.unread && !read.includes(one.id) && <Box size={8} radius="full" bg="primary"></Box>}
+                        <Text align="left" truncate variant="small" weight="semibold" style={{ flex: 1 }}>
+                          {one.from}
+                        </Text>
+                        <Text align="left" variant="caption" color="fgMuted" style={{ flexShrink: 0 }}>
+                          {one.time}
+                        </Text>
+                      </Box>
+                      <Text align="left" truncate variant="small">
+                        {one.subject}
+                      </Text>
+                      <Text align="left" truncate variant="caption" color="fgMuted">
+                        {one.text[0]}
+                      </Text>
+                    </Pressable>
+                  </SwipeRow>
+                </Box>
+              ))}
+              {mails.length === 0 && (
+                <Box px={4} py={10}>
+                  <Text align="center" variant="small" color="fgMuted">
+                    {content.nothing}
+                  </Text>
+                </Box>
+              )}
+            </ScrollView>
+            <Box
+              row
+              align="center"
+              justify="between"
+              gap={2}
+              px={4}
+              borderTop={last ? true : undefined}
+              py={last ? 2 : undefined}
+              aria-live="polite"
+            >
+              <Text variant="small">{last && content.gone[last.how]}</Text>
+              {last && (
+                <Button size="sm" variant="ghost" onPress={() => setGone(gone.slice(0, -1))}>
+                  {content.undo}
+                </Button>
+              )}
+            </Box>
           </Box>
-          <Box
-            row
-            align="center"
-            justify="between"
-            gap={2}
-            px={4}
-            borderTop={last ? true : undefined}
-            py={last ? 2 : undefined}
-            aria-live="polite"
-          >
-            <Text variant="small">{last && content.gone[last.how]}</Text>
-            {last && (
-              <Button size="sm" variant="ghost" onPress={() => setGone(gone.slice(0, -1))}>
-                {content.undo}
-              </Button>
-            )}
-          </Box>
-        </Box>
-        {mail && (
+        ) : (
           <Box flex aria-label={mail.subject}>
             <Box row h={56} align="center" gap={1} borderBottom px={3}>
               <IconButton size="sm" aria-label={content.back} onPress={() => setReading(false)}>
@@ -195,7 +199,7 @@ export function MailInbox() {
                 <StarStrokeIcon />
               </IconButton>
             </Box>
-            <Box flex gap={4} p={5} role="region" aria-label={mail.subject}>
+            <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, gap: 16, padding: 20 }}>
               <Text variant="h6">{mail.subject}</Text>
               <Box row align="center" gap={3}>
                 <Avatar aria-hidden size={40}>
@@ -225,7 +229,7 @@ export function MailInbox() {
                   {content.forward}
                 </Button>
               </Box>
-            </Box>
+            </ScrollView>
           </Box>
         )}
       </Box>

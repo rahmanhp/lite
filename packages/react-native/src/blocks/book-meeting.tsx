@@ -10,9 +10,9 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { TagInput } from "@/components/ui/tag-input";
 import { Text } from "@/components/ui/text";
 import { Textarea } from "@/components/ui/textarea";
@@ -50,6 +50,7 @@ export function BookMeeting() {
   const [date, setDate] = useState(content.start);
   const [time, setTime] = useState<string | null>(null);
   const [booked, setBooked] = useState("");
+  const [email, setEmail] = useState("");
   const times = content.times.filter((option) => date.getDay() !== 5 || !content.taken.includes(option));
   const reset = () => {
     setTime(null);
@@ -115,32 +116,27 @@ export function BookMeeting() {
               </Button>
             </Box>
             <Box gap={4}>
-              <Box gap={1.5}>
-                <Label>{content.name}</Label>
+              <Field gap={1.5}>
+                <FieldLabel>{content.name}</FieldLabel>
                 <Input autoComplete="name" />
-              </Box>
-              <Box gap={1.5}>
-                <Label>{content.email}</Label>
-                <Input keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
-              </Box>
+              </Field>
+              <Field gap={1.5}>
+                <FieldLabel>{content.email}</FieldLabel>
+                <Input keyboardType="email-address" autoCapitalize="none" autoComplete="email" value={email} onValueChange={setEmail} />
+              </Field>
             </Box>
-            <Box gap={1.5}>
-              <Label>{content.guests}</Label>
+            <Field gap={1.5}>
+              <FieldLabel>{content.guests}</FieldLabel>
               <TagInput pattern="[^@ ]+@[^@ ]+\\.[^@ ]+" />
               <Text variant="caption" color="fgMuted">
                 {content.guestsHint}
               </Text>
-            </Box>
-            <Box gap={1.5}>
-              <Label>{content.notes}</Label>
+            </Field>
+            <Field gap={1.5}>
+              <FieldLabel>{content.notes}</FieldLabel>
               <Textarea rows={3} />
-            </Box>
-            <Button
-              self="end"
-              onPress={() => {
-                setBooked(String(new FormData(event.currentTarget).get("email")));
-              }}
-            >
+            </Field>
+            <Button self="end" disabled={!email.includes("@")} onPress={() => setBooked(email)}>
               {content.book}
             </Button>
           </Box>
@@ -148,11 +144,10 @@ export function BookMeeting() {
           <Box gap={6} p={4}>
             <Calendar
               mode="single"
-              today={content.today}
               defaultMonth={content.start}
               selected={date}
-              onSelect={setDate}
-              disabled={[{ before: content.today }, { dayOfWeek: [0, 6] }]} /* TODO(port): justify-self-center */
+              onSelect={(next) => next && setDate(next)}
+              disabled={(other) => other < content.today || other.getDay() % 6 === 0}
             />
             <Box gap={3}>
               <Box>
@@ -165,11 +160,9 @@ export function BookMeeting() {
               </Box>
               <Box cols={2} gap={2}>
                 {times.map((option) => (
-                  <Box key={option} row>
-                    <Button flex size="sm" variant="secondary" onPress={() => setTime(option)}>
-                      {option}
-                    </Button>
-                  </Box>
+                  <Button key={option} size="sm" variant="secondary" onPress={() => setTime(option)}>
+                    {option}
+                  </Button>
                 ))}
               </Box>
             </Box>

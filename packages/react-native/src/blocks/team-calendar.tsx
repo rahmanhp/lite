@@ -2,7 +2,6 @@ import { PlusStrokeIcon } from "@liteds/icons-react-native";
 import { useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
-import type { DataTone } from "@/components/ui/data-utils";
 import { EventCalendar, type CalendarEvent } from "@/components/ui/event-calendar";
 import { FilterChip, FilterChips } from "@/components/ui/filter-chips";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -21,7 +20,7 @@ const content = {
     team: { label: "Team", tone: "blue" },
     clients: { label: "Clients", tone: "amber" },
     away: { label: "Away", tone: "green" },
-  } as Record<string, { label: string; tone: DataTone }>,
+  } as Record<string, { label: string; tone: CalendarEvent["tone"] }>,
   events: [
     { id: "standup", calendar: "team", title: "Standup", start: "2026-12-14T09:00", end: "2026-12-14T09:15", detail: "Everyone, online" },
     {
@@ -97,7 +96,7 @@ export function TeamCalendar() {
         }}
       />
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent gap={6} closeLabel={content.close}>
+        <SheetContent style={{ gap: 24 }} closeLabel={content.close}>
           {event && (
             <>
               <SheetHeader>

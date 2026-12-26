@@ -55,9 +55,7 @@ export function LoadError() {
         </Text>
       ) : null}
       <Collapsible w="100%" align="center" borderTop pt={4}>
-        <CollapsibleTrigger weight="medium" color="fgMuted">
-          {content.details}
-        </CollapsibleTrigger>
+        <CollapsibleTrigger>{content.details}</CollapsibleTrigger>
         <CollapsibleContent w="100%">
           <Box row align="center" gap={2} radius="md" bg="surface" py={1} pr={1} pl={3}>
             <Text align="left" variant="code" color="fgMuted" mono style={{ flex: 1 }}>

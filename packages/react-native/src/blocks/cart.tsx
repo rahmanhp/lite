@@ -2,10 +2,10 @@ import { CoffeeStrokeIcon, LampStrokeIcon, NotebookStrokeIcon, ShoppingCartStrok
 import { useState, type ReactNode } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
-import { IconButton } from "@/components/ui/icon-button";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
+import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { NumberInput } from "@/components/ui/number-input";
 import { Text } from "@/components/ui/text";
 
@@ -46,9 +46,9 @@ const content = {
 };
 /** Use your own pictures here. */
 const PICTURES: Record<string, ReactNode> = {
-  lamp: <Icon as={LampStrokeIcon} size={20} />,
-  mug: <Icon as={CoffeeStrokeIcon} size={20} />,
-  notebook: <Icon as={NotebookStrokeIcon} size={20} />,
+  lamp: <Icon as={LampStrokeIcon} size={32} color="fgMuted" />,
+  mug: <Icon as={CoffeeStrokeIcon} size={32} color="fgMuted" />,
+  notebook: <Icon as={NotebookStrokeIcon} size={32} color="fgMuted" />,
 };
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
@@ -58,10 +58,11 @@ export function Cart() {
   const [removed, setRemoved] = useState<{ item: (typeof items)[number]; index: number } | null>(null);
   const [rate, setRate] = useState(0);
   const [wrong, setWrong] = useState(false);
+  const [code, setCode] = useState("");
   const subtotal = items.reduce((sum, item) => sum + item.price * item.amount, 0);
   const discount = subtotal * rate;
   const delivery = subtotal >= content.freeAbove ? 0 : content.deliveryPrice;
-  const row = "flex items-center justify-between gap-3";
+
   return (
     <Box w="100%" maxW={960}>
       <Text variant="h4">{content.title}</Text>
@@ -126,7 +127,7 @@ export function Cart() {
                       onValueChange={(amount) =>
                         amount && setItems(items.map((other) => (other.id === item.id ? { ...other, amount } : other)))
                       }
-                      style={{ width: 112 }}
+                      style={{ width: 128 }}
                     />
                     <IconButton
                       size="sm"
@@ -188,16 +189,28 @@ export function Cart() {
                 {content.freeFrom(money.format(content.freeAbove - subtotal))}
               </Text>
             )}
-            <Box gap={1.5}>
-              <Label>{content.code}</Label>
+            <Field gap={1.5}>
+              <FieldLabel>{content.code}</FieldLabel>
               <Box row gap={2}>
-                <Input autoComplete="off" placeholder={content.codePlaceholder} invalid={wrong} onValueChange={() => setWrong(false)} />
+                <Input
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  aria-label={content.code}
+                  placeholder={content.codePlaceholder}
+                  invalid={wrong}
+                  value={code}
+                  onValueChange={(value) => {
+                    setCode(value);
+                    setWrong(false);
+                  }}
+                  style={{ flex: 1 }}
+                />
                 <Button
                   variant="secondary"
                   onPress={() => {
-                    const code = String(new FormData(event.currentTarget).get("code")).trim().toUpperCase();
-                    setRate(content.codes[code] ?? 0);
-                    setWrong(!(code in content.codes));
+                    const word = code.trim().toUpperCase();
+                    setRate(content.codes[word] ?? 0);
+                    setWrong(!(word in content.codes));
                   }}
                 >
                   {content.apply}
@@ -208,7 +221,7 @@ export function Cart() {
                   {content.wrong}
                 </Text>
               ) : null}
-            </Box>
+            </Field>
             <Button>{content.checkout}</Button>
           </Box>
         </Box>

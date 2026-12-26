@@ -35,7 +35,6 @@ const content = {
 };
 type State = "good" | "slow" | "down";
 const TONES = { good: "success", slow: "warning", down: "danger" } as const;
-const BARS = { good: "bg-success", slow: "bg-warning", down: "bg-danger" };
 
 /** Is it down, or is it me? The answer first, then the open problem with its updates, then every service. */
 export function ServiceStatus() {
@@ -43,7 +42,7 @@ export function ServiceStatus() {
   return (
     <Box w="100%" maxW={800} gap={4}>
       <Box row wrap align="center" justify="between" gap={4} radius="card" bg="warningSubtle" p={5}>
-        <Box flex /* TODO(port): basis-65 */>
+        <Box shrink>
           <Text variant="h5">{content.title}</Text>
           <Text variant="small">{content.lead}</Text>
         </Box>
@@ -96,7 +95,7 @@ export function ServiceStatus() {
                 aria-label={content.summary(bad.filter((day) => day === "slow").length, bad.filter((day) => day === "down").length)}
               >
                 {Array.from({ length: 30 }, (_, i) => (
-                  <Box key={i} flex radius="sm" /* TODO(port): BARS[service.days[29 - i] ?? "good"] */></Box>
+                  <Box key={i} flex radius="sm" bg={TONES[service.days[29 - i] ?? "good"]} />
                 ))}
               </Box>
               <Box row mt={1.5} justify="between">

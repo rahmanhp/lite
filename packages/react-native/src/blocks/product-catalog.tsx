@@ -47,12 +47,12 @@ const content = {
 };
 /** Use your own pictures here. */
 const PICTURES: Record<string, ReactNode> = {
-  lamp: <Icon as={LampStrokeIcon} size={20} />,
-  chair: <Icon as={ArmchairStrokeIcon} size={20} />,
-  mug: <Icon as={CoffeeStrokeIcon} size={20} />,
-  notebook: <Icon as={NotebookStrokeIcon} size={20} />,
-  bag: <Icon as={BackpackStrokeIcon} size={20} />,
-  pen: <Icon as={PenStrokeIcon} size={20} />,
+  lamp: <Icon as={LampStrokeIcon} size={40} color="fgMuted" />,
+  chair: <Icon as={ArmchairStrokeIcon} size={40} color="fgMuted" />,
+  mug: <Icon as={CoffeeStrokeIcon} size={40} color="fgMuted" />,
+  notebook: <Icon as={NotebookStrokeIcon} size={40} color="fgMuted" />,
+  bag: <Icon as={BackpackStrokeIcon} size={40} color="fgMuted" />,
+  pen: <Icon as={PenStrokeIcon} size={40} color="fgMuted" />,
 };
 const KINDS = [...new Set(content.products.map((product) => product.kind))].sort().map((value) => ({ value, label: value }));
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -77,14 +77,13 @@ export function ProductCatalog() {
     .sort((a, b) => (sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : b.reviews - a.reviews));
   return (
     <Box w="100%" maxW={1120}>
-      <Box row wrap align="center" justify="between" gap={3}>
+      <Box gap={3}>
         <Text variant="h4">{content.title}</Text>
-        <SearchInput aria-label={content.search} placeholder={content.search} value={query} onValueChange={setQuery} style={{ flex: 1 }} />
+        <SearchInput aria-label={content.search} placeholder={content.search} value={query} onValueChange={setQuery} />
       </Box>
       <Box row mt={4} wrap align="center" justify="between" gap={3}>
         <FilterChips
-          minW={240}
-          flex
+          w="100%"
           aria-label={content.filter}
           onClear={
             filtered
@@ -133,7 +132,7 @@ export function ProductCatalog() {
             </Box>
             <Box flex gap={1}>
               <Text variant="small" weight="semibold" role="heading">
-                <Text>{product.name}</Text>
+                {product.name}
               </Text>
               <Box row wrap align="center" gapX={1.5}>
                 <Rating readOnly size="sm" value={product.rating} />
@@ -142,13 +141,13 @@ export function ProductCatalog() {
                 </Text>
               </Box>
             </Box>
-            <Box row minH={32} wrap align="center" justify="between" gapX={1} gapY={2}>
-              <Box shrink>
+            <Box gap={2}>
+              <Box row align="center" gap={1.5}>
                 <Text variant="small" weight="semibold" tabular>
                   {money.format(product.price)}
                 </Text>
                 {product.was && (
-                  <Text variant="small" tabular color="fgMuted" style={{ marginStart: 6 }}>
+                  <Text variant="small" tabular color="fgMuted" style={{ textDecorationLine: "line-through" }}>
                     {money.format(product.was)}
                   </Text>
                 )}

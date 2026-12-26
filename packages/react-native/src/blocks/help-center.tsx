@@ -1,7 +1,6 @@
 import {
   CreditCardStrokeIcon,
   LifebuoyStrokeIcon,
-  MagnifyingStrokeIcon,
   PlugStrokeIcon,
   RocketStrokeIcon,
   ShieldCheckStrokeIcon,
@@ -11,7 +10,6 @@ import { useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Input } from "@/components/ui/input";
 import { Link } from "@/components/ui/link";
 import { Pressable } from "@/components/ui/pressable";
 import { SearchInput } from "@/components/ui/search-input";
@@ -78,14 +76,15 @@ export function HelpCenter() {
         </Box>
       )}
       <Box>
-        <Text variant={query ? undefined : "body"} weight={query ? undefined : "semibold"} role="heading" /* TODO(port): sr-only */>
-          {content.popular}
-        </Text>
         {query ? (
           <Text variant="small" color="fgMuted" aria-live="polite">
             {content.results(articles.length, text.trim())}
           </Text>
-        ) : null}
+        ) : (
+          <Text variant="body" weight="semibold" role="heading">
+            {content.popular}
+          </Text>
+        )}
         <Box mt={2} divide>
           {articles.map((article) => (
             <Box key={article} py={3}>
@@ -94,7 +93,7 @@ export function HelpCenter() {
           ))}
         </Box>
       </Box>
-      <Box row wrap align="center" justify="between" gap={4} radius="card" bg="muted" p={5}>
+      <Box align="start" gap={4} radius="card" bg="muted" p={5}>
         <Box shrink>
           <Text variant="body" weight="semibold" role="heading">
             {content.contact}

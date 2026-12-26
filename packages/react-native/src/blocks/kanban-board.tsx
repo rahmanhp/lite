@@ -37,8 +37,8 @@ export function KanbanBoard() {
   const shown = person ? cards.filter((card) => card.person === person) : cards;
   return (
     <Box w="100%" maxW={1200} gap={4}>
-      <Box row wrap align="center" justify="between" gap={3}>
-        <Box shrink>
+      <Box gap={3}>
+        <Box>
           <Text variant="h4">{content.title}</Text>
           <Text variant="small" color="fgMuted" aria-live="polite">
             {content.progress(cards.filter((card) => card.column === "done").length, cards.length)}
@@ -64,8 +64,8 @@ export function KanbanBoard() {
               <Text variant="caption" color="fgMuted">
                 {card.due}
               </Text>
-              <Avatar size={24} style={{ marginStart: "auto" }}>
-                <AvatarFallback title={content.people[card.person]}>{card.person}</AvatarFallback>
+              <Avatar size={24} role="img" aria-label={content.people[card.person]} style={{ marginStart: "auto" }}>
+                <AvatarFallback>{card.person}</AvatarFallback>
               </Avatar>
             </Box>
           ),

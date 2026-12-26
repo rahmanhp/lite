@@ -2,7 +2,7 @@ import { border, platform, radius, type LiteColors } from "@liteds/tokens-react-
 import { Platform, type DimensionValue, type ViewStyle } from "react-native";
 import { colorOf, type Color } from "./theme";
 
-const ALIGN = { start: "flex-start", center: "center", end: "flex-end", stretch: "stretch", baseline: "baseline" } as const;
+export const ALIGN = { start: "flex-start", center: "center", end: "flex-end", stretch: "stretch", baseline: "baseline" } as const;
 const JUSTIFY = { start: "flex-start", center: "center", end: "flex-end", between: "space-between", around: "space-around", evenly: "space-evenly" } as const;
 /** `control` and `card` are the corners of the device; buttons are round on Android. */
 const RADIUS = { ...radius, control: platform.radiusControl, card: platform.radiusCard, sheet: platform.radiusSheet, button: Platform.OS === "android" ? 9999 : platform.radiusControl };

@@ -58,7 +58,7 @@ export function PrivacyData() {
               {toggle.text}
             </Text>
           </Box>
-          <Switch defaultChecked={toggle.on} />
+          <Switch aria-label={toggle.label} defaultChecked={toggle.on} />
         </Box>
       ))}
       <Box gap={3} py={5}>

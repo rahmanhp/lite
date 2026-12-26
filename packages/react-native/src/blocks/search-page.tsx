@@ -49,10 +49,10 @@ function Marked({ text, query }: { text: string; query: string }) {
   if (!query || at < 0) return text;
   return (
     <>
-      <Text>{text.slice(0, at)}</Text>
-      <Box radius="xs" bg="primarySubtle">
-        <Text color="link">{text.slice(at, at + query.length)}</Text>
-      </Box>
+      {text.slice(0, at)}
+      <Text color="link" weight="semibold">
+        {text.slice(at, at + query.length)}
+      </Text>
       <Marked text={text.slice(at + query.length)} query={query} />
     </>
   );
@@ -135,15 +135,15 @@ export function SearchPage() {
                     {ICONS[result.kind]}
                   </Box>
                   <Box shrink>
-                    <Box>
+                    <Text variant="small" weight="medium">
                       <Marked text={result.title} query={word} />
-                    </Box>
+                    </Text>
                     <Text variant="caption" color="fgMuted">
                       {result.path}
                     </Text>
-                    <Box mt={1}>
+                    <Text variant="small" color="fgMuted" style={{ marginTop: 4 }}>
                       <Marked text={result.text} query={word} />
-                    </Box>
+                    </Text>
                   </Box>
                 </Pressable>
               </Box>

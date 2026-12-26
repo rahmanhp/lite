@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";
@@ -38,52 +37,46 @@ export function NotificationSettings() {
           {content.lead}
         </Text>
       </Box>
-      <Box>
-        <Box>
-          <Box borderBottom>
-            <Box py={2}>
-              <Text align="left" variant="caption" color="fgMuted" weight="medium">
-                {content.event}
+      <Box divide>
+        <Box row align="center" pb={2}>
+          <Text variant="caption" color="fgMuted" weight="medium" style={{ flex: 1 }}>
+            {content.event}
+          </Text>
+          {content.channels.map((channel) => (
+            <Text key={channel} align="center" variant="caption" color="fgMuted" weight="medium" style={{ width: 56 }}>
+              {channel}
+            </Text>
+          ))}
+        </Box>
+        {content.events.map((event) => (
+          <Box key={event.name} row align="center" py={3}>
+            <Box flex pr={3}>
+              <Text variant="small" weight="medium">
+                {event.name}
+              </Text>
+              <Text variant="caption" color="fgMuted">
+                {event.text}
               </Text>
             </Box>
-            {content.channels.map((channel) => (
-              <Box key={channel} w={64} py={2}>
-                <Text align="center" variant="caption" color="fgMuted" weight="medium">
-                  {channel}
-                </Text>
+            {content.channels.map((channel, i) => (
+              <Box key={channel} w={56} align="center">
+                <Checkbox self="center" defaultChecked={event.on[i]} aria-label={content.choice(event.name, channel)} />
               </Box>
             ))}
           </Box>
-        </Box>
-        <Box divide>
-          {content.events.map((event) => (
-            <Box key={event.name}>
-              <Box py={3} pr={3}>
-                <Text align="left" variant="small" weight="medium">
-                  {event.name}
-                </Text>
-                <Text align="left" variant="caption" color="fgMuted">
-                  {event.text}
-                </Text>
-              </Box>
-              {content.channels.map((channel, i) => (
-                <Box key={channel} py={3}>
-                  <Checkbox defaultChecked={event.on[i]} aria-label={content.choice(event.name, channel)} />
-                </Box>
-              ))}
-            </Box>
-          ))}
-        </Box>
+        ))}
       </Box>
       <Box gap={4} radius="card" border p={4}>
         <Box row align="center" justify="between" gap={4}>
           <Box shrink>
-            <Label>{content.quiet}</Label>
+            <Text variant="small" weight="medium">
+              {content.quiet}
+            </Text>
             <Text variant="caption" color="fgMuted">
               {content.quietText}
             </Text>
           </Box>
-          <Switch checked={quiet} onCheckedChange={setQuiet} />
+          <Switch aria-label={content.quiet} checked={quiet} onCheckedChange={setQuiet} />
         </Box>
         {quiet && (
           <Box row wrap gap={4}>
@@ -96,12 +89,14 @@ export function NotificationSettings() {
   );
 }
 
-function Hour({ id, label, value }: { id: string; label: string; value: string }) {
+function Hour({ label, value }: { label: string; value: string }) {
   return (
     <Box row align="center" gap={2}>
-      <Label color="fgMuted">{label}</Label>
+      <Text variant="small" color="fgMuted" style={{ width: 40 }}>
+        {label}
+      </Text>
       <Select defaultValue={value}>
-        <SelectTrigger w={112}>
+        <SelectTrigger aria-label={label} w={112}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

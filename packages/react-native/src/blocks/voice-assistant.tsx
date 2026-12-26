@@ -1,5 +1,5 @@
 import { MicrophoneStrokeIcon, PlaySolidIcon } from "@liteds/icons-react-native";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -38,7 +38,7 @@ export function VoiceAssistant() {
   const [time, setTime] = useState(0);
   const [state, setState] = useState<"idle" | "on" | "ended">("idle");
   const [muted, setMuted] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
+
   const { talk } = content;
   const last = talk[talk.length - 1].end;
   const on = state === "on" && time < last + 1;
@@ -98,19 +98,12 @@ export function VoiceAssistant() {
             <Toggle pressed={muted} onPressedChange={setMuted}>
               {content.mute}
             </Toggle>
-            <Button
-              variant="danger"
-              onPress={() => {
-                setState("ended");
-                // Start again takes the place of End: keep the focus there.
-                requestAnimationFrame(() => button.current?.focus());
-              }}
-            >
+            <Button variant="danger" onPress={() => setState("ended")}>
               {content.end}
             </Button>
           </>
         ) : (
-          <Button ref={button} variant={finished ? "secondary" : "primary"} onPress={start}>
+          <Button variant={finished ? "secondary" : "primary"} onPress={start}>
             {finished ? <PlaySolidIcon /> : <MicrophoneStrokeIcon />}
             {finished ? content.again : content.start}
           </Button>

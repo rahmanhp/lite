@@ -4,7 +4,8 @@ import { ActionBar } from "@/components/ui/action-bar";
 import { Badge } from "@/components/ui/badge";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox, CheckMark } from "@/components/ui/checkbox";
+import { IconButton } from "@/components/ui/icon-button";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 
@@ -55,20 +56,22 @@ export function BulkEdit() {
       <Box row minH={36} wrap align="center" justify="between" gap={3}>
         <Text variant="h5">{content.title}</Text>
         <Box row align="center" gap={2} shrink aria-live="polite">
-          <Text variant="small" color="fgMuted">
-            {last?.text}
-          </Text>
           {last && (
-            <Button
-              size="sm"
-              variant="ghost"
-              onPress={() => {
-                setTasks(last.tasks);
-                setLast(null);
-              }}
-            >
-              {content.undo}
-            </Button>
+            <>
+              <Text variant="small" color="fgMuted">
+                {last.text}
+              </Text>
+              <Button
+                size="sm"
+                variant="ghost"
+                onPress={() => {
+                  setTasks(last.tasks);
+                  setLast(null);
+                }}
+              >
+                {content.undo}
+              </Button>
+            </>
           )}
         </Box>
       </Box>
@@ -80,53 +83,57 @@ export function BulkEdit() {
         </Box>
       ) : (
         <Box mt={3} radius="card" border bg="bg">
-          <Pressable row align="center" gap={3} borderBottom px={4} py={3}>
+          <Box borderBottom px={4} py={2}>
             <Checkbox
               checked={all ? true : selected.length > 0 ? "indeterminate" : false}
               onCheckedChange={() => setSelected(all ? [] : tasks.map((task) => task.id))}
-            />
-            <Text variant="small" color="fgMuted">
+            >
               {content.all}
-            </Text>
-          </Pressable>
+            </Checkbox>
+          </Box>
           <Box divide>
             {tasks.map((task) => (
-              <Box key={task.id}>
-                <Pressable row align="center" gap={3} px={4} py={3}>
-                  <Checkbox
-                    aria-label={content.select(task.name)}
-                    checked={selected.includes(task.id)}
-                    onCheckedChange={(on) => setSelected(on ? [...selected, task.id] : selected.filter((id) => id !== task.id))}
-                  />
-                  <Box flex>
-                    <Text truncate variant="small" weight="medium">
-                      {task.name}
-                    </Text>
-                    <Text variant="caption" color="fgMuted">
-                      {task.team}
-                    </Text>
-                  </Box>
-                  {task.done && (
-                    <Badge variant="success" self="center">
-                      {content.isDone}
-                    </Badge>
-                  )}
-                </Pressable>
-              </Box>
+              <Pressable
+                key={task.id}
+                row
+                align="center"
+                gap={3}
+                px={4}
+                py={3}
+                role="checkbox"
+                aria-label={content.select(task.name)}
+                aria-checked={selected.includes(task.id)}
+                onPress={() => setSelected(selected.includes(task.id) ? selected.filter((id) => id !== task.id) : [...selected, task.id])}
+              >
+                <CheckMark checked={selected.includes(task.id)} />
+                <Box flex>
+                  <Text truncate variant="small" weight="medium">
+                    {task.name}
+                  </Text>
+                  <Text variant="caption" color="fgMuted">
+                    {task.team}
+                  </Text>
+                </Box>
+                {task.done && (
+                  <Badge variant="success" self="center">
+                    {content.isDone}
+                  </Badge>
+                )}
+              </Pressable>
             ))}
           </Box>
         </Box>
       )}
       <ActionBar count={selected.length} onClear={() => setSelected([])} position="absolute">
-        <Button size="sm" variant="ghost" aria-label={content.done} onPress={() => run("done")}>
+        <IconButton size="sm" aria-label={content.done} onPress={() => run("done")}>
           <CheckCircleStrokeIcon />
-        </Button>
-        <Button size="sm" variant="ghost" aria-label={content.archive} onPress={() => run("archive")}>
+        </IconButton>
+        <IconButton size="sm" aria-label={content.archive} onPress={() => run("archive")}>
           <ArchiveStrokeIcon />
-        </Button>
-        <Button color="danger" size="sm" variant="ghost" aria-label={content.remove} onPress={() => run("remove")}>
+        </IconButton>
+        <IconButton color="danger" size="sm" aria-label={content.remove} onPress={() => run("remove")}>
           <TrashStrokeIcon />
-        </Button>
+        </IconButton>
       </ActionBar>
     </Box>
   );

@@ -3,12 +3,12 @@ import { useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { CountryPicker } from "@/components/ui/country-picker";
+import { Field, FieldLabel, FieldMessage } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { Pressable } from "@/components/ui/pressable";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { RadioMark } from "@/components/ui/radio-group";
 import { Text } from "@/components/ui/text";
 
 /** Example content: replace it with your own. */
@@ -52,10 +52,11 @@ const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD
 /** Checkout on one page: contact, address, delivery and card, with the order and the full price in view all the time. */
 export function Checkout() {
   const [way, setWay] = useState(content.ways[0].id);
+  const [email, setEmail] = useState("");
   const [paid, setPaid] = useState("");
   const delivery = content.ways.find((option) => option.id === way)!;
   const total = money.format(content.items.reduce((sum, item) => sum + item.price, 0) + delivery.price);
-  const field = "flex min-w-0 flex-col gap-1.5";
+
   if (paid)
     return (
       <Box w="100%" maxW={480} align="center" gap={2} radius="card" border bg="bg" px={6} py={14} aria-live="polite">
@@ -75,56 +76,60 @@ export function Checkout() {
     <Box w="100%" maxW={960}>
       <Text variant="h4">{content.title}</Text>
       <Box mt={5} gap={6}>
-        <Box shrink gap={8}>
-          <Box shrink gap={4}>
-            <Text variant="h6" weight="semibold" style={{ marginBottom: 12 }}>
-              {content.contact}
-            </Text>
-            <Box shrink gap={1.5}>
-              <Label>{content.email}</Label>
-              <Input keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
-            </Box>
-            <Box shrink gap={1.5}>
-              <Label>{content.phone}</Label>
+        <Box gap={8}>
+          <Box gap={4}>
+            <Text variant="h6">{content.contact}</Text>
+            <Field>
+              <FieldLabel>{content.email}</FieldLabel>
+              <Input keyboardType="email-address" autoCapitalize="none" autoComplete="email" value={email} onValueChange={setEmail} />
+            </Field>
+            <Field>
+              <FieldLabel>{content.phone}</FieldLabel>
               <PhoneInput defaultCountry="ID" suggested={["ID", "SG", "MY"]} />
-              <Text variant="caption" color="fgMuted">
-                {content.phoneHint}
-              </Text>
-            </Box>
+              <FieldMessage>{content.phoneHint}</FieldMessage>
+            </Field>
           </Box>
-          <Box shrink gap={4}>
-            <Text variant="h6" weight="semibold" style={{ marginBottom: 12 }}>
-              {content.address}
-            </Text>
-            <Box shrink gap={1.5}>
-              <Label>{content.country}</Label>
+          <Box gap={4}>
+            <Text variant="h6">{content.address}</Text>
+            <Field>
+              <FieldLabel>{content.country}</FieldLabel>
               <CountryPicker defaultValue="ID" suggested={["ID", "SG", "MY"]} />
-            </Box>
-            <Box shrink gap={1.5}>
-              <Label>{content.name}</Label>
+            </Field>
+            <Field>
+              <FieldLabel>{content.name}</FieldLabel>
               <Input autoComplete="name" />
-            </Box>
-            <Box shrink gap={1.5}>
-              <Label>{content.street}</Label>
+            </Field>
+            <Field>
+              <FieldLabel>{content.street}</FieldLabel>
               <Input autoComplete="street-address" />
-            </Box>
-            <Box shrink gap={1.5}>
-              <Label>{content.city}</Label>
-              <Input autoComplete="address-level2" />
-            </Box>
-            <Box shrink gap={1.5}>
-              <Label>{content.zip}</Label>
+            </Field>
+            <Field>
+              <FieldLabel>{content.city}</FieldLabel>
+              <Input textContentType="addressCity" />
+            </Field>
+            <Field>
+              <FieldLabel>{content.zip}</FieldLabel>
               <Input autoComplete="postal-code" />
-            </Box>
+            </Field>
           </Box>
-          <Box shrink>
-            <Text variant="h6" weight="semibold" style={{ marginBottom: 12 }}>
-              {content.delivery}
-            </Text>
-            <RadioGroup gap={2} value={way} onValueChange={setWay} aria-label={content.delivery}>
+          <Box gap={3}>
+            <Text variant="h6">{content.delivery}</Text>
+            <Box gap={2} role="radiogroup" aria-label={content.delivery}>
               {content.ways.map((option) => (
-                <Pressable key={option.id} row align="center" gap={3} radius="card" border bg="bg" p={4}>
-                  <RadioGroupItem value={option.id} />
+                <Pressable
+                  key={option.id}
+                  row
+                  align="center"
+                  gap={3}
+                  radius="card"
+                  border={way === option.id ? "primary" : true}
+                  bg={way === option.id ? "primarySubtle" : "bg"}
+                  p={4}
+                  role="radio"
+                  aria-checked={way === option.id}
+                  onPress={() => setWay(option.id)}
+                >
+                  <RadioMark checked={way === option.id} />
                   <Box flex>
                     <Text variant="small" weight="medium">
                       {option.name}
@@ -138,23 +143,23 @@ export function Checkout() {
                   </Text>
                 </Pressable>
               ))}
-            </RadioGroup>
+            </Box>
           </Box>
-          <Box shrink cols={2} gap={4}>
-            <Text variant="h6" weight="semibold" style={{ marginBottom: 12 }}>
-              {content.payment}
-            </Text>
-            <Box shrink gap={1.5} /* TODO(port): col-span-2 */>
-              <Label>{content.card}</Label>
+          <Box gap={4}>
+            <Text variant="h6">{content.payment}</Text>
+            <Field>
+              <FieldLabel>{content.card}</FieldLabel>
               <Input inputMode="numeric" autoComplete="cc-number" placeholder="0000 0000 0000 0000" />
-            </Box>
-            <Box shrink gap={1.5}>
-              <Label>{content.end}</Label>
-              <Input inputMode="numeric" autoComplete="cc-exp" placeholder="MM / YY" />
-            </Box>
-            <Box shrink gap={1.5}>
-              <Label>{content.code}</Label>
-              <Input inputMode="numeric" autoComplete="cc-csc" placeholder="000" />
+            </Field>
+            <Box cols={2} gap={4}>
+              <Field>
+                <FieldLabel>{content.end}</FieldLabel>
+                <Input inputMode="numeric" autoComplete="cc-exp" placeholder="MM / YY" />
+              </Field>
+              <Field>
+                <FieldLabel>{content.code}</FieldLabel>
+                <Input inputMode="numeric" autoComplete="cc-csc" placeholder="000" />
+              </Field>
             </Box>
           </Box>
         </Box>
@@ -190,11 +195,7 @@ export function Checkout() {
               </Text>
             </Box>
           </Box>
-          <Button
-            onPress={() => {
-              setPaid(String(new FormData(event.currentTarget).get("email")));
-            }}
-          >
+          <Button disabled={!email.includes("@")} onPress={() => setPaid(email)}>
             {content.pay(total)}
           </Button>
           <Box row align="center" justify="center" gap={1.5}>

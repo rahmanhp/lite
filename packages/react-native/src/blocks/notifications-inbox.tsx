@@ -61,74 +61,77 @@ const content = {
 /** Everything that asks for attention, with the open message beside it. Reading one marks it as read. */
 export function NotificationsInbox() {
   const [open, setOpen] = useState(content.items[0].id);
-  // On narrow screens only one side shows: the list, or the open message.
+  // One side at a time: the list, or the open one.
   const [reading, setReading] = useState(false);
   const [unread, setUnread] = useState(content.items.filter((item) => item.unread).map((item) => item.id));
   const [answer, setAnswer] = useState<"accepted" | "declined" | null>(null);
   const item = content.items.find((one) => one.id === open) ?? content.items[0];
   return (
     <Box w="100%">
-      <Box row minH={420} radius="card" border bg="bg" style={{ overflow: "hidden" }}>
-        <NotificationList
-          labels={{ title: content.title }}
-          items={content.items.map((one) => ({
-            id: one.id,
-            title: one.title,
-            time: one.time,
-            unread: unread.includes(one.id),
-            media: (
-              <Avatar size={32}>
-                <AvatarFallback>{one.initials}</AvatarFallback>
-              </Avatar>
-            ),
-          }))}
-          onSelect={(id) => {
-            setOpen(id);
-            setReading(true);
-            setUnread(unread.filter((one) => one !== id));
-          }}
-          onMarkAllRead={() => setUnread([])}
-        />
-        <Box flex gap={4} p={5} aria-label={item.title}>
-          <Button ml={-2} self="start" size="sm" variant="ghost" onPress={() => setReading(false)}>
-            {content.back}
-          </Button>
-          <Box row align="center" gap={3}>
-            <Avatar aria-hidden size={40}>
-              <AvatarFallback>{item.initials}</AvatarFallback>
-            </Avatar>
-            <Box shrink>
-              <Text variant="small" weight="semibold">
-                {item.person}
-              </Text>
-              <Text variant="caption" color="fgMuted">
-                {item.time}
-              </Text>
-            </Box>
-          </Box>
-          <Text variant="h6">{item.title}</Text>
-          <Text variant="body" color="fgMuted">
-            {item.text}
-          </Text>
-          {item.invite ? (
-            answer ? (
-              <Text variant="small" weight="medium" aria-live="polite">
-                {content[answer]}
-              </Text>
-            ) : (
-              <Box row gap={2}>
-                <Button onPress={() => setAnswer("accepted")}>{content.accept}</Button>
-                <Button variant="secondary" onPress={() => setAnswer("declined")}>
-                  {content.decline}
-                </Button>
-              </Box>
-            )
-          ) : (
-            <Button self="start" variant="secondary">
-              {item.action}
+      <Box h={480} radius="card" border bg="bg" style={{ overflow: "hidden" }}>
+        {!reading ? (
+          <NotificationList
+            labels={{ title: content.title }}
+            items={content.items.map((one) => ({
+              id: one.id,
+              title: one.title,
+              time: one.time,
+              unread: unread.includes(one.id),
+              media: (
+                <Avatar size={32}>
+                  <AvatarFallback>{one.initials}</AvatarFallback>
+                </Avatar>
+              ),
+            }))}
+            onSelect={(id) => {
+              setOpen(id);
+              setReading(true);
+              setUnread(unread.filter((one) => one !== id));
+            }}
+            onMarkAllRead={() => setUnread([])}
+          />
+        ) : (
+          <Box flex gap={4} p={5} aria-label={item.title}>
+            <Button ml={-2} self="start" size="sm" variant="ghost" onPress={() => setReading(false)}>
+              {content.back}
             </Button>
-          )}
-        </Box>
+            <Box row align="center" gap={3}>
+              <Avatar aria-hidden size={40}>
+                <AvatarFallback>{item.initials}</AvatarFallback>
+              </Avatar>
+              <Box shrink>
+                <Text variant="small" weight="semibold">
+                  {item.person}
+                </Text>
+                <Text variant="caption" color="fgMuted">
+                  {item.time}
+                </Text>
+              </Box>
+            </Box>
+            <Text variant="h6">{item.title}</Text>
+            <Text variant="body" color="fgMuted">
+              {item.text}
+            </Text>
+            {item.invite ? (
+              answer ? (
+                <Text variant="small" weight="medium" aria-live="polite">
+                  {content[answer]}
+                </Text>
+              ) : (
+                <Box row gap={2}>
+                  <Button onPress={() => setAnswer("accepted")}>{content.accept}</Button>
+                  <Button variant="secondary" onPress={() => setAnswer("declined")}>
+                    {content.decline}
+                  </Button>
+                </Box>
+              )
+            ) : (
+              <Button self="start" variant="secondary">
+                {item.action}
+              </Button>
+            )}
+          </Box>
+        )}
       </Box>
     </Box>
   );

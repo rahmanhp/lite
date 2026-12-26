@@ -90,7 +90,7 @@ export function Orders() {
           <AccordionItem key={order.id} value={order.id}>
             <AccordionTrigger>
               <Box row flex wrap align="center" gapX={3} gapY={1} pr={3}>
-                <Box flex /* TODO(port): basis-45 */>
+                <Box flex minW={160}>
                   <Text align="left">{order.when}</Text>
                   <Text align="left" variant="caption" color="fgMuted">
                     {content.number(order.id)} · {order.total}

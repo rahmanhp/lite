@@ -2,17 +2,14 @@ import { DownloadSimpleStrokeIcon, SparkleStrokeIcon } from "@liteds/icons-react
 import { useEffect, useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { ImageGeneration, type GeneratedImage } from "@/components/ui/image-generation";
-import { Label } from "@/components/ui/label";
 import { Text } from "@/components/ui/text";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
-/** Stand-ins for real pictures, drawn as SVG so the example needs no files. */
-const picture = (sky: string, sun: string, hills: [string, string]) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><path fill="${sky}" d="M0 0h400v400H0z"/><circle cx="270" cy="150" r="44" fill="${sun}"/><path fill="${hills[0]}" d="M0 270Q100 190 210 260T400 230V400H0Z"/><path fill="${hills[1]}" d="M0 330Q120 270 230 320T400 300V400H0Z"/></svg>`,
-  )}`;
+/** Stand-ins for your own pictures. */
+const picture = (name: string) => `https://litedesignsystem.vercel.app/demo/${name}.png`;
 
 /** Example content: replace it with your own. */
 const content = {
@@ -30,10 +27,10 @@ const content = {
   more: "Make more like it",
   download: "Download",
   images: [
-    { id: "dawn", alt: "Hills at dawn", src: picture("#dfeaff", "#fff5ec", ["#6c9aff", "#0833af"]) },
-    { id: "noon", alt: "Hills at noon", src: picture("#ecf9ff", "#fee4cf", ["#7bd38f", "#006c2f"]) },
-    { id: "dusk", alt: "Hills at dusk", src: picture("#fbcba3", "#fff4f2", ["#ff9e93", "#660005"]) },
-    { id: "night", alt: "Hills at night", src: picture("#02165a", "#dfeaff", ["#0d41da", "#052482"]) },
+    { id: "dawn", alt: "Hills at dawn", src: picture("hills-morning") },
+    { id: "noon", alt: "Hills at noon", src: picture("hills-noon") },
+    { id: "dusk", alt: "Hills at dusk", src: picture("hills-evening") },
+    { id: "night", alt: "Hills at night", src: picture("hills-night") },
   ] as GeneratedImage[],
 };
 type Shape = keyof typeof content.shapes;
@@ -68,10 +65,10 @@ export function ImageStudio() {
     <Box w="100%" maxW={880}>
       <Box gap={6} radius="card" border bg="bg" p={4}>
         <Box gap={5}>
-          <Box gap={1.5}>
-            <Label>{content.prompt}</Label>
+          <Field gap={1.5}>
+            <FieldLabel>{content.prompt}</FieldLabel>
             <Textarea rows={4} value={prompt} onValueChange={(value) => setPrompt(value)} />
-          </Box>
+          </Field>
           <Box align="start" gap={1.5}>
             <Text variant="small" weight="medium">
               {content.shape}

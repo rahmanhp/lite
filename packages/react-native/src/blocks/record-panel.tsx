@@ -117,7 +117,7 @@ export function RecordPanel() {
         ))}
       </Box>
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent gap={6} closeLabel={content.close}>
+        <SheetContent style={{ gap: 24 }} closeLabel={content.close}>
           <SheetHeader>
             <SheetTitle>{customer.name}</SheetTitle>
             <SheetDescription>{customer.email}</SheetDescription>
@@ -133,13 +133,13 @@ export function RecordPanel() {
               {content.position(at + 1, customers.length)}
             </Text>
           </Box>
-          <Box gapX={6} gapY={3} /* TODO(port): grid-cols-[auto_1fr] */>
+          <Box gap={3}>
             {details.map(([label, value]) => (
-              <Box key={label}>
-                <Text variant="small" color="fgMuted">
+              <Box key={label} row align="center" gap={6}>
+                <Text variant="small" color="fgMuted" style={{ width: 96 }}>
                   {label}
                 </Text>
-                <Text variant="small">{value}</Text>
+                {typeof value === "string" ? <Text variant="small">{value}</Text> : value}
               </Box>
             ))}
           </Box>

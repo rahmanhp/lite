@@ -17,7 +17,7 @@ export function Stepper({ orientation = "horizontal", children, ...props }: Step
     <Box role="list" {...(across ? { row: true, wrap: true, align: "center", gap: 3 } : { gap: 2 })} {...props}>
       {Children.toArray(children).map((step, i) => (
         <Fragment key={i}>
-          {i > 0 && <Box aria-hidden bg="line" {...(across ? { h: 1, w: 24 } : { w: 1, h: 16, ml: 3 })} />}
+          {i > 0 && <Box aria-hidden bg="line" {...(across ? { h: 1, w: 12 } : { w: 1, h: 16, ml: 3 })} />}
           {step}
         </Fragment>
       ))}

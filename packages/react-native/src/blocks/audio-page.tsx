@@ -14,7 +14,7 @@ const content = {
   about: "People who make things, ten minutes at a time. New on Mondays.",
   follow: "Follow",
   following: "Following",
-  src: "/demo/morning.mp3",
+  src: "https://litedesignsystem.vercel.app/demo/morning.mp3",
   tabs: "About this episode",
   notes: "Notes",
   words: "Transcript",
@@ -73,7 +73,7 @@ export function AudioPage() {
             {content.show[0]}
           </Text>
         </Box>
-        <Box flex /* TODO(port): basis-45 */>
+        <Box flex minW={180}>
           <Text variant="h4">{content.show}</Text>
           <Text variant="small" color="fgMuted">
             {content.about}

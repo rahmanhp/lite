@@ -1,11 +1,14 @@
 import { BookmarkStrokeIcon, ShareStrokeIcon } from "@liteds/icons-react-native";
-import { useRef, useState } from "react";
+import { useRef, useState, type ComponentRef } from "react";
+import type { ScrollView } from "react-native";
+import Animated from "react-native-reanimated";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Box } from "@/components/ui/box";
 import { IconButton } from "@/components/ui/icon-button";
-import { ScrollProgress, ScrollToTop } from "@/components/ui/scroll-progress";
+import { ScrollProgress, ScrollToTop, useScrollProgress } from "@/components/ui/scroll-progress";
 import { Text } from "@/components/ui/text";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useColors } from "@/lib/theme";
 
 /** Example content: replace it with your own. */
 const content = {
@@ -51,18 +54,21 @@ const content = {
     },
   ],
 };
-const TEXT = { small: "text-small", normal: "text-body", large: "text-h6 font-regular" };
+const TEXT = { small: "small", normal: "body", large: "bodyLg" } as const;
+const LETTER = { small: "caption", normal: "small", large: "bodyLg" } as const;
 
 /** An article to read in peace: a line that shows how far you are, three text sizes and a way back up. */
 export function ArticleReader() {
-  // The example scrolls in its own box. Leave out `target` on a page of its own, and the page is measured instead.
-  const area = useRef<HTMLDivElement>(null);
+  // The example scrolls in its own box. On a page of its own, give the ScrollView `flex: 1` instead of a height.
+  const area = useRef<ComponentRef<typeof ScrollView>>(null);
+  const { progress, scrollProps } = useScrollProgress();
   const [size, setSize] = useState<keyof typeof TEXT>("normal");
+  const colors = useColors();
   const [saved, setSaved] = useState(false);
   return (
     <Box w="100%" radius="card" border bg="bg" style={{ overflow: "hidden" }}>
-      <Box h={560} ref={area} role="region" aria-label={content.title}>
-        <ScrollProgress target={area} />
+      <ScrollProgress progress={progress} />
+      <Animated.ScrollView ref={area} style={{ height: 560 }} {...scrollProps}>
         <Box self="center" maxW={640} gap={6} px={5} py={8}>
           <Box gap={3}>
             <Text variant="small" weight="medium" color="link">
@@ -76,7 +82,7 @@ export function ArticleReader() {
               <Avatar aria-hidden size={40}>
                 <AvatarFallback>{content.initials}</AvatarFallback>
               </Avatar>
-              <Box flex /* TODO(port): basis-45 */>
+              <Box flex minW={180}>
                 <Text variant="small" weight="medium">
                   {content.author}
                 </Text>
@@ -92,7 +98,7 @@ export function ArticleReader() {
               >
                 {Object.entries(content.sizes).map(([id, label]) => (
                   <ToggleGroupItem key={id} value={id} aria-label={label}>
-                    <Text aria-hidden /* TODO(port): { small: "text-caption", normal: "text-small", large: "text-h6" }[id] */>A</Text>
+                    <Text variant={LETTER[id as keyof typeof TEXT]}>A</Text>
                   </ToggleGroupItem>
                 ))}
               </ToggleGroup>
@@ -108,7 +114,7 @@ export function ArticleReader() {
           </Box>
           {content.sections.map((section) =>
             section.quote ? (
-              <Box key={section.quote} pl={4} border="primary" /* TODO(port): border-l-2 */>
+              <Box key={section.quote} pl={4} style={{ borderStartWidth: 2, borderColor: colors.primary }}>
                 <Text variant="h5" weight="medium">
                   {section.quote}
                 </Text>
@@ -117,14 +123,20 @@ export function ArticleReader() {
               <Box key={section.title} gap={3}>
                 <Text variant="h5">{section.title}</Text>
                 {section.text?.map((text) => (
-                  <Text key={text} /* TODO(port): TEXT[size] */>{text}</Text>
+                  <Text key={text} variant={TEXT[size]}>
+                    {text}
+                  </Text>
                 ))}
               </Box>
             ),
           )}
         </Box>
-      </Box>
-      <ScrollToTop target={area} style={{ position: "absolute", right: 16, bottom: 16 }} />
+      </Animated.ScrollView>
+      <ScrollToTop
+        progress={progress}
+        onPress={() => area.current?.scrollTo({ y: 0 })}
+        style={{ position: "absolute", right: 16, bottom: 16 }}
+      />
     </Box>
   );
 }

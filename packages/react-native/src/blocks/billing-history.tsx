@@ -5,7 +5,6 @@ import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Text } from "@/components/ui/text";
 
 /** Example content: replace it with your own. */
@@ -13,7 +12,7 @@ const content = {
   title: "Billing history",
   next: "Next payment: $144.00 on 1 January 2027",
   year: "Year",
-  columns: { date: "Date", description: "Description", status: "Status", amount: "Amount", download: "Download" },
+
   statuses: { paid: "Paid", failed: "Failed", refunded: "Refunded" },
   download: (date: string) => `Download the invoice of ${date}`,
   retry: "Pay now",
@@ -55,57 +54,38 @@ export function BillingHistory() {
           </SelectContent>
         </Select>
       </Box>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{content.columns.date}</TableHead>
-            <TableHead>{content.columns.description}</TableHead>
-            <TableHead>{content.columns.status}</TableHead>
-            <TableHead textAlign="end">{content.columns.amount}</TableHead>
-            <TableHead w={48} />
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {content.invoices
-            .filter((invoice) => invoice.year === year)
-            .map((invoice) => (
-              <TableRow key={invoice.date}>
-                <TableCell>
-                  <Text weight="medium" variant="small">
-                    {invoice.date}
-                  </Text>
-                </TableCell>
-                <TableCell>
-                  <Text color="fgMuted" variant="small">
-                    {invoice.description}
-                  </Text>
-                </TableCell>
-                <TableCell>
-                  <Box row align="center" gap={2} shrink>
-                    <Badge variant={TONES[invoice.status]} self="center">
-                      {content.statuses[invoice.status]}
-                    </Badge>
-                    {invoice.status === "failed" && (
-                      <Button size="sm" variant="secondary" aria-label={content.retryName(invoice.date)}>
-                        {content.retry}
-                      </Button>
-                    )}
-                  </Box>
-                </TableCell>
-                <TableCell textAlign="end">
-                  <Text align="right" tabular variant="small">
-                    {money.format(invoice.amount)}
-                  </Text>
-                </TableCell>
-                <TableCell>
-                  <IconButton size="sm" aria-label={content.download(invoice.date)}>
-                    <DownloadStrokeIcon />
-                  </IconButton>
-                </TableCell>
-              </TableRow>
-            ))}
-        </TableBody>
-      </Table>
+      <Box divide radius="card" border bg="bg" role="list">
+        {content.invoices
+          .filter((invoice) => invoice.year === year)
+          .map((invoice) => (
+            <Box key={invoice.date} row align="center" gap={2} py={3} pl={4} pr={2}>
+              <Box flex gap={0.5}>
+                <Text variant="small" weight="medium">
+                  {invoice.date}
+                </Text>
+                <Text variant="caption" color="fgMuted">
+                  {invoice.description}
+                </Text>
+                {invoice.status === "failed" && (
+                  <Button mt={2} self="start" size="sm" variant="secondary" aria-label={content.retryName(invoice.date)}>
+                    {content.retry}
+                  </Button>
+                )}
+              </Box>
+              <Box align="end" gap={1}>
+                <Text variant="small" tabular>
+                  {money.format(invoice.amount)}
+                </Text>
+                <Badge self="end" variant={TONES[invoice.status]}>
+                  {content.statuses[invoice.status]}
+                </Badge>
+              </Box>
+              <IconButton size="sm" aria-label={content.download(invoice.date)}>
+                <DownloadStrokeIcon />
+              </IconButton>
+            </Box>
+          ))}
+      </Box>
     </Box>
   );
 }

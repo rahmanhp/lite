@@ -98,7 +98,7 @@ export function NoteEditor() {
                 onSave={(title) => change({ title })}
               />
             </Box>
-            <StatusIndicator mt={2} color="fgMuted" aria-live="polite" size="sm" tone={saving ? "info" : "success"} pulse={saving}>
+            <StatusIndicator mt={2} aria-live="polite" size="sm" tone={saving ? "info" : "success"} pulse={saving}>
               {saving ? content.saving : content.saved}
             </StatusIndicator>
           </Box>

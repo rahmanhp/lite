@@ -1,15 +1,15 @@
 import { MenuStrokeIcon } from "@liteds/icons-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Box } from "@/components/ui/box";
-import { ConversationList } from "@/components/ui/conversation-list";
 import { Conversation } from "@/components/ui/conversation";
+import { ConversationList } from "@/components/ui/conversation-list";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { IconButton } from "@/components/ui/icon-button";
-import { MessageActions } from "@/components/ui/message-actions";
 import { AssistantMark, Message } from "@/components/ui/message";
+import { MessageActions } from "@/components/ui/message-actions";
 import { ModelPicker } from "@/components/ui/model-picker";
-import { NavDrawer, NavDrawerTrigger } from "@/components/ui/nav-drawer";
 import { PromptInput } from "@/components/ui/prompt-input";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Suggestion, Suggestions } from "@/components/ui/suggestions";
 import { Text } from "@/components/ui/text";
 import { TypingIndicator } from "@/components/ui/typing-indicator";
@@ -117,8 +117,7 @@ export function ChatApp() {
   const current = turns[open] ?? [];
   const list = (
     <ConversationList
-      h="100%"
-      w="100%"
+      flex
       items={chats}
       now={content.now}
       value={open}
@@ -139,24 +138,19 @@ export function ChatApp() {
   );
   return (
     <Box w="100%">
-      <Box row h={560} radius="card" border bg="bg" style={{ overflow: "hidden" }}>
+      <Box h={560} radius="card" border bg="bg" style={{ overflow: "hidden" }}>
         <Box flex>
           <Box row h={48} align="center" gap={2} borderBottom px={4}>
-            <NavDrawer
-              open={drawer}
-              onOpenChange={setDrawer}
-              title={content.chats}
-              closeWhenWide={false}
-              trigger={
-                <NavDrawerTrigger asChild>
-                  <IconButton ml={-2} size="sm" aria-label={content.open}>
-                    <MenuStrokeIcon />
-                  </IconButton>
-                </NavDrawerTrigger>
-              }
-            >
-              {list}
-            </NavDrawer>
+            <Sheet open={drawer} onOpenChange={setDrawer}>
+              <SheetTrigger asChild>
+                <IconButton self="center" ml={-2} size="sm" aria-label={content.open}>
+                  <MenuStrokeIcon />
+                </IconButton>
+              </SheetTrigger>
+              <SheetContent side="left" scroll={false} aria-label={content.chats}>
+                {list}
+              </SheetContent>
+            </Sheet>
             <Text truncate variant="small" weight="semibold" role="heading">
               {chats.find((item) => item.id === open)?.title ?? content.untitled}
             </Text>
@@ -167,11 +161,7 @@ export function ChatApp() {
             empty={
               <>
                 <AssistantMark size={44} />
-                <Box>
-                  <Text variant="h5" weight="semibold">
-                    {content.welcome}
-                  </Text>
-                </Box>
+                <Text variant="h5">{content.welcome}</Text>
                 <Suggestions justify="center" aria-label={content.suggestionsLabel}>
                   {content.suggestions.map((text) => (
                     <Suggestion key={text} onSelect={send}>
@@ -201,7 +191,7 @@ export function ChatApp() {
               onSend={() => send(draft.trim())}
               onStop={stop}
               toolbar={<ModelPicker models={content.models} value={model} onValueChange={setModel} />}
-              style={{ maxWidth: 640, alignSelf: "center" }}
+              style={{ width: "100%", maxWidth: 640, alignSelf: "center" }}
             />
           </Box>
         </Box>

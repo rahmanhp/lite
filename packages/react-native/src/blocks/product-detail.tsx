@@ -13,11 +13,8 @@ import { Rating } from "@/components/ui/rating";
 import { Text } from "@/components/ui/text";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
-/** Stand-ins for real photos, drawn as SVG so the example needs no files. */
-const lamp = (wall: string, shade: string, foot: string, tilt: number) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 400 400"><path fill="${wall}" d="M0 0h400v400H0z"/><path fill="${foot}" opacity=".15" d="M0 320h400v80H0z"/><rect x="140" y="308" width="120" height="14" rx="7" fill="${foot}"/><path d="M200 310V190" stroke="${foot}" stroke-width="10"/><path transform="rotate(${tilt} 200 170)" d="M150 90h100l45 95H105Z" fill="${shade}"/></svg>`,
-  )}`;
+/** Stand-ins for your own pictures. */
+const picture = (name: string) => `https://litedesignsystem.vercel.app/demo/${name}.png`;
 
 /** Example content: replace it with your own. */
 const content = {
@@ -31,27 +28,15 @@ const content = {
   colors: {
     blue: {
       label: "Blue",
-      images: [
-        lamp("#dfeaff", "#1759ff", "#171717", 0),
-        lamp("#ecf9ff", "#1759ff", "#171717", -14),
-        lamp("#fafafa", "#0833af", "#404040", 12),
-      ],
+      images: [picture("lamp-blue-1"), picture("lamp-blue-2"), picture("lamp-blue-3")],
     },
     sand: {
       label: "Sand",
-      images: [
-        lamp("#fff5ec", "#e2840d", "#331900", 0),
-        lamp("#fee4cf", "#a35a00", "#331900", -14),
-        lamp("#fafafa", "#e2840d", "#404040", 12),
-      ],
+      images: [picture("lamp-sand-1"), picture("lamp-sand-2"), picture("lamp-sand-3")],
     },
     green: {
       label: "Green",
-      images: [
-        lamp("#effcf1", "#008437", "#171717", 0),
-        lamp("#dbfbe1", "#006c2f", "#171717", -14),
-        lamp("#fafafa", "#3bba63", "#404040", 12),
-      ],
+      images: [picture("lamp-green-1"), picture("lamp-green-2"), picture("lamp-green-3")],
     },
   } as Record<string, { label: string; images: string[] }>,
   views: ["from the front", "turned to the left", "turned to the right"],
@@ -83,12 +68,11 @@ export function ProductDetail() {
       <Box gap={6}>
         <Carousel key={color} aria-label={content.photos}>
           {images.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
             <Image
               key={src}
               source={{ uri: src }}
               alt={`${content.name}, ${label.toLowerCase()}, ${content.views[i]}`}
-              style={{ width: "100%" }}
+              style={{ width: "100%", aspectRatio: 1, borderRadius: 16 }}
             />
           ))}
         </Carousel>
@@ -140,7 +124,7 @@ export function ProductDetail() {
             </Box>
             <Button flex onPress={() => setAdded(true)}>
               {added && <CheckStrokeIcon />}
-              <Text aria-live="polite">{added ? content.added : content.add}</Text>
+              {added ? content.added : content.add}
             </Button>
             <IconButton variant="secondary" aria-label={content.save} aria-pressed={saved} onPress={() => setSaved(!saved)}>
               <HeartStrokeIcon />

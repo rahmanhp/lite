@@ -4,8 +4,8 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { FilterChip, FilterChipMenu, FilterChips } from "@/components/ui/filter-chips";
-import { IconButton } from "@/components/ui/icon-button";
 import { Icon } from "@/components/ui/icon";
+import { IconButton } from "@/components/ui/icon-button";
 import { SearchInput } from "@/components/ui/search-input";
 import { Text } from "@/components/ui/text";
 
@@ -97,8 +97,8 @@ export function PeopleDirectory() {
                     radius="full"
                     border="bg"
                     bg="success"
-                    style={{ position: "absolute", right: -2, bottom: -2 }} /* TODO(port): border-2 */
-                  ></Box>
+                    style={{ position: "absolute", right: -2, bottom: -2, borderWidth: 2 }}
+                  />
                 )}
               </Box>
               <Box flex>

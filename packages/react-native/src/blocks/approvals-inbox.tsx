@@ -69,7 +69,7 @@ export function ApprovalsInbox() {
           </Text>
         </Box>
         <Box>
-          <Box border bg="muted" p={4} /* TODO(port): rounded-t-lg */ /* TODO(port): border-b-0 */>
+          <Box border bg="muted" p={4} style={{ borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomWidth: 0 }}>
             <Text variant="small" color="fgMuted">
               {request.preview}
             </Text>
@@ -81,7 +81,8 @@ export function ApprovalsInbox() {
             status={!answer ? "waiting" : answer === "denied" ? "denied" : "approved"}
             result={answer && content.results[answer]}
             onAllow={(scope) => setAnswers({ ...answers, [request.id]: scope })}
-            onDeny={() => setAnswers({ ...answers, [request.id]: "denied" })} /* TODO(port): rounded-t-none */
+            onDeny={() => setAnswers({ ...answers, [request.id]: "denied" })}
+            style={{ borderTopLeftRadius: 0, borderTopRightRadius: 0 }}
           />
         </Box>
       </Box>
@@ -96,11 +97,12 @@ export function ApprovalsInbox() {
       <Tabs mt={5} defaultValue="waiting">
         <TabsList aria-label={content.views}>
           <TabsTrigger value="waiting">
-            {content.waiting} <Badge ml={2}>{waiting.length}</Badge>
+            {content.waiting}
+            <Badge self="center">{waiting.length}</Badge>
           </TabsTrigger>
           <TabsTrigger value="answered">
-            {content.answered}{" "}
-            <Badge ml={2} variant="secondary">
+            {content.answered}
+            <Badge self="center" variant="secondary">
               {answered.length}
             </Badge>
           </TabsTrigger>

@@ -77,51 +77,53 @@ export function AgentWorkspace() {
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      <Box row h={600} gap={3}>
-        <Box shrink radius="xl" border bg="bg" w={view === "talk" ? "100%" : undefined} style={{ overflow: "hidden" }}>
-          <Conversation flex aria-label={content.talk}>
-            <Message from="user">{content.ask}</Message>
-            <TaskList
-              tasks={content.tasks.map((task, i) => ({
-                ...task,
-                status:
-                  i < 3 ? "done" : online ? "done" : publish === "approved" ? "running" : publish === "denied" ? "skipped" : "waiting",
-              }))}
-            />
-            <Message>{content.answer}</Message>
-            <Approval
-              title={content.publish.title}
-              details={content.publish.details}
-              allowAlways={false}
-              status={publish}
-              result={publish === "denied" ? content.kept : online ? content.online : undefined}
-              onAllow={() => setPublish("approved")}
-              onDeny={() => setPublish("denied")}
-            />
-            {asked.map((text, i) => (
-              <Message key={i} from="user">
-                {text}
-              </Message>
-            ))}
-            {asked.length > 0 && !writing && <Message>{content.noted}</Message>}
-          </Conversation>
-          <Box p={3} pt={0}>
-            <PromptInput
-              value={draft}
-              onValueChange={setDraft}
-              status={writing ? "writing" : "ready"}
-              labels={{ placeholder: content.change }}
-              onStop={() => setWriting(false)}
-              onSend={() => {
-                setAsked([...asked, draft.trim()]);
-                setDraft("");
-                setWriting(true);
-              }}
-            />
+      <Box h={600}>
+        {view === "talk" ? (
+          <Box flex radius="xl" border bg="bg" style={{ overflow: "hidden" }}>
+            <Conversation flex aria-label={content.talk}>
+              <Message from="user">{content.ask}</Message>
+              <TaskList
+                tasks={content.tasks.map((task, i) => ({
+                  ...task,
+                  status:
+                    i < 3 ? "done" : online ? "done" : publish === "approved" ? "running" : publish === "denied" ? "skipped" : "waiting",
+                }))}
+              />
+              <Message>{content.answer}</Message>
+              <Approval
+                title={content.publish.title}
+                details={content.publish.details}
+                allowAlways={false}
+                status={publish}
+                result={publish === "denied" ? content.kept : online ? content.online : undefined}
+                onAllow={() => setPublish("approved")}
+                onDeny={() => setPublish("denied")}
+              />
+              {asked.map((text, i) => (
+                <Message key={i} from="user">
+                  {text}
+                </Message>
+              ))}
+              {asked.length > 0 && !writing && <Message>{content.noted}</Message>}
+            </Conversation>
+            <Box px={3} pb={3}>
+              <PromptInput
+                value={draft}
+                onValueChange={setDraft}
+                status={writing ? "writing" : "ready"}
+                labels={{ placeholder: content.change }}
+                onStop={() => setWriting(false)}
+                onSend={() => {
+                  setAsked([...asked, draft.trim()]);
+                  setDraft("");
+                  setWriting(true);
+                }}
+              />
+            </Box>
           </Box>
-        </Box>
-        <Box flex>
+        ) : (
           <ArtifactPanel
+            flex
             title={content.page.title}
             icon={<GlobeSimpleStrokeIcon />}
             status={writing ? "writing" : "ready"}
@@ -130,7 +132,7 @@ export function AgentWorkspace() {
             onVersionChange={setVersion}
             code={`<main>\n  <p>${page.date}</p>\n  <h1>${page.title}</h1>\n  <p>${page.text}</p>\n</main>`}
             preview={
-              <Box align="center" justify="center" gap={3} p={6} /* TODO(port): min-h-full */>
+              <Box flex align="center" justify="center" gap={3} p={6}>
                 <Box radius="full" bg="primarySubtle" px={3} py={1}>
                   <Text align="center" variant="caption" weight="medium" color="link">
                     {page.date}
@@ -145,7 +147,7 @@ export function AgentWorkspace() {
               </Box>
             }
           />
-        </Box>
+        )}
       </Box>
     </Box>
   );

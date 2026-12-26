@@ -11,11 +11,8 @@ import { ReactionBar, type Reaction } from "@/components/ui/reaction-bar";
 import { Text } from "@/components/ui/text";
 import { Textarea } from "@/components/ui/textarea";
 
-/** Stand-ins for real photos, drawn as SVG so the example needs no files. */
-const picture = (sky: string, sun: string, hills: [string, string]) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 400 225"><path fill="${sky}" d="M0 0h400v225H0z"/><circle cx="290" cy="80" r="30" fill="${sun}"/><path fill="${hills[0]}" d="M0 160Q100 90 210 150T400 120V225H0Z"/><path fill="${hills[1]}" d="M0 200Q120 140 230 185T400 165V225H0Z"/></svg>`,
-  )}`;
+/** Stand-ins for your own pictures. */
+const picture = (name: string) => `https://litedesignsystem.vercel.app/demo/${name}.png`;
 
 type Post = {
   id: string;
@@ -46,8 +43,8 @@ const content = {
       detail: "Bandung · 2 hours ago",
       text: "Up at four for this. Worth every step.",
       photos: [
-        { src: picture("#fbcba3", "#fff4f2", ["#ff9e93", "#660005"]), alt: "Red hills at sunrise" },
-        { src: picture("#dfeaff", "#fff5ec", ["#6c9aff", "#0833af"]), alt: "Blue hills an hour later" },
+        { src: picture("hills-evening"), alt: "Red hills at sunrise" },
+        { src: picture("hills-morning"), alt: "Blue hills an hour later" },
       ],
       reactions: [
         { emoji: "❤️", count: 24, mine: true },
@@ -79,15 +76,10 @@ export function SocialFeed() {
           <Avatar aria-hidden size={40}>
             <AvatarFallback>{content.you.initials}</AvatarFallback>
           </Avatar>
-          <Box flex align="end" gap={2}>
-            <Textarea
-              aria-label={content.field}
-              placeholder={content.placeholder}
-              rows={2}
-              value={draft}
-              onValueChange={(value) => setDraft(value)}
-            />
+          <Box flex gap={2}>
+            <Textarea aria-label={content.field} placeholder={content.placeholder} rows={2} value={draft} onValueChange={setDraft} />
             <Button
+              self="end"
               size="sm"
               disabled={!draft.trim()}
               onPress={() => {
@@ -131,8 +123,12 @@ export function SocialFeed() {
           {post.photos && (
             <Carousel aria-label={content.photos}>
               {post.photos.map((photo) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <Image key={photo.alt} source={{ uri: photo.src }} alt={photo.alt} style={{ width: "100%" }} />
+                <Image
+                  key={photo.alt}
+                  source={{ uri: photo.src }}
+                  alt={photo.alt}
+                  style={{ width: "100%", aspectRatio: 16 / 9, borderRadius: 12 }}
+                />
               ))}
             </Carousel>
           )}

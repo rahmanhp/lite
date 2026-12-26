@@ -6,11 +6,8 @@ import { Lightbox } from "@/components/ui/lightbox";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 
-/** Stand-ins for real photos, drawn as SVG so the example needs no files. */
-const picture = (sky: string, sun: string, hills: [string, string], y = 150) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><path fill="${sky}" d="M0 0h400v400H0z"/><circle cx="270" cy="${y}" r="44" fill="${sun}"/><path fill="${hills[0]}" d="M0 270Q100 190 210 260T400 230V400H0Z"/><path fill="${hills[1]}" d="M0 330Q120 270 230 320T400 300V400H0Z"/></svg>`,
-  )}`;
+/** Stand-ins for your own pictures. */
+const picture = (name: string) => `https://litedesignsystem.vercel.app/demo/${name}.png`;
 
 /** Example content: replace it with your own. */
 const content = {
@@ -24,17 +21,17 @@ const content = {
       tag: "morning",
       alt: "First light over the hills",
       caption: "Monday, 5:40",
-      src: picture("#dfeaff", "#fff5ec", ["#6c9aff", "#0833af"], 190),
+      src: picture("hills-morning"),
     },
-    { tag: "day", alt: "Green hills at noon", caption: "Tuesday, 12:10", src: picture("#ecf9ff", "#fee4cf", ["#7bd38f", "#006c2f"], 90) },
-    { tag: "evening", alt: "A red evening", caption: "Wednesday, 17:55", src: picture("#fbcba3", "#fff4f2", ["#ff9e93", "#660005"], 200) },
+    { tag: "day", alt: "Green hills at noon", caption: "Tuesday, 12:10", src: picture("hills-noon") },
+    { tag: "evening", alt: "A red evening", caption: "Wednesday, 17:55", src: picture("hills-evening") },
     {
       tag: "evening",
       alt: "The moon above the valley",
       caption: "Thursday, 21:30",
-      src: picture("#02165a", "#dfeaff", ["#0d41da", "#052482"], 100),
+      src: picture("hills-night"),
     },
-    { tag: "day", alt: "A clear afternoon", caption: "Saturday, 14:45", src: picture("#65cbf1", "#ffffff", ["#3bba63", "#006c2f"], 110) },
+    { tag: "day", alt: "A clear afternoon", caption: "Saturday, 14:45", src: picture("hills-afternoon") },
   ],
 };
 type Tag = keyof typeof content.tags;
@@ -57,17 +54,11 @@ export function PhotoGallery() {
           </FilterChip>
         ))}
       </FilterChips>
-      <Box mt={4} cols={2} gap={2}>
+      <Box row wrap mt={4} mx={-1}>
         {photos.map((photo, i) => (
-          <Box key={photo.alt} /* TODO(port): col-span-2 */ /* TODO(port): row-span-2 */>
-            <Pressable
-              w="100%"
-              radius="card"
-              aria-label={content.open(photo.alt)}
-              onPress={() => setOpen(i)}
-              style={{ aspectRatio: 1, overflow: "hidden" }}
-            >
-              <Image source={{ uri: photo.src }} alt="" style={{ width: "100%" }} />
+          <Box key={photo.alt} p={1} style={{ width: i === 0 ? "100%" : "50%" }}>
+            <Pressable radius="card" aria-label={content.open(photo.alt)} onPress={() => setOpen(i)} style={{ overflow: "hidden" }}>
+              <Image source={{ uri: photo.src }} alt="" style={{ width: "100%", aspectRatio: i === 0 ? 4 / 3 : 1 }} />
             </Pressable>
           </Box>
         ))}

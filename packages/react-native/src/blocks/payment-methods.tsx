@@ -5,8 +5,8 @@ import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { IconButton } from "@/components/ui/icon-button";
 import { Icon } from "@/components/ui/icon";
+import { IconButton } from "@/components/ui/icon-button";
 import { Text } from "@/components/ui/text";
 
 /** Example content: replace it with your own. */
@@ -78,7 +78,7 @@ export function PaymentMethods() {
               </Box>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <IconButton size="sm" aria-label={content.more(method.name)}>
+                  <IconButton self="center" size="sm" aria-label={content.more(method.name)}>
                     <DotsThreeHorizontalStrokeIcon />
                   </IconButton>
                 </DropdownMenuTrigger>

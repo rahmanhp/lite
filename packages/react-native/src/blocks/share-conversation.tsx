@@ -1,10 +1,11 @@
-import { CheckStrokeIcon, LinkStrokeIcon } from "@liteds/icons-react-native";
-import { useEffect, useState } from "react";
+import { ShareStrokeIcon } from "@liteds/icons-react-native";
+import { useState } from "react";
+import { Share } from "react-native";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { CopyField } from "@/components/ui/copy-field";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Message } from "@/components/ui/message";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -25,19 +26,12 @@ const content = {
   ],
   linkLabel: "Link",
   link: "https://lite.design/share/8f2a41c7",
-  copy: "Copy link",
-  copied: "Copied",
+  send: "Share link",
 } as const;
 
 /** A link to a copy of a chat: how much of it, who can open it, and exactly what they will see. */
 export function ShareConversation() {
   const [part, setPart] = useState("all");
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [copied]);
   return (
     <Card w="100%" maxW={480} gap={5} p={6}>
       <Box gap={1}>
@@ -67,8 +61,8 @@ export function ShareConversation() {
             </Message>
           ))}
       </Box>
-      <Box gap={1.5}>
-        <Label>{content.access}</Label>
+      <Field gap={1.5}>
+        <FieldLabel>{content.access}</FieldLabel>
         <Select defaultValue="team">
           <SelectTrigger>
             <SelectValue />
@@ -81,23 +75,11 @@ export function ShareConversation() {
             ))}
           </SelectContent>
         </Select>
-      </Box>
-      <Box row wrap gap={2}>
-        <Input
-          editable={false}
-          aria-label={content.linkLabel}
-          value={content.link}
-          onFocus={(event) => event.target.select()}
-          style={{ flex: 1, minWidth: 160 }}
-        />
-        <Button
-          onPress={async () => {
-            await navigator.clipboard?.writeText(content.link);
-            setCopied(true);
-          }}
-        >
-          {copied ? <CheckStrokeIcon /> : <LinkStrokeIcon />}
-          <Text aria-live="polite">{copied ? content.copied : content.copy}</Text>
+      </Field>
+      <Box gap={2}>
+        <CopyField aria-label={content.linkLabel} value={content.link} />
+        <Button onPress={() => Share.share({ message: content.link })}>
+          <ShareStrokeIcon /> {content.send}
         </Button>
       </Box>
     </Card>
