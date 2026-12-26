@@ -90,3 +90,5 @@ jest.mock("react-native-reanimated", () => {
     LinearTransition: chain, FadeIn: chain, FadeOut: chain, FadeInDown: chain, FadeInUp: chain, FadeOutUp: chain, FadeOutDown: chain, ZoomIn: chain, ZoomOut: chain,
   };
 });
+
+jest.mock("react-native-webview", () => ({ WebView: require("react-native").View }));

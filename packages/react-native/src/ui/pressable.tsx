@@ -10,11 +10,13 @@ export type PressableProps = Omit<NativePressableProps, "style" | "children"> &
     style?: StyleProp<ViewStyle>;
     /** The color while a finger is on it. Without it, the content fades a little. */
     pressedBg?: Color;
+    /** Not a button here: it can't be pressed, and it doesn't look disabled. */
+    inert?: boolean;
     children?: ReactNode;
   };
 
 /** Anything that can be tapped, with the layout props of Box. Small ones get a touch area of the size the device asks for. */
-export function Pressable({ pressedBg, disabled, hitSlop, role = "button", ...props }: PressableProps) {
+export function Pressable({ pressedBg, disabled, inert, hitSlop, role = inert ? "none" : "button", ...props }: PressableProps) {
   const colors = useColors();
   const [layout, { style, ...rest }] = takeLayout(props, colors);
   const height = typeof layout.height === "number" ? layout.height : undefined;
@@ -23,7 +25,7 @@ export function Pressable({ pressedBg, disabled, hitSlop, role = "button", ...pr
   return (
     <NativePressable
       role={role}
-      disabled={disabled}
+      disabled={disabled || inert}
       aria-disabled={disabled || undefined}
       hitSlop={hitSlop ?? { top: missing(height), bottom: missing(height), left: missing(width), right: missing(width) }}
       style={({ pressed }) => [

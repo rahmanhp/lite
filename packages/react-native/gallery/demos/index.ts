@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
+import { agents } from "./agents";
 import { basics } from "./basics";
+import { chat } from "./chat";
 
 /** An example of every component, by its file name. The gallery shows them and the tests render them. */
-export const demos: Record<string, ComponentType> = { ...basics };
+export const demos: Record<string, ComponentType> = { ...basics, ...chat, ...agents };
