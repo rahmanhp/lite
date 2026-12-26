@@ -92,3 +92,6 @@ jest.mock("react-native-reanimated", () => {
 });
 
 jest.mock("react-native-webview", () => ({ WebView: require("react-native").View }));
+
+// There are no pictures to measure in the tests.
+require("react-native").Image.getSize = (src, found) => found(600, 400);

@@ -10,10 +10,10 @@ import { Box, type BoxProps } from "./box";
 import { Icon } from "./icon";
 import { Pressable, type PressableProps } from "./pressable";
 
-/** A chevron that turns up while something is open. */
-export function TurningChevron({ open, size = 16, color = "fgMuted" }: { open: boolean; size?: number; color?: Color }) {
+/** A chevron that turns up while something is open; in a `tree` it points to the side while closed. */
+export function TurningChevron({ open, size = 16, color = "fgMuted", tree }: { open: boolean; size?: number; color?: Color; tree?: boolean }) {
   const turn = useMoving(open ? 1 : 0);
-  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value * 180}deg` }] }));
+  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${tree ? (turn.value - 1) * 90 : turn.value * 180}deg` }] }));
   return (
     <Animated.View style={style}>
       <Icon as={ChevronDownStrokeIcon} size={size} color={color} />

@@ -56,7 +56,7 @@ export function CheckboxTree({ items, value: valueProp, defaultValue = [], onVal
           <Box row align="center" style={{ paddingStart: level * 24 }}>
             {parent ? (
               <Pressable align="center" justify="center" w={36} h={44} hitSlop={0} aria-expanded={open} aria-label={`${open ? l.close : l.open} ${item.label}`} onPress={() => setExpanded(open ? expanded.filter((other) => other !== item.id) : [...expanded, item.id])}>
-                <TurningChevron open={open} size={18} />
+                <TurningChevron tree open={open} size={18} />
               </Pressable>
             ) : (
               <Box w={36} />
