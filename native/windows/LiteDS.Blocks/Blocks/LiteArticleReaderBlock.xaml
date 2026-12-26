@@ -37,7 +37,7 @@
             <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource LiteLinkBrush}" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Words.Topic}" />
             <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="4">
               <ToggleButton x:Name="SaveButton" Width="32" Height="32" Padding="0" AutomationProperties.Name="{x:Bind Words.Save}" Click="OnSave" ToolTipService.ToolTip="{x:Bind Words.Save}">
-                <FontIcon FontSize="16" Glyph="&#xE8A4;" />
+                <FontIcon FontSize="16" Glyph="&#xE734;" />
               </ToggleButton>
               <Button AutomationProperties.Name="{x:Bind Words.Share}" Click="OnShare" Style="{StaticResource IconButton}" ToolTipService.ToolTip="{x:Bind Words.Share}">
                 <FontIcon FontSize="16" Glyph="&#xE72D;" />

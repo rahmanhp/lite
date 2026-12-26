@@ -49,7 +49,7 @@
                   <TextBlock Style="{StaticResource Details}" Text="{x:Bind Details}" />
                 </StackPanel>
                 <ToggleButton x:Name="Save" Grid.Column="2" Click="OnSave" Tag="{x:Bind Id}">
-                  <FontIcon FontSize="16" Glyph="&#xE8A4;" />
+                  <FontIcon FontSize="16" Glyph="&#xE734;" />
                 </ToggleButton>
               </Grid>
               <TextBlock Text="{x:Bind Text}" TextWrapping="Wrap" />

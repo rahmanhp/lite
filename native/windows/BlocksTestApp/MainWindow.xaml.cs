@@ -894,6 +894,7 @@ public sealed partial class MainWindow : Window
         product.AddClick += (_, e) => added = e;
         await Show(product, ElementTheme.Light, 800, 760);
         expect(IsShown(product, "In your cart"), "The product does not say that it is in the cart");
+        expect(Find<RadioButton>(product).First().IsChecked == true, "The first color is not chosen");
         Find<RadioButtons>(product).First().SelectedIndex = 1;
         await Task.Delay(200);
         Find<NumberBox>(product).First().Value = 3;

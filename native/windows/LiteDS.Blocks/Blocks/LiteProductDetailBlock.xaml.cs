@@ -82,6 +82,8 @@ public sealed partial class LiteProductDetailBlock : UserControl
             Update();
             if (ColorPicker.ItemsSource is not null) return;
             ColorPicker.ItemsSource = Words.Colors.Select(color => color.Name).ToList();
+            // Without its buttons it would not show the choice.
+            ColorPicker.UpdateLayout();
             ColorPicker.SelectedIndex = 0;
         };
     }
