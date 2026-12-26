@@ -1,6 +1,7 @@
 /**
  * Builds the @liteds/* packages into packages/<name>/dist (git-ignored): the token packages and css from tokens/*.json and
- * src/styles/, react from src/components/ui (compiled with tsc), vue from packages/vue/src (Vite and vue-tsc). The CLI
+ * src/styles/, react from src/components/ui (compiled with tsc), vue from packages/vue/src (Vite and vue-tsc), astro from
+ * packages/astro/src (the `.astro` files as they are, the rest with tsc). The CLI
  * needs no build. Publish with
  * `npm publish packages/<name>` (dist-tag `next`).
  */
@@ -161,7 +162,49 @@ async function vue() {
   rmSync(stage, { recursive: true, force: true });
 }
 
-module.exports = { plainCss, tokens, reactNative, css, react, vue };
+/** Astro compiles `.astro` files in the project that uses them, so they ship as they are; the scripts and Preact parts are compiled. */
+function astro() {
+  const root = P("astro");
+  const dist = join(root, "dist");
+  const stage = join(root, ".stage");
+  fresh(dist);
+  fresh(stage);
+  for (const folder of ["ui", "lib"]) cpSync(join(root, "src", folder), join(stage, folder), { recursive: true });
+  const names = readdirSync(join(stage, "ui")).sort();
+  write(join(stage, "index.ts"), [...names.map((n) => `export * from "./ui/${n}";`), 'export * from "./lib/cn";', 'export { html } from "./lib/content";', ""].join("\n"));
+
+  const config = JSON.parse(readFileSync(join(root, "tsconfig.json"), "utf8"));
+  Object.assign(config.compilerOptions, {
+    noEmit: false,
+    allowImportingTsExtensions: false,
+    declaration: true,
+    outDir: dist,
+    rootDir: stage,
+    paths: { "@/lib/*": ["./lib/*"], "@/components/*": ["./*"] },
+  });
+  write(join(stage, "tsconfig.json"), JSON.stringify({ ...config, include: ["**/*.ts", "**/*.tsx"] }));
+  // `tsc` can't read them; the editor and `astro check` of a project can.
+  write(join(stage, "astro.d.ts"), 'declare module "*.astro" {\n  const Component: (props: Record<string, unknown>) => unknown;\n  export default Component;\n}\n');
+  execFileSync(join(ROOT, "node_modules/.bin/tsc"), ["-p", join(stage, "tsconfig.json")], { stdio: "inherit" });
+
+  for (const file of readdirSync(stage, { recursive: true }).filter((f) => f.endsWith(".astro"))) cpSync(join(stage, file), join(dist, file));
+  // The aliases mean nothing outside this repo, and Node-style resolution wants whole file names.
+  for (const file of readdirSync(dist, { recursive: true }).filter((f) => /\.(astro|js|d\.ts)$/.test(f))) {
+    const at = join(dist, file);
+    const full = (spec) => {
+      const target = spec.startsWith("@/") ? join(dist, spec.replace(/^@\/(components\/)?/, "")) : join(dirname(at), spec);
+      const found = [target, `${target}.js`, join(target, "index.js")].find((path) => /\.(astro|js)$/.test(path) && existsSync(path));
+      if (!found) throw new Error(`${file}: "${spec}" is not in the package`);
+      const path = relative(dirname(at), found).replaceAll("\\", "/");
+      return path.startsWith(".") ? path : `./${path}`;
+    };
+    const text = readFileSync(at, "utf8");
+    writeFileSync(at, text.replace(/((?:from |import\(|import )")((?:\.\.?\/|@\/)[^"]+)(")/g, (_, a, spec, b) => a + full(spec) + b));
+  }
+  rmSync(stage, { recursive: true, force: true });
+}
+
+module.exports = { plainCss, tokens, reactNative, css, react, vue, astro };
 
 async function main() {
   tokens();
@@ -169,9 +212,10 @@ async function main() {
   css();
   react();
   await vue();
+  astro();
   // The license travels with every package (git-ignored copies).
   for (const name of PACKAGES) cpSync(join(ROOT, "LICENSE"), P(name, "LICENSE"));
-  console.log("Built @liteds/tokens, tokens-react-native, css, react and vue into packages/*/dist");
+  console.log("Built @liteds/tokens, tokens-react-native, css, react, vue and astro into packages/*/dist");
 }
 
 if (require.main === module) {

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TeamCalendar as View } from "./TeamCalendar.tsx";
+
+/** When a team meets and who is away. Calendars go on and off, and an event opens beside the month. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-team-calendar {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TeamCalendar } from "./TeamCalendar.tsx";
+
+    define("liteds-team-calendar", TeamCalendar);
+  </script>
+</liteds-team-calendar>

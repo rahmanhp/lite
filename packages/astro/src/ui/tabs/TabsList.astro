@@ -1,0 +1,21 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Tabs as TabsPrimitive } from "@/lib/parts";
+import { LIST, type TabsStyle } from "./tabs";
+import { StyleContext } from "./context";
+
+/**
+ * Figma `Web / Tabs`: Line (2px `fg` underline on the selected tab) or Pill (selected tab on `bg` over `muted`).
+ * Tabs draw no focus ring or tint: Radix focuses a tab on click too (so `:focus-visible` matches a mouse click), and
+ * focus moves with the selection, so the selected tab's underline or pill already marks where the keyboard is.
+ */
+type Props = ComponentProps<typeof TabsPrimitive.List> & { variant?: TabsStyle };
+
+const { class: className, variant = "line", ...props } = Astro.props;
+const content = await StyleContext.provide(variant, () => Astro.slots.render("default"));
+---
+
+<TabsPrimitive.List data-slot="tabs-list" class={cn(LIST[variant], className)} {...props}>
+  <Fragment set:html={content} />
+</TabsPrimitive.List>

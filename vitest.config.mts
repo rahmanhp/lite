@@ -23,6 +23,7 @@ export default defineConfig({
         plugins: [vue()],
         test: { name: "vue", include: ["packages/vue/**/*.test.ts"] },
       },
+      "packages/astro/vitest.config.ts",
     ],
   },
 });

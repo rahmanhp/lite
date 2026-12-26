@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** Actions pinned to the bottom of the sheet. */
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div data-slot="sheet-footer" class={cn("mt-auto flex justify-end gap-2", className)} {...props}>
+  <slot />
+</div>

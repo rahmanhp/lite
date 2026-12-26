@@ -1,0 +1,72 @@
+{
+  "name": "@liteds/astro",
+  "version": "0.0.3",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://litedesignsystem.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahmanhp/lite.git",
+    "directory": "packages/astro"
+  },
+  "bugs": {
+    "url": "https://github.com/rahmanhp/lite/issues"
+  },
+  "author": "Rahman Haryanto",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css",
+    "*.astro",
+    "**/client.*",
+    "**/client/*"
+  ],
+  "description": "Lite Design System Astro components, accessible and built on Lite tokens.",
+  "keywords": [
+    "lite",
+    "design-system",
+    "astro",
+    "astro-component",
+    "withastro",
+    "components"
+  ],
+  "type": "module",
+  "files": [
+    "dist",
+    "styles.css",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./*/preact": {
+      "types": "./dist/ui/*/preact.d.ts",
+      "default": "./dist/ui/*/preact.js"
+    },
+    "./*": {
+      "types": "./dist/ui/*/index.d.ts",
+      "default": "./dist/ui/*/index.js"
+    }
+  },
+  "dependencies": {
+    "@liteds/css": "0.0.3",
+    "@liteds/icons": "0.0.2",
+    "@liteds/icons-astro": "0.0.2",
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extensions": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cobe": "2.1.0",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  }
+}

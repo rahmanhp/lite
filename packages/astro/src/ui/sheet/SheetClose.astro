@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Dialog as SheetPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof SheetPrimitive.Close>;
+---
+
+<SheetPrimitive.Close {...Astro.props}>
+  <slot />
+</SheetPrimitive.Close>

@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Toast as ToastPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof ToastPrimitive.Description>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<ToastPrimitive.Description class={cn("text-small text-fg-muted", className)} {...props}>
+  <slot />
+</ToastPrimitive.Description>

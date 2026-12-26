@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TagInput as View } from "./preact";
+
+/**
+ * Several short values in one field. Enter or a comma adds what was typed, a pasted list becomes many tags, and
+ * Backspace in the empty field goes back to the last tag.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-tag-input {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TagInput } from "./preact";
+
+    define("liteds-tag-input", TagInput);
+  </script>
+</liteds-tag-input>

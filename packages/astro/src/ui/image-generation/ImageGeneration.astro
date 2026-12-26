@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ImageGeneration as View } from "./preact";
+
+/**
+ * Images while they are made and after. The room for each one is there from the start, so nothing jumps; a field of
+ * dots moves while it waits, then the picture comes up from a blur. One image, or two to four to choose from.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-image-generation {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ImageGeneration } from "./preact";
+
+    define("liteds-image-generation", ImageGeneration);
+  </script>
+</liteds-image-generation>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { NotificationList as View } from "./preact";
+
+/** The list itself, for a page or a panel of your own. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-notification-list {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { NotificationList } from "./preact";
+
+    define("liteds-notification-list", NotificationList);
+  </script>
+</liteds-notification-list>

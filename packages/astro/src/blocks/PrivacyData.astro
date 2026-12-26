@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PrivacyData as View } from "./PrivacyData.tsx";
+
+/** Switches for optional data, a download of your own data, and closing the account. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-privacy-data {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PrivacyData } from "./PrivacyData.tsx";
+
+    define("liteds-privacy-data", PrivacyData);
+  </script>
+</liteds-privacy-data>

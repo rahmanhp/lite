@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** Figma `Web / Table`: an r8 `line` frame, a 40px `surface` header and 48px rows split by `line`. Scrolls sideways when narrow
+ * (`relative` keeps screen-reader-only text inside the scroll area). */
+type Props = HTMLAttributes<"table"> & { containerClassName?: string };
+
+const { class: className, containerClassName, ...props } = Astro.props;
+---
+
+<div data-slot="table" class={cn("relative w-full overflow-x-auto rounded-md border border-line", containerClassName)}>
+  <table class={cn("w-full border-collapse text-small text-fg", className)} {...props}>
+    <slot />
+  </table>
+</div>

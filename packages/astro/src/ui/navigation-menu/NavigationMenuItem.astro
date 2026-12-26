@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { NavigationMenu as NavPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof NavPrimitive.Item>;
+---
+
+<NavPrimitive.Item {...Astro.props}>
+  <slot />
+</NavPrimitive.Item>

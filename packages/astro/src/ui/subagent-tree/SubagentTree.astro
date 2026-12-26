@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SubagentTree as View } from "./preact";
+
+/**
+ * An agent and the agents it started, as a tree. Lines join each agent to its parent; the state, the task and the time
+ * are on one row. One Tab stop: the arrow keys move, open and close, and Enter picks an agent.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-subagent-tree {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SubagentTree } from "./preact";
+
+    define("liteds-subagent-tree", SubagentTree);
+  </script>
+</liteds-subagent-tree>

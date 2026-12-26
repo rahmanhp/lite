@@ -1,0 +1,25 @@
+---
+import { WarningStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { useField } from "./context";
+
+type Props = HTMLAttributes<"p">;
+
+const { class: className, ...props } = Astro.props;
+const { messageId, invalid } = useField();
+---
+
+<p
+  id={messageId}
+  data-slot="field-message"
+  class={cn(
+    "flex items-center gap-1 text-caption [&_svg]:size-3.5 [&_svg]:shrink-0",
+    invalid ? "text-danger" : "text-fg-muted",
+    className,
+  )}
+  {...props}
+>
+  {invalid && <WarningStrokeIcon aria-hidden="true" />}
+  <slot />
+</p>

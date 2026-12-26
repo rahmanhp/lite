@@ -1,0 +1,19 @@
+---
+import { archiveStrokeIcon, trashStrokeIcon } from "@liteds/icons";
+import { SwipeRow } from "@/components/ui/swipe-row";
+---
+
+<SwipeRow
+  trailing={[
+    { label: "Archive", icon: archiveStrokeIcon },
+    { label: "Delete", icon: trashStrokeIcon, tone: "danger" },
+  ]}
+>
+  <p class="p-4">Lunch on Friday?</p>
+</SwipeRow>
+
+<script>
+  document.addEventListener("liteds:select", (event) => {
+    console.log((event as CustomEvent).detail); // "Archive" or "Delete"
+  });
+</script>

@@ -1,0 +1,11 @@
+---
+import { ToolCall } from "@/components/ui/tool-call";
+---
+
+<ToolCall
+  name="Search files"
+  status="done"
+  details="3 files found"
+  input={{ query: "dark theme" }}
+  output={["tokens/color.json", "src/theme.ts", "src/header.tsx"]}
+/>

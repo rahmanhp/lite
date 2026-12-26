@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { LoadError as View } from "./LoadError.tsx";
+
+/** When a section fails to load: what happened in plain words, a retry that shows it is working, and details to share. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-load-error {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { LoadError } from "./LoadError.tsx";
+
+    define("liteds-load-error", LoadError);
+  </script>
+</liteds-load-error>

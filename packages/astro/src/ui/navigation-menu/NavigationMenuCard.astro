@@ -1,0 +1,15 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { NavigationMenu as NavPrimitive } from "@/lib/parts";
+
+/** A link inside an open menu: title and a muted description. */
+type Props = Omit<ComponentProps<typeof NavPrimitive.Link>, "title"> & { title: string; description?: string };
+
+const { class: className, title, description, ...props } = Astro.props;
+---
+
+<NavPrimitive.Link class={cn("flex w-56 flex-col gap-0.5 rounded-sm p-3 transition-colors hover:bg-muted", className)} {...props}>
+  <span class="text-small font-semibold text-fg">{title}</span>
+  {description && <span class="text-caption text-fg-muted">{description}</span>}
+</NavPrimitive.Link>

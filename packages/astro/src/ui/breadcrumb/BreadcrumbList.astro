@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+type Props = HTMLAttributes<"ol">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<ol data-slot="breadcrumb-list" class={cn("flex flex-wrap items-center gap-1.5 text-small text-fg-muted", className)} {...props}>
+  <slot />
+</ol>

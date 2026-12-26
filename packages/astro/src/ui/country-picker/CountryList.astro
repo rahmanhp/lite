@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CountryList as View } from "./preact";
+
+/** The search field and the list inside the panel. Shared by Country Picker and Phone Input. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onPick"] });
+---
+
+<liteds-country-list {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CountryList } from "./preact";
+
+    define("liteds-country-list", CountryList);
+  </script>
+</liteds-country-list>

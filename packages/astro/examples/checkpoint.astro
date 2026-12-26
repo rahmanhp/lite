@@ -1,0 +1,11 @@
+---
+import { Checkpoint } from "@/components/ui/checkpoint";
+---
+
+<Checkpoint title="Before the dark theme" details="9:41" warning="3 later messages and 4 changed files go away." onRestore />
+
+<script>
+  document.addEventListener("liteds:restore", () => {
+    // Bring the files back.
+  });
+</script>

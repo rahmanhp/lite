@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { NavigationContext, NavigationItem } from "./context";
+
+type Props = HTMLAttributes<"button">;
+
+const { id } = NavigationContext.use();
+const value = NavigationItem.use();
+---
+
+<button
+  type="button"
+  data-liteds-part="nav-trigger nav-stop"
+  data-value={value}
+  id={`${id}-trigger-${value}`}
+  data-state="closed"
+  aria-expanded="false"
+  aria-controls={`${id}-content-${value}`}
+  {...Astro.props}
+>
+  <slot />
+</button>

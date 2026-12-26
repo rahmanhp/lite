@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Heatmap as View } from "./preact";
+
+/** Heatmap: a grid where a darker cell is a higher number, to find busy hours or how groups come back over time. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-heatmap {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Heatmap } from "./preact";
+
+    define("liteds-heatmap", Heatmap);
+  </script>
+</liteds-heatmap>

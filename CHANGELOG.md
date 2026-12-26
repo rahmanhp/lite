@@ -20,6 +20,7 @@ All notable changes to this project will be documented in this file. See [standa
 * 21 components for navigation, overlays and feedback, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, such as Tree view, Page header, Dock, Lightbox, Coachmark, Notification center, Filter builder, Image cropper, Swipe row and Theme toggle, each with its own page
 * 26 components for effects and landing pages on the Web, such as Marquee, Bento grid, Text reveal, Typewriter, Animated beam, Border beam, Particles, Confetti, Globe, Device mock and Testimonial card, each with its own page and live demos. All of them respect the reduced motion setting. 24 of them are also in the native packages, on the systems where they make sense
 * Lite for Vue: `@liteds/vue` has all 198 Web components with the same names and props as React, and `npx @liteds/cli add` copies the components and the 132 blocks into a Vue or Nuxt project
+* Lite for Astro: `@liteds/astro` has all 198 Web components with the same names and props as React, with no integration to set up and JavaScript only where a component needs it, and `npx @liteds/cli add` copies the components and the 132 blocks into an Astro project
 * Longer durations and springs in the motion tokens
 * The site, the Lite logo and the Figma plugins are set in Lite Sans and Lite Mono, the new fonts of the Lite ecosystem
 * Links to Lite Fonts in the footer, the docs sidebar and the Lite ecosystem section on Home

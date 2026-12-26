@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+type Props = HTMLAttributes<"th">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<th
+  data-slot="table-head"
+  class={cn("h-10 px-4 text-left align-middle text-caption font-medium whitespace-nowrap text-fg-muted", className)}
+  {...props}
+>
+  <slot />
+</th>

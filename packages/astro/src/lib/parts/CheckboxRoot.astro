@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import HiddenField from "./HiddenField.astro";
+import { CheckContext } from "./context";
+
+type Props = Omit<HTMLAttributes<"button">, "value"> & {
+  checked?: boolean | "indeterminate";
+  defaultChecked?: boolean | "indeterminate";
+  required?: boolean;
+  /** Its name in the data of the form around it. */
+  name?: string;
+  value?: string;
+};
+
+const {
+  defaultChecked = false,
+  checked = defaultChecked,
+  required,
+  disabled = false,
+  name,
+  value = "on",
+  form,
+  ...props
+} = Astro.props;
+const state = checked === "indeterminate" ? checked : checked ? "checked" : "unchecked";
+const content = await CheckContext.provide({ state, disabled: Boolean(disabled) }, () => Astro.slots.render("default"));
+---
+
+<button
+  type="button"
+  role="checkbox"
+  data-liteds="check"
+  aria-checked={checked === "indeterminate" ? "mixed" : checked}
+  aria-required={required ? "true" : undefined}
+  data-state={state}
+  data-disabled={disabled ? "" : undefined}
+  {disabled}
+  {value}
+  {...props}
+>
+  <Fragment set:html={content} />
+</button>
+<HiddenField {name} {value} checked={checked === true} {required} disabled={Boolean(disabled)} form={form ?? undefined} />
+<script>
+  import "./client/controls";
+</script>

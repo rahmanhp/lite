@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { BillingHistory as View } from "./BillingHistory.tsx";
+
+/** Past invoices by year with a download for each, the next payment, and a way to pay one that failed. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-billing-history {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { BillingHistory } from "./BillingHistory.tsx";
+
+    define("liteds-billing-history", BillingHistory);
+  </script>
+</liteds-billing-history>

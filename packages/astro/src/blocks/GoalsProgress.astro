@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { GoalsProgress as View } from "./GoalsProgress.tsx";
+
+/** Goals with their number, target, owner and next step. The state comes from the pace, so nobody has to guess it. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-goals-progress {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { GoalsProgress } from "./GoalsProgress.tsx";
+
+    define("liteds-goals-progress", GoalsProgress);
+  </script>
+</liteds-goals-progress>

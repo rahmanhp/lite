@@ -1,0 +1,64 @@
+---
+import { useId } from "../render";
+import { SelectContext } from "./context";
+
+type Props = {
+  /** For scripts: `document.querySelector("#id").liteds.value`. */
+  id?: string;
+  value?: string;
+  defaultValue?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  /** Its name in the data of the form around it. */
+  name?: string;
+  disabled?: boolean;
+  required?: boolean;
+};
+
+const {
+  id,
+  defaultValue = "",
+  value = defaultValue,
+  defaultOpen = false,
+  open = defaultOpen,
+  name,
+  disabled = false,
+  required = false,
+} = Astro.props;
+const words = new Map<string, string>();
+const mark = `<!--${useId(Astro)}-->`;
+const own = useId(Astro);
+const html = await SelectContext.provide({ id: own, value, disabled, required, words, mark }, () =>
+  Astro.slots.render("default"),
+);
+// The closed field comes before the options, so it gets the words of the chosen one afterwards.
+const content = html.replace(mark, () => words.get(value) ?? "");
+---
+
+<liteds-root
+  id={id}
+  data-liteds="select"
+  data-value={value}
+  data-liteds-options={JSON.stringify({ open })}
+  style="display:contents"
+>
+  <Fragment set:html={content} />
+  {name && (
+    <select
+      aria-hidden="true"
+      tabindex="-1"
+      {name}
+      {required}
+      {disabled}
+      style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none"
+    >
+      <option value="" />
+      {[...words.keys()].map((key) => (
+        <option value={key} selected={key === value} />
+      ))}
+    </select>
+  )}
+  <script>
+    import "./client/select";
+  </script>
+</liteds-root>

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TimePicker as View } from "./preact";
+
+/**
+ * A time to type or to choose. Hour, minute and AM or PM are parts of one field: typing moves on to the next part, the
+ * up and down arrows change it, and the clock opens columns to choose from.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-time-picker {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TimePicker } from "./preact";
+
+    define("liteds-time-picker", TimePicker);
+  </script>
+</liteds-time-picker>

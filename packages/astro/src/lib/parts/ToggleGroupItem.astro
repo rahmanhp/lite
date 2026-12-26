@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { ToggleGroupContext } from "./context";
+
+type Props = Omit<HTMLAttributes<"button">, "value"> & { value: string };
+
+const { value, disabled: own, ...props } = Astro.props;
+const group = ToggleGroupContext.use();
+const on = group.values.includes(value);
+const disabled = group.disabled || Boolean(own);
+const first = group.items++ === 0;
+const state = group.type === "single" ? { role: "radio" as const, "aria-checked": on } : { "aria-pressed": on };
+---
+
+<button
+  type="button"
+  data-liteds-part="togglegroup-item"
+  {...state}
+  data-state={on ? "on" : "off"}
+  data-disabled={disabled ? "" : undefined}
+  {disabled}
+  {value}
+  tabindex={on || (!group.values.length && first) ? 0 : -1}
+  {...props}
+>
+  <slot />
+</button>

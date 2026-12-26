@@ -1,0 +1,111 @@
+---
+import { RobotStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { part, show } from "@/lib/render";
+import type { WorkStatus } from "../status-mark/status-mark";
+import { BADGE, LABELS } from "./agent-card";
+
+/**
+ * One agent: who it is, what it is for and what it does now. While it works, its dot sends out a ring and the activity
+ * line shimmers. The state is always written in words.
+ */
+type Props = Omit<HTMLAttributes<"article">, "children" | "role"> & {
+  name: string;
+  /** What this agent is for, in one line. */
+  role?: Content;
+  /** An icon or an image. A robot when left out. */
+  icon?: Content;
+  status?: WorkStatus;
+  /** What it does right now, or what came out. */
+  activity?: Content;
+  /** The tools it can use. */
+  tools?: string[];
+  /** Small facts in the footer, such as the model, the time and the cost. */
+  facts?: { label: string; value: Content }[];
+  /** Buttons, such as Open or Stop. */
+  actions?: Content;
+  labels?: Partial<typeof LABELS>;
+};
+
+const {
+  name,
+  role,
+  status = "pending",
+  tools = [],
+  facts = [],
+  labels,
+  class: className,
+  icon: _icon,
+  activity: _activity,
+  actions: _actions,
+  ...props
+} = Astro.props;
+const icon = await part(Astro, "icon");
+const activity = await part(Astro, "activity");
+const actions = await part(Astro, "actions");
+const l = { ...LABELS, ...labels };
+const working = status === "running";
+---
+
+<article
+  data-slot="agent-card"
+  data-status={status}
+  aria-label={name}
+  class={cn("flex w-full flex-col gap-3 rounded-lg border border-line bg-bg p-4 text-left", className)}
+  {...props}
+>
+  <header class="flex items-start gap-3">
+    <span
+      aria-hidden="true"
+      class="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted text-fg [&_img]:size-full [&_img]:object-cover [&_svg]:size-5"
+    >
+      {icon ?? <RobotStrokeIcon />}
+    </span>
+    <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+      <span class="truncate text-small font-medium text-fg">{name}</span>
+      {role && <span class="text-caption text-fg-muted">{role}</span>}
+    </span>
+    <span
+      role="status"
+      class={cn(
+        "inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full px-2 text-caption font-medium transition-colors",
+        BADGE[status],
+      )}
+    >
+      <span aria-hidden="true" class="relative flex size-1.5">
+        {working && <span class="absolute inset-0 animate-ping rounded-full bg-current" />}
+        <span class="relative size-1.5 rounded-full bg-current" />
+      </span>
+      {l.status[status]}
+    </span>
+  </header>
+  {activity && (
+    <p class={cn("text-small", status === "error" ? "text-danger" : "text-fg-muted")}>
+      {working ? <span class="animate-shimmer bg-shimmer">{activity}</span> : activity}
+    </p>
+  )}
+  {tools.length > 0 && (
+    <ul role="list" aria-label={l.tools} class="flex flex-wrap gap-1.5">
+      {tools.map((tool) => (
+        <li class="rounded-sm bg-muted px-1.5 py-0.5 text-caption text-fg-muted">{tool}</li>
+      ))}
+    </ul>
+  )}
+  {(facts.length > 0 || actions) && (
+    <footer class="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-3">
+      {facts.length > 0 && (
+        <dl class="flex flex-wrap gap-x-5 gap-y-1.5">
+          {facts.map((fact) => (
+            <div class="flex flex-col">
+              <dt class="text-caption text-fg-muted">{fact.label}</dt>
+              <dd class="text-caption font-medium text-fg tabular-nums">{show(fact.value)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {actions && <div class="ml-auto flex items-center gap-2">{actions}</div>}
+    </footer>
+  )}
+</article>

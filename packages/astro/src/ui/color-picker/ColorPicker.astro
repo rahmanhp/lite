@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ColorPicker as View } from "./preact";
+
+/** A color, shown as a swatch with its hex code. It opens a panel with an area, a hue slider, a hex field and presets. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-color-picker {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ColorPicker } from "./preact";
+
+    define("liteds-color-picker", ColorPicker);
+  </script>
+</liteds-color-picker>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ActivityFeed as View } from "./preact";
+
+/** What people did, newest first and by day. New items come in at the top. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-activity-feed {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ActivityFeed } from "./preact";
+
+    define("liteds-activity-feed", ActivityFeed);
+  </script>
+</liteds-activity-feed>

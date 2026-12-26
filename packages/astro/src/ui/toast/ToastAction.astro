@@ -1,0 +1,15 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Toast as ToastPrimitive } from "@/lib/parts";
+import { buttonVariants } from "../button/button";
+
+/** A small Secondary button; `altText` says how to do the same without the toast. */
+type Props = ComponentProps<typeof ToastPrimitive.Action>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<ToastPrimitive.Action class={cn(buttonVariants({ variant: "secondary", size: "sm" }), className)} {...props}>
+  <slot />
+</ToastPrimitive.Action>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SankeyChart as View } from "./preact";
+
+/** Sankey Chart: how an amount splits and joins on its way, such as from traffic source to page to result. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-sankey-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SankeyChart } from "./preact";
+
+    define("liteds-sankey-chart", SankeyChart);
+  </script>
+</liteds-sankey-chart>

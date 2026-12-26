@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PromptInput as View } from "./preact";
+
+/**
+ * Figma `Web / Prompt Input`: the field where people write to the assistant. Radius xl, `line-strong` border, a 2px
+ * `ring` around the whole field on focus. Enter sends, Shift+Enter starts a new line, Escape stops a reply.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange", "onFilesChange"] });
+---
+
+<liteds-prompt-input {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PromptInput } from "./preact";
+
+    define("liteds-prompt-input", PromptInput);
+  </script>
+</liteds-prompt-input>

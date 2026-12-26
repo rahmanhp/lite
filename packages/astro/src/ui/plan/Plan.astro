@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Plan as View } from "./preact";
+
+/**
+ * What the assistant wants to do, before it does it. Numbered steps on one line, which come in one by one while the
+ * plan is written; Start and Edit plan at the end. After Start the card stays as a record, without the buttons.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-plan {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Plan } from "./preact";
+
+    define("liteds-plan", Plan);
+  </script>
+</liteds-plan>

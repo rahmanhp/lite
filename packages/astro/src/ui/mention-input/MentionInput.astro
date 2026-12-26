@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { MentionInput as View } from "./preact";
+
+/**
+ * A text box where an @ opens a list of people. The names stand out in the text, the list opens at the caret, and the
+ * field grows with what is written.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-mention-input {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { MentionInput } from "./preact";
+
+    define("liteds-mention-input", MentionInput);
+  </script>
+</liteds-mention-input>

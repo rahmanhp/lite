@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { VerifyEmail as View } from "./VerifyEmail.tsx";
+
+/** After sign-up: where the link went, how long it works, and what to do when it does not arrive. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-verify-email {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { VerifyEmail } from "./VerifyEmail.tsx";
+
+    define("liteds-verify-email", VerifyEmail);
+  </script>
+</liteds-verify-email>

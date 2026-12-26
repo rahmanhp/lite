@@ -1,0 +1,11 @@
+---
+import { ClarifyingQuestion } from "@/components/ui/clarifying-question";
+---
+
+<ClarifyingQuestion question="Which format do you want?" answers={["Document", "Slides", "Spreadsheet"]} onSkip />
+
+<script>
+  document.addEventListener("liteds:send", (event) => {
+    console.log((event as CustomEvent).detail); // ["Slides"]
+  });
+</script>

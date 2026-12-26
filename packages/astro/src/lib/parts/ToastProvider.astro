@@ -1,0 +1,14 @@
+---
+import { ToastContext } from "./context";
+
+type Props = {
+  /** Milliseconds before a toast leaves. */ duration?: number;
+  /** Names the place of the toasts for screen readers. */ label?: string;
+};
+
+const content = await ToastContext.provide({ duration: Astro.props.duration, label: Astro.props.label }, () =>
+  Astro.slots.render("default"),
+);
+---
+
+<Fragment set:html={content} />

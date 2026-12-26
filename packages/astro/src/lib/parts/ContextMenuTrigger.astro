@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+import { css } from "../render";
+
+type Props = HTMLAttributes<"span"> & { asChild?: boolean; disabled?: boolean };
+
+const { style, disabled, ...props } = Astro.props;
+---
+
+<Element
+  as="span"
+  data-liteds-part="menu-area"
+  data-state="closed"
+  data-disabled={disabled ? "" : undefined}
+  {...props}
+  style={css("-webkit-touch-callout:none", style)}
+>
+  <slot />
+</Element>

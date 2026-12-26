@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { HoldToConfirm as View } from "./preact";
+
+/**
+ * A button that needs a long press, for something that can't be undone. It fills while people hold it and empties when
+ * they let go early. Space and Enter can be held as well; a press from a screen reader asks for a second one.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onConfirm"] });
+---
+
+<liteds-hold-to-confirm {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { HoldToConfirm } from "./preact";
+
+    define("liteds-hold-to-confirm", HoldToConfirm);
+  </script>
+</liteds-hold-to-confirm>

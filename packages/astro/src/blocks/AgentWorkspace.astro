@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AgentWorkspace as View } from "./AgentWorkspace.tsx";
+
+/** An agent at work: the conversation and its tasks on one side, what it makes on the other. Narrow screens switch between them. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-agent-workspace {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AgentWorkspace } from "./AgentWorkspace.tsx";
+
+    define("liteds-agent-workspace", AgentWorkspace);
+  </script>
+</liteds-agent-workspace>

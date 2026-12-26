@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { WebPreview as View } from "./preact";
+
+/**
+ * A page the assistant built, running in a small browser: an address, reload, and a switch between the widths of a
+ * desktop, a tablet and a phone. The page runs in a sandbox. It fills the height of its parent.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onAddressChange", "onDeviceChange"] });
+---
+
+<liteds-web-preview {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { WebPreview } from "./preact";
+
+    define("liteds-web-preview", WebPreview);
+  </script>
+</liteds-web-preview>

@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  data-slot="empty-state-icon"
+  aria-hidden="true"
+  class={cn("flex size-12 items-center justify-center rounded-full bg-muted text-fg-muted [&_svg]:size-6", className)}
+  {...props}
+>
+  <slot />
+</div>

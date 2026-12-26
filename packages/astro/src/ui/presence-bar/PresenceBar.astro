@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PresenceBar as View } from "./preact";
+
+/** Who has the same page open. Press the pictures for the names, and to follow someone. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-presence-bar {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PresenceBar } from "./preact";
+
+    define("liteds-presence-bar", PresenceBar);
+  </script>
+</liteds-presence-bar>

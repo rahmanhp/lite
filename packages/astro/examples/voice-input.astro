@@ -1,0 +1,18 @@
+---
+import { VoiceInput } from "@/components/ui/voice-input";
+---
+
+<VoiceInput />
+
+<script>
+  const input = document.querySelector("liteds-voice-input");
+  input?.addEventListener("liteds:start", async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      input.liteds?.update?.({ stream, status: "listening" });
+    } catch {
+      input.liteds?.update?.({ status: "error" });
+    }
+  });
+  input?.addEventListener("liteds:finish", () => input.liteds?.update?.({ status: "processing" }));
+</script>

@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { CheckContext } from "./context";
+
+type Props = HTMLAttributes<"span">;
+
+const { state, disabled } = CheckContext.use();
+---
+
+<span data-liteds-indicator="thumb" data-state={state} data-disabled={disabled ? "" : undefined} {...Astro.props}>
+  <slot />
+</span>

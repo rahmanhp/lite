@@ -1,0 +1,17 @@
+---
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import Page from "../../Page.astro";
+
+const blocks = import.meta.glob<{ default: AstroComponentFactory }>("../../../../src/blocks/*.astro", { eager: true });
+
+export function getStaticPaths() {
+  const names = Object.keys(import.meta.glob("../../../../src/blocks/*.astro"));
+  return names.map((path) => ({ params: { name: path.split("/").at(-1)!.replace(".astro", "") } }));
+}
+const { name } = Astro.params;
+const Block = blocks[`../../../../src/blocks/${name}.astro`].default;
+---
+
+<Page title={name}>
+  <Block />
+</Page>

@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+import { FoldContext } from "./context";
+
+type Props = HTMLAttributes<"button"> & { asChild?: boolean };
+
+const { id, open, disabled } = FoldContext.use();
+---
+
+<Element
+  as="button"
+  type={Astro.props.asChild ? undefined : "button"}
+  data-liteds-part="collapsible-trigger"
+  aria-controls={id}
+  aria-expanded={open}
+  data-state={open ? "open" : "closed"}
+  data-disabled={disabled ? "" : undefined}
+  {disabled}
+  {...Astro.props}
+>
+  <slot />
+</Element>

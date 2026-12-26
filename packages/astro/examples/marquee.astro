@@ -1,0 +1,11 @@
+---
+import { Marquee } from "@/components/ui/marquee";
+
+const names = ["Studio Kita", "Nusa", "Rumah Kopi"];
+---
+
+<Marquee aria-label="Companies that use it" role="group" duration={30} gap="3rem">
+  {names.map((name) => (
+    <span class="text-h4">{name}</span>
+  ))}
+</Marquee>

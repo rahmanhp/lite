@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TransferList as View } from "./preact";
+
+/**
+ * Two lists side by side, or one above the other where it is narrow. Check items and move them with the buttons
+ * between the lists, press Enter, or double-click one.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-transfer-list {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TransferList } from "./preact";
+
+    define("liteds-transfer-list", TransferList);
+  </script>
+</liteds-transfer-list>

@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import Element from "@/lib/Element.astro";
+
+type Props = HTMLAttributes<"a"> & { asChild?: boolean };
+
+const { class: className, asChild, ...props } = Astro.props;
+---
+
+<Element
+  as="a"
+  asChild={asChild}
+  data-slot="breadcrumb-link"
+  class={cn("rounded-sm transition-colors hover:text-fg", className)}
+  {...props}
+>
+  <slot />
+</Element>

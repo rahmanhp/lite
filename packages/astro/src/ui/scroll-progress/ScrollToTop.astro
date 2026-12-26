@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ScrollToTop as View } from "./preact";
+
+/** A round button that goes back to the top, with the progress as a ring around it. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-scroll-to-top {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ScrollToTop } from "./preact";
+
+    define("liteds-scroll-to-top", ScrollToTop);
+  </script>
+</liteds-scroll-to-top>

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SpeedDial as View } from "./preact";
+
+/**
+ * One round button that opens a few ways to start something. Place it in a corner with `className`
+ * (`fixed right-4 bottom-4`). It is a menu, so the arrow keys and Escape work.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onOpenChange", "onSelect"] });
+---
+
+<liteds-speed-dial {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SpeedDial } from "./preact";
+
+    define("liteds-speed-dial", SpeedDial);
+  </script>
+</liteds-speed-dial>

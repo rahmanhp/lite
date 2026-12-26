@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** A part that is in both the card and the dialog, such as the picture: give it the same `name` in both. */
+type Props = HTMLAttributes<"div"> & { name: string };
+
+const { name, ...props } = Astro.props;
+---
+
+<div data-liteds-morph={name} data-slot="morphing-dialog-part" {...props}>
+  <slot />
+</div>

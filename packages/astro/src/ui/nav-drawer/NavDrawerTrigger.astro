@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Dialog as DrawerPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof DrawerPrimitive.Trigger>;
+---
+
+<DrawerPrimitive.Trigger {...Astro.props}>
+  <slot />
+</DrawerPrimitive.Trigger>

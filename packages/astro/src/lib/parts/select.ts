@@ -1,0 +1,12 @@
+export { default as Root } from "./SelectRoot.astro";
+export { default as Trigger } from "./SelectTrigger.astro";
+export { default as Value } from "./SelectValue.astro";
+export { default as Icon } from "./SelectIcon.astro";
+export { default as Content } from "./SelectContent.astro";
+export { default as Viewport } from "./SelectViewport.astro";
+export { default as Item } from "./SelectItem.astro";
+export { default as ItemText } from "./SelectItemText.astro";
+export { default as ItemIndicator } from "./SelectItemIndicator.astro";
+export { default as Group } from "./MenuGroup.astro";
+export { default as Label } from "./MenuLabel.astro";
+export { default as Separator } from "./SelectSeparator.astro";

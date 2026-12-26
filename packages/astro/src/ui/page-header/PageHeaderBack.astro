@@ -1,0 +1,25 @@
+---
+import { ArrowLeftStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import Element from "@/lib/Element.astro";
+
+/** The way back to the page above, for pages without a Breadcrumb. */
+type Props = HTMLAttributes<"a"> & { asChild?: boolean };
+
+const { asChild, class: className, ...props } = Astro.props;
+---
+
+<Element
+  as="a"
+  asChild={asChild}
+  data-slot="page-header-back"
+  class={cn(
+    "group inline-flex w-fit items-center gap-1.5 rounded-sm text-small font-medium text-fg-muted transition-colors hover:text-fg",
+    className,
+  )}
+  {...props}
+>
+  <ArrowLeftStrokeIcon slot="before" aria-hidden="true" class="size-4 transition-transform group-hover:-translate-x-0.5" />
+  <slot />
+</Element>

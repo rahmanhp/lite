@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { SliderContext } from "./context";
+
+type Props = HTMLAttributes<"span">;
+
+const { vertical, disabled } = SliderContext.use();
+---
+
+<span data-disabled={disabled ? "" : undefined} data-orientation={vertical ? "vertical" : "horizontal"} {...Astro.props}>
+  <slot />
+</span>

@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { First } from "./context";
+import { SLOT } from "./input-otp";
+
+type Props = HTMLAttributes<"div"> & { index: number };
+
+const { index, class: className, ...props } = Astro.props;
+---
+
+<div data-slot="input-otp-slot" data-liteds-otp-slot={index} class={cn(SLOT, className)} {...props}>
+  {First.use()[index]}
+</div>

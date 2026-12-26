@@ -1,0 +1,19 @@
+---
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+---
+
+<Command label="Command menu">
+  <CommandInput aria-label="Search commands" placeholder="Type a command or search…" />
+  <CommandList label="Results">
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem value="New project">New project</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+
+<script>
+  document.addEventListener("liteds:select", (event) => {
+    console.log((event as CustomEvent).detail); // "New project"
+  });
+</script>

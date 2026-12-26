@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { DonutChart as View } from "./preact";
+
+/** Donut Chart: the parts of one whole, with the total in the middle and every part named beside it. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-donut-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { DonutChart } from "./preact";
+
+    define("liteds-donut-chart", DonutChart);
+  </script>
+</liteds-donut-chart>

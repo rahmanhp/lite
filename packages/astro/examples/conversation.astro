@@ -1,0 +1,21 @@
+---
+import { Conversation } from "@/components/ui/conversation";
+import { Message } from "@/components/ui/message";
+
+const messages = [
+  { from: "user", text: "What should I do first?" },
+  { from: "assistant", text: "Start with one goal and one date." },
+] as const;
+---
+
+<Conversation onReachStart>
+  {messages.map((message) => (
+    <Message from={message.from}>{message.text}</Message>
+  ))}
+</Conversation>
+
+<script>
+  document.addEventListener("liteds:reach-start", () => {
+    // Load older messages.
+  });
+</script>

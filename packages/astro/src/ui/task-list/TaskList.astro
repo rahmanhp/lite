@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TaskList as View } from "./preact";
+
+/**
+ * The work of an agent as a checklist that updates while it runs. The header holds the count and a thin bar, and
+ * closes the list to one line with the task that runs now. A finished task gets a drawn check and a line through it.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onOpenChange"] });
+---
+
+<liteds-task-list {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TaskList } from "./preact";
+
+    define("liteds-task-list", TaskList);
+  </script>
+</liteds-task-list>

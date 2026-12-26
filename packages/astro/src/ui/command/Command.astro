@@ -1,0 +1,18 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import CommandRoot from "./CommandRoot.astro";
+
+/** Figma `Web / Command`: search field over grouped results (Results or Empty); filters as you type. */
+type Props = ComponentProps<typeof CommandRoot>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<CommandRoot
+  data-slot="command"
+  class={cn("flex w-full flex-col overflow-hidden rounded-lg border border-line bg-bg text-fg shadow-md", className)}
+  {...props}
+>
+  <slot />
+</CommandRoot>

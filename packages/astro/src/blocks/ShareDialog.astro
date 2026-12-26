@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ShareDialog as View } from "./ShareDialog.tsx";
+
+/** Who can open a file: invite people with a role, change or remove access, and decide what the link does. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-share-dialog {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ShareDialog } from "./ShareDialog.tsx";
+
+    define("liteds-share-dialog", ShareDialog);
+  </script>
+</liteds-share-dialog>

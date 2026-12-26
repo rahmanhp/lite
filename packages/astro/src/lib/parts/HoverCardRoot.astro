@@ -1,0 +1,22 @@
+---
+type Props = {
+  id?: string;
+  /** Milliseconds before it opens and closes. */
+  openDelay?: number;
+  closeDelay?: number;
+};
+
+const { id, openDelay, closeDelay } = Astro.props;
+---
+
+<liteds-root
+  id={id}
+  data-liteds="hovercard"
+  data-liteds-options={JSON.stringify({ openDelay, closeDelay })}
+  style="display:contents"
+>
+  <slot />
+  <script>
+    import "./client/hover-card";
+  </script>
+</liteds-root>

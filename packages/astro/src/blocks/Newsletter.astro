@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Newsletter as View } from "./Newsletter.tsx";
+
+/** Sign up for a newsletter with one field. Mistakes and the next step show right under it. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-newsletter {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Newsletter } from "./Newsletter.tsx";
+
+    define("liteds-newsletter", Newsletter);
+  </script>
+</liteds-newsletter>

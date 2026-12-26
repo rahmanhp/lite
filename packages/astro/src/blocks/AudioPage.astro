@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AudioPage as View } from "./AudioPage.tsx";
+
+/** One episode to listen to, with its notes and its words, and the next ones below. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-audio-page {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AudioPage } from "./AudioPage.tsx";
+
+    define("liteds-audio-page", AudioPage);
+  </script>
+</liteds-audio-page>

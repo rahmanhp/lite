@@ -1,0 +1,15 @@
+---
+import { ChevronRightStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+type Props = HTMLAttributes<"li">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<li role="presentation" aria-hidden="true" class={cn("text-fg-subtle [&_svg]:size-3.5", className)} {...props}>
+  <slot>
+    <ChevronRightStrokeIcon />
+  </slot>
+</li>

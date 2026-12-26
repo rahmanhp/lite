@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+
+type Props = HTMLAttributes<"span"> & { asChild?: boolean };
+---
+
+<Element as="span" aria-hidden="true" {...Astro.props}>
+  <slot />
+</Element>

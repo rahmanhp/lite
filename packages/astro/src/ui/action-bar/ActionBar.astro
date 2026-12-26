@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ActionBar as View } from "./preact";
+
+/**
+ * What you can do with the selected rows or files. It comes up when something is selected and goes away with the
+ * selection, so the page itself never moves.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onClear"] });
+---
+
+<liteds-action-bar {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ActionBar } from "./preact";
+
+    define("liteds-action-bar", ActionBar);
+  </script>
+</liteds-action-bar>

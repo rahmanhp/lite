@@ -1,0 +1,25 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Toolbar as ToolbarPrimitive } from "@/lib/parts";
+
+/** A tool: an icon with an `aria-label`, or an icon with a short text. */
+type Props = ComponentProps<typeof ToolbarPrimitive.Button> & {
+  /** For a tool that is on or off, such as Bold. */
+  pressed?: boolean;
+};
+
+const { pressed, class: className, ...props } = Astro.props;
+---
+
+<ToolbarPrimitive.Button
+  data-slot="floating-toolbar-button"
+  aria-pressed={pressed}
+  class={cn(
+    "inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 text-small font-medium whitespace-nowrap transition-colors hover:bg-muted focus-visible:-outline-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-pressed:bg-primary-subtle aria-pressed:text-link [&_svg]:size-4 [&_svg]:shrink-0",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</ToolbarPrimitive.Button>

@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Select as SelectPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof SelectPrimitive.Group>;
+---
+
+<SelectPrimitive.Group {...Astro.props}>
+  <slot />
+</SelectPrimitive.Group>

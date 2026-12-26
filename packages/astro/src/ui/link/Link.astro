@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/cn";
+import Element from "@/lib/Element.astro";
+import { linkVariants } from "./link";
+
+type Props = HTMLAttributes<"a"> &
+  VariantProps<typeof linkVariants> & {
+    /** Render the child (for example Next.js `<Link>`) with the link styles. */
+    asChild?: boolean;
+  };
+
+const { class: className, tone, asChild = false, ...props } = Astro.props;
+---
+
+<Element as="a" asChild={asChild} data-slot="link" class={cn(linkVariants({ tone }), className)} {...props}>
+  <slot />
+</Element>

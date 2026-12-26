@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PeoplePicker as View } from "./preact";
+
+/** People to assign, invite or share with: type a name, choose from the list, and each one becomes a tag with a picture. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-people-picker {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PeoplePicker } from "./preact";
+
+    define("liteds-people-picker", PeoplePicker);
+  </script>
+</liteds-people-picker>

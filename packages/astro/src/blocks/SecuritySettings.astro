@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SecuritySettings as View } from "./SecuritySettings.tsx";
+
+/** Two-step sign-in, passkeys and the devices in use, each with a way to sign it out. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-security-settings {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SecuritySettings } from "./SecuritySettings.tsx";
+
+    define("liteds-security-settings", SecuritySettings);
+  </script>
+</liteds-security-settings>

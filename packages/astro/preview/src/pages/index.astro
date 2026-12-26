@@ -1,0 +1,24 @@
+---
+import Page from "../Page.astro";
+
+const names = Object.keys(import.meta.glob("../../../src/blocks/*.astro")).map((path) =>
+  path.split("/").at(-1)!.replace(".astro", ""),
+);
+---
+
+<Page title="Lite for Astro">
+  <ul class="grid w-full max-w-240 grid-cols-2 gap-2 text-small sm:grid-cols-4">
+    <li>
+      <a class="text-link hover:underline" href="/parts">
+        All parts
+      </a>
+    </li>
+    {names.map((name) => (
+      <li>
+        <a class="text-link hover:underline" href={`/block/${name}`}>
+          {name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</Page>

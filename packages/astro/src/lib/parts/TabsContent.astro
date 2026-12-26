@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+import { TabsContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & { value: string };
+
+const { value, style, ...props } = Astro.props;
+const { id, value: current, orientation } = TabsContext.use();
+const active = value === current;
+---
+
+<div
+  role="tabpanel"
+  data-liteds-part="tabs-content"
+  data-value={value}
+  id={`${id}-content-${value}`}
+  aria-labelledby={`${id}-trigger-${value}`}
+  data-state={active ? "active" : "inactive"}
+  data-orientation={orientation}
+  hidden={!active}
+  tabindex="0"
+  {...props}
+  style={css(active && "animation-duration:0s", style)}
+>
+  <slot />
+</div>

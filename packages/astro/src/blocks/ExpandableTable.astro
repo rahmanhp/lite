@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ExpandableTable as View } from "./ExpandableTable.tsx";
+
+/** A table whose rows open to show what is inside, so the overview stays short. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-expandable-table {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ExpandableTable } from "./ExpandableTable.tsx";
+
+    define("liteds-expandable-table", ExpandableTable);
+  </script>
+</liteds-expandable-table>

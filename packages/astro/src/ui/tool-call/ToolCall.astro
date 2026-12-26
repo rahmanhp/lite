@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ToolCall as View } from "./preact";
+
+/**
+ * Figma `Web / Tool Call`: one thing the assistant does with a tool. A bordered card (radius lg) with a 32px icon tile,
+ * the name and one line of details; the header opens the input and output. Closed by default, also after an error.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onOpenChange"] });
+---
+
+<liteds-tool-call {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ToolCall } from "./preact";
+
+    define("liteds-tool-call", ToolCall);
+  </script>
+</liteds-tool-call>

@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/**
+ * A row of big icons at the bottom of an app. The icon under the mouse grows, and its neighbors a little less. It stays
+ * still on touch screens and with reduced motion.
+ */
+type Props = HTMLAttributes<"nav"> & {
+  /** Names the dock for screen readers. */
+  "aria-label": string;
+  /** How much the item under the mouse grows: 1 turns it off. */
+  magnify?: number;
+};
+
+const { class: className, magnify = 1.4, ...props } = Astro.props;
+---
+
+<nav
+  data-slot="dock"
+  data-liteds="dock"
+  data-liteds-magnify={magnify}
+  class={cn("w-fit max-w-full rounded-xl border border-line bg-bg p-2 shadow-md", className)}
+  {...props}
+>
+  <ul class="flex h-11 items-end gap-1">
+    <slot />
+  </ul>
+  <script>
+    import "./client";
+  </script>
+</nav>

@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/**
+ * Figma `Web / Typing Indicator`: three dots in a message-shaped bubble (36px, radius xl, `muted`), with an optional
+ * label. It fades in after 300ms, so a fast reply never makes it flash.
+ */
+type Props = Omit<HTMLAttributes<"div">, "children"> & {
+  /** Text next to the dots, such as "Thinking". */
+  label?: string;
+  /** What screen readers hear when there is no visible label. */
+  "aria-label"?: string;
+};
+
+const { label, "aria-label": name = "Typing", class: className, ...props } = Astro.props;
+---
+
+<div
+  data-slot="typing-indicator"
+  role="status"
+  class={cn(
+    "inline-flex h-9 w-fit animate-typing-in items-center gap-2.5 rounded-xl bg-muted px-3 text-small text-fg-muted motion-reduce:animate-none",
+    className,
+  )}
+  {...props}
+>
+  <span aria-hidden="true" class="flex items-center gap-1">
+    {["", "[animation-delay:150ms]", "[animation-delay:300ms]"].map((delay) => (
+      <span class={cn("size-1.5 animate-typing-dot rounded-full bg-fg-muted motion-reduce:animate-none", delay)} />
+    ))}
+  </span>
+  {label ? <span>{label}</span> : <span class="sr-only">{name}</span>}
+</div>

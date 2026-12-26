@@ -108,7 +108,7 @@ export function VideoPlayer({ src, title, poster, captions = [], loop, preload =
       onPointerMove={wake}
       onFocus={wake}
       className={cn(
-        "group/video @container relative isolate aspect-16/9 w-full overflow-hidden rounded-lg bg-(--liteds-black) text-left text-(--liteds-white) [&:fullscreen]:rounded-none",
+        "group/video @container relative isolate aspect-16/9 w-full overflow-hidden rounded-lg bg-(--liteds-neutral-950) text-left text-(--liteds-white) [&:fullscreen]:rounded-none",
         hidden && "cursor-none",
         className,
       )}
@@ -139,7 +139,7 @@ export function VideoPlayer({ src, title, poster, captions = [], loop, preload =
       )}
       <div
         className={cn(
-          "absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-(--liteds-black)/80 to-transparent px-3 pt-10 pb-2 transition-opacity duration-(--duration-slow) focus-within:opacity-100",
+          "absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-(--liteds-neutral-950)/80 to-transparent px-3 pt-10 pb-2 transition-opacity duration-(--duration-slow) focus-within:opacity-100",
           hidden && "pointer-events-none opacity-0",
           !started && "invisible",
         )}

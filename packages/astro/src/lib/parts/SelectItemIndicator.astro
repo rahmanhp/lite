@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { OptionContext } from "./context";
+
+type Props = HTMLAttributes<"span">;
+
+const { chosen } = OptionContext.use();
+---
+
+<span aria-hidden="true" data-liteds-part="select-indicator" hidden={!chosen} {...Astro.props}>
+  <slot />
+</span>

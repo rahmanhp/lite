@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ArtifactPanel as View } from "./preact";
+
+/**
+ * The place for work that is too big for a message: a page, a document, a drawing. A bar with the title, the version
+ * and what you can do with it, then the work itself, as a preview or as code. It fills the height of its parent.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onVersionChange", "onExpandedChange"] });
+---
+
+<liteds-artifact-panel {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ArtifactPanel } from "./preact";
+
+    define("liteds-artifact-panel", ArtifactPanel);
+  </script>
+</liteds-artifact-panel>

@@ -1,0 +1,18 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { DropdownMenu as MenuPrimitive } from "@/lib/parts";
+import { menuItem, menuItemDanger, menuItemDisabled } from "../overlay-styles/overlay-styles";
+
+type Props = ComponentProps<typeof MenuPrimitive.Item> & { tone?: "default" | "danger" };
+
+const { class: className, tone = "default", ...props } = Astro.props;
+---
+
+<MenuPrimitive.Item
+  data-slot="dropdown-menu-item"
+  class={cn(menuItem, menuItemDisabled, tone === "danger" && menuItemDanger, className)}
+  {...props}
+>
+  <slot />
+</MenuPrimitive.Item>

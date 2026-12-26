@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ResearchReport as View } from "./ResearchReport.tsx";
+
+/** Research in three moments: a plan to agree on, the work while it runs, and a report with a source for every claim. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-research-report {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ResearchReport } from "./ResearchReport.tsx";
+
+    define("liteds-research-report", ResearchReport);
+  </script>
+</liteds-research-report>

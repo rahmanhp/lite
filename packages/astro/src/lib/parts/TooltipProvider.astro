@@ -1,0 +1,12 @@
+---
+import { TooltipDelay } from "./context";
+
+type Props = { delayDuration?: number; skipDelayDuration?: number };
+
+const { delayDuration = 700, skipDelayDuration = 300 } = Astro.props;
+const content = await TooltipDelay.provide({ delay: delayDuration, skip: skipDelayDuration }, () =>
+  Astro.slots.render("default"),
+);
+---
+
+<Fragment set:html={content} />

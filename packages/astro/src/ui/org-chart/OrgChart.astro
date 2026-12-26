@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { OrgChart as View } from "./preact";
+
+/** Who works with whom, from the top down. Each team opens and closes. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-org-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { OrgChart } from "./preact";
+
+    define("liteds-org-chart", OrgChart);
+  </script>
+</liteds-org-chart>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PlanComparison as View } from "./PlanComparison.tsx";
+
+/** Plans side by side, line by line, for people who want to be sure. The price follows how they pay. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-plan-comparison {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PlanComparison } from "./PlanComparison.tsx";
+
+    define("liteds-plan-comparison", PlanComparison);
+  </script>
+</liteds-plan-comparison>

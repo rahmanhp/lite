@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { part } from "@/lib/render";
+
+/** The square stage of the orbits. Put one or more OrbitRing in it. */
+type Props = HTMLAttributes<"div"> & {
+  /** What stands in the middle, such as a logo. */
+  center?: Content;
+};
+
+const { class: className, center: _center, ...props } = Astro.props;
+const center = await part(Astro, "center");
+---
+
+<div
+  data-slot="orbiting-circles"
+  class={cn("@container relative flex aspect-square w-full max-w-96 items-center justify-center", className)}
+  {...props}
+>
+  <slot />
+  {center && <div class="relative">{center}</div>}
+</div>

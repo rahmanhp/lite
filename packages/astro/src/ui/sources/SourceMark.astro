@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SourceMark as View } from "./preact";
+
+/** Figma `Web / Sources` Type=Inline: a 20px number after the sentence it supports; it opens that one source. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-source-mark {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SourceMark } from "./preact";
+
+    define("liteds-source-mark", SourceMark);
+  </script>
+</liteds-source-mark>

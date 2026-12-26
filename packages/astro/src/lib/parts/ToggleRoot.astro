@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"button"> & { pressed?: boolean; defaultPressed?: boolean };
+
+const { defaultPressed = false, pressed = defaultPressed, disabled, ...props } = Astro.props;
+---
+
+<button
+  type="button"
+  data-liteds="toggle"
+  aria-pressed={pressed}
+  data-state={pressed ? "on" : "off"}
+  data-disabled={disabled ? "" : undefined}
+  {disabled}
+  {...props}
+>
+  <slot />
+</button>
+<script>
+  import "./client/controls";
+</script>

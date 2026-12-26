@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PaymentMethods as View } from "./PaymentMethods.tsx";
+
+/** Saved ways to pay: which one is charged, which one needs an update, and a menu for the rest. The default stays. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-payment-methods {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PaymentMethods } from "./PaymentMethods.tsx";
+
+    define("liteds-payment-methods", PaymentMethods);
+  </script>
+</liteds-payment-methods>

@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+import { TabsContext } from "./context";
+
+type Props = HTMLAttributes<"div">;
+
+const { orientation } = TabsContext.use();
+const { style, ...props } = Astro.props;
+---
+
+<div
+  role="tablist"
+  data-liteds-part="tabs-list"
+  tabindex="-1"
+  aria-orientation={orientation}
+  data-orientation={orientation}
+  {...props}
+  style={css("outline:none", style)}
+>
+  <slot />
+</div>

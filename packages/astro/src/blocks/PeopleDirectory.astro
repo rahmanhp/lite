@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PeopleDirectory as View } from "./PeopleDirectory.tsx";
+
+/** Everyone in the company: search by name, role or city, and narrow it down by team or by who is in today. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-people-directory {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PeopleDirectory } from "./PeopleDirectory.tsx";
+
+    define("liteds-people-directory", PeopleDirectory);
+  </script>
+</liteds-people-directory>

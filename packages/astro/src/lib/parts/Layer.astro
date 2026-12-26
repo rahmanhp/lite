@@ -1,0 +1,10 @@
+---
+import { LAYER_STYLE } from "../browser/style";
+
+/** Shown above everything else on the page by the browser itself, right where it is written. */
+type Props = Record<never, never>;
+---
+
+<div popover="manual" data-liteds-layer style={LAYER_STYLE}>
+  <slot />
+</div>

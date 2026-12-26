@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Particles as View } from "./preact";
+
+/**
+ * Small dots that drift behind something. The color is the text color of the canvas, such as `text-link`. It rests while
+ * it is not on the screen, and with reduced motion the dots stand still.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-particles {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Particles } from "./preact";
+
+    define("liteds-particles", Particles);
+  </script>
+</liteds-particles>

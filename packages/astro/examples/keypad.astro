@@ -1,0 +1,12 @@
+---
+import { Keypad } from "@/components/ui/keypad";
+---
+
+<Keypad id="pin" aria-label="PIN" length={4} />
+
+<script>
+  document.addEventListener("liteds:complete", (event) => {
+    if ((event as CustomEvent).detail === "1234") return;
+    document.querySelector("liteds-keypad")?.liteds?.update?.({ value: "", invalid: true });
+  });
+</script>

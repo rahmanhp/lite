@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Popover as PopoverPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof PopoverPrimitive.Trigger>;
+---
+
+<PopoverPrimitive.Trigger {...Astro.props}>
+  <slot />
+</PopoverPrimitive.Trigger>

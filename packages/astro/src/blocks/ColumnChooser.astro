@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ColumnChooser as View } from "./ColumnChooser.tsx";
+
+/** A table that shows only what people need: they pick the columns and put them in their own order. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-column-chooser {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ColumnChooser } from "./ColumnChooser.tsx";
+
+    define("liteds-column-chooser", ColumnChooser);
+  </script>
+</liteds-column-chooser>

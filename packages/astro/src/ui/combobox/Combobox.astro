@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Combobox as View } from "./preact";
+
+/**
+ * Figma `Web / Combobox`: a 36px search field that filters a Material/Overlay list as you type (Closed, Open,
+ * No results). The chosen option shows a check; picking one fills the field with its label.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-combobox {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Combobox } from "./preact";
+
+    define("liteds-combobox", Combobox);
+  </script>
+</liteds-combobox>

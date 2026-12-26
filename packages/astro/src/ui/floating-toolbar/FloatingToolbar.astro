@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { Toolbar as ToolbarPrimitive } from "@/lib/parts";
+import { show } from "@/lib/render";
+import { LABELS } from "./floating-toolbar";
+
+/**
+ * Tools that come up over the text people select in it. The bar stays inside the text's own width and goes under the
+ * selection when there is no room above. Alt + F10 moves to it from the keyboard, Escape puts it away. It sends
+ * `liteds:selection-change` with the selected text, and "" when nothing is selected.
+ */
+type Props = HTMLAttributes<"div"> & {
+  /** The buttons, FloatingToolbarButton and FloatingToolbarSeparator: a slot. */
+  toolbar?: Content;
+  labels?: Partial<typeof LABELS>;
+};
+
+const { toolbar, labels, class: className, ...props } = Astro.props;
+const l = { ...LABELS, ...labels };
+---
+
+<div data-slot="floating-toolbar" data-liteds="floatingtoolbar" class={cn("relative", className)} {...props}>
+  <div data-liteds-part="floatingtoolbar-text">
+    <slot />
+  </div>
+  <div hidden data-liteds-part="floatingtoolbar-place" class="absolute z-20 w-max max-w-full -translate-x-1/2">
+    <ToolbarPrimitive.Root aria-label={l.toolbar}>
+      <div class="flex animate-pop-in items-center gap-0.5 overflow-x-auto rounded-lg border border-line bg-bg p-1 text-fg shadow-md">
+        <slot name="toolbar">{show(toolbar)}</slot>
+      </div>
+    </ToolbarPrimitive.Root>
+  </div>
+  <script>
+    import "./client";
+  </script>
+</div>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Leaderboard as View } from "./preact";
+
+/** People or teams by score, with their place and how it changed. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { show: { renderEnd: { items: ["entries"], by: "id" } } });
+---
+
+<liteds-leaderboard {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Leaderboard } from "./preact";
+
+    define("liteds-leaderboard", Leaderboard);
+  </script>
+</liteds-leaderboard>

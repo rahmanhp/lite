@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { EditableSheet as View } from "./EditableSheet.tsx";
+
+/** A small spreadsheet with totals. Changes wait in a bar at the bottom until people save or discard them. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-editable-sheet {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { EditableSheet } from "./EditableSheet.tsx";
+
+    define("liteds-editable-sheet", EditableSheet);
+  </script>
+</liteds-editable-sheet>

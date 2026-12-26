@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ProfileSettings as View } from "./ProfileSettings.tsx";
+
+/** Photo, name, role and time zone, with a save bar that appears only when something changed. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-profile-settings {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ProfileSettings } from "./ProfileSettings.tsx";
+
+    define("liteds-profile-settings", ProfileSettings);
+  </script>
+</liteds-profile-settings>

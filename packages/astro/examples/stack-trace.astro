@@ -1,0 +1,20 @@
+---
+import { StackTrace } from "@/components/ui/stack-trace";
+
+const stack = `TypeError: The total is not a number
+    at total (src/cart.ts:9:14)
+    at checkout (src/checkout.ts:21:3)`;
+---
+
+<StackTrace
+  stack={stack}
+  excerpt={{ start: 7, line: 9, code: "const items = cart.items;\nconst sum = add(items);\nreturn sum.toFixed(2);" }}
+  onOpen
+/>
+
+<script>
+  document.addEventListener("liteds:open", (event) => {
+    const { file, line } = (event as CustomEvent).detail;
+    location.href = `vscode://file/${file}:${line}`;
+  });
+</script>

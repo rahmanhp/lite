@@ -1,0 +1,23 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { VoiceOrb as View } from "./preact";
+
+/**
+ * The face of a voice conversation: a ball of slowly turning color. It breathes when it is ready, swells with the voice
+ * while it listens or speaks, and turns fast while it thinks. With reduced motion it stands still and only the words
+ * change.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-voice-orb {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { VoiceOrb } from "./preact";
+
+    define("liteds-voice-orb", VoiceOrb);
+  </script>
+</liteds-voice-orb>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ProductTour as View } from "./ProductTour.tsx";
+
+/** A short tour on top of the real screen. It starts when people ask for it, and they can leave at any stop. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-product-tour {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ProductTour } from "./ProductTour.tsx";
+
+    define("liteds-product-tour", ProductTour);
+  </script>
+</liteds-product-tour>

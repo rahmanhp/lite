@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "@/lib/render";
+
+/** Figma `Web / Aspect Ratio`: keeps media at a ratio such as 16 / 9, 4 / 3 or 1. */
+type Props = HTMLAttributes<"div"> & { ratio?: number };
+
+const { ratio = 1, style, ...props } = Astro.props;
+---
+
+<div style={css({ position: "relative", width: "100%", paddingBottom: `${100 / ratio}%` })}>
+  <div data-slot="aspect-ratio" {...props} style={css(style, { position: "absolute", inset: 0 })}>
+    <slot />
+  </div>
+</div>

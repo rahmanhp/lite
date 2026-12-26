@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+import { SliderContext } from "./context";
+
+type Props = HTMLAttributes<"span">;
+
+const { style, ...props } = Astro.props;
+const { values, min, max, vertical, disabled } = SliderContext.use();
+const parts = values.map((value) => (max === min ? 0 : ((value - min) / (max - min)) * 100));
+const [from, to] = [`${parts.length > 1 ? Math.min(...parts) : 0}%`, `${100 - Math.max(...parts)}%`];
+---
+
+<span
+  data-liteds-part="slider-range"
+  data-disabled={disabled ? "" : undefined}
+  data-orientation={vertical ? "vertical" : "horizontal"}
+  {...props}
+  style={css(style, vertical ? { bottom: from, top: to } : { left: from, right: to })}
+>
+  <slot />
+</span>

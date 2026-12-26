@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SignUp as View } from "./SignUp.tsx";
+
+/** Split layout: a product message beside the form; the form alone on narrow screens. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-sign-up {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SignUp } from "./SignUp.tsx";
+
+    define("liteds-sign-up", SignUp);
+  </script>
+</liteds-sign-up>

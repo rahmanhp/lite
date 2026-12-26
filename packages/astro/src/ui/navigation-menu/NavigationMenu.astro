@@ -1,0 +1,23 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { NavigationMenu as NavPrimitive } from "@/lib/parts";
+import { floatingPanel } from "../overlay-styles/overlay-styles";
+
+/** Figma `Web / Navigation Menu`: 36px top-level items; menus open in a Material/Overlay panel below. */
+type Props = ComponentProps<typeof NavPrimitive.Root>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<NavPrimitive.Root data-slot="navigation-menu" class={cn("relative flex", className)} {...props}>
+  <slot />
+  <div class="absolute top-full left-0 z-50 pt-2">
+    <NavPrimitive.Viewport
+      class={cn(
+        floatingPanel,
+        "h-(--radix-navigation-menu-viewport-height) w-(--radix-navigation-menu-viewport-width) overflow-hidden transition-[width,height]",
+      )}
+    />
+  </div>
+</NavPrimitive.Root>

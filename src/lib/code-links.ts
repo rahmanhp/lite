@@ -9,6 +9,7 @@ const LITE_PACKAGES = [
   "@liteds/css",
   "@liteds/react",
   "@liteds/vue",
+  "@liteds/astro",
   "LiteDS",
   "LiteDSComponents",
   "LiteDSBlocks",

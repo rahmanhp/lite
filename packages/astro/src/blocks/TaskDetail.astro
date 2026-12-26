@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TaskDetail as View } from "./TaskDetail.tsx";
+
+/** One task in full: a name to edit in place, steps, the talk about it, and the facts on the side. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-task-detail {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TaskDetail } from "./TaskDetail.tsx";
+
+    define("liteds-task-detail", TaskDetail);
+  </script>
+</liteds-task-detail>

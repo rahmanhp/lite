@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ProjectTimeline as View } from "./ProjectTimeline.tsx";
+
+/** The plan of a project over time. Moving a task tells at once if the promised date still holds. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-project-timeline {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ProjectTimeline } from "./ProjectTimeline.tsx";
+
+    define("liteds-project-timeline", ProjectTimeline);
+  </script>
+</liteds-project-timeline>

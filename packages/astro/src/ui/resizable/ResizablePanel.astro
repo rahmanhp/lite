@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "@/lib/render";
+
+/** Sizes are percentages of the group. */
+type Props = HTMLAttributes<"div"> & {
+  defaultSize?: number | string;
+  minSize?: number | string;
+  maxSize?: number | string;
+};
+
+const { defaultSize, minSize = 0, maxSize = 100, style, ...props } = Astro.props;
+const size = defaultSize === undefined ? undefined : parseFloat(String(defaultSize));
+---
+
+<div
+  data-slot="resizable-panel"
+  data-liteds-part="resizable-panel"
+  data-min={parseFloat(String(minSize))}
+  data-max={parseFloat(String(maxSize))}
+  style={`display:flex;min-width:0;min-height:0;flex:${size ?? 50} 1 0px`}
+>
+  <div {...props} style={css("flex-grow:1;max-width:100%;max-height:100%;overflow:auto", style)}>
+    <slot />
+  </div>
+</div>

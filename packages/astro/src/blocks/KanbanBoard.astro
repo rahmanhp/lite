@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { KanbanBoard as View } from "./KanbanBoard.tsx";
+
+/** One project as a board. Cards move between columns, and one press shows the tasks of one person. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-kanban-board {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { KanbanBoard } from "./KanbanBoard.tsx";
+
+    define("liteds-kanban-board", KanbanBoard);
+  </script>
+</liteds-kanban-board>

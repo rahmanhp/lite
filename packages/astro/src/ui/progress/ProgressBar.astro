@@ -1,0 +1,22 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Progress as ProgressPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof ProgressPrimitive.Root> & { value: number };
+
+const { class: className, value, ...props } = Astro.props;
+---
+
+<ProgressPrimitive.Root
+  data-slot="progress"
+  {value}
+  max={100}
+  class={cn("relative h-1.5 w-full overflow-hidden rounded-full bg-muted", className)}
+  {...props}
+>
+  <ProgressPrimitive.Indicator
+    class={cn("h-full rounded-full transition-[width]", value >= 100 ? "bg-success" : "bg-primary")}
+    style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
+  />
+</ProgressPrimitive.Root>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AppearanceSettings as View } from "./AppearanceSettings.tsx";
+
+/** Theme, text size and density, with a preview that follows each choice before it is used. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-appearance-settings {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AppearanceSettings } from "./AppearanceSettings.tsx";
+
+    define("liteds-appearance-settings", AppearanceSettings);
+  </script>
+</liteds-appearance-settings>

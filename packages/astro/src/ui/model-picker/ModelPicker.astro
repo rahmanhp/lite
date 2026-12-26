@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ModelPicker as View } from "./preact";
+
+/**
+ * Figma `Web / Model Picker`: a 32px ghost trigger with the model in use, and a 280px menu where each option has a
+ * name and a line on what it is good at. A single choice list: arrows move, Enter chooses, Escape closes.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-model-picker {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ModelPicker } from "./preact";
+
+    define("liteds-model-picker", ModelPicker);
+  </script>
+</liteds-model-picker>

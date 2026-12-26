@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+type Props = HTMLAttributes<"td">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<td data-slot="table-cell" class={cn("h-12 px-4 align-middle whitespace-nowrap", className)} {...props}>
+  <slot />
+</td>

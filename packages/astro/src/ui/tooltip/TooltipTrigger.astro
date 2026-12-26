@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Tooltip as TooltipPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof TooltipPrimitive.Trigger>;
+---
+
+<TooltipPrimitive.Trigger {...Astro.props}>
+  <slot />
+</TooltipPrimitive.Trigger>

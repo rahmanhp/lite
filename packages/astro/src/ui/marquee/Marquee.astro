@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Marquee as View } from "./preact";
+
+/**
+ * A row that runs past without an end, such as logos or quotes. It stops under the mouse, while something in it has the
+ * focus, and with its pause button. With reduced motion it stands still and scrolls by hand.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-marquee {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Marquee } from "./preact";
+
+    define("liteds-marquee", Marquee);
+  </script>
+</liteds-marquee>

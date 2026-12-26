@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Offline as View } from "./Offline.tsx";
+
+/** Offline without panic: work goes on, the waiting changes are listed, and they are sent when the connection is back. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-offline {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Offline } from "./Offline.tsx";
+
+    define("liteds-offline", Offline);
+  </script>
+</liteds-offline>

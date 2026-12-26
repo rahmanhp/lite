@@ -1,0 +1,35 @@
+---
+import { Button } from "@/components/ui/button";
+import {
+  Toast,
+  ToastAction,
+  ToastBody,
+  ToastClose,
+  ToastDescription,
+  ToastProvider,
+  ToastTitle,
+  ToastViewport,
+} from "@/components/ui/toast";
+---
+
+<Button id="archive">Archive</Button>
+
+<ToastProvider label="Notifications">
+  <Toast id="archived">
+    <ToastBody>
+      <ToastTitle>Message archived</ToastTitle>
+      <ToastDescription>You can find it in Archive.</ToastDescription>
+    </ToastBody>
+    <ToastAction altText="Undo archiving the message">Undo</ToastAction>
+    <ToastClose aria-label="Close" />
+  </Toast>
+  <ToastViewport />
+</ToastProvider>
+
+<script>
+  const toast = document.querySelector("#archived")!;
+  document.querySelector("#archive")?.addEventListener("click", () => (toast.liteds!.open = true));
+  toast.addEventListener("liteds:action", () => {
+    // Undo it.
+  });
+</script>

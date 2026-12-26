@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Transcript as View } from "./preact";
+
+/**
+ * What was said, by whom and when. With a recording, it lights up the words as they play, scrolls along, and plays from
+ * any line. Live, new lines come in at the end and words that can still change are muted.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-transcript {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Transcript } from "./preact";
+
+    define("liteds-transcript", Transcript);
+  </script>
+</liteds-transcript>

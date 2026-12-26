@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { EditableGrid as View } from "./preact";
+
+/**
+ * A table people type in, like a spreadsheet. The arrow keys go from cell to cell, typing or Enter changes one, and copy,
+ * paste and undo work as they expect.
+ */
+type Props = IslandProps<typeof View, "onAddRow">;
+
+const { html, ...host } = await island(Astro, View, { events: ["onRowsChange"] });
+---
+
+<liteds-editable-grid {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { EditableGrid } from "./preact";
+
+    define("liteds-editable-grid", EditableGrid);
+  </script>
+</liteds-editable-grid>

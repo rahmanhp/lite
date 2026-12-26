@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { NavigationMenu as NavPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof NavPrimitive.List>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<NavPrimitive.List data-slot="navigation-menu-list" class={cn("flex items-center gap-1", className)} {...props}>
+  <slot />
+</NavPrimitive.List>

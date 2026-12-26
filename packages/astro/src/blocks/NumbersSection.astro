@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { NumbersSection as View } from "./NumbersSection.tsx";
+
+/** Four numbers that say how you are doing. They count up once, when people reach them. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-numbers-section {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { NumbersSection } from "./NumbersSection.tsx";
+
+    define("liteds-numbers-section", NumbersSection);
+  </script>
+</liteds-numbers-section>

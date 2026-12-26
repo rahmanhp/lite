@@ -1,0 +1,18 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { ToggleGroup as ToggleGroupPrimitive } from "@/lib/parts";
+import Provide from "@/lib/Provide.astro";
+import { toggleGroupVariants } from "./toggle-group";
+import { type Size, SizeContext } from "./context";
+
+type Props = ComponentProps<typeof ToggleGroupPrimitive.Root> & { size?: Size };
+
+const { class: className, size = "md", ...props } = Astro.props;
+---
+
+<ToggleGroupPrimitive.Root data-slot="toggle-group" class={cn(toggleGroupVariants({ size }), className)} {...props}>
+  <Provide context={SizeContext} value={size}>
+    <slot />
+  </Provide>
+</ToggleGroupPrimitive.Root>

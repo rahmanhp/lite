@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Lightbox as View } from "./preact";
+
+/**
+ * Pictures over the whole window. The arrow keys or a swipe turn to the next one, a double press zooms in, and Escape
+ * goes back to the page.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onIndexChange"] });
+---
+
+<liteds-lightbox {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Lightbox } from "./preact";
+
+    define("liteds-lightbox", Lightbox);
+  </script>
+</liteds-lightbox>

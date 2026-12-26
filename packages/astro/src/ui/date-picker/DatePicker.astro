@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { DatePicker as View } from "./preact";
+
+/** Figma `Web / Date Picker`: a 36px trigger with a calendar icon that opens a calendar; Single or Range. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-date-picker {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { DatePicker } from "./preact";
+
+    define("liteds-date-picker", DatePicker);
+  </script>
+</liteds-date-picker>

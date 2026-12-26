@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/cn";
+import { kbdVariants } from "./kbd";
+
+type Props = HTMLAttributes<"kbd"> & VariantProps<typeof kbdVariants>;
+
+const { class: className, size, ...props } = Astro.props;
+---
+
+<kbd data-slot="kbd" class={cn(kbdVariants({ size }), className)} {...props}>
+  <slot />
+</kbd>

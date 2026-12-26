@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ScatterChart as View } from "./preact";
+
+/** Scatter Chart: one dot per item on two measures, to see if they move together and which items stand out. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-scatter-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ScatterChart } from "./preact";
+
+    define("liteds-scatter-chart", ScatterChart);
+  </script>
+</liteds-scatter-chart>

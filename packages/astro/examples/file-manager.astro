@@ -1,0 +1,20 @@
+---
+import { FileManager } from "@/components/ui/file-manager";
+---
+
+<FileManager
+  files={[
+    { id: "brand", name: "Brand", kind: "folder" },
+    { id: "plan", name: "Launch plan.txt", kind: "text", size: 18400, parent: "brand" },
+  ]}
+  onOpen
+  onRename
+  onMove
+  onDelete
+/>
+
+<script>
+  document.addEventListener("liteds:open", (event) => {
+    console.log((event as CustomEvent).detail); // The file.
+  });
+</script>

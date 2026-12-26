@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Reasoning as View } from "./preact";
+
+/**
+ * Figma `Web / Reasoning`: a quiet header (28px) that says the assistant is thinking, then how long it took, and opens
+ * the steps next to a 2px line. Closed by default, so the reply comes first.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onOpenChange"] });
+---
+
+<liteds-reasoning {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Reasoning } from "./preact";
+
+    define("liteds-reasoning", Reasoning);
+  </script>
+</liteds-reasoning>

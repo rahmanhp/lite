@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Queue as View } from "./preact";
+
+/**
+ * Messages people wrote while the assistant was busy, in the order they will be sent. Drag the handle, or use the arrow
+ * keys on it, to change the order. Sits above Prompt Input and goes away when it is empty.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onItemsChange"] });
+---
+
+<liteds-queue {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Queue } from "./preact";
+
+    define("liteds-queue", Queue);
+  </script>
+</liteds-queue>

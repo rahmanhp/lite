@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Orders as View } from "./Orders.tsx";
+
+/** Everything someone bought. Each order says where it is, and opens to its products and the next step. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-orders {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Orders } from "./Orders.tsx";
+
+    define("liteds-orders", Orders);
+  </script>
+</liteds-orders>

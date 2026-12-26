@@ -1,0 +1,11 @@
+---
+import { Queue } from "@/components/ui/queue";
+---
+
+<Queue items={[{ id: "1", text: "Check it on a small phone too" }]} onSendNow onEdit />
+
+<script>
+  document.addEventListener("liteds:send-now", (event) => {
+    console.log((event as CustomEvent).detail); // The message to send.
+  });
+</script>

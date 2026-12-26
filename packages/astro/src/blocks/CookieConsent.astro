@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CookieConsent as View } from "./CookieConsent.tsx";
+
+/** A cookie notice where saying no is as easy as saying yes, and each kind can be chosen on its own. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-cookie-consent {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CookieConsent } from "./CookieConsent.tsx";
+
+    define("liteds-cookie-consent", CookieConsent);
+  </script>
+</liteds-cookie-consent>

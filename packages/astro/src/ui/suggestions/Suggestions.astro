@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { LayoutContext } from "./context";
+import type { Layout } from "./suggestions";
+
+/** Figma `Web / Suggestions`: prompts to start with or to go on with. They arrive one by one. */
+type Props = HTMLAttributes<"ul"> & {
+  /** Pills that wrap, or rows with a line between them. */
+  layout?: Layout;
+  /** Names the group, such as "Suggestions". */
+  "aria-label": string;
+};
+
+const { layout = "row", class: className, ...props } = Astro.props;
+const content = await LayoutContext.provide(layout, () => Astro.slots.render("default"));
+---
+
+<ul
+  data-slot="suggestions"
+  role="list"
+  class={cn(
+    "w-full *:animate-suggestion-in *:nth-2:[animation-delay:60ms] *:nth-3:[animation-delay:120ms] *:nth-4:[animation-delay:180ms] motion-reduce:*:animate-none",
+    layout === "row" ? "flex flex-wrap gap-2" : "flex flex-col divide-y divide-line",
+    className,
+  )}
+  {...props}
+>
+  <Fragment set:html={content} />
+</ul>

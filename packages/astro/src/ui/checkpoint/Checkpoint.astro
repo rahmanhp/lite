@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Checkpoint as View } from "./preact";
+
+/**
+ * A saved point in a conversation: a line across the page with a name, a time and Restore. Restore asks once in the
+ * same place, because it takes later work away. Escape or Cancel goes back.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-checkpoint {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Checkpoint } from "./preact";
+
+    define("liteds-checkpoint", Checkpoint);
+  </script>
+</liteds-checkpoint>

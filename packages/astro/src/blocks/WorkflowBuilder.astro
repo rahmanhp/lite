@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { WorkflowBuilder as View } from "./WorkflowBuilder.tsx";
+
+/** An automation as a drawing: pick a step to change it, add one after it, and test the whole way before turning it on. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-workflow-builder {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { WorkflowBuilder } from "./WorkflowBuilder.tsx";
+
+    define("liteds-workflow-builder", WorkflowBuilder);
+  </script>
+</liteds-workflow-builder>

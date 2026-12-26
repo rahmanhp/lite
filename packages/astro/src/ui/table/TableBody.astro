@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"tbody">;
+
+const props = Astro.props;
+---
+
+<tbody data-slot="table-body" {...props}>
+  <slot />
+</tbody>

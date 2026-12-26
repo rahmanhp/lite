@@ -1,0 +1,19 @@
+---
+import { cameraStrokeIcon, noteTextStrokeIcon } from "@liteds/icons";
+import { SpeedDial } from "@/components/ui/speed-dial";
+---
+
+<SpeedDial
+  aria-label="Create"
+  class="fixed right-4 bottom-4"
+  actions={[
+    { label: "New note", icon: noteTextStrokeIcon },
+    { label: "Upload a photo", icon: cameraStrokeIcon },
+  ]}
+/>
+
+<script>
+  document.addEventListener("liteds:select", (event) => {
+    console.log((event as CustomEvent).detail); // "New note" or "Upload a photo"
+  });
+</script>

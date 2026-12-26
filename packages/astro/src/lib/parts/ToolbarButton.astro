@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+import { ToolbarContext } from "./context";
+
+type Props = HTMLAttributes<"button"> & { asChild?: boolean };
+
+const first = ToolbarContext.use().items++ === 0;
+---
+
+<Element
+  as="button"
+  type={Astro.props.asChild ? undefined : "button"}
+  data-liteds-part="toolbar-item"
+  tabindex={first ? 0 : -1}
+  {...Astro.props}
+>
+  <slot />
+</Element>

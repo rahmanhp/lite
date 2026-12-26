@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AccessDenied as View } from "./AccessDenied.tsx";
+
+/** A page people cannot open yet: why, who can change it, and a request with a note. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-access-denied {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AccessDenied } from "./AccessDenied.tsx";
+
+    define("liteds-access-denied", AccessDenied);
+  </script>
+</liteds-access-denied>

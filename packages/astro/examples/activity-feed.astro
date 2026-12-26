@@ -1,0 +1,16 @@
+---
+import { ActivityFeed } from "@/components/ui/activity-feed";
+import { html } from "@/lib/content";
+---
+
+<ActivityFeed
+  items={[
+    {
+      id: "1",
+      person: { id: "ayu", name: "Ayu Pratama" },
+      action: html('commented on <a href="/plan">Launch plan</a>'),
+      time: "9:41 AM",
+      day: "Today",
+    },
+  ]}
+/>

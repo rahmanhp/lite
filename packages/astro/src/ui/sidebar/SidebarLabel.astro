@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** Wraps an item's text so it hides visually (not from screen readers) when the sidebar is collapsed. */
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<span data-slot="sidebar-label" class={cn("truncate group-data-[collapsed]/sidebar:sr-only", className)} {...props}>
+  <slot />
+</span>

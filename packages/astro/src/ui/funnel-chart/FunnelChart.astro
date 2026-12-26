@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { FunnelChart as View } from "./preact";
+
+/** Funnel Chart: how many people are left at every step, and where most of them stop. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-funnel-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { FunnelChart } from "./preact";
+
+    define("liteds-funnel-chart", FunnelChart);
+  </script>
+</liteds-funnel-chart>

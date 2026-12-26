@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { BoxPlot as View } from "./preact";
+
+/** Box Plot: how values are spread in each group. The box holds the middle half, the line in it is the median. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-box-plot {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { BoxPlot } from "./preact";
+
+    define("liteds-box-plot", BoxPlot);
+  </script>
+</liteds-box-plot>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AnimatedBeam as View } from "./preact";
+
+/** A line between two things on the page, with light that runs along it. It follows them when the page changes size. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-animated-beam {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AnimatedBeam } from "./preact";
+
+    define("liteds-animated-beam", AnimatedBeam);
+  </script>
+</liteds-animated-beam>

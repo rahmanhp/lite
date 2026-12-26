@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { css } from "@/lib/render";
+import { GroupContext } from "./context";
+
+/**
+ * Figma `Web / Resizable`: panels split by a 1px `line` handle with a small grip. It sends `liteds:value-change` with the
+ * sizes in percent when people let go of a handle; `element.liteds.value` reads and sets them.
+ */
+type Props = HTMLAttributes<"div"> & {
+  /** `horizontal` puts the panels side by side. */
+  orientation?: "horizontal" | "vertical";
+};
+
+const { orientation = "horizontal", class: className, style, ...props } = Astro.props;
+const content = await GroupContext.provide(orientation, () => Astro.slots.render("default"));
+---
+
+<div
+  data-slot="resizable-panel-group"
+  data-liteds="resizable"
+  data-orientation={orientation}
+  class={cn("size-full", className)}
+  {...props}
+  style={css({ display: "flex", overflow: "hidden", flexDirection: orientation === "vertical" ? "column" : "row" }, style)}
+>
+  <Fragment set:html={content} />
+  <script>
+    import "./client";
+  </script>
+</div>

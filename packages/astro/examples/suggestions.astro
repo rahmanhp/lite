@@ -1,0 +1,14 @@
+---
+import { Suggestion, Suggestions } from "@/components/ui/suggestions";
+---
+
+<Suggestions aria-label="Suggestions">
+  <Suggestion>Plan my week</Suggestion>
+  <Suggestion>Draft a reply</Suggestion>
+</Suggestions>
+
+<script>
+  document.addEventListener("liteds:select", (event) => {
+    console.log((event as CustomEvent).detail); // "Plan my week"
+  });
+</script>

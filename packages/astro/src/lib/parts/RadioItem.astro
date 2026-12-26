@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import HiddenField from "./HiddenField.astro";
+import { CheckContext, RadioContext } from "./context";
+
+type Props = Omit<HTMLAttributes<"button">, "value"> & { value: string };
+
+const { value, disabled: own, ...props } = Astro.props;
+const group = RadioContext.use();
+const disabled = group.disabled || Boolean(own);
+const checked = group.value === value;
+const state = checked ? "checked" : "unchecked";
+const first = group.items++ === 0;
+const content = await CheckContext.provide({ state, disabled }, () => Astro.slots.render("default"));
+---
+
+<button
+  type="button"
+  role="radio"
+  data-liteds-part="radio-item"
+  aria-checked={checked}
+  data-state={state}
+  data-disabled={disabled ? "" : undefined}
+  {disabled}
+  {value}
+  tabindex={checked || (group.value === undefined && first) ? 0 : -1}
+  {...props}
+>
+  <Fragment set:html={content} />
+</button>
+<HiddenField name={group.name} {value} {checked} required={group.required} {disabled} />

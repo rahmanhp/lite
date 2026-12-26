@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SignIn as View } from "./SignIn.tsx";
+
+/** Email and password with SSO: the main action last and full width, errors next to their field. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-sign-in {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SignIn } from "./SignIn.tsx";
+
+    define("liteds-sign-in", SignIn);
+  </script>
+</liteds-sign-in>

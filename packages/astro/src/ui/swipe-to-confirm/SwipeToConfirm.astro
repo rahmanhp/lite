@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SwipeToConfirm as View } from "./preact";
+
+/**
+ * A handle that people pull across to say yes, for a payment or an order on a phone. A light press only nudges it, so
+ * nothing happens by accident. With a keyboard or a screen reader the handle is a button.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onConfirm"] });
+---
+
+<liteds-swipe-to-confirm {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SwipeToConfirm } from "./preact";
+
+    define("liteds-swipe-to-confirm", SwipeToConfirm);
+  </script>
+</liteds-swipe-to-confirm>

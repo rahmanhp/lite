@@ -1,0 +1,11 @@
+---
+import { Approval } from "@/components/ui/approval";
+---
+
+<Approval title="Send this email?" details="To the launch team, 6 people. You cannot take it back." onAllow onDeny />
+
+<script>
+  document.addEventListener("liteds:allow", (event) => {
+    console.log((event as CustomEvent).detail); // "once" or "always"
+  });
+</script>

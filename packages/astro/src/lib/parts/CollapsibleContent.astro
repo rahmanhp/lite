@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { FoldContext } from "./context";
+
+type Props = HTMLAttributes<"div">;
+
+const { id, open } = FoldContext.use();
+---
+
+<div data-liteds-part="collapsible-content" {id} data-state={open ? "open" : "closed"} hidden={!open} {...Astro.props}>
+  <slot />
+</div>

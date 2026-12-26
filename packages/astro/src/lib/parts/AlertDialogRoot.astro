@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import DialogRoot from "./DialogRoot.astro";
+
+type Props = Omit<ComponentProps<typeof DialogRoot>, "alert">;
+---
+
+<DialogRoot {...Astro.props} alert>
+  <slot />
+</DialogRoot>

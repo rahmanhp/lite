@@ -1,0 +1,11 @@
+---
+import { BranchSwitcher } from "@/components/ui/branch-switcher";
+---
+
+<BranchSwitcher index={0} count={3} />
+
+<script>
+  document.addEventListener("liteds:index-change", (event) => {
+    console.log((event as CustomEvent).detail); // Show this answer.
+  });
+</script>

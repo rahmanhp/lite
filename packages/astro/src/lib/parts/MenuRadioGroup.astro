@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { MenuChoice } from "./context";
+
+type Props = HTMLAttributes<"div"> & { value?: string };
+
+const { value, ...props } = Astro.props;
+const content = await MenuChoice.provide({ value }, () => Astro.slots.render("default"));
+---
+
+<div role="group" data-liteds-part="menu-radio" {...props}>
+  <Fragment set:html={content} />
+</div>

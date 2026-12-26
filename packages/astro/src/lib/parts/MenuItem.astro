@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+
+type Props = Omit<HTMLAttributes<"div">, "role"> & {
+  role?: "menuitem" | "menuitemcheckbox" | "menuitemradio";
+  disabled?: boolean;
+  /** What typing letters looks for, when it is not the text of the row. */
+  textValue?: string;
+  /** Sent along with `liteds:select`. */
+  value?: string;
+  asChild?: boolean;
+};
+
+const { disabled, textValue, value, ...props } = Astro.props;
+---
+
+<Element
+  as="div"
+  role="menuitem"
+  data-liteds-part="menu-item"
+  tabindex="-1"
+  aria-disabled={disabled || undefined}
+  data-disabled={disabled ? "" : undefined}
+  data-text={textValue}
+  data-value={value}
+  {...props}
+>
+  <slot />
+</Element>

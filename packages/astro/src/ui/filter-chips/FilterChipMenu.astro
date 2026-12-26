@@ -1,0 +1,52 @@
+---
+import { CheckStrokeIcon, ChevronDownStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { DropdownMenu as MenuPrimitive } from "@/lib/parts";
+import { menuItem, menuItemDisabled, menuPanel } from "../overlay-styles/overlay-styles";
+import { chip } from "./filter-chips";
+
+/** One filter with several values in a menu. The chip shows the value, or how many are on. */
+type Props = Omit<HTMLAttributes<"button">, "value"> & {
+  /** What the values are, such as "Status". */
+  label: string;
+  options: { value: string; label: string }[];
+  value?: string[];
+  defaultValue?: string[];
+};
+
+const { label, options, defaultValue = [], value = defaultValue, class: className, ...props } = Astro.props;
+const on = options.filter((option) => value.includes(option.value));
+---
+
+<MenuPrimitive.Root>
+  <MenuPrimitive.Trigger
+    data-slot="filter-chip-menu"
+    data-liteds="filterchipmenu"
+    class={cn(chip(on.length > 0), "gap-1.5 pr-2.5 data-[state=open]:border-link", className)}
+    {...props}
+  >
+    {label}
+    <span data-liteds-value hidden={!on.length} class="max-w-40 truncate font-regular">
+      {on.length === 1 ? on[0].label : on.length}
+    </span>
+    <ChevronDownStrokeIcon aria-hidden="true" class="size-3.5!" />
+  </MenuPrimitive.Trigger>
+  <MenuPrimitive.Content align="start" sideOffset={4} collisionPadding={16} class={menuPanel}>
+    {options.map((option) => (
+      <MenuPrimitive.CheckboxItem
+        checked={value.includes(option.value)}
+        value={option.value}
+        class={cn(menuItem, menuItemDisabled, "pr-8")}
+      >
+        {option.label}
+        <MenuPrimitive.ItemIndicator class="absolute right-2 flex">
+          <CheckStrokeIcon aria-hidden="true" class="text-fg!" />
+        </MenuPrimitive.ItemIndicator>
+      </MenuPrimitive.CheckboxItem>
+    ))}
+  </MenuPrimitive.Content>
+  <script>
+    import "./client";
+  </script>
+</MenuPrimitive.Root>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SearchInput as View } from "./preact";
+
+/** A search field: Enter searches, Escape or the clear button empties it, and a key can bring people to it. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-search-input {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SearchInput } from "./preact";
+
+    define("liteds-search-input", SearchInput);
+  </script>
+</liteds-search-input>

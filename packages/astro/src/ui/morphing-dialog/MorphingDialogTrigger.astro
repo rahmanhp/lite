@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Dialog as DialogPrimitive } from "@/lib/parts";
+import { css } from "@/lib/render";
+import { RADIUS } from "./morphing-dialog";
+
+/** The card on the page. The whole card is a button. */
+type Props = HTMLAttributes<"button">;
+
+const { class: className, style, ...props } = Astro.props;
+---
+
+<DialogPrimitive.Trigger
+  data-slot="morphing-dialog-trigger"
+  style={css(RADIUS, style)}
+  class={cn(
+    "cursor-pointer overflow-hidden border border-line bg-bg text-left text-fg shadow-sm transition-shadow hover:shadow-md",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</DialogPrimitive.Trigger>

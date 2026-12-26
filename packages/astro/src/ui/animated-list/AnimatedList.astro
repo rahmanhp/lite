@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AnimatedList as View } from "./preact";
+
+/**
+ * A list whose items come in one after the other and push the rest away, such as notes or orders. Give each child a
+ * `key`: a child you add later moves in the same way.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { children: "items" });
+---
+
+<liteds-animated-list {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AnimatedList } from "./preact";
+
+    define("liteds-animated-list", AnimatedList);
+  </script>
+</liteds-animated-list>

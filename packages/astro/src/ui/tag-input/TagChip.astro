@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TagChip as View } from "./preact";
+
+/** One value inside a field, with a button to remove it. Shared by Tag Input, People Picker and Mention Input. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-tag-chip {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TagChip } from "./preact";
+
+    define("liteds-tag-chip", TagChip);
+  </script>
+</liteds-tag-chip>

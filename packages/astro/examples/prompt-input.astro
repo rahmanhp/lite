@@ -1,0 +1,15 @@
+---
+import { PromptInput } from "@/components/ui/prompt-input";
+---
+
+<PromptInput value="" />
+
+<script>
+  const input = document.querySelector("liteds-prompt-input");
+  let text = "";
+  input?.addEventListener("liteds:value-change", (event) => (text = (event as CustomEvent).detail));
+  input?.addEventListener("liteds:send", () => {
+    console.log(text); // Send it.
+    input.liteds?.update?.({ value: "", status: "writing" });
+  });
+</script>

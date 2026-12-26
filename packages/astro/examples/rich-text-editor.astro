@@ -1,0 +1,11 @@
+---
+import { RichTextEditor } from "@/components/ui/rich-text-editor";
+---
+
+<RichTextEditor aria-label="Description" value="<p>Hello</p>" placeholder="Write something" />
+
+<script>
+  document.addEventListener("liteds:value-change", (event) => {
+    console.log((event as CustomEvent).detail); // The HTML.
+  });
+</script>

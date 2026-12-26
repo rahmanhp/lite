@@ -1,0 +1,7 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div">;
+---
+
+<div role="separator" aria-orientation="horizontal" {...Astro.props}></div>

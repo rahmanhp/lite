@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AssistantHome as View } from "./AssistantHome.tsx";
+
+/** Where a chat starts: the field first, quick actions that fill it, and the last conversations. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-assistant-home {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AssistantHome } from "./AssistantHome.tsx";
+
+    define("liteds-assistant-home", AssistantHome);
+  </script>
+</liteds-assistant-home>

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { FilterBuilder as View } from "./preact";
+
+/**
+ * Conditions that people put together themselves: a field, a rule and a value, joined by "all" or "any". A group holds
+ * conditions of its own, for questions such as "open, and from Ayu or Budi".
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-filter-builder {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { FilterBuilder } from "./preact";
+
+    define("liteds-filter-builder", FilterBuilder);
+  </script>
+</liteds-filter-builder>

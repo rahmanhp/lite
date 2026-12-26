@@ -1,0 +1,18 @@
+---
+import { useId } from "../render";
+import { TooltipContext, TooltipDelay } from "./context";
+
+type Props = { id?: string; delayDuration?: number };
+
+const { id, delayDuration } = Astro.props;
+const { delay, skip } = { ...TooltipDelay.use(), ...(delayDuration === undefined ? {} : { delay: delayDuration }) };
+const own = useId(Astro);
+const content = await TooltipContext.provide({ id: own }, () => Astro.slots.render("default"));
+---
+
+<liteds-root id={id} data-liteds="tooltip" data-liteds-options={JSON.stringify({ delay, skip })} style="display:contents">
+  <Fragment set:html={content} />
+  <script>
+    import "./client/tooltip";
+  </script>
+</liteds-root>

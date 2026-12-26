@@ -1,0 +1,10 @@
+---
+import { homeSolidIcon, homeStrokeIcon } from "@liteds/icons";
+import { BottomTabBar, BottomTabBarItem } from "@/components/ui/bottom-tab-bar";
+---
+
+<BottomTabBar aria-label="Main" class="md:hidden">
+  <BottomTabBarItem asChild label="Home" icon={homeStrokeIcon} activeIcon={homeSolidIcon} active>
+    <a href="/"></a>
+  </BottomTabBarItem>
+</BottomTabBar>

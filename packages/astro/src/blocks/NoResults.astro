@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { NoResults as View } from "./NoResults.tsx";
+
+/** What a search shows when nothing matches: the words, the filters in the way, and close matches to go on with. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-no-results {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { NoResults } from "./NoResults.tsx";
+
+    define("liteds-no-results", NoResults);
+  </script>
+</liteds-no-results>

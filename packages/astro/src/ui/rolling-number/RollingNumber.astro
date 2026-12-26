@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { RollingNumber as View } from "./preact";
+
+/**
+ * A number whose digits roll to the new value when it changes. Screen readers get the number as plain text. Its size and
+ * color come from the text around it.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-rolling-number {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { RollingNumber } from "./preact";
+
+    define("liteds-rolling-number", RollingNumber);
+  </script>
+</liteds-rolling-number>

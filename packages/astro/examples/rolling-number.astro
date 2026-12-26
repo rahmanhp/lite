@@ -1,0 +1,10 @@
+---
+import { RollingNumber } from "@/components/ui/rolling-number";
+---
+
+<RollingNumber value={1280} format={{ style: "currency", currency: "USD" }} />
+
+<script>
+  // Give it a new value and the digits roll.
+  document.querySelector("liteds-rolling-number")?.liteds?.update?.({ value: 1420 });
+</script>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { NotificationCenter as View } from "./preact";
+
+/** A bell with the number of unread messages. It opens the list. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onOpenChange"] });
+---
+
+<liteds-notification-center {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { NotificationCenter } from "./preact";
+
+    define("liteds-notification-center", NotificationCenter);
+  </script>
+</liteds-notification-center>

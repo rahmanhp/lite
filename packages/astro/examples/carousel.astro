@@ -1,0 +1,15 @@
+---
+import { Carousel } from "@/components/ui/carousel";
+
+const photos = [
+  { src: "/room.jpg", alt: "The bed by the window" },
+  { src: "/bath.jpg", alt: "The bathroom" },
+  { src: "/view.jpg", alt: "The sea from the balcony" },
+];
+---
+
+<Carousel aria-label="Photos of the room" perView={3}>
+  {photos.map((photo) => (
+    <img {...photo} />
+  ))}
+</Carousel>

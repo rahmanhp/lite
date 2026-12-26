@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { FeedbackSurvey as View } from "./FeedbackSurvey.tsx";
+
+/** Three short questions, one at a time. The second one depends on the score, and the last one is free to skip. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-feedback-survey {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { FeedbackSurvey } from "./FeedbackSurvey.tsx";
+
+    define("liteds-feedback-survey", FeedbackSurvey);
+  </script>
+</liteds-feedback-survey>

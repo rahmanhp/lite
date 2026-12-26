@@ -1,0 +1,20 @@
+---
+import { Button } from "@/components/ui/button";
+import { EmojiPicker } from "@/components/ui/emoji-picker";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+---
+
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="secondary">Add an emoji</Button>
+  </PopoverTrigger>
+  <PopoverContent class="w-auto p-0">
+    <EmojiPicker />
+  </PopoverContent>
+</Popover>
+
+<script>
+  document.addEventListener("liteds:select", (event) => {
+    console.log((event as CustomEvent).detail); // "🎉"
+  });
+</script>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PersonAvatar as View } from "./preact";
+
+/** A person's picture or initials next to their name. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-person-avatar {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PersonAvatar } from "./preact";
+
+    define("liteds-person-avatar", PersonAvatar);
+  </script>
+</liteds-person-avatar>

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { LiveCursors as View } from "./preact";
+
+/**
+ * Shows where the others point on the same page. Put the page in it. The cursors glide between the places they get, so ten
+ * updates a second look smooth. Screen readers skip them: use a Presence Bar to say who is here.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-live-cursors {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { LiveCursors } from "./preact";
+
+    define("liteds-live-cursors", LiveCursors);
+  </script>
+</liteds-live-cursors>

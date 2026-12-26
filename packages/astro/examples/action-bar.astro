@@ -1,0 +1,19 @@
+---
+import { ActionBar } from "@/components/ui/action-bar";
+import { Button } from "@/components/ui/button";
+---
+
+<ActionBar count={3} onClear>
+  <Button variant="ghost" size="sm" id="archive">
+    Archive
+  </Button>
+</ActionBar>
+
+<script>
+  document.querySelector("#archive")?.addEventListener("click", () => {
+    // Archive the rows.
+  });
+  document.addEventListener("liteds:clear", () => {
+    // Nothing is selected any more.
+  });
+</script>

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { StackTrace as View } from "./preact";
+
+/**
+ * An error people can act on: its name and message, the code that failed, then the calls that led to it. Calls inside
+ * packages are folded, so your own files stand out. It reads the plain text of `error.stack`.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-stack-trace {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { StackTrace } from "./preact";
+
+    define("liteds-stack-trace", StackTrace);
+  </script>
+</liteds-stack-trace>

@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+import { ToastContext } from "./context";
+
+type Props = Omit<HTMLAttributes<"li">, "type"> & {
+  /** For scripts: `document.querySelector("#id").liteds.open = true`. */
+  id?: string;
+  type?: "foreground" | "background";
+  /** Milliseconds before it leaves; `Infinity` keeps it. */
+  duration?: number;
+  /** Shown from the start. */
+  open?: boolean;
+};
+
+const { id, type = "foreground", duration = ToastContext.use().duration, open = false, style, ...props } = Astro.props;
+const life = duration === Infinity ? null : duration;
+---
+
+<liteds-root id={id} data-liteds="toast" data-liteds-options={JSON.stringify({ duration: life, open })} hidden>
+  <li
+    role="status"
+    aria-live={type === "foreground" ? "assertive" : "polite"}
+    aria-atomic="true"
+    tabindex="0"
+    data-state="open"
+    data-swipe-direction="right"
+    {...props}
+    style={css("user-select:none;touch-action:none;pointer-events:auto", style)}
+  >
+    <slot />
+  </li>
+  <script>
+    import "./client/toast";
+  </script>
+</liteds-root>

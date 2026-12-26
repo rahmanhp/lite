@@ -1,0 +1,18 @@
+---
+import { VersionHistory } from "@/components/ui/version-history";
+---
+
+<VersionHistory
+  versions={[
+    { id: "3", summary: "New prices", authors: [{ id: "ayu", name: "Ayu Pratama" }], time: "9:41", day: "Today" },
+    { id: "2", summary: "First draft", authors: [{ id: "budi", name: "Budi Santoso" }], time: "16:05", day: "Yesterday" },
+  ]}
+  value="3"
+  onRestore
+/>
+
+<script>
+  document.addEventListener("liteds:restore", (event) => {
+    console.log((event as CustomEvent).detail.id);
+  });
+</script>

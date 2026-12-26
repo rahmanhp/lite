@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CohortRetention as View } from "./CohortRetention.tsx";
+
+/** How many people of every sign-up month are still here later, as a share or as people, with the average curve. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-cohort-retention {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CohortRetention } from "./CohortRetention.tsx";
+
+    define("liteds-cohort-retention", CohortRetention);
+  </script>
+</liteds-cohort-retention>

@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<span aria-hidden="true" class={cn("ml-auto pl-4 text-caption text-fg-muted", className)} {...props}>
+  <slot />
+</span>

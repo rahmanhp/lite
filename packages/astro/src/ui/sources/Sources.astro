@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Sources as View } from "./preact";
+
+/** Figma `Web / Sources` Type=Summary: up to three site icons and the count, opening the list in a popover. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onOpenChange"] });
+---
+
+<liteds-sources {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Sources } from "./preact";
+
+    define("liteds-sources", Sources);
+  </script>
+</liteds-sources>

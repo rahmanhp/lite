@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { NoteEditor as View } from "./NoteEditor.tsx";
+
+/** Notes in folders beside the open one. The title is edited in place, and saving happens by itself. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-note-editor {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { NoteEditor } from "./NoteEditor.tsx";
+
+    define("liteds-note-editor", NoteEditor);
+  </script>
+</liteds-note-editor>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { DirectMessages as View } from "./DirectMessages.tsx";
+
+/** Conversations between people: the list and the open chat side by side, or one at a time on narrow screens. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-direct-messages {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { DirectMessages } from "./DirectMessages.tsx";
+
+    define("liteds-direct-messages", DirectMessages);
+  </script>
+</liteds-direct-messages>

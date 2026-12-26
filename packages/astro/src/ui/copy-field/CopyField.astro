@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CopyField as View } from "./preact";
+
+/** Text people take somewhere else: a link, a key or a code, in a field they can't change, with a Copy button. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-copy-field {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CopyField } from "./preact";
+
+    define("liteds-copy-field", CopyField);
+  </script>
+</liteds-copy-field>

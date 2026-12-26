@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { RadialChart as View } from "./preact";
+
+/** Radial Chart: a few values against the same whole, each as its own ring. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-radial-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { RadialChart } from "./preact";
+
+    define("liteds-radial-chart", RadialChart);
+  </script>
+</liteds-radial-chart>

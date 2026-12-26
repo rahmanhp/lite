@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Approval as View } from "./preact";
+
+/**
+ * Figma `Web / Approval`: a yes or no before the assistant does something that matters. The card stays in the
+ * conversation and never takes the focus when it appears; after the answer it says what was chosen.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-approval {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Approval } from "./preact";
+
+    define("liteds-approval", Approval);
+  </script>
+</liteds-approval>

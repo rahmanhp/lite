@@ -1,0 +1,21 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Toast as ToastPrimitive } from "@/lib/parts";
+
+/** Where toasts appear: bottom right (full width on mobile), newest on top. Needs a `label` for its region. */
+type Props = ComponentProps<typeof ToastPrimitive.Viewport>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<ToastPrimitive.Viewport
+  data-slot="toast-viewport"
+  class={cn(
+    "fixed right-0 bottom-0 z-50 m-0 flex w-full list-none flex-col-reverse gap-2 p-4 outline-none sm:max-w-98",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</ToastPrimitive.Viewport>

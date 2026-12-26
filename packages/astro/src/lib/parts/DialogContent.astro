@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Layer from "./Layer.astro";
+import { DialogContext } from "./context";
+
+/** The panel, with the scrim (`DialogOverlay`) in the slot `overlay`. */
+type Props = HTMLAttributes<"div">;
+
+const { id } = DialogContext.use();
+---
+
+<Layer>
+  <slot name="overlay" />
+  <div
+    role="dialog"
+    data-liteds-part="dialog-content"
+    {id}
+    aria-modal="true"
+    aria-labelledby={`${id}-title`}
+    aria-describedby={`${id}-text`}
+    tabindex="-1"
+    data-state="closed"
+    {...Astro.props}
+  >
+    <slot />
+  </div>
+</Layer>

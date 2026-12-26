@@ -1,0 +1,23 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { WorkflowCanvas as View } from "./preact";
+
+/**
+ * The steps of an automation and how they connect. Steps are laid out by themselves, or stay where you put them; the
+ * line into a running step moves, and finished lines turn green. Drag to look around, pinch to zoom. It fills the
+ * height of its parent.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-workflow-canvas {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { WorkflowCanvas } from "./preact";
+
+    define("liteds-workflow-canvas", WorkflowCanvas);
+  </script>
+</liteds-workflow-canvas>

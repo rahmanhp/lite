@@ -1,0 +1,16 @@
+---
+import { FloatingToolbar, FloatingToolbarButton } from "@/components/ui/floating-toolbar";
+---
+
+<FloatingToolbar>
+  <FloatingToolbarButton slot="toolbar" id="comment">
+    Comment
+  </FloatingToolbarButton>
+  <article>Select a few of these words.</article>
+</FloatingToolbar>
+
+<script>
+  document.querySelector("#comment")?.addEventListener("click", () => {
+    console.log(getSelection()?.toString());
+  });
+</script>

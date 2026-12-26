@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { ToastContext } from "./context";
+
+type Props = HTMLAttributes<"ol"> & { label?: string; hotkey?: string[] };
+
+const { label = `${ToastContext.use().label ?? "Notifications"} ({hotkey})`, hotkey = ["F8"], ...props } = Astro.props;
+const name = label.replace("{hotkey}", hotkey.join("+").replace(/Key|Digit/g, ""));
+---
+
+<div
+  role="region"
+  data-liteds="toastviewport"
+  data-liteds-options={JSON.stringify({ hotkey })}
+  aria-label={name}
+  tabindex="-1"
+  style="pointer-events:none"
+>
+  <ol tabindex="-1" {...props}></ol>
+  <script>
+    import "./client/toast";
+  </script>
+</div>

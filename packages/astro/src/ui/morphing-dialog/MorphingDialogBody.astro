@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** What only the dialog has: it fades in once the dialog is open. */
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div data-liteds-morph-body data-slot="morphing-dialog-body" class={cn("text-small text-fg-muted", className)} {...props}>
+  <slot />
+</div>

@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { SelectContext } from "./context";
+
+type Props = HTMLAttributes<"button">;
+
+const select = SelectContext.use();
+const { disabled = select.disabled, ...props } = Astro.props;
+---
+
+<button
+  type="button"
+  role="combobox"
+  data-liteds-part="select-trigger"
+  aria-controls={select.id}
+  aria-expanded="false"
+  aria-required={select.required ? "true" : undefined}
+  aria-autocomplete="none"
+  data-state="closed"
+  {disabled}
+  data-disabled={disabled ? "" : undefined}
+  data-placeholder={select.value === "" ? "" : undefined}
+  {...props}
+>
+  <slot />
+</button>

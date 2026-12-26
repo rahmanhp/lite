@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { useId } from "@/lib/render";
+import { Ids } from "./context";
+
+/** The search without a look: Command and Combobox are built on it. */
+type Props = HTMLAttributes<"div"> & {
+  /** Names the search field for screen readers. */
+  label?: string;
+  /** Turn it off when the results are already filtered, on a server for example. */
+  shouldFilter?: boolean;
+};
+
+const { label, shouldFilter = true, ...props } = Astro.props;
+const id = useId(Astro);
+const content = await Ids.provide({ input: `${id}-input`, list: `${id}-list` }, () => Astro.slots.render("default"));
+---
+
+<div data-liteds="command" data-liteds-filter={shouldFilter ? undefined : "off"} {...props}>
+  {label && (
+    <label for={`${id}-input`} class="sr-only">
+      {label}
+    </label>
+  )}
+  <Fragment set:html={content} />
+  <script>
+    import "./client";
+  </script>
+</div>

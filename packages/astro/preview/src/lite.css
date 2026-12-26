@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "../../../../src/styles/lite.css";
+@source "../../src";
+@source ".";
+@source "../../examples";

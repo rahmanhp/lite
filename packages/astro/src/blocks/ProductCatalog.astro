@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ProductCatalog as View } from "./ProductCatalog.tsx";
+
+/** A shop page: search, filters and an order that work together, with the price and the score on every card. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-product-catalog {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ProductCatalog } from "./ProductCatalog.tsx";
+
+    define("liteds-product-catalog", ProductCatalog);
+  </script>
+</liteds-product-catalog>

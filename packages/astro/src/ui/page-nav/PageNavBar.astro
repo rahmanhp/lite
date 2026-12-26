@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PageNavBar as View } from "./preact";
+
+/** The floating card: closes on page scroll, Escape (focus goes back to the button), a tap outside or a pick. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-page-nav-bar {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PageNavBar } from "./preact";
+
+    define("liteds-page-nav-bar", PageNavBar);
+  </script>
+</liteds-page-nav-bar>

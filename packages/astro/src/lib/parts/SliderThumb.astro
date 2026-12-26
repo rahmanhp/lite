@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+import { SliderContext } from "./context";
+
+type Props = HTMLAttributes<"span">;
+
+const slider = SliderContext.use();
+const { values, min, max, vertical, disabled, name } = slider;
+const value = values[slider.thumbs++];
+const at = max === min ? 0 : ((value - min) / (max - min)) * 100;
+const orientation = vertical ? "vertical" : "horizontal";
+---
+
+<span
+  style={css({
+    transform: "var(--radix-slider-thumb-transform)",
+    position: "absolute",
+    [vertical ? "bottom" : "left"]: `calc(${at}% + ${8 - (at / 100) * 16}px)`,
+  })}
+>
+  <span
+    role="slider"
+    data-liteds-part="slider-thumb"
+    aria-valuemin={min}
+    aria-valuenow={value}
+    aria-valuemax={max}
+    aria-orientation={orientation}
+    data-orientation={orientation}
+    data-disabled={disabled ? "" : undefined}
+    tabindex={disabled ? undefined : 0}
+    {...Astro.props}
+  >
+    <slot />
+  </span>
+  {name && <input type="hidden" name={values.length > 1 ? `${name}[]` : name} value={value} />}
+</span>

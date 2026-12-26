@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { DiffViewer as View } from "./preact";
+
+/**
+ * What changed in a file. It compares two texts line by line and marks the changed part of a line; long stretches
+ * without changes are folded. One column by default, or side by side where there is room.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onViewChange"] });
+---
+
+<liteds-diff-viewer {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { DiffViewer } from "./preact";
+
+    define("liteds-diff-viewer", DiffViewer);
+  </script>
+</liteds-diff-viewer>

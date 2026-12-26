@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PhotoGallery as View } from "./PhotoGallery.tsx";
+
+/** Photos in a grid with a large first one. Pressing a photo opens it in full, with arrows to the next. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-photo-gallery {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PhotoGallery } from "./PhotoGallery.tsx";
+
+    define("liteds-photo-gallery", PhotoGallery);
+  </script>
+</liteds-photo-gallery>

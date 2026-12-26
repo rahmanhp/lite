@@ -1,0 +1,14 @@
+---
+import { SwipeToConfirm } from "@/components/ui/swipe-to-confirm";
+---
+
+<SwipeToConfirm label="Swipe to pay $24.00" />
+
+<script>
+  import type { LitedsEvent } from "@/lib/island/client";
+
+  document.addEventListener("liteds:confirm", (event) => {
+    // The control waits for the payment, and goes back when it fails.
+    (event as LitedsEvent).waitUntil(fetch("/api/pay", { method: "POST" }));
+  });
+</script>

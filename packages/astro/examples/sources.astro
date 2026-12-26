@@ -1,0 +1,10 @@
+---
+import { SourceMark, Sources } from "@/components/ui/sources";
+
+const sources = [{ id: "guide", title: "How to plan a launch", url: "https://example.com/launch" }];
+---
+
+<p>
+  Start with one goal and one date. <SourceMark source={sources[0]} number={1} />
+</p>
+<Sources items={sources} />

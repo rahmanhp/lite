@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { OptionContext, SelectContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & { value: string; disabled?: boolean; textValue?: string };
+
+const { value, disabled, textValue, ...props } = Astro.props;
+const chosen = SelectContext.use().value === value;
+const content = await OptionContext.provide({ value, chosen }, () => Astro.slots.render("default"));
+---
+
+<div
+  role="option"
+  data-liteds-part="select-option"
+  data-value={value}
+  aria-selected={chosen}
+  data-state={chosen ? "checked" : "unchecked"}
+  aria-disabled={disabled ? "true" : undefined}
+  data-disabled={disabled ? "" : undefined}
+  data-text={textValue}
+  tabindex="-1"
+  {...props}
+>
+  <Fragment set:html={content} />
+</div>

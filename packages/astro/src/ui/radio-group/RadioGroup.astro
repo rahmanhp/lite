@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { RadioGroup as RadioGroupPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof RadioGroupPrimitive.Root>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<RadioGroupPrimitive.Root data-slot="radio-group" class={cn("grid gap-3", className)} {...props}>
+  <slot />
+</RadioGroupPrimitive.Root>

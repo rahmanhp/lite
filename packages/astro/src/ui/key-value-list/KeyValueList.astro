@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { KeyValueList as View } from "./preact";
+
+/** The facts about one thing, such as an order or a server: each name with its value. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-key-value-list {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { KeyValueList } from "./preact";
+
+    define("liteds-key-value-list", KeyValueList);
+  </script>
+</liteds-key-value-list>

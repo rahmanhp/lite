@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { BranchSwitcher as View } from "./preact";
+
+/** Figma `Web / Branch Switcher`: previous, "2 of 3", next. A button at the end turns off but keeps the focus. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onIndexChange"] });
+---
+
+<liteds-branch-switcher {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { BranchSwitcher } from "./preact";
+
+    define("liteds-branch-switcher", BranchSwitcher);
+  </script>
+</liteds-branch-switcher>

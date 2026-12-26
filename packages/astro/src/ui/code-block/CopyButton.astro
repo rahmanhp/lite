@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CopyButton as View } from "./preact";
+
+/**
+ * A Ghost icon button that copies `text`. Its tooltip names the action on hover and says "Copied" for 2 seconds after a
+ * click (the icon turns into a check), and the result is announced to screen readers.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-copy-button {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CopyButton } from "./preact";
+
+    define("liteds-copy-button", CopyButton);
+  </script>
+</liteds-copy-button>

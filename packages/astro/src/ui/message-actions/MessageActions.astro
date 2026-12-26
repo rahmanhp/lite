@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { MessageActions as View } from "./preact";
+
+/**
+ * Figma `Web / Message Actions`: copy, rate or retry a reply. 32px ghost buttons in a toolbar: Tab reaches the row
+ * once and the arrow keys move inside it. The chosen rating is `link` on `primary-subtle`.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onRatingChange"] });
+---
+
+<liteds-message-actions {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { MessageActions } from "./preact";
+
+    define("liteds-message-actions", MessageActions);
+  </script>
+</liteds-message-actions>

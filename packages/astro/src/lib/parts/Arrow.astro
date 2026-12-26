@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** The small triangle that points at the trigger. */
+type Props = HTMLAttributes<"svg"> & { width?: number; height?: number };
+
+const { width = 10, height = 5, ...props } = Astro.props;
+---
+
+<span data-liteds-arrow style={`display:block;width:${width}px;height:${height}px;line-height:0`}>
+  <svg width={width} height={height} viewBox="0 0 30 10" preserveAspectRatio="none" style="display:block" {...props}>
+    <polygon points="0,0 30,0 15,10"></polygon>
+  </svg>
+</span>

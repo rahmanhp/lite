@@ -1,0 +1,14 @@
+---
+import type { ComponentProps } from "astro/types";
+import Label from "../label/Label.astro";
+import { useField } from "./context";
+
+type Props = ComponentProps<typeof Label>;
+
+const props = Astro.props;
+const { id } = useField();
+---
+
+<Label for={id} {...props}>
+  <slot />
+</Label>

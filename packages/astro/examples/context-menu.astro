@@ -1,0 +1,19 @@
+---
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu";
+---
+
+<ContextMenu>
+  <ContextMenuTrigger>Photos</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem value="rename">Rename</ContextMenuItem>
+    <ContextMenuItem value="delete" tone="danger">
+      Delete
+    </ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+
+<script>
+  document.addEventListener("liteds:select", (event) => {
+    console.log((event as CustomEvent).detail); // "rename" or "delete"
+  });
+</script>

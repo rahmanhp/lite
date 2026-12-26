@@ -1,0 +1,78 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import Element from "@/lib/Element.astro";
+import { part } from "@/lib/render";
+
+/** One place: an icon with its name under it. At most five fit. */
+type Props = Omit<HTMLAttributes<"button">, "children"> & {
+  label: string;
+  /** The icon: use the Stroke style. */
+  icon: Content;
+  /** The icon of the open place: the same one in the Solid style. */
+  activeIcon?: Content;
+  active?: boolean;
+  /** A count on the icon; `true` shows a dot only. */
+  badge?: Content;
+  /** What the badge means for screen readers, such as "3 new messages". */
+  badgeLabel?: string;
+  /** Use the child (a link) as the tab: `<BottomTabBarItem asChild …><Link href="/" /></BottomTabBarItem>`. */
+  asChild?: boolean;
+};
+
+const {
+  label,
+  active = false,
+  badgeLabel,
+  asChild,
+  class: className,
+  icon: _icon,
+  activeIcon: _activeIcon,
+  badge: _badge,
+  ...props
+} = Astro.props;
+const icon = await part(Astro, "icon");
+const activeIcon = await part(Astro, "activeIcon");
+const badge = await part(Astro, "badge");
+---
+
+<li class="flex min-w-0 flex-1">
+  <Element
+    as="button"
+    asChild={asChild}
+    data-slot="bottom-tab-bar-item"
+    type={asChild ? undefined : "button"}
+    aria-current={active ? "page" : undefined}
+    class={cn(
+      "flex w-full min-w-0 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-md text-caption font-medium transition-colors focus-visible:-outline-offset-2",
+      active ? "text-link" : "text-fg-muted hover:text-fg",
+      className,
+    )}
+    {...props}
+  >
+    <Fragment slot="before">
+      <span
+        aria-hidden="true"
+        class={cn(
+          "relative flex h-7 w-14 items-center justify-center rounded-full transition-colors [&_svg]:size-5",
+          active && "bg-primary-subtle",
+        )}
+      >
+        <span class={cn("flex", active && "animate-spring-in")}>{active && activeIcon ? activeIcon : icon}</span>
+        {badge === true ? (
+          <span class="absolute top-0.5 right-4 size-2 rounded-full bg-danger-solid ring-2 ring-bg" />
+        ) : (
+          badge && (
+            <span class="absolute -top-0.5 left-8 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-solid px-1 text-caption-xs font-medium text-primary-fg ring-2 ring-bg">
+              {badge}
+            </span>
+          )
+        )}
+      </span>
+      <span class="max-w-full truncate">{label}</span>
+      {badge && badgeLabel && <span class="sr-only">, {badgeLabel}</span>}
+    </Fragment>
+    <slot />
+  </Element>
+</li>

@@ -1,0 +1,19 @@
+---
+import { Button } from "@/components/ui/button";
+import { Coachmark } from "@/components/ui/coachmark";
+---
+
+<Button id="start">Show me around</Button>
+<Coachmark
+  open={false}
+  steps={[
+    { target: "#search", title: "Find anything", description: "Search looks through projects and files." },
+    { target: "#new", title: "Start here", description: "A project holds your files.", side: "left" },
+  ]}
+/>
+
+<script>
+  document.querySelector("#start")?.addEventListener("click", () => {
+    document.querySelector("liteds-coachmark")?.liteds?.update?.({ open: true });
+  });
+</script>

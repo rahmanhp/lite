@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { Placement } from "../browser";
+import Layer from "./Layer.astro";
+import { PopoverContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & Placement;
+
+const { side, align, sideOffset, alignOffset, collisionPadding, avoidCollisions, ...props } = Astro.props;
+const placement = JSON.stringify({ side, align, sideOffset, alignOffset, collisionPadding, avoidCollisions });
+const { id } = PopoverContext.use();
+---
+
+<Layer>
+  <div
+    role="dialog"
+    data-liteds-part="popover-content"
+    {id}
+    tabindex="-1"
+    data-liteds-options={placement}
+    data-state="closed"
+    {...props}
+  >
+    <slot />
+  </div>
+</Layer>

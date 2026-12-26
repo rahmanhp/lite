@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ProductDetail as View } from "./ProductDetail.tsx";
+
+/** One product to buy: photos that follow the color, the price, how many, and one button. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-product-detail {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ProductDetail } from "./ProductDetail.tsx";
+
+    define("liteds-product-detail", ProductDetail);
+  </script>
+</liteds-product-detail>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ReactionBar as View } from "./preact";
+
+/** Emoji under a message or a post. Press one to join or to take yours back. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-reaction-bar {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ReactionBar } from "./preact";
+
+    define("liteds-reaction-bar", ReactionBar);
+  </script>
+</liteds-reaction-bar>

@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { useId } from "@/lib/render";
+import { provideField } from "./context";
+
+/** Figma `Web / Field`: Label, control and help or error message, 6px apart. Wires ids and ARIA for you. */
+type Props = HTMLAttributes<"div"> & {
+  /** Error state: the control gets `aria-invalid` and the message turns `danger` with a warning icon. */
+  invalid?: boolean;
+  disabled?: boolean;
+};
+
+const { class: className, invalid = false, disabled = false, id, ...props } = Astro.props;
+const autoId = useId(Astro);
+const fieldId = id ?? autoId;
+const content = await provideField({ id: fieldId, messageId: `${fieldId}-message`, invalid, disabled }, () =>
+  Astro.slots.render("default"),
+);
+---
+
+<div data-slot="field" data-disabled={disabled || undefined} class={cn("group flex flex-col gap-1.5", className)} {...props}>
+  <Fragment set:html={content} />
+</div>

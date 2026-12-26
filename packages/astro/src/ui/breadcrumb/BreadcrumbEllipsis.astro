@@ -1,0 +1,14 @@
+---
+import { DotsThreeHorizontalStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** Collapsed middle levels; label it (for example "More pages") or wrap it in a menu trigger. */
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<span data-slot="breadcrumb-ellipsis" class={cn("flex items-center [&_svg]:size-4", className)} {...props}>
+  <DotsThreeHorizontalStrokeIcon aria-hidden="true" />
+</span>

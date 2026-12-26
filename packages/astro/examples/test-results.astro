@@ -1,0 +1,13 @@
+---
+import { TestResults } from "@/components/ui/test-results";
+---
+
+<TestResults
+  suites={[
+    {
+      name: "src/header.test.ts",
+      tests: [{ id: "1", name: "changes the theme", status: "failed", time: 240, error: "Expected dark, got light" }],
+    },
+  ]}
+  onRerun
+/>

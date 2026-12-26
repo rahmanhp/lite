@@ -1,0 +1,17 @@
+---
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { SplitButton } from "@/components/ui/split-button";
+---
+
+<SplitButton id="save">
+  Save
+  <DropdownMenuItem slot="menu" value="copy">
+    Save as a copy
+  </DropdownMenuItem>
+</SplitButton>
+
+<script>
+  document.addEventListener("liteds:select", (event) => {
+    console.log((event as CustomEvent).detail); // "copy"
+  });
+</script>

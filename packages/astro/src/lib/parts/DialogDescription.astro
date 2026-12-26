@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+import { DialogContext } from "./context";
+
+type Props = HTMLAttributes<"p"> & { asChild?: boolean };
+
+const { id } = DialogContext.use();
+---
+
+<Element as="p" id={`${id}-text`} {...Astro.props}>
+  <slot />
+</Element>

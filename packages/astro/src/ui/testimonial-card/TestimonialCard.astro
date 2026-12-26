@@ -1,0 +1,62 @@
+---
+import { StarSolidIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { part } from "@/lib/render";
+import { LABELS } from "./testimonial-card";
+
+/** What somebody said about a product, with their name, picture and job. */
+type Props = Omit<HTMLAttributes<"figure">, "children" | "role"> & {
+  name: string;
+  /** Their job and company. */
+  role?: Content;
+  /** An Avatar. */
+  avatar?: Content;
+  /** The logo of the company. */
+  logo?: Content;
+  /** Stars, from 1 to 5. */
+  rating?: 1 | 2 | 3 | 4 | 5;
+  /** Large words without a box, for one quote on its own. */
+  size?: "md" | "lg";
+  labels?: Partial<typeof LABELS>;
+};
+
+const { name, role, rating, size = "md", labels, class: className, avatar: _avatar, logo: _logo, ...props } = Astro.props;
+const avatar = await part(Astro, "avatar");
+const logo = await part(Astro, "logo");
+const large = size === "lg";
+---
+
+<figure
+  data-slot="testimonial-card"
+  class={cn(
+    "flex w-full flex-col text-fg",
+    large ? "max-w-180 items-center gap-8 text-center" : "max-w-96 gap-5 rounded-lg border border-line bg-bg p-5 text-left",
+    className,
+  )}
+  {...props}
+>
+  {logo}
+  {rating && (
+    <div
+      role="img"
+      aria-label={(labels?.rating ?? LABELS.rating).replace("{count}", String(rating))}
+      class="flex gap-0.5 text-warning"
+    >
+      {[1, 2, 3, 4, 5].map((star) => (
+        <StarSolidIcon aria-hidden="true" class={cn("size-4", star > rating && "text-line-strong")} />
+      ))}
+    </div>
+  )}
+  <blockquote class={cn("text-pretty", large ? "text-h3" : "text-body")}>
+    <slot />
+  </blockquote>
+  <figcaption class={cn("flex items-center gap-3 text-left", !large && "mt-auto")}>
+    {avatar}
+    <span class="flex min-w-0 flex-col">
+      <span class="text-small font-medium">{name}</span>
+      {role && <span class="text-caption text-fg-muted">{role}</span>}
+    </span>
+  </figcaption>
+</figure>

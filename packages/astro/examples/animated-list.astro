@@ -1,0 +1,11 @@
+---
+import { AnimatedList } from "@/components/ui/animated-list";
+
+const orders = ["Order 1042", "Order 1043", "Order 1044"];
+---
+
+<AnimatedList aria-label="New orders" interval={900}>
+  {orders.map((order) => (
+    <p class="p-3">{order}</p>
+  ))}
+</AnimatedList>

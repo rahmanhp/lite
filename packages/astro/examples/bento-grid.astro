@@ -1,0 +1,11 @@
+---
+import { sunStrokeIcon } from "@liteds/icons";
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
+---
+
+<BentoGrid>
+  <BentoCard columns={2} title="At home on every screen" description="From a phone to a wide display." href="/screens">
+    <img src="/screens.jpg" alt="" class="size-full object-cover" />
+  </BentoCard>
+  <BentoCard title="Light and dark" description="Both come from the same tokens." icon={sunStrokeIcon} />
+</BentoGrid>

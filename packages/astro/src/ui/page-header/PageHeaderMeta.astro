@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** One fact in `meta`: an icon with a short text. */
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<span data-slot="page-header-meta" class={cn("inline-flex items-center gap-1.5", className)} {...props}>
+  <slot />
+</span>

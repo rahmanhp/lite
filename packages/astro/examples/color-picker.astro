@@ -1,0 +1,11 @@
+---
+import { ColorPicker } from "@/components/ui/color-picker";
+---
+
+<ColorPicker aria-label="Brand color" value="#1955ff" presets={["#1955ff", "#00843b"]} />
+
+<script>
+  document.addEventListener("liteds:value-change", (event) => {
+    document.body.style.setProperty("--brand", (event as CustomEvent).detail);
+  });
+</script>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ShareConversation as View } from "./ShareConversation.tsx";
+
+/** A link to a copy of a chat: how much of it, who can open it, and exactly what they will see. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-share-conversation {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ShareConversation } from "./ShareConversation.tsx";
+
+    define("liteds-share-conversation", ShareConversation);
+  </script>
+</liteds-share-conversation>

@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Tabs as TabsPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof TabsPrimitive.Root>;
+---
+
+<TabsPrimitive.Root {...Astro.props}>
+  <slot />
+</TabsPrimitive.Root>

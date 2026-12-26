@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Keypad as View } from "./preact";
+
+/** Big number keys for a PIN or an amount, on a phone, a kiosk or a till. The keys of a real keyboard work as well. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-keypad {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Keypad } from "./preact";
+
+    define("liteds-keypad", Keypad);
+  </script>
+</liteds-keypad>

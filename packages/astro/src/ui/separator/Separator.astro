@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** Figma `Web / Separator`: a 1px `line`, Horizontal or Vertical. Decorative by default. */
+type Props = Omit<HTMLAttributes<"div">, "children"> & {
+  orientation?: "horizontal" | "vertical";
+  /** Only a line: screen readers skip it. */
+  decorative?: boolean;
+};
+
+const { class: className, orientation = "horizontal", decorative = true, ...props } = Astro.props;
+---
+
+<div
+  data-slot="separator"
+  data-orientation={orientation}
+  role={decorative ? "none" : "separator"}
+  aria-orientation={!decorative && orientation === "vertical" ? orientation : undefined}
+  class={cn(
+    "shrink-0 bg-line data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch",
+    className,
+  )}
+  {...props}
+/>

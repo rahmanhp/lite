@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+import { useId } from "../render";
+import { FoldContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & { open?: boolean; defaultOpen?: boolean; disabled?: boolean; asChild?: boolean };
+
+const { defaultOpen = false, open = defaultOpen, disabled = false, ...props } = Astro.props;
+const content = await FoldContext.provide({ id: useId(Astro), open, disabled }, () => Astro.slots.render("default"));
+---
+
+<Element
+  as="div"
+  data-liteds="collapsible"
+  data-state={open ? "open" : "closed"}
+  data-disabled={disabled ? "" : undefined}
+  {...props}
+>
+  <Fragment set:html={content} />
+  <script>
+    import "./client/fold";
+  </script>
+</Element>

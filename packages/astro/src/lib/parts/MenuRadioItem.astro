@@ -1,0 +1,15 @@
+---
+import type { ComponentProps } from "astro/types";
+import MenuItem from "./MenuItem.astro";
+import { MenuChoice } from "./context";
+
+type Props = Omit<ComponentProps<typeof MenuItem>, "role"> & { value: string };
+
+const { value, ...props } = Astro.props;
+const checked = MenuChoice.use().value === value;
+const content = await MenuChoice.provide({ checked }, () => Astro.slots.render("default"));
+---
+
+<MenuItem role="menuitemradio" {value} aria-checked={checked} data-state={checked ? "checked" : "unchecked"} {...props}>
+  <Fragment set:html={content} />
+</MenuItem>

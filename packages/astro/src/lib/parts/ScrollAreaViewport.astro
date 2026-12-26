@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+
+type Props = HTMLAttributes<"div">;
+
+const { style, ...props } = Astro.props;
+---
+
+<style is:inline>
+  [data-radix-scroll-area-viewport] {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+<div
+  data-radix-scroll-area-viewport
+  data-liteds-part="scroll-viewport"
+  {...props}
+  style={css("overflow-x:scroll;overflow-y:scroll", style)}
+>
+  <div style="min-width:100%;display:table">
+    <slot />
+  </div>
+</div>

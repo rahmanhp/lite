@@ -1,0 +1,12 @@
+---
+import { ConfettiButton } from "@/components/ui/confetti";
+---
+
+<ConfettiButton>Finish the project</ConfettiButton>
+<button id="pay">Pay</button>
+
+<script>
+  import { fireConfetti } from "@/components/ui/confetti/confetti";
+
+  document.querySelector("#pay")?.addEventListener("click", () => fireConfetti({ count: 120, spread: 90 }));
+</script>

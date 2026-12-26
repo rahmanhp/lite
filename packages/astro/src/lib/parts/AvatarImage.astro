@@ -1,0 +1,7 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"img">;
+---
+
+{Astro.props.src && <img data-liteds-part="avatar-image" {...Astro.props} />}

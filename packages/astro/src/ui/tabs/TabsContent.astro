@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Tabs as TabsPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof TabsPrimitive.Content>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<TabsPrimitive.Content data-slot="tabs-content" class={cn("pt-4", className)} {...props}>
+  <slot />
+</TabsPrimitive.Content>

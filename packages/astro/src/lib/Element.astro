@@ -1,0 +1,27 @@
+---
+import { asChild as merge } from "./render";
+
+/**
+ * The element of a part, or with `asChild` the element in its slot, which then takes over the attributes. What a part adds
+ * itself goes in the slots `before` and `after`, inside that element.
+ */
+type Props = {
+  as: string;
+  asChild?: boolean;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [attribute: string]: any;
+};
+
+const { as: Tag, asChild, ...attributes } = Astro.props;
+const child = asChild ? await merge(Astro, attributes) : undefined;
+---
+
+{child ? (
+  <Fragment set:html={child} />
+) : (
+  <Tag {...attributes}>
+    <slot name="before" />
+    <slot />
+    <slot name="after" />
+  </Tag>
+)}

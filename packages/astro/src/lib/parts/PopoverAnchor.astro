@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+
+type Props = HTMLAttributes<"div"> & { asChild?: boolean };
+---
+
+<Element as="div" data-liteds-part="popover-anchor" {...Astro.props}>
+  <slot />
+</Element>

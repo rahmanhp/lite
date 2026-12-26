@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CsvImport as View } from "./CsvImport.tsx";
+
+/** Bring a CSV file in: upload it, match its columns to your fields, and see what is wrong before anything is saved. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-csv-import {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CsvImport } from "./CsvImport.tsx";
+
+    define("liteds-csv-import", CsvImport);
+  </script>
+</liteds-csv-import>

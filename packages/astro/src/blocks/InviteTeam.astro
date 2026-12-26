@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { InviteTeam as View } from "./InviteTeam.tsx";
+
+/** One row per person with an email and a role, and a way to do it later. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-invite-team {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { InviteTeam } from "./InviteTeam.tsx";
+
+    define("liteds-invite-team", InviteTeam);
+  </script>
+</liteds-invite-team>

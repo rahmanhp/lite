@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { VersionHistory as View } from "./preact";
+
+/** Earlier versions of a document: who changed it and when. Choose one to look at it, then bring it back if it was better. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-version-history {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { VersionHistory } from "./preact";
+
+    define("liteds-version-history", VersionHistory);
+  </script>
+</liteds-version-history>

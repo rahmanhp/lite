@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+
+type Props = HTMLAttributes<"div">;
+
+const { style, ...props } = Astro.props;
+---
+
+<div data-liteds-part="dialog-overlay" data-state="closed" {...props} style={css({ pointerEvents: "auto" }, style)}>
+  <slot />
+</div>

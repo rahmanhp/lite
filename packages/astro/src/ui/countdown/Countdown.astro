@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Countdown as View } from "./preact";
+
+/**
+ * The time left until a moment: a launch, the end of a sale, or a code that runs out. The page from the server shows
+ * dashes, because only the browser knows what time it is there.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-countdown {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Countdown } from "./preact";
+
+    define("liteds-countdown", Countdown);
+  </script>
+</liteds-countdown>

@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { ContextMenu as MenuPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof MenuPrimitive.Group>;
+---
+
+<MenuPrimitive.Group {...Astro.props}>
+  <slot />
+</MenuPrimitive.Group>

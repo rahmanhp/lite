@@ -1,0 +1,27 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Select as SelectPrimitive } from "@/lib/parts";
+import { menuPanel } from "../overlay-styles/overlay-styles";
+
+/** The option list: a Material/Overlay menu as wide as the trigger, 4px below it. */
+type Props = ComponentProps<typeof SelectPrimitive.Content>;
+
+const { class: className, position = "popper", sideOffset = 4, ...props } = Astro.props;
+---
+
+<SelectPrimitive.Content
+  data-slot="select-content"
+  position={position}
+  sideOffset={sideOffset}
+  class={cn(
+    menuPanel,
+    "max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) overflow-y-auto",
+    className,
+  )}
+  {...props}
+>
+  <SelectPrimitive.Viewport class="flex flex-col gap-0.5">
+    <slot />
+  </SelectPrimitive.Viewport>
+</SelectPrimitive.Content>

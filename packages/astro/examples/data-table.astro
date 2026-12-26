@@ -1,0 +1,28 @@
+---
+import { DataTable } from "@/components/ui/data-table";
+
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const invoices = [
+  { id: "INV-1024", amount: 250 },
+  { id: "INV-1025", amount: 90 },
+];
+---
+
+<DataTable
+  columns={[
+    { key: "id", header: "Invoice", cell: (row) => row.id, sortValue: (row) => row.id },
+    { key: "amount", header: "Amount", cell: (row) => money.format(row.amount), align: "end" },
+  ]}
+  rows={invoices}
+  getRowId={(row) => row.id}
+  pageSize={10}
+  labels={{
+    search: "Search invoices",
+    selectAll: "Select all",
+    selectRow: "Select {id}",
+    selected: "{count} of {total} selected",
+    previous: "Previous",
+    next: "Next",
+    empty: "No invoices",
+  }}
+/>

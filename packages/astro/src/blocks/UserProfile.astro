@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { UserProfile as View } from "./UserProfile.tsx";
+
+/** A public profile: who someone is, how to follow or reach them, and their work. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-user-profile {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { UserProfile } from "./UserProfile.tsx";
+
+    define("liteds-user-profile", UserProfile);
+  </script>
+</liteds-user-profile>

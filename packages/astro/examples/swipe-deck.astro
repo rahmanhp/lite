@@ -1,0 +1,23 @@
+---
+import { SwipeDeck } from "@/components/ui/swipe-deck";
+import { html } from "@/lib/content";
+
+const photos = [
+  { id: "hills", name: "Hills at dawn", src: "/hills.jpg" },
+  { id: "sea", name: "The sea at noon", src: "/sea.jpg" },
+];
+---
+
+<SwipeDeck
+  aria-label="Photos to keep"
+  labels={{ left: "Delete", right: "Keep" }}
+  cards={photos.map(({ id, name, src }) => ({ id, label: name, content: html(`<img src="${src}" alt="${name}" />`) }))}
+  onSwipe
+/>
+
+<script>
+  document.addEventListener("liteds:swipe", (event) => {
+    const [card, side] = (event as CustomEvent).detail;
+    console.log(card.id, side); // "hills", "right"
+  });
+</script>

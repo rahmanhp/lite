@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+
+type Props = HTMLAttributes<"div">;
+
+const { style, ...props } = Astro.props;
+---
+
+<div data-liteds="scroll" {...props} style={css("position:relative", style)}>
+  <slot />
+  <script>
+    import "./client/scroll-area";
+  </script>
+</div>

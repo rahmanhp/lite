@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { FileUpload as View } from "./preact";
+
+/**
+ * Figma `Web / File Upload`: a dashed-feel drop area (`line-strong` border, radius lg) that also opens the file
+ * picker; Drag over turns `primary-subtle` with a `link` border. Uses a real file input, so it works by keyboard.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-file-upload {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { FileUpload } from "./preact";
+
+    define("liteds-file-upload", FileUpload);
+  </script>
+</liteds-file-upload>

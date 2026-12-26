@@ -1,0 +1,43 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+import { RadioContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & {
+  value?: string;
+  defaultValue?: string;
+  /** Its name in the data of the form around it. */
+  name?: string;
+  required?: boolean;
+  disabled?: boolean;
+  orientation?: "horizontal" | "vertical";
+};
+
+const {
+  defaultValue,
+  value = defaultValue,
+  name,
+  required = false,
+  disabled = false,
+  orientation,
+  style,
+  ...props
+} = Astro.props;
+const content = await RadioContext.provide({ value, name, required, disabled, items: 0 }, () => Astro.slots.render("default"));
+---
+
+<div
+  role="radiogroup"
+  data-liteds="radio"
+  tabindex="-1"
+  aria-required={required ? "true" : undefined}
+  aria-orientation={orientation}
+  data-disabled={disabled ? "" : undefined}
+  {...props}
+  style={css("outline:none", style)}
+>
+  <Fragment set:html={content} />
+  <script>
+    import "./client/controls";
+  </script>
+</div>

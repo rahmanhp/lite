@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ColorPanel as View } from "./preact";
+
+/** The panel of Color Picker, to use on its own in a sidebar or a theme editor. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-color-panel {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ColorPanel } from "./preact";
+
+    define("liteds-color-panel", ColorPanel);
+  </script>
+</liteds-color-panel>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { NotificationsInbox as View } from "./NotificationsInbox.tsx";
+
+/** Everything that asks for attention, with the open message beside it. Reading one marks it as read. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-notifications-inbox {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { NotificationsInbox } from "./NotificationsInbox.tsx";
+
+    define("liteds-notifications-inbox", NotificationsInbox);
+  </script>
+</liteds-notifications-inbox>

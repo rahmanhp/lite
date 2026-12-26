@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AccountSwitcher as View } from "./AccountSwitcher.tsx";
+
+/** Every account on this device, the one in use marked, and ways to add one or leave them all. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-account-switcher {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AccountSwitcher } from "./AccountSwitcher.tsx";
+
+    define("liteds-account-switcher", AccountSwitcher);
+  </script>
+</liteds-account-switcher>

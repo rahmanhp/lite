@@ -1,0 +1,16 @@
+---
+import { LinkStrokeIcon } from "@liteds/icons-astro";
+import { IconButton } from "@/components/ui/icon-button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+---
+
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <IconButton aria-label="Copy link">
+        <LinkStrokeIcon />
+      </IconButton>
+    </TooltipTrigger>
+    <TooltipContent>Copy link</TooltipContent>
+  </Tooltip>
+</TooltipProvider>

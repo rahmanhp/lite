@@ -1,0 +1,14 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { AlertDialog as AlertDialogPrimitive } from "@/lib/parts";
+import { buttonVariants } from "../button/button";
+
+type Props = ComponentProps<typeof AlertDialogPrimitive.Cancel>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<AlertDialogPrimitive.Cancel class={cn(buttonVariants({ variant: "secondary", size: "sm" }), className)} {...props}>
+  <slot />
+</AlertDialogPrimitive.Cancel>

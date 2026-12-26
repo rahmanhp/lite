@@ -1,0 +1,17 @@
+---
+import { Kanban } from "@/components/ui/kanban";
+---
+
+<Kanban
+  columns={[
+    { id: "todo", title: "To do" },
+    { id: "doing", title: "In progress", tone: "blue", limit: 2 },
+  ]}
+  cards={[{ id: "1", column: "todo", title: "Write the brief" }]}
+/>
+
+<script>
+  document.addEventListener("liteds:cards-change", (event) => {
+    console.log((event as CustomEvent).detail); // Save the new order.
+  });
+</script>

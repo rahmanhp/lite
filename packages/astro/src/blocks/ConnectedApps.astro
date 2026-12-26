@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ConnectedApps as View } from "./ConnectedApps.tsx";
+
+/** The apps you can link, what each one does, and whether it is on. Use logos from Lite Logos for real apps. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-connected-apps {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ConnectedApps } from "./ConnectedApps.tsx";
+
+    define("liteds-connected-apps", ConnectedApps);
+  </script>
+</liteds-connected-apps>

@@ -1,0 +1,12 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "skipLibCheck": true,
+    "types": ["astro/client", "node"],
+    "paths": { "@/lib/*": ["./src/lib/*"], "@/components/*": ["./src/*"] }
+  },
+  "include": ["src", "examples"]
+}

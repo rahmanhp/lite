@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** Cards of different sizes that fit together. One column on a phone, then two, then three, by the space it gets. */
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div class="@container w-full">
+  <div
+    data-slot="bento-grid"
+    class={cn(
+      "grid auto-rows-[minmax(14rem,auto)] grid-flow-row-dense grid-cols-1 gap-4 @sm:grid-cols-2 @md:grid-cols-3",
+      className,
+    )}
+    {...props}
+  >
+    <slot />
+  </div>
+</div>

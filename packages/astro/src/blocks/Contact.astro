@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Contact as View } from "./Contact.tsx";
+
+/** Ways to get in touch beside a short form. After sending, it says when an answer comes. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-contact {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Contact } from "./Contact.tsx";
+
+    define("liteds-contact", Contact);
+  </script>
+</liteds-contact>

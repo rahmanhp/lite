@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { HelpCenter as View } from "./HelpCenter.tsx";
+
+/** Search first, then topics, popular articles and a way to reach a person. Results follow what people type. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-help-center {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { HelpCenter } from "./HelpCenter.tsx";
+
+    define("liteds-help-center", HelpCenter);
+  </script>
+</liteds-help-center>

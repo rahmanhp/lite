@@ -1,0 +1,25 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ConversationList as View } from "./preact";
+
+/**
+ * Figma `Web / Conversation List`: earlier conversations by date, with New chat on top. 260px on `surface`, 32px rows;
+ * the open one is `muted`. Arrow keys move between rows; the menu of a row shows on hover, on focus and when it is open.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, {
+  events: ["onValueChange"],
+  show: { menu: { items: ["items"], by: "id" } },
+});
+---
+
+<liteds-conversation-list {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ConversationList } from "./preact";
+
+    define("liteds-conversation-list", ConversationList);
+  </script>
+</liteds-conversation-list>

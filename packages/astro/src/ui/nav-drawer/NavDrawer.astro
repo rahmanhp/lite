@@ -1,0 +1,51 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { Dialog as DrawerPrimitive } from "@/lib/parts";
+import { show } from "@/lib/render";
+
+/**
+ * Figma `Menu open` frames. Up to 1024px the docs sidebar slides in from the left under the 64px header, over a plain
+ * scrim (no blur). Modal: page scroll is locked and focus is trapped. Closes on Escape, a tap outside, a link inside
+ * (a new page) or when the window grows past 1024px.
+ */
+type Props = Omit<ComponentProps<typeof DrawerPrimitive.Content>, "title"> & {
+  /** For scripts: `document.querySelector("#id").liteds.open = true`. */
+  id?: string;
+  open?: boolean;
+  /** Accessible name of the drawer (read by screen readers, not shown). */
+  title: string;
+  /** Rendered next to the content (usually the header's menu button), so it stays outside the drawer: a slot. */
+  trigger?: Content;
+  /** Close when the window grows past 1024px, where the sidebar is inline again. On by default. */
+  closeWhenWide?: boolean;
+};
+
+const { id, open = false, title, trigger, closeWhenWide = true, class: className, ...props } = Astro.props;
+---
+
+<DrawerPrimitive.Root {id} {open}>
+  <slot name="trigger">{show(trigger)}</slot>
+  <DrawerPrimitive.Content
+    data-slot="nav-drawer"
+    data-liteds="navdrawer"
+    data-close-when-wide={closeWhenWide ? "" : undefined}
+    class={cn(
+      "fixed top-16 bottom-0 left-0 z-40 flex w-80 max-w-[calc(100%-3rem)] flex-col overflow-y-auto overscroll-contain border-r border-line bg-bg text-fg shadow-lg outline-none data-[state=open]:animate-sheet-in-left data-[state=closed]:animate-sheet-out-left",
+      className,
+    )}
+    {...props}
+  >
+    <DrawerPrimitive.Overlay
+      slot="overlay"
+      data-slot="nav-drawer-overlay"
+      class="fixed inset-x-0 top-16 bottom-0 z-40 bg-material-scrim data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out"
+    />
+    <DrawerPrimitive.Title class="sr-only">{title}</DrawerPrimitive.Title>
+    <slot />
+  </DrawerPrimitive.Content>
+  <script>
+    import "./client";
+  </script>
+</DrawerPrimitive.Root>

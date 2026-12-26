@@ -1,0 +1,18 @@
+---
+import { Button } from "@/components/ui/button";
+import { ImageCropper } from "@/components/ui/image-cropper";
+---
+
+<ImageCropper src="/ayu.jpg" round />
+<Button id="use">Use this photo</Button>
+
+<script>
+  import { type CropArea, cropImage } from "@/components/ui/image-cropper/image-cropper";
+
+  let area: CropArea;
+  document.addEventListener("liteds:crop-change", (event) => (area = (event as CustomEvent<CropArea>).detail));
+  document.querySelector("#use")?.addEventListener("click", async () => {
+    const photo = await cropImage("/ayu.jpg", area, 512);
+    console.log(photo); // Upload it.
+  });
+</script>

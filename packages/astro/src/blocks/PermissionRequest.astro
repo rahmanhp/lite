@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PermissionRequest as View } from "./PermissionRequest.tsx";
+
+/** Why each permission helps, before the system asks. Every one is optional, and people can go on without them. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-permission-request {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PermissionRequest } from "./PermissionRequest.tsx";
+
+    define("liteds-permission-request", PermissionRequest);
+  </script>
+</liteds-permission-request>

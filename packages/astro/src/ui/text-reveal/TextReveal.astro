@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TextReveal as View } from "./preact";
+
+/** Text that shows up word by word. Screen readers get the whole text at once. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { children: "text" });
+---
+
+<liteds-text-reveal {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TextReveal } from "./preact";
+
+    define("liteds-text-reveal", TextReveal);
+  </script>
+</liteds-text-reveal>

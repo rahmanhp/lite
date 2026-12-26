@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { AccordionContext } from "./context";
+
+type Props = Omit<HTMLAttributes<"div">, "value"> & {
+  /** `single` keeps one part open, `multiple` as many as people like. */
+  type: "single" | "multiple";
+  value?: string | string[];
+  defaultValue?: string | string[];
+  /** With `single`: the open part can be closed too. */
+  collapsible?: boolean;
+  orientation?: "vertical" | "horizontal";
+  disabled?: boolean;
+};
+
+const {
+  type,
+  defaultValue = [],
+  value = defaultValue,
+  collapsible = false,
+  orientation = "vertical",
+  disabled = false,
+  ...props
+} = Astro.props;
+const values = [value].flat().filter(Boolean);
+const content = await AccordionContext.provide({ values, locked: type === "single" && !collapsible, orientation, disabled }, () =>
+  Astro.slots.render("default"),
+);
+---
+
+<div
+  data-liteds="accordion"
+  data-liteds-options={JSON.stringify({ type, collapsible, orientation })}
+  data-orientation={orientation}
+  {...props}
+>
+  <Fragment set:html={content} />
+  <script>
+    import "./client/fold";
+  </script>
+</div>

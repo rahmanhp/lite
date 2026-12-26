@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SiteHeader as View } from "./SiteHeader.tsx";
+
+/** The top of a product site: brand, a menu with cards, and two actions. On narrow screens the links move to a drawer. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-site-header {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SiteHeader } from "./SiteHeader.tsx";
+
+    define("liteds-site-header", SiteHeader);
+  </script>
+</liteds-site-header>

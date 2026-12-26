@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Toast as ToastPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof ToastPrimitive.Provider>;
+---
+
+<ToastPrimitive.Provider {...Astro.props}>
+  <slot />
+</ToastPrimitive.Provider>

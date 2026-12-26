@@ -1,0 +1,11 @@
+---
+import { SearchInput } from "@/components/ui/search-input";
+---
+
+<SearchInput aria-label="Search orders" placeholder="Search orders" shortcut="/" onSearch />
+
+<script>
+  document.addEventListener("liteds:search", (event) => {
+    console.log((event as CustomEvent).detail); // Search for this text.
+  });
+</script>

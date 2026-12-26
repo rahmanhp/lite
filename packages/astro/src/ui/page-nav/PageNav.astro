@@ -1,0 +1,23 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PageNav as View } from "./preact";
+
+/**
+ * Figma `Site / Page Nav`. "On this page" with the current section marked (scroll-spy). Wider than 1024px: an inline
+ * list with a left rule. Up to 1024px: a card floating at the bottom of the viewport that shows the current section
+ * and opens its list upward.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-page-nav {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PageNav } from "./preact";
+
+    define("liteds-page-nav", PageNav);
+  </script>
+</liteds-page-nav>

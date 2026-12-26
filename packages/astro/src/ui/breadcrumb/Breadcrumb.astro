@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** Figma `Web / Breadcrumb`: Full or Collapsed; give it an `aria-label` such as "Breadcrumb". */
+type Props = HTMLAttributes<"nav">;
+
+const props = Astro.props;
+---
+
+<nav data-slot="breadcrumb" {...props}>
+  <slot />
+</nav>

@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+
+type Props = HTMLAttributes<"div"> & { orientation?: "horizontal" | "vertical" };
+
+const { orientation = "vertical", style, ...props } = Astro.props;
+const place = orientation === "vertical" ? "top:0;right:0;bottom:0" : "bottom:0;left:0;right:0";
+---
+
+<div
+  data-liteds-part="scroll-bar"
+  data-orientation={orientation}
+  data-state="visible"
+  hidden
+  {...props}
+  style={css("position:absolute", place, style)}
+>
+  <slot />
+</div>

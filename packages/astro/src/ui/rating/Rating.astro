@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Rating as View } from "./preact";
+
+/** A score from 1 to 5. To give one it is a group of radio buttons; `readOnly` shows an average as a picture. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-rating {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Rating } from "./preact";
+
+    define("liteds-rating", Rating);
+  </script>
+</liteds-rating>

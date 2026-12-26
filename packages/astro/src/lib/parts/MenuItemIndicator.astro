@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { MenuChoice } from "./context";
+
+type Props = HTMLAttributes<"span">;
+
+const { checked } = MenuChoice.use();
+---
+
+<span data-liteds-part="menu-indicator" data-state="checked" hidden={!checked} {...Astro.props}>
+  <slot />
+</span>

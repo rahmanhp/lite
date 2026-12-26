@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ApprovalsInbox as View } from "./ApprovalsInbox.tsx";
+
+/** Everything agents ask before they act, in one place: who asks, what happens, and the exact content they want to send. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-approvals-inbox {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ApprovalsInbox } from "./ApprovalsInbox.tsx";
+
+    define("liteds-approvals-inbox", ApprovalsInbox);
+  </script>
+</liteds-approvals-inbox>

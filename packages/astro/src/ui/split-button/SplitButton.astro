@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SplitButton as View } from "./preact";
+
+/** The usual action in one press, and other ways to do it in a menu next to it. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-split-button {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SplitButton } from "./preact";
+
+    define("liteds-split-button", SplitButton);
+  </script>
+</liteds-split-button>

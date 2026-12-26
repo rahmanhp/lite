@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { RecordPanel as View } from "./RecordPanel.tsx";
+
+/** A list that opens each record in a side panel, with buttons to go to the previous and next one. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-record-panel {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { RecordPanel } from "./RecordPanel.tsx";
+
+    define("liteds-record-panel", RecordPanel);
+  </script>
+</liteds-record-panel>

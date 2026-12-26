@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** Figma `Web / Pagination`: Full (numbered pages) or Simple ("Page 2 of 10" with arrows). Name it with `aria-label`. */
+type Props = HTMLAttributes<"nav">;
+
+const props = Astro.props;
+---
+
+<nav data-slot="pagination" {...props}>
+  <slot />
+</nav>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PersonOption as View } from "./preact";
+
+/** One person in a list of options: avatar, name and detail. Shared by People Picker and Mention Input. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onClick", "onPointerMove"] });
+---
+
+<liteds-person-option {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PersonOption } from "./preact";
+
+    define("liteds-person-option", PersonOption);
+  </script>
+</liteds-person-option>

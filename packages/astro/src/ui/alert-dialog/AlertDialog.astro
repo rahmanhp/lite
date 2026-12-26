@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { AlertDialog as AlertDialogPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof AlertDialogPrimitive.Root>;
+---
+
+<AlertDialogPrimitive.Root {...Astro.props}>
+  <slot />
+</AlertDialogPrimitive.Root>

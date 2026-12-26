@@ -1,0 +1,15 @@
+---
+import { TreeView } from "@/components/ui/tree-view";
+---
+
+<TreeView
+  aria-label="Project files"
+  items={[{ id: "src", label: "src", children: [{ id: "page", label: "page.tsx" }] }]}
+  defaultExpanded={["src"]}
+/>
+
+<script>
+  document.addEventListener("liteds:value-change", (event) => {
+    console.log((event as CustomEvent).detail); // "page"
+  });
+</script>

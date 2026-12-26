@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+import { SliderContext } from "./context";
+
+type Props = HTMLAttributes<"span"> & {
+  /** One number for each thumb. */
+  value?: number[];
+  defaultValue?: number[];
+  min?: number;
+  max?: number;
+  step?: number;
+  minStepsBetweenThumbs?: number;
+  orientation?: "horizontal" | "vertical";
+  disabled?: boolean;
+  /** Its name in the data of the form around it. */
+  name?: string;
+};
+
+const {
+  min = 0,
+  max = 100,
+  step = 1,
+  defaultValue = [min],
+  value = defaultValue,
+  minStepsBetweenThumbs = 0,
+  orientation = "horizontal",
+  disabled = false,
+  name,
+  style,
+  ...props
+} = Astro.props;
+const vertical = orientation === "vertical";
+const content = await SliderContext.provide({ values: value, min, max, vertical, disabled, name, thumbs: 0 }, () =>
+  Astro.slots.render("default"),
+);
+---
+
+<span
+  data-liteds="slider"
+  data-liteds-options={JSON.stringify({ min, max, step, gap: minStepsBetweenThumbs, vertical, disabled })}
+  aria-disabled={disabled ? "true" : undefined}
+  data-disabled={disabled ? "" : undefined}
+  data-orientation={orientation}
+  {...props}
+  style={css({ "--radix-slider-thumb-transform": vertical ? "translateY(50%)" : "translateX(-50%)" }, style)}
+>
+  <Fragment set:html={content} />
+  <script>
+    import "./client/controls";
+  </script>
+</span>

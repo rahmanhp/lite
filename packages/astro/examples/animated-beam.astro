@@ -1,0 +1,13 @@
+---
+import { AnimatedBeam } from "@/components/ui/animated-beam";
+---
+
+<div id="box" class="relative flex justify-between">
+  <div id="files" class="relative z-10 rounded-md border border-line p-4">
+    Files
+  </div>
+  <div id="app" class="relative z-10 rounded-md border border-line p-4">
+    App
+  </div>
+  <AnimatedBeam container="#box" from="#files" to="#app" curve={40} />
+</div>

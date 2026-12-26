@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { ProgressContext } from "./context";
+
+type Props = HTMLAttributes<"div">;
+
+const { value, max } = ProgressContext.use();
+---
+
+<div
+  data-state={value == null ? "indeterminate" : value === max ? "complete" : "loading"}
+  data-value={value ?? undefined}
+  data-max={max}
+  {...Astro.props}
+>
+  <slot />
+</div>

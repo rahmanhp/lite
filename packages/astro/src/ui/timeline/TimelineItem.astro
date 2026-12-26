@@ -1,0 +1,87 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { part, slot } from "@/lib/render";
+import { type DataTone, toneSoft } from "../data-utils/data-utils";
+
+type Props = Omit<HTMLAttributes<"li">, "title"> & {
+  title: Content;
+  /** When it happened, as people read it: "9:41 AM", "12 Dec". */
+  time?: string;
+  /** The same moment for machines, such as "2026-12-12". */
+  dateTime?: string;
+  /** An icon in a 32px circle. Without one, the item gets a dot. */
+  icon?: Content;
+  tone?: DataTone;
+  /** `current` is where things are now, `upcoming` has not happened: its line is dashed. */
+  state?: "done" | "current" | "upcoming";
+};
+
+const { time, dateTime, tone = "neutral", state = "done", class: className, title: _title, icon: _icon, ...props } = Astro.props;
+const children = await slot(Astro);
+const title = await part(Astro, "title");
+const icon = await part(Astro, "icon");
+---
+
+<li
+  data-slot="timeline-item"
+  data-state={state}
+  aria-current={state === "current" ? "step" : undefined}
+  class={cn("group/item flex gap-3", className)}
+  {...props}
+>
+  {time && (
+    <span aria-hidden="true" class="hidden w-24 shrink-0 pt-1.5 text-right @min-[30rem]:group-data-[layout=split]/timeline:block">
+      {time && (
+        <time datetime={dateTime} class="text-caption text-fg-muted">
+          {time}
+        </time>
+      )}
+    </span>
+  )}
+  <span aria-hidden="true" class="flex w-8 shrink-0 flex-col items-center">
+    <span class="flex size-8 shrink-0 items-center justify-center">
+      {icon ? (
+        <span
+          class={cn(
+            "flex size-8 items-center justify-center rounded-full [&_svg]:size-4",
+            state === "upcoming" ? "border border-dashed border-line-strong text-fg-muted" : toneSoft[tone],
+          )}
+        >
+          {icon}
+        </span>
+      ) : (
+        <span
+          class={cn(
+            "size-2.5 rounded-full",
+            state === "done" && "bg-fg-muted",
+            state === "current" && "bg-primary ring-4 ring-primary-subtle",
+            state === "upcoming" && "border-[1.5px] border-line-strong bg-bg",
+          )}
+        />
+      )}
+    </span>
+    <span
+      class={cn(
+        "my-1 min-h-2 flex-1 border-l group-last/item:hidden",
+        state === "done" ? "border-line-strong" : "border-dashed border-line-strong",
+      )}
+    />
+  </span>
+  <div class="flex min-w-0 flex-1 flex-col gap-1 pt-1.5 pb-6 group-last/item:pb-0">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+      <span class={cn("min-w-0 text-small font-medium", state === "upcoming" ? "text-fg-muted" : "text-fg")}>{title}</span>
+      {time && (
+        <span class="@min-[30rem]:group-data-[layout=split]/timeline:sr-only">
+          {time && (
+            <time datetime={dateTime} class="text-caption text-fg-muted">
+              {time}
+            </time>
+          )}
+        </span>
+      )}
+    </div>
+    {children && <div class="text-small text-fg-muted">{children}</div>}
+  </div>
+</li>

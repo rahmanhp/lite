@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { DocumentReview as View } from "./DocumentReview.tsx";
+
+/** A text to agree on: marked passages, the talk about each one beside it, older versions, and one clear yes. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-document-review {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { DocumentReview } from "./DocumentReview.tsx";
+
+    define("liteds-document-review", DocumentReview);
+  </script>
+</liteds-document-review>

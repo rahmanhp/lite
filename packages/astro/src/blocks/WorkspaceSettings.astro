@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { WorkspaceSettings as View } from "./WorkspaceSettings.tsx";
+
+/** Name, logo, address and language of a workspace, with deletion kept apart at the end. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-workspace-settings {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { WorkspaceSettings } from "./WorkspaceSettings.tsx";
+
+    define("liteds-workspace-settings", WorkspaceSettings);
+  </script>
+</liteds-workspace-settings>

@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { part, useId } from "@/lib/render";
+import { GROUP_HEADING } from "./command";
+
+/** A group with its Caption label (`heading`). It hides when none of its items fit. */
+type Props = HTMLAttributes<"div"> & { heading?: Content };
+
+const { heading: _, class: className, ...props } = Astro.props;
+const heading = await part(Astro, "heading");
+const id = useId(Astro);
+---
+
+<div data-command-group="" role="presentation" class={cn("flex flex-col gap-0.5", className)} {...props}>
+  {heading && (
+    <div {id} aria-hidden="true" class={GROUP_HEADING}>
+      {heading}
+    </div>
+  )}
+  <div role="group" aria-labelledby={heading ? id : undefined}>
+    <slot />
+  </div>
+</div>

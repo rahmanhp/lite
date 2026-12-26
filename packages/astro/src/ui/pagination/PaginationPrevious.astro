@@ -1,0 +1,16 @@
+---
+import { ChevronLeftStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { buttonVariants } from "../button/button";
+
+/** Previous / Next as small Ghost buttons with a chevron; pass the visible label as children. */
+type Props = HTMLAttributes<"a">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<a class={cn(buttonVariants({ variant: "ghost", size: "sm" }), "gap-1 px-2.5", className)} {...props}>
+  <ChevronLeftStrokeIcon aria-hidden="true" />
+  <slot />
+</a>

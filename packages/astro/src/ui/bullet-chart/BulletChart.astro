@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { BulletChart as View } from "./preact";
+
+/** Bullet Chart: a value against its target in one thin row, with ranges behind it, for a list of goals. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-bullet-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { BulletChart } from "./preact";
+
+    define("liteds-bullet-chart", BulletChart);
+  </script>
+</liteds-bullet-chart>

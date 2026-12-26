@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { useId } from "../render";
+import { NavigationContext } from "./context";
+
+type Props = HTMLAttributes<"nav"> & {
+  /** The menu that is open from the start. */
+  value?: string;
+  defaultValue?: string;
+  /** Milliseconds before a menu opens under the pointer. */
+  delayDuration?: number;
+};
+
+const { defaultValue, value = defaultValue, delayDuration, ...props } = Astro.props;
+const content = await NavigationContext.provide({ id: useId(Astro) }, () => Astro.slots.render("default"));
+---
+
+<nav
+  aria-label="Main"
+  data-liteds="nav"
+  data-liteds-options={JSON.stringify({ delay: delayDuration, value })}
+  data-orientation="horizontal"
+  {...props}
+>
+  <Fragment set:html={content} />
+  <script>
+    import "./client/navigation-menu";
+  </script>
+</nav>

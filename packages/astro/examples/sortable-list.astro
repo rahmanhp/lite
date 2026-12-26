@@ -1,0 +1,17 @@
+---
+import { SortableList } from "@/components/ui/sortable-list";
+---
+
+<SortableList
+  aria-label="Tasks"
+  items={[
+    { id: "brief", label: "Write the brief" },
+    { id: "design", label: "Design the pages" },
+  ]}
+/>
+
+<script>
+  document.addEventListener("liteds:items-change", (event) => {
+    console.log((event as CustomEvent).detail); // Save the new order.
+  });
+</script>

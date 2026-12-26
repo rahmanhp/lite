@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AssistantMark as View } from "./preact";
+
+/** Figma `Assistant mark`: a round `primary-subtle` tile with a sparkle. 28px next to a message, 44px in a welcome. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-assistant-mark {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AssistantMark } from "./preact";
+
+    define("liteds-assistant-mark", AssistantMark);
+  </script>
+</liteds-assistant-mark>

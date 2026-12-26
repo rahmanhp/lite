@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CheckboxTree as View } from "./preact";
+
+/**
+ * Checkboxes in branches. Checking a branch checks everything in it, and a branch with only some of its items on shows
+ * a dash. One Tab stop: the arrow keys move, open and close, and Space checks.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-checkbox-tree {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CheckboxTree } from "./preact";
+
+    define("liteds-checkbox-tree", CheckboxTree);
+  </script>
+</liteds-checkbox-tree>

@@ -1,0 +1,25 @@
+---
+import { DotsThreeHorizontalStrokeIcon } from "@liteds/icons-astro";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { IconButton } from "@/components/ui/icon-button";
+---
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <IconButton aria-label="More actions">
+      <DotsThreeHorizontalStrokeIcon />
+    </IconButton>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem value="edit">Edit</DropdownMenuItem>
+    <DropdownMenuItem value="delete" tone="danger">
+      Delete
+    </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+
+<script>
+  document.addEventListener("liteds:select", (event) => {
+    console.log((event as CustomEvent).detail); // "edit" or "delete"
+  });
+</script>

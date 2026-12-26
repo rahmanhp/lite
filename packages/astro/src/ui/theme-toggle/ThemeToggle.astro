@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ThemeSwitch as View } from "./preact";
+
+/**
+ * Switches between Light and Dark. The segmented one also has System, which follows the device. It keeps the theme of the
+ * page itself: saved in the browser under `storageKey`, and written to `<html data-theme>`.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-theme-toggle {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ThemeSwitch } from "./preact";
+
+    define("liteds-theme-toggle", ThemeSwitch);
+  </script>
+</liteds-theme-toggle>

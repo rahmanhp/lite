@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "@/lib/render";
+import { cn } from "@/lib/cn";
+import type { TextTag } from "../effect-utils/effect-utils";
+
+/** Text with a band of light that passes over it, for something that is being worked on. */
+type Props = Omit<HTMLAttributes<"span">, "ref"> & {
+  as?: Exclude<TextTag, "div">;
+  /** Seconds for one pass of the light. */
+  duration?: number;
+};
+
+const { as: Tag = "span", duration = 2.4, class: className, style, ...props } = Astro.props;
+---
+
+<Tag
+  data-slot="text-shimmer"
+  class={cn("-mb-[0.15em] animate-shimmer bg-shimmer pb-[0.15em]", className)}
+  style={css({ animationDuration: `${duration}s` }, style)}
+  {...props}
+>
+  <slot />
+</Tag>

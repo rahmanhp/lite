@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { AccordionItemContext } from "./context";
+
+type Props = HTMLAttributes<"div">;
+
+const { id, open } = AccordionItemContext.use();
+---
+
+<div
+  role="region"
+  data-liteds-part="accordion-content"
+  {id}
+  aria-labelledby={`${id}-trigger`}
+  data-state={open ? "open" : "closed"}
+  hidden={!open}
+  {...Astro.props}
+>
+  <slot />
+</div>

@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { Placement } from "../browser";
+import Layer from "./Layer.astro";
+import { SelectContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & Placement & { position?: "popper" | "item-aligned" };
+
+const { side, align, sideOffset, alignOffset, collisionPadding, avoidCollisions, position: _, ...props } = Astro.props;
+const placement = JSON.stringify({ side, align, sideOffset, alignOffset, collisionPadding, avoidCollisions });
+const { id } = SelectContext.use();
+---
+
+<Layer>
+  <div
+    role="listbox"
+    data-liteds-part="select-content"
+    {id}
+    tabindex="-1"
+    data-liteds-options={placement}
+    data-state="closed"
+    {...props}
+  >
+    <slot />
+  </div>
+</Layer>

@@ -1,0 +1,15 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Accordion as AccordionPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof AccordionPrimitive.Content>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<AccordionPrimitive.Content data-slot="accordion-content" class="text-small text-fg-muted" {...props}>
+  <div class={cn("pb-4", className)}>
+    <slot />
+  </div>
+</AccordionPrimitive.Content>

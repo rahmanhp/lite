@@ -1,0 +1,13 @@
+---
+import { Button } from "@/components/ui/button";
+import { Lightbox } from "@/components/ui/lightbox";
+---
+
+<Button id="look">See the photo</Button>
+<Lightbox images={[{ src: "/hills.jpg", alt: "Hills at dawn" }]} index={null} />
+
+<script>
+  document.querySelector("#look")?.addEventListener("click", () => {
+    document.querySelector("liteds-lightbox")?.liteds?.update?.({ index: 0 });
+  });
+</script>

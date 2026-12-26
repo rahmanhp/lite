@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CopyAction as View } from "./preact";
+
+/** A small button that copies a text and shows a check for two seconds. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-copy-action {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CopyAction } from "./preact";
+
+    define("liteds-copy-action", CopyAction);
+  </script>
+</liteds-copy-action>

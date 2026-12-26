@@ -1,0 +1,48 @@
+---
+import { CheckStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { part } from "@/lib/render";
+import { chip, ICON, ICON_SHOWN } from "./filter-chips";
+
+/** One filter that is on or off. The check slides in, so on and off differ by more than color. */
+type Props = HTMLAttributes<"button"> & {
+  pressed?: boolean;
+  defaultPressed?: boolean;
+  /** How many results the filter gives. */
+  count?: number;
+  /** Shown while the chip is off; the check takes its place. */
+  icon?: Content;
+};
+
+const { defaultPressed = false, pressed = defaultPressed, count, icon: _, class: className, ...props } = Astro.props;
+const icon = await part(Astro, "icon");
+---
+
+<button
+  type="button"
+  data-slot="filter-chip"
+  data-liteds="filterchip"
+  aria-pressed={pressed}
+  class={cn(chip(pressed), className)}
+  {...props}
+>
+  <span aria-hidden="true" data-liteds-icon class={cn(ICON, pressed || icon ? ICON_SHOWN : "w-0")}>
+    {pressed ? <CheckStrokeIcon class="animate-spring-in" /> : icon}
+  </span>
+  <slot />
+  {count !== undefined && (
+    <span data-liteds-count class={cn("ml-1.5 font-regular tabular-nums", !pressed && "text-fg-muted")}>
+      {count}
+    </span>
+  )}
+  {/* What takes the place of the icon when the chip changes. */}
+  <template data-liteds-icon-on>
+    <CheckStrokeIcon class="animate-spring-in" />
+  </template>
+  {icon && <template data-liteds-icon-off>{icon}</template>}
+  <script>
+    import "./client";
+  </script>
+</button>

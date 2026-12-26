@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SearchPage as View } from "./SearchPage.tsx";
+
+/** A page for all results: they change while people type, the found word is marked, and chips say how many of each kind. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-search-page {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SearchPage } from "./SearchPage.tsx";
+
+    define("liteds-search-page", SearchPage);
+  </script>
+</liteds-search-page>

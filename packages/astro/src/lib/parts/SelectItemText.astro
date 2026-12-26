@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { OptionContext, SelectContext } from "./context";
+
+type Props = HTMLAttributes<"span">;
+
+const content = await Astro.slots.render("default");
+SelectContext.use().words.set(OptionContext.use().value, content);
+---
+
+<span data-liteds-part="select-text" {...Astro.props}>
+  <Fragment set:html={content} />
+</span>

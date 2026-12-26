@@ -1,0 +1,11 @@
+---
+import { DiffViewer } from "@/components/ui/diff-viewer";
+---
+
+<DiffViewer name="src/theme.ts" before="const dark = false;" after="const dark = true;" onAccept onReject />
+
+<script>
+  document.addEventListener("liteds:accept", () => {
+    // Keep the change.
+  });
+</script>

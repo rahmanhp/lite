@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+import { ToolbarContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & { orientation?: "horizontal" | "vertical"; loop?: boolean };
+
+const { orientation = "horizontal", loop = true, style, ...props } = Astro.props;
+const content = await ToolbarContext.provide({ orientation, items: 0 }, () => Astro.slots.render("default"));
+---
+
+<div
+  role="toolbar"
+  data-liteds="toolbar"
+  data-liteds-options={JSON.stringify({ orientation, loop })}
+  tabindex="-1"
+  aria-orientation={orientation}
+  {...props}
+  style={css("outline:none", style)}
+>
+  <Fragment set:html={content} />
+  <script>
+    import "./client/controls";
+  </script>
+</div>

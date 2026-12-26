@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+import { TabsContext } from "./context";
+
+type Props = Omit<HTMLAttributes<"button">, "value"> & { value: string; asChild?: boolean };
+
+const { value, disabled, ...props } = Astro.props;
+const { id, value: current, orientation } = TabsContext.use();
+const active = value === current;
+---
+
+<Element
+  as="button"
+  type="button"
+  role="tab"
+  data-liteds-part="tabs-trigger"
+  data-value={value}
+  id={`${id}-trigger-${value}`}
+  aria-selected={active}
+  aria-controls={`${id}-content-${value}`}
+  data-state={active ? "active" : "inactive"}
+  data-orientation={orientation}
+  data-disabled={disabled ? "" : undefined}
+  {disabled}
+  tabindex={active ? 0 : -1}
+  {...props}
+>
+  <slot />
+</Element>

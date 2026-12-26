@@ -1,0 +1,55 @@
+import type { Content } from "@/lib/content";
+
+export const LABELS = {
+  files: "Files",
+  path: "Folder path",
+  root: "All files",
+  search: "Search this folder",
+  view: "View",
+  list: "List",
+  grid: "Grid",
+  name: "Name",
+  size: "Size",
+  modified: "Changed",
+  newFolder: "New folder",
+  selectAll: "Select all",
+  select: "Select {name}",
+  actions: "Actions for {name}",
+  rename: "Rename",
+  renameField: "New name for {name}",
+  move: "Move to",
+  remove: "Delete",
+  selected: "{count} selected",
+  clear: "Clear",
+  folder: "Folder",
+  empty: "This folder is empty",
+  notFound: "Nothing found",
+};
+export type FileKind = "folder" | "text" | "image" | "video" | "pdf" | "zip" | "other";
+export type FileItem = {
+  id: string;
+  name: string;
+  kind: FileKind;
+  /** The id of the folder it is in. Left out: the top level. */
+  parent?: string;
+  /** Bytes. */
+  size?: number;
+  /** When it changed, as people read it: "Yesterday". */
+  modified?: string;
+  /** The same moment for sorting, such as "2026-12-24". */
+  modifiedAt?: string;
+  /** A small picture for the grid. */
+  thumbnail?: Content;
+};
+/** 1234 as "1.2 KB". */
+export function formatSize(bytes: number) {
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let size = bytes;
+  let unit = 0;
+  while (size >= 1000 && unit < units.length - 1) {
+    size /= 1000;
+    unit += 1;
+  }
+  return `${unit === 0 || size >= 100 ? Math.round(size) : Number(size.toFixed(1))} ${units[unit]}`;
+}
+export type SortKey = "name" | "size" | "modified";

@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** The current page: `fg`, semibold, `aria-current="page"`. */
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<span data-slot="breadcrumb-page" aria-current="page" class={cn("font-semibold text-fg", className)} {...props}>
+  <slot />
+</span>

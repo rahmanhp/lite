@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { CSSProperties } from "preact/compat";
+import { cn } from "@/lib/cn";
+import { css } from "@/lib/render";
+import { LAYERS, SIDES } from "./progressive-blur";
+
+/** A blur that grows towards one edge, over a picture or a list that scrolls on. Its box needs `relative`. */
+type Props = Omit<HTMLAttributes<"div">, "children"> & {
+  /** The edge where the blur is strongest. */
+  side?: keyof typeof SIDES;
+  /** How far it reaches in, as a CSS length. */
+  size?: string;
+  /** The strongest blur, in px. */
+  strength?: number;
+};
+
+const { side = "bottom", size = "6rem", strength = 16, class: className, style, ...props } = Astro.props;
+const across = side === "left" || side === "right";
+---
+
+<div
+  aria-hidden="true"
+  data-slot="progressive-blur"
+  class={cn("pointer-events-none absolute", SIDES[side], className)}
+  style={css({ [across ? "width" : "height"]: size }, style)}
+  {...props}
+>
+  {Array.from({ length: LAYERS }, (_, i) => {
+    // Each layer is twice as strong as the one before and starts nearer to the edge.
+    const blur = `blur(${strength / 2 ** (LAYERS - 1 - i)}px)`;
+    const [from, to] = [(i * 100) / (LAYERS + 1), ((i + 2) * 100) / (LAYERS + 1)];
+    const mask = `linear-gradient(to ${side}, transparent ${from}%, #000 ${to}%)`;
+    return (
+      <span
+        class="absolute inset-0"
+        style={{ backdropFilter: blur, WebkitBackdropFilter: blur, maskImage: mask } as CSSProperties}
+      />
+    );
+  })}
+</div>

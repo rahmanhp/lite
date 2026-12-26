@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { VoiceAssistant as View } from "./VoiceAssistant.tsx";
+
+/** A conversation by voice: the orb shows whose turn it is, the words show up under it, and the transcript stays after. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-voice-assistant {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { VoiceAssistant } from "./VoiceAssistant.tsx";
+
+    define("liteds-voice-assistant", VoiceAssistant);
+  </script>
+</liteds-voice-assistant>

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TextScramble as View } from "./preact";
+
+/**
+ * Text whose letters roll through random signs until they are right, from left to right. Every letter keeps its own
+ * width, so nothing around it moves.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { children: "text" });
+---
+
+<liteds-text-scramble {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TextScramble } from "./preact";
+
+    define("liteds-text-scramble", TextScramble);
+  </script>
+</liteds-text-scramble>

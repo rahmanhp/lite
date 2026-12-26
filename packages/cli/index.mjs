@@ -14,12 +14,15 @@ const CSS_CANDIDATES = [
   "src/style.css",
   "src/styles.css",
   "src/styles/globals.css",
+  "src/styles/global.css",
   "src/assets/main.css",
   "app/assets/css/main.css",
   "assets/css/main.css",
 ];
 /** Each framework Lite has code for: the npm packages that tell it is used here. The first is the default. */
-const FRAMEWORKS = { react: ["react", "next"], vue: ["vue", "nuxt"] };
+const FRAMEWORKS = { react: ["react", "next"], vue: ["vue", "nuxt"], astro: ["astro"] };
+const NAMES = { react: "React", vue: "Vue", astro: "Astro" };
+const choices = new Intl.ListFormat("en", { type: "disjunction" }).format(Object.keys(FRAMEWORKS));
 const HELP = `Lite CLI
 
 Usage:
@@ -31,7 +34,7 @@ Options:
   --cwd <dir>        Project folder (default: the current folder)
   --registry <url>   Registry URL or folder (default: ${REGISTRY})
   --css <file>       Stylesheet that imports Tailwind (init)
-  --framework <name> ${Object.keys(FRAMEWORKS).join(" or ")} (default: read from package.json)
+  --framework <name> ${choices} (default: read from package.json)
   --overwrite        Replace files that already exist (add)
   --no-install       Skip installing npm packages`;
 
@@ -85,13 +88,15 @@ async function fetchItem(registry, name) {
 function frameworkOf(cwd, opts) {
   const names = Object.keys(FRAMEWORKS);
   if (opts.framework) {
-    if (!names.includes(opts.framework)) throw new Error(`Lite has no code for "${opts.framework}". Use ${names.join(" or ")}.`);
+    if (!names.includes(opts.framework)) throw new Error(`Lite has no code for "${opts.framework}". Use ${choices}.`);
     return opts.framework;
   }
   const file = join(cwd, "package.json");
   const pkg = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
   const deps = { ...pkg.devDependencies, ...pkg.dependencies };
-  return names.find((name) => FRAMEWORKS[name].some((dep) => deps[dep])) ?? names[0];
+  const found = names.filter((name) => FRAMEWORKS[name].some((dep) => deps[dep]));
+  // An Astro project often has another framework next to it, for its islands.
+  return found.includes("astro") ? "astro" : (found[0] ?? names[0]);
 }
 
 /** React is at the root of the registry, every other framework in its own folder. */
@@ -108,6 +113,22 @@ function sourceFolder(cwd) {
   return nuxt && existsSync(join(cwd, "app")) ? "app/" : "";
 }
 
+/** Astro has no `@/` alias of its own, and leaves JSX as it is: the interactive parts are Preact files. */
+function astroConfig(cwd, src) {
+  const file = join(cwd, "tsconfig.json");
+  const wanted = { jsx: "react-jsx", paths: { "@/*": [`./${src}*`] } };
+  let config;
+  try {
+    config = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { extends: "astro/tsconfigs/strict" };
+  } catch {
+    return log(`Add this to "compilerOptions" in tsconfig.json: ${JSON.stringify(wanted)}`);
+  }
+  const { jsx, paths, ...options } = config.compilerOptions ?? {};
+  config.compilerOptions = { ...options, jsx: !jsx || jsx === "preserve" ? wanted.jsx : jsx, paths: { ...wanted.paths, ...paths } };
+  writeFileSync(file, `${JSON.stringify(config, null, 2)}\n`);
+  log("Set up JSX and the @/ alias in tsconfig.json");
+}
+
 function init(cwd, opts) {
   const framework = frameworkOf(cwd, opts);
   const src = sourceFolder(cwd);
@@ -121,7 +142,7 @@ function init(cwd, opts) {
     aliases: { ui: "@/components/ui", blocks: "@/components/blocks", lib: "@/lib" },
   };
   writeFileSync(join(cwd, CONFIG), `${JSON.stringify(config, null, 2)}\n`);
-  log(`Wrote ${CONFIG} for ${framework === "vue" ? "Vue" : "React"}`);
+  log(`Wrote ${CONFIG} for ${NAMES[framework]}`);
   if (css) {
     const file = join(cwd, css);
     const text = readFileSync(file, "utf8");
@@ -132,6 +153,7 @@ function init(cwd, opts) {
       log(`Added Lite to ${css}`);
     }
   } else log('No stylesheet found: add @import "tailwindcss"; and @import "@liteds/css"; to yours.');
+  if (framework === "astro") astroConfig(cwd, src);
   install(cwd, ["@liteds/css"], opts);
   log("Lite is ready. Add components with `npx @liteds/cli add button`.");
 }

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Attachment as View } from "./preact";
+
+/**
+ * Figma `Web / Attachment`: a file or an image that goes with a message. 240px, radius lg, a 40px preview, then the
+ * name and one line with the type and size or the state of the upload.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-attachment {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Attachment } from "./preact";
+
+    define("liteds-attachment", Attachment);
+  </script>
+</liteds-attachment>

@@ -1,0 +1,11 @@
+---
+import { ReactionBar } from "@/components/ui/reaction-bar";
+---
+
+<ReactionBar value={[{ emoji: "👍", count: 3, mine: true }]} />
+
+<script>
+  document.addEventListener("liteds:value-change", (event) => {
+    console.log((event as CustomEvent).detail); // Save the reactions.
+  });
+</script>

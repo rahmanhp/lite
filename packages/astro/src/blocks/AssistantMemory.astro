@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AssistantMemory as View } from "./AssistantMemory.tsx";
+
+/** Everything the assistant remembers, in plain sentences: read it, remove one with Undo, add one, or turn it all off. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-assistant-memory {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AssistantMemory } from "./AssistantMemory.tsx";
+
+    define("liteds-assistant-memory", AssistantMemory);
+  </script>
+</liteds-assistant-memory>

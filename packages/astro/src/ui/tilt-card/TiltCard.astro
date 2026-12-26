@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TiltCard as View } from "./preact";
+
+/** A card that leans towards the mouse, as if it had a depth. On touch screens and with reduced motion it lies flat. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-tilt-card {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TiltCard } from "./preact";
+
+    define("liteds-tilt-card", TiltCard);
+  </script>
+</liteds-tilt-card>

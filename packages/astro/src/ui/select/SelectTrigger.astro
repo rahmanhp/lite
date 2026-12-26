@@ -1,0 +1,19 @@
+---
+import { ChevronDownStrokeIcon } from "@liteds/icons-astro";
+import type { ComponentProps } from "astro/types";
+import type { VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/cn";
+import { Select as SelectPrimitive } from "@/lib/parts";
+import { selectTriggerVariants } from "./select";
+
+type Props = ComponentProps<typeof SelectPrimitive.Trigger> & VariantProps<typeof selectTriggerVariants>;
+
+const { class: className, size, ...props } = Astro.props;
+---
+
+<SelectPrimitive.Trigger data-slot="select-trigger" class={cn(selectTriggerVariants({ size }), className)} {...props}>
+  <slot />
+  <SelectPrimitive.Icon asChild>
+    <ChevronDownStrokeIcon aria-hidden="true" class="size-4 shrink-0 text-fg-muted" />
+  </SelectPrimitive.Icon>
+</SelectPrimitive.Trigger>

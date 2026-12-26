@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ConversionFunnel as View } from "./ConversionFunnel.tsx";
+
+/** Where people stop on the way to an order: the steps, the biggest loss in words, and phones next to computers. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-conversion-funnel {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ConversionFunnel } from "./ConversionFunnel.tsx";
+
+    define("liteds-conversion-funnel", ConversionFunnel);
+  </script>
+</liteds-conversion-funnel>

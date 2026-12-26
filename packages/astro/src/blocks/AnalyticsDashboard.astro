@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AnalyticsDashboard as View } from "./AnalyticsDashboard.tsx";
+
+/** The page people open every morning: one period on top changes the numbers, the trend, the sources and the pages. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-analytics-dashboard {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AnalyticsDashboard } from "./AnalyticsDashboard.tsx";
+
+    define("liteds-analytics-dashboard", AnalyticsDashboard);
+  </script>
+</liteds-analytics-dashboard>

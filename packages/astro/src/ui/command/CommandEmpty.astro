@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** Shown when nothing fits what was typed. */
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  data-command-empty=""
+  role="presentation"
+  hidden
+  style="display:none"
+  class={cn("py-8 text-center text-small text-fg-muted", className)}
+  {...props}
+>
+  <slot />
+</div>

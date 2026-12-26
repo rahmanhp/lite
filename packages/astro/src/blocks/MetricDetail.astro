@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { MetricDetail as View } from "./MetricDetail.tsx";
+
+/** One number in full: what it means, its trend against the target, its parts, and why it moved. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-metric-detail {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { MetricDetail } from "./MetricDetail.tsx";
+
+    define("liteds-metric-detail", MetricDetail);
+  </script>
+</liteds-metric-detail>

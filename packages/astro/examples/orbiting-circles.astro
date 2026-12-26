@@ -1,0 +1,16 @@
+---
+import { HeartSolidIcon, MoonStrokeIcon, StarSolidIcon, SunStrokeIcon } from "@liteds/icons-astro";
+import { OrbitRing, OrbitingCircles } from "@/components/ui/orbiting-circles";
+---
+
+<OrbitingCircles role="group" aria-label="What is in Lite">
+  <HeartSolidIcon slot="center" />
+  <OrbitRing radius={24} duration={16}>
+    <SunStrokeIcon />
+    <MoonStrokeIcon />
+  </OrbitRing>
+  <OrbitRing radius={42} duration={30} reverse>
+    <StarSolidIcon />
+    <HeartSolidIcon />
+  </OrbitRing>
+</OrbitingCircles>

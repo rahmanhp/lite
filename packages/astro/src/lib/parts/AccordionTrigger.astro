@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { AccordionContext, AccordionItemContext } from "./context";
+
+type Props = HTMLAttributes<"button">;
+
+const { locked } = AccordionContext.use();
+const { id, open, disabled } = AccordionItemContext.use();
+---
+
+<button
+  type="button"
+  data-liteds-part="accordion-trigger"
+  id={`${id}-trigger`}
+  aria-controls={id}
+  aria-expanded={open}
+  aria-disabled={open && locked ? "true" : undefined}
+  data-state={open ? "open" : "closed"}
+  data-disabled={disabled ? "" : undefined}
+  {disabled}
+  {...Astro.props}
+>
+  <slot />
+</button>

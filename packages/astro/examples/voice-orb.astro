@@ -1,0 +1,10 @@
+---
+import { VoiceOrb } from "@/components/ui/voice-orb";
+---
+
+<VoiceOrb status="listening" size="lg" showLabel />
+
+<script>
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  document.querySelector("liteds-voice-orb")?.liteds?.update?.({ stream });
+</script>

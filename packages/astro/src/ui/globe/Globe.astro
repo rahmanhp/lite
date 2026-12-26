@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Globe as View } from "./preact";
+
+/**
+ * The earth in small dots, with places and lines between them. It turns slowly and people can drag it. With reduced
+ * motion it only moves when they drag it. Without WebGL a plain round shape is left.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-globe {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Globe } from "./preact";
+
+    define("liteds-globe", Globe);
+  </script>
+</liteds-globe>

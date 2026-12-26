@@ -1,0 +1,20 @@
+---
+import { CalendarStrokeIcon, FolderStrokeIcon, HomeStrokeIcon, StarStrokeIcon, TrayStrokeIcon } from "@liteds/icons-astro";
+import { SidebarItem } from "@/components/ui/sidebar";
+
+/** Example content: replace it with your own. */
+const content = {
+  navItems: ["Home", "Projects", "Calendar", "Inbox", "Starred"],
+} as const;
+const ICONS = [HomeStrokeIcon, FolderStrokeIcon, CalendarStrokeIcon, TrayStrokeIcon, StarStrokeIcon];
+---
+
+{content.navItems.map((label, i) => {
+  const Icon = ICONS[i];
+  return (
+    <SidebarItem href="#" active={i === 1}>
+      <Icon aria-hidden="true" />
+      <span class="group-data-[collapsed]/sidebar:sr-only">{label}</span>
+    </SidebarItem>
+  );
+})}

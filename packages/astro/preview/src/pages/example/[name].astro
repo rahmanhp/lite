@@ -1,0 +1,17 @@
+---
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import Page from "../../Page.astro";
+
+const examples = import.meta.glob<{ default: AstroComponentFactory }>("../../../../examples/*.astro", { eager: true });
+
+export function getStaticPaths() {
+  const names = Object.keys(import.meta.glob("../../../../examples/*.astro"));
+  return names.map((path) => ({ params: { name: path.split("/").at(-1)!.replace(".astro", "") } }));
+}
+const { name } = Astro.params;
+const Example = examples[`../../../../examples/${name}.astro`].default;
+---
+
+<Page title={name}>
+  <Example />
+</Page>

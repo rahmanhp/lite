@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { buttonGroupItemVariants } from "./button-group";
+import { SizeContext } from "./context";
+
+type Props = HTMLAttributes<"button">;
+
+const { class: className, type = "button", ...props } = Astro.props;
+const size = SizeContext.use();
+---
+
+<button data-slot="button-group-item" type={type} class={cn(buttonGroupItemVariants({ size }), className)} {...props}>
+  <slot />
+</button>

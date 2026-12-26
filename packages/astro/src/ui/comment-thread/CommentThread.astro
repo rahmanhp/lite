@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CommentThread as View } from "./preact";
+
+/** A talk about one thing on the page: the first comment, the replies, and a way to close it when it is settled. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onResolvedChange"] });
+---
+
+<liteds-comment-thread {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CommentThread } from "./preact";
+
+    define("liteds-comment-thread", CommentThread);
+  </script>
+</liteds-comment-thread>

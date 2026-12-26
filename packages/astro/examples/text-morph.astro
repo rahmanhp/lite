@@ -1,0 +1,14 @@
+---
+import { Button } from "@/components/ui/button";
+import { TextMorph } from "@/components/ui/text-morph";
+---
+
+<Button id="save" class="min-w-24">
+  <TextMorph>Save</TextMorph>
+</Button>
+
+<script>
+  document.querySelector("#save")?.addEventListener("click", () => {
+    document.querySelector("liteds-text-morph")?.liteds?.update?.({ children: "Saved" });
+  });
+</script>

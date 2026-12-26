@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Typewriter as View } from "./preact";
+
+/** Words that are typed and erased, one after the other. Screen readers hear all of them once, as a list. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-typewriter {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Typewriter } from "./preact";
+
+    define("liteds-typewriter", Typewriter);
+  </script>
+</liteds-typewriter>

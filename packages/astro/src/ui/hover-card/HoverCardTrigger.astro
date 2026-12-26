@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { HoverCard as HoverCardPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof HoverCardPrimitive.Trigger>;
+---
+
+<HoverCardPrimitive.Trigger {...Astro.props}>
+  <slot />
+</HoverCardPrimitive.Trigger>

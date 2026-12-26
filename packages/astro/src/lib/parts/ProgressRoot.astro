@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { ProgressContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & { value?: number | null; max?: number };
+
+const { value, max = 100, ...props } = Astro.props;
+const state = value == null ? "indeterminate" : value === max ? "complete" : "loading";
+const content = await ProgressContext.provide({ value, max }, () => Astro.slots.render("default"));
+---
+
+<div
+  role="progressbar"
+  aria-valuemin="0"
+  aria-valuemax={max}
+  aria-valuenow={value ?? undefined}
+  aria-valuetext={value == null ? undefined : `${Math.round((value / max) * 100)}%`}
+  data-state={state}
+  data-value={value ?? undefined}
+  data-max={max}
+  {...props}
+>
+  <Fragment set:html={content} />
+</div>

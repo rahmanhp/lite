@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { RolesPermissions as View } from "./RolesPermissions.tsx";
+
+/** Every permission by role in one table. The first role is locked, and nothing changes until you save. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-roles-permissions {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { RolesPermissions } from "./RolesPermissions.tsx";
+
+    define("liteds-roles-permissions", RolesPermissions);
+  </script>
+</liteds-roles-permissions>

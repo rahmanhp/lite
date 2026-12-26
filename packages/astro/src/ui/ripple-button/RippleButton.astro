@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { RippleButton as View } from "./preact";
+
+/** A button with a wave that spreads from where it is pressed. From the keyboard it starts in the middle. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-ripple-button {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { RippleButton } from "./preact";
+
+    define("liteds-ripple-button", RippleButton);
+  </script>
+</liteds-ripple-button>

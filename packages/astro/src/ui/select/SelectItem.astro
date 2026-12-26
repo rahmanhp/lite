@@ -1,0 +1,29 @@
+---
+import { CheckStrokeIcon } from "@liteds/icons-astro";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Select as SelectPrimitive } from "@/lib/parts";
+import { menuItemDisabled } from "../overlay-styles/overlay-styles";
+
+/** An option; the chosen one shows a check at the end. */
+type Props = ComponentProps<typeof SelectPrimitive.Item>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<SelectPrimitive.Item
+  data-slot="select-item"
+  class={cn(
+    "relative flex h-8 cursor-pointer items-center gap-2 rounded-sm pr-8 pl-2 text-small text-fg outline-none select-none data-[highlighted]:bg-muted",
+    menuItemDisabled,
+    className,
+  )}
+  {...props}
+>
+  <SelectPrimitive.ItemText>
+    <slot />
+  </SelectPrimitive.ItemText>
+  <SelectPrimitive.ItemIndicator class="absolute right-2 flex">
+    <CheckStrokeIcon aria-hidden="true" class="size-4" />
+  </SelectPrimitive.ItemIndicator>
+</SelectPrimitive.Item>

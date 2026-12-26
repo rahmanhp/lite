@@ -1,0 +1,74 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { part, slot } from "@/lib/render";
+
+/**
+ * The top of a page in an app: where you are, what this page is, and what you can do here. The actions go under the title
+ * when there is no room beside it.
+ */
+type Props = Omit<HTMLAttributes<"header">, "title"> & {
+  title: Content;
+  /** One or two sentences under the title. */
+  description?: Content;
+  /** Above the title: a Breadcrumb or a PageHeaderBack. */
+  nav?: Content;
+  /** Before the title: an Avatar or an icon, 40px. */
+  media?: Content;
+  /** After the title: a Badge with the state of the page. */
+  status?: Content;
+  /** Small facts in a row under the description: an owner, a date. */
+  meta?: Content;
+  /** The buttons of the page, with the primary one last. */
+  actions?: Content;
+  /** The heading level of the title. */
+  as?: "h1" | "h2" | "h3";
+};
+
+const {
+  as: Heading = "h1",
+  class: className,
+  title: _title,
+  description: _description,
+  nav: _nav,
+  media: _media,
+  status: _status,
+  meta: _meta,
+  actions: _actions,
+  ...props
+} = Astro.props;
+const children = await slot(Astro);
+const title = await part(Astro, "title");
+const description = await part(Astro, "description");
+const nav = await part(Astro, "nav");
+const media = await part(Astro, "media");
+const status = await part(Astro, "status");
+const meta = await part(Astro, "meta");
+const actions = await part(Astro, "actions");
+---
+
+<header
+  data-slot="page-header"
+  class={cn("@container flex w-full flex-col gap-4 border-b border-line text-left", !children && "pb-5", className)}
+  {...props}
+>
+  {nav}
+  <div class="flex flex-col gap-4 @min-[40rem]:flex-row @min-[40rem]:items-start @min-[40rem]:justify-between">
+    <div class="flex min-w-0 items-start gap-3">
+      {media && <div class="shrink-0">{media}</div>}
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <div class="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1.5">
+          <Heading class="text-h3 text-balance wrap-anywhere text-fg">{title}</Heading>
+          {status}
+        </div>
+        {description && <p class="max-w-160 text-small text-fg-muted">{description}</p>}
+        {meta && (
+          <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-caption text-fg-muted [&_svg]:size-3.5">{meta}</div>
+        )}
+      </div>
+    </div>
+    {actions && <div class="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+  </div>
+  {children && <div class="-mb-px min-w-0 overflow-x-auto">{children}</div>}
+</header>

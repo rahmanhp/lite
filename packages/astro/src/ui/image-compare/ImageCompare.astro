@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ImageCompare as View } from "./preact";
+
+/** Two versions of one picture on top of each other, with a line people drag to see more of one or the other. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-image-compare {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ImageCompare } from "./preact";
+
+    define("liteds-image-compare", ImageCompare);
+  </script>
+</liteds-image-compare>

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TestResults as View } from "./preact";
+
+/**
+ * How a test run went: one sentence, a bar with the share of each result, and the tests by file. Failed tests open to
+ * their error. The filters only show up for results that exist.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-test-results {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TestResults } from "./preact";
+
+    define("liteds-test-results", TestResults);
+  </script>
+</liteds-test-results>

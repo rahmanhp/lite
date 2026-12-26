@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+import { CheckContext } from "./context";
+
+type Props = HTMLAttributes<"span">;
+
+const { state, disabled } = CheckContext.use();
+---
+
+<span
+  data-liteds-indicator=""
+  data-state={state}
+  data-disabled={disabled ? "" : undefined}
+  hidden={state === "unchecked"}
+  {...Astro.props}
+  style={css("pointer-events:none", Astro.props.style)}
+>
+  <slot />
+</span>

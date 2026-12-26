@@ -35,7 +35,11 @@ type Source = {
   code: RegExp;
   /** The file of a block, without its extension. Other files in the folder go with the blocks that import them. */
   blockFile: (name: string) => string;
+  /** Items of their own for parts of `lib` and of a component folder that not every project needs, by path. */
+  split?: Record<string, RegExp>;
 };
+
+const pascal = (name: string) => name.replace(/(^|-)(.)/g, (_, dash, letter: string) => letter.toUpperCase());
 
 /** Where the code of each framework is. A new framework needs one entry here and one in the CLI. */
 const SOURCES = {
@@ -53,18 +57,32 @@ const SOURCES = {
     lib: "packages/vue/src/lib",
     pkg: "packages/vue/package.json",
     code: /\.(vue|ts)$/,
-    blockFile: (name) => name.replace(/(^|-)(.)/g, (_, dash, letter: string) => letter.toUpperCase()),
+    blockFile: pascal,
+  },
+  astro: {
+    ui: "packages/astro/src/ui",
+    blocks: "packages/astro/src/blocks",
+    lib: "packages/astro/src/lib",
+    pkg: "packages/astro/package.json",
+    code: /\.(astro|tsx?)$/,
+    blockFile: pascal,
+    // Preact comes only with the components that keep state in it.
+    split: {
+      "lib-preact": /^lib\/(icon|id|props|island|primitives)(\/|$)/,
+      "lib-parts": /^lib\/parts(\/|$)/,
+      "lib-browser": /^lib\/browser(\/|$)/,
+      "lib-astro": /^lib\/(?!cn$|token-names$)/,
+      "$1-preact": /^ui\/([^/]+)\/preact$/,
+    },
   },
 } satisfies Record<Framework, Source>;
 
-
-
-const FRAMEWORK_PACKAGES = ["react", "react-dom"];
+const FRAMEWORK_PACKAGES = ["react", "react-dom", "astro"];
 /** The files of `src/lib` that go with React code; the `lib` folder of another framework holds nothing else. */
 const REACT_LIB = ["cn.ts", "token-names.ts"];
 
 const nameOf = (file: string) => file.replace(/\.\w+$/, "");
-const imports = (content: string) => [...content.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1]);
+const imports = (content: string) => [...content.matchAll(/(?:from|import)\s+"([^"]+)"/g)].map((m) => m[1]);
 
 type File = RegistryItem["files"][number];
 
@@ -81,8 +99,18 @@ export function getRegistry(framework: Framework = "react"): RegistryItem[] {
 function readRegistry(framework: Framework): RegistryItem[] {
   const source: Source = SOURCES[framework];
   const pkg = JSON.parse(readFileSync(join(/*turbopackIgnore: true*/ ROOT, source.pkg), "utf8")) as { dependencies: Record<string, string> };
-  const list = (folder: string) => readdirSync(join(/*turbopackIgnore: true*/ ROOT, folder)).sort();
-  const codeIn = (folder: string) => list(folder).filter((f) => source.code.test(f));
+  const list = (folder: string, recursive = false) =>
+    readdirSync(join(/*turbopackIgnore: true*/ ROOT, folder), { recursive }).map((entry) => String(entry).replaceAll("\\", "/")).sort();
+  const codeIn = (folder: string) => list(folder, true).filter((f) => source.code.test(f));
+  /** The item a file belongs to: `lib/cn` to `cn`, `ui/button/button` to `button`. */
+  const itemOf = (path: string) => {
+    const [kind, first] = path.split("/");
+    for (const [name, files] of Object.entries(source.split ?? {})) {
+      const match = files.exec(path);
+      if (match) return name.replace("$1", match[1]);
+    }
+    return kind === "lib" ? "cn" : kind === "blocks" ? `block-${first}` : first;
+  };
   const file = (kind: "ui" | "blocks" | "lib", path: string): File => ({
     path: `${kind}/${path}`,
     content: readFileSync(join(/*turbopackIgnore: true*/ ROOT, source[kind], path), "utf8"),
@@ -95,13 +123,9 @@ function readRegistry(framework: Framework): RegistryItem[] {
     for (const { path, content } of files) {
       const folder = path.split("/").slice(0, -1);
       for (const spec of imports(content)) {
-        if (spec.startsWith("@/lib/")) items.add("cn");
-        else if (spec.startsWith("@/components/ui/")) items.add(spec.split("/")[3]);
-        else if (spec.startsWith(".")) {
-          const target = join(...folder, spec);
-          const [kind, first] = target.split("/");
-          if (own.has(target) || own.has(nameOf(target)) || type === "lib") continue;
-          items.add(kind === "blocks" ? `block-${first}` : first);
+        if (/^(@\/lib\/|@\/components\/|\.)/.test(spec)) {
+          const target = spec.startsWith(".") ? join(...folder, spec) : spec.replace(/^@\/(components\/)?/, "");
+          if (!own.has(target) && !own.has(nameOf(target))) items.add(itemOf(nameOf(target)));
         } else if (!spec.startsWith("@/")) {
           const root = spec.split("/").slice(0, spec.startsWith("@") ? 2 : 1).join("/");
           if (!FRAMEWORK_PACKAGES.includes(root) && pkg.dependencies[root]) deps.add(`${root}@${pkg.dependencies[root]}`);
@@ -109,7 +133,6 @@ function readRegistry(framework: Framework): RegistryItem[] {
       }
     }
     items.delete(name);
-    if (type === "lib") items.clear();
     return {
       $schema: REGISTRY_SCHEMA,
       name,
@@ -120,14 +143,21 @@ function readRegistry(framework: Framework): RegistryItem[] {
     };
   };
 
-  const lib = framework === "react" ? REACT_LIB : codeIn(source.lib);
-  const ui = list(source.ui)
-    .filter((entry) => !entry.startsWith("__"))
-    .map((entry) =>
-      source.code.test(entry)
-        ? item("component", nameOf(entry), [file("ui", entry)])
-        : item("component", entry, codeIn(`${source.ui}/${entry}`).map((f) => file("ui", `${entry}/${f}`))),
-    );
+  /** Files as items, each file with the item it belongs to. */
+  const group = (type: RegistryType, kind: "ui" | "lib", paths: string[]) => {
+    const groups = new Map<string, File[]>();
+    for (const path of paths) {
+      const name = itemOf(`${kind}/${nameOf(path)}`);
+      groups.set(name, [...(groups.get(name) ?? []), file(kind, path)]);
+    }
+    // A part of a component that has an item of its own is no component to choose.
+    return [...groups]
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([name, files]) => item(kind === "ui" && !components.has(name) ? "lib" : type, name, files));
+  };
+  const components = new Set(list(source.ui).map(nameOf));
+  const lib = group("lib", "lib", framework === "react" ? REACT_LIB : codeIn(source.lib));
+  const ui = group("component", "ui", codeIn(source.ui).filter((path) => !path.includes("__")));
 
   // The blocks have the same names in every framework: those of the React files.
   const blockFiles = codeIn(source.blocks);
@@ -151,7 +181,7 @@ function readRegistry(framework: Framework): RegistryItem[] {
     return item("block", `block-${name}`, files);
   });
 
-  return [item("lib", "cn", lib.map((f) => file("lib", f))), ...ui, ...blocks];
+  return [...lib, ...ui, ...blocks];
 }
 
 /** The names of the code files in a folder of React blocks. */

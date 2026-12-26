@@ -1,0 +1,13 @@
+---
+import { LiveCursors } from "@/components/ui/live-cursors";
+---
+
+<LiveCursors cursors={[{ id: "ayu", name: "Ayu Pratama", x: 32, y: 60, color: "red" }]} onMove>
+  <div class="h-60 rounded-lg border border-line"></div>
+</LiveCursors>
+
+<script>
+  document.addEventListener("liteds:move", (event) => {
+    console.log((event as CustomEvent).detail); // Send it to the others: { x: 32, y: 60 }
+  });
+</script>

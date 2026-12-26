@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { First } from "./context";
+import { FIELD } from "./input-otp";
+
+/**
+ * Figma `Web / Input OTP`: one field split into 40×44 slots (H5 digits); Empty, Filled, Error (`aria-invalid`). It sends
+ * `liteds:value-change` while people type, and `liteds:complete` when the last box is filled.
+ */
+type Props = Omit<HTMLAttributes<"input">, "value"> & {
+  maxlength: number;
+  value?: string;
+  containerClass?: string;
+};
+
+const { class: className, containerClass, value = "", maxlength, ...props } = Astro.props;
+const content = await First.provide(value, () => Astro.slots.render("default"));
+---
+
+<div
+  translate="no"
+  data-liteds="otp"
+  style="position:relative;cursor:text;user-select:none;pointer-events:none"
+  class={cn("group/otp flex items-center gap-2 has-[:disabled]:opacity-50", containerClass)}
+>
+  <Fragment set:html={content} />
+  <div style="position:absolute;inset:0;pointer-events:none">
+    <input
+      data-slot="input-otp"
+      autocomplete="one-time-code"
+      inputmode="numeric"
+      {...props}
+      {maxlength}
+      spellcheck="false"
+      {value}
+      style={FIELD}
+      class={cn("disabled:cursor-not-allowed", className)}
+    />
+  </div>
+  <script>
+    import "./client";
+  </script>
+</div>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { MagneticButton as View } from "./preact";
+
+/** A button that leans towards the mouse when it comes near, and springs back. It stays put for touch and keyboard. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-magnetic-button {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { MagneticButton } from "./preact";
+
+    define("liteds-magnetic-button", MagneticButton);
+  </script>
+</liteds-magnetic-button>

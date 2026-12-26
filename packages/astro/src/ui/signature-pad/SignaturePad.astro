@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SignaturePad as View } from "./preact";
+
+/**
+ * A place to sign with a finger, a pen or a mouse. People who can't draw switch to Type and write their name. The
+ * result is an SVG, sharp at any size.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-signature-pad {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SignaturePad } from "./preact";
+
+    define("liteds-signature-pad", SignaturePad);
+  </script>
+</liteds-signature-pad>

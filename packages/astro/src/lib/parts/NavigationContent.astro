@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { NavigationContext, NavigationItem } from "./context";
+
+/** The script moves it into the Viewport, so the panel can change its size from one menu to the next. */
+type Props = HTMLAttributes<"div">;
+
+const { id } = NavigationContext.use();
+const value = NavigationItem.use();
+---
+
+<div
+  data-liteds-part="nav-content"
+  data-value={value}
+  id={`${id}-content-${value}`}
+  aria-labelledby={`${id}-trigger-${value}`}
+  data-orientation="horizontal"
+  hidden
+  {...Astro.props}
+>
+  <slot />
+</div>

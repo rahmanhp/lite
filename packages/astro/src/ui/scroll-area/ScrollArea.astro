@@ -1,0 +1,27 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { ScrollArea as ScrollAreaPrimitive } from "@/lib/parts";
+import ScrollBar from "./ScrollBar.astro";
+
+/**
+ * Figma `Web / Scroll Area`: content that scrolls inside a fixed box, with a thin `line-strong` thumb. The viewport
+ * takes keyboard focus so it can be scrolled without a mouse; name it with `aria-label` when it holds a list.
+ */
+type Props = ComponentProps<typeof ScrollAreaPrimitive.Root>;
+
+const { class: className, "aria-label": ariaLabel, ...props } = Astro.props;
+---
+
+<ScrollAreaPrimitive.Root data-slot="scroll-area" class={cn("relative overflow-hidden", className)} {...props}>
+  <ScrollAreaPrimitive.Viewport
+    tabindex="0"
+    role={ariaLabel ? "region" : undefined}
+    aria-label={ariaLabel}
+    class="size-full rounded-[inherit] focus-visible:-outline-offset-2"
+  >
+    <slot />
+  </ScrollAreaPrimitive.Viewport>
+  <ScrollBar />
+  <ScrollBar orientation="horizontal" />
+</ScrollAreaPrimitive.Root>

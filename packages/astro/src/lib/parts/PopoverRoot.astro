@@ -1,0 +1,23 @@
+---
+import { useId } from "../render";
+import { PopoverContext } from "./context";
+
+type Props = {
+  /** For scripts: `document.querySelector("#id").liteds.open = true`. */
+  id?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  modal?: boolean;
+};
+
+const { id, defaultOpen = false, open = defaultOpen, modal } = Astro.props;
+const own = useId(Astro);
+const content = await PopoverContext.provide({ id: own }, () => Astro.slots.render("default"));
+---
+
+<liteds-root id={id} data-liteds="popover" data-liteds-options={JSON.stringify({ modal, open })} style="display:contents">
+  <Fragment set:html={content} />
+  <script>
+    import "./client/popover";
+  </script>
+</liteds-root>

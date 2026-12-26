@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Ids } from "./context";
+
+type Props = HTMLAttributes<"div"> & {
+  /** Names the results for screen readers. */
+  label?: string;
+};
+
+const { label = "Suggestions", class: className, ...props } = Astro.props;
+---
+
+<div
+  data-command-list=""
+  role="listbox"
+  id={Ids.use().list}
+  tabindex="-1"
+  aria-label={label}
+  data-slot="command-list"
+  class={cn("max-h-75 overflow-y-auto bg-bg px-1 pt-1 pb-2", className)}
+  {...props}
+>
+  <slot />
+</div>

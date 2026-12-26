@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css } from "../render";
+import { ToggleGroupContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & {
+  type: "single" | "multiple";
+  value?: string | string[];
+  defaultValue?: string | string[];
+  disabled?: boolean;
+  orientation?: "horizontal" | "vertical";
+};
+
+const { type, defaultValue = [], value = defaultValue, disabled = false, orientation, style, ...props } = Astro.props;
+const values = [value].flat().filter(Boolean);
+const content = await ToggleGroupContext.provide({ type, values, disabled, items: 0 }, () => Astro.slots.render("default"));
+---
+
+<div
+  role={type === "single" ? "radiogroup" : "toolbar"}
+  data-liteds="togglegroup"
+  data-liteds-options={JSON.stringify({ type, orientation })}
+  tabindex="-1"
+  {...props}
+  style={css("outline:none", style)}
+>
+  <Fragment set:html={content} />
+  <script>
+    import "./client/controls";
+  </script>
+</div>

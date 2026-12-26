@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** A thin line between two groups of items. */
+type Props = HTMLAttributes<"li">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<li aria-hidden="true" class={cn("mx-1 h-8 w-px shrink-0 self-center bg-line", className)} {...props}>
+  <slot />
+</li>

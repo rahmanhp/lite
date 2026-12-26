@@ -1,0 +1,45 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { css } from "@/lib/render";
+import { GroupContext } from "./context";
+
+/** Drag it, or use the arrow keys (Home and End for the smallest and the largest). Name it with `aria-label`. */
+type Props = HTMLAttributes<"div"> & {
+  /** Show the grip in the middle of the handle. */
+  withHandle?: boolean;
+  disabled?: boolean;
+};
+
+const { withHandle = true, disabled, class: className, style, ...props } = Astro.props;
+const orientation = GroupContext.use() === "vertical" ? "horizontal" : "vertical";
+---
+
+<div
+  role="separator"
+  tabindex={disabled ? undefined : 0}
+  aria-orientation={orientation}
+  aria-disabled={disabled}
+  data-slot="resizable-handle"
+  data-liteds-part="resizable-handle"
+  class={cn(
+    "relative flex items-center justify-center bg-line focus-visible:-outline-offset-1 aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=vertical]:w-px",
+    className,
+  )}
+  {...props}
+  style={css(
+    {
+      flex: "none",
+      touchAction: "none",
+      cursor: disabled ? undefined : orientation === "vertical" ? "col-resize" : "row-resize",
+    },
+    style,
+  )}
+>
+  {withHandle && (
+    <span
+      aria-hidden="true"
+      class="z-10 block h-5 w-3 shrink-0 rounded-sm border border-line bg-surface in-aria-[orientation=horizontal]:h-3 in-aria-[orientation=horizontal]:w-5"
+    />
+  )}
+</div>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SocialFeed as View } from "./SocialFeed.tsx";
+
+/** Posts from people you follow, with photos to swipe and reactions. A new post lands on top right away. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-social-feed {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SocialFeed } from "./SocialFeed.tsx";
+
+    define("liteds-social-feed", SocialFeed);
+  </script>
+</liteds-social-feed>

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Gantt as View } from "./preact";
+
+/**
+ * Tasks as bars on a line of days, with what waits for what. Drag a bar to move it, drag its end to make it longer, or do
+ * both with the arrow keys.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onTasksChange", "onZoomChange"] });
+---
+
+<liteds-gantt {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Gantt } from "./preact";
+
+    define("liteds-gantt", Gantt);
+  </script>
+</liteds-gantt>

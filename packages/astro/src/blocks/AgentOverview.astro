@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AgentOverview as View } from "./AgentOverview.tsx";
+
+/** Every agent on one page: what it is for, what it does now, and the one action it needs. Filter by state. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-agent-overview {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AgentOverview } from "./AgentOverview.tsx";
+
+    define("liteds-agent-overview", AgentOverview);
+  </script>
+</liteds-agent-overview>

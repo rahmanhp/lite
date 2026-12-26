@@ -1,0 +1,15 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { NavigationMenu as NavPrimitive } from "@/lib/parts";
+import { itemClass } from "./navigation-menu";
+
+/** A top-level link (set `active` for the current section) or, inside content, a card link. */
+type Props = ComponentProps<typeof NavPrimitive.Link>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<NavPrimitive.Link data-slot="navigation-menu-link" class={cn(itemClass, "data-[active]:text-fg", className)} {...props}>
+  <slot />
+</NavPrimitive.Link>

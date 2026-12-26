@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { InvoiceTable as View } from "./InvoiceTable.tsx";
+
+/** The latest records with search, status and paging. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-invoice-table {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { InvoiceTable } from "./InvoiceTable.tsx";
+
+    define("liteds-invoice-table", InvoiceTable);
+  </script>
+</liteds-invoice-table>

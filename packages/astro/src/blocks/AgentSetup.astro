@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AgentSetup as View } from "./AgentSetup.tsx";
+
+/** A new agent in three parts: its job, the tools it may use, and the limits where it stops and asks a person. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-agent-setup {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AgentSetup } from "./AgentSetup.tsx";
+
+    define("liteds-agent-setup", AgentSetup);
+  </script>
+</liteds-agent-setup>

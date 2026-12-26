@@ -1,0 +1,27 @@
+---
+import { ChevronDownStrokeIcon } from "@liteds/icons-astro";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Accordion as AccordionPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof AccordionPrimitive.Trigger>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<AccordionPrimitive.Header class="flex">
+  <AccordionPrimitive.Trigger
+    data-slot="accordion-trigger"
+    class={cn(
+      "group flex min-h-13 flex-1 cursor-pointer items-center justify-between gap-2 py-3 text-left text-body font-medium text-fg",
+      className,
+    )}
+    {...props}
+  >
+    <slot />
+    <ChevronDownStrokeIcon
+      aria-hidden="true"
+      class="size-4 shrink-0 text-fg-muted transition-transform group-data-[state=open]:rotate-180"
+    />
+  </AccordionPrimitive.Trigger>
+</AccordionPrimitive.Header>

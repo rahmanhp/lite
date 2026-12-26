@@ -1,0 +1,11 @@
+export { default as Dialog } from "./Dialog.astro";
+export { default as DialogTrigger } from "./DialogTrigger.astro";
+export { default as DialogClose } from "./DialogClose.astro";
+export { default as DialogPortal } from "./DialogPortal.astro";
+export { default as DialogOverlay } from "./DialogOverlay.astro";
+export { default as DialogContent } from "./DialogContent.astro";
+export { default as DialogHeader } from "./DialogHeader.astro";
+export { default as DialogTitle } from "./DialogTitle.astro";
+export { default as DialogDescription } from "./DialogDescription.astro";
+export { default as DialogFooter } from "./DialogFooter.astro";
+export { dialogVariants } from "./dialog";

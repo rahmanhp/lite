@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { EventCalendar as View } from "./preact";
+
+/** Events by month, by week with their hours, or as a list. Narrow places show the month as dots with the chosen day under it. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onViewChange"] });
+---
+
+<liteds-event-calendar {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { EventCalendar } from "./preact";
+
+    define("liteds-event-calendar", EventCalendar);
+  </script>
+</liteds-event-calendar>

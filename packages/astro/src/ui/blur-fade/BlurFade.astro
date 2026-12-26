@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { BlurFade as View } from "./preact";
+
+/** Brings its content in once it is on the screen: from soft and see-through to sharp. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-blur-fade {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { BlurFade } from "./preact";
+
+    define("liteds-blur-fade", BlurFade);
+  </script>
+</liteds-blur-fade>

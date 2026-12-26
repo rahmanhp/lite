@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+/** Text actions under the description (Body/Small Medium, 6px above). */
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div data-slot="alert-actions" class={cn("flex gap-3 pt-1.5 text-small font-medium", className)} {...props}>
+  <slot />
+</div>

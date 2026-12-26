@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SavedViews as View } from "./SavedViews.tsx";
+
+/** A table with views to come back to: each one is a set of filters with a name, and people save their own. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-saved-views {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SavedViews } from "./SavedViews.tsx";
+
+    define("liteds-saved-views", SavedViews);
+  </script>
+</liteds-saved-views>

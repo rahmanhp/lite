@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { EmojiPicker as View } from "./preact";
+
+/**
+ * Emoji in groups, with a search. The focus stays in the search field while the arrow keys move over the grid and
+ * Enter picks, so people can type and choose without a mouse. Put it in a Popover to open it from a button.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onSelect"] });
+---
+
+<liteds-emoji-picker {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { EmojiPicker } from "./preact";
+
+    define("liteds-emoji-picker", EmojiPicker);
+  </script>
+</liteds-emoji-picker>

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { RichTextEditor as View } from "./preact";
+
+/**
+ * Text with headings, lists, links and emphasis, saved as HTML. The toolbar is one Tab stop; the usual shortcuts and
+ * Markdown such as "- " or "## " work while people type. Clean the HTML on the server before you show it to others.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-rich-text-editor {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { RichTextEditor } from "./preact";
+
+    define("liteds-rich-text-editor", RichTextEditor);
+  </script>
+</liteds-rich-text-editor>

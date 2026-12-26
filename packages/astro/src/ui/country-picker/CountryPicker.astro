@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CountryPicker as View } from "./preact";
+
+/** A country with its flag, chosen from a list that filters as people type. Names come in any language you ask for. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-country-picker {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CountryPicker } from "./preact";
+
+    define("liteds-country-picker", CountryPicker);
+  </script>
+</liteds-country-picker>

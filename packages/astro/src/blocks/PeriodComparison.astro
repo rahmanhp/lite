@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PeriodComparison as View } from "./PeriodComparison.tsx";
+
+/** This month next to another one: every number with its change, and the chosen one week by week. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-period-comparison {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PeriodComparison } from "./PeriodComparison.tsx";
+
+    define("liteds-period-comparison", PeriodComparison);
+  </script>
+</liteds-period-comparison>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ProductReviews as View } from "./ProductReviews.tsx";
+
+/** What buyers think: the average, how the scores are spread (press a row to filter), and a short form to add your own. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-product-reviews {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ProductReviews } from "./ProductReviews.tsx";
+
+    define("liteds-product-reviews", ProductReviews);
+  </script>
+</liteds-product-reviews>

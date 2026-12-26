@@ -1,0 +1,11 @@
+---
+import { SignaturePad } from "@/components/ui/signature-pad";
+---
+
+<SignaturePad />
+
+<script>
+  document.addEventListener("liteds:value-change", (event) => {
+    console.log((event as CustomEvent).detail); // The signature as SVG.
+  });
+</script>

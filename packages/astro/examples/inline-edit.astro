@@ -1,0 +1,15 @@
+---
+import { InlineEdit } from "@/components/ui/inline-edit";
+---
+
+<InlineEdit label="Project name" value="Launch plan" class="text-h4" />
+
+<script>
+  import type { LitedsEvent } from "@/lib/island/client";
+
+  document.addEventListener("liteds:save", (event) => {
+    const { detail, waitUntil } = event as LitedsEvent;
+    // The field shows that it is saving until the request is done.
+    waitUntil.call(event, fetch("/api/project", { method: "POST", body: String(detail) }));
+  });
+</script>

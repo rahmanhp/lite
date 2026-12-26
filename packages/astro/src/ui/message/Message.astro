@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Message as View } from "./preact";
+
+/**
+ * Figma `Web / Message`: one turn. People get a bubble (`muted`, radius xl, 80% wide at most) at the end side; the
+ * assistant gets the full width, because replies are long and can hold lists, tables and code.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-message {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Message } from "./preact";
+
+    define("liteds-message", Message);
+  </script>
+</liteds-message>

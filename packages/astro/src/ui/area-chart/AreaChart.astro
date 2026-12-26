@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AreaChart as View } from "./preact";
+
+/** Area Chart: lines over a light fill for a trend over time, with one series or a few, side by side or stacked. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-area-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AreaChart } from "./preact";
+
+    define("liteds-area-chart", AreaChart);
+  </script>
+</liteds-area-chart>

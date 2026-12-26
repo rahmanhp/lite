@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+
+type Props = HTMLAttributes<"a"> & { active?: boolean; asChild?: boolean };
+
+const { active, ...props } = Astro.props;
+---
+
+<Element
+  as="a"
+  data-liteds-part="nav-stop"
+  data-active={active ? "" : undefined}
+  aria-current={active ? "page" : undefined}
+  {...props}
+>
+  <slot />
+</Element>

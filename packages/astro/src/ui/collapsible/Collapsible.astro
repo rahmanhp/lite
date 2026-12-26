@@ -1,0 +1,14 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Collapsible as CollapsiblePrimitive } from "@/lib/parts";
+
+/** Figma `Web / Collapsible`: a text trigger with a chevron, content below with an 8px gap. */
+type Props = ComponentProps<typeof CollapsiblePrimitive.Root>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<CollapsiblePrimitive.Root data-slot="collapsible" class={cn("flex flex-col gap-2", className)} {...props}>
+  <slot />
+</CollapsiblePrimitive.Root>

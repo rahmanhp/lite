@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Integrations as View } from "./Integrations.tsx";
+
+/** The tools a product connects to, with a filter by kind. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-integrations {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Integrations } from "./Integrations.tsx";
+
+    define("liteds-integrations", Integrations);
+  </script>
+</liteds-integrations>

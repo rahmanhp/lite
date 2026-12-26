@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ScrollProgress as View } from "./preact";
+
+/** A thin line that grows while people read. It sticks to the top; use `className` for another place. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-scroll-progress {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ScrollProgress } from "./preact";
+
+    define("liteds-scroll-progress", ScrollProgress);
+  </script>
+</liteds-scroll-progress>

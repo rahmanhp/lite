@@ -1,0 +1,21 @@
+---
+import { CommentThread } from "@/components/ui/comment-thread";
+
+const ayu = { id: "ayu", name: "Ayu Pratama" };
+const me = { id: "budi", name: "Budi Santoso" };
+---
+
+<CommentThread
+  comments={[{ id: "1", author: ayu, text: "Can we make this shorter?", time: "9:41" }]}
+  me={me}
+  people={[ayu, me]}
+  resolved={false}
+  onReply
+/>
+
+<script>
+  document.addEventListener("liteds:reply", (event) => {
+    const [text, mentioned] = (event as CustomEvent).detail;
+    console.log(text, mentioned);
+  });
+</script>

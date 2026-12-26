@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SwipeDeck as View } from "./preact";
+
+/** One card at a time, thrown left or right to decide. The buttons and the arrow keys do the same. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-swipe-deck {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SwipeDeck } from "./preact";
+
+    define("liteds-swipe-deck", SwipeDeck);
+  </script>
+</liteds-swipe-deck>

@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { VoiceInput as View } from "./preact";
+
+/**
+ * Talk instead of type. One round button; while it listens it grows into a bar with the voice, the time, Cancel and
+ * Finish, then a spinner while the words are written down. Escape cancels. You start the microphone, it shows the state.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-voice-input {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { VoiceInput } from "./preact";
+
+    define("liteds-voice-input", VoiceInput);
+  </script>
+</liteds-voice-input>

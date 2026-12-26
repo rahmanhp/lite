@@ -1,0 +1,44 @@
+---
+import { CheckStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { StepperContext } from "./context";
+import type { StepStatus } from "./stepper";
+
+/** Figma `Web / Step`: Done (`primary` with a check), Current (`link` ring), Upcoming (`line-strong` ring, muted). */
+type Props = Omit<HTMLAttributes<"li">, "children"> & {
+  status: StepStatus;
+  /** The number shown while not done. */
+  index: number;
+  /** Read after the label, such as "completed" (Done is otherwise shown only by the check). */
+  statusLabel?: string;
+};
+
+const { class: className, status, index, statusLabel, ...props } = Astro.props;
+const list = StepperContext.use();
+const first = list.steps++ === 0;
+---
+
+{!first && <li role="presentation" aria-hidden="true" class={cn("bg-line", list.vertical ? "ml-3 h-4 w-px" : "h-px w-10")} />}
+
+<li
+  data-slot="step"
+  data-status={status}
+  aria-current={status === "current" ? "step" : undefined}
+  class={cn("flex items-center gap-2 text-small font-semibold", status === "upcoming" ? "text-fg-muted" : "text-fg", className)}
+  {...props}
+>
+  <span
+    aria-hidden="true"
+    class={cn(
+      "flex size-6 shrink-0 items-center justify-center rounded-full text-caption font-medium",
+      status === "done" && "bg-primary text-primary-fg",
+      status === "current" && "border-2 border-link text-link",
+      status === "upcoming" && "border border-line-strong text-fg-muted",
+    )}
+  >
+    {status === "done" ? <CheckStrokeIcon class="size-3.5" /> : index}
+  </span>
+  <slot />
+  {statusLabel && <span class="sr-only">({statusLabel})</span>}
+</li>

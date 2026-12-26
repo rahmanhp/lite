@@ -1,0 +1,35 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { Progress as ProgressPrimitive } from "@/lib/parts";
+import { part, useId } from "@/lib/render";
+import Bar from "./ProgressBar.astro";
+
+/** Figma `Web / Progress`: 6px `muted` track, `primary` bar (`success` at 100%), optional label row. */
+type Props = Omit<ComponentProps<typeof ProgressPrimitive.Root>, "max"> & {
+  /** 0 to 100. */
+  value: number;
+  /** Visible label above the bar, with the percentage. Without it, pass `aria-label`. */
+  label?: Content;
+};
+
+const { class: className, value, label: _label, ...props } = Astro.props;
+const label = await part(Astro, "label");
+const labelId = useId(Astro);
+---
+
+{label && (
+  <div class={cn("flex w-full flex-col gap-1.5", className)}>
+    <div class="flex items-center justify-between gap-2 text-caption">
+      <span id={labelId} class="font-medium text-fg">
+        {label}
+      </span>
+      <span aria-hidden="true" class="text-fg-muted">
+        {Math.round(value)}%
+      </span>
+    </div>
+    <Bar {value} aria-labelledby={labelId} {...props} />
+  </div>
+)}
+{!label && <Bar {value} class={className} {...props} />}

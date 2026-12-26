@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { FileBrowser as View } from "./FileBrowser.tsx";
+
+/** The files of a team: folders, a list or a grid, renaming in place, and a way back after deleting. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-file-browser {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { FileBrowser } from "./FileBrowser.tsx";
+
+    define("liteds-file-browser", FileBrowser);
+  </script>
+</liteds-file-browser>

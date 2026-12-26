@@ -1,0 +1,32 @@
+---
+import { CancelStrokeIcon } from "@liteds/icons-astro";
+import type { ComponentProps } from "astro/types";
+import type { VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/cn";
+import { Dialog as SheetPrimitive } from "@/lib/parts";
+import DialogOverlay from "../dialog/DialogOverlay.astro";
+import { iconButtonVariants } from "../icon-button/icon-button";
+import { sheetVariants } from "./sheet";
+
+type Props = ComponentProps<typeof SheetPrimitive.Content> &
+  VariantProps<typeof sheetVariants> & {
+    /** Accessible name of the close (×) button; leave out to hide the button. */
+    closeLabel?: string;
+  };
+
+const { class: className, side, closeLabel, ...props } = Astro.props;
+---
+
+<SheetPrimitive.Content data-slot="sheet-content" class={cn(sheetVariants({ side }), className)} {...props}>
+  <DialogOverlay slot="overlay" />
+  {side === "bottom" && <div aria-hidden="true" class="mx-auto h-1 w-10 shrink-0 rounded-full bg-line-strong" />}
+  <slot />
+  {closeLabel && (
+    <SheetPrimitive.Close
+      aria-label={closeLabel}
+      class={cn(iconButtonVariants({ variant: "ghost", size: "sm" }), "absolute right-6", side === "bottom" ? "top-7" : "top-6")}
+    >
+      <CancelStrokeIcon aria-hidden="true" />
+    </SheetPrimitive.Close>
+  )}
+</SheetPrimitive.Content>

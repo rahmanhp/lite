@@ -1,0 +1,21 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { ScrollArea as ScrollAreaPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>;
+
+const { class: className, orientation = "vertical", ...props } = Astro.props;
+---
+
+<ScrollAreaPrimitive.ScrollAreaScrollbar
+  data-slot="scroll-area-scrollbar"
+  orientation={orientation}
+  class={cn(
+    "flex touch-none p-px transition-colors select-none data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2.5",
+    className,
+  )}
+  {...props}
+>
+  <ScrollAreaPrimitive.ScrollAreaThumb class="relative flex-1 rounded-full bg-line-strong" />
+</ScrollAreaPrimitive.ScrollAreaScrollbar>

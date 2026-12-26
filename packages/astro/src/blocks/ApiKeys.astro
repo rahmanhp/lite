@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ApiKeys as View } from "./ApiKeys.tsx";
+
+/** Keys for other software: create one, copy it the one time it is shown, and remove the ones nobody uses. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-api-keys {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ApiKeys } from "./ApiKeys.tsx";
+
+    define("liteds-api-keys", ApiKeys);
+  </script>
+</liteds-api-keys>

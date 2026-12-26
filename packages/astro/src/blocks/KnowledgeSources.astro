@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { KnowledgeSources as View } from "./KnowledgeSources.tsx";
+
+/** The places the assistant reads from, how fresh each one is, what is wrong with it, and a switch to leave it out. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-knowledge-sources {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { KnowledgeSources } from "./KnowledgeSources.tsx";
+
+    define("liteds-knowledge-sources", KnowledgeSources);
+  </script>
+</liteds-knowledge-sources>

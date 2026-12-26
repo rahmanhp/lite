@@ -1,0 +1,17 @@
+---
+import { FilterBuilder } from "@/components/ui/filter-builder";
+---
+
+<FilterBuilder
+  fields={[
+    { id: "name", label: "Name", type: "text" },
+    { id: "status", label: "Status", type: "select", options: [{ value: "open", label: "Open" }] },
+  ]}
+  value={{ id: "root", match: "all", rules: [] }}
+/>
+
+<script>
+  document.addEventListener("liteds:value-change", (event) => {
+    console.log((event as CustomEvent).detail); // The rules, for your query.
+  });
+</script>

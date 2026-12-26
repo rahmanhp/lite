@@ -1,0 +1,18 @@
+---
+import { ConversationList } from "@/components/ui/conversation-list";
+---
+
+<ConversationList
+  items={[
+    { id: "trip", title: "Trip to Oslo", date: new Date("2026-12-20") },
+    { id: "plan", title: "Launch plan", date: new Date("2026-12-18") },
+  ]}
+  value="trip"
+  onNew
+/>
+
+<script>
+  document.addEventListener("liteds:value-change", (event) => {
+    location.href = `/chat/${(event as CustomEvent).detail}`;
+  });
+</script>

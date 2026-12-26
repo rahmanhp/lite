@@ -1,0 +1,342 @@
+---
+import { heartStrokeIcon } from "@liteds/icons";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Carousel } from "@/components/ui/carousel";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Combobox } from "@/components/ui/combobox";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu";
+import { ConversationList } from "@/components/ui/conversation-list";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dock, DockItem } from "@/components/ui/dock";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { FilterChip, FilterChipMenu, FilterChips } from "@/components/ui/filter-chips";
+import { FloatingToolbar, FloatingToolbarButton } from "@/components/ui/floating-toolbar";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import {
+  MorphingDialog,
+  MorphingDialogBody,
+  MorphingDialogContent,
+  MorphingDialogPart,
+  MorphingDialogTitle,
+  MorphingDialogTrigger,
+} from "@/components/ui/morphing-dialog";
+import { NavDrawer, NavDrawerTrigger } from "@/components/ui/nav-drawer";
+import {
+  NavigationMenu,
+  NavigationMenuCard,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+import { NumberInput } from "@/components/ui/number-input";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Rating } from "@/components/ui/rating";
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Slider } from "@/components/ui/slider";
+import { SortableList } from "@/components/ui/sortable-list";
+import { SplitButton } from "@/components/ui/split-button";
+import { Suggestion, Suggestions } from "@/components/ui/suggestions";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TextReveal } from "@/components/ui/text-reveal";
+import {
+  Toast,
+  ToastAction,
+  ToastBody,
+  ToastClose,
+  ToastDescription,
+  ToastProvider,
+  ToastTitle,
+  ToastViewport,
+} from "@/components/ui/toast";
+import { Toggle } from "@/components/ui/toggle";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { html } from "@/lib/content";
+import Page from "../Page.astro";
+
+const cities = [
+  { value: "jkt", label: "Jakarta" },
+  { value: "bdg", label: "Bandung" },
+  { value: "osl", label: "Oslo" },
+];
+---
+
+{/* One of each interactive part, for `check.mjs`. */}
+<Page title="Parts">
+  <TooltipProvider delayDuration={100}>
+    <form id="form" class="flex w-full max-w-160 flex-col gap-6">
+      <Dialog id="dialog">
+        <DialogTrigger asChild>
+          <Button type="button">Open dialog</Button>
+        </DialogTrigger>
+        <DialogContent closeLabel="Close dialog">
+          <DialogTitle>Dialog title</DialogTitle>
+          <DialogDescription>Dialog text</DialogDescription>
+          <input aria-label="In dialog" />
+          <Select>
+            <SelectTrigger aria-label="Inner">
+              <SelectValue placeholder="Inner" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="x">Xeno</SelectItem>
+            </SelectContent>
+          </Select>
+        </DialogContent>
+      </Dialog>
+      <AlertDialog id="alert">
+        <AlertDialogTrigger asChild>
+          <Button type="button">Open alert</Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogTitle>Delete it?</AlertDialogTitle>
+          <AlertDialogDescription>For good.</AlertDialogDescription>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Keep</AlertDialogCancel>
+            <AlertDialogAction>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button type="button">Open sheet</Button>
+        </SheetTrigger>
+        <SheetContent side="right" closeLabel="Close sheet">
+          <SheetTitle>Sheet title</SheetTitle>
+          <SheetDescription>Text</SheetDescription>
+        </SheetContent>
+      </Sheet>
+      <NavDrawer title="Menu" closeWhenWide={false}>
+        <NavDrawerTrigger slot="trigger" asChild>
+          <Button type="button">Open drawer</Button>
+        </NavDrawerTrigger>
+        <a href="#there">A link in the drawer</a>
+      </NavDrawer>
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button type="button">Open popover</Button>
+        </PopoverTrigger>
+        <PopoverContent>
+          Popover text <button type="button">Inside</button>
+        </PopoverContent>
+      </Popover>
+      <HoverCard openDelay={50} closeDelay={50}>
+        <HoverCardTrigger href="#">Hover me</HoverCardTrigger>
+        <HoverCardContent>Hover text</HoverCardContent>
+      </HoverCard>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button type="button">Has tooltip</Button>
+        </TooltipTrigger>
+        <TooltipContent>Tooltip text</TooltipContent>
+      </Tooltip>
+      <DropdownMenu id="menu">
+        <DropdownMenuTrigger asChild>
+          <Button type="button">Open menu</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem value="rename">Rename</DropdownMenuItem>
+          <DropdownMenuItem disabled>Move</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <ContextMenu>
+        <ContextMenuTrigger>
+          <span id="area">Right click here</span>
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>Copy it</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+      <Select id="select" name="city" defaultValue="bdg">
+        <SelectTrigger aria-label="City">
+          <SelectValue placeholder="City" />
+        </SelectTrigger>
+        <SelectContent>
+          {cities.map((c) => (
+            <SelectItem value={c.value}>{c.label}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Accordion type="single" collapsible>
+        <AccordionItem value="a">
+          <AccordionTrigger>First part</AccordionTrigger>
+          <AccordionContent>First answer</AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="b">
+          <AccordionTrigger>Second part</AccordionTrigger>
+          <AccordionContent>Second answer</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+      <Collapsible>
+        <CollapsibleTrigger>Show more</CollapsibleTrigger>
+        <CollapsibleContent>More text</CollapsibleContent>
+      </Collapsible>
+      <Tabs defaultValue="one">
+        <TabsList>
+          <TabsTrigger value="one">Tab one</TabsTrigger>
+          <TabsTrigger value="two">Tab two</TabsTrigger>
+        </TabsList>
+        <TabsContent value="one">Panel one</TabsContent>
+        <TabsContent value="two">Panel two</TabsContent>
+      </Tabs>
+      <label>
+        <Checkbox id="terms" name="terms" /> Terms
+      </label>
+      <Switch id="switch" name="news" aria-label="News" />
+      <RadioGroup name="size" defaultValue="s" aria-label="Size">
+        <RadioGroupItem value="s" aria-label="Small" />
+        <RadioGroupItem value="m" aria-label="Medium" />
+      </RadioGroup>
+      <Toggle aria-label="Bold">B</Toggle>
+      <ToggleGroup type="single" defaultValue="l" aria-label="Align">
+        <ToggleGroupItem value="l">Left</ToggleGroupItem>
+        <ToggleGroupItem value="r">Right</ToggleGroupItem>
+      </ToggleGroup>
+      <Slider name="volume" defaultValue={[20]} thumbLabels={["Volume"]} />
+      <InputOTP maxlength={4} aria-label="Code">
+        <InputOTPGroup>
+          {[0, 1, 2, 3].map((index) => (
+            <InputOTPSlot index={index} />
+          ))}
+        </InputOTPGroup>
+      </InputOTP>
+      <Command label="Search">
+        <CommandInput placeholder="Find" />
+        <CommandList>
+          <CommandEmpty>Nothing</CommandEmpty>
+          <CommandGroup heading="Things">
+            <CommandItem>Apple</CommandItem>
+            <CommandItem>Banana</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+      <Dock aria-label="Apps">
+        <DockItem label="Mail">M</DockItem>
+        <DockItem label="Chat" badge={3}>
+          C
+        </DockItem>
+      </Dock>
+      <FilterChips aria-label="Filter" onClear>
+        <FilterChip count={2}>Mine</FilterChip>
+        <FilterChipMenu label="Status" options={cities} />
+      </FilterChips>
+      <FloatingToolbar id="notes">
+        <FloatingToolbarButton slot="toolbar" aria-label="Bold it">
+          B
+        </FloatingToolbarButton>
+        <p>Select some of these words.</p>
+      </FloatingToolbar>
+      <Suggestions aria-label="Ideas">
+        <Suggestion>Plan my week</Suggestion>
+      </Suggestions>
+      <MorphingDialog>
+        <MorphingDialogTrigger>
+          <MorphingDialogPart name="title">Card title</MorphingDialogPart>
+        </MorphingDialogTrigger>
+        <MorphingDialogContent>
+          <MorphingDialogTitle>Card title</MorphingDialogTitle>
+          <MorphingDialogBody>Only in the dialog</MorphingDialogBody>
+        </MorphingDialogContent>
+      </MorphingDialog>
+      <div class="h-30 border border-line">
+        <ResizablePanelGroup id="panes">
+          <ResizablePanel defaultSize={50} minSize={20}>
+            Left pane
+          </ResizablePanel>
+          <ResizableHandle aria-label="Resize" />
+          <ResizablePanel defaultSize={50} minSize={20}>
+            Right pane
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </div>
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuCard href="#" title="Kit" description="All parts" />
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink href="#">Prices</NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+      <ScrollArea class="h-20 w-60">
+        <div class="h-80">Long text</div>
+      </ScrollArea>
+      <Avatar>
+        <AvatarImage src="/missing.png" alt="Ana" />
+        <AvatarFallback>AP</AvatarFallback>
+      </Avatar>
+      <Calendar id="calendar" mode="single" selected={new Date(2026, 11, 10)} defaultMonth={new Date(2026, 11, 1)} />
+      <DatePicker
+        aria-label="Due"
+        placeholder="Pick a day"
+        defaultValue={new Date(2026, 11, 10)}
+        format={{ dateStyle: "long" }}
+      />
+      <Combobox options={cities} placeholder="Choose a city" emptyText="No city" aria-label="Town" />
+      <NumberInput aria-label="Guests" defaultValue={2} />
+      <Rating aria-label="Stars" value={2} />
+      <SortableList
+        aria-label="Order"
+        items={[
+          { id: "1", label: "Milk" },
+          { id: "2", label: "Bread" },
+        ]}
+        renderItem={(item) => html(`<b>${item.label}!</b>`)}
+      />
+      <SplitButton labels={{ more: "More ways" }}>
+        Save
+        <DropdownMenuItem slot="menu" value="copy">
+          Save a copy
+        </DropdownMenuItem>
+      </SplitButton>
+      <Carousel aria-label="Pictures">
+        <div class="h-20 bg-muted">Slide one</div>
+        <div class="h-20 bg-muted">Slide two</div>
+      </Carousel>
+      <TextReveal>Words that come in</TextReveal>
+      <ConversationList
+        items={[{ id: "a", title: "Trip to Oslo", date: new Date(2026, 11, 20) }]}
+        menu={() => html(`<div role="menuitem" data-liteds-part="menu-item" tabindex="-1">Rename chat</div>`)}
+      />
+      <span set:html={""} data-icon={heartStrokeIcon.length} />
+    </form>
+    <ToastProvider>
+      <Toast id="toast" tone="success">
+        <ToastBody>
+          <ToastTitle>Saved</ToastTitle>
+          <ToastDescription>All good</ToastDescription>
+        </ToastBody>
+        <ToastAction altText="Undo it">Undo</ToastAction>
+        <ToastClose aria-label="Close toast" />
+      </Toast>
+      <ToastViewport />
+    </ToastProvider>
+  </TooltipProvider>
+</Page>

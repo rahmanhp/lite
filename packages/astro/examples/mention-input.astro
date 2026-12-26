@@ -1,0 +1,12 @@
+---
+import { MentionInput } from "@/components/ui/mention-input";
+---
+
+<MentionInput aria-label="Comment" people={[{ id: "ayu", name: "Ayu Pratama", detail: "Design" }]} />
+
+<script>
+  document.addEventListener("liteds:value-change", (event) => {
+    const [text, mentioned] = (event as CustomEvent).detail;
+    console.log(text, mentioned); // "Hi @Ayu Pratama", ["ayu"]
+  });
+</script>

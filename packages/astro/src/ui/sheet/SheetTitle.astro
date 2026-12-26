@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Dialog as SheetPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof SheetPrimitive.Title>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<SheetPrimitive.Title data-slot="sheet-title" class={cn("text-h4", className)} {...props}>
+  <slot />
+</SheetPrimitive.Title>

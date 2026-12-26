@@ -1,0 +1,30 @@
+---
+import { MagnifyingStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Ids } from "./context";
+
+/** The 48px search row; give it an `aria-label` or a visible label. */
+type Props = HTMLAttributes<"input">;
+
+const { class: className, ...props } = Astro.props;
+const ids = Ids.use();
+---
+
+<div data-slot="command-input" class="flex h-12 items-center gap-2.5 border-b border-line px-4">
+  <MagnifyingStrokeIcon aria-hidden="true" class="size-4.5 shrink-0 text-fg-muted" />
+  <input
+    type="text"
+    role="combobox"
+    id={ids.input}
+    data-command-input=""
+    autocomplete="off"
+    autocorrect="off"
+    spellcheck="false"
+    aria-autocomplete="list"
+    aria-expanded="true"
+    aria-controls={ids.list}
+    class={cn("h-full w-full min-w-0 bg-transparent text-body outline-none placeholder:text-fg-subtle", className)}
+    {...props}
+  />
+</div>

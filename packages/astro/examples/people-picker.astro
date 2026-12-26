@@ -1,0 +1,11 @@
+---
+import { PeoplePicker } from "@/components/ui/people-picker";
+---
+
+<PeoplePicker aria-label="Invite" people={[{ id: "ayu", name: "Ayu Pratama", detail: "Design" }]} value={["ayu"]} />
+
+<script>
+  document.addEventListener("liteds:value-change", (event) => {
+    console.log((event as CustomEvent).detail); // ["ayu"]
+  });
+</script>

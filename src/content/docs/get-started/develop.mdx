@@ -1,6 +1,6 @@
 ## Requirements
 
-- React 19 or Vue 3.5, with TypeScript
+- React 19, Vue 3.5 or Astro 7, with TypeScript
 - Tailwind CSS v4
 - Node.js 22 or later
 
@@ -16,9 +16,9 @@ npx @liteds/cli init
 npx @liteds/cli add button dialog
 ```
 
-The CLI reads your framework from `package.json` and copies React or Vue code. To choose it yourself, run `init` with `--framework vue`.
+The CLI reads your framework from `package.json` and copies React, Vue or Astro code. To choose it yourself, run `init` with `--framework vue` or `--framework astro`.
 
-Prefer a package? Install the one for your framework, then import its `styles.css` after `@liteds/css`: `@liteds/react/styles.css` or `@liteds/vue/styles.css`.
+Prefer a package? Install the one for your framework, then import its `styles.css` after `@liteds/css`: `@liteds/react/styles.css`, `@liteds/vue/styles.css` or `@liteds/astro/styles.css`.
 
 ## Use a component
 
@@ -37,7 +37,7 @@ export function Save() {
 
 ## Vue and Nuxt
 
-Every Web component and block is there for React and Vue, with the same names, variants and look. Pick Vue on any code example and the whole site follows. The code differs only where Vue does:
+Every Web component and block is there for Vue, with the same names, variants and look. Pick Vue on any code example and the whole site follows. The code differs only where Vue does:
 
 | In React | In Vue |
 | -------- | ------ |
@@ -48,6 +48,36 @@ Every Web component and block is there for React and Vue, with the same names, v
 | Another callback, such as `onSend` | An event, such as `@send` |
 | An element in a prop, such as `icon={…}` | A slot with the same name, such as `#icon` |
 | `asChild` | `as-child` |
+
+## Astro
+
+Every Web component and block is there for Astro, with the same names, variants and look. They need no integration and no `client:*` directive: the server draws the HTML, and only the components that react to people bring their own small script. The code differs only where Astro does:
+
+| In React | In Astro |
+| -------- | -------- |
+| `className` | `class` |
+| `onValueChange`, `onOpenChange` | The events `liteds:value-change` and `liteds:open-change` |
+| Another callback, such as `onSend` | A switch, `onSend`, and the event `liteds:send` |
+| An element in a prop, such as `icon={…}` | A slot with the same name, such as `slot="icon"` |
+| An icon or markup inside data | The SVG text of `@liteds/icons`, or `html("…")` |
+| State, such as `value` and `setValue` | `element.liteds.value`, or `element.liteds.update({ … })` for the data-driven components |
+
+```astro
+---
+import { Switch } from '@/components/ui/switch'
+---
+
+<Switch id="wifi" aria-label="Wi-Fi" defaultChecked />
+
+<script>
+  const wifi = document.querySelector('#wifi')!
+  wifi.addEventListener('liteds:checked-change', (event) => {
+    console.log((event as CustomEvent).detail)
+  })
+</script>
+```
+
+Components with a lot of state, such as Data table, Kanban and the AI chat, are drawn with Preact, which comes with them. On Cloudflare, turn on the `nodejs_compat` flag.
 
 ## Theming and dark mode
 
@@ -74,6 +104,7 @@ The web and React Native packages are free on npm under `@liteds`. Swift, Androi
 | @liteds/css | Light and Dark themes for Tailwind CSS v4 | [npm](https://www.npmjs.com/package/@liteds/css) |
 | @liteds/react | React components | [npm](https://www.npmjs.com/package/@liteds/react) |
 | @liteds/vue | Vue components | [npm](https://www.npmjs.com/package/@liteds/vue) |
+| @liteds/astro | Astro components | [npm](https://www.npmjs.com/package/@liteds/astro) |
 
 ### Tokens for native apps
 

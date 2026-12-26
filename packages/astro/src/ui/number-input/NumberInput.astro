@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { NumberInput as View } from "./preact";
+
+/**
+ * A number with buttons to change it one step at a time. Hold a button to keep going; the arrow keys, Page Up, Page
+ * Down, Home and End work too. The number is kept between `min` and `max` when the field loses focus.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-number-input {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { NumberInput } from "./preact";
+
+    define("liteds-number-input", NumberInput);
+  </script>
+</liteds-number-input>

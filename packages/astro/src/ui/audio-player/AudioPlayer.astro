@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AudioPlayer as View } from "./preact";
+
+/** Plays a sound file: an episode, a song or a voice message. Starting one stops the others on the page. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-audio-player {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AudioPlayer } from "./preact";
+
+    define("liteds-audio-player", AudioPlayer);
+  </script>
+</liteds-audio-player>

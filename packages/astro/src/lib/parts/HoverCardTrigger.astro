@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+
+type Props = HTMLAttributes<"a"> & { asChild?: boolean };
+---
+
+<Element as="a" data-liteds-part="hovercard-trigger" data-state="closed" {...Astro.props}>
+  <slot />
+</Element>

@@ -1,0 +1,23 @@
+---
+import "./lite.css";
+
+type Props = { title: string };
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <script is:inline>
+      if (new URLSearchParams(location.search).get("theme") === "dark") document.documentElement.dataset.theme = "dark";
+    </script>
+  </head>
+  <body class="bg-bg text-fg">
+    <main class="flex min-h-screen flex-col items-center p-6">
+      <slot />
+    </main>
+  </body>
+</html>

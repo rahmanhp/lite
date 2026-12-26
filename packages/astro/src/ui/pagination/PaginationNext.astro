@@ -1,0 +1,15 @@
+---
+import { ChevronRightStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { buttonVariants } from "../button/button";
+
+type Props = HTMLAttributes<"a">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<a class={cn(buttonVariants({ variant: "ghost", size: "sm" }), "gap-1 px-2.5", className)} {...props}>
+  <slot />
+  <ChevronRightStrokeIcon aria-hidden="true" />
+</a>

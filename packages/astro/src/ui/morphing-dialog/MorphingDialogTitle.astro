@@ -1,0 +1,16 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Dialog as DialogPrimitive } from "@/lib/parts";
+
+/** The title in the dialog. It names the dialog, and grows out of the MorphingDialogPart called "title" in the card. */
+type Props = ComponentProps<typeof DialogPrimitive.Title>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div data-liteds-morph="title" class="w-fit">
+  <DialogPrimitive.Title data-slot="morphing-dialog-title" class={cn("text-h4", className)} {...props}>
+    <slot />
+  </DialogPrimitive.Title>
+</div>

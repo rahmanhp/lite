@@ -6,10 +6,10 @@ import { JSDOM } from "jsdom";
  * the attributes that Radix (React) and its counterpart (Reka, Bits…) each add in their own way.
  */
 
-const MADE_UP_ID = /^(_r_|_R_|radix-|reka-|bits-|liv-|v-\d|«)|(_R_|_r_|-v-\d)/;
+const MADE_UP_ID = /^(_r_|_R_|radix-|reka-|bits-|liv-|liteds-|v-\d|«)|(_R_|_r_|-v-\d)/;
 /** Attributes of the primitive libraries that differ and mean the same, or that only their own scripts read. */
 const LIBRARY_ATTRIBUTES =
-  /^(data-(active|grace-area-trigger|menu-item|navigation-menu-trigger|orientation|state|max|value|mode|placeholder|hidden|input-otp.*|radix-.*|reka-.*|v-.*)|dir|aria-(required|controls)|textalign)$/;
+  /^(data-(liteds.*|active|grace-area-trigger|menu-item|navigation-menu-trigger|orientation|state|max|value|mode|placeholder|hidden|input-otp.*|radix-.*|reka-.*|v-.*)|dir|aria-(required|controls)|textalign)$/;
 /** The hidden form fields behind a checkbox, a switch, a radio or a select. */
 const isHiddenField = (element: Element) =>
   element.getAttribute("aria-hidden") === "true" && ["INPUT", "SELECT"].includes(element.tagName);

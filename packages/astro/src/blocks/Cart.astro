@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Cart as View } from "./Cart.tsx";
+
+/** A cart with the full price before checkout: change amounts, undo a removal, and see how far free delivery is. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-cart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Cart } from "./Cart.tsx";
+
+    define("liteds-cart", Cart);
+  </script>
+</liteds-cart>

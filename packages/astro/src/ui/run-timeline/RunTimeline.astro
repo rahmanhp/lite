@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { RunTimeline as View } from "./preact";
+
+/**
+ * Every step of a run on one time axis, so the slow ones stand out. The bar shows when a step ran and for how long, and
+ * its color and icon say what kind it was. A step that still runs grows with `now`. Rows with details open in place.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-run-timeline {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { RunTimeline } from "./preact";
+
+    define("liteds-run-timeline", RunTimeline);
+  </script>
+</liteds-run-timeline>

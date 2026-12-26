@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AiUsage as View } from "./AiUsage.tsx";
+
+/** What the AI costs this month: the budget, the weeks by model, and who or what uses the most. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-ai-usage {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AiUsage } from "./AiUsage.tsx";
+
+    define("liteds-ai-usage", AiUsage);
+  </script>
+</liteds-ai-usage>

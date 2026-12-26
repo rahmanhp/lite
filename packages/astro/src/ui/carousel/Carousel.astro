@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Carousel as View } from "./preact";
+
+/**
+ * Slides in a row that people swipe, scroll or step through. It is a real scroll area, so a finger, a wheel and the arrow
+ * keys all work, and it never moves by itself.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onSlideChange"], children: "items" });
+---
+
+<liteds-carousel {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Carousel } from "./preact";
+
+    define("liteds-carousel", Carousel);
+  </script>
+</liteds-carousel>

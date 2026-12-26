@@ -1,0 +1,14 @@
+---
+import { WorkflowCanvas } from "@/components/ui/workflow-canvas";
+---
+
+<div class="h-90">
+  <WorkflowCanvas
+    steps={[
+      { id: "form", title: "New request", status: "done" },
+      { id: "sort", title: "Sort it", status: "running" },
+    ]}
+    links={[{ from: "form", to: "sort" }]}
+    value="sort"
+  />
+</div>

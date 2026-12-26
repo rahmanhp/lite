@@ -1,0 +1,17 @@
+---
+import { TransferList } from "@/components/ui/transfer-list";
+---
+
+<TransferList
+  items={[
+    { id: "name", label: "Name" },
+    { id: "email", label: "Email" },
+  ]}
+  value={["name"]}
+/>
+
+<script>
+  document.addEventListener("liteds:value-change", (event) => {
+    console.log((event as CustomEvent).detail); // The ids on the right.
+  });
+</script>

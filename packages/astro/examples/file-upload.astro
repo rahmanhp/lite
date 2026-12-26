@@ -1,0 +1,14 @@
+---
+import { FileUpload, FileUploadItem } from "@/components/ui/file-upload";
+---
+
+<FileUpload id="files" multiple title="Drop files here or browse" onFiles>
+  <FileUploadItem name="report.pdf" detail="1.2 MB" removeLabel="Remove report.pdf" onRemove />
+</FileUpload>
+
+<script>
+  document.addEventListener("liteds:files", (event) => {
+    const files = (event as CustomEvent<File[]>).detail;
+    console.log(files); // Upload them.
+  });
+</script>

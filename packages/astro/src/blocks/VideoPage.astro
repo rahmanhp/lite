@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { VideoPage as View } from "./VideoPage.tsx";
+
+/** A video with who made it, reactions and comments under it, and what to watch next beside it. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-video-page {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { VideoPage } from "./VideoPage.tsx";
+
+    define("liteds-video-page", VideoPage);
+  </script>
+</liteds-video-page>

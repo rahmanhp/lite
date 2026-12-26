@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { VideoPlayer as View } from "./preact";
+
+/**
+ * A video with controls on top of the picture. They fade while it plays and nothing moves, and come back with the mouse,
+ * a tap or a key.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-video-player {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { VideoPlayer } from "./preact";
+
+    define("liteds-video-player", VideoPlayer);
+  </script>
+</liteds-video-player>

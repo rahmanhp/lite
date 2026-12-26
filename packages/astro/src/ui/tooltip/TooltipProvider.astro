@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Tooltip as TooltipPrimitive } from "@/lib/parts";
+
+/** Wrap the app (or a section) once; tooltips share its delay. */
+type Props = ComponentProps<typeof TooltipPrimitive.Provider>;
+
+const { delayDuration = 300, ...props } = Astro.props;
+---
+
+<TooltipPrimitive.Provider delayDuration={delayDuration} {...props}>
+  <slot />
+</TooltipPrimitive.Provider>

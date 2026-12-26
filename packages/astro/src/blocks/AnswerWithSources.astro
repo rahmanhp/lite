@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AnswerWithSources as View } from "./AnswerWithSources.tsx";
+
+/** An answer people can check: a number after each claim opens its source, with feedback and the next questions. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-answer-with-sources {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AnswerWithSources } from "./AnswerWithSources.tsx";
+
+    define("liteds-answer-with-sources", AnswerWithSources);
+  </script>
+</liteds-answer-with-sources>

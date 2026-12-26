@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Checkout as View } from "./Checkout.tsx";
+
+/** Checkout on one page: contact, address, delivery and card, with the order and the full price in view all the time. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-checkout {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Checkout } from "./Checkout.tsx";
+
+    define("liteds-checkout", Checkout);
+  </script>
+</liteds-checkout>

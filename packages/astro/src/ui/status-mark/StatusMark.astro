@@ -1,0 +1,52 @@
+---
+import { CancelStrokeIcon, CheckStrokeIcon, HandPalmStrokeIcon, MinusStrokeIcon } from "@liteds/icons-astro";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { TONES, type WorkStatus } from "./status-mark";
+
+const ICONS = { waiting: HandPalmStrokeIcon, done: CheckStrokeIcon, error: CancelStrokeIcon, skipped: MinusStrokeIcon };
+
+/**
+ * The 20px round mark of a task, a step, an agent or a node: a dashed ring that has not started, an arc that turns
+ * while it runs, then a check, a cross, a dash or a hand. A new state springs in.
+ */
+type Props = Omit<HTMLAttributes<"span">, "children"> & {
+  status: WorkStatus;
+  /** Read out by screen readers. Leave it out when the state is written next to the mark. */
+  label?: string;
+};
+
+const { status, label, class: className, ...props } = Astro.props;
+const Icon = status === "pending" || status === "running" ? null : ICONS[status];
+---
+
+<span
+  data-slot="status-mark"
+  data-status={status}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : true}
+  class={cn("inline-flex size-5 shrink-0 items-center justify-center rounded-full transition-colors", TONES[status], className)}
+  {...props}
+>
+  {Icon ? (
+    <Icon aria-hidden="true" class="size-3 animate-spring-in" />
+  ) : (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke-width={status === "pending" ? 1.5 : 2}
+      stroke-linecap="round"
+      class={cn("size-full", status === "running" && "animate-spin")}
+    >
+      <circle
+        cx="10"
+        cy="10"
+        r="8"
+        stroke-dasharray={status === "pending" ? "2.2 4.08" : undefined}
+        class={status === "pending" ? "stroke-current" : "stroke-line"}
+      />
+      {status === "running" && <path d="M10 2a8 8 0 0 1 8 8" class="stroke-current" />}
+    </svg>
+  )}
+</span>

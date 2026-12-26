@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { FileManager as View } from "./preact";
+
+/** Files and folders people look through, open and put in order, as a list or as a grid. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onFolderChange"] });
+---
+
+<liteds-file-manager {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { FileManager } from "./preact";
+
+    define("liteds-file-manager", FileManager);
+  </script>
+</liteds-file-manager>

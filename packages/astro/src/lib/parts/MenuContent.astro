@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { Placement } from "../browser";
+import Layer from "./Layer.astro";
+import { MenuContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & Placement & { loop?: boolean };
+
+const { side, align, sideOffset, alignOffset, collisionPadding, avoidCollisions, loop, ...props } = Astro.props;
+const placement = JSON.stringify({ side, align, sideOffset, alignOffset, collisionPadding, avoidCollisions, loop });
+const { id, area } = MenuContext.use();
+---
+
+<Layer>
+  <div
+    role="menu"
+    data-liteds-part="menu-content"
+    {id}
+    aria-orientation="vertical"
+    aria-labelledby={area ? undefined : `${id}-trigger`}
+    tabindex="-1"
+    data-liteds-options={placement}
+    data-state="closed"
+    {...props}
+  >
+    <slot />
+  </div>
+</Layer>

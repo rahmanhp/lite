@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { GaugeChart as View } from "./preact";
+
+/** Gauge Chart: one value between its lowest and highest, with zones that say if it is good. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-gauge-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { GaugeChart } from "./preact";
+
+    define("liteds-gauge-chart", GaugeChart);
+  </script>
+</liteds-gauge-chart>

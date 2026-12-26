@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { WritingAssistant as View } from "./WritingAssistant.tsx";
+
+/** A text with help beside it: the assistant writes a suggestion under it, and nothing changes until people say so. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-writing-assistant {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { WritingAssistant } from "./WritingAssistant.tsx";
+
+    define("liteds-writing-assistant", WritingAssistant);
+  </script>
+</liteds-writing-assistant>

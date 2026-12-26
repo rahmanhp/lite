@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CandlestickChart as View } from "./preact";
+
+/** Candlestick Chart: the open, high, low and close of a price per day. Days up are hollow, days down are filled. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-candlestick-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CandlestickChart } from "./preact";
+
+    define("liteds-candlestick-chart", CandlestickChart);
+  </script>
+</liteds-candlestick-chart>

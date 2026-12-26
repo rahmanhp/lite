@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ArticleReader as View } from "./ArticleReader.tsx";
+
+/** An article to read in peace: a line that shows how far you are, three text sizes and a way back up. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-article-reader {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ArticleReader } from "./ArticleReader.tsx";
+
+    define("liteds-article-reader", ArticleReader);
+  </script>
+</liteds-article-reader>

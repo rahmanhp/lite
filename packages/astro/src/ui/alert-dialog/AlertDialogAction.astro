@@ -1,0 +1,26 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { AlertDialog as AlertDialogPrimitive } from "@/lib/parts";
+import { buttonVariants } from "../button/button";
+
+/** The confirming button: Primary, or Danger with `tone="destructive"`. */
+type Props = ComponentProps<typeof AlertDialogPrimitive.Action> & {
+  tone?: "default" | "destructive";
+};
+
+const { class: className, tone = "default", ...props } = Astro.props;
+---
+
+<AlertDialogPrimitive.Action
+  class={cn(
+    buttonVariants({
+      variant: tone === "destructive" ? "danger" : "primary",
+      size: "sm",
+    }),
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</AlertDialogPrimitive.Action>

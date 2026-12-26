@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+import { AccordionItemContext } from "./context";
+
+type Props = HTMLAttributes<"h3"> & { asChild?: boolean };
+
+const { open } = AccordionItemContext.use();
+---
+
+<Element as="h3" data-liteds-part="accordion-header" data-state={open ? "open" : "closed"} {...Astro.props}>
+  <slot />
+</Element>

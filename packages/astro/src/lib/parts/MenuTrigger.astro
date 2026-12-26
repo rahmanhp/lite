@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+import { MenuContext } from "./context";
+
+type Props = HTMLAttributes<"button"> & { asChild?: boolean };
+
+const { id } = MenuContext.use();
+---
+
+<Element
+  as="button"
+  type={Astro.props.asChild ? undefined : `button`}
+  data-liteds-part="menu-trigger"
+  id={`${id}-trigger`}
+  aria-haspopup="menu"
+  aria-expanded="false"
+  aria-controls={id}
+  data-state="closed"
+  data-disabled={Astro.props.disabled ? "" : undefined}
+  {...Astro.props}
+>
+  <slot />
+</Element>

@@ -1,0 +1,23 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Conversation as View } from "./preact";
+
+/**
+ * Figma `Web / Conversation`: the scrolling list of messages, 20px between turns and 640px wide at most. It fills the
+ * height of its parent, follows new text, and stops as soon as the reader scrolls up. A new question moves to the top,
+ * so the reply has room to grow under it. Older messages load above without a jump.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-conversation {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Conversation } from "./preact";
+
+    define("liteds-conversation", Conversation);
+  </script>
+</liteds-conversation>

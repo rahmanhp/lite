@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { Placement } from "../browser";
+import Layer from "./Layer.astro";
+
+type Props = HTMLAttributes<"div"> & Placement;
+
+const { side, align, sideOffset, alignOffset, collisionPadding, avoidCollisions, ...props } = Astro.props;
+const placement = JSON.stringify({ side, align, sideOffset, alignOffset, collisionPadding, avoidCollisions });
+---
+
+<Layer>
+  <div data-liteds-part="hovercard-content" data-liteds-options={placement} data-state="closed" {...props}>
+    <slot />
+  </div>
+</Layer>

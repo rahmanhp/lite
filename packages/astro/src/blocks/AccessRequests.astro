@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AccessRequests as View } from "./AccessRequests.tsx";
+
+/** Requests to join a project, each with its reason: pick the access, approve or decline, and undo a slip. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-access-requests {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AccessRequests } from "./AccessRequests.tsx";
+
+    define("liteds-access-requests", AccessRequests);
+  </script>
+</liteds-access-requests>

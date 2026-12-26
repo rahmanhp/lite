@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { css, items as itemsOf } from "@/lib/render";
+
+/** One orbit. Its children stand at the same distance from each other, stay upright and go round. */
+type Props = Omit<HTMLAttributes<"ul">, "ref"> & {
+  /** From the middle to the ring, as a share of the width of the stage: up to 45. */
+  radius?: number;
+  /** Seconds for one round. */
+  duration?: number;
+  reverse?: boolean;
+  /** Draws the ring. */
+  line?: boolean;
+};
+
+const { radius = 40, duration = 24, reverse = false, line = true, class: className, style, ...props } = Astro.props;
+const { items, scripts } = await itemsOf(Astro);
+---
+
+<ul
+  data-slot="orbit-ring"
+  class={cn("absolute inset-0 flex list-none items-center justify-center", className)}
+  style={css({ "--effect-duration": `${duration}s`, "--orbit-radius": `${radius}cqw` }, style)}
+  {...props}
+>
+  {line && (
+    <li
+      aria-hidden="true"
+      class="absolute rounded-full border border-line"
+      style={{ width: `${radius * 2}cqw`, height: `${radius * 2}cqw` }}
+    />
+  )}
+  {items.map((item, i) => {
+    const from = `${Math.round((360 / items.length) * i)}deg`;
+    return (
+      <li
+        class={cn("absolute animate-orbit", reverse && "[animation-direction:reverse]")}
+        // The same place as the start of the animation, for reduced motion.
+        style={{ "--orbit-from": from, transform: `rotate(${from}) translateX(var(--orbit-radius)) rotate(-${from})` }}
+      >
+        {item}
+      </li>
+    );
+  })}
+  {scripts}
+</ul>

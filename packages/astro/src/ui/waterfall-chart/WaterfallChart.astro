@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { WaterfallChart as View } from "./preact";
+
+/** Waterfall Chart: how a number got from its start to its end, one gain or loss at a time. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-waterfall-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { WaterfallChart } from "./preact";
+
+    define("liteds-waterfall-chart", WaterfallChart);
+  </script>
+</liteds-waterfall-chart>

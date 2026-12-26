@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { InlineEdit as View } from "./preact";
+
+/**
+ * Text that turns into a field when people press it. Enter or a click elsewhere saves, Escape brings the old text
+ * back. It takes the type style around it, so a heading stays a heading while it is edited.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-inline-edit {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { InlineEdit } from "./preact";
+
+    define("liteds-inline-edit", InlineEdit);
+  </script>
+</liteds-inline-edit>

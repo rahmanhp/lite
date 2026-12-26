@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import Element from "@/lib/Element.astro";
+
+/** A 36px row with an 18px icon and a label; the current page is `muted` with `fg` text. */
+type Props = HTMLAttributes<"a"> & { asChild?: boolean; active?: boolean };
+
+const { class: className, asChild, active, ...props } = Astro.props;
+---
+
+<Element
+  as="a"
+  asChild={asChild}
+  data-slot="sidebar-item"
+  aria-current={active ? "page" : undefined}
+  class={cn(
+    "flex h-9 items-center gap-2.5 rounded-md px-2.5 text-small font-semibold text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current=page]:bg-muted aria-[current=page]:text-fg group-data-[collapsed]/sidebar:justify-center group-data-[collapsed]/sidebar:px-0 [&_svg]:size-4.5 [&_svg]:shrink-0",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</Element>

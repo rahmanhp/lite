@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { AlertDialog as AlertDialogPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof AlertDialogPrimitive.Title>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<AlertDialogPrimitive.Title class={cn("text-h4", className)} {...props}>
+  <slot />
+</AlertDialogPrimitive.Title>

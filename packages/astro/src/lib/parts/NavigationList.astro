@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"ul">;
+---
+
+<div style="position:relative">
+  <ul data-liteds-part="nav-list" data-orientation="horizontal" {...Astro.props}>
+    <slot />
+  </ul>
+</div>

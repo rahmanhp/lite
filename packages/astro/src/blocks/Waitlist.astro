@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Waitlist as View } from "./Waitlist.tsx";
+
+/** A page before the launch: the date, one field, and a link to share once people are on the list. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-waitlist {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Waitlist } from "./Waitlist.tsx";
+
+    define("liteds-waitlist", Waitlist);
+  </script>
+</liteds-waitlist>

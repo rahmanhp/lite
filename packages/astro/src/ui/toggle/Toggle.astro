@@ -1,0 +1,15 @@
+---
+import type { ComponentProps } from "astro/types";
+import type { VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/cn";
+import { Toggle as TogglePrimitive } from "@/lib/parts";
+import { toggleVariants } from "./toggle";
+
+type Props = ComponentProps<typeof TogglePrimitive.Root> & VariantProps<typeof toggleVariants>;
+
+const { class: className, size, ...props } = Astro.props;
+---
+
+<TogglePrimitive.Root data-slot="toggle" class={cn(toggleVariants({ size }), className)} {...props}>
+  <slot />
+</TogglePrimitive.Root>

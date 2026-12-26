@@ -1,0 +1,14 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Select as SelectPrimitive } from "@/lib/parts";
+import { menuLabel } from "../overlay-styles/overlay-styles";
+
+type Props = ComponentProps<typeof SelectPrimitive.Label>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<SelectPrimitive.Label class={cn(menuLabel, className)} {...props}>
+  <slot />
+</SelectPrimitive.Label>

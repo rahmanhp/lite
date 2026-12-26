@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { NotificationSettings as View } from "./NotificationSettings.tsx";
+
+/** Events in rows and channels in columns, with quiet hours for push. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-notification-settings {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { NotificationSettings } from "./NotificationSettings.tsx";
+
+    define("liteds-notification-settings", NotificationSettings);
+  </script>
+</liteds-notification-settings>

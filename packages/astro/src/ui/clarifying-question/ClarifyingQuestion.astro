@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ClarifyingQuestion as View } from "./preact";
+
+/**
+ * Figma `Web / Clarifying Question`: a question with ready answers, as radio buttons or checkboxes in 36px rows. The
+ * number keys pick an answer while the group has focus and Enter sends it; then only the answer stays.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-clarifying-question {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ClarifyingQuestion } from "./preact";
+
+    define("liteds-clarifying-question", ClarifyingQuestion);
+  </script>
+</liteds-clarifying-question>

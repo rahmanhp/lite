@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { StepperContext } from "./context";
+
+/** Figma `Web / Stepper`: steps joined by 1px `line` connectors, Horizontal or Vertical. */
+type Props = HTMLAttributes<"ol"> & { orientation?: "horizontal" | "vertical" };
+
+const { class: className, orientation = "horizontal", ...props } = Astro.props;
+const steps = await StepperContext.provide({ vertical: orientation === "vertical", steps: 0 }, () =>
+  Astro.slots.render("default"),
+);
+---
+
+<ol
+  data-slot="stepper"
+  data-orientation={orientation}
+  class={cn("flex", orientation === "horizontal" ? "flex-wrap items-center gap-3" : "flex-col gap-2", className)}
+  {...props}
+>
+  <Fragment set:html={steps} />
+</ol>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AssistantPanel as View } from "./AssistantPanel.tsx";
+
+/** An assistant beside the page it talks about. It opens on demand and covers the page on narrow screens. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-assistant-panel {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AssistantPanel } from "./AssistantPanel.tsx";
+
+    define("liteds-assistant-panel", AssistantPanel);
+  </script>
+</liteds-assistant-panel>

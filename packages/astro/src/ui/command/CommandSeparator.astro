@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { menuSeparator } from "../overlay-styles/overlay-styles";
+
+/** Decorative: a listbox may only hold options and groups, so the line is hidden from assistive tech. */
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div data-command-separator="" aria-hidden="true" class={cn(menuSeparator, "mx-0 my-1", className)} {...props}></div>

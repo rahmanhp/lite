@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { ToolbarContext } from "./context";
+
+type Props = HTMLAttributes<"div">;
+
+const orientation = ToolbarContext.use().orientation === "horizontal" ? "vertical" : "horizontal";
+---
+
+<div
+  role="separator"
+  data-orientation={orientation}
+  aria-orientation={orientation === "vertical" ? orientation : undefined}
+  {...Astro.props}
+></div>

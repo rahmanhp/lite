@@ -16,6 +16,10 @@ test("a block and every example follow the framework that was picked", async ({ 
   await page.goto("/blocks/authentication");
   const frame = page.getByRole("region", { name: "Sign in", exact: true });
   await frame.getByRole("tab", { name: "Code" }).click();
+  await frame.getByRole("tab", { name: "Astro" }).click();
+  // The block itself, not only the short file that draws it.
+  await expect(frame.getByRole("tabpanel", { name: "Astro" })).toContainText("// SignIn.tsx");
+  await expect(frame.getByRole("tabpanel", { name: "Astro" })).toContainText("<liteds-sign-in");
   await frame.getByRole("tab", { name: "Vue" }).click();
   await expect(frame.getByRole("tabpanel", { name: "Vue" })).toContainText('<script setup lang="ts">');
   expect(await page.evaluate(() => localStorage.getItem("liteds:framework"))).toBe("vue");

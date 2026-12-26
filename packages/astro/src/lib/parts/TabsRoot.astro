@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { useId } from "../render";
+import { TabsContext } from "./context";
+
+type Props = HTMLAttributes<"div"> & { value?: string; defaultValue?: string; orientation?: "horizontal" | "vertical" };
+
+const { defaultValue = "", value = defaultValue, orientation = "horizontal", ...props } = Astro.props;
+const content = await TabsContext.provide({ id: useId(Astro), value, orientation }, () => Astro.slots.render("default"));
+---
+
+<div data-liteds="tabs" data-liteds-options={JSON.stringify({ orientation })} data-orientation={orientation} {...props}>
+  <Fragment set:html={content} />
+  <script>
+    import "./client/tabs";
+  </script>
+</div>

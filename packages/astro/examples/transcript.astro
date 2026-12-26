@@ -1,0 +1,13 @@
+---
+import { Transcript } from "@/components/ui/transcript";
+---
+
+<Transcript segments={[{ id: "1", speaker: "Maya", start: 0, end: 4, text: "Thanks for joining." }]} time={0} onSeek />
+<audio src="/call.mp3" controls></audio>
+
+<script>
+  const audio = document.querySelector("audio")!;
+  const transcript = document.querySelector("liteds-transcript");
+  audio.addEventListener("timeupdate", () => transcript?.liteds?.update?.({ time: audio.currentTime }));
+  transcript?.addEventListener("liteds:seek", (event) => (audio.currentTime = (event as CustomEvent).detail));
+</script>

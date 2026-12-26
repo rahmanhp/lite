@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { useId } from "../render";
+import { AccordionContext, AccordionItemContext } from "./context";
+
+type Props = Omit<HTMLAttributes<"div">, "value"> & { value: string; disabled?: boolean };
+
+const root = AccordionContext.use();
+const { value, disabled = root.disabled, ...props } = Astro.props;
+const open = root.values.includes(value);
+const content = await AccordionItemContext.provide({ id: useId(Astro), open, disabled }, () => Astro.slots.render("default"));
+---
+
+<div
+  data-liteds-part="accordion-item"
+  data-value={value}
+  data-state={open ? "open" : "closed"}
+  data-disabled={disabled ? "" : undefined}
+  data-orientation={root.orientation}
+  {...props}
+>
+  <Fragment set:html={content} />
+</div>

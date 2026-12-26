@@ -1,0 +1,43 @@
+---
+import type { Content } from "@/lib/content";
+import { island } from "@/lib/island/server";
+import type { DataTableProps } from "./data-table";
+import { DataTable as View, type Labels, type TableProps } from "./island";
+
+/**
+ * Figma `Web / Data Table`: a Table with a toolbar (small Input, Secondary buttons), row checkboxes, sortable
+ * headers and a footer with the selection count and Previous / Next. `cell`, `sortValue`, `getRowId` and `searchText`
+ * run on the server; a cell is a text, an icon or `html()`.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Props<Row = any> = Omit<DataTableProps<Row>, "labels" | "className"> & {
+  labels: Labels;
+  /** Extra controls next to the search field, such as a filter button. */
+  toolbar?: Content;
+  class?: string;
+};
+
+const { columns, rows, getRowId, searchText, ...rest } = Astro.props;
+const props: Omit<TableProps, "className"> = {
+  ...rest,
+  searches: Boolean(searchText),
+  columns: columns.map(({ cell: _, sortValue, ...column }) => ({ ...column, sorts: Boolean(sortValue) })),
+  rows: rows.map((row) => ({
+    id: getRowId(row),
+    search: searchText?.(row) ?? "",
+    cells: Object.fromEntries(columns.map((column) => [column.key, column.cell(row)])),
+    sort: Object.fromEntries(columns.flatMap((column) => (column.sortValue ? [[column.key, column.sortValue(row)]] : []))),
+  })),
+};
+const { html, ...host } = await island({ props, request: Astro.request, slots: Astro.slots }, View);
+---
+
+<liteds-data-table {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { DataTable } from "./island";
+
+    define("liteds-data-table", DataTable);
+  </script>
+</liteds-data-table>

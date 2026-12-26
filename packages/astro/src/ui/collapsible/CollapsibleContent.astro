@@ -1,0 +1,12 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Collapsible as CollapsiblePrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof CollapsiblePrimitive.Content>;
+
+const props = Astro.props;
+---
+
+<CollapsiblePrimitive.Content data-slot="collapsible-content" {...props}>
+  <slot />
+</CollapsiblePrimitive.Content>

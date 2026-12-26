@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { FileUploadItem as View } from "./preact";
+
+/** One file: icon, name and size, a 4px progress bar while uploading, and a remove button. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-file-upload-item {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { FileUploadItem } from "./preact";
+
+    define("liteds-file-upload-item", FileUploadItem);
+  </script>
+</liteds-file-upload-item>

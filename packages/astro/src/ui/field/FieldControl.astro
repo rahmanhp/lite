@@ -1,0 +1,21 @@
+---
+import Element from "@/lib/Element.astro";
+import { useField } from "./context";
+
+/** Wraps the control (Input, Textarea, a Select trigger…) and passes it the field's id, state and description. */
+type Props = Record<string, unknown>;
+
+const { id, messageId, invalid, disabled } = useField();
+---
+
+<Element
+  as="div"
+  asChild
+  id={id}
+  aria-describedby={messageId}
+  aria-invalid={invalid || undefined}
+  disabled={disabled || undefined}
+  {...Astro.props}
+>
+  <slot />
+</Element>

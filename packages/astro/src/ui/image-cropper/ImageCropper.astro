@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ImageCropper as View } from "./preact";
+
+/**
+ * Chooses the part of a picture to use. The frame stays and the picture moves under it: drag it, zoom with the slider,
+ * the wheel or two fingers. The picture always fills the frame.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onCropChange"] });
+---
+
+<liteds-image-cropper {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ImageCropper } from "./preact";
+
+    define("liteds-image-cropper", ImageCropper);
+  </script>
+</liteds-image-cropper>

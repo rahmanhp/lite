@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { MailInbox as View } from "./MailInbox.tsx";
+
+/** A mailbox: search, read and answer. Swipe a mail to archive or delete it, and bring it back when it was a slip. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-mail-inbox {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { MailInbox } from "./MailInbox.tsx";
+
+    define("liteds-mail-inbox", MailInbox);
+  </script>
+</liteds-mail-inbox>

@@ -1,0 +1,11 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Toolbar as ToolbarPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof ToolbarPrimitive.Separator>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<ToolbarPrimitive.Separator class={cn("mx-1 h-5 w-px shrink-0 bg-line", className)} {...props} />

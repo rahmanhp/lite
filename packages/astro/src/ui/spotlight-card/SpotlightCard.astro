@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SpotlightCard as View } from "./preact";
+
+/** A card with a soft light under the mouse, on its face and on its border. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-spotlight-card {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SpotlightCard } from "./preact";
+
+    define("liteds-spotlight-card", SpotlightCard);
+  </script>
+</liteds-spotlight-card>

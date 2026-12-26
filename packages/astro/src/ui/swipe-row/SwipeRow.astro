@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SwipeRow as View } from "./preact";
+
+/**
+ * A row of a list with actions behind it: swipe to the side to see them, swipe all the way to run the outer one. The
+ * actions are real buttons, so Tab reaches them and opens the row by itself.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onSelect"] });
+---
+
+<liteds-swipe-row {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SwipeRow } from "./preact";
+
+    define("liteds-swipe-row", SwipeRow);
+  </script>
+</liteds-swipe-row>

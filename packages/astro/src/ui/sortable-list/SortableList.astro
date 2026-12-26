@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SortableList as View } from "./preact";
+
+/** A list people put in their own order: drag a row by its handle, use the keyboard, or press the arrows. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, {
+  events: ["onItemsChange"],
+  show: { renderItem: { items: ["items", "defaultItems"], by: "id" } },
+});
+---
+
+<liteds-sortable-list {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SortableList } from "./preact";
+
+    define("liteds-sortable-list", SortableList);
+  </script>
+</liteds-sortable-list>

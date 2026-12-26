@@ -1,0 +1,10 @@
+---
+import type { ComponentProps } from "astro/types";
+import { DropdownMenu as MenuPrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof MenuPrimitive.Trigger>;
+---
+
+<MenuPrimitive.Trigger {...Astro.props}>
+  <slot />
+</MenuPrimitive.Trigger>

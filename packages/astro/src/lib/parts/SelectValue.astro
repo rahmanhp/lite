@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { css, slot } from "../render";
+import { SelectContext } from "./context";
+
+/** The words of the chosen option. A slot shows something else instead. */
+type Props = HTMLAttributes<"span"> & { placeholder?: string };
+
+const { placeholder, style, ...props } = Astro.props;
+const { value, mark } = SelectContext.use();
+const fixed = await slot(Astro);
+---
+
+<span data-liteds-part="select-value" data-fixed={fixed ? "" : undefined} {...props} style={css("pointer-events:none", style)}>
+  {fixed ?? (value === "" ? <Fragment>{placeholder}</Fragment> : <Fragment set:html={mark} />)}
+</span>

@@ -1,0 +1,21 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Dialog as DialogPrimitive } from "@/lib/parts";
+
+/** Figma Material/Scrim: `material-scrim` behind every modal, with no blur (blur is only for sticky bars). */
+type Props = ComponentProps<typeof DialogPrimitive.Overlay>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<DialogPrimitive.Overlay
+  data-slot="dialog-overlay"
+  class={cn(
+    "fixed inset-0 z-50 bg-material-scrim data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</DialogPrimitive.Overlay>

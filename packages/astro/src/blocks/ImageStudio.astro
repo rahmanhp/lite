@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ImageStudio as View } from "./ImageStudio.tsx";
+
+/** Pictures from a description: words, shape and style on one side, four results to pick from on the other. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-image-studio {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ImageStudio } from "./ImageStudio.tsx";
+
+    define("liteds-image-studio", ImageStudio);
+  </script>
+</liteds-image-studio>

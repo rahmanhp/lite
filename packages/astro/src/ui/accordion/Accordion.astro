@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Accordion as AccordionPrimitive } from "@/lib/parts";
+
+/** Figma `Web / Accordion`: items with a `line` bottom border; 52px trigger, chevron turns up when open. */
+type Props = ComponentProps<typeof AccordionPrimitive.Root>;
+
+const props = Astro.props;
+---
+
+<AccordionPrimitive.Root data-slot="accordion" {...props}>
+  <slot />
+</AccordionPrimitive.Root>

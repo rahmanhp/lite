@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TreeView as View } from "./preact";
+
+/**
+ * Folders in folders: a list that opens and closes at every level. One stop for Tab; the arrow keys walk through the
+ * rows and open or close them, and typing a letter jumps to the next name that starts with it.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange", "onExpandedChange"] });
+---
+
+<liteds-tree-view {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TreeView } from "./preact";
+
+    define("liteds-tree-view", TreeView);
+  </script>
+</liteds-tree-view>

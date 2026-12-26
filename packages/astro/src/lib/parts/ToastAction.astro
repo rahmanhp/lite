@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+
+type Props = HTMLAttributes<"button"> & { asChild?: boolean; /** How to do the same without the toast. */ altText: string };
+
+const { altText: _, ...props } = Astro.props;
+---
+
+<Element as="button" type="button" data-liteds-part="toast-action" {...props}>
+  <slot />
+</Element>

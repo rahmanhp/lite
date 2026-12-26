@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+import { PopoverContext } from "./context";
+
+type Props = HTMLAttributes<"button"> & { asChild?: boolean };
+
+const { id } = PopoverContext.use();
+---
+
+<Element
+  as="button"
+  type={Astro.props.asChild ? undefined : `button`}
+  data-liteds-part="popover-trigger"
+  aria-haspopup="dialog"
+  aria-expanded="false"
+  aria-controls={id}
+  data-state="closed"
+  {...Astro.props}
+>
+  <slot />
+</Element>

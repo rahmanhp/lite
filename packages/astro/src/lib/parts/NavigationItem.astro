@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { useId } from "../render";
+import { NavigationItem } from "./context";
+
+type Props = Omit<HTMLAttributes<"li">, "value"> & { value?: string };
+
+const { value = useId(Astro), ...props } = Astro.props;
+const content = await NavigationItem.provide(value, () => Astro.slots.render("default"));
+---
+
+<li {...props}>
+  <Fragment set:html={content} />
+</li>

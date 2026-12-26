@@ -1,0 +1,28 @@
+---
+import type { ComponentProps } from "astro/types";
+import { css } from "@/lib/render";
+import { cn } from "@/lib/cn";
+import Button from "../button/Button.astro";
+
+/** A button with a light that passes over it now and then, for the one main action of a landing page. */
+type Props = Omit<ComponentProps<typeof Button>, "asChild"> & {
+  /** Seconds from one pass of the light to the next. */
+  duration?: number;
+};
+
+const { duration = 4, class: className, style, ...props } = Astro.props;
+---
+
+<Button
+  data-slot="shimmer-button"
+  class={cn("relative isolate overflow-hidden", className)}
+  style={css({ "--effect-duration": `${duration}s` }, style)}
+  {...props}
+>
+  {/* Under the words, so they stay easy to read. */}
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/2 animate-sweep bg-linear-100 from-transparent via-current/20 to-transparent motion-reduce:hidden"
+  />
+  <slot />
+</Button>

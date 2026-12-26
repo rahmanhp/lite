@@ -3,7 +3,7 @@
 // and keeps its own version.
 "use strict";
 
-const PACKAGES = ["tokens", "tokens-react-native", "css", "react", "vue", "cli"];
+const PACKAGES = ["tokens", "tokens-react-native", "css", "react", "vue", "astro", "cli"];
 
 module.exports.PACKAGES = PACKAGES;
 module.exports.readVersion = (contents) => JSON.parse(contents).version;

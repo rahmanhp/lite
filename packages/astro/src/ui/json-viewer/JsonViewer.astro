@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { JsonViewer as View } from "./preact";
+
+/** Data as a tree that opens and closes, colored by kind, with a button that copies all of it. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-json-viewer {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { JsonViewer } from "./preact";
+
+    define("liteds-json-viewer", JsonViewer);
+  </script>
+</liteds-json-viewer>

@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { SingleSignOn as View } from "./SingleSignOn.tsx";
+
+/** Single sign-on by work email, which says where people go next, with a passkey and a password as other ways in. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-single-sign-on {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { SingleSignOn } from "./SingleSignOn.tsx";
+
+    define("liteds-single-sign-on", SingleSignOn);
+  </script>
+</liteds-single-sign-on>

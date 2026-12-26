@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ConfettiButton as View } from "./preact";
+
+/** A button that throws confetti from itself. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-confetti-button {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ConfettiButton } from "./preact";
+
+    define("liteds-confetti-button", ConfettiButton);
+  </script>
+</liteds-confetti-button>

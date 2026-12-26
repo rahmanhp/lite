@@ -1,0 +1,12 @@
+---
+import { HomeStrokeIcon } from "@liteds/icons-astro";
+import { Dock, DockItem } from "@/components/ui/dock";
+---
+
+<Dock aria-label="Apps" class="fixed bottom-4 left-1/2 -translate-x-1/2">
+  <DockItem asChild label="Home" active>
+    <a href="/">
+      <HomeStrokeIcon aria-hidden="true" />
+    </a>
+  </DockItem>
+</Dock>

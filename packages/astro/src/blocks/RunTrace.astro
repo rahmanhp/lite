@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { RunTrace as View } from "./RunTrace.tsx";
+
+/** One finished run, step by step: which agent did what, how long it took and what failed. Pick an agent to see only its steps. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-run-trace {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { RunTrace } from "./RunTrace.tsx";
+
+    define("liteds-run-trace", RunTrace);
+  </script>
+</liteds-run-trace>

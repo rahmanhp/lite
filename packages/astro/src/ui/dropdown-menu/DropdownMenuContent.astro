@@ -1,0 +1,21 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { DropdownMenu as MenuPrimitive } from "@/lib/parts";
+import { menuPanel } from "../overlay-styles/overlay-styles";
+
+/** Figma `Web / Dropdown Menu`: Material/Overlay panel of `Web / Menu Item` rows. */
+type Props = ComponentProps<typeof MenuPrimitive.Content>;
+
+const { class: className, sideOffset = 4, align = "start", ...props } = Astro.props;
+---
+
+<MenuPrimitive.Content
+  data-slot="dropdown-menu-content"
+  sideOffset={sideOffset}
+  align={align}
+  class={cn(menuPanel, className)}
+  {...props}
+>
+  <slot />
+</MenuPrimitive.Content>

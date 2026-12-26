@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ChatApp as View } from "./ChatApp.tsx";
+
+/** A whole chat app: earlier conversations, the open one, and the field to write in. The list is a drawer on narrow screens. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-chat-app {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ChatApp } from "./ChatApp.tsx";
+
+    define("liteds-chat-app", ChatApp);
+  </script>
+</liteds-chat-app>

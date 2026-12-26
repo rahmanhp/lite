@@ -1,0 +1,20 @@
+---
+import { FilterChip, FilterChipMenu, FilterChips } from "@/components/ui/filter-chips";
+---
+
+<FilterChips aria-label="Filter tasks" onClear>
+  <FilterChip id="mine">My tasks</FilterChip>
+  <FilterChipMenu
+    label="Status"
+    options={[
+      { value: "open", label: "Open" },
+      { value: "done", label: "Done" },
+    ]}
+  />
+</FilterChips>
+
+<script>
+  document.querySelector("#mine")?.addEventListener("liteds:pressed-change", (event) => {
+    console.log((event as CustomEvent).detail); // true or false
+  });
+</script>

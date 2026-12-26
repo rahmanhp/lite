@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Terminal as View } from "./preact";
+
+/**
+ * The commands an agent runs and what they print. It follows new lines while the end is in view, and stays where the
+ * reader is after scrolling up. A block cursor blinks while the last command runs.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-terminal {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Terminal } from "./preact";
+
+    define("liteds-terminal", Terminal);
+  </script>
+</liteds-terminal>

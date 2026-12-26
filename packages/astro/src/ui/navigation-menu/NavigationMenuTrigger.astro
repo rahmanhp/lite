@@ -1,0 +1,16 @@
+---
+import { ChevronDownStrokeIcon } from "@liteds/icons-astro";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { NavigationMenu as NavPrimitive } from "@/lib/parts";
+import { itemClass } from "./navigation-menu";
+
+type Props = ComponentProps<typeof NavPrimitive.Trigger>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<NavPrimitive.Trigger data-slot="navigation-menu-trigger" class={cn(itemClass, "group", className)} {...props}>
+  <slot />
+  <ChevronDownStrokeIcon aria-hidden="true" class="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
+</NavPrimitive.Trigger>

@@ -1,0 +1,11 @@
+---
+import { MessageActions } from "@/components/ui/message-actions";
+---
+
+<MessageActions text="Start with one goal and one date." rating={null} onRetry />
+
+<script>
+  document.addEventListener("liteds:rating-change", (event) => {
+    console.log((event as CustomEvent).detail); // "up", "down" or null
+  });
+</script>

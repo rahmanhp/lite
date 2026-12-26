@@ -1,0 +1,24 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { AlertDialog as AlertDialogPrimitive } from "@/lib/parts";
+import { dialogVariants } from "../dialog/dialog";
+
+/** Figma `Web / Alert Dialog`: a 400px dialog that needs an answer; no close button, Esc cancels. */
+type Props = ComponentProps<typeof AlertDialogPrimitive.Content>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<AlertDialogPrimitive.Content
+  role="alertdialog"
+  data-slot="alert-dialog-content"
+  class={cn(dialogVariants({ size: "sm" }), "gap-3", className)}
+  {...props}
+>
+  <AlertDialogPrimitive.Overlay
+    slot="overlay"
+    class="fixed inset-0 z-50 bg-material-scrim data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out"
+  />
+  <slot />
+</AlertDialogPrimitive.Content>

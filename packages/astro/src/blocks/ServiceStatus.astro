@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { ServiceStatus as View } from "./ServiceStatus.tsx";
+
+/** Is it down, or is it me? The answer first, then the open problem with its updates, then every service. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-service-status {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { ServiceStatus } from "./ServiceStatus.tsx";
+
+    define("liteds-service-status", ServiceStatus);
+  </script>
+</liteds-service-status>

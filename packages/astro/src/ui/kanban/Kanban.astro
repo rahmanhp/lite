@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Kanban as View } from "./preact";
+
+/** Work in columns from start to done. Cards move by mouse, by touch (hold first), with the keys, or from their menu. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, {
+  events: ["onCardsChange"],
+  show: { renderCard: { items: ["cards", "defaultCards"], by: "id" } },
+});
+---
+
+<liteds-kanban {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Kanban } from "./preact";
+
+    define("liteds-kanban", Kanban);
+  </script>
+</liteds-kanban>

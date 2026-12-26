@@ -1,0 +1,11 @@
+---
+import { BlurFade } from "@/components/ui/blur-fade";
+
+const features = ["Fast", "Accessible", "Yours"];
+---
+
+{features.map((feature, i) => (
+  <BlurFade delay={i * 80}>
+    <h3 class="text-h4">{feature}</h3>
+  </BlurFade>
+))}

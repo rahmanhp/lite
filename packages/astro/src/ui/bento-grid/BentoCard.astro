@@ -1,0 +1,62 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import type { Content } from "@/lib/content";
+import { part, slot } from "@/lib/render";
+import { COLUMNS, ROWS } from "./bento-grid";
+
+/** One card: a picture or a small demo as its children, with the title and a line of text under it. */
+type Props = Omit<HTMLAttributes<"article">, "title"> & {
+  title: Content;
+  description?: Content;
+  icon?: Content;
+  /** How many columns and rows the card takes, when there is space for them. */
+  columns?: 1 | 2 | 3;
+  rows?: 1 | 2;
+  /** Makes the whole card a link. */
+  href?: string;
+};
+
+const {
+  columns = 1,
+  rows = 1,
+  href,
+  class: className,
+  title: _title,
+  description: _description,
+  icon: _icon,
+  ...props
+} = Astro.props;
+const children = await slot(Astro);
+const title = await part(Astro, "title");
+const description = await part(Astro, "description");
+const icon = await part(Astro, "icon");
+---
+
+<article
+  data-slot="bento-card"
+  class={cn(
+    "group/bento relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-bg text-left text-fg transition-shadow",
+    href &&
+      "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring hover:shadow-md",
+    COLUMNS[columns],
+    ROWS[rows],
+    className,
+  )}
+  {...props}
+>
+  {children && <div class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">{children}</div>}
+  <div class={cn("flex flex-col gap-1 p-5", children ? "" : "mt-auto")}>
+    {icon && <span class="mb-2 text-link [&_svg]:size-6">{icon}</span>}
+    <h3 class="text-h6">
+      {href ? (
+        <a href={href} class="outline-none after:absolute after:inset-0">
+          {title}
+        </a>
+      ) : (
+        title
+      )}
+    </h3>
+    {description && <p class="text-small text-fg-muted">{description}</p>}
+  </div>
+</article>

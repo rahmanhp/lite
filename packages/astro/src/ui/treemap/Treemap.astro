@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Treemap as View } from "./preact";
+
+/** Treemap: many parts of one whole as tiles, the largest first, when a donut would have too many. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-treemap {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Treemap } from "./preact";
+
+    define("liteds-treemap", Treemap);
+  </script>
+</liteds-treemap>

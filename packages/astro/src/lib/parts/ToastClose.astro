@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Element from "../Element.astro";
+
+type Props = HTMLAttributes<"button"> & { asChild?: boolean };
+---
+
+<Element as="button" type={Astro.props.asChild ? undefined : `button`} data-liteds-part="toast-close" {...Astro.props}>
+  <slot />
+</Element>

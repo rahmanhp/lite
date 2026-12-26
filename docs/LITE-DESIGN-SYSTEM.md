@@ -66,8 +66,9 @@ Lite Design System            litedesignsystem.vercel.app (this repo, rahmanhp/l
     (Android) and XAML (Windows) exports, all generated. v1.
   - `@liteds/css`: base stylesheet with the Light and Dark themes, for any framework. v1.
   - `@liteds/react`: the React components. v1.
-  - `@liteds/vue`, `@liteds/svelte`, `@liteds/angular`, `@liteds/react-native`: same component names and props. Vue is on
-    `dev` for 0.0.3 (pattern for the others: `packages/vue/CONTRIBUTING.md`); the rest is coming soon.
+  - `@liteds/vue`, `@liteds/astro`, `@liteds/svelte`, `@liteds/angular`, `@liteds/react-native`: same component names and
+    props. Vue and Astro are on `dev` for 0.0.3 (pattern: `packages/vue/CONTRIBUTING.md`; how Astro differs:
+    `packages/astro/CONTRIBUTING.md`); the rest is coming soon.
   - In Figma: a Packages section in `Get Started / Develop`, after Requirements (one card per package).
 - No public API: the registry is static JSON at `/r/<name>.json`; tools run in the browser. A small server store
   only if anonymous stats are ever wanted.

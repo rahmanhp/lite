@@ -1,0 +1,22 @@
+---
+import { ChevronDownStrokeIcon } from "@liteds/icons-astro";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Collapsible as CollapsiblePrimitive } from "@/lib/parts";
+
+type Props = ComponentProps<typeof CollapsiblePrimitive.Trigger>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<CollapsiblePrimitive.Trigger
+  data-slot="collapsible-trigger"
+  class={cn("group inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-sm text-small font-semibold text-fg", className)}
+  {...props}
+>
+  <slot />
+  <ChevronDownStrokeIcon
+    aria-hidden="true"
+    class="size-3.5 shrink-0 text-fg-muted transition-transform group-data-[state=open]:rotate-180"
+  />
+</CollapsiblePrimitive.Trigger>

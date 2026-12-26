@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { PhoneInput as View } from "./preact";
+
+/**
+ * A phone number with a list of calling codes. The digits group themselves while people type, a pasted "+62 812…"
+ * picks its country, and the value is always the full number. Check the number itself on the server.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-phone-input {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { PhoneInput } from "./preact";
+
+    define("liteds-phone-input", PhoneInput);
+  </script>
+</liteds-phone-input>

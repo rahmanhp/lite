@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { CurrencyInput as View } from "./preact";
+
+/**
+ * An amount of money. The symbol and the separators follow the language, thousands group themselves while people
+ * type, and the value is a plain number.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onValueChange"] });
+---
+
+<liteds-currency-input {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { CurrencyInput } from "./preact";
+
+    define("liteds-currency-input", CurrencyInput);
+  </script>
+</liteds-currency-input>

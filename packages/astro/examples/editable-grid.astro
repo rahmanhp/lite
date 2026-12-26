@@ -1,0 +1,21 @@
+---
+import { EditableGrid } from "@/components/ui/editable-grid";
+---
+
+<EditableGrid
+  aria-label="Products"
+  columns={[
+    { key: "product", header: "Product" },
+    { key: "stock", header: "In stock", type: "number" },
+  ]}
+  rows={[
+    { id: "lamp", product: "Lamp", stock: 12 },
+    { id: "chair", product: "Chair", stock: 4 },
+  ]}
+/>
+
+<script>
+  document.addEventListener("liteds:rows-change", (event) => {
+    console.log((event as CustomEvent).detail); // Save the rows.
+  });
+</script>

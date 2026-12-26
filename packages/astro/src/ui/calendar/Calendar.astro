@@ -1,0 +1,23 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Calendar as View } from "./preact";
+
+/**
+ * Figma `Web / Date Picker` calendar: 36px days, `primary` for the chosen day and range ends, `primary-subtle`
+ * between them, muted days outside the month. `captionLayout="dropdown"` is the `Caption=Dropdown` variant: month and
+ * year dropdowns (native selects under a ghost label, so keyboard and screen readers get the platform picker).
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onSelect:selected"] });
+---
+
+<liteds-calendar {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Calendar } from "./preact";
+
+    define("liteds-calendar", Calendar);
+  </script>
+</liteds-calendar>

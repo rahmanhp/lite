@@ -1,0 +1,23 @@
+---
+import { useId } from "../render";
+import { MenuContext } from "./context";
+
+type Props = {
+  /** For scripts: `document.querySelector("#id").liteds.open = true`. */
+  id?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  modal?: boolean;
+};
+
+const { id, defaultOpen = false, open = defaultOpen, modal } = Astro.props;
+const own = useId(Astro);
+const content = await MenuContext.provide({ id: own, area: false }, () => Astro.slots.render("default"));
+---
+
+<liteds-root id={id} data-liteds="menu" data-liteds-options={JSON.stringify({ modal, open })} style="display:contents">
+  <Fragment set:html={content} />
+  <script>
+    import "./client/menu";
+  </script>
+</liteds-root>

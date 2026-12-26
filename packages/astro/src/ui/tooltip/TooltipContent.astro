@@ -1,0 +1,23 @@
+---
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Tooltip as TooltipPrimitive } from "@/lib/parts";
+
+/** Figma `Web / Tooltip`: inverted (`fg` background, `bg` text), Caption Medium, radius md, with an arrow. */
+type Props = ComponentProps<typeof TooltipPrimitive.Content>;
+
+const { class: className, sideOffset = 4, ...props } = Astro.props;
+---
+
+<TooltipPrimitive.Content
+  data-slot="tooltip-content"
+  sideOffset={sideOffset}
+  class={cn(
+    "z-50 rounded-md bg-fg px-2 py-1 text-caption font-medium text-bg data-[state=closed]:animate-fade-out data-[state=delayed-open]:animate-fade-in data-[state=instant-open]:animate-fade-in",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+  <TooltipPrimitive.Arrow width={10} height={6} class="fill-fg" />
+</TooltipPrimitive.Content>

@@ -1,0 +1,14 @@
+import { type PersonColor, personColors } from "../data-utils/data-utils";
+
+export type LiveCursor = {
+  id: string;
+  name: string;
+  /** From 0 to 100, so a cursor is at the same place on every screen. */
+  x: number;
+  y: number;
+  color?: PersonColor;
+  /** A short message next to the cursor, in place of the name. */
+  message?: string;
+};
+export const COLORS = Object.keys(personColors) as PersonColor[];
+export const round = (n: number) => Math.round(Math.min(100, Math.max(0, n)) * 10) / 10;

@@ -1,0 +1,21 @@
+---
+import { CancelStrokeIcon } from "@liteds/icons-astro";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/cn";
+import { Toast as ToastPrimitive } from "@/lib/parts";
+
+/** The close (×) button; give it an `aria-label`. */
+type Props = ComponentProps<typeof ToastPrimitive.Close>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<ToastPrimitive.Close
+  class={cn(
+    "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-fg-muted hover:bg-muted hover:text-fg [&_svg]:size-4",
+    className,
+  )}
+  {...props}
+>
+  <CancelStrokeIcon aria-hidden="true" />
+</ToastPrimitive.Close>

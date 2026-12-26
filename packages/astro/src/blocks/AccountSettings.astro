@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { AccountSettings as View } from "./AccountSettings.tsx";
+
+/** Settings with side navigation and grouped rows; the navigation moves above the form on narrow screens. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-account-settings {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { AccountSettings } from "./AccountSettings.tsx";
+
+    define("liteds-account-settings", AccountSettings);
+  </script>
+</liteds-account-settings>

@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+import { menuShortcut } from "../overlay-styles/overlay-styles";
+
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<span aria-hidden="true" class={cn(menuShortcut, className)} {...props}>
+  <slot />
+</span>

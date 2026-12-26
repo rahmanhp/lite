@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Poll as View } from "./preact";
+
+/** A question people vote on. After the vote, the answers turn into bars that grow to their share. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-poll {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Poll } from "./preact";
+
+    define("liteds-poll", Poll);
+  </script>
+</liteds-poll>

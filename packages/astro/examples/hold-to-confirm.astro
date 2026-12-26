@@ -1,0 +1,12 @@
+---
+import { trashStrokeIcon } from "@liteds/icons";
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
+---
+
+<HoldToConfirm icon={trashStrokeIcon}>Hold to delete</HoldToConfirm>
+
+<script>
+  document.addEventListener("liteds:confirm", () => {
+    // Delete it.
+  });
+</script>

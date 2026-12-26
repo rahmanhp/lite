@@ -1,0 +1,15 @@
+---
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { PageHeader, PageHeaderBack } from "@/components/ui/page-header";
+---
+
+<PageHeader title="Invoice 1042">
+  <PageHeaderBack slot="nav" href="/invoices">
+    All invoices
+  </PageHeaderBack>
+  <Badge slot="status" variant="success">
+    Paid
+  </Badge>
+  <Button slot="actions">Download</Button>
+</PageHeader>

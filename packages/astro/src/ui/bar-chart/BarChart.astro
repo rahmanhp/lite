@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { BarChart as View } from "./preact";
+
+/** Bar Chart: grouped bars to compare series with each other, stacked bars to compare totals and their parts. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View);
+---
+
+<liteds-bar-chart {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { BarChart } from "./preact";
+
+    define("liteds-bar-chart", BarChart);
+  </script>
+</liteds-bar-chart>

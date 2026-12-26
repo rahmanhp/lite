@@ -1,0 +1,12 @@
+---
+import { Message } from "@/components/ui/message";
+import { MessageActions } from "@/components/ui/message-actions";
+
+const reply = "Start with one goal and one date.";
+---
+
+<Message from="user">What should I do first?</Message>
+<Message status="done">
+  {reply}
+  <MessageActions slot="actions" text={reply} />
+</Message>

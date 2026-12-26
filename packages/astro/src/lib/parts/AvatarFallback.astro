@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"span">;
+---
+
+<span data-liteds-part="avatar-fallback" {...Astro.props}>
+  <slot />
+</span>

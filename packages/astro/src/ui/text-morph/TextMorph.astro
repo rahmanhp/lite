@@ -1,0 +1,19 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { TextMorph as View } from "./preact";
+
+/** Text that turns into the next text: letters in both slide to their new place, the others fade in and out. */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { children: "text" });
+---
+
+<liteds-text-morph {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { TextMorph } from "./preact";
+
+    define("liteds-text-morph", TextMorph);
+  </script>
+</liteds-text-morph>

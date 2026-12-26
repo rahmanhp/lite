@@ -1,0 +1,22 @@
+---
+import { island, type IslandProps } from "@/lib/island/server";
+import { Coachmark as View } from "./preact";
+
+/**
+ * A short tour of a page: the page goes dark, one element stays lit, and a card next to it says what it is for. The page
+ * scrolls to each element by itself.
+ */
+type Props = IslandProps<typeof View>;
+
+const { html, ...host } = await island(Astro, View, { events: ["onOpenChange", "onStepChange"] });
+---
+
+<liteds-coachmark {...host}>
+  <Fragment set:html={html} />
+  <script>
+    import { define } from "@/lib/island/client";
+    import { Coachmark } from "./preact";
+
+    define("liteds-coachmark", Coachmark);
+  </script>
+</liteds-coachmark>
