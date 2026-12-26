@@ -130,6 +130,10 @@ pictures of every component and block in Light and Dark for 7 days: the artifact
 `gallery-windows` (`native/apple/Gallery` is the app that draws the Apple ones). Only Android compiles in the cloud sandbox (`cd native/android && ./gradlew
 testDebugUnitTest lintRelease`, with the Android SDK in `ANDROID_HOME`).
 
+Those pictures stand still, because GitHub's machines have animations turned off. After a change of an animation, run "Native motion"
+(`native-motion.yml`, inputs `system` and `only`, a part of a scene's name): it turns animations on for the test apps only and saves
+one sheet of frames per scene (`motion-macos`, `motion-windows`). The scenes are in `MotionPages.swift` and `MotionScenes.cs`.
+
 Publish only after Rahman's go, after the deploy, with "Publish native packages" (`publish-native.yml`, dry run first):
 `gh api -X POST repos/rahmanhp/lite/actions/workflows/publish-native.yml/dispatches -f ref=main -f 'inputs[dry_run]=false'`.
 It uses the `release` environment: `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD`, `GPG_PRIVATE_KEY` and
