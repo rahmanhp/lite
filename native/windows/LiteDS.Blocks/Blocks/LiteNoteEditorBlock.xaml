@@ -10,7 +10,7 @@
     </Style>
   </UserControl.Resources>
 
-  <NavigationView x:Name="Folders" CompactModeThresholdWidth="640" ExpandedModeThresholdWidth="640" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" OpenPaneLength="256" PaneTitle="{x:Bind Words.Heading}" SelectionChanged="OnSelect">
+  <NavigationView x:Name="Folders" CompactModeThresholdWidth="640" DisplayModeChanged="OnDisplayMode" ExpandedModeThresholdWidth="640" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" OpenPaneLength="256" PaneTitle="{x:Bind Words.Heading}" SelectionChanged="OnSelect">
     <NavigationView.PaneCustomContent>
       <Button Margin="16,4,16,8" HorizontalAlignment="Stretch" AutomationProperties.Name="{x:Bind Words.New}" Click="OnNew">
         <StackPanel Orientation="Horizontal" Spacing="8">

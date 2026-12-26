@@ -166,6 +166,10 @@ public sealed partial class LiteNoteEditorBlock : UserControl
         if (args.SelectedItem is NavigationViewItem { Tag: string id } && id != OpenId) OpenId = id;
     }
 
+    /// <summary>Leaves room for the menu button when the list folds.</summary>
+    private void OnDisplayMode(NavigationView sender, NavigationViewDisplayModeChangedEventArgs args) =>
+        Page.Margin = new Thickness(0, args.DisplayMode == NavigationViewDisplayMode.Minimal ? 32 : 0, 0, 0);
+
     /// <summary>A new note goes in the last folder.</summary>
     private void OnNew(object sender, RoutedEventArgs e)
     {

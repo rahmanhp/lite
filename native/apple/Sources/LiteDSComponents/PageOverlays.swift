@@ -276,7 +276,6 @@ private struct Tour: View {
           .fill(LiteTokens.Color.materialScrim, style: FillStyle(eoFill: true))
           .contentShape(Rectangle())
           .onTapGesture {}
-          .ignoresSafeArea()
           .accessibilityHidden(true)
         BesideTarget(target: light) { card }
       }
@@ -321,7 +320,7 @@ private struct Tour: View {
   }
 }
 
-/// Everything except a round hole.
+/// Everything except a round hole. It goes on over the edges by itself: `ignoresSafeArea` would move the hole.
 private struct Spotlight: Shape {
   var light: CGRect
 

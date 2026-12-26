@@ -133,9 +133,16 @@ public sealed partial class LitePhotoGalleryBlock : UserControl
             for (int y = 0; y < size; y++)
             {
                 double away = Math.Sqrt(Math.Pow(x - (0.68 * size), 2) + Math.Pow(y - (sun * size), 2));
-                uint color = y > near * size ? colors[3] : y > far * size ? colors[2] : away < 0.11 * size ? colors[1] : colors[0];
+                // How much of the pixel the sun and each hill cover, so their edges are smooth.
+                Span<double> covers = [(0.11 * size) - away, y - (far * size), y - (near * size)];
                 int at = ((y * size) + x) * 4;
-                (pixels[at], pixels[at + 1], pixels[at + 2], pixels[at + 3]) = ((byte)color, (byte)(color >> 8), (byte)(color >> 16), 255);
+                for (int part = 0; part < 3; part++)
+                {
+                    double value = (byte)(colors[0] >> (part * 8));
+                    for (int i = 0; i < 3; i++) value += ((byte)(colors[i + 1] >> (part * 8)) - value) * Math.Clamp(covers[i] + 0.5, 0, 1);
+                    pixels[at + part] = (byte)value;
+                }
+                pixels[at + 3] = 255;
             }
         }
         var picture = new WriteableBitmap(size, size);

@@ -112,7 +112,6 @@ public sealed partial class MainWindow : Window
         ("limit-reached", () => new LiteLimitReachedBlock(), 768, 520),
         ("limit-reached-narrow", () => new LiteLimitReachedBlock(), 480, 680),
         ("product-tour", () => new LiteProductTourBlock(), 640, 560),
-        ("product-tour-stop", () => new LiteProductTourBlock { FirstStop = 1 }, 640, 560),
         ("saved-views", () => new LiteSavedViewsBlock { Chosen = "all" }, 800, 480),
         ("bulk-edit", () => new LiteBulkEditBlock { Selected = ["copy", "logos"] }, 640, 520),
         ("note-editor", () => new LiteNoteEditorBlock { OpenId = "kickoff" }, 960, 560),

@@ -101,6 +101,7 @@ public sealed partial class LiteArticleReaderBlock : UserControl
         {
             _isSaved = value;
             SaveButton.IsChecked = value;
+            ((FontIcon)SaveButton.Content).Glyph = value ? "\uE735" : "\uE734";
         }
     }
 

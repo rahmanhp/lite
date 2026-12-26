@@ -95,10 +95,10 @@ public struct LiteEditableSheetBlock: View {
       Double(text.replacingOccurrences(of: ",", with: "")).map { $0 >= 0 } ?? text.isEmpty ? nil : low
     }
     return [
-      LiteGridColumn(id: "item", title: content.item, width: 232),
-      LiteGridColumn(id: "team", title: content.team, width: 176),
-      LiteGridColumn(id: "first", title: content.first, width: 136, kind: .number, check: check),
-      LiteGridColumn(id: "second", title: content.second, width: 136, kind: .number, check: check),
+      LiteGridColumn(id: "item", title: content.item, width: 216),
+      LiteGridColumn(id: "team", title: content.team, width: 172),
+      LiteGridColumn(id: "first", title: content.first, width: 128, kind: .number, check: check),
+      LiteGridColumn(id: "second", title: content.second, width: 128, kind: .number, check: check),
     ]
   }
 

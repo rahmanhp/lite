@@ -173,6 +173,17 @@ private final class PlainTextView: NSTextView {
   }
 
   var onFocus: (() -> Void)?
+
+  override func setFrameSize(_ newSize: NSSize) {
+    super.setFrameSize(newSize)
+    fillWidth()
+  }
+
+  /// The text is as wide as the view, whatever width SwiftUI asked about last.
+  func fillWidth() {
+    guard let textContainer, frame.width > 0, textContainer.size.width != frame.width else { return }
+    textContainer.size = CGSize(width: frame.width, height: .greatestFiniteMagnitude)
+  }
 }
 
 extension StyledTextView: NSViewRepresentable {
@@ -209,7 +220,9 @@ extension StyledTextView: NSViewRepresentable {
     else { return nil }
     if container.size.width != width { container.size = CGSize(width: width, height: .greatestFiniteMagnitude) }
     manager.ensureLayout(for: container)
-    return CGSize(width: width, height: ceil(max(manager.usedRect(for: container).height, 17)))
+    let height = ceil(max(manager.usedRect(for: container).height, 17))
+    (view as? PlainTextView)?.fillWidth()
+    return CGSize(width: width, height: height)
   }
 }
 
