@@ -104,11 +104,11 @@ const onKeyDown = (event: KeyboardEvent) => {
   };
   if (!keys[event.key]) return;
   event.preventDefault();
-  keys[event.key]();
+  keys[event.key]!();
 };
 
 function onSliderUpdateModelValue([zoom]: number[]) {
-  zoomTo(zoom);
+  if (zoom !== undefined) zoomTo(zoom);
 }
 </script>
 

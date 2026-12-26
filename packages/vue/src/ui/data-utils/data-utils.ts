@@ -49,7 +49,7 @@ export const dayKey = (date: Date) =>
 
 /** "2026-12-25" as midnight here (`new Date` would read it as UTC), "2026-12-25T09:30" as that time here. */
 export function parseLocal(text: string) {
-  const [year, month, day, hour = 0, minute = 0] = text.split(/[-T:]/).map(Number);
+  const [year = 0, month = 1, day, hour = 0, minute = 0] = text.split(/[-T:]/).map(Number);
   return new Date(year, month - 1, day, hour, minute);
 }
 

@@ -13,7 +13,7 @@ export const LABELS = {
 export type Hsv = { h: number; s: number; v: number };
 
 export function toHsv(hex: string): Hsv {
-  const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255);
+  const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255) as [number, number, number];
   const top = Math.max(r, g, b);
   const range = top - Math.min(r, g, b);
   const h = range === 0 ? 0 : top === r ? ((g - b) / range) % 6 : top === g ? (b - r) / range + 2 : (r - g) / range + 4;

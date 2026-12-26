@@ -45,7 +45,7 @@ watchPostEffect((onCleanup) => {
   if (at < 0) return;
   const now = done.value;
   const timer = setTimeout(() => {
-    if (now[at] < 100) done.value = now.map((value, i) => (i === at ? value + 10 : value));
+    if (now[at]! < 100) done.value = now.map((value, i) => (i === at ? value + 10 : value));
     else status.value = status.value.map((value, i) => (i === at ? "ready" : value));
   }, 600);
   onCleanup(() => clearTimeout(timer));
@@ -68,9 +68,9 @@ watchPostEffect((onCleanup) => {
         </span>
         <div class="flex min-w-0 flex-1 flex-col gap-1.5">
           <p class="flex flex-wrap items-center gap-2 text-small font-medium">
-            {{ source.name }}<Badge :variant="TONES[status[i]]">{{ content.statuses[status[i]] }}</Badge>
+            {{ source.name }}<Badge :variant="TONES[status[i]!]">{{ content.statuses[status[i]!] }}</Badge>
           </p>
-          <Progress v-if="status[i] === 'syncing'" :value="done[i]" :aria-label="content.progress(source.name)" class="my-1 max-w-60" />
+          <Progress v-if="status[i] === 'syncing'" :value="done[i]!" :aria-label="content.progress(source.name)" class="my-1 max-w-60" />
           <p v-if="status[i] === 'ready'" class="text-caption text-fg-muted">{{ source.ready }}</p>
           <template v-if="status[i] === 'error'">
             <p class="text-caption text-fg-muted">{{ source.error }}</p>

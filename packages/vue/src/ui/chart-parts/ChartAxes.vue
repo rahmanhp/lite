@@ -27,7 +27,7 @@ const every = computed(() => Math.ceil(across.length / MAX_ACROSS));
 const room = computed(() => (100 / Math.max(across.length, 1)) * every.value);
 const shown = computed(() => across.filter((_, i) => i % every.value === 0));
 const longest = computed(() => Math.max(0, ...shown.value.map((label) => label.text.length)));
-const hideGrow = computed(() => THIN.find(({ upTo }) => !thin || shown.value.length * (longest.value * 6.2 + 10) <= upTo) ?? THIN[0]);
+const hideGrow = computed(() => THIN.find(({ upTo }) => !thin || shown.value.length * (longest.value * 6.2 + 10) <= upTo) ?? THIN[0]!);
 </script>
 
 <template>

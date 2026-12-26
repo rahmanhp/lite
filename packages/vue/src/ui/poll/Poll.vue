@@ -94,7 +94,7 @@ function onButtonClick() {
       >
         <span
           aria-hidden="true"
-          :style="{ width: `${total === 0 ? 0 : Math.round((counts[i] / total) * 100)}%` }"
+          :style="{ width: `${total === 0 ? 0 : Math.round((counts[i]! / total) * 100)}%` }"
           :class="
             cn(
               'absolute inset-y-0 left-0 animate-grow-x rounded-md transition-[width] duration-(--duration-slowest)',
@@ -108,7 +108,7 @@ function onButtonClick() {
           <span class="sr-only">{{ l.yours }}</span>
         </span>
         <span :class="cn('relative ml-auto shrink-0 tabular-nums', counts[i] === most ? 'font-medium' : 'text-fg-muted')">
-          {{ total === 0 ? 0 : Math.round((counts[i] / total) * 100) }}%
+          {{ total === 0 ? 0 : Math.round((counts[i]! / total) * 100) }}%
         </span>
       </li>
     </ul>

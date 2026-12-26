@@ -54,9 +54,9 @@ const onKeyDown = (event: KeyboardEvent) => {
   else if (event.key === "ArrowUp") go(Math.max(0, active.value - 1));
   else if (event.key === "Home") go(0);
   else if (event.key === "End") go(rows.value.length - 1);
-  else if (event.key === " ") toggle(rows.value[active.value]);
+  else if (event.key === " ") toggle(rows.value[active.value]!);
   else if (event.key === "Enter")
-    emit("move", picked.length > 0 ? picked : rows.value[active.value].disabled ? [] : [rows.value[active.value].id]);
+    emit("move", picked.length > 0 ? picked : rows.value[active.value]!.disabled ? [] : [rows.value[active.value]!.id]);
   else if (event.key.toLowerCase() === "a" && (event.metaKey || event.ctrlKey))
     emit("pick", on.value === free.value.length ? [] : free.value);
   else return;
@@ -93,7 +93,7 @@ function onSearchInputUpdateModelValue(next: string) {
         :tabindex="0"
         aria-multiselectable="true"
         :aria-labelledby="`${id}-title`"
-        :aria-activedescendant="active >= 0 ? `${id}-${rows[active].id}` : undefined"
+        :aria-activedescendant="active >= 0 ? `${id}-${rows[active]!.id}` : undefined"
         @keydown="onKeyDown"
         class="group/list relative h-full overflow-y-auto overscroll-contain p-1 focus-visible:-outline-offset-2"
       >

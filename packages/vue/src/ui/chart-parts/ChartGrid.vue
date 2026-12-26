@@ -9,8 +9,8 @@ const { ticks } = defineProps<{
   ticks: number[];
 }>();
 
-const min = computed(() => ticks[0]);
-const max = computed(() => ticks[ticks.length - 1]);
+const min = computed(() => ticks[0] ?? 0);
+const max = computed(() => ticks[ticks.length - 1] ?? 0);
 </script>
 
 <template>

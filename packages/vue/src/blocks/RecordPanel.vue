@@ -63,7 +63,7 @@ const open = ref(false);
 // Kept while the panel closes, so its content does not disappear before the panel does.
 const at = ref(0);
 const { customers, fields } = content;
-const customer = computed(() => customers[at.value]);
+const customer = computed(() => customers[at.value]!);
 </script>
 
 <template>

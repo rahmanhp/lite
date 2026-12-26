@@ -38,7 +38,7 @@ export function diff(before: string, after: string): Line[] {
   const n = a.length - start - end;
   const m = b.length - start - end;
   const lines: Line[] = [];
-  const same = (i: number, j: number) => lines.push({ kind: "same", text: a[i], old: i + 1, new: j + 1 });
+  const same = (i: number, j: number) => lines.push({ kind: "same", text: a[i]!, old: i + 1, new: j + 1 });
   for (let i = 0; i < start; i += 1) same(i, i);
 
   if (n * m <= LIMIT) {
@@ -48,8 +48,8 @@ export function diff(before: string, after: string): Line[] {
       for (let j = m - 1; j >= 0; j -= 1)
         longest[i * width + j] =
           a[start + i] === b[start + j]
-            ? longest[(i + 1) * width + j + 1] + 1
-            : Math.max(longest[(i + 1) * width + j], longest[i * width + j + 1]);
+            ? longest[(i + 1) * width + j + 1]! + 1
+            : Math.max(longest[(i + 1) * width + j]!, longest[i * width + j + 1]!);
     let i = 0;
     let j = 0;
     while (i < n || j < m) {
@@ -57,17 +57,17 @@ export function diff(before: string, after: string): Line[] {
         same(start + i, start + j);
         i += 1;
         j += 1;
-      } else if (i < n && (j === m || longest[(i + 1) * width + j] >= longest[i * width + j + 1])) {
-        lines.push({ kind: "remove", text: a[start + i], old: start + i + 1 });
+      } else if (i < n && (j === m || longest[(i + 1) * width + j]! >= longest[i * width + j + 1]!)) {
+        lines.push({ kind: "remove", text: a[start + i]!, old: start + i + 1 });
         i += 1;
       } else {
-        lines.push({ kind: "add", text: b[start + j], new: start + j + 1 });
+        lines.push({ kind: "add", text: b[start + j]!, new: start + j + 1 });
         j += 1;
       }
     }
   } else {
-    for (let i = 0; i < n; i += 1) lines.push({ kind: "remove", text: a[start + i], old: start + i + 1 });
-    for (let j = 0; j < m; j += 1) lines.push({ kind: "add", text: b[start + j], new: start + j + 1 });
+    for (let i = 0; i < n; i += 1) lines.push({ kind: "remove", text: a[start + i]!, old: start + i + 1 });
+    for (let j = 0; j < m; j += 1) lines.push({ kind: "add", text: b[start + j]!, new: start + j + 1 });
   }
   for (let i = 0; i < end; i += 1) same(a.length - end + i, b.length - end + i);
   return pairUp(lines);
@@ -76,15 +76,15 @@ export function diff(before: string, after: string): Line[] {
 /** In a block with as many removed as added lines, marks what changed inside each pair. */
 export function pairUp(lines: Line[]) {
   for (let i = 0; i < lines.length; i += 1) {
-    if (lines[i].kind === "same") continue;
+    if (lines[i]!.kind === "same") continue;
     let to = i;
-    while (to < lines.length && lines[to].kind !== "same") to += 1;
+    while (to < lines.length && lines[to]!.kind !== "same") to += 1;
     const removed = lines.slice(i, to).filter((line) => line.kind === "remove");
     const added = lines.slice(i, to).filter((line) => line.kind === "add");
     lines.splice(i, to - i, ...removed, ...added);
     if (removed.length === added.length) {
       removed.forEach((line, k) => {
-        const other = added[k];
+        const other = added[k]!;
         const short = Math.min(line.text.length, other.text.length);
         let from = 0;
         while (from < short && line.text[from] === other.text[from]) from += 1;
@@ -123,15 +123,15 @@ export function fold(lines: Line[], context: number) {
 export function pairs(lines: Line[]): [Line | null, Line | null][] {
   const rows: [Line | null, Line | null][] = [];
   for (let i = 0; i < lines.length; ) {
-    if (lines[i].kind === "same") {
-      rows.push([lines[i], lines[i]]);
+    if (lines[i]!.kind === "same") {
+      rows.push([lines[i]!, lines[i]!]);
       i += 1;
       continue;
     }
     const removed: Line[] = [];
     const added: Line[] = [];
-    while (i < lines.length && lines[i].kind !== "same") {
-      (lines[i].kind === "remove" ? removed : added).push(lines[i]);
+    while (i < lines.length && lines[i]!.kind !== "same") {
+      (lines[i]!.kind === "remove" ? removed : added).push(lines[i]!);
       i += 1;
     }
     for (let k = 0; k < Math.max(removed.length, added.length); k += 1) rows.push([removed[k] ?? null, added[k] ?? null]);

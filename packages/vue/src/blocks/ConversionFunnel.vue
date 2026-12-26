@@ -25,7 +25,7 @@ const PHONE = [2900, 2210, 1890, 1460, 930];
 
 const COMPUTER = [1640, 1420, 1310, 1190, 1060];
 
-const COUNTS: Record<Device, number[]> = { all: PHONE.map((count, i) => count + COMPUTER[i]), phone: PHONE, computer: COMPUTER };
+const COUNTS: Record<Device, number[]> = { all: PHONE.map((count, i) => count + COMPUTER[i]!), phone: PHONE, computer: COMPUTER };
 
 const number = new Intl.NumberFormat("en-US");
 
@@ -35,7 +35,7 @@ const percent = new Intl.NumberFormat("en-US", { style: "percent" });
 
 const device = ref<Device>("all");
 const counts = computed(() => COUNTS[device.value]);
-const losses = computed(() => counts.value.slice(1).map((count, i) => (counts.value[i] - count) / counts.value[i]));
+const losses = computed(() => counts.value.slice(1).map((count, i) => (counts.value[i]! - count) / counts.value[i]!));
 const worst = computed(() => losses.value.indexOf(Math.max(...losses.value)));
 </script>
 
@@ -57,20 +57,20 @@ const worst = computed(() => losses.value.indexOf(Math.max(...losses.value)));
       </ToggleGroup>
     </div>
     <Alert tone="warning">
-      <AlertTitle>{{ content.drop(content.steps[worst], content.steps[worst + 1]) }}</AlertTitle>
+      <AlertTitle>{{ content.drop(content.steps[worst]!, content.steps[worst + 1]!) }}</AlertTitle>
       <AlertDescription>
-        {{ content.dropText(number.format(counts[worst] - counts[worst + 1]), percent.format(losses[worst])) }}
+        {{ content.dropText(number.format(counts[worst]! - counts[worst + 1]!), percent.format(losses[worst]!)) }}
       </AlertDescription>
     </Alert>
     <div class="grid items-start gap-4 @md:grid-cols-2">
-      <FunnelChart class="max-w-none" :title="content.funnel" :data="content.steps.map((label, i) => ({ label, value: counts[i] }))" />
+      <FunnelChart class="max-w-none" :title="content.funnel" :data="content.steps.map((label, i) => ({ label, value: counts[i]! }))" />
       <BarChart
         class="max-w-none"
         :title="content.compare"
         :description="content.compareNote"
         :format="{ style: 'percent' }"
         :series="[content.devices.phone, content.devices.computer]"
-        :data="content.steps.slice(1).map((label, i) => ({ label, values: [PHONE[i + 1] / PHONE[i], COMPUTER[i + 1] / COMPUTER[i]] }))"
+        :data="content.steps.slice(1).map((label, i) => ({ label, values: [PHONE[i + 1]! / PHONE[i]!, COMPUTER[i + 1]! / COMPUTER[i]!] }))"
       />
     </div>
   </div>

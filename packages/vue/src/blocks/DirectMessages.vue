@@ -117,7 +117,7 @@ function onFormSubmit(event: SubmitEvent) {
                       )
                     "
                   >
-                    {{ (sent[item.id]?.at(-1) ?? item.messages[item.messages.length - 1]).text }}
+                    {{ (sent[item.id]?.at(-1) ?? item.messages[item.messages.length - 1]!).text }}
                   </span>
                   <span v-if="item.unread && !read.includes(item.id)" class="size-2 shrink-0 rounded-full bg-primary">
                     <span class="sr-only">{{ content.unread }}</span>

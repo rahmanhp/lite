@@ -90,7 +90,7 @@ const stop = ref(true);
       layout="stacked"
       :series="[...content.models]"
       :format="{ style: 'currency', currency: 'USD' }"
-      :data="content.weeks.map((label, i) => ({ label, values: SPEND[i] }))"
+      :data="content.weeks.map((label, i) => ({ label, values: SPEND[i]! }))"
     />
     <ToggleGroup
       type="single"

@@ -91,9 +91,9 @@ const overall = content.goals.reduce((total, goal) => total + Math.min(1, goal.v
         :max="1"
         :format="{ style: 'percent' }"
         :zones="[
-          { to: EXPECTED * 0.85, tone: 'danger', label: content.zones[0] },
-          { to: EXPECTED, tone: 'warning', label: content.zones[1] },
-          { to: 1, tone: 'success', label: content.zones[2] },
+          { to: EXPECTED * 0.85, tone: 'danger', label: content.zones[0]! },
+          { to: EXPECTED, tone: 'warning', label: content.zones[1]! },
+          { to: 1, tone: 'success', label: content.zones[2]! },
         ]"
       />
       <BulletChart

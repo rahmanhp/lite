@@ -68,7 +68,7 @@ export function useCaret(field: Readonly<Ref<HTMLInputElement | null>>, counts: 
       let left = before;
       let at = 0;
       while (left > 0 && at < input.value.length) {
-        if (counts(input.value[at])) left -= 1;
+        if (counts(input.value[at]!)) left -= 1;
         at += 1;
       }
       input.setSelectionRange(at, at);

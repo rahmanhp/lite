@@ -70,5 +70,5 @@ export function newId(root: FilterGroup) {
 }
 
 export function emptyRule(id: string, fields: readonly FilterField[]): FilterRule {
-  return { id, field: fields[0].id, operator: OPERATORS[fields[0].type][0], value: "" };
+  return { id, field: fields[0]!.id, operator: OPERATORS[fields[0]!.type][0]!, value: "" };
 }

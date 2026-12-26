@@ -50,7 +50,7 @@ const asked = shallowRef<string[]>([]);
 const writing = ref(false);
 const version = ref(0);
 const versions = ref(1);
-const page = computed(() => content.versions[version.value]);
+const page = computed(() => content.versions[version.value]!);
 
 // The example plays the work. Follow your agent here instead.
 watchPostEffect((onCleanup) => {

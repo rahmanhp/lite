@@ -38,9 +38,9 @@ const content = {
 /** Notes in folders beside the open one. The title is edited in place, and saving happens by itself. */
 
 const notes = shallowRef(content.start);
-const open = ref(content.start[0].id);
+const open = ref(content.start[0]!.id);
 const saving = ref(false);
-const note = computed(() => notes.value.find((one) => one.id === open.value) ?? notes.value[0]);
+const note = computed(() => notes.value.find((one) => one.id === open.value) ?? notes.value[0]!);
 
 // The example only waits. Send the note to your server here, a moment after people stop typing.
 watch([saving, notes], ([now], _, onCleanup) => {

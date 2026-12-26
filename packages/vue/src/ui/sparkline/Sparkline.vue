@@ -54,7 +54,7 @@ const color = computed(() => (tone === "primary" ? seriesTone(0) : tone === "mut
       <span
         v-if="data.length > 0"
         class="absolute size-1.5 -translate-1/2 rounded-full bg-current"
-        :style="{ left: `${x(data.length - 1)}%`, top: `${y(data[data.length - 1])}%` }"
+        :style="{ left: `${x(data.length - 1)}%`, top: `${y(data[data.length - 1]!)}%` }"
       ></span>
     </span>
   </span>

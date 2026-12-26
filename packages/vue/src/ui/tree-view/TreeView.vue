@@ -70,13 +70,13 @@ const onKeyDown = (event: KeyboardEvent, item: TreeViewItem) => {
     Home: () => go(rows.value[0]?.item.id),
     End: () => go(rows.value[rows.value.length - 1]?.item.id),
     ArrowRight: () => item.children && (isOpen ? go(item.children[0]?.id) : toggle(item.id)),
-    ArrowLeft: () => (item.children && isOpen ? toggle(item.id) : go(rows.value[at].parent)),
+    ArrowLeft: () => (item.children && isOpen ? toggle(item.id) : go(rows.value[at]!.parent)),
     Enter: () => pick(item),
     " ": () => pick(item),
   };
   if (keys[event.key]) {
     event.preventDefault();
-    keys[event.key]();
+    keys[event.key]!();
   } else if (event.key.length === 1) {
     const letter = event.key.toLowerCase();
     go([...rows.value.slice(at + 1), ...rows.value.slice(0, at)].find((row) => row.item.label.toLowerCase().startsWith(letter))?.item.id);

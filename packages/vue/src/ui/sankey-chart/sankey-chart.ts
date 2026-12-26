@@ -29,10 +29,10 @@ export function layout(links: SankeyLink[]) {
         value: size(name),
         x: columns.length > 1 ? (c / (columns.length - 1)) * (100 - NODE) : 0,
         y,
-        h: heights[i],
+        h: heights[i]!,
         last: c > 0 && c === columns.length - 1,
       };
-      y += heights[i] + GAP;
+      y += heights[i]! + GAP;
       return node;
     });
   });

@@ -69,6 +69,8 @@ is `src/ui`.
 
 Easy to get wrong:
 
+- New Nuxt and Vue projects turn on `noUncheckedIndexedAccess`, so `tsconfig.json` here does too: `list[0]` can be `undefined`. Write `!` where
+  it can't be.
 - An absent boolean prop is `false`. Give it `= undefined` where "not set" means something.
 - A component with `v-if` / `v-else` roots needs `inheritAttrs: false` and `v-bind="$attrs"` on each root.
 - A declared prop that is not used is swallowed: it no longer reaches the element.

@@ -145,7 +145,7 @@ const shown = computed(() =>
             :aria-label="cart[product.id] ? undefined : content.addName(product.name)"
             @click="cart = { ...cart, [product.id]: (cart[product.id] ?? 0) + 1 }"
           >
-            <ShoppingCartStrokeIcon aria-hidden="true" />{{ cart[product.id] ? content.added(cart[product.id]) : content.add }}</Button
+            <ShoppingCartStrokeIcon aria-hidden="true" />{{ cart[product.id] ? content.added(cart[product.id]!) : content.add }}</Button
           ><span v-else class="text-caption text-fg-muted">{{ content.gone }}</span>
         </div>
       </li>

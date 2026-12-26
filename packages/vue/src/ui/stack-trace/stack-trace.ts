@@ -37,7 +37,7 @@ export function parseStack(stack: string): { name: string; message: string; fram
     // "at name (file:1:2)" or "at file:1:2" in V8, "name@file:1:2" in Firefox and Safari.
     const found = /^at (?:(.*?) \()?(.*?)(?::(\d+))?(?::(\d+))?\)?$/.exec(text) ?? /^([^\s@]*)@(.*?)(?::(\d+))?(?::(\d+))?$/.exec(text);
     if (found) {
-      const [, name, file, line, column] = found;
+      const [, name, file = "", line, column] = found;
       frames.push({
         name: name || undefined,
         file: file.replace(/^file:\/\//, ""),

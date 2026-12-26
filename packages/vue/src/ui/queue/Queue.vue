@@ -45,8 +45,8 @@ const move = (index: number, by: -1 | 1) => {
   const to = index + by;
   if (to < 0 || to >= items.length) return;
   const next = [...items];
-  [next[index], next[to]] = [next[to], next[index]];
-  focus = { id: items[index].id, action: "move" };
+  [next[index], next[to]] = [next[to]!, next[index]!];
+  focus = { id: items[index]!.id, action: "move" };
   news.value = l.value.moved(to + 1, items.length);
   onItemsChange?.(next);
 };

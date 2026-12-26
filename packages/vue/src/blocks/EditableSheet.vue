@@ -58,7 +58,7 @@ const firstSecond = computed(() => [sum(rows.value, "first"), sum(rows.value, "s
 const addRow = () => ({
   id: `row-${rows.value.length}-${saved.value.length}`,
   item: "",
-  team: content.teams[0],
+  team: content.teams[0]!,
   first: 0,
   second: 0,
   agreed: false,
@@ -74,7 +74,7 @@ const addRow = () => ({
       </div>
       <p class="text-small text-fg-muted">
         {{ content.total }}:
-        <span class="text-body font-semibold text-fg tabular-nums">{{ money.format(firstSecond[0] + firstSecond[1]) }}</span>
+        <span class="text-body font-semibold text-fg tabular-nums">{{ money.format(firstSecond[0]! + firstSecond[1]!) }}</span>
       </p>
     </div>
     <EditableGrid v-model:rows="rows" :aria-label="content.grid" :columns="COLUMNS" :on-add-row="addRow" />

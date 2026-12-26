@@ -32,7 +32,7 @@ const write = computed(() => formatter(format, locale));
 const all = computed(() => data.flatMap((d) => [d.min, d.max, ...(d.outliers ?? [])]));
 const ticks = computed(() => niceTicks(Math.min(...all.value), Math.max(...all.value)));
 const lowHigh = computed(() => [ticks.value[0], ticks.value[ticks.value.length - 1]]);
-const at = (value: number) => percent(value, lowHigh.value[0], lowHigh.value[1]);
+const at = (value: number) => percent(value, lowHigh.value[0]!, lowHigh.value[1]!);
 const list = (values: number[] = []) => values.map((value) => write.value(value)).join(", ") || "–";
 
 const points = computed(() =>
@@ -69,7 +69,7 @@ const points = computed(() =>
       :ticks="ticks"
       :tick-format="axisFormatter(format, locale, lowHigh[1])"
       :height="height"
-      :across="data.map((d, i) => ({ at: points[i].x, text: d.label }))"
+      :across="data.map((d, i) => ({ at: points[i]!.x, text: d.label }))"
     >
       <ChartPlot :title="title" :hint="words.hint" :points="points" track="x" class="h-full">
         <template #default="{ active }">

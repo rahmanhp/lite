@@ -59,9 +59,9 @@ const content = {
 
 /** One episode to listen to, with its notes and its words, and the next ones below. */
 
-const open = ref(content.episodes[0].id);
+const open = ref(content.episodes[0]!.id);
 const follows = ref(false);
-const episode = computed(() => content.episodes.find((one) => one.id === open.value) ?? content.episodes[0]);
+const episode = computed(() => content.episodes.find((one) => one.id === open.value) ?? content.episodes[0]!);
 </script>
 
 <template>

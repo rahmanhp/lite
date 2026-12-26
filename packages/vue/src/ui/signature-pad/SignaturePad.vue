@@ -94,8 +94,8 @@ function onSvgPointerdown(event: PointerEvent) {
 function onSvgPointermove(event: PointerEvent) {
   if (!drawing) return;
   const point = pointOf(event);
-  const line = lines[lines.length - 1];
-  const [x, y] = line[line.length - 1];
+  const line = lines[lines.length - 1]!;
+  const [x, y] = line[line.length - 1]!;
   // Points closer than this only make the line shake.
   if (Math.hypot(point[0] - x, point[1] - y) < 3) return;
   show([...lines.slice(0, -1), [...line, point]]);

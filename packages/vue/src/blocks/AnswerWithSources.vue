@@ -49,7 +49,7 @@ const { answer, sources } = content;
       </Reasoning>
       <p v-for="part in answer" :key="part.text">
         {{ part.text }}
-        <SourceMark :source="sources[part.source]" :number="part.source + 1" />
+        <SourceMark :source="sources[part.source]!" :number="part.source + 1" />
       </p>
     </Message>
     <div class="flex flex-col gap-2 border-t border-line pt-4">

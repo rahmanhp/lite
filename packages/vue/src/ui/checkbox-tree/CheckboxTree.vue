@@ -69,13 +69,13 @@ const focus = (itemId: string | null | undefined) => {
   list.value?.querySelector<HTMLElement>(`[id="${CSS.escape(`${id}-${itemId}`)}"]`)?.focus();
 };
 const onKeyDown = (event: KeyboardEvent, at: number) => {
-  const { item, parent } = rows.value[at];
+  const { item, parent } = rows.value[at]!;
   const open = Boolean(item.children?.length) && expanded.value.includes(item.id);
   if (event.metaKey || event.ctrlKey || event.altKey) return;
   if (event.key === "ArrowDown") focus(rows.value[at + 1]?.item.id);
   else if (event.key === "ArrowUp") focus(rows.value[at - 1]?.item.id);
-  else if (event.key === "Home") focus(rows.value[0].item.id);
-  else if (event.key === "End") focus(rows.value[rows.value.length - 1].item.id);
+  else if (event.key === "Home") focus(rows.value[0]!.item.id);
+  else if (event.key === "End") focus(rows.value[rows.value.length - 1]!.item.id);
   else if (event.key === "ArrowRight") {
     if (open) focus(rows.value[at + 1]?.item.id);
     else if (item.children?.length) setOpen(item, true);

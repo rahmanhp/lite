@@ -42,7 +42,8 @@ A function that can't work on the server throws an error that says what to do in
 ## Traps
 
 - Astro draws a slot when it is reached, and a parent can't read its children: a part that gives something to its children
-  uses `Provide.astro` (`src/lib/context.ts`, on `AsyncLocalStorage`; Cloudflare needs `nodejs_compat`).
+  uses `Provide.astro` (`src/lib/context.ts`, on `AsyncLocalStorage`; Cloudflare needs
+  `nodejs_compat` for a compatibility date before `2026-08-04`).
 - Scripts vanish from the installed package when `sideEffects` in `package.json` doesn't list them.
 - Never import from `preact/compat` in an `.astro` file.
 - `.tsx` files start with `/** @jsxImportSource preact */`, so a project can use React next to Lite.

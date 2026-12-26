@@ -25,7 +25,7 @@ watchPostEffect((onCleanup) => {
   let waits = false;
   const observer = new IntersectionObserver(
     ([entry]) => {
-      if (entry.isIntersecting) {
+      if (entry?.isIntersecting) {
         if (waits) counting.value = false;
         observer.disconnect();
       } else if (!waits) {

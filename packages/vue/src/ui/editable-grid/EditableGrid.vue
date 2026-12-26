@@ -69,8 +69,8 @@ const save = (next: GridRow[]) => {
   rows.value = next;
 };
 const set = (cell: Cell, value: GridValue) => {
-  const column = columns[cell.column];
-  if (column.readOnly || rows.value[cell.row][column.key] === value) return;
+  const column = columns[cell.column]!;
+  if (column.readOnly || rows.value[cell.row]![column.key] === value) return;
   save(rows.value.map((row, i) => (i === cell.row ? { ...row, [column.key]: value } : row)));
 };
 const go = (row: number, column: number) => {
@@ -78,16 +78,16 @@ const go = (row: number, column: number) => {
   active.value = { row: Math.min(rows.value.length - 1, Math.max(0, row)), column: Math.min(columns.length - 1, Math.max(0, column)) };
 };
 const edit = (cell: Cell, text?: string) => {
-  const column = columns[cell.column];
+  const column = columns[cell.column]!;
   if (column.readOnly) return;
-  const value = rows.value[cell.row][column.key];
+  const value = rows.value[cell.row]![column.key];
   if (column.type === "checkbox") set(cell, value !== true);
   else draft.value = text ?? String(value ?? "");
 };
 /** Saves what was typed; text that is no number or no option is dropped. */
 const commit = (text = draft.value) => {
   if (text === null) return;
-  const value = parse(columns[at.value.column], text);
+  const value = parse(columns[at.value.column]!, text);
   draft.value = null;
   if (value !== undefined) set(at.value, value);
 };
@@ -126,17 +126,17 @@ const onKeyDown = (event: KeyboardEvent) => {
   else if (key === "PageUp") go(at.value.row - 10, at.value.column);
   else if (key === "Enter" || key === "F2") edit(at.value);
   else if (key === "Delete" || key === "Backspace")
-    set(at.value, columns[at.value.column].type === "checkbox" ? false : columns[at.value.column].type === "number" ? null : "");
-  else if (key === " " && columns[at.value.column].type === "checkbox") edit(at.value);
+    set(at.value, columns[at.value.column]!.type === "checkbox" ? false : columns[at.value.column]!.type === "number" ? null : "");
+  else if (key === " " && columns[at.value.column]!.type === "checkbox") edit(at.value);
   // A list of options opens instead of taking the letter.
-  else if (key.length === 1 && columns[at.value.column].type !== "checkbox")
-    edit(at.value, columns[at.value.column].type === "select" ? undefined : key);
+  else if (key.length === 1 && columns[at.value.column]!.type !== "checkbox")
+    edit(at.value, columns[at.value.column]!.type === "select" ? undefined : key);
   else return;
   event.preventDefault();
 };
 const onCopy = (event: ClipboardEvent) => {
   if (editing.value || rows.value.length === 0) return;
-  event.clipboardData?.setData("text/plain", String(rows.value[at.value.row][columns[at.value.column].key] ?? ""));
+  event.clipboardData?.setData("text/plain", String(rows.value[at.value.row]![columns[at.value.column]!.key] ?? ""));
   event.preventDefault();
 };
 /** Cells from a spreadsheet: tabs between columns, a new line for each row. */
@@ -153,7 +153,7 @@ const onPaste = (event: ClipboardEvent) => {
       if (!cells) return row;
       const next = { ...row };
       cells.forEach((text, c) => {
-        const column = columns[at.value.column + c];
+        const column = columns[at.value.column + c]!;
         const value = column && !column.readOnly ? parse(column, text) : undefined;
         if (value !== undefined) next[column.key] = value;
       });

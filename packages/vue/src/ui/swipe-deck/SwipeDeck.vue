@@ -78,7 +78,7 @@ const hold = computed(() => ({
 }));
 const sure = computed(() => Math.min(1, Math.abs(x.value) / FAR));
 // The last card that left stays for its way out; the next two show behind the top one.
-const leaving = computed(() => gone.value[gone.value.length - 1]);
+const leaving = computed(() => gone.value[gone.value.length - 1]!);
 const drawn = computed(() => [...cards.filter((card) => card.id === leaving.value?.id), ...left.value.slice(0, 3)]);
 
 function onDivKeydown(event: KeyboardEvent) {

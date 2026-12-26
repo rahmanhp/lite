@@ -55,7 +55,7 @@ const first = computed(() => all.value.first.filter(matches));
 const rows = computed(() => [...first.value, ...all.value.rest.filter(matches)]);
 const activeOption = useActiveOption(
   () => rows.value.length,
-  (index) => emit("pick", rows.value[index].code),
+  (index) => emit("pick", rows.value[index]!.code),
   list,
 );
 
@@ -73,7 +73,7 @@ function onInputInput(event: Event) {
       aria-expanded="true"
       aria-autocomplete="list"
       :aria-controls="`${id}-list`"
-      :aria-activedescendant="activeOption.active.value < 0 ? undefined : `${id}-${rows[activeOption.active.value].code}`"
+      :aria-activedescendant="activeOption.active.value < 0 ? undefined : `${id}-${rows[activeOption.active.value]!.code}`"
       :aria-label="l.search"
       :placeholder="l.search"
       autocomplete="off"

@@ -30,7 +30,7 @@ function onUlKeydown(event: KeyboardEvent) {
   ];
   if (next === undefined) return;
   event.preventDefault();
-  emit("pick", options[next].value);
+  emit("pick", options[next]!.value);
 }
 </script>
 

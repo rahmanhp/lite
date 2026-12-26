@@ -75,7 +75,7 @@ const content = {
 const color = ref("blue");
 const saved = ref(false);
 const added = ref(false);
-const labelImages = computed(() => content.colors[color.value]);
+const labelImages = computed(() => content.colors[color.value]!);
 
 function onToggleGroupUpdateModelValue(value: string) {
   if (!value) return;

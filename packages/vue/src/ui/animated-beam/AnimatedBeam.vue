@@ -33,12 +33,11 @@ watchPostEffect((onCleanup) => {
     const base = box.getBoundingClientRect();
     const center = (element: HTMLElement) => {
       const r = element.getBoundingClientRect();
-      return [r.left - base.left - box.clientLeft + r.width / 2, r.top - base.top - box.clientTop + r.height / 2].map(
-        (n) => Math.round(n * 10) / 10,
-      );
+      const round = (n: number) => Math.round(n * 10) / 10;
+      return { x: round(r.left - base.left - box.clientLeft + r.width / 2), y: round(r.top - base.top - box.clientTop + r.height / 2) };
     };
-    const [[x1, y1], [x2, y2]] = [center(a), center(b)];
-    line.value = `M ${x1},${y1} Q ${(x1 + x2) / 2},${(y1 + y2) / 2 - bend} ${x2},${y2}`;
+    const [start, end] = [center(a), center(b)];
+    line.value = `M ${start.x},${start.y} Q ${(start.x + end.x) / 2},${(start.y + end.y) / 2 - bend} ${end.x},${end.y}`;
   };
   const frame = requestAnimationFrame(measure);
   const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);

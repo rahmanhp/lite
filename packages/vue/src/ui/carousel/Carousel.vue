@@ -39,7 +39,7 @@ let shown = 0;
 
 const step = (box: HTMLElement) => {
   const [first, second] = box.children as unknown as HTMLElement[];
-  return second ? second.offsetLeft - first.offsetLeft : box.clientWidth;
+  return first && second ? second.offsetLeft - first.offsetLeft : box.clientWidth;
 };
 watchPostEffect((onCleanup) => {
   const box = track.value;

@@ -250,7 +250,7 @@ const onSelect = (event: Event, part: "month" | "year") => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="week in cells" :key="week[0].iso" class="flex">
+            <tr v-for="week in cells" :key="week[0]!.iso" class="flex">
               <td
                 v-for="cell in week"
                 :key="cell.iso"

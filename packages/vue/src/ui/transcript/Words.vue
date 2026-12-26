@@ -22,7 +22,7 @@ const starts = computed(() => words.value.map((_, i) => words.value.slice(0, i).
   <span
     v-for="(word, i) in words"
     :key="i"
-    :class="cn('transition-colors duration-(--duration-slow)', starts[i] < said ? 'text-fg' : 'text-fg-muted')"
+    :class="cn('transition-colors duration-(--duration-slow)', starts[i]! < said ? 'text-fg' : 'text-fg-muted')"
     >{{ word }}</span
   >
 </template>

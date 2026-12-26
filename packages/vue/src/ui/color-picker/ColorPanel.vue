@@ -62,7 +62,7 @@ const onKeyDown = (event: KeyboardEvent) => {
   if (!move) return;
   event.preventDefault();
   const keep = (n: number) => Math.min(1, Math.max(0, Math.round(n * 100) / 100));
-  change({ ...hsv.value, s: keep(hsv.value.s + move[0]), v: keep(hsv.value.v + move[1]) });
+  change({ ...hsv.value, s: keep(hsv.value.s + move[0]!), v: keep(hsv.value.v + move[1]!) });
 };
 const pick = async () => {
   const Dropper = (window as EyeDropperWindow).EyeDropper;
@@ -80,7 +80,7 @@ const thumb =
   "block size-4.5 rounded-full border-2 border-(--liteds-white) shadow-md outline-1 outline-fg/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function onSliderRootUpdateModelValue(next: number[] | undefined) {
-  if (next) change({ ...hsv.value, h: next[0] });
+  if (next) change({ ...hsv.value, h: next[0]! });
 }
 
 function onInputInput(event: Event) {

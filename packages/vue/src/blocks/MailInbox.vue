@@ -80,11 +80,11 @@ type Gone = { id: string; how: keyof typeof content.gone };
 
 /** A mailbox: search, read and answer. Swipe a mail to archive or delete it, and bring it back when it was a slip. */
 
-const open = ref(content.mails[0].id);
+const open = ref(content.mails[0]!.id);
 // On narrow screens only one side shows: the list, or the open mail.
 const reading = ref(false);
 const query = ref("");
-const read = shallowRef<string[]>([content.mails[0].id]);
+const read = shallowRef<string[]>([content.mails[0]!.id]);
 const starred = shallowRef<string[]>(["venue"]);
 const gone = shallowRef<Gone[]>([]);
 const mails = computed(() =>
@@ -94,7 +94,7 @@ const mails = computed(() =>
       `${mail.from} ${mail.subject}`.toLowerCase().includes(query.value.trim().toLowerCase()),
   ),
 );
-const mail = computed(() => mails.value.find((one) => one.id === open.value) ?? mails.value[0]);
+const mail = computed(() => mails.value.find((one) => one.id === open.value) ?? mails.value[0]!);
 const last = computed(() => gone.value.at(-1));
 const drop = (id: string, how: Gone["how"]) => {
   gone.value = [...gone.value, { id, how }];

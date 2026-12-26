@@ -44,7 +44,7 @@ const steps = computed(() =>
 const all = computed(() => steps.value.flatMap((step) => [step.from, step.to]));
 const ticks = computed(() => niceTicks(Math.min(0, ...all.value), Math.max(0, ...all.value)));
 const minMax = computed(() => [ticks.value[0], ticks.value[ticks.value.length - 1]]);
-const at = (value: number) => percent(value, minMax.value[0], minMax.value[1]);
+const at = (value: number) => percent(value, minMax.value[0]!, minMax.value[1]!);
 const text = (step: Step) => (step.total ? write.value(step.to) : change(step.to - step.from));
 
 const points = computed(() =>
@@ -71,7 +71,7 @@ const points = computed(() =>
       :ticks="ticks"
       :tick-format="axisFormatter(format, locale, minMax[1])"
       :height="height"
-      :across="steps.map((step, i) => ({ at: points[i].x, text: step.label }))"
+      :across="steps.map((step, i) => ({ at: points[i]!.x, text: step.label }))"
     >
       <ChartPlot :title="title" :hint="words.hint" :points="points" track="x" class="h-full">
         <template #default="{ active }">

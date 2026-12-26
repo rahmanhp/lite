@@ -20,7 +20,7 @@ export const read = (id: string, label: string, lines: string): EmojiGroup => ({
     .split("\n")
     .map((line) => {
       const at = line.indexOf(" ");
-      const [name, words] = line.slice(at + 1).split("|");
+      const [name = "", words] = line.slice(at + 1).split("|");
       return { emoji: line.slice(0, at), name, words };
     }),
 });

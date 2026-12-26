@@ -41,7 +41,7 @@ const state = ref<"idle" | "on" | "ended">("idle");
 const muted = ref(false);
 const button = useTemplateRef<ComponentPublicInstance>("button");
 const { talk } = content;
-const last = talk[talk.length - 1].end;
+const last = talk[talk.length - 1]!.end;
 const on = computed(() => state.value === "on" && time.value < last + 1);
 
 watchPostEffect((onCleanup) => {
@@ -52,7 +52,7 @@ watchPostEffect((onCleanup) => {
 
 const now = computed(() => talk.find((part) => time.value >= part.start && time.value < part.end));
 const said = computed(() => talk.filter((part) => part.start <= time.value));
-const latest = computed(() => said.value[said.value.length - 1]);
+const latest = computed(() => said.value[said.value.length - 1]!);
 const status = computed<VoiceOrbStatus>(() =>
   state.value !== "on" || !on.value
     ? "idle"

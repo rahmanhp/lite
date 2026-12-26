@@ -47,7 +47,7 @@ export function fireConfetti({ x, y, count = 90, spread = 70, colors }: Confetti
       w: 6 + Math.random() * 5,
       h: 8 + Math.random() * 6,
       round: i % 4 === 0,
-      color: paint[i % paint.length],
+      color: paint[i % paint.length]!,
     };
   });
   const LIFE = 2.6;

@@ -37,7 +37,7 @@ const steps = computed(() =>
     width: (d.value / first.value) * 100,
     next: ((data[i + 1]?.value ?? d.value) / first.value) * 100,
     ofFirst: share.value(d.value / first.value),
-    ofPrevious: i > 0 && data[i - 1].value > 0 ? share.value(d.value / data[i - 1].value) : "–",
+    ofPrevious: i > 0 && data[i - 1]!.value > 0 ? share.value(d.value / data[i - 1]!.value) : "–",
   })),
 );
 </script>

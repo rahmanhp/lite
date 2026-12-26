@@ -55,7 +55,7 @@ const say = (text: string, id: unknown) =>
 
 const move = (from: number, to: number) => {
   if (to < 0 || to >= items.value.length) return;
-  const { label } = items.value[from];
+  const { label } = items.value[from]!;
   keepFocus();
   items.value = arrayMove(items.value, from, to);
   said.value = fill(l.value.moved, { name: label, position: to + 1, total: items.value.length });

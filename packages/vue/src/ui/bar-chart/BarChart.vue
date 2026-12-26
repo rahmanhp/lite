@@ -58,7 +58,7 @@ const minMax = computed(() => [ticks.value[0], ticks.value[ticks.value.length - 
 const points = computed(() =>
   data.map((d, i) => ({
     x: ((i + 0.5) / data.length) * 100,
-    y: 100 - percent(Math.max(0, ...bars.value[i].flat()), minMax.value[0], minMax.value[1]),
+    y: 100 - percent(Math.max(0, ...bars.value[i]!.flat()), minMax.value[0]!, minMax.value[1]!),
     label: d.label,
     rows: [
       ...series.map((name, s) => ({
@@ -89,7 +89,7 @@ const points = computed(() =>
       :ticks="ticks"
       :tick-format="axisFormatter(format, locale, minMax[1])"
       :height="height"
-      :across="data.map((d, i) => ({ at: points[i].x, text: d.label }))"
+      :across="data.map((d, i) => ({ at: points[i]!.x, text: d.label }))"
     >
       <ChartPlot :title="title" :hint="words.hint" :points="points" track="x" class="h-full">
         <template #default="{ active }">
@@ -98,9 +98,9 @@ const points = computed(() =>
           <div class="absolute inset-0 flex">
             <div v-for="(group, i) in bars" :key="i" class="flex min-w-0 flex-1 justify-center">
               <div class="flex w-3/4 justify-center gap-0.5">
-                <BarSlot v-if="stacked" :bars="group" :min="minMax[0]" :max="minMax[1]" />
+                <BarSlot v-if="stacked" :bars="group" :min="minMax[0]!" :max="minMax[1]!" />
                 <template v-else>
-                  <BarSlot v-for="(bar, s) in group" :key="s" :bars="[bar]" :first="s" :min="minMax[0]" :max="minMax[1]" />
+                  <BarSlot v-for="(bar, s) in group" :key="s" :bars="[bar]" :first="s" :min="minMax[0]!" :max="minMax[1]!" />
                 </template>
               </div>
             </div>

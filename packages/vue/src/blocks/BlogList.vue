@@ -63,8 +63,8 @@ const COVERS = [
           class="relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-bg transition-colors hover:bg-muted has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring"
         >
           <!-- A cover in your colors: put your picture here. -->
-          <div v-if="i === 0" aria-hidden="true" :class="`flex min-h-40 flex-1 items-center justify-center ${COVERS[i].color}`">
-            <component :is="COVERS[i].Icon" class="size-12" />
+          <div v-if="i === 0" aria-hidden="true" :class="`flex min-h-40 flex-1 items-center justify-center ${COVERS[i]!.color}`">
+            <component :is="COVERS[i]!.Icon" class="size-12" />
           </div>
           <div class="flex flex-col gap-2 p-5">
             <Badge variant="outline" class="self-start">{{ post.tag }}</Badge>

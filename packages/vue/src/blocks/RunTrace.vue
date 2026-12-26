@@ -85,7 +85,7 @@ const inside = (agent: AgentNode): string[] => [agent.id, ...(agent.children ?? 
 
 /** One finished run, step by step: which agent did what, how long it took and what failed. Pick an agent to see only its steps. */
 
-const agent = ref(content.tree[0].id);
+const agent = ref(content.tree[0]!.id);
 const find = (nodes: readonly AgentNode[]): AgentNode | undefined =>
   nodes.find((node) => node.id === agent.value) ?? nodes.map((node) => find(node.children ?? [])).find(Boolean);
 const chosen = computed(() => find(content.tree));

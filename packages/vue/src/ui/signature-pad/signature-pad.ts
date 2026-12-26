@@ -20,14 +20,15 @@ export type Point = [number, number];
 /** A smooth line through the points: each one bends the curve to the middle of the next. */
 export function toPath(points: Point[]) {
   const [first, ...rest] = points;
+  if (!first) return "";
   // A dot, as on an i, is a line with no length and round ends.
   if (rest.length === 0) return `M${first[0]} ${first[1]}h.1`;
   let path = `M${first[0]} ${first[1]}`;
   points.slice(1, -1).forEach(([x, y], i) => {
-    const [nextX, nextY] = points[i + 2];
+    const [nextX, nextY] = points[i + 2]!;
     path += `Q${x} ${y} ${((x + nextX) / 2).toFixed(1)} ${((y + nextY) / 2).toFixed(1)}`;
   });
-  const [x, y] = points[points.length - 1];
+  const [x, y] = points[points.length - 1]!;
   return `${path}L${x} ${y}`;
 }
 

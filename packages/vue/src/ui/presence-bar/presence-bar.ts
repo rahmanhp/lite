@@ -23,4 +23,4 @@ export type PresentPerson = PickablePerson & {
 export const COLORS = Object.keys(personColors) as PersonColor[];
 
 /** People without a color get one by their place. */
-export const colorOf = (person: PresentPerson, i: number) => personColors[person.color ?? COLORS[i % COLORS.length]];
+export const colorOf = (person: PresentPerson, i: number) => personColors[person.color ?? COLORS[i % COLORS.length]!];

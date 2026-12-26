@@ -60,7 +60,7 @@ const onKeyDown = (event: KeyboardEvent) => {
   const index = Number(event.key) - 1;
   if (!/^[1-9]$/.test(event.key) || index >= answers.length) return;
   event.preventDefault();
-  pick(answers[index]);
+  pick(answers[index]!);
   (event.currentTarget as HTMLElement).querySelectorAll("input")[index]?.focus();
 };
 

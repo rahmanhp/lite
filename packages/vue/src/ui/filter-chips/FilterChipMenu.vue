@@ -45,7 +45,7 @@ const on = computed(() => options.filter((option) => value.value.includes(option
       data-slot="filter-chip-menu"
       :class="cn(chip(on.length > 0), 'gap-1.5 pr-2.5 data-[state=open]:border-link', className)"
       v-bind="$attrs"
-      >{{ label }}<span v-if="on.length > 0" class="max-w-40 truncate font-regular">{{ on.length === 1 ? on[0].label : on.length }}</span>
+      >{{ label }}<span v-if="on.length > 0" class="max-w-40 truncate font-regular">{{ on.length === 1 ? on[0]!.label : on.length }}</span>
       <ChevronDownStrokeIcon aria-hidden="true" class="size-3.5!" />
     </DropdownMenuTrigger>
     <DropdownMenuPortal>

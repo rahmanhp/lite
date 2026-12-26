@@ -66,7 +66,7 @@ const open = ref(false);
 const events = computed<CalendarEvent[]>(() =>
   content.events
     .filter((event) => !hidden.value.includes(event.calendar))
-    .map((event) => ({ ...event, tone: content.calendars[event.calendar].tone })),
+    .map((event) => ({ ...event, tone: content.calendars[event.calendar]!.tone })),
 );
 const event = computed(() => content.events.find((one) => one.id === chosen.value));
 const time = (text: string) => clock.format(new Date(text));
@@ -98,7 +98,7 @@ function onEventCalendarEventSelect(one: CalendarEvent) {
         <template v-if="event">
           <SheetHeader>
             <SheetTitle>{{ event.title }}</SheetTitle>
-            <SheetDescription>{{ content.calendars[event.calendar].label }}</SheetDescription>
+            <SheetDescription>{{ content.calendars[event.calendar]!.label }}</SheetDescription>
           </SheetHeader>
           <div class="flex flex-col gap-1 text-small">
             <p class="font-medium">{{ day.format(new Date(event.start.includes("T") ? event.start : `${event.start}T00:00`)) }}</p>

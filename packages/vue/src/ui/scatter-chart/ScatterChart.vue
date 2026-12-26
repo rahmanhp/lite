@@ -41,8 +41,8 @@ const writeY = computed(() => formatter(format, locale));
 const dots = computed(() => series.flatMap((group, s) => group.points.map((point) => ({ ...point, s, name: point.label ?? group.name }))));
 const across = computed(() => niceTicks(Math.min(...dots.value.map((dot) => dot.x)), Math.max(...dots.value.map((dot) => dot.x))));
 const ticks = computed(() => niceTicks(Math.min(...dots.value.map((dot) => dot.y)), Math.max(...dots.value.map((dot) => dot.y))));
-const x = (value: number) => percent(value, across.value[0], across.value[across.value.length - 1]);
-const y = (value: number) => 100 - percent(value, ticks.value[0], ticks.value[ticks.value.length - 1]);
+const x = (value: number) => percent(value, across.value[0]!, across.value[across.value.length - 1]!);
+const y = (value: number) => 100 - percent(value, ticks.value[0]!, ticks.value[ticks.value.length - 1]!);
 const tickX = computed(() => axisFormatter(xFormat, locale, across.value.at(-1)));
 </script>
 

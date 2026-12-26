@@ -60,7 +60,7 @@ export function ansi(text: string): VNodeChild[] {
       else if (code === 22) [bold, dim] = [false, false];
       else if (code === 39) color = "";
       // The bright colors (91 to 96) look the same as the normal ones.
-      else if (COLORS[code] || COLORS[code - 60]) color = COLORS[code] ?? COLORS[code - 60];
+      else if (COLORS[code] || COLORS[code - 60]) color = COLORS[code] ?? COLORS[code - 60]!;
     }
   }
   push(text.length);

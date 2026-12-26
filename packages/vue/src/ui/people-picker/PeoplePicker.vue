@@ -72,7 +72,7 @@ const remove = (person: PickablePerson) => {
   said.value = fill(l.value.removed, { name: person.name });
 };
 const toggle = (index: number) => {
-  const person = rows.value[index];
+  const person = rows.value[index]!;
   if (value.value.includes(person.id)) remove(person);
   else {
     if (max > 1 && value.value.length >= max) return;
@@ -152,7 +152,7 @@ function onPopoverContentInteractOutside(event: CustomEvent) {
           :aria-expanded="open"
           aria-autocomplete="list"
           :aria-controls="open ? `${id}-list` : undefined"
-          :aria-activedescendant="open && activeOption.active.value >= 0 ? `${id}-${rows[activeOption.active.value].id}` : undefined"
+          :aria-activedescendant="open && activeOption.active.value >= 0 ? `${id}-${rows[activeOption.active.value]!.id}` : undefined"
           autocomplete="off"
           :value="query"
           :disabled="disabled"

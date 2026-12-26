@@ -112,7 +112,7 @@ const reset = () => {
                 <h3 class="text-small font-semibold">{{ part.title }}</h3>
                 <p class="text-small text-fg-muted">
                   {{ part.text }}
-                  <SourceMark :source="sources[part.source]" :number="part.source + 1" />
+                  <SourceMark :source="sources[part.source]!" :number="part.source + 1" />
                 </p>
               </section>
             </article>

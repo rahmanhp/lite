@@ -82,7 +82,7 @@ watchPostEffect((onCleanup) => {
   sizes.observe(canvas);
   const view = new IntersectionObserver((entries) => {
     cancelAnimationFrame(frame);
-    if (!calm.value && entries[entries.length - 1].isIntersecting) loop();
+    if (!calm.value && entries[entries.length - 1]!.isIntersecting) loop();
   });
   view.observe(canvas);
   // Still dots need a new color too when the theme changes.

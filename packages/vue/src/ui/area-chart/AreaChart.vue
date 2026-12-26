@@ -49,12 +49,12 @@ const all = computed(() => layers.value.flat(2));
 const ticks = computed(() => niceTicks(Math.min(0, ...all.value), Math.max(0, ...all.value)));
 const minMax = computed(() => [ticks.value[0], ticks.value[ticks.value.length - 1]]);
 const x = (i: number) => (data.length > 1 ? (i / (data.length - 1)) * 100 : 50);
-const y = (value: number) => 100 - percent(value, minMax.value[0], minMax.value[1]);
+const y = (value: number) => 100 - percent(value, minMax.value[0]!, minMax.value[1]!);
 
 const points = computed(() =>
   data.map((d, i) => ({
     x: x(i),
-    y: Math.min(...layers.value.map((layer) => y(layer[i][1]))),
+    y: Math.min(...layers.value.map((layer) => y(layer[i]![1]))),
     label: d.label,
     rows: [
       ...series.map((name, s) => ({
@@ -120,7 +120,7 @@ const points = computed(() =>
               v-for="(layer, s) in layers"
               :key="s"
               :class="cn('absolute size-2 -translate-1/2 rounded-full bg-current ring-2 ring-bg', seriesTone(s))"
-              :style="{ left: `${x(active)}%`, top: `${y(layer[active][1])}%` }"
+              :style="{ left: `${x(active)}%`, top: `${y(layer[active]![1])}%` }"
             ></span>
           </template>
         </template>

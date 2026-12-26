@@ -82,8 +82,8 @@ const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFracti
 /** This month next to another one: every number with its change, and the chosen one week by week. */
 
 const compare = ref<Compare>("month");
-const selected = ref(METRICS[0].id);
-const metric = computed(() => METRICS.find((one) => one.id === selected.value) ?? METRICS[0]);
+const selected = ref(METRICS[0]!.id);
+const metric = computed(() => METRICS.find((one) => one.id === selected.value) ?? METRICS[0]!);
 </script>
 
 <template>
@@ -107,7 +107,7 @@ const metric = computed(() => METRICS.find((one) => one.id === selected.value) ?
       :title="metric.label"
       :series="[content.now, content.periods[compare]]"
       :format="metric.format"
-      :data="content.weeks.map((label, i) => ({ label, values: [metric.now[i], metric[compare][i]] }))"
+      :data="content.weeks.map((label, i) => ({ label, values: [metric.now[i]!, metric[compare][i]!] }))"
     />
     <p class="text-caption text-fg-muted">{{ content.hint }}</p>
     <Table>
@@ -132,24 +132,24 @@ const metric = computed(() => METRICS.find((one) => one.id === selected.value) ?
             </button>
           </TableCell>
           <TableCell class="text-right tabular-nums">
-            {{ new Intl.NumberFormat("en-US", one.format).format([one.total(one.now), one.total(one[compare])][0]) }}
+            {{ new Intl.NumberFormat("en-US", one.format).format([one.total(one.now), one.total(one[compare])][0]!) }}
           </TableCell>
           <TableCell class="hidden text-right text-fg-muted tabular-nums @min-[34rem]:table-cell">
-            {{ new Intl.NumberFormat("en-US", one.format).format([one.total(one.now), one.total(one[compare])][1]) }}
+            {{ new Intl.NumberFormat("en-US", one.format).format([one.total(one.now), one.total(one[compare])][1]!) }}
           </TableCell>
           <TableCell class="text-right">
             <Badge
               :variant="
                 (
                   one.lowerIsBetter
-                    ? [one.total(one.now), one.total(one[compare])][0] / [one.total(one.now), one.total(one[compare])][1] - 1 < 0
-                    : [one.total(one.now), one.total(one[compare])][0] / [one.total(one.now), one.total(one[compare])][1] - 1 > 0
+                    ? [one.total(one.now), one.total(one[compare])][0]! / [one.total(one.now), one.total(one[compare])][1]! - 1 < 0
+                    : [one.total(one.now), one.total(one[compare])][0]! / [one.total(one.now), one.total(one[compare])][1]! - 1 > 0
                 )
                   ? 'success'
                   : 'danger'
               "
             >
-              {{ percent.format([one.total(one.now), one.total(one[compare])][0] / [one.total(one.now), one.total(one[compare])][1] - 1) }}
+              {{ percent.format([one.total(one.now), one.total(one[compare])][0]! / [one.total(one.now), one.total(one[compare])][1]! - 1) }}
             </Badge>
           </TableCell>
         </TableRow>

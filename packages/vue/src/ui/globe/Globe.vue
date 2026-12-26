@@ -78,7 +78,7 @@ watchPostEffect((onCleanup) => {
   };
   const view = new IntersectionObserver((entries) => {
     cancelAnimationFrame(frame);
-    if (entries[entries.length - 1].isIntersecting) loop();
+    if (entries[entries.length - 1]!.isIntersecting) loop();
   });
   view.observe(canvas);
   onCleanup(() => {

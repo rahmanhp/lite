@@ -87,7 +87,7 @@ const fits = (row: (typeof ROWS)[number], rule: FilterRule | FilterGroup): boole
 
 const views = shallowRef(VIEWS);
 const view = ref("trials");
-const filter = shallowRef(VIEWS[1].filter);
+const filter = shallowRef(VIEWS[1]!.filter);
 const saving = ref(false);
 const name = ref("");
 const changed = computed(() => views.value.find((one) => one.id === view.value)?.filter !== filter.value);

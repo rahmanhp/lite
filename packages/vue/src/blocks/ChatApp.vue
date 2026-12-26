@@ -66,7 +66,7 @@ const turns = shallowRef(content.turns);
 const open = ref("launch");
 const drawer = ref(false);
 const draft = ref("");
-const model = ref(content.models[0].id);
+const model = ref(content.models[0]!.id);
 // The reply being written: how many words are on screen. The example plays it; stream your model here instead.
 const reply = shallowRef<{ chat: string; words: number } | null>(null);
 let count = 0;

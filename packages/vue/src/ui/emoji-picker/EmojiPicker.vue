@@ -49,7 +49,7 @@ const shown = computed<EmojiGroup[]>(() =>
 );
 const starts = computed(() => shown.value.map((_, i) => shown.value.slice(0, i).reduce((sum, g) => sum + g.emojis.length, 0)));
 const flat = computed(() => shown.value.flatMap((g) => g.emojis));
-const current = computed(() => flat.value[Math.min(active.value, flat.value.length - 1)]);
+const current = computed(() => flat.value[Math.min(active.value, flat.value.length - 1)]!);
 
 const move = (to: number) => {
   const next = Math.min(flat.value.length - 1, Math.max(0, to));
@@ -66,21 +66,21 @@ const move = (to: number) => {
 const onKeyDown = (event: KeyboardEvent) => {
   if (event.isComposing || flat.value.length === 0) return;
   const g = starts.value.findLastIndex((start) => start <= active.value);
-  const column = (active.value - starts.value[g]) % COLUMNS;
-  const size = shown.value[g].emojis.length;
+  const column = (active.value - starts.value[g]!) % COLUMNS;
+  const size = shown.value[g]!.emojis.length;
   if (event.key === "Enter") emit("select", current.value.emoji);
   else if (event.key === "ArrowRight") move(active.value + 1);
   else if (event.key === "ArrowLeft") move(active.value - 1);
   else if (event.key === "ArrowDown") {
     const next = active.value + COLUMNS;
-    if (next < starts.value[g] + size) move(next);
-    else if (Math.floor((active.value - starts.value[g]) / COLUMNS) < Math.floor((size - 1) / COLUMNS)) move(starts.value[g] + size - 1);
-    else if (shown.value[g + 1]) move(Math.min(starts.value[g + 1] + column, starts.value[g + 1] + shown.value[g + 1].emojis.length - 1));
+    if (next < starts.value[g]! + size) move(next);
+    else if (Math.floor((active.value - starts.value[g]!) / COLUMNS) < Math.floor((size - 1) / COLUMNS)) move(starts.value[g]! + size - 1);
+    else if (shown.value[g + 1]) move(Math.min(starts.value[g + 1]! + column, starts.value[g + 1]! + shown.value[g + 1]!.emojis.length - 1));
   } else if (event.key === "ArrowUp") {
-    if (active.value - COLUMNS >= starts.value[g]) move(active.value - COLUMNS);
+    if (active.value - COLUMNS >= starts.value[g]!) move(active.value - COLUMNS);
     else if (g > 0) {
-      const last = shown.value[g - 1].emojis.length - 1;
-      move(starts.value[g - 1] + Math.min(last, last - (last % COLUMNS) + column));
+      const last = shown.value[g - 1]!.emojis.length - 1;
+      move(starts.value[g - 1]! + Math.min(last, last - (last % COLUMNS) + column));
     }
   } else return;
   event.preventDefault();
@@ -90,7 +90,7 @@ const jump = (to: EmojiGroup) => {
   const heading = document.getElementById(`${id}-${to.id}`)?.parentElement;
   if (heading && list.value) list.value.scrollTop = heading.offsetTop;
   group.value = to.id;
-  active.value = starts.value[groups.indexOf(to)];
+  active.value = starts.value[groups.indexOf(to)]!;
   field.value?.focus({ preventScroll: true });
 };
 
@@ -163,16 +163,16 @@ function onDivScroll(event: Event) {
           <span
             v-for="(item, j) in g.emojis"
             :key="item.emoji"
-            :id="`${id}-${starts[i] + j}`"
+            :id="`${id}-${starts[i]! + j}`"
             role="option"
-            :aria-selected="starts[i] + j === active"
+            :aria-selected="starts[i]! + j === active"
             :aria-label="item.name"
-            @pointermove="starts[i] + j !== active && (active = starts[i] + j)"
+            @pointermove="starts[i]! + j !== active && (active = starts[i]! + j)"
             @click="emit('select', item.emoji)"
             :class="
               cn(
                 'flex h-9 cursor-pointer items-center justify-center rounded-md text-h4 leading-none select-none active:scale-90',
-                starts[i] + j === active && 'bg-muted',
+                starts[i]! + j === active && 'bg-muted',
               )
             "
           >

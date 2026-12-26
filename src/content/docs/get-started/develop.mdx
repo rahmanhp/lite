@@ -50,6 +50,14 @@ Every Web component and block is there for Vue, with the same names, variants an
 | An element in a prop, such as `icon={…}` | A slot with the same name, such as `#icon` |
 | `asChild` | `as-child` |
 
+In a Nuxt project, `init` also changes `nuxt.config.ts`, so that Nuxt reads only the `.vue` files in `components`. Without that line it warns about files with the same name:
+
+```ts
+export default defineNuxtConfig({
+  components: { dirs: [{ path: '~/components', extensions: ['.vue'] }] },
+})
+```
+
 ## Svelte and SvelteKit
 
 The Svelte components are written with runes, for Svelte 5. They too have the same names, variants and look. The code differs only where Svelte does:
@@ -92,7 +100,7 @@ import { Switch } from '@/components/ui/switch'
 </script>
 ```
 
-Components with a lot of state, such as Data table, Kanban and the AI chat, are drawn with Preact, which comes with them. On Cloudflare, turn on the `nodejs_compat` flag.
+Components with a lot of state, such as Data table, Kanban and the AI chat, are drawn with Preact, which comes with them. On Cloudflare, use a compatibility date of `2026-08-04` or later, or turn on the `nodejs_compat` flag.
 
 ## Angular
 

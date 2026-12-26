@@ -34,7 +34,7 @@ const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD
 
 /** Past invoices by year with a download for each, the next payment, and a way to pay one that failed. */
 
-const year = ref<string>(YEARS[0]);
+const year = ref<string>(YEARS[0]!);
 </script>
 
 <template>

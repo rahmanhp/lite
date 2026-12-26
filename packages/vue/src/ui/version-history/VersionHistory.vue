@@ -52,7 +52,7 @@ const onKeyDown = (event: KeyboardEvent) => {
   const at = buttons.indexOf(event.target as HTMLElement);
   if (!by || at < 0) return;
   event.preventDefault();
-  buttons[Math.min(buttons.length - 1, Math.max(0, at + by))].focus();
+  buttons[Math.min(buttons.length - 1, Math.max(0, at + by))]!.focus();
 };
 </script>
 

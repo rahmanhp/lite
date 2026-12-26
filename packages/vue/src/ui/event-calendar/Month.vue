@@ -12,7 +12,7 @@ const { shared, titleId, weekStartsOn } = defineProps<{ shared: Shared; titleId:
 const first = computed(() => startOfWeek(new Date(shared.date.getFullYear(), shared.date.getMonth(), 1), weekStartsOn));
 const weeks = computed(() => {
   const days = monthDays(shared.date);
-  const count = Math.ceil((daysBetween(first.value, days[days.length - 1]) + 1) / 7);
+  const count = Math.ceil((daysBetween(first.value, days[days.length - 1]!) + 1) / 7);
   return Array.from({ length: count }, (_, w) => Array.from({ length: 7 }, (_, d) => cellOf(addDays(first.value, w * 7 + d))));
 });
 const isLong = (event: Placed) => event.whole || daysBetween(event.from, event.to) > 0;

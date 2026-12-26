@@ -50,7 +50,7 @@ const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD
 
 /** Checkout on one page: contact, address, delivery and card, with the order and the full price in view all the time. */
 
-const way = ref(content.ways[0].id);
+const way = ref(content.ways[0]!.id);
 const paid = ref("");
 const delivery = computed(() => content.ways.find((option) => option.id === way.value)!);
 const total = computed(() => money.format(content.items.reduce((sum, item) => sum + item.price, 0) + delivery.value.price));

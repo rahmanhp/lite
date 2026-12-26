@@ -24,6 +24,7 @@ const CSS_CANDIDATES = [
 /** Each framework Lite has code for: the npm packages that tell it is used here. The first is the default. */
 const FRAMEWORKS = { react: ["react", "next"], vue: ["vue", "nuxt"], svelte: ["svelte", "@sveltejs/kit"], astro: ["astro"], angular: ["@angular/core"], "react-native": ["react-native", "expo"] };
 const NAMES = { react: "React", vue: "Vue", svelte: "Svelte", astro: "Astro", angular: "Angular", "react-native": "React Native" };
+const NUXT_CONFIGS = ["nuxt.config.ts", "nuxt.config.js", "nuxt.config.mjs"];
 const choices = new Intl.ListFormat("en", { type: "disjunction" }).format(Object.keys(FRAMEWORKS));
 const HELP = `Lite CLI
 
@@ -124,7 +125,7 @@ const registryOf = (config, opts) => {
 /** The folder that `@/` stands for: `src`, `app` in a Nuxt project, or the project itself. */
 function sourceFolder(cwd) {
   if (existsSync(join(cwd, "src"))) return "src/";
-  const nuxt = ["nuxt.config.ts", "nuxt.config.js", "nuxt.config.mjs"].some((f) => existsSync(join(cwd, f)));
+  const nuxt = NUXT_CONFIGS.some((f) => existsSync(join(cwd, f)));
   return nuxt && existsSync(join(cwd, "app")) ? "app/" : "";
 }
 
@@ -153,6 +154,20 @@ function addAlias(cwd, src) {
   if (!start.test(text) || text.includes('"paths"')) return log(`Add "@/*": ["./${src}*"] to the paths in tsconfig.json.`);
   writeFileSync(file, text.replace(start, (found) => `${found}\n    "paths": { "@/*": ["./${src}*"] },`));
   log("Added the @/ alias to tsconfig.json");
+}
+
+/** Nuxt names every file in `components` after its path, so `button.ts` and `index.ts` would get the name of `Button.vue`. */
+function nuxtConfig(cwd) {
+  const name = NUXT_CONFIGS.find((f) => existsSync(join(cwd, f)));
+  if (!name) return;
+  const file = join(cwd, name);
+  const text = readFileSync(file, "utf8");
+  const setting = 'components: { dirs: [{ path: "~/components", extensions: [".vue"] }] },';
+  const start = /defineNuxtConfig\(\s*\{/;
+  if (text.includes(setting)) return;
+  if (!start.test(text) || /\bcomponents\s*:/.test(text)) return log(`Let Nuxt read only the .vue files of your components, in ${name}: ${setting}`);
+  writeFileSync(file, text.replace(start, (found) => `${found}\n  ${setting}`));
+  log(`Set Nuxt up to read only .vue files as components in ${name}`);
 }
 
 function init(cwd, opts) {
@@ -191,6 +206,7 @@ function init(cwd, opts) {
   } else log('No stylesheet found: add @import "tailwindcss"; and @import "@liteds/css"; to yours.');
   if (framework === "astro") astroConfig(cwd, src);
   if (framework === "angular") addAlias(cwd, src);
+  if (framework === "vue") nuxtConfig(cwd);
   install(cwd, ["@liteds/css"], opts);
   log("Lite is ready. Add components with `npx @liteds/cli add button`.");
 }

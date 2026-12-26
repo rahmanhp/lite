@@ -57,15 +57,15 @@ const onKeyDown = (event: KeyboardEvent, agent: AgentNode) => {
     ArrowUp: () => go(rows.value[at - 1]?.agent.id),
     Home: () => go(rows.value[0]?.agent.id),
     End: () => go(rows.value[rows.value.length - 1]?.agent.id),
-    ArrowRight: () => parent && (open ? go(agent.children?.[0].id) : toggle(agent.id, true)),
-    ArrowLeft: () => (parent && open ? toggle(agent.id, false) : go(rows.value[at].parent)),
+    ArrowRight: () => parent && (open ? go(agent.children?.[0]!.id) : toggle(agent.id, true)),
+    ArrowLeft: () => (parent && open ? toggle(agent.id, false) : go(rows.value[at]!.parent)),
     Enter: () => onValueChange?.(agent.id),
     " ": () => onValueChange?.(agent.id),
   };
   if (!keys[event.key]) return;
   event.preventDefault();
   event.stopPropagation();
-  keys[event.key]();
+  keys[event.key]!();
 };
 
 const tree = computed<Tree>(() => ({

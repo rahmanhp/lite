@@ -54,12 +54,12 @@ function parse(text: string) {
       else quoted = false;
     } else if (char === '"') quoted = true;
     else if (char === "," || char === "\n") {
-      rows[rows.length - 1].push(cell.trim());
+      rows[rows.length - 1]!.push(cell.trim());
       cell = "";
       if (char === "\n") rows.push([]);
     } else cell += char;
   }
-  rows[rows.length - 1].push(cell.trim());
+  rows[rows.length - 1]!.push(cell.trim());
   return rows.filter((row) => row.some(Boolean));
 }
 
@@ -91,7 +91,7 @@ const read = (name: string, text: string) => {
   error.value = parsed.length > 1 ? "" : content.empty;
   if (parsed.length < 2) return;
   file.value = { name, rows: parsed };
-  fields.value = parsed[0].map(guess).map((field, i, all) => (all.indexOf(field) === i ? field : "skip"));
+  fields.value = parsed[0]!.map(guess).map((field, i, all) => (all.indexOf(field) === i ? field : "skip"));
   step.value = 1;
 };
 const restart = () => {
@@ -138,7 +138,7 @@ async function onFileUploadFiles([next]: File[]) {
         <TableBody>
           <TableRow v-for="(column, i) in columns" :key="i">
             <TableCell class="font-medium">{{ column }}</TableCell>
-            <TableCell class="text-fg-muted">{{ rows[0][i] }}</TableCell>
+            <TableCell class="text-fg-muted">{{ rows[0]![i] }}</TableCell>
             <TableCell>
               <!-- A field takes one column: picking it here frees it elsewhere. -->
               <Select

@@ -25,7 +25,7 @@ const VISITORS = [42, 58, 51, 74, 66, 88];
   <div class="w-full @container">
     <div class="grid gap-4 @sm:grid-cols-[3fr_2fr]">
       <Card>
-        <Chart :title="content.chart" :series="content.series" :data="content.months.map((label, i) => ({ label, value: VISITORS[i] }))" />
+        <Chart :title="content.chart" :series="content.series" :data="content.months.map((label, i) => ({ label, value: VISITORS[i]! }))" />
       </Card>
       <Card>
         <CardTitle>{{ content.activityTitle }}</CardTitle>

@@ -10,7 +10,7 @@ interface Props extends /* @vue-ignore */ HTMLAttributes {
   class?: HTMLAttributes["class"];
   items: PageNavItem[];
   label: string;
-  active: string;
+  active: string | undefined;
 }
 const { class: className, items, label, active } = defineProps<Props>();
 

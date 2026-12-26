@@ -60,12 +60,12 @@ const content = {
 
 /** Everything that asks for attention, with the open message beside it. Reading one marks it as read. */
 
-const open = ref(content.items[0].id);
+const open = ref(content.items[0]!.id);
 // On narrow screens only one side shows: the list, or the open message.
 const reading = ref(false);
 const unread = shallowRef(content.items.filter((item) => item.unread).map((item) => item.id));
 const answer = ref<"accepted" | "declined" | null>(null);
-const item = computed(() => content.items.find((one) => one.id === open.value) ?? content.items[0]);
+const item = computed(() => content.items.find((one) => one.id === open.value) ?? content.items[0]!);
 
 function onNotificationListSelect(id: string) {
   open.value = id;

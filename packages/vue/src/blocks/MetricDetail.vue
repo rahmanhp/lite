@@ -83,7 +83,7 @@ const split = ref<string>("plan");
       :series="[content.actual, content.target]"
       :format="{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }"
       :height="220"
-      :data="MONTHS.map((label, i) => ({ label, values: [REVENUE[i], TARGET[i]] }))"
+      :data="MONTHS.map((label, i) => ({ label, values: [REVENUE[i]!, TARGET[i]!] }))"
     />
     <div class="grid gap-4 @md:grid-cols-2">
       <Card>

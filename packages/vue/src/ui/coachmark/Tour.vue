@@ -34,7 +34,7 @@ const emit = defineEmits<{
 const l = computed(() => ({ ...LABELS, ...labels }));
 const inner = ref(0);
 const at = computed(() => Math.min(step ?? inner.value, steps.length - 1));
-const current = computed(() => steps[at.value]);
+const current = computed(() => steps[at.value]!);
 const box = shallowRef<Box | null>(null);
 let opener: HTMLElement | null = null;
 const titleId = useId();

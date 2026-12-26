@@ -90,7 +90,7 @@ const options = computed(() =>
 const open = computed(() => at.value !== null && options.value.length > 0);
 const pick = (index: number) => {
   if (!at.value) return;
-  const before = `${value.value.slice(0, at.value.start)}@${options.value[index].name} `;
+  const before = `${value.value.slice(0, at.value.start)}@${options.value[index]!.name} `;
   const caret = before.length;
   change(before + value.value.slice(at.value.start + 1 + at.value.query.length).replace(/^ /, ""));
   at.value = null;
@@ -104,7 +104,7 @@ const activeOption = useActiveOption(() => options.value.length, pick, list);
 /** An @ at the start of a word, and up to two words after it, right before the caret. */
 const look = (text: string, end: number) => {
   const match = /(?:^|[\s(])@([\p{L}\p{N}'’.-]*(?: [\p{L}\p{N}'’.-]*)?)$/u.exec(text.slice(0, end));
-  const next = match ? { start: end - match[1].length - 1, query: match[1] } : null;
+  const next = match ? { start: end - match[1]!.length - 1, query: match[1]! } : null;
   if (next?.query !== at.value?.query || next?.start !== at.value?.start) {
     at.value = next;
     activeOption.setActive(0);
@@ -190,7 +190,7 @@ function onTextareaBlur(event: FocusEvent) {
         aria-autocomplete="list"
         aria-haspopup="listbox"
         :aria-controls="open ? `${id}-list` : undefined"
-        :aria-activedescendant="open && activeOption.active.value >= 0 ? `${id}-${options[activeOption.active.value].id}` : undefined"
+        :aria-activedescendant="open && activeOption.active.value >= 0 ? `${id}-${options[activeOption.active.value]!.id}` : undefined"
         @input="onTextareaInput"
         @select="onTextareaSelect"
         @keydown="onTextareaKeydown"

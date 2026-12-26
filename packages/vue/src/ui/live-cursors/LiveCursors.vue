@@ -38,7 +38,7 @@ function onDivPointermove(event: PointerEvent) {
         <svg
           viewBox="0 0 20 20"
           class="absolute top-0 left-0 size-5 drop-shadow-sm"
-          :style="{ fill: personColors[cursor.color ?? COLORS[i % COLORS.length]] }"
+          :style="{ fill: personColors[cursor.color ?? COLORS[i % COLORS.length]!] }"
         >
           <path
             d="M2.2 1.2 17.4 8c.9.4.8 1.7-.1 2l-6 1.7-2.7 5.7c-.4.9-1.7.8-2-.2L1 2.5c-.2-.8.5-1.6 1.2-1.3Z"
@@ -54,7 +54,7 @@ function onDivPointermove(event: PointerEvent) {
               cursor.message ? 'w-max' : 'truncate whitespace-nowrap',
             )
           "
-          :style="{ background: personColors[cursor.color ?? COLORS[i % COLORS.length]] }"
+          :style="{ background: personColors[cursor.color ?? COLORS[i % COLORS.length]!] }"
         >
           {{ cursor.message ?? cursor.name }}
         </span>

@@ -39,8 +39,8 @@ const lit = (active: number | null, flow: number) => {
   if (active === null) return false;
   if (active >= count.value) return active - count.value === flow;
   return (
-    nodesFlows.value.flows[flow].from === nodesFlows.value.nodes[active].name ||
-    nodesFlows.value.flows[flow].to === nodesFlows.value.nodes[active].name
+    nodesFlows.value.flows[flow]!.from === nodesFlows.value.nodes[active]!.name ||
+    nodesFlows.value.flows[flow]!.to === nodesFlows.value.nodes[active]!.name
   );
 };
 </script>

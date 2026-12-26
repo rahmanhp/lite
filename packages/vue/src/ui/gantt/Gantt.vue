@@ -217,11 +217,11 @@ const onKeyDown = (event: KeyboardEvent, task: GanttTask) => {
             <template v-if="zoom !== 'month'">
               <template v-for="(day, i) in months" :key="dayKey(day)">
                 <span
-                  v-if="(months[i + 1] ? x(months[i + 1]) : total * width) - x(day) > 24"
+                  v-if="(months[i + 1] ? x(months[i + 1]!) : total * width) - x(day) > 24"
                   class="absolute top-2 truncate px-1.5 font-medium text-fg"
-                  :style="{ left: `${x(day)}px`, width: `${(months[i + 1] ? x(months[i + 1]) : total * width) - x(day)}px` }"
+                  :style="{ left: `${x(day)}px`, width: `${(months[i + 1] ? x(months[i + 1]!) : total * width) - x(day)}px` }"
                 >
-                  {{ (months[i + 1] ? x(months[i + 1]) : total * width) - x(day) > 110 ? monthName(day) : monthShort(day) }}
+                  {{ (months[i + 1] ? x(months[i + 1]!) : total * width) - x(day) > 110 ? monthName(day) : monthShort(day) }}
                 </span>
               </template>
             </template>

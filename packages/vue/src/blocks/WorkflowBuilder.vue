@@ -76,7 +76,7 @@ watchPostEffect((onCleanup) => {
   onCleanup(() => clearTimeout(timer));
 });
 
-const links = computed<WorkflowLink[]>(() => steps.value.slice(1).map((item, i) => ({ from: steps.value[i].id, to: item.id })));
+const links = computed<WorkflowLink[]>(() => steps.value.slice(1).map((item, i) => ({ from: steps.value[i]!.id, to: item.id })));
 const change = (part: Partial<Step>) => (steps.value = steps.value.map((item) => (item.id === chosen.value ? { ...item, ...part } : item)));
 const add = (kind: Kind) => {
   count += 1;
@@ -104,7 +104,7 @@ function onButtonClick() {
 function onButtonClick2() {
   const gone = step.value;
   if (!gone) return;
-  const before = steps.value[steps.value.indexOf(gone) - 1];
+  const before = steps.value[steps.value.indexOf(gone) - 1]!;
   steps.value = steps.value.filter((item) => item !== gone);
   chosen.value = before.id;
   at.value = null;

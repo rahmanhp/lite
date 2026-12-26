@@ -32,7 +32,7 @@ export function useInView(target: Readonly<Ref<Element | null>>, once: MaybeRefO
       return;
     }
     const observer = new IntersectionObserver((entries) => {
-      const visible = entries[entries.length - 1].isIntersecting;
+      const visible = entries[entries.length - 1]!.isIntersecting;
       seen.value = visible;
       if (visible && stay) observer.disconnect();
     });

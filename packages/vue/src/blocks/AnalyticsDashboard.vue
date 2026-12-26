@@ -154,7 +154,7 @@ const data = computed(() => DATA[period.value]);
       :title="content.chart"
       :description="content.periods[period]"
       :series="content.series"
-      :data="data.labels.map((label, i) => ({ label, values: [data.now[i], data.before[i]] }))"
+      :data="data.labels.map((label, i) => ({ label, values: [data.now[i]!, data.before[i]!] }))"
     />
     <div class="mt-4 grid gap-4 @md:grid-cols-2">
       <DonutChart
@@ -172,7 +172,7 @@ const data = computed(() => DATA[period.value]);
               <span class="shrink-0 text-fg-muted tabular-nums">{{ content.views(number.format(views)) }}</span>
             </span>
             <span aria-hidden="true" class="h-1.5 rounded-full bg-muted">
-              <span class="block h-full rounded-full bg-primary" :style="{ width: `${(views / data.pages[0][1]) * 100}%` }"></span>
+              <span class="block h-full rounded-full bg-primary" :style="{ width: `${(views / data.pages[0]![1]) * 100}%` }"></span>
             </span>
           </li>
         </ol>

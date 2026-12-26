@@ -52,7 +52,7 @@ const close = () => {
 function onButtonClick() {
   if (!help.value) return;
   before.value = text.value;
-  text.value = content.helps[help.value];
+  text.value = content.helps[help.value]!;
   close();
 }
 

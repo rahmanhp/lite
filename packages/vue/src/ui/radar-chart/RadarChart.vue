@@ -88,7 +88,7 @@ const points = computed(() =>
           <polygon
             v-for="(_, s) in series"
             :key="s"
-            :points="shape((i) => data[i].values[s] ?? 0)"
+            :points="shape((i) => data[i]!.values[s] ?? 0)"
             :class="cn('fill-current stroke-current [fill-opacity:0.1]', seriesTone(s))"
             :stroke-width="2"
             stroke-linejoin="round"
@@ -112,7 +112,7 @@ const points = computed(() =>
             v-for="(_, s) in series"
             :key="s"
             :class="cn('absolute size-2 -translate-1/2 rounded-full bg-current ring-2 ring-bg', seriesTone(s))"
-            :style="{ left: `${at(active, data[active].values[s] ?? 0).x}%`, top: `${at(active, data[active].values[s] ?? 0).y}%` }"
+            :style="{ left: `${at(active, data[active]!.values[s] ?? 0).x}%`, top: `${at(active, data[active]!.values[s] ?? 0).y}%` }"
           ></span>
         </template>
       </template>

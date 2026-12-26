@@ -96,7 +96,7 @@ export function provideCommand(settings: { filter: () => CommandFilter; shouldFi
     };
     if (!keys[event.key]) return;
     event.preventDefault();
-    keys[event.key]();
+    keys[event.key]!();
   };
 
   const context = { query, active, inputId: useId(), listId: useId(), list, options, matches, ready, onKeydown };
