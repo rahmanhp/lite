@@ -4,7 +4,7 @@ import path from "node:path";
 import { isValidElement, type ReactNode } from "react";
 import { CodeBlock } from "@/components/ui/code-block";
 import { en as copy } from "@/content/en";
-import { FRAMEWORK_IDS, FRAMEWORKS, type Framework } from "@/lib/frameworks";
+import { FRAMEWORK_IDS, FRAMEWORK_NAMES, FRAMEWORKS, type Framework } from "@/lib/frameworks";
 import { highlight, isCodeLanguage } from "@/lib/highlight";
 import { isInstallCommand, PACKAGE_MANAGERS, toPackageManager, type PackageManager } from "@/lib/package-manager";
 import { type CodeVariant, FrameworkCode, InstallCommand } from "./code-tabs";
@@ -35,8 +35,6 @@ export async function DocCode({ children, page }: { children?: ReactNode; page?:
     </CodeBlock>
   );
 }
-
-const FRAMEWORK_NAMES = Object.fromEntries(FRAMEWORK_IDS.map((id) => [id, FRAMEWORKS[id].name])) as Record<Framework, string>;
 
 /** The file with the example of a framework for a page, when there is one. */
 function exampleOf(id: Framework, page: string) {

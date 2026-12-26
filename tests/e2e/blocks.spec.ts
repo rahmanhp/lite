@@ -30,6 +30,12 @@ test("a block and every example follow the framework that was picked", async ({ 
   await expect(main.getByRole("tabpanel", { name: "Vue" })).toContainText("<template>");
   await main.getByRole("tab", { name: "Svelte" }).click();
   await expect(main.getByRole("tabpanel", { name: "Svelte" })).toContainText('<script lang="ts">');
+  await main.getByRole("tab", { name: "React Native" }).click();
+  await expect(main.getByRole("tabpanel", { name: "React Native" })).toContainText('from "@/components/ui/');
+  // React shows for a pick that a page does not have.
+  await page.goto("/components/web/tooltip");
+  await expect(main.getByRole("tab", { name: "React Native" })).toHaveCount(0);
+  await expect(main.getByRole("tab", { name: "React", exact: true })).toHaveAttribute("aria-selected", "true");
 });
 
 test("the adaptive block follows the width of its canvas", async ({ page }) => {

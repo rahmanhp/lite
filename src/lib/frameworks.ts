@@ -15,5 +15,7 @@ export const FRAMEWORKS = {
 export type Framework = keyof typeof FRAMEWORKS;
 export const FRAMEWORK_IDS = Object.keys(FRAMEWORKS) as Framework[];
 
+export const FRAMEWORK_NAMES = Object.fromEntries(FRAMEWORK_IDS.map((id) => [id, FRAMEWORKS[id].name])) as Record<Framework, string>;
+
 /** The visitor's pick, shared by every code example on every page (and every browser tab). */
 export const FRAMEWORK_STORAGE_KEY = "liteds:framework";

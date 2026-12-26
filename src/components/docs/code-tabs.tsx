@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { CopyButton } from "@/components/ui/code-block";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { createChoice } from "@/lib/choice";
@@ -24,6 +24,31 @@ type CodeTabsProps<T extends string> = {
   className?: string;
 };
 
+/**
+ * The tabs in the header of a code example. The header's border is the baseline, and the selected tab's underline sits 1px
+ * over it. On a small screen the list scrolls sideways, to the selected tab at first.
+ */
+export function CodeTabsList<T extends string>({ label, options, names, picked }: { label: string; options: readonly T[]; names: Record<T, string>; picked: T }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = ref.current;
+    const tab = list?.querySelector<HTMLElement>('[data-state="active"]');
+    if (!list || !tab) return;
+    const [box, own] = [list.getBoundingClientRect(), tab.getBoundingClientRect()];
+    if (own.right > box.right) list.scrollLeft += own.right - box.right;
+    else if (own.left < box.left) list.scrollLeft -= box.left - own.left;
+  }, [picked]);
+  return (
+    <TabsList ref={ref} aria-label={label} className="-mb-px w-auto min-w-0 self-end px-1 shadow-none [scrollbar-width:none]">
+      {options.map((option) => (
+        <TabsTrigger key={option} value={option} className="text-caption">
+          {names[option]}
+        </TabsTrigger>
+      ))}
+    </TabsList>
+  );
+}
+
 /** A Code Block whose header holds a tab for each version of the code (like shadcn). */
 function CodeTabs<T extends string>({
   slot,
@@ -42,15 +67,7 @@ function CodeTabs<T extends string>({
     <Tabs value={value} onValueChange={(next) => onPick(next as T)} asChild>
       <figure data-slot={slot} className={cn("relative w-full overflow-hidden rounded-md border border-line bg-surface", className)}>
         <figcaption className="flex h-10 items-center justify-between gap-2 border-b border-line pr-3">
-          {/* The few short tabs always fit, so the list does not scroll; the header's border is the baseline, and the
-              selected tab's underline sits 1px over it. */}
-          <TabsList aria-label={label} className="w-auto overflow-visible px-1 shadow-none">
-            {options.map((option) => (
-              <TabsTrigger key={option} value={option} className="-mb-px text-caption">
-                {names[option]}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+          <CodeTabsList label={label} options={options} names={names} picked={value} />
           <CopyButton text={variants[value]!.code} label={copyLabel} copiedLabel={copiedLabel} />
         </figcaption>
         {options.map((option) => (

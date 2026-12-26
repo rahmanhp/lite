@@ -85,7 +85,7 @@ export const en = {
       copy: "Copy code",
       copied: "Copied",
       /** Header of a fenced code block, by its language. */
-      languages: { bash: "Terminal", tsx: "TSX", ts: "TypeScript", css: "CSS", json: "JSON", swift: "Swift", kotlin: "Kotlin", xml: "XAML", csharp: "C#", vue: "Vue", svelte: "Svelte", astro: "Astro", "angular-ts": "Angular" },
+      languages: { bash: "Terminal", tsx: "TSX", jsx: "JSX", ts: "TypeScript", css: "CSS", json: "JSON", swift: "Swift", kotlin: "Kotlin", xml: "XAML", csharp: "C#", vue: "Vue", svelte: "Svelte", astro: "Astro", "angular-ts": "Angular" },
       /** Tabs on an example that is there for more than React; the pick is remembered for every page. */
       framework: "Framework",
       /** Tabs on an install command; the pick is remembered for every page. */

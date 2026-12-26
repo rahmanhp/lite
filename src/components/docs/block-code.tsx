@@ -2,9 +2,9 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 import { CopyButton } from "@/components/ui/code-block";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { FRAMEWORKS, type Framework } from "@/lib/frameworks";
-import { framework } from "./code-tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { FRAMEWORK_NAMES, type Framework } from "@/lib/frameworks";
+import { CodeTabsList, framework } from "./code-tabs";
 
 type Loaded = { html: string; code: string };
 
@@ -72,13 +72,7 @@ export function BlockCode({ id, frameworks, children, labels }: BlockCodeProps) 
   return (
     <Tabs value={picked} onValueChange={(value) => framework.set(value as Framework)}>
       <div className="flex h-10 items-center border-b border-line bg-surface">
-        <TabsList aria-label={labels.frameworks} className="w-auto overflow-visible px-1 shadow-none">
-          {frameworks.map((option) => (
-            <TabsTrigger key={option} value={option} className="-mb-px text-caption">
-              {FRAMEWORKS[option].name}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+        <CodeTabsList label={labels.frameworks} options={frameworks} names={FRAMEWORK_NAMES} picked={picked} />
       </div>
       {frameworks.map((option) => (
         <TabsContent key={option} value={option} asChild>

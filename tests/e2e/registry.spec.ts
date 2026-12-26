@@ -16,5 +16,7 @@ test("registry serves the index and items as JSON", { tag: "@smoke" }, async ({ 
   expect(astro.files.map((f: { path: string }) => f.path)).toContain("ui/button/Button.astro");
   const angular = await (await request.get("/r/angular/button.json")).json();
   expect(angular.files.map((f: { path: string }) => f.path)).toEqual(["ui/button.ts"]);
+  const native = await (await request.get("/r/react-native/button.json")).json();
+  expect(native.files.map((f: { path: string }) => f.path)).toEqual(["ui/button.tsx"]);
   expect((await request.get("/r/not-a-component.json")).status()).toBe(404);
 });
