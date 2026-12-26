@@ -1,0 +1,67 @@
+<NativePreview of="ios/morphing-dialog" label="A drawing of the morphing dialog from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteMorphingDialog`, `liteMorphingDialogs` | A card that moves with `matchedGeometryEffect` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| With a picture | The picture and the title move along. |
+| Text only | For a card without a picture. |
+
+## Usage
+
+- Use it when the details belong to a card people just tapped.
+- Keep the details short. For a long page, open a page.
+- Put `.liteMorphingDialogs()` on the screen once. Without it, the details open in a sheet.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the card a clear title."><Sample kind="text">{"Hills at dawn"}</Sample></Do>
+  <Dont caption="Use the title as a button."><Sample kind="text">{"Tap to see more"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The focus goes into the dialog, and back to the card at the end.
+- Escape closes it.
+- It opens at once when people turn animations off.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card and dialog | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Title | `LiteTokens.Color.fg` |
+| Details | `LiteTokens.Color.fgMuted` |
+| Behind it | `LiteTokens.Color.materialScrim` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+ScrollView {
+  LiteMorphingDialog("Hills at dawn", details: "Dieng, Central Java") {
+    Image("dawn").resizable().scaledToFill()
+  } content: {
+    Text("Leave before four in the morning for the first light.")
+    Button("Save this place") { save() }
+      .buttonStyle(.lite(.filled))
+  }
+}
+.liteMorphingDialogs()
+```

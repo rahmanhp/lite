@@ -1,0 +1,61 @@
+<NativePreview of="windows/countdown" label="A drawing of the countdown from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteCountdown`, `LiteCountdownUnits` | Numbers that change every second with a timer |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| In boxes | Days, hours, minutes and seconds, each with its name (default). |
+| In a line | A small clock inside a sentence. |
+| Fewer units | Only minutes and seconds, for a code or a hold. |
+| Over | A short text takes its place. |
+
+## Usage
+
+- Use it only when the end is real.
+- Say what happens at the end, in the text next to it.
+- Leave the seconds out when the end is days away.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what ends."><Sample kind="text">{"Seats are held for 09:59"}</Sample></Do>
+  <Dont caption="Only push people."><Sample kind="text">{"Hurry! 09:59"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the time left when people ask for it, not every second.
+- The numbers have the same width, so nothing jumps.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Box | `{ThemeResource LiteSurfaceBrush}` |
+| Number | `{ThemeResource LiteFgBrush}` |
+| Name of the unit | `{ThemeResource LiteFgMutedBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteCountdown End="{x:Bind Launch}"
+                    Units="Days,Hours,Minutes"
+                    EndedText="We are live"
+                    Ended="OnLaunch" />
+```

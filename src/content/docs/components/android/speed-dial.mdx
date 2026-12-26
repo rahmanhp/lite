@@ -1,0 +1,64 @@
+<NativePreview of="android/speed-dial" label="A drawing of the speed dial from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSpeedDial`, `LiteAction` | A floating action button that opens smaller ones |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Up or down | The names stand next to the icons (default). |
+| To the side | Only the icons, for a narrow place. |
+| Small | For a tool or a panel. |
+
+## Usage
+
+- Use it for two to five ways to start something.
+- For one action, use a normal button.
+- Put the action people use most next to the button.
+
+## Content
+
+<DoDont>
+  <Do caption="Start something with it."><Sample kind="text">{"New note, Photo, Recording"}</Sample></Do>
+  <Dont caption="Hide other places in it."><Sample kind="text">{"Settings, Help, Log out"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The button says if the actions are open.
+- The actions have names, also when only their icons show.
+- A tap on the button closes it again.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `colors.primary` |
+| Icon on it | `colors.primaryFg` |
+| Actions | `colors.bg` |
+| Border | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteSpeedDial(
+  label = "Create",
+  actions = listOf(
+    LiteAction("New note", AppIcons.Note) { addNote() },
+    LiteAction("Upload a photo", AppIcons.Image) { pickPhoto() },
+  ),
+)
+```

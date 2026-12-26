@@ -1,0 +1,71 @@
+<NativePreview of="ios/notification-center" label="A drawing of the notification center from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteNotificationCenter`, `LiteNotificationList`, `LiteNotification` | A `Button` with a badge that opens the list in a popover or a sheet |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Bell | The bell with the number of new messages. |
+| List | The list alone, for a page of its own. |
+| With answers | A message with up to two buttons, such as Accept. |
+| Nothing new | A short text says that people have seen it all. |
+
+## Usage
+
+- Say who did what: “Ayu left a comment”.
+- Opening a message marks it as read. Opening the bell doesn’t.
+- Show the newest ones, with a link to all of them at the end.
+
+## Content
+
+<DoDont>
+  <Do caption="Say who did what."><Sample kind="text">{"Ayu Pratama left a comment"}</Sample></Do>
+  <Dont caption="Say that something happened."><Sample kind="text">{"You have a new activity"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The name of the bell says how many are new, not only the badge.
+- VoiceOver reads “Unread” before a new message.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Badge | `LiteTokens.Color.dangerSolid` |
+| Dot of a new message | `LiteTokens.Color.link` |
+| Title | `LiteTokens.Color.fg` |
+| Time | `LiteTokens.Color.fgMuted` |
+| Line | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteNotificationCenter(
+  [
+    LiteNotification(
+      id: "1",
+      title: "Ayu Pratama left a comment",
+      time: "5 min ago",
+      isUnread: true,
+      person: LitePerson(id: "ayu", name: "Ayu Pratama")
+    ),
+  ],
+  onSelect: { open($0.id) },
+  onMarkAllRead: { markAllRead() }
+)
+```

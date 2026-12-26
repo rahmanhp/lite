@@ -1,0 +1,70 @@
+<NativePreview of="android/filter-builder" label="A drawing of the filter builder from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteFilterBuilder`, `LiteFilterField`, `LiteFilterGroup`, `LiteFilterRule` | Menus, text fields and a date picker in a card |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Conditions | A list, joined by all or any (default). |
+| With a group | A few conditions that count as one. |
+| Narrow | The value moves below the field. |
+
+## Usage
+
+- Start with one condition people often need, not with an empty card.
+- Offer only fields people know from the list.
+- For two or three fixed filters, use filter chips.
+- The filter is plain data: save it or send it to a server.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the names from the list."><Sample kind="text">{"Due date is before 31 Jan"}</Sample></Do>
+  <Dont caption="Use names from the database."><Sample kind="text">{"due_at < 2027-01-31"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every part has a name: Field, Rule and Value.
+- The remove button says which condition it takes away.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `colors.bg` |
+| Group in it | `colors.surface` |
+| Border | `colors.line` |
+| Add | `colors.link` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var filter by remember {
+  mutableStateOf(LiteFilterGroup("root", items = listOf(LiteFilterRule("1", "status", LiteFilterOperator.Is, "open"))))
+}
+
+LiteFilterBuilder(
+  fields = listOf(
+    LiteFilterField("name", "Name"),
+    LiteFilterField("status", "Status", LiteFilterFieldType.Select, listOf("open" to "Open", "done" to "Done")),
+    LiteFilterField("due", "Due date", LiteFilterFieldType.Date),
+  ),
+  value = filter,
+  onValueChange = { filter = it },
+)
+```

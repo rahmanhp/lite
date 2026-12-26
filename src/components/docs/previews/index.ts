@@ -8,6 +8,7 @@ import { EFFECT_PREVIEWS } from "./effects";
 import { INPUT_PREVIEWS } from "./inputs";
 import { IOS_PREVIEWS } from "./ios";
 import { MACOS_PREVIEWS } from "./macos";
+import { NAVIGATION_PREVIEWS } from "./navigation";
 import { WEB_PREVIEWS } from "./web";
 import { WEB_AGENT_PREVIEWS } from "./web-agents";
 import { WEB_EFFECTS_PREVIEWS } from "./web-effects";
@@ -21,6 +22,7 @@ export const PREVIEWS: Record<string, ReactNode> = {
   ...WEB_NAVIGATION_PREVIEWS,
   ...WEB_EFFECTS_PREVIEWS,
   ...INPUT_PREVIEWS,
+  ...NAVIGATION_PREVIEWS,
   ...IOS_PREVIEWS,
   ...MACOS_PREVIEWS,
   ...ANDROID_PREVIEWS,

@@ -1,0 +1,69 @@
+<NativePreview of="windows/floating-toolbar" label="A drawing of the floating toolbar from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteFloatingToolbar`, `LiteTool` | A floating row of `Button`s above the selected text |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| On or off | A tool such as Bold shows if it is on. |
+| An action | A tool that does something once, such as Comment. |
+| In groups | A line stands between groups. |
+
+## Usage
+
+- Show three to six tools that fit the selected text.
+- Offer the same tools in another place too, such as a menu.
+- Put a `TextBlock` or a `TextBox` in `Body`, and the toolbar follows its selection.
+
+## Content
+
+<DoDont>
+  <Do caption="Show a few tools."><Sample kind="text">{"Bold, Italic, Link"}</Sample></Do>
+  <Dont caption="Show the whole editor."><Sample kind="text">{"Font, size, color, margins…"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The focus stays in the text when the toolbar shows.
+- Narrator reads the name of a tool and if it is on.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Toolbar | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Tool | `{ThemeResource LiteFgBrush}` |
+| Tool that is on | `{ThemeResource LitePrimarySubtleBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteFloatingToolbar x:Name="Tools">
+  <lite:LiteFloatingToolbar.Body>
+    <TextBlock IsTextSelectionEnabled="True" Text="{x:Bind Note.Text}" TextWrapping="Wrap" />
+  </lite:LiteFloatingToolbar.Body>
+</lite:LiteFloatingToolbar>
+```
+
+```csharp
+Tools.Tools =
+[
+    new("Highlight", "\uE7E6", Highlight, IsOn: false),
+    new("Comment", "\uE90A", AddComment, IsSeparated: true),
+];
+```

@@ -1,0 +1,68 @@
+<NativePreview of="windows/dock" label="A drawing of the dock from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteDock`, `LiteDockItem` | A row of icon `Button`s on a floating bar |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Open | A dot marks the place people are in. |
+| With a number | A badge counts what is new. |
+| In groups | A line stands before the last items, such as Trash. |
+| Still | The icons don’t grow under a mouse. |
+
+## Usage
+
+- Use it for three to eight tools people switch between all day.
+- Give every icon a name that says the same as the place it opens.
+- It is not the main navigation of a phone app: use a tab bar for that.
+
+## Content
+
+<DoDont>
+  <Do caption="Keep a few tools."><Sample kind="text">{"Home, Messages, Calendar"}</Sample></Do>
+  <Dont caption="Fill it with everything."><Sample kind="text">{"14 icons in one row"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the name of an icon, whether it is open and how much is new.
+- The icons stay still when people turn animations off.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bar | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Icon | `{ThemeResource LiteFgBrush}` |
+| Dot of the open one | `{ThemeResource LitePrimaryBrush}` |
+| Badge | `{ThemeResource LiteDangerSolidBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteDock x:Name="Tools" HorizontalAlignment="Center" />
+```
+
+```csharp
+Tools.Items =
+[
+    new("Home", "\uE80F", () => Open("home"), IsActive: true),
+    new("Messages", "\uE8BD", () => Open("messages"), Badge: 3),
+    new("Trash", "\uE74D", () => Open("trash"), IsSeparated: true),
+];
+```

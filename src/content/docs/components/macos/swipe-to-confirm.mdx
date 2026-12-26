@@ -1,0 +1,60 @@
+<NativePreview of="macos/swipe-to-confirm" label="A drawing of the swipe to confirm from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteSwipeToConfirm` | A handle on a track, with a `DragGesture` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | The handle and what it does. |
+| Working | A ring turns until it is done. |
+| Failed | The handle goes back to the start. |
+| Off | People can’t use it yet, and the text says why. |
+
+## Usage
+
+- Use it for one big yes, such as a payment.
+- Say what happens, with the amount.
+- Put it alone at the end of the page, not in a list.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what happens."><Sample kind="text">{"Swipe to pay $24.00"}</Sample></Do>
+  <Dont caption="Say only how."><Sample kind="text">{"Swipe right"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- With VoiceOver or a keyboard it is a normal button: nobody has to drag.
+- It says when it is working and when it is done.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Track | `LiteTokens.Color.muted` |
+| Handle | `LiteTokens.Color.primary` |
+| Text | `LiteTokens.Color.fg` |
+| Done | `LiteTokens.Color.success` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteSwipeToConfirm("Swipe to pay $24.00") {
+  await pay()
+}
+```

@@ -1,0 +1,66 @@
+<NativePreview of="android/usage-meter" label="A drawing of the usage meter from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteUsageMeter`, `LiteUsagePart` | A bar with a name, an amount and a list of parts |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| In use | Blue, with the amount and the limit (default). |
+| Almost full | Amber from 80 percent, or from where you say. |
+| Over the limit | Red, with a text that says so. |
+| In parts | What uses the space, each in its own color. |
+
+## Usage
+
+- Write amounts as people know them: “48 GB”.
+- Say when it starts again, or what people can do about it.
+- Show the button to upgrade only near the limit.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how much of what."><Sample kind="text">{"48 GB of 100 GB"}</Sample></Do>
+  <Dont caption="Show only a percent."><Sample kind="text">{"48%"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the name, the amount and the limit as one.
+- A text says that it is almost full or over the limit, next to the color.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Track | `colors.line` |
+| In use | `colors.primary` |
+| Almost full | `colors.warning` |
+| Over the limit | `colors.dangerSolid` |
+| Note | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteUsageMeter(
+  label = "Storage",
+  used = 48.0,
+  limit = 100.0,
+  parts = listOf(LiteUsagePart("Photos", 28.0), LiteUsagePart("Files", 20.0)),
+  note = "Starts again on 1 January",
+  format = { "${it.toInt()} GB" },
+)
+```

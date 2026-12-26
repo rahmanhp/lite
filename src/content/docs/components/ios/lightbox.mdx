@@ -1,0 +1,65 @@
+<NativePreview of="ios/lightbox" label="A drawing of the lightbox from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `liteLightbox`, `LiteLightbox`, `LiteLightboxPicture` | A full screen view with pages, pinch and double tap to zoom |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One picture | The picture and a way to close it. |
+| More pictures | A counter, and a strip with small versions. |
+| With a caption | A line under the picture. |
+
+## Usage
+
+- Open it from the picture itself.
+- Show the pictures people came from, in the same order.
+- The description says what the picture shows. The caption says what it doesn’t, such as who took it.
+
+## Content
+
+<DoDont>
+  <Do caption="Describe the picture."><Sample kind="text">{"Hills at dawn, Dieng"}</Sample></Do>
+  <Dont caption="Repeat the file name."><Sample kind="text">{"IMG_4021.jpg"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the description and “1 of 4”.
+- On a keyboard, the arrow keys go to the next picture and Escape closes it.
+- Zoom also works with a button, not only with two fingers.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text on the picture | `LiteTokens.Color.white` |
+| Focus | `LiteTokens.Color.ring` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var picture: Int?
+
+Button("Show photos") { picture = 0 }
+  .liteLightbox(
+    [
+      LiteLightboxPicture(Image("dawn"), description: "Hills at dawn", caption: "Dieng, Central Java"),
+      LiteLightboxPicture(Image("noon"), description: "Hills at noon"),
+    ],
+    index: $picture
+  )
+```

@@ -1,0 +1,68 @@
+<NativePreview of="windows/notification-center" label="A drawing of the notification center from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteNotificationCenter`, `LiteNotificationList`, `LiteNotification` | A `Button` with a badge that opens the list in a `Flyout` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Bell | The bell with the number of new messages. |
+| List | The list alone, for a page of its own. |
+| With answers | A message with up to two buttons, such as Accept. |
+| Nothing new | A short text says that people have seen it all. |
+
+## Usage
+
+- Say who did what: “Ayu left a comment”.
+- Opening a message marks it as read. Opening the bell doesn’t.
+- Show the newest ones, with a link to all of them at the end.
+
+## Content
+
+<DoDont>
+  <Do caption="Say who did what."><Sample kind="text">{"Ayu Pratama left a comment"}</Sample></Do>
+  <Dont caption="Say that something happened."><Sample kind="text">{"You have a new activity"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The name of the bell says how many are new, not only the badge.
+- Narrator reads “Unread” before a new message.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Badge | `{ThemeResource LiteDangerSolidBrush}` |
+| Dot of a new message | `{ThemeResource LiteLinkBrush}` |
+| Title | `{ThemeResource LiteFgBrush}` |
+| Time | `{ThemeResource LiteFgMutedBrush}` |
+| Line | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteNotificationCenter x:Name="Bell"
+                             Selected="OnOpenMessage"
+                             AllRead="OnAllRead" />
+```
+
+```csharp
+Bell.Items =
+[
+    new("1", "Ayu Pratama left a comment", "5 min ago", IsUnread: true, Person: new LitePerson("ayu", "Ayu Pratama")),
+];
+```

@@ -1,0 +1,64 @@
+<NativePreview of="android/swipe-row" label="A drawing of the swipe row from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSwipeRow`, `LiteAction` | A row that moves over its buttons |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One side | One or two actions at the end of the row. |
+| Both sides | The usual one at the start, such as Read. Delete at the end. |
+| All the way | A long swipe does the last action at once. |
+
+## Usage
+
+- Use the same actions on every row of a list.
+- Show at most two actions on a side.
+- Offer the same actions in another place too, such as a menu: nobody can see a swipe.
+
+## Content
+
+<DoDont>
+  <Do caption="Use one word."><Sample kind="button">{"Archive"}</Sample></Do>
+  <Dont caption="Write a sentence."><Sample kind="button">{"Move to archive folder"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack has the actions in its own menu for the row.
+- A color never stands alone: every action has a name.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Row | `colors.bg` |
+| Archive | `colors.muted` |
+| Read | `colors.primary` |
+| Delete | `colors.dangerSolid` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteSwipeRow(
+  trailing = listOf(
+    LiteAction("Archive", AppIcons.Archive) { archive(mail) },
+    LiteAction("Delete", AppIcons.Trash, tone = LiteDataTone.Red) { delete(mail) },
+  ),
+) {
+  MessageRow(mail)
+}
+```

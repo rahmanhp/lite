@@ -1,0 +1,71 @@
+<NativePreview of="android/notification-center" label="A drawing of the notification center from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteNotificationCenter`, `LiteNotificationList`, `LiteNotification` | An icon button with a badge that opens the list |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Bell | The bell with the number of new messages. |
+| List | The list alone, for a page of its own. |
+| With answers | A message with up to two buttons, such as Accept. |
+| Nothing new | A short text says that people have seen it all. |
+
+## Usage
+
+- Say who did what: “Ayu left a comment”.
+- Opening a message marks it as read. Opening the bell doesn’t.
+- Show the newest ones, with a link to all of them at the end.
+
+## Content
+
+<DoDont>
+  <Do caption="Say who did what."><Sample kind="text">{"Ayu Pratama left a comment"}</Sample></Do>
+  <Dont caption="Say that something happened."><Sample kind="text">{"You have a new activity"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The name of the bell says how many are new, not only the badge.
+- TalkBack reads “Unread” before a new message.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Badge | `colors.dangerSolid` |
+| Dot of a new message | `colors.link` |
+| Title | `colors.fg` |
+| Time | `colors.fgMuted` |
+| Line | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteNotificationCenter(
+  items = listOf(
+    LiteNotification(
+      id = "1",
+      title = "Ayu Pratama left a comment",
+      time = "5 min ago",
+      unread = true,
+      person = LitePerson(id = "ayu", name = "Ayu Pratama"),
+    ),
+  ),
+  onSelect = { go(it.id) },
+  onMarkAllRead = ::markAllRead,
+)
+```

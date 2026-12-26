@@ -1,0 +1,61 @@
+<NativePreview of="android/swipe-to-confirm" label="A drawing of the swipe to confirm from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteSwipeToConfirm` | A handle on a track, with a drag |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Ready | The handle and what it does. |
+| Working | A ring turns until it is done. |
+| Failed | The handle goes back to the start. |
+| Off | People can’t use it yet, and the text says why. |
+
+## Usage
+
+- Use it for one big yes, such as a payment.
+- Say what happens, with the amount.
+- Put it alone at the end of the page, not in a list.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what happens."><Sample kind="text">{"Swipe to pay $24.00"}</Sample></Do>
+  <Dont caption="Say only how."><Sample kind="text">{"Swipe right"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- With TalkBack or a keyboard it is a normal button: nobody has to drag.
+- It says when it is working and when it is done.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Track | `colors.muted` |
+| Handle | `colors.primary` |
+| Text | `colors.fg` |
+| Done | `colors.success` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteSwipeToConfirm(
+  label = "Swipe to pay $24.00",
+  onConfirm = { pay() },
+)
+```

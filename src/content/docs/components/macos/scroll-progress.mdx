@@ -1,0 +1,60 @@
+<NativePreview of="macos/scroll-progress" label="A drawing of the scroll progress from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteReadingView`, `LiteScrollProgress`, `LiteScrollToTop` | A thin line over a `ScrollView`, and a round `Button` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| The line | How far people are, at the top of the page. |
+| Back to the top | A button that shows after people scroll a while. |
+| Both | For a long text. |
+
+## Usage
+
+- Use it for long texts, not for lists or feeds.
+- Put the line right under the header.
+- Put the button where it covers no text or other button.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for a text with an end."><Sample kind="text">{"An article of ten minutes"}</Sample></Do>
+  <Dont caption="Use it for a list without one."><Sample kind="text">{"A feed that keeps loading"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver skips the line: it already knows the place in the page.
+- The page jumps to the top when people turn animations off.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line | `LiteTokens.Color.primary` |
+| Button | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Icon | `LiteTokens.Color.fg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteReadingView {
+  Text(article.title).font(.title)
+  Text(article.text)
+}
+```

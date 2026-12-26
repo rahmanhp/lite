@@ -1,0 +1,61 @@
+<NativePreview of="macos/theme-toggle" label="A drawing of the theme toggle from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteThemeToggle`, `LiteThemePicker`, `LiteThemeChoice` | An icon `Button`, and a segmented `Picker` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Button | Switches between Light and Dark. |
+| Picker | Light, Dark and System, for the settings. |
+
+## Usage
+
+- Start with System, so the app follows the device.
+- Save what people choose.
+- One place is enough: put the picker in the settings.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the themes."><Sample kind="text">{"Light, Dark, System"}</Sample></Do>
+  <Dont caption="Make people guess."><Sample kind="text">{"Night mode: maybe"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The name of the button says what it does: “Switch to dark”.
+- VoiceOver reads which theme is on.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `LiteTokens.Color.bg` |
+| Icon | `LiteTokens.Color.fg` |
+| Chosen theme | `LiteTokens.Color.primary` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+@AppStorage("theme") private var theme = LiteThemeChoice.system
+
+SettingsView()
+  .toolbar { LiteThemeToggle($theme) }
+  .preferredColorScheme(theme.colorScheme)
+
+LiteThemePicker($theme, showsLabels: true)
+```

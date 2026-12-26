@@ -1,0 +1,63 @@
+<NativePreview of="android/countdown" label="A drawing of the countdown from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteCountdown`, `LiteCountdownUnit` | Numbers that change every second |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| In boxes | Days, hours, minutes and seconds, each with its name (default). |
+| In a line | A small clock inside a sentence. |
+| Fewer units | Only minutes and seconds, for a code or a hold. |
+| Over | A short text takes its place. |
+
+## Usage
+
+- Use it only when the end is real.
+- Say what happens at the end, in the text next to it.
+- Leave the seconds out when the end is days away.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what ends."><Sample kind="text">{"Seats are held for 09:59"}</Sample></Do>
+  <Dont caption="Only push people."><Sample kind="text">{"Hurry! 09:59"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the time left when people ask for it, not every second.
+- The numbers have the same width, so nothing jumps.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Box | `colors.surface` |
+| Number | `colors.fg` |
+| Name of the unit | `colors.fgMuted` |
+| Border | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteCountdown(
+  to = launchAt,
+  units = listOf(LiteCountdownUnit.Days, LiteCountdownUnit.Hours, LiteCountdownUnit.Minutes),
+  endedText = "We are live",
+  onEnd = ::showLaunch,
+)
+```

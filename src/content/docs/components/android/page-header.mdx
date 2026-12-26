@@ -1,0 +1,63 @@
+<NativePreview of="android/page-header" label="A drawing of the page header from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LitePageHeader` | A title, a line of facts and your own buttons |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Title only | For most pages (default). |
+| With facts | Two or three short facts under the title, each with an icon. |
+| With a status | A status or badge next to the title. |
+| With tabs | The parts of the page, at the bottom of the header. |
+
+## Usage
+
+- Say what this page is, not what app it is in.
+- Show one main action, and one or two others next to it.
+- With a top app bar, let that show the back button and leave `onBack` out.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what people look at."><Sample kind="text">{"Website redesign"}</Sample></Do>
+  <Dont caption="Name the kind of page."><Sample kind="text">{"Project details page"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The title is a heading, so people can jump to it.
+- The back button has a name.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Title | `colors.fg` |
+| Description and facts | `colors.fgMuted` |
+| Line below | `colors.line` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LitePageHeader(
+  title = "Website redesign",
+  description = "New pages for the launch in March.",
+  meta = listOf(AppIcons.Calendar to "Due 14 March", AppIcons.People to "5 people"),
+  status = { LiteStatusIndicator("On track", tone = LiteDataTone.Green) },
+  actions = { LiteButton(onClick = ::addTask) { Text("New task") } },
+)
+```

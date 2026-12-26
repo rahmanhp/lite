@@ -1,0 +1,69 @@
+<NativePreview of="windows/lightbox" label="A drawing of the lightbox from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteLightbox`, `LiteLightboxPicture` | A `Popup` over the window, with a `ScrollViewer` that zooms |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One picture | The picture and a way to close it. |
+| More pictures | A counter, and a strip with small versions. |
+| With a caption | A line under the picture. |
+
+## Usage
+
+- Open it from the picture itself.
+- Show the pictures people came from, in the same order.
+- The description says what the picture shows. The caption says what it doesn’t, such as who took it.
+
+## Content
+
+<DoDont>
+  <Do caption="Describe the picture."><Sample kind="text">{"Hills at dawn, Dieng"}</Sample></Do>
+  <Dont caption="Repeat the file name."><Sample kind="text">{"IMG_4021.jpg"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the description and “1 of 4”.
+- The arrow keys go to the next picture, and Escape closes it.
+- Zoom also works with a button, not only with two fingers.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text on the picture | `{ThemeResource LiteWhiteBrush}` |
+| Focus | `{ThemeResource LiteRingBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Button Content="Show photos" Click="OnShowPhotos" />
+```
+
+```csharp
+private readonly LiteLightbox _photos = new()
+{
+    Pictures =
+    [
+        new(new BitmapImage(new Uri("ms-appx:///Assets/dawn.jpg")), "Hills at dawn", "Dieng, Central Java"),
+        new(new BitmapImage(new Uri("ms-appx:///Assets/noon.jpg")), "Hills at noon"),
+    ],
+};
+
+private void OnShowPhotos(object sender, RoutedEventArgs e) => _photos.Open(XamlRoot);
+```

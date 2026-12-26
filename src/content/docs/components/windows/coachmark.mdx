@@ -1,0 +1,67 @@
+<NativePreview of="windows/coachmark" label="A drawing of the coachmark from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteCoachmark`, `LiteCoachmarkStep` | `TeachingTip`, with its own steps |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One step | For one new thing. |
+| A tour | Two to four steps, with a counter and Back. |
+
+## Usage
+
+- Show it once, after people have seen the page.
+- Two to four steps are enough. Point only at what people can’t find alone.
+- Let people close it at any step, and start it again from the help.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what it is good for."><Sample kind="text">{"Notes and files go here"}</Sample></Do>
+  <Dont caption="Say what people can see."><Sample kind="text">{"This is a button"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The focus stays where it was. F6 goes to the tip.
+- Narrator reads the title, the text and “1 of 3”.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `{ThemeResource LiteBgBrush}` |
+| Text | `{ThemeResource LiteFgMutedBrush}` |
+| Counter | `{ThemeResource LiteFgMutedBrush}` |
+| Next | `{ThemeResource LitePrimaryBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Button x:Name="NewProject" Content="New project" />
+<ListView x:Name="Projects" />
+<lite:LiteCoachmark x:Name="Tour" Completed="OnTourCompleted" />
+```
+
+```csharp
+Tour.Steps =
+[
+    new(NewProject, "Start here", "A project holds your files and notes."),
+    new(Projects, "Find it again", "Your projects stay in this list."),
+];
+Tour.Start();
+```

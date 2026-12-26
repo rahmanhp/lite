@@ -1,0 +1,59 @@
+<NativePreview of="android/theme-toggle" label="A drawing of the theme toggle from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteThemeToggle`, `LiteThemePicker`, `LiteThemeChoice` | An icon button, and a segmented button row |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Button | Switches between Light and Dark. |
+| Picker | Light, Dark and System, for the settings. |
+
+## Usage
+
+- Start with System, so the app follows the device.
+- Save what people choose.
+- One place is enough: put the picker in the settings.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the themes."><Sample kind="text">{"Light, Dark, System"}</Sample></Do>
+  <Dont caption="Make people guess."><Sample kind="text">{"Night mode: maybe"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The name of the button says what it does: “Switch to dark”.
+- TalkBack reads which theme is on.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `colors.bg` |
+| Icon | `colors.fg` |
+| Chosen theme | `colors.primary` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var theme by rememberSaveable { mutableStateOf(LiteThemeChoice.System) }
+
+LiteMaterialTheme(dark = theme.isDark()) {
+  LiteThemePicker(value = theme, onValueChange = { theme = it }, showLabels = true)
+}
+```

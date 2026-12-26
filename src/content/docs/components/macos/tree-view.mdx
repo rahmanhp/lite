@@ -1,0 +1,70 @@
+<NativePreview of="macos/tree-view" label="A drawing of the tree view from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteTreeView`, `LiteTreeItem` | Rows with a `Button` each, indented by level |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Things inside things | Folders open and close, one level at a time (default). |
+| Start open | Show the way to the selected item from the start. |
+| Not available | An item that can’t be opened stays in its place, in a lighter color. |
+
+## Usage
+
+- Use it when the levels matter, such as folders and files. For one level, use a list.
+- Keep names short, and don’t go deeper than four levels.
+- Open the way to the item people are at.
+
+## Content
+
+<DoDont>
+  <Do caption="Use names people know."><Sample kind="text">{"Invoices › 2026"}</Sample></Do>
+  <Dont caption="Show how it is stored."><Sample kind="text">{"tbl_invoices › fy26"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the level of a row, and whether it is open.
+- With Full Keyboard Access, every row and every arrow is a button.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Row | `LiteTokens.Color.bg` |
+| Row that is selected | `LiteTokens.Color.primarySubtle` |
+| Name | `LiteTokens.Color.fg` |
+| Icon | `LiteTokens.Color.fgMuted` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+@State private var file: String?
+
+LiteTreeView(
+  [
+    LiteTreeItem(
+      id: "src",
+      label: "src",
+      children: [LiteTreeItem(id: "button", label: "button.tsx")]
+    ),
+    LiteTreeItem(id: "readme", label: "README.md"),
+  ],
+  selection: $file,
+  initiallyOpen: ["src"]
+)
+```

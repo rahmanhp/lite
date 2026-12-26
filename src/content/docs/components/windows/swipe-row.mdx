@@ -1,0 +1,67 @@
+<NativePreview of="windows/swipe-row" label="A drawing of the swipe row from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `SwipeControl`, `SwipeItem` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One side | One or two actions at the end of the row. |
+| Both sides | The usual one at the start, such as Read. Delete at the end. |
+| All the way | A long swipe does the last action at once. |
+
+## Usage
+
+- Use the same actions on every row of a list.
+- Show at most two actions on a side.
+- Offer the same actions in another place too, such as a menu: nobody can see a swipe.
+
+## Content
+
+<DoDont>
+  <Do caption="Use one word."><Sample kind="button">{"Archive"}</Sample></Do>
+  <Dont caption="Write a sentence."><Sample kind="button">{"Move to archive folder"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Swiping needs a touch screen. Put the same actions in a `MenuFlyout` for the mouse and the keyboard.
+- A color never stands alone: every action has a name.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Row | `{ThemeResource LiteBgBrush}` |
+| Archive | `{ThemeResource LiteMutedBrush}` |
+| Read | `{ThemeResource LitePrimaryBrush}` |
+| Delete | `{ThemeResource LiteDangerSolidBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<SwipeControl>
+  <SwipeControl.RightItems>
+    <SwipeItems Mode="Reveal">
+      <SwipeItem Text="Delete"
+                 Background="{ThemeResource LiteDangerSolidBrush}"
+                 Foreground="{ThemeResource LitePrimaryFgBrush}"
+                 Invoked="OnDelete" />
+    </SwipeItems>
+  </SwipeControl.RightItems>
+  <TextBlock Margin="12" Text="Ayu Pratama" />
+</SwipeControl>
+```

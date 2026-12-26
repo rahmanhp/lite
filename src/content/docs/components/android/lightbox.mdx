@@ -1,0 +1,65 @@
+<NativePreview of="android/lightbox" label="A drawing of the lightbox from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteLightbox`, `LiteLightboxPicture` | A full screen `Dialog` with a pager, pinch and double tap to zoom |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One picture | The picture and a way to close it. |
+| More pictures | A counter, and a strip with small versions. |
+| With a caption | A line under the picture. |
+
+## Usage
+
+- Open it from the picture itself.
+- Show the pictures people came from, in the same order.
+- The description says what the picture shows. The caption says what it doesn’t, such as who took it.
+
+## Content
+
+<DoDont>
+  <Do caption="Describe the picture."><Sample kind="text">{"Hills at dawn, Dieng"}</Sample></Do>
+  <Dont caption="Repeat the file name."><Sample kind="text">{"IMG_4021.jpg"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the description and “1 of 4”.
+- The back gesture closes it.
+- Zoom also works with a button, not only with two fingers.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Text on the picture | `colors.white` |
+| Focus | `colors.ring` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var picture by remember { mutableStateOf<Int?>(null) }
+
+LiteLightbox(
+  pictures = listOf(
+    LiteLightboxPicture(painterResource(R.drawable.dawn), "Hills at dawn", caption = "Dieng, Central Java"),
+    LiteLightboxPicture(painterResource(R.drawable.noon), "Hills at noon"),
+  ),
+  index = picture,
+  onIndexChange = { picture = it },
+)
+```

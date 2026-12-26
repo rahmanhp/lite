@@ -1,0 +1,59 @@
+<NativePreview of="ios/hold-to-confirm" label="A drawing of the hold to confirm from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteHoldToConfirm` | A `Button` that fills while people hold it |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Dangerous | Red, for something that can’t be undone (default). |
+| Big | Blue, for something large that is not dangerous, such as publishing. |
+| Off | People can’t use it yet. |
+
+## Usage
+
+- Use it for something that can’t be undone and that people do more than once a day. For something rare, ask in a dialog.
+- Say “Hold to” in the button.
+- When it can be undone, use a normal button and offer Undo.
+
+## Content
+
+<DoDont>
+  <Do caption="Say to hold it."><Sample kind="button">{"Hold to delete"}</Sample></Do>
+  <Dont caption="Look like a normal button."><Sample kind="button">{"Delete"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- With VoiceOver or a keyboard, a second press confirms: nobody has to hold.
+- A short press says what to do.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `LiteTokens.Color.dangerSubtle` |
+| Text | `LiteTokens.Color.danger` |
+| Part that is full | `LiteTokens.Color.dangerSolid` |
+| Text on it | `LiteTokens.Color.primaryFg` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteHoldToConfirm("Hold to delete", systemImage: "trash") {
+  deleteProject()
+}
+```

@@ -1,0 +1,65 @@
+<NativePreview of="windows/scroll-progress" label="A drawing of the scroll progress from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteScrollProgress`, `LiteScrollToTop` | A thin line that follows a `ScrollViewer`, and a round `Button` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| The line | How far people are, at the top of the page. |
+| Back to the top | A button that shows after people scroll a while. |
+| Both | For a long text. |
+
+## Usage
+
+- Use it for long texts, not for lists or feeds.
+- Put the line right under the header.
+- Put the button where it covers no text or other button.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for a text with an end."><Sample kind="text">{"An article of ten minutes"}</Sample></Do>
+  <Dont caption="Use it for a list without one."><Sample kind="text">{"A feed that keeps loading"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator skips the line: it already knows the place in the page.
+- The page jumps to the top when people turn animations off.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line | `{ThemeResource LitePrimaryBrush}` |
+| Button | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Icon | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Grid>
+  <ScrollViewer x:Name="Page">
+    <TextBlock Text="{x:Bind Article.Text}" TextWrapping="Wrap" />
+  </ScrollViewer>
+  <lite:LiteScrollProgress Target="{x:Bind Page}" VerticalAlignment="Top" />
+  <lite:LiteScrollToTop Target="{x:Bind Page}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom" />
+</Grid>
+```

@@ -1,0 +1,69 @@
+<NativePreview of="android/coachmark" label="A drawing of the coachmark from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteCoachmark`, `LiteCoachmarkStep`, `liteCoachmarkTarget` | A card that points at an element, over a dimmed screen |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One step | For one new thing. |
+| A tour | Two to four steps, with a counter and Back. |
+
+## Usage
+
+- Show it once, after people have seen the page.
+- Two to four steps are enough. Point only at what people can’t find alone.
+- Let people close it at any step, and start it again from the help.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what it is good for."><Sample kind="text">{"Notes and files go here"}</Sample></Do>
+  <Dont caption="Say what people can see."><Sample kind="text">{"This is a button"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every step has a button that ends the tour.
+- TalkBack reads the title, the text and “1 of 3”.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `colors.bg` |
+| Text | `colors.fgMuted` |
+| Counter | `colors.fgMuted` |
+| Next | `colors.primary` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+val tour = rememberLiteCoachmarkState(initialStep = 0)
+
+Box {
+  LiteButton(onClick = ::addProject, modifier = Modifier.liteCoachmarkTarget(tour, "new")) {
+    Text("New project")
+  }
+  LiteCoachmark(
+    state = tour,
+    steps = listOf(
+      LiteCoachmarkStep("new", "Start here", "A project holds your files and notes."),
+    ),
+    onComplete = ::saveTourSeen,
+  )
+}
+```

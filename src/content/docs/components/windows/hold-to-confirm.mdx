@@ -1,0 +1,59 @@
+<NativePreview of="windows/hold-to-confirm" label="A drawing of the hold to confirm from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteHoldToConfirm` | A `Button` that fills while people hold it |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Dangerous | Red, for something that can’t be undone (default). |
+| Big | Blue, for something large that is not dangerous, such as publishing. |
+| Off | People can’t use it yet. |
+
+## Usage
+
+- Use it for something that can’t be undone and that people do more than once a day. For something rare, ask in a dialog.
+- Say “Hold to” in the button.
+- When it can be undone, use a normal button and offer Undo.
+
+## Content
+
+<DoDont>
+  <Do caption="Say to hold it."><Sample kind="button">{"Hold to delete"}</Sample></Do>
+  <Dont caption="Look like a normal button."><Sample kind="button">{"Delete"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- With the keyboard and Narrator, a second press confirms: nobody has to hold.
+- A short press says what to do.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `{ThemeResource LiteDangerSubtleBrush}` |
+| Text | `{ThemeResource LiteDangerBrush}` |
+| Part that is full | `{ThemeResource LiteDangerSolidBrush}` |
+| Text on it | `{ThemeResource LitePrimaryFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteHoldToConfirm Text="Hold to delete"
+                        Glyph="&#xE74D;"
+                        Confirmed="OnDeleteProject" />
+```

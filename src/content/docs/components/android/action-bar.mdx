@@ -1,0 +1,64 @@
+<NativePreview of="android/action-bar" label="A drawing of the action bar from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteActionBar`, `LiteAction` | A floating bar with buttons and a menu |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Nothing selected | With a count of 0 the bar is gone. |
+| Selected | The count, the actions and a button to clear the choice. |
+| Narrow | Actions that don’t fit move to a menu. |
+
+## Usage
+
+- Put it at the bottom, over the list it belongs to.
+- Put the action people use most first, and Delete last.
+- After a delete, offer to undo it instead of asking before.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how many."><Sample kind="text">{"3 selected"}</Sample></Do>
+  <Dont caption="Leave people guessing."><Sample kind="text">{"Selection mode"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack hears the count when it changes.
+- The clear button has a name: “Clear selection”.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bar | `colors.bg` |
+| Border | `colors.line` |
+| Action | `colors.fg` |
+| Delete | `colors.dangerSolid` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteActionBar(
+  count = selected.size,
+  onClear = { selected = emptySet() },
+  actions = listOf(
+    LiteAction("Archive", AppIcons.Archive) { archive(selected) },
+    LiteAction("Delete", AppIcons.Trash, tone = LiteDataTone.Red) { delete(selected) },
+  ),
+)
+```

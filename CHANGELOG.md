@@ -6,10 +6,10 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Features
 
-* Lite components for native apps, on the system's own controls and in Light and Dark: 139 for iOS and iPadOS and 144 for macOS in SwiftUI (`LiteDSComponents`), 141 for Android in Jetpack Compose (`io.github.rahmanhp:liteds-components`) and 142 for Windows in WinUI 3 (`LiteDS.Components`)
+* Lite components for native apps, on the system's own controls and in Light and Dark: 159 for iOS and iPadOS and 164 for macOS in SwiftUI (`LiteDSComponents`), 161 for Android in Jetpack Compose (`io.github.rahmanhp:liteds-components`) and 162 for Windows in WinUI 3 (`LiteDS.Components`)
 * Lite blocks for native apps, whole screens built from those components for sign-in, onboarding, settings, screen states, AI chat, AI agents, records, billing, shopping, projects, files, media and more, in Light and Dark: 99 for iOS and iPadOS and 110 for macOS in SwiftUI (`LiteDSBlocks`), 100 for Android in Jetpack Compose (`io.github.rahmanhp:liteds-blocks`) and 110 for Windows in WinUI 3 (`LiteDS.Blocks`)
 * Lite tokens as native packages: `LiteDS` for Swift, `io.github.rahmanhp:liteds-tokens` for Android, `LiteDS.Tokens` for Windows and `@liteds/tokens-react-native` for React Native
-* The 566 native component pages show the code with the Lite packages, and each platform page shows how to set them up
+* The 646 native component pages show the code with the Lite packages, and each platform page shows how to set them up
 * 16 AI chat components, from Prompt input and Conversation to Tool call, Approval and Sources, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, each with its own page and live demos on the Web
 * 112 new blocks for the Web, 132 in all: settings, screen states, AI chat, AI agents, analytics, collaboration, shop, billing and content each get their own page, and there is more for sign-in, onboarding, data, marketing and the app around it
 * 23 new inputs, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, from Number, Password, Phone and Tag input to Time, Color, Emoji and People picker, Rich text editor, Signature pad, Transfer list and Split button, each with its own page
@@ -17,7 +17,7 @@ All notable changes to this project will be documented in this file. See [standa
 * 16 chart components, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows: Area, Bar, Donut, Sparkline, Radar, Radial, Scatter, Heatmap, Funnel, Gauge, Treemap, Waterfall, Sankey, Candlestick, Bullet and Box plot, with values on hover, on touch and with the arrow keys, and every number for screen readers
 * The five Lite UI Kits have the 16 AI chat components too and use Lite Sans and Lite Mono; the Figma kits page says how to install the fonts
 * 18 components for AI agents and media, such as Plan, Task list, Run timeline, Diff viewer, Terminal, Voice input, Image generation and Workflow canvas, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, each with its own page
-* 21 components for navigation, overlays and feedback on the Web, such as Tree view, Page header, Dock, Lightbox, Coachmark, Notification center, Filter builder, Image cropper, Swipe row and Theme toggle, each with its own page and live demos
+* 21 components for navigation, overlays and feedback, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, such as Tree view, Page header, Dock, Lightbox, Coachmark, Notification center, Filter builder, Image cropper, Swipe row and Theme toggle, each with its own page
 * 26 components for effects and landing pages on the Web, such as Marquee, Bento grid, Text reveal, Typewriter, Animated beam, Border beam, Particles, Confetti, Globe, Device mock and Testimonial card, each with its own page and live demos. All of them respect the reduced motion setting. 24 of them are also in the native packages, on the systems where they make sense
 * Lite for Vue: `@liteds/vue` has all 198 Web components with the same names and props as React, and `npx @liteds/cli add` copies the components and the 132 blocks into a Vue or Nuxt project
 * Longer durations and springs in the motion tokens

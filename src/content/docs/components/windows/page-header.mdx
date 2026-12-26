@@ -1,0 +1,70 @@
+<NativePreview of="windows/page-header" label="A drawing of the page header from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LitePageHeader`, `LitePageFact` | A title, a line of facts and your own `Button`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Title only | For most pages (default). |
+| With facts | Two or three short facts under the title, each with an icon. |
+| With a status | A status or badge next to the title. |
+| With tabs | The parts of the page, at the bottom of the header. |
+
+## Usage
+
+- Say what this page is, not what app it is in.
+- Show one main action, and one or two others next to it.
+- With a `TitleBar` that has a back button, leave `ShowsBack` out.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what people look at."><Sample kind="text">{"Website redesign"}</Sample></Do>
+  <Dont caption="Name the kind of page."><Sample kind="text">{"Project details page"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The title is a heading, so people can jump to it.
+- The back button has a name.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Title | `{ThemeResource LiteFgBrush}` |
+| Description and facts | `{ThemeResource LiteFgMutedBrush}` |
+| Line below | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LitePageHeader x:Name="Header"
+                     Title="Website redesign"
+                     Description="New pages for the launch in March.">
+  <lite:LitePageHeader.Status>
+    <lite:LiteStatusIndicator Text="On track" Tone="Green" />
+  </lite:LitePageHeader.Status>
+  <lite:LitePageHeader.Actions>
+    <Button Content="New task" Style="{StaticResource AccentButtonStyle}" />
+  </lite:LitePageHeader.Actions>
+</lite:LitePageHeader>
+```
+
+```csharp
+Header.Facts = [new("\uE787", "Due 14 March"), new("\uE716", "5 people")];
+```

@@ -1,0 +1,67 @@
+<NativePreview of="ios/floating-toolbar" label="A drawing of the floating toolbar from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteFloatingToolbar`, `LiteTool` | A floating row of `Button`s above a place in the text |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| On or off | A tool such as Bold shows if it is on. |
+| An action | A tool that does something once, such as Comment. |
+| In groups | A line stands between groups. |
+
+## Usage
+
+- Show three to six tools that fit the selected text.
+- Offer the same tools in another place too, such as a menu.
+- `UITextView` and `NSTextView` have `liteSelection`, the place of the selected text.
+
+## Content
+
+<DoDont>
+  <Do caption="Show a few tools."><Sample kind="text">{"Bold, Italic, Link"}</Sample></Do>
+  <Dont caption="Show the whole editor."><Sample kind="text">{"Font, size, color, margins…"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The focus stays in the text when the toolbar shows.
+- VoiceOver reads the name of a tool and if it is on.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Toolbar | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Tool | `LiteTokens.Color.fg` |
+| Tool that is on | `LiteTokens.Color.primarySubtle` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var selection: CGRect?
+
+LiteFloatingToolbar(
+  selection: selection,
+  tools: [
+    LiteTool("Bold", systemImage: "bold", isOn: isBold) { isBold.toggle() },
+    LiteTool("Add link", systemImage: "link", isSeparated: true) { addLink() },
+  ]
+) {
+  NoteEditor(selection: $selection)
+}
+```

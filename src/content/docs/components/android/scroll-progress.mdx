@@ -1,0 +1,69 @@
+<NativePreview of="android/scroll-progress" label="A drawing of the scroll progress from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteScrollProgress`, `LiteScrollToTop` | A thin line that follows a scroll state, and a round button |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| The line | How far people are, at the top of the page. |
+| Back to the top | A button that shows after people scroll a while. |
+| Both | For a long text. |
+
+## Usage
+
+- Use it for long texts, not for lists or feeds.
+- Put the line right under the header.
+- Put the button where it covers no text or other button.
+
+## Content
+
+<DoDont>
+  <Do caption="Use it for a text with an end."><Sample kind="text">{"An article of ten minutes"}</Sample></Do>
+  <Dont caption="Use it for a list without one."><Sample kind="text">{"A feed that keeps loading"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack skips the line: it already knows the place in the page.
+- The page jumps to the top when people turn animations off.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Line | `colors.primary` |
+| Button | `colors.bg` |
+| Border | `colors.line` |
+| Icon | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+val scroll = rememberScrollState()
+val scope = rememberCoroutineScope()
+val progress = { if (scroll.maxValue == 0) 0f else scroll.value / scroll.maxValue.toFloat() }
+
+Box {
+  Text(article.text, Modifier.verticalScroll(scroll))
+  LiteScrollProgress(progress)
+  LiteScrollToTop(
+    progress = progress,
+    onClick = { scope.launch { scroll.animateScrollTo(0) } },
+    modifier = Modifier.align(Alignment.BottomEnd),
+  )
+}
+```

@@ -1,0 +1,61 @@
+<NativePreview of="windows/status-indicator" label="A drawing of the status indicator from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteStatusIndicator` | A dot and a `TextBlock` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Good | Green, such as Online. |
+| Careful | Amber, such as Slow. |
+| Bad | Red, such as Down. |
+| Off | Gray, such as Away. |
+| Live | The dot pulses, for something that goes on right now. |
+
+## Usage
+
+- Use one or two words.
+- Let the dot pulse only for one thing on a page.
+- For a label that doesn’t change, such as New, use a badge.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how it is."><Sample kind="text">{"Online"}</Sample></Do>
+  <Dont caption="Name the color."><Sample kind="text">{"Green"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the word, also when only the dot shows.
+- The dot stays still when people turn animations off.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Good | `{ThemeResource LiteSuccessBrush}` |
+| Careful | `{ThemeResource LiteWarningBrush}` |
+| Bad | `{ThemeResource LiteDangerBrush}` |
+| Text | `{ThemeResource LiteFgBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteStatusIndicator Text="Online" Tone="Green" Pulses="True" />
+<lite:LiteStatusIndicator Text="Slow" Tone="Amber" />
+<lite:LiteStatusIndicator Text="Away" IsSmall="True" />
+```

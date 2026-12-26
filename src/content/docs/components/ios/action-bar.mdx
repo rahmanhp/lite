@@ -1,0 +1,66 @@
+<NativePreview of="ios/action-bar" label="A drawing of the action bar from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteActionBar`, `LiteAction` | A floating bar with `Button`s and a `Menu` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Nothing selected | With a count of 0 the bar is gone. |
+| Selected | The count, the actions and a button to clear the choice. |
+| Narrow | Actions that don’t fit move to a menu. |
+
+## Usage
+
+- Put it at the bottom, over the list it belongs to.
+- Put the action people use most first, and Delete last.
+- After a delete, offer to undo it instead of asking before.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how many."><Sample kind="text">{"3 selected"}</Sample></Do>
+  <Dont caption="Leave people guessing."><Sample kind="text">{"Selection mode"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver hears the count when it changes.
+- The clear button has a name: “Clear selection”.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bar | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+| Action | `LiteTokens.Color.fg` |
+| Delete | `LiteTokens.Color.dangerSolid` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+List(files, selection: $selected) { Text($0.name) }
+  .overlay(alignment: .bottom) {
+    LiteActionBar(
+      count: selected.count,
+      actions: [
+        LiteAction("Archive", systemImage: "archivebox") { archive(selected) },
+        LiteAction("Delete", systemImage: "trash", tone: .red) { delete(selected) },
+      ]
+    ) { selected = [] }
+  }
+```

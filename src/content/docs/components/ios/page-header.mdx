@@ -1,0 +1,66 @@
+<NativePreview of="ios/page-header" label="A drawing of the page header from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LitePageHeader` | A title, a line of facts and your own `Button`s |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Title only | For most pages (default). |
+| With facts | Two or three short facts under the title, each with an icon. |
+| With a status | A status or badge next to the title. |
+| With tabs | The parts of the page, at the bottom of the header. |
+
+## Usage
+
+- Say what this page is, not what app it is in.
+- Show one main action, and one or two others next to it.
+- Inside a `NavigationStack`, let the system show the back button and leave `onBack` out.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what people look at."><Sample kind="text">{"Website redesign"}</Sample></Do>
+  <Dont caption="Name the kind of page."><Sample kind="text">{"Project details page"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The title is a heading, so people can jump to it.
+- The back button has a name.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Title | `LiteTokens.Color.fg` |
+| Description and facts | `LiteTokens.Color.fgMuted` |
+| Line below | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LitePageHeader(
+  "Website redesign",
+  description: "New pages for the launch in March.",
+  meta: [("calendar", "Due 14 March"), ("person.2", "5 people")]
+) {
+  LiteStatusIndicator("On track", tone: .green)
+} actions: {
+  Button("New task") { addTask() }
+    .buttonStyle(.lite(.filled))
+}
+```

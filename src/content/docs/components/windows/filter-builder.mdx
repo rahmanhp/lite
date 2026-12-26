@@ -1,0 +1,68 @@
+<NativePreview of="windows/filter-builder" label="A drawing of the filter builder from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteFilterBuilder`, `LiteFilterField`, `LiteFilterGroup`, `LiteFilterRule` | `ComboBox`, `TextBox` and `CalendarDatePicker` in a card |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Conditions | A list, joined by all or any (default). |
+| With a group | A few conditions that count as one. |
+| Narrow | The value moves below the field. |
+
+## Usage
+
+- Start with one condition people often need, not with an empty card.
+- Offer only fields people know from the list.
+- For two or three fixed filters, use filter chips.
+- The filter is plain data: save it or send it to a server.
+
+## Content
+
+<DoDont>
+  <Do caption="Use the names from the list."><Sample kind="text">{"Due date is before 31 Jan"}</Sample></Do>
+  <Dont caption="Use names from the database."><Sample kind="text">{"due_at < 2027-01-31"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every part has a name: Field, Rule and Value.
+- The remove button says which condition it takes away.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `{ThemeResource LiteBgBrush}` |
+| Group in it | `{ThemeResource LiteSurfaceBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Add | `{ThemeResource LiteLinkBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteFilterBuilder x:Name="Filter" FilterChanged="OnFilterChanged" />
+```
+
+```csharp
+Filter.Fields =
+[
+    new("name", "Name"),
+    new("status", "Status", LiteFilterFieldType.Select) { Options = [("open", "Open"), ("done", "Done")] },
+    new("due", "Due date", LiteFilterFieldType.Date),
+];
+Filter.Filter = new("root") { Items = [new LiteFilterRule("1", "status", LiteFilterOperator.Is, "open")] };
+```

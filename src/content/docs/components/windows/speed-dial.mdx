@@ -1,0 +1,65 @@
+<NativePreview of="windows/speed-dial" label="A drawing of the speed dial from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteSpeedDial`, `LiteAction` | A round `Button` that opens smaller ones |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Up or down | The names stand next to the icons (default). |
+| Left or right | Only the icons, for a narrow place. |
+| Small | For a tool or a panel. |
+
+## Usage
+
+- Use it for two to five ways to start something.
+- For one action, use a normal button.
+- Put the action people use most next to the button.
+
+## Content
+
+<DoDont>
+  <Do caption="Start something with it."><Sample kind="text">{"New note, Photo, Recording"}</Sample></Do>
+  <Dont caption="Hide other places in it."><Sample kind="text">{"Settings, Help, Log out"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The button says if the actions are open.
+- The actions have names, also when only their icons show.
+- Escape closes it.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `{ThemeResource LitePrimaryBrush}` |
+| Icon on it | `{ThemeResource LitePrimaryFgBrush}` |
+| Actions | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteSpeedDial x:Name="Create"
+                    Label="Create"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom" />
+```
+
+```csharp
+Create.Actions = [new("New note", "\uE70B", AddNote), new("Upload a photo", "\uE91B", PickPhoto)];
+```

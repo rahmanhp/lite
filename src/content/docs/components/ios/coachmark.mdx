@@ -1,0 +1,71 @@
+<NativePreview of="ios/coachmark" label="A drawing of the coachmark from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `liteCoachmark`, `liteCoachmarkTarget`, `LiteCoachmarkStep` | A card that points at a view, over a dimmed screen |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| One step | For one new thing. |
+| A tour | Two to four steps, with a counter and Back. |
+
+## Usage
+
+- Show it once, after people have seen the page.
+- Two to four steps are enough. Point only at what people can’t find alone.
+- Let people close it at any step, and start it again from the help.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what it is good for."><Sample kind="text">{"Notes and files go here"}</Sample></Do>
+  <Dont caption="Say what people can see."><Sample kind="text">{"This is a button"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Every step has a button that ends the tour.
+- VoiceOver reads the title, the text and “1 of 3”.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card | `LiteTokens.Color.bg` |
+| Text | `LiteTokens.Color.fgMuted` |
+| Counter | `LiteTokens.Color.fgMuted` |
+| Next | `LiteTokens.Color.primary` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@State private var step: Int? = 0
+
+VStack {
+  Button("New project") { addProject() }
+    .liteCoachmarkTarget("new")
+  ProjectList()
+    .liteCoachmarkTarget("list")
+}
+.liteCoachmark(
+  step: $step,
+  steps: [
+    LiteCoachmarkStep(target: "new", title: "Start here", description: "A project holds your files and notes."),
+    LiteCoachmarkStep(target: "list", title: "Find it again", description: "Your projects stay in this list."),
+  ],
+  onComplete: { hasSeenTour = true }
+)
+```

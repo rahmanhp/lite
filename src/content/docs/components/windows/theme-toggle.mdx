@@ -1,0 +1,61 @@
+<NativePreview of="windows/theme-toggle" label="A drawing of the theme toggle from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteThemeToggle`, `LiteThemePicker` | An icon `Button`, and a `SelectorBar` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Button | Switches between Light and Dark. |
+| Picker | Light, Dark and System, for the settings. |
+
+## Usage
+
+- Start with System, so the app follows the device.
+- Save what people choose.
+- One place is enough: put the picker in the settings.
+
+## Content
+
+<DoDont>
+  <Do caption="Name the themes."><Sample kind="text">{"Light, Dark, System"}</Sample></Do>
+  <Dont caption="Make people guess."><Sample kind="text">{"Night mode: maybe"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The name of the button says what it does: “Switch to dark”.
+- Narrator reads which theme is on.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `{ThemeResource LiteBgBrush}` |
+| Icon | `{ThemeResource LiteFgBrush}` |
+| Chosen theme | `{ThemeResource LitePrimaryBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<Grid x:Name="Root">
+  <lite:LiteThemePicker x:Name="Theme" ThemeChanged="OnThemeChanged" />
+</Grid>
+```
+
+```csharp
+private void OnThemeChanged(object? sender, EventArgs e) => Root.RequestedTheme = Theme.Theme;
+```

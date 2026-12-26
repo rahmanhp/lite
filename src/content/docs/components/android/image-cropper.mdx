@@ -1,0 +1,60 @@
+<NativePreview of="android/image-cropper" label="A drawing of the image cropper from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteImageCropper`, `LiteImageCropperState` | The picture under a frame, with a slider |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Round | For a profile photo. The result is still a square. |
+| Square | For a cover or a product. |
+| Wide | Set the shape, such as 16 to 9. |
+
+## Usage
+
+- Start with the middle of the picture, so people often only have to say yes.
+- Keep the frame still: people move the picture under it.
+- Say how small a picture may be before people choose one.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what the picture is for."><Sample kind="button">{"Use as cover"}</Sample></Do>
+  <Dont caption="Name the tool."><Sample kind="button">{"Crop image"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack has actions to move the picture, and the slider zooms.
+- The picture always fills the frame, so nothing empty can be saved.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Around the frame | `colors.bg` |
+| Frame | `colors.white` |
+| Slider | `colors.primary` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+val photo = rememberLiteImageCropperState(picked, aspect = 1f)
+
+LiteImageCropper(photo, round = true)
+
+LiteButton(onClick = { savePhoto(photo.crop()) }) { Text("Use as photo") }
+```

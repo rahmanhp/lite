@@ -1,0 +1,63 @@
+<NativePreview of="ios/image-cropper" label="A drawing of the image cropper from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteImageCropper`, `LiteImageCropperState` | The picture under a frame, with a `Slider` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Round | For a profile photo. The result is still a square. |
+| Square | For a cover or a product. |
+| Wide | Set the shape, such as 16 to 9. |
+
+## Usage
+
+- Start with the middle of the picture, so people often only have to say yes.
+- Keep the frame still: people move the picture under it.
+- Say how small a picture may be before people choose one.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what the picture is for."><Sample kind="button">{"Use as cover"}</Sample></Do>
+  <Dont caption="Name the tool."><Sample kind="button">{"Crop image"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver has actions to move the picture, and the slider zooms.
+- The picture always fills the frame, so nothing empty can be saved.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Around the frame | `LiteTokens.Color.bg` |
+| Frame | `LiteTokens.Color.white` |
+| Slider | `LiteTokens.Color.primary` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+@StateObject private var photo = LiteImageCropperState(picked, aspect: 1)
+
+LiteImageCropper(photo, isRound: true)
+
+Button("Use as photo") {
+  save(photo.crop())
+}
+.buttonStyle(.lite(.filled))
+```

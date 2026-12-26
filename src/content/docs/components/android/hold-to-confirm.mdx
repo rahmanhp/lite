@@ -1,0 +1,61 @@
+<NativePreview of="android/hold-to-confirm" label="A drawing of the hold to confirm from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteHoldToConfirm` | A button that fills while people hold it |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Dangerous | Red, for something that can’t be undone (default). |
+| Big | Blue, for something large that is not dangerous, such as publishing. |
+| Off | People can’t use it yet. |
+
+## Usage
+
+- Use it for something that can’t be undone and that people do more than once a day. For something rare, ask in a dialog.
+- Say “Hold to” in the button.
+- When it can be undone, use a normal button and offer Undo.
+
+## Content
+
+<DoDont>
+  <Do caption="Say to hold it."><Sample kind="button">{"Hold to delete"}</Sample></Do>
+  <Dont caption="Look like a normal button."><Sample kind="button">{"Delete"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- With TalkBack or a keyboard, a second press confirms: nobody has to hold.
+- A short press says what to do.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `colors.dangerSubtle` |
+| Text | `colors.danger` |
+| Part that is full | `colors.dangerSolid` |
+| Text on it | `colors.primaryFg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteHoldToConfirm(
+  label = "Hold to delete",
+  icon = AppIcons.Trash,
+  onConfirm = ::deleteProject,
+)
+```

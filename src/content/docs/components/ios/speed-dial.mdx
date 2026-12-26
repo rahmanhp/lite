@@ -1,0 +1,64 @@
+<NativePreview of="ios/speed-dial" label="A drawing of the speed dial from the Lite iOS and iPadOS UI Kit." />
+
+Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteSpeedDial`, `LiteAction` | A round `Button` that opens smaller ones |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Up or down | The names stand next to the icons (default). |
+| To the side | Only the icons, for a narrow place. |
+| Small | For a tool or a panel. |
+
+## Usage
+
+- Use it for two to five ways to start something.
+- For one action, use a normal button.
+- Put the action people use most next to the button.
+
+## Content
+
+<DoDont>
+  <Do caption="Start something with it."><Sample kind="text">{"New note, Photo, Recording"}</Sample></Do>
+  <Dont caption="Hide other places in it."><Sample kind="text">{"Settings, Help, Log out"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The button says if the actions are open.
+- The actions have names, also when only their icons show.
+- A tap on the button closes it again.
+- Keep the tap area at least 44 × 44 pt (`LiteTokens.Platform.sizeTarget`), and let text follow Dynamic Type.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the iOS and iPadOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Button | `LiteTokens.Color.primary` |
+| Icon on it | `LiteTokens.Color.primaryFg` |
+| Actions | `LiteTokens.Color.bg` |
+| Border | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
+
+```swift
+LiteSpeedDial(
+  "Create",
+  actions: [
+    LiteAction("New note", systemImage: "square.and.pencil") { addNote() },
+    LiteAction("Upload a photo", systemImage: "photo") { pickPhoto() },
+  ]
+)
+```

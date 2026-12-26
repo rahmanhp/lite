@@ -1,0 +1,66 @@
+<NativePreview of="windows/tree-view" label="A drawing of the tree view from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+Lite styles the system control with Lite tokens instead of replacing it, so it keeps the platform’s behavior, input and accessibility.
+
+| Framework | Control |
+| --- | --- |
+| WinUI 3 | `TreeView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Things inside things | Folders open and close, one level at a time (default). |
+| Start open | Show the way to the selected item from the start. |
+| Not available | An item that can’t be opened stays in its place, in a lighter color. |
+
+## Usage
+
+- Use it when the levels matter, such as folders and files. For one level, use a list.
+- Keep names short, and don’t go deeper than four levels.
+- Open the way to the item people are at.
+
+## Content
+
+<DoDont>
+  <Do caption="Use names people know."><Sample kind="text">{"Invoices › 2026"}</Sample></Do>
+  <Dont caption="Show how it is stored."><Sample kind="text">{"tbl_invoices › fy26"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the level of a row, and whether it is open.
+- The left and right arrow keys close and open a row, and the up and down keys move between rows.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Row | `{ThemeResource LiteBgBrush}` |
+| Row that is selected | `{ThemeResource LitePrimarySubtleBrush}` |
+| Name | `{ThemeResource LiteFgBrush}` |
+| Icon | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<TreeView CanDragItems="False" ItemInvoked="OnOpenFile">
+  <TreeView.RootNodes>
+    <TreeViewNode Content="src" IsExpanded="True">
+      <TreeViewNode.Children>
+        <TreeViewNode Content="button.tsx" />
+      </TreeViewNode.Children>
+    </TreeViewNode>
+    <TreeViewNode Content="README.md" />
+  </TreeView.RootNodes>
+</TreeView>
+```

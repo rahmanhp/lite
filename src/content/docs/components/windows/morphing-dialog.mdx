@@ -1,0 +1,64 @@
+<NativePreview of="windows/morphing-dialog" label="A drawing of the morphing dialog from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteMorphingDialog` | A card, and a `Popup` that grows from its place |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| With a picture | The picture and the title move along. |
+| Text only | For a card without a picture. |
+
+## Usage
+
+- Use it when the details belong to a card people just tapped.
+- Keep the details short. For a long page, open a page.
+
+## Content
+
+<DoDont>
+  <Do caption="Give the card a clear title."><Sample kind="text">{"Hills at dawn"}</Sample></Do>
+  <Dont caption="Use the title as a button."><Sample kind="text">{"Tap to see more"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The focus goes into the dialog, and back to the card at the end.
+- Escape closes it.
+- It opens at once when people turn animations off.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Card and dialog | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Title | `{ThemeResource LiteFgBrush}` |
+| Details | `{ThemeResource LiteFgMutedBrush}` |
+| Behind it | `{ThemeResource LiteMaterialScrimBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteMorphingDialog Width="240"
+                         Title="Hills at dawn"
+                         Details="Dieng, Central Java"
+                         Picture="Assets/dawn.jpg">
+  <lite:LiteMorphingDialog.Body>
+    <TextBlock Text="Leave before four in the morning for the first light." TextWrapping="Wrap" />
+  </lite:LiteMorphingDialog.Body>
+</lite:LiteMorphingDialog>
+```

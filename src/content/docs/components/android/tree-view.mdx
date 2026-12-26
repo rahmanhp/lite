@@ -1,0 +1,67 @@
+<NativePreview of="android/tree-view" label="A drawing of the tree view from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteTreeView`, `LiteTreeItem` | Selectable rows, indented by level |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Things inside things | Folders open and close, one level at a time (default). |
+| Start open | Show the way to the selected item from the start. |
+| Not available | An item that can’t be opened stays in its place, in a lighter color. |
+
+## Usage
+
+- Use it when the levels matter, such as folders and files. For one level, use a list.
+- Keep names short, and don’t go deeper than four levels.
+- Open the way to the item people are at.
+
+## Content
+
+<DoDont>
+  <Do caption="Use names people know."><Sample kind="text">{"Invoices › 2026"}</Sample></Do>
+  <Dont caption="Show how it is stored."><Sample kind="text">{"tbl_invoices › fy26"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the level of a row, and whether it is open.
+- Opening a row does not select it: the arrow has its own name.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Row | `colors.bg` |
+| Row that is selected | `colors.primarySubtle` |
+| Name | `colors.fg` |
+| Icon | `colors.fgMuted` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var file by remember { mutableStateOf<String?>(null) }
+
+LiteTreeView(
+  items = listOf(
+    LiteTreeItem("src", "src", children = listOf(LiteTreeItem("button", "button.tsx"))),
+    LiteTreeItem("readme", "README.md"),
+  ),
+  selected = file,
+  onSelect = { file = it.id },
+  initiallyOpen = setOf("src"),
+)
+```

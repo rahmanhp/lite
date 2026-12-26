@@ -1,0 +1,64 @@
+<NativePreview of="windows/action-bar" label="A drawing of the action bar from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteActionBar`, `LiteAction` | A floating bar with `Button`s and a `MenuFlyout` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Nothing selected | With a count of 0 the bar is gone. |
+| Selected | The count, the actions and a button to clear the choice. |
+| Narrow | Actions that don’t fit move to a menu. |
+
+## Usage
+
+- Put it at the bottom, over the list it belongs to.
+- Put the action people use most first, and Delete last.
+- After a delete, offer to undo it instead of asking before.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how many."><Sample kind="text">{"3 selected"}</Sample></Do>
+  <Dont caption="Leave people guessing."><Sample kind="text">{"Selection mode"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator hears the count when it changes.
+- The clear button has a name: “Clear selection”.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Bar | `{ThemeResource LiteBgBrush}` |
+| Border | `{ThemeResource LiteLineBrush}` |
+| Action | `{ThemeResource LiteFgBrush}` |
+| Delete | `{ThemeResource LiteDangerSolidBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<ListView x:Name="Files" SelectionMode="Extended" SelectionChanged="OnFilesChanged" />
+<lite:LiteActionBar x:Name="Bar" VerticalAlignment="Bottom" Cleared="OnCleared" />
+```
+
+```csharp
+Bar.Actions = [new("Archive", "\uE7B8", Archive), new("Delete", "\uE74D", Delete, LiteDataTone.Red)];
+
+private void OnFilesChanged(object sender, SelectionChangedEventArgs e) => Bar.Count = Files.SelectedItems.Count;
+```

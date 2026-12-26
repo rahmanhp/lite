@@ -1,0 +1,61 @@
+<NativePreview of="android/status-indicator" label="A drawing of the status indicator from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteStatusIndicator` | A dot and a text |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Good | Green, such as Online. |
+| Careful | Amber, such as Slow. |
+| Bad | Red, such as Down. |
+| Off | Gray, such as Away. |
+| Live | The dot pulses, for something that goes on right now. |
+
+## Usage
+
+- Use one or two words.
+- Let the dot pulse only for one thing on a page.
+- For a label that doesn’t change, such as New, use a badge.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how it is."><Sample kind="text">{"Online"}</Sample></Do>
+  <Dont caption="Name the color."><Sample kind="text">{"Green"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- TalkBack reads the word, also when only the dot shows.
+- The dot stays still when people turn animations off.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Good | `colors.success` |
+| Careful | `colors.warning` |
+| Bad | `colors.danger` |
+| Text | `colors.fg` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+LiteStatusIndicator("Online", tone = LiteDataTone.Green, pulse = true)
+LiteStatusIndicator("Slow", tone = LiteDataTone.Amber)
+LiteStatusIndicator("Away", small = true)
+```

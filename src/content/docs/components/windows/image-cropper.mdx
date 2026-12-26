@@ -1,0 +1,67 @@
+<NativePreview of="windows/image-cropper" label="A drawing of the image cropper from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteImageCropper` | The picture under a frame, with a `Slider` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| Round | For a profile photo. The result is still a square. |
+| Square | For a cover or a product. |
+| Wide | Set the shape, such as 16 to 9. |
+
+## Usage
+
+- Start with the middle of the picture, so people often only have to say yes.
+- Keep the frame still: people move the picture under it.
+- Say how small a picture may be before people choose one.
+
+## Content
+
+<DoDont>
+  <Do caption="Name what the picture is for."><Sample kind="button">{"Use as cover"}</Sample></Do>
+  <Dont caption="Name the tool."><Sample kind="button">{"Crop image"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The arrow keys move the picture, and the slider zooms.
+- The picture always fills the frame, so nothing empty can be saved.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Around the frame | `{ThemeResource LiteBgBrush}` |
+| Frame | `{ThemeResource LiteWhiteBrush}` |
+| Slider | `{ThemeResource LitePrimaryBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteImageCropper x:Name="Photo" Aspect="1" IsRound="True" />
+<Button Content="Use as photo" Click="OnUsePhoto" />
+```
+
+```csharp
+Photo.Source = new BitmapImage(new Uri(file.Path));
+
+private async void OnUsePhoto(object sender, RoutedEventArgs e)
+{
+    using var stream = await file.OpenReadAsync();
+    Save(await Photo.CropAsync(stream));
+}
+```

@@ -1,0 +1,63 @@
+<NativePreview of="macos/countdown" label="A drawing of the countdown from the Lite macOS UI Kit." />
+
+Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| SwiftUI | Built from |
+| --- | --- |
+| `LiteCountdown`, `LiteCountdownUnit` | Numbers that change every second with a `TimelineView` |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| In boxes | Days, hours, minutes and seconds, each with its name (default). |
+| In a line | A small clock inside a sentence. |
+| Fewer units | Only minutes and seconds, for a code or a hold. |
+| Over | A short text takes its place. |
+
+## Usage
+
+- Use it only when the end is real.
+- Say what happens at the end, in the text next to it.
+- Leave the seconds out when the end is days away.
+
+## Content
+
+<DoDont>
+  <Do caption="Say what ends."><Sample kind="text">{"Seats are held for 09:59"}</Sample></Do>
+  <Dont caption="Only push people."><Sample kind="text">{"Hurry! 09:59"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- VoiceOver reads the time left when people ask for it, not every second.
+- The numbers have the same width, so nothing jumps.
+- Make every control reachable with Full Keyboard Access.
+
+## Tokens
+
+Colors switch between Light and Dark on their own. Platform values are the macOS column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Box | `LiteTokens.Color.surface` |
+| Number | `LiteTokens.Color.fg` |
+| Name of the unit | `LiteTokens.Color.fgMuted` |
+| Border | `LiteTokens.Color.line` |
+
+## Code
+
+Uses `LiteDSComponents`. [Set it up once](/components/macos#set-up) for the whole app.
+
+```swift
+LiteCountdown(
+  to: launch,
+  units: [.days, .hours, .minutes],
+  endedText: "We are live",
+  onEnd: { showLaunch() }
+)
+```

@@ -1,0 +1,68 @@
+<NativePreview of="windows/usage-meter" label="A drawing of the usage meter from the Lite Windows UI Kit." />
+
+Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| WinUI 3 | Built from |
+| --- | --- |
+| `LiteUsageMeter`, `LiteUsagePart` | A bar with a name, an amount and a list of parts |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| In use | Blue, with the amount and the limit (default). |
+| Almost full | Amber from 80 percent, or from where you say. |
+| Over the limit | Red, with a text that says so. |
+| In parts | What uses the space, each in its own color. |
+
+## Usage
+
+- Write amounts as people know them: “48 GB”.
+- Say when it starts again, or what people can do about it.
+- Show the button to upgrade only near the limit.
+
+## Content
+
+<DoDont>
+  <Do caption="Say how much of what."><Sample kind="text">{"48 GB of 100 GB"}</Sample></Do>
+  <Dont caption="Show only a percent."><Sample kind="text">{"48%"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- Narrator reads the name, the amount and the limit as one.
+- A text says that it is almost full or over the limit, next to the color.
+- Controls are 32 epx tall, as on the rest of Windows. Make every control reachable with Tab and the arrow keys.
+
+## Tokens
+
+Brushes are `ThemeResource`s, so they switch between Light and Dark on their own. Platform values are the Windows column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Track | `{ThemeResource LiteLineBrush}` |
+| In use | `{ThemeResource LitePrimaryBrush}` |
+| Almost full | `{ThemeResource LiteWarningBrush}` |
+| Over the limit | `{ThemeResource LiteDangerSolidBrush}` |
+| Note | `{ThemeResource LiteFgMutedBrush}` |
+
+## Code
+
+Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
+
+```xml
+<lite:LiteUsageMeter x:Name="Storage"
+                     Header="Storage"
+                     Used="48"
+                     Limit="100"
+                     Note="Starts again on 1 January" />
+```
+
+```csharp
+Storage.Parts = [new("Photos", 28), new("Files", 20)];
+Storage.Format = amount => $"{amount} GB";
+```

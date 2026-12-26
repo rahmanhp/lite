@@ -1,0 +1,67 @@
+<NativePreview of="android/floating-toolbar" label="A drawing of the floating toolbar from the Lite Android UI Kit." />
+
+Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Native control
+
+The system has no control for this, so Lite builds one from system parts. It keeps the platform’s behavior, input and accessibility.
+
+| Compose | Built from |
+| --- | --- |
+| `LiteFloatingToolbar`, `LiteTool` | A floating row of icon buttons above a place in the text |
+
+## Variants
+
+| Variant | Use for |
+| --- | --- |
+| On or off | A tool such as Bold shows if it is on. |
+| An action | A tool that does something once, such as Comment. |
+| In groups | A line stands between groups. |
+
+## Usage
+
+- Show three to six tools that fit the selected text.
+- Offer the same tools in another place too, such as a menu.
+- `TextLayoutResult.liteSelection` gives the place of the selected text.
+
+## Content
+
+<DoDont>
+  <Do caption="Show a few tools."><Sample kind="text">{"Bold, Italic, Link"}</Sample></Do>
+  <Dont caption="Show the whole editor."><Sample kind="text">{"Font, size, color, margins…"}</Sample></Dont>
+</DoDont>
+
+## Accessibility
+
+- The focus stays in the text when the toolbar shows.
+- TalkBack reads the name of a tool and if it is on.
+- Keep touch targets at least 48 × 48 dp (`LitePlatform.SizeTarget`), and let text scale with the font size people pick.
+
+## Tokens
+
+`colors` is `LiteTheme.colors`, which follows Light and Dark on its own. Platform values are the Android column of `tokens/platform.json`.
+
+| Role | Token |
+| --- | --- |
+| Toolbar | `colors.bg` |
+| Border | `colors.line` |
+| Tool | `colors.fg` |
+| Tool that is on | `colors.primarySubtle` |
+
+## Code
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
+
+```kotlin
+var selection by remember { mutableStateOf<Rect?>(null) }
+
+LiteFloatingToolbar(
+  selection = selection,
+  tools = listOf(
+    LiteTool("Bold", AppIcons.Bold, pressed = bold) { bold = !bold },
+    LiteTool("Add link", AppIcons.Link, separated = true) { addLink() },
+  ),
+) {
+  NoteEditor(onSelection = { selection = it })
+}
+```
