@@ -37,7 +37,7 @@
       <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="ControlFillColorInputActiveBrush" Color="#FFFFFFFF" />
-      <SolidColorBrush x:Key="ControlFillColorTransparentBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="ControlFillColorTransparentBrush" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="ControlAltFillColorSecondaryBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="ControlAltFillColorTertiaryBrush" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="ControlAltFillColorQuarternaryBrush" Color="#FFF2F2F2" />
@@ -49,17 +49,17 @@
       <SolidColorBrush x:Key="ControlOnImageFillColorSecondaryBrush" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="ControlOnImageFillColorTertiaryBrush" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="ControlOnImageFillColorDisabledBrush" Color="#FFFAFAFA" />
-      <SolidColorBrush x:Key="SubtleFillColorTransparentBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="SubtleFillColorTransparentBrush" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="SubtleFillColorTertiaryBrush" Color="#FFF2F2F2" />
-      <SolidColorBrush x:Key="SubtleFillColorDisabledBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="SubtleFillColorDisabledBrush" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FFE8E8E8" />
       <SolidColorBrush x:Key="ControlStrokeColorOnAccentTertiaryBrush" Color="#FF0D41DA" />
       <SolidColorBrush x:Key="ControlStrongStrokeColorDefaultBrush" Color="#FF525252" />
       <SolidColorBrush x:Key="ControlStrongStrokeColorDisabledBrush" Color="#FFD4D4D4" />
       <SolidColorBrush x:Key="ControlElevationBorderBrush" Color="#FFE8E8E8" />
-      <SolidColorBrush x:Key="AccentControlElevationBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="CircleElevationBorderBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="AccentControlElevationBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CircleElevationBorderBrush" Color="#00F2F2F2" />
       <LinearGradientBrush x:Key="TextControlElevationBorderBrush" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,2">
         <LinearGradientBrush.RelativeTransform>
           <ScaleTransform ScaleY="-1" CenterY="0.5" />
@@ -89,7 +89,7 @@
       <SolidColorBrush x:Key="LayerFillColorAltBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="LayerOnMicaBaseAltFillColorDefaultBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="LayerOnMicaBaseAltFillColorSecondaryBrush" Color="#FFF2F2F2" />
-      <SolidColorBrush x:Key="LayerOnMicaBaseAltFillColorTransparentBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="LayerOnMicaBaseAltFillColorTransparentBrush" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="AcrylicInAppFillColorDefaultBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="AcrylicBackgroundFillColorDefaultBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="DesktopAcrylicTransparentBrush" Color="#FFFFFFFF" />
@@ -102,7 +102,7 @@
       <SolidColorBrush x:Key="SystemFillColorCautionBackgroundBrush" Color="#FFFFF5EC" />
       <SolidColorBrush x:Key="SystemFillColorCriticalBrush" Color="#FFCE0015" />
       <SolidColorBrush x:Key="SystemFillColorCriticalBackgroundBrush" Color="#FFFFF4F2" />
-      <SolidColorBrush x:Key="SystemControlTransparentBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="SystemControlTransparentBrush" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="SystemControlForegroundBaseHighBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="SystemControlForegroundBaseLowBrush" Color="#FFD4D4D4" />
       <SolidColorBrush x:Key="SystemControlDisabledBaseMediumLowBrush" Color="#FF737373" />
@@ -116,17 +116,17 @@
       <SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="DatePickerFlyoutPresenterHighlightFill" Color="#FF1955FF" />
       <SolidColorBrush x:Key="TimePickerFlyoutPresenterHighlightFill" Color="#FF1955FF" />
-      <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="SplitButtonBorderBrushChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#00000000" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushChecked" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeChecked" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeCheckedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeCheckedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SplitButtonBorderBrushChecked" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="AccentButtonBackground" Color="#FF1955FF" />
       <SolidColorBrush x:Key="AppBarToggleButtonBackgroundChecked" Color="#FF1955FF" />
       <SolidColorBrush x:Key="CalendarViewSelectedBorderBrush" Color="#FF1955FF" />
@@ -269,11 +269,11 @@
       <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#FFE8E8E8" />
       <SolidColorBrush x:Key="PersonPictureEllipseFillStrokeBrush" Color="#FFE8E8E8" />
       <SolidColorBrush x:Key="CommandBarBorderBrushOpen" Color="#FFE8E8E8" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStroke" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePressed" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleSwitchKnobStrokeOn" Color="#00000000" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStroke" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobStrokeOn" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="ToggleSwitchFillOffDisabled" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedDisabled" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="RadioButtonOuterEllipseFillDisabled" Color="#FFFAFAFA" />
@@ -372,60 +372,60 @@
       <SolidColorBrush x:Key="TimePickerButtonBackgroundPressed" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="ToggleButtonBackgroundIndeterminatePressed" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="ToggleButtonBackgroundPressed" Color="#FFF2F2F2" />
-      <SolidColorBrush x:Key="TextControlButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TextControlButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TextControlButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="AccentButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBorderBrushSubMenuOpened" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CommandBarBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CommandBarHighContrastBorder" Color="#00000000" />
-      <SolidColorBrush x:Key="PersonPictureEllipseBadgeStrokeThemeBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushSelected" Color="#00000000" />
+      <SolidColorBrush x:Key="TextControlButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TextControlButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TextControlButtonBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarButtonBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarButtonBorderBrushSubMenuOpened" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CommandBarBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CommandBarHighContrastBorder" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PersonPictureEllipseBadgeStrokeThemeBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundSelected" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushSelected" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="ProgressRingBackgroundThemeBrush" Color="#FFF2F2F2" />
-      <SolidColorBrush x:Key="RadioButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="SliderContainerBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SliderContainerBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="SliderContainerBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="SliderContainerBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#00000000" />
+      <SolidColorBrush x:Key="RadioButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonBackgroundPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonBackgroundPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="RadioButtonBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SliderContainerBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SliderContainerBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SliderContainerBackgroundPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SliderContainerBackgroundPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="GridViewItemCheckBoxBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="GridViewItemCheckBoxDisabledBrush" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="GridViewItemCheckBoxPointerOverBrush" Color="#FFF2F2F2" />
@@ -529,8 +529,8 @@
       <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="TabViewItemHeaderBackgroundPressed" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="TabViewItemHeaderBackgroundPointerOver" Color="#FFF2F2F2" />
-      <SolidColorBrush x:Key="TabViewItemHeaderBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderBackgroundDisabled" Color="#00000000" />
+      <SolidColorBrush x:Key="TabViewItemHeaderBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderBackgroundDisabled" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="ContentDialogSmokeFill" Color="#66000000" />
       <SolidColorBrush x:Key="ContentDialogBackground" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="TabViewItemHeaderBackgroundSelected" Color="#FFFFFFFF" />
@@ -538,14 +538,14 @@
       <SolidColorBrush x:Key="TeachingTipBackgroundBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="#FFFAFAFA" />
-      <SolidColorBrush x:Key="AppBarButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="ComboBoxItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="ComboBoxItemBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedDisabled" Color="#00000000" />
+      <SolidColorBrush x:Key="AppBarButtonBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ComboBoxItemBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="HyperlinkButtonBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedDisabled" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="AppBarButtonBackgroundPointerOver" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="AppBarButtonBackgroundSubMenuOpened" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="AppBarToggleButtonBackgroundHighLightOverlayCheckedPointerOver" Color="#FFF2F2F2" />
@@ -644,140 +644,140 @@
       <SolidColorBrush x:Key="TopNavigationViewItemBackgroundPressed" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="TreeViewItemBackgroundPressed" Color="#FFF2F2F2" />
       <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver" Color="#FFF2F2F2" />
-      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBackgroundHighLightOverlay" Color="#00000000" />
-      <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewBlackoutBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewCalendarItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewCalendarItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewCalendarItemDisabledBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewNavigationButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewOutOfScopeBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminate" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminateDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminatePointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminatePressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundUnchecked" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminate" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminateDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminatePointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminatePressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushUnchecked" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="ComboBoxItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="ComboBoxItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedUnfocused" Color="#00000000" />
-      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="ExpanderChevronBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="ExpanderChevronBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="ExpanderChevronBorderPointerOverBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="ExpanderChevronBorderPressedBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="GridViewItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="GridViewItemDragBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="ListViewItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="ListViewItemDragBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuBarBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuBarItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutSubItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewBackButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="NumberBoxPopupSpinButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SubtleButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SubtleButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="SubtleButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="SubtleButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBackgroundActiveTab" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderDisabledCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderPointerOverCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderPressedCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderSelectedCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TitleBarBackButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TitleBarPaneToggleButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleSwitchContainerBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemCheckBoxBackgroundSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemMultiSelectBorderBrushSelected" Color="#00000000" />
+      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBackgroundHighLightOverlay" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CalendarViewBlackoutBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CalendarViewCalendarItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CalendarViewCalendarItemBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CalendarViewCalendarItemDisabledBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CalendarViewNavigationButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CalendarViewOutOfScopeBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundChecked" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminate" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminateDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminatePointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminatePressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUnchecked" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushChecked" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminate" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminateDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminatePointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminatePressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushUnchecked" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ComboBoxItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ComboBoxItemBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedUnfocused" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ExpanderChevronBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ExpanderChevronBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ExpanderChevronBorderPointerOverBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ExpanderChevronBorderPressedBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="GridViewItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="GridViewItemDragBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="HyperlinkButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ListViewItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ListViewItemDragBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="MenuBarBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="MenuBarItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewBackButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundChecked" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundCheckedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushChecked" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelected" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NumberBoxPopupSpinButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SubtleButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SubtleButtonBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SubtleButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SubtleButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewButtonBackgroundActiveTab" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewButtonBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewButtonBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushSelected" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderDisabledCloseButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderPointerOverCloseButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderPressedCloseButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewItemHeaderSelectedCloseButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TitleBarBackButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TitleBarPaneToggleButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ToggleSwitchContainerBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelected" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemCheckBoxBackgroundSelected" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TreeViewItemMultiSelectBorderBrushSelected" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="ContentDialogBorderBrush" Color="#FFE8E8E8" />
       <SolidColorBrush x:Key="TeachingTipBorderBrush" Color="#FFE8E8E8" />
       <SolidColorBrush x:Key="AutoSuggestBoxSuggestionsListBorderBrush" Color="#FFE8E8E8" />
@@ -814,21 +814,21 @@
       <SolidColorBrush x:Key="MenuFlyoutLightDismissOverlayBackground" Color="#66000000" />
       <SolidColorBrush x:Key="TimePickerLightDismissOverlayBackground" Color="#66000000" />
       <SolidColorBrush x:Key="CommandBarOverflowPresenterBorderBrush" Color="#FFE8E8E8" />
-      <SolidColorBrush x:Key="CommandBarFlyoutButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="ListViewHeaderItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemIconBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBackgroundSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBorderBrushSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="TextControlButtonBackground" Color="#00000000" />
+      <SolidColorBrush x:Key="CommandBarFlyoutButtonBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="ListViewHeaderItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="NavigationViewItemIconBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarItemBackground" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarItemBackgroundDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarItemBackgroundPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarItemBackgroundPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarItemBackgroundSelected" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarItemBorderBrush" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarItemBorderBrushDisabled" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarItemBorderBrushPointerOver" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarItemBorderBrushPressed" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="SelectorBarItemBorderBrushSelected" Color="#00F2F2F2" />
+      <SolidColorBrush x:Key="TextControlButtonBackground" Color="#00F2F2F2" />
       <SolidColorBrush x:Key="InfoBarInformationalSeverityBackgroundBrush" Color="#FFECF9FF" />
       <SolidColorBrush x:Key="InfoBarInformationalSeverityIconBackground" Color="#FF00799A" />
       <Color x:Key="ProgressBarPausedForegroundColor">#FF9F5A00</Color>
@@ -1292,7 +1292,7 @@
       <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#FF222222" />
       <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="#FF141414" />
       <SolidColorBrush x:Key="ControlFillColorInputActiveBrush" Color="#FF0A0A0A" />
-      <SolidColorBrush x:Key="ControlFillColorTransparentBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="ControlFillColorTransparentBrush" Color="#00222222" />
       <SolidColorBrush x:Key="ControlAltFillColorSecondaryBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="ControlAltFillColorTertiaryBrush" Color="#FF222222" />
       <SolidColorBrush x:Key="ControlAltFillColorQuarternaryBrush" Color="#FF222222" />
@@ -1304,17 +1304,17 @@
       <SolidColorBrush x:Key="ControlOnImageFillColorSecondaryBrush" Color="#FF222222" />
       <SolidColorBrush x:Key="ControlOnImageFillColorTertiaryBrush" Color="#FF222222" />
       <SolidColorBrush x:Key="ControlOnImageFillColorDisabledBrush" Color="#FF141414" />
-      <SolidColorBrush x:Key="SubtleFillColorTransparentBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="SubtleFillColorTransparentBrush" Color="#00222222" />
       <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="#FF222222" />
       <SolidColorBrush x:Key="SubtleFillColorTertiaryBrush" Color="#FF222222" />
-      <SolidColorBrush x:Key="SubtleFillColorDisabledBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="SubtleFillColorDisabledBrush" Color="#00222222" />
       <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FF222222" />
       <SolidColorBrush x:Key="ControlStrokeColorOnAccentTertiaryBrush" Color="#FF3F78FF" />
       <SolidColorBrush x:Key="ControlStrongStrokeColorDefaultBrush" Color="#FFA3A3A3" />
       <SolidColorBrush x:Key="ControlStrongStrokeColorDisabledBrush" Color="#FF333333" />
       <SolidColorBrush x:Key="ControlElevationBorderBrush" Color="#FF222222" />
-      <SolidColorBrush x:Key="AccentControlElevationBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="CircleElevationBorderBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="AccentControlElevationBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="CircleElevationBorderBrush" Color="#00222222" />
       <LinearGradientBrush x:Key="TextControlElevationBorderBrush" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,2">
         <LinearGradientBrush.RelativeTransform>
           <ScaleTransform ScaleY="-1" CenterY="0.5" />
@@ -1344,7 +1344,7 @@
       <SolidColorBrush x:Key="LayerFillColorAltBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="LayerOnMicaBaseAltFillColorDefaultBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="LayerOnMicaBaseAltFillColorSecondaryBrush" Color="#FF222222" />
-      <SolidColorBrush x:Key="LayerOnMicaBaseAltFillColorTransparentBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="LayerOnMicaBaseAltFillColorTransparentBrush" Color="#00222222" />
       <SolidColorBrush x:Key="AcrylicInAppFillColorDefaultBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="AcrylicBackgroundFillColorDefaultBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="DesktopAcrylicTransparentBrush" Color="#FF0A0A0A" />
@@ -1357,7 +1357,7 @@
       <SolidColorBrush x:Key="SystemFillColorCautionBackgroundBrush" Color="#FF331900" />
       <SolidColorBrush x:Key="SystemFillColorCriticalBrush" Color="#FFFF645A" />
       <SolidColorBrush x:Key="SystemFillColorCriticalBackgroundBrush" Color="#FF450002" />
-      <SolidColorBrush x:Key="SystemControlTransparentBrush" Color="#00000000" />
+      <SolidColorBrush x:Key="SystemControlTransparentBrush" Color="#00222222" />
       <SolidColorBrush x:Key="SystemControlForegroundBaseHighBrush" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="SystemControlForegroundBaseLowBrush" Color="#FF333333" />
       <SolidColorBrush x:Key="SystemControlDisabledBaseMediumLowBrush" Color="#FF737373" />
@@ -1371,17 +1371,17 @@
       <SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="DatePickerFlyoutPresenterHighlightFill" Color="#FF1955FF" />
       <SolidColorBrush x:Key="TimePickerFlyoutPresenterHighlightFill" Color="#FF1955FF" />
-      <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="SplitButtonBorderBrushChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#00000000" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushChecked" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeChecked" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeCheckedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeCheckedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="SplitButtonBorderBrushChecked" Color="#00222222" />
+      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#00222222" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#00222222" />
       <SolidColorBrush x:Key="AccentButtonBackground" Color="#FF1955FF" />
       <SolidColorBrush x:Key="AppBarToggleButtonBackgroundChecked" Color="#FF1955FF" />
       <SolidColorBrush x:Key="CalendarViewSelectedBorderBrush" Color="#FF1955FF" />
@@ -1524,11 +1524,11 @@
       <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#FF222222" />
       <SolidColorBrush x:Key="PersonPictureEllipseFillStrokeBrush" Color="#FF222222" />
       <SolidColorBrush x:Key="CommandBarBorderBrushOpen" Color="#FF222222" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStroke" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePressed" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleSwitchKnobStrokeOn" Color="#00000000" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStroke" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokeDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonCheckGlyphStrokePressed" Color="#00222222" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobStrokeOn" Color="#00222222" />
       <SolidColorBrush x:Key="ToggleSwitchFillOffDisabled" Color="#FF141414" />
       <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedDisabled" Color="#FF141414" />
       <SolidColorBrush x:Key="RadioButtonOuterEllipseFillDisabled" Color="#FF141414" />
@@ -1627,60 +1627,60 @@
       <SolidColorBrush x:Key="TimePickerButtonBackgroundPressed" Color="#FF222222" />
       <SolidColorBrush x:Key="ToggleButtonBackgroundIndeterminatePressed" Color="#FF222222" />
       <SolidColorBrush x:Key="ToggleButtonBackgroundPressed" Color="#FF222222" />
-      <SolidColorBrush x:Key="TextControlButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TextControlButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TextControlButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="AccentButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBorderBrushSubMenuOpened" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CommandBarBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CommandBarHighContrastBorder" Color="#00000000" />
-      <SolidColorBrush x:Key="PersonPictureEllipseBadgeStrokeThemeBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushSelected" Color="#00000000" />
+      <SolidColorBrush x:Key="TextControlButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="TextControlButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="TextControlButtonBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarButtonBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarButtonBorderBrushSubMenuOpened" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushCheckedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="CommandBarBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="CommandBarHighContrastBorder" Color="#00222222" />
+      <SolidColorBrush x:Key="PersonPictureEllipseBadgeStrokeThemeBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBackgroundPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerNavigationButtonBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBackgroundSelected" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="PipsPagerSelectionIndicatorBorderBrushSelected" Color="#00222222" />
       <SolidColorBrush x:Key="ProgressRingBackgroundThemeBrush" Color="#FF222222" />
-      <SolidColorBrush x:Key="RadioButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="RadioButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="SliderContainerBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SliderContainerBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="SliderContainerBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="SliderContainerBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#00000000" />
+      <SolidColorBrush x:Key="RadioButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonBackgroundPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonBackgroundPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="RadioButtonBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="SliderContainerBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="SliderContainerBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="SliderContainerBackgroundPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="SliderContainerBackgroundPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="SplitButtonBorderBrushCheckedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#00222222" />
       <SolidColorBrush x:Key="GridViewItemCheckBoxBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="GridViewItemCheckBoxDisabledBrush" Color="#FF141414" />
       <SolidColorBrush x:Key="GridViewItemCheckBoxPointerOverBrush" Color="#FF222222" />
@@ -1784,8 +1784,8 @@
       <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="TabViewItemHeaderBackgroundPressed" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="TabViewItemHeaderBackgroundPointerOver" Color="#FF222222" />
-      <SolidColorBrush x:Key="TabViewItemHeaderBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderBackgroundDisabled" Color="#00000000" />
+      <SolidColorBrush x:Key="TabViewItemHeaderBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderBackgroundDisabled" Color="#00222222" />
       <SolidColorBrush x:Key="ContentDialogSmokeFill" Color="#99000000" />
       <SolidColorBrush x:Key="ContentDialogBackground" Color="#FF141414" />
       <SolidColorBrush x:Key="TabViewItemHeaderBackgroundSelected" Color="#FF0A0A0A" />
@@ -1793,14 +1793,14 @@
       <SolidColorBrush x:Key="TeachingTipBackgroundBrush" Color="#FF0A0A0A" />
       <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FF141414" />
       <SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="#FF141414" />
-      <SolidColorBrush x:Key="AppBarButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="ComboBoxItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="ComboBoxItemBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedDisabled" Color="#00000000" />
+      <SolidColorBrush x:Key="AppBarButtonBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="ComboBoxItemBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="HyperlinkButtonBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedDisabled" Color="#00222222" />
       <SolidColorBrush x:Key="AppBarButtonBackgroundPointerOver" Color="#FF222222" />
       <SolidColorBrush x:Key="AppBarButtonBackgroundSubMenuOpened" Color="#FF222222" />
       <SolidColorBrush x:Key="AppBarToggleButtonBackgroundHighLightOverlayCheckedPointerOver" Color="#FF222222" />
@@ -1899,140 +1899,140 @@
       <SolidColorBrush x:Key="TopNavigationViewItemBackgroundPressed" Color="#FF222222" />
       <SolidColorBrush x:Key="TreeViewItemBackgroundPressed" Color="#FF222222" />
       <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver" Color="#FF222222" />
-      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="AppBarToggleButtonBackgroundHighLightOverlay" Color="#00000000" />
-      <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewBlackoutBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewCalendarItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewCalendarItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewCalendarItemDisabledBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewNavigationButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CalendarViewOutOfScopeBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminate" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminateDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminatePointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminatePressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundUnchecked" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminate" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminateDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminatePointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminatePressed" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushUnchecked" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="ComboBoxItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="ComboBoxItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedUnfocused" Color="#00000000" />
-      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="ExpanderChevronBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="ExpanderChevronBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="ExpanderChevronBorderPointerOverBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="ExpanderChevronBorderPressedBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="GridViewItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="GridViewItemDragBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="ListViewItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="ListViewItemDragBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuBarBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuBarItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutSubItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewBackButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushChecked" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="NumberBoxPopupSpinButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SubtleButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SubtleButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="SubtleButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="SubtleButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBackgroundActiveTab" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderDisabledCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderPointerOverCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderPressedCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewItemHeaderSelectedCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TitleBarBackButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TitleBarPaneToggleButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="ToggleSwitchContainerBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemCheckBoxBackgroundSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="TreeViewItemMultiSelectBorderBrushSelected" Color="#00000000" />
+      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="ToggleSwitchContainerBackgroundPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="AppBarToggleButtonBackgroundHighLightOverlay" Color="#00222222" />
+      <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="BreadcrumbBarEllipsisDropDownItemBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="CalendarViewBlackoutBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="CalendarViewCalendarItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="CalendarViewCalendarItemBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="CalendarViewCalendarItemDisabledBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="CalendarViewNavigationButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="CalendarViewNavigationButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="CalendarViewOutOfScopeBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundChecked" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundCheckedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminate" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminateDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminatePointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundIndeterminatePressed" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUnchecked" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBackgroundUncheckedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushChecked" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushCheckedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminate" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminateDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminatePointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushIndeterminatePressed" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushUnchecked" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="CheckBoxBorderBrushUncheckedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="ComboBoxItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="ComboBoxItemBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedUnfocused" Color="#00222222" />
+      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="CommandBarFlyoutAppBarButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="ExpanderChevronBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="ExpanderChevronBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="ExpanderChevronBorderPointerOverBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="ExpanderChevronBorderPressedBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="GridViewItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="GridViewItemDragBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="HyperlinkButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="HyperlinkButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="HyperlinkButtonBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="ListViewItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="ListViewItemDragBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="MenuBarBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="MenuBarItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewBackButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundChecked" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundCheckedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushChecked" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushCheckedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelected" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemBorderBrushSelectedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="NumberBoxPopupSpinButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="SubtleButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="SubtleButtonBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="SubtleButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="SubtleButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewButtonBackgroundActiveTab" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewButtonBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewButtonBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderCloseButtonBorderBrushSelected" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderDisabledCloseButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderPointerOverCloseButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderPressedCloseButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewItemHeaderSelectedCloseButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="TabViewScrollButtonBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="TeachingTipAlternateCloseButtonBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TitleBarBackButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TitleBarPaneToggleButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="ToggleSwitchContainerBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected" Color="#00222222" />
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelected" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemBorderBrushSelectedPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemCheckBoxBackgroundSelected" Color="#00222222" />
+      <SolidColorBrush x:Key="TreeViewItemMultiSelectBorderBrushSelected" Color="#00222222" />
       <SolidColorBrush x:Key="ContentDialogBorderBrush" Color="#FF222222" />
       <SolidColorBrush x:Key="TeachingTipBorderBrush" Color="#FF222222" />
       <SolidColorBrush x:Key="AutoSuggestBoxSuggestionsListBorderBrush" Color="#FF222222" />
@@ -2069,21 +2069,21 @@
       <SolidColorBrush x:Key="MenuFlyoutLightDismissOverlayBackground" Color="#99000000" />
       <SolidColorBrush x:Key="TimePickerLightDismissOverlayBackground" Color="#99000000" />
       <SolidColorBrush x:Key="CommandBarOverflowPresenterBorderBrush" Color="#FF222222" />
-      <SolidColorBrush x:Key="CommandBarFlyoutButtonBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="ListViewHeaderItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="NavigationViewItemIconBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBackground" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBackgroundDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBackgroundPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBackgroundPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBackgroundSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBorderBrush" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBorderBrushDisabled" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBorderBrushPointerOver" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBorderBrushPressed" Color="#00000000" />
-      <SolidColorBrush x:Key="SelectorBarItemBorderBrushSelected" Color="#00000000" />
-      <SolidColorBrush x:Key="TextControlButtonBackground" Color="#00000000" />
+      <SolidColorBrush x:Key="CommandBarFlyoutButtonBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="ListViewHeaderItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="NavigationViewItemIconBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarItemBackground" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarItemBackgroundDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarItemBackgroundPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarItemBackgroundPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarItemBackgroundSelected" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarItemBorderBrush" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarItemBorderBrushDisabled" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarItemBorderBrushPointerOver" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarItemBorderBrushPressed" Color="#00222222" />
+      <SolidColorBrush x:Key="SelectorBarItemBorderBrushSelected" Color="#00222222" />
+      <SolidColorBrush x:Key="TextControlButtonBackground" Color="#00222222" />
       <SolidColorBrush x:Key="InfoBarInformationalSeverityBackgroundBrush" Color="#FF002531" />
       <SolidColorBrush x:Key="InfoBarInformationalSeverityIconBackground" Color="#FF00AFDC" />
       <Color x:Key="ProgressBarPausedForegroundColor">#FFE2840D</Color>

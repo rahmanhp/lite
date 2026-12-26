@@ -13,7 +13,7 @@
 
   <DropDownButton x:Name="Picker" Padding="8,5,8,6">
     <DropDownButton.Resources>
-      <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
+      <StaticResource x:Key="ButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
       <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
       <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
       <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />

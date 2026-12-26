@@ -177,7 +177,8 @@ function resources(names = readNames()) {
 function buildComponents(t = load(), names = readNames()) {
   const modes = new Map(semanticModes(t.semantic).map((c) => [c.name, c]));
   const color = (token, mode) => {
-    if (token === "transparent") return "#00000000";
+    // The hover color without its opacity: buttons fade between the two, and see-through black would turn dark on the way.
+    if (token === "transparent") return `#00${color("muted", mode).slice(3)}`;
     const c = modes.get(token);
     if (!c) throw new Error(`Lite has no color token ${token}`);
     const hex = resolveHex(c[mode], t.primitives);

@@ -243,7 +243,9 @@ public sealed partial class LiteSwipeDeck : UserControl
         {
             place.TranslateX = _pile.ActualWidth * (wasRight ? 1.5 : -1.5);
             Uncover();
-            Settle(place, 350);
+            _isBusy = true;
+            // The card is new: an animation that starts before it is on the screen would jump to its end.
+            ((Border)_pile.Children[^1]).Loaded += (_, _) => Settle(place, 350);
         }
         Undone?.Invoke(this, Index);
     }
