@@ -41,7 +41,7 @@ public struct LitePurchase: Identifiable, Sendable {
   }
 
   public var id: String { number }
-  
+
   /// The example orders.
   public static var examples: [LitePurchase] {
     [

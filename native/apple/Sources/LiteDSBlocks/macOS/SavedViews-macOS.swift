@@ -20,7 +20,7 @@ public struct LiteSavedCustomer: Identifiable, Sendable {
   }
 
   public var id: String { name }
-  
+
   /// The example customers.
   public static let examples = [
     LiteSavedCustomer(name: "Northwind Studio", plan: "Business", seats: 48, state: "active"),
@@ -30,7 +30,7 @@ public struct LiteSavedCustomer: Identifiable, Sendable {
     LiteSavedCustomer(name: "Lumen Press", plan: "Starter", seats: 3, state: "trial"),
     LiteSavedCustomer(name: "Riverbank School", plan: "Business", seats: 120, state: "active"),
   ]
-  
+
   func text(_ field: String) -> String {
     switch field {
     case "name": return name
@@ -39,7 +39,7 @@ public struct LiteSavedCustomer: Identifiable, Sendable {
     default: return state
     }
   }
-  
+
   /// Whether the row fits the filter. A rule without a value is not finished yet, so it hides nothing.
   func fits(_ item: LiteFilterItem) -> Bool {
     switch item {

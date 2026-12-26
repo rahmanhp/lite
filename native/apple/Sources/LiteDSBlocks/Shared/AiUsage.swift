@@ -29,7 +29,7 @@ public struct LiteAiUsageGroup: Identifiable, Sendable {
   }
 
   public var id: String { name }
-  
+
   /// The example groups.
   public static var examples: [LiteAiUsageGroup] {
     [
@@ -138,7 +138,7 @@ public struct LiteAiUsageBlock: View {
         }
         .labelsHidden()
         .litePicker(.segmented)
-        .frame(maxWidth: 320)
+        .frame(maxWidth: 320, alignment: .leading)
         if groups.indices.contains(chosen) { rows(groups[chosen].rows) }
       }
       .foregroundStyle(LiteTokens.Color.fg)

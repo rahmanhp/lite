@@ -56,7 +56,11 @@ else
     pages+=(chart-area chart-bar chart-table chart-round chart-radar chart-scatter chart-heatmap chart-funnel chart-treemap chart-candlestick)
     pages+=(nav-page nav-small nav-actions nav-swipe nav-lightbox nav-coachmark nav-notifications nav-morph nav-cropper nav-filters)
     pages+=(effect-text effect-rows effect-beams effect-backgrounds effect-globe effect-landing effect-buttons)
-    while read -r page; do pages+=("$page"); done < <(sed -n 's/^ *"\(block-[a-z-]*\)",$/\1/p' Sources/LiteGallery/BlockPages.swift)
+    # The wide tables are only for the Mac.
+    wide=$(sed -n '/func isOnThisSystem/,/contains/p' Sources/LiteGallery/BlockPages.swift | grep -o 'block-[a-z-]*')
+    while read -r page; do
+      grep -qx "$page" <<< "$wide" || pages+=("$page")
+    done < <(sed -n 's/^ *"\(block-[a-z-]*\)",$/\1/p' Sources/LiteGallery/BlockPages.swift)
   fi
   target=(--product LiteGallery --triple "$(uname -m)-apple-ios17.0-simulator" --sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" --scratch-path .build/ios)
   swift build "${target[@]}"

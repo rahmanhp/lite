@@ -13,7 +13,7 @@ public struct LiteFunnelGroup: Identifiable, Sendable {
   }
 
   public var id: String { name }
-  
+
   /// The example groups.
   public static var examples: [LiteFunnelGroup] {
     [
@@ -75,7 +75,7 @@ public struct LiteConversionFunnelBlock: View {
           }
           .labelsHidden()
           .litePicker(.segmented)
-          .frame(maxWidth: isWide ? 320 : .infinity)
+          .frame(maxWidth: isWide ? 320 : .infinity, alignment: .leading)
           if let loss = Self.biggestLoss(counts) { warning(loss, counts: counts) }
           SideBySide(isWide: isWide) {
             LiteFunnelChart(content.funnel, data: zip(content.steps, counts).map { LiteChartItem($0, Double($1)) })

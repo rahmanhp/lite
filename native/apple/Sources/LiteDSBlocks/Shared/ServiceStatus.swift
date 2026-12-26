@@ -23,7 +23,7 @@ public struct LiteService: Identifiable, Sendable {
   }
 
   public var id: String { name }
-  
+
   /// The example services.
   public static let examples = [
     LiteService(name: "Website", state: .works, uptime: "100%"),
@@ -31,7 +31,7 @@ public struct LiteService: Identifiable, Sendable {
     LiteService(name: "File uploads", state: .slow, uptime: "99.41%", days: [0: .slow, 9: .down, 10: .slow]),
     LiteService(name: "Email", state: .works, uptime: "99.95%", days: [22: .slow]),
   ]
-  
+
   func count(_ state: LiteServiceState) -> Int { days.values.filter { $0 == state }.count }
 }
 

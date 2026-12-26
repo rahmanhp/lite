@@ -36,7 +36,7 @@ public struct LiteAuditEntry: Identifiable, Sendable {
   }
 
   public enum Kind: Int, CaseIterable, Sendable { case access, people, keys, data }
-  
+
   /// The example entries.
   public static var examples: [LiteAuditEntry] {
     let dina = LitePerson(id: "dina", name: "Dina Kusuma")

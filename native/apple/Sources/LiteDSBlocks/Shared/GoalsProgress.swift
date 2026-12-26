@@ -20,18 +20,18 @@ public struct LiteGoal: Identifiable, Sendable {
 
   /// How a goal stands.
   public enum State: Sendable { case onTrack, atRisk, behind }
-  
+
   public var id: String { name }
-  
+
   /// A goal is on track when it is at least as far as the time, and at risk when it is a little behind.
   /// - Parameter elapsed: how much of the time is over, from 0 to 1.
   public func state(elapsed: Double) -> State {
     let pace = value / target / elapsed
     return pace >= 1 ? .onTrack : pace >= LiteGoal.slack ? .atRisk : .behind
   }
-  
+
   static let slack = 0.85
-  
+
   /// The example goals.
   public static var examples: [LiteGoal] {
     [
@@ -103,7 +103,7 @@ public struct LiteGoalsProgressBlock: View {
           }
           .labelsHidden()
           .litePicker(.segmented)
-          .frame(maxWidth: isWide ? 320 : .infinity)
+          .frame(maxWidth: isWide ? 320 : .infinity, alignment: .leading)
           SideBySide(isWide: isWide) {
             gauge.frame(maxWidth: isWide ? 320 : .infinity)
             if !shown.isEmpty { LiteBulletChart(content.numbers, data: shown.map(bullet)) }

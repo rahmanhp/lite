@@ -19,7 +19,7 @@ public struct LiteGalleryPhoto: Identifiable {
   }
 
   public var id: String { description }
-  
+
   /// The example photos: drawings, so the example needs no files.
   public static let examples = [
     LiteGalleryPhoto(
@@ -43,7 +43,7 @@ public struct LiteGalleryPhoto: Identifiable {
       description: "A clear afternoon", caption: "Saturday, 14:45", tag: 1
     ),
   ]
-  
+
   /// Stands in for a real photo: the colors of the sky, the sun, the far hill and the near one.
   private static func hills(_ colors: [UInt32], sun height: CGFloat) -> Image {
     let size = CGSize(width: 1200, height: 1200)
@@ -59,7 +59,7 @@ public struct LiteGalleryPhoto: Identifiable {
       context.fill(hill(size, from: 0.83, by: 0.64, to: 0.75), with: paint[3])
     }
   }
-  
+
   private static func hill(_ size: CGSize, from left: CGFloat, by top: CGFloat, to right: CGFloat) -> Path {
     Path { path in
       path.move(to: CGPoint(x: 0, y: left * size.height))

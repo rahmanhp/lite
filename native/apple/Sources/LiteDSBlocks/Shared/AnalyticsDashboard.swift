@@ -54,7 +54,7 @@ public struct LiteAnalyticsPeriod: Identifiable, Sendable {
   }
 
   public var id: String { name }
-  
+
   /// The example periods.
   public static var examples: [LiteAnalyticsPeriod] {
     [
@@ -198,7 +198,7 @@ public struct LiteAnalyticsDashboardBlock: View {
           }
           .labelsHidden()
           .litePicker(.segmented)
-          .frame(maxWidth: isWide ? 320 : .infinity)
+          .frame(maxWidth: isWide ? 320 : .infinity, alignment: .leading)
           if periods.indices.contains(chosen) { numbers(periods[chosen], isWide: isWide) }
         }
         .foregroundStyle(LiteTokens.Color.fg)

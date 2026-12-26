@@ -17,7 +17,7 @@ public struct LiteCohort: Identifiable, Sendable {
   }
 
   public var id: String { name }
-  
+
   /// The example cohorts.
   public static var examples: [LiteCohort] {
     [
