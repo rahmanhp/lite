@@ -126,12 +126,21 @@ extension View {
       .overlay { shape.strokeBorder(LiteTokens.Color.line, lineWidth: 1).allowsHitTesting(false) }
   }
 
+  /// The shape of the focus ring. iOS draws its own.
+  private func focusRing(_ shape: some Shape) -> some View {
+    #if os(macOS)
+    contentShape(.focusEffect, shape)
+    #else
+    self
+    #endif
+  }
+
   /// Return and Space do the same as a click, for controls people drag or hold.
   @ViewBuilder
   func confirmsWithKeys(_ isEnabled: Bool, shape: some Shape, action: @escaping () -> Void) -> some View {
     if #available(iOS 17, macOS 14, *) {
       // Like a system button: a click gives it no focus ring, the Tab key does.
-      contentShape(.focusEffect, shape).focusable(isEnabled, interactions: .activate).onKeyPress(keys: [.return, .space]) { _ in
+      focusRing(shape).focusable(isEnabled, interactions: .activate).onKeyPress(keys: [.return, .space]) { _ in
         action()
         return .handled
       }
