@@ -1,0 +1,39 @@
+name: Native motion
+
+# Films the native components that move on macOS and Windows, with animations turned on, and saves one sheet of pictures for each.
+# Only by hand, to look at after a change of an animation: the machines of GitHub have animations turned off, so the pictures of
+# native.yml show the still state.
+on:
+  workflow_dispatch:
+    inputs:
+      system:
+        description: Which system
+        type: choice
+        options: [both, macos, windows]
+        default: both
+      only:
+        description: Part of the name of a scene, or empty for all of them
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  apple:
+    name: macOS
+    if: inputs.system != 'windows'
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: native/apple/Gallery/gallery.sh macos-motion "$ONLY"
+        env:
+          ONLY: ${{ inputs.only }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: motion-macos
+          path: native/apple/Gallery/.build/gallery/motion-*.png
+          include-hidden-files: true
+          retention-days: 7

@@ -87,6 +87,10 @@ final class Photographer: NSObject, NSApplicationDelegate {
       do {
         try await Task.sleep(nanoseconds: 1_000_000_000)
         print("Active: \(NSApp.isActive)")
+        if CommandLine.arguments.dropFirst(2).first == "motion" {
+          try await MotionCamera.film(to: folder, only: CommandLine.arguments.dropFirst(3).first)
+          exit(0)
+        }
         for dark in [false, true] {
           for name in GalleryPage.names {
             try await save(name, dark: dark, to: folder.appendingPathComponent("macos-\(name)-\(dark ? "dark" : "light").png"))

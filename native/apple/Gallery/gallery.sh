@@ -1,6 +1,7 @@
 #!/bin/bash
 # Takes pictures of every component and block in Light and Dark: gallery.sh macos, or gallery.sh ios <simulator id>. With
 # gallery.sh ipad <simulator id> it takes the ones that look different on iPad.
+# gallery.sh macos-motion [part of a name] films the components that move, one sheet of pictures for each scene, with animations on.
 # They go to native/apple/Gallery/.build/gallery.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -31,13 +32,19 @@ bundle() {
 PLIST
 }
 
-if [ "$1" = macos ]; then
+if [ "$1" = macos ] || [ "$1" = macos-motion ]; then
   swift build --product LiteGallery
   app="$PWD/.build/LiteGallery-macos.app"
   bundle "$app" "$app/Contents" "$app/Contents/MacOS" "$(swift build --show-bin-path)/LiteGallery"
-  open -W -n "$app" --stdout "$out/macos.log" --stderr "$out/macos.log" --args "$out"
+  extra=()
+  [ "$1" = macos ] || extra=(motion ${2:+"$2"})
+  open -W -n "$app" --stdout "$out/macos.log" --stderr "$out/macos.log" --args "$out" ${extra[@]+"${extra[@]}"}
   cat "$out/macos.log"
   rm "$out/macos.log"
+  if [ "$1" = macos-motion ]; then
+    ls "$out"/motion-*.png
+    exit
+  fi
   test -f "$out/macos-block-whats-new-dark.png"
 else
   device=$2
