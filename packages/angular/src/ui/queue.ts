@@ -1,12 +1,12 @@
 import { Component, computed, ElementRef, inject, input, model, output, signal, viewChild } from "@angular/core";
 import { arrowUpStrokeIcon, cancelStrokeIcon, pencilStrokeIcon } from "@liteds/icons-angular";
-import { type DragEndEvent, type DragOverEvent, PointerSensor } from "@dnd-kit/dom";
+import type { DragEndEvent, DragOverEvent } from "@dnd-kit/dom";
 import { cn } from "@/lib/cn";
 import { Icon } from "@/lib/icon";
 import { Drag, sortable } from "@/lib/drag";
 import { elementOf, hostElement, uid, watchDrawn } from "@/lib/reactive";
 import { type Content, Render } from "@/lib/render";
-import { arrayMove, dragPlugins, upAndDown } from "./drag-utils";
+import { arrayMove, dragPlugins, handlePointer, upAndDown } from "./drag-utils";
 import { IconButton } from "./icon-button";
 
 const LABELS = {
@@ -203,7 +203,7 @@ export class Queue {
   constructor() {
     inject(Drag).setup(() => ({
       plugins: dragPlugins(this.l().moveHint),
-      sensors: [PointerSensor],
+      sensors: [handlePointer],
       modifiers: upAndDown,
       onStart: () => undefined,
       onOver: (event) => this.onDragOver(event),

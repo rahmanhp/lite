@@ -30,7 +30,8 @@ const pointer = PointerSensor.configure({
       : [new PointerActivationConstraints.Delay({ value: 200, tolerance: 6 })],
 });
 
-const defaultSensors = [pointer, KeyboardSensor];
+/** For parts that are dragged by a handle. The handle never scrolls the page, so a finger starts as soon as a mouse. */
+const handleSensors = [PointerSensor.configure({ activationConstraints: [new PointerActivationConstraints.Distance({ value: 4 })] }), KeyboardSensor];
 
 /** Space picks up and drops. Enter only drops, so that it can open a card. */
 export const spaceSensors = [
@@ -47,7 +48,7 @@ export const upAndDown: Modifiers<DragDropManager> = [...defaultPreset.modifiers
  * The props of a `<DragDropProvider>`. It would set its own manager up only after the rows are there, which then keep the
  * help text of dnd-kit, so the manager is made here with everything in it.
  */
-export function dragSetup(help: string, { sensors = defaultSensors, modifiers }: Pick<DragDropManagerInput, "sensors" | "modifiers"> = {}) {
+export function dragSetup(help: string, { sensors = handleSensors, modifiers }: Pick<DragDropManagerInput, "sensors" | "modifiers"> = {}) {
   const options = { plugins: dragPlugins(help), sensors, modifiers };
   const manager = new DragDropManager(options);
   onDestroy(() => manager.destroy());

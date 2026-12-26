@@ -4,7 +4,7 @@ import { ArrowDownStrokeIcon, ArrowUpStrokeIcon } from "@liteds/icons-vue";
 import { computed, type HTMLAttributes, ref, shallowRef } from "vue";
 import { cn } from "@/lib/cn";
 import { keepFocus } from "@/lib/focus";
-import { arrayMove, defaultSensors, dragPlugins, upAndDown } from "../drag-utils";
+import { arrayMove, handleSensors, dragPlugins, upAndDown } from "../drag-utils";
 import { IconButton } from "../icon-button";
 import { fill, useControlled } from "../input-utils";
 import { RenderNode } from "../render-node";
@@ -85,7 +85,7 @@ const onDragEnd = ({ operation: { source }, canceled }: DragEndEvent) => {
 
 <template>
   <DragDropProvider
-    :sensors="defaultSensors"
+    :sensors="handleSensors"
     :plugins="dragPlugins(l.help)"
     :modifiers="upAndDown"
     @drag-start="onDragStart"

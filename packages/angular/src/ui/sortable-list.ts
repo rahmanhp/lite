@@ -8,7 +8,7 @@ import { Drag, sortable } from "@/lib/drag";
 import { elementOf, hostElement } from "@/lib/reactive";
 import { type Content, Render } from "@/lib/render";
 import { DRAG_LABELS, DragHandle } from "./data-utils";
-import { arrayMove, defaultSensors, dragPlugins, upAndDown } from "./drag-utils";
+import { arrayMove, handleSensors, dragPlugins, upAndDown } from "./drag-utils";
 import { IconButton } from "./icon-button";
 import { fill } from "./input-utils";
 import { keepFocus } from "@/lib/focus";
@@ -171,7 +171,7 @@ export class SortableList<Item extends SortableItem> extends InnerAttrs {
     super();
     inject(Drag).setup(() => ({
       plugins: dragPlugins(this.l().help),
-      sensors: defaultSensors,
+      sensors: handleSensors,
       modifiers: upAndDown,
       onStart: (event) => this.onDragStart(event),
       onOver: (event) => this.onDragOver(event),

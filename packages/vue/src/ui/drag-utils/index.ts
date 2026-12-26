@@ -21,7 +21,8 @@ const pointer = PointerSensor.configure({
       : [new PointerActivationConstraints.Delay({ value: 200, tolerance: 6 })],
 });
 
-export const defaultSensors = [pointer, KeyboardSensor];
+/** For parts that are dragged by a handle. The handle never scrolls the page, so a finger starts as soon as a mouse. */
+export const handleSensors = [PointerSensor.configure({ activationConstraints: [new PointerActivationConstraints.Distance({ value: 4 })] }), KeyboardSensor];
 
 /** Space picks up and drops. Enter only drops, so that it can open a card. */
 export const spaceSensors = [
