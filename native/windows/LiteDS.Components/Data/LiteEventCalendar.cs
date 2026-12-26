@@ -106,8 +106,7 @@ public sealed partial class LiteEventCalendar : UserControl
 
     private void Update()
     {
-        var views = _kit.Keep(new SelectorBar { HorizontalAlignment = HorizontalAlignment.Left });
-        AutomationProperties.SetName(views, DataKit.Words.View);
+        var views = _kit.Choices(DataKit.Words.View);
         string[] names = [DataKit.Words.Month, DataKit.Words.Week, DataKit.Words.List];
         for (int i = 0; i < names.Length; i++) views.Items.Add(new SelectorBarItem { Text = names[i], IsSelected = i == (int)View });
         views.SelectionChanged += (_, _) =>

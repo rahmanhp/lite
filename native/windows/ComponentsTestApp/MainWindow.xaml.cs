@@ -58,18 +58,21 @@ public sealed partial class MainWindow : Window
             Root.Content = agents;
             await Task.Delay(1500);
             await Save(agents, $"windows-agents-{theme}");
+            problems.AddRange(MissingChoices(agents));
             problems.AddRange(await agents.Check());
 
             var inputs = new InputGallery { RequestedTheme = requested };
             Root.Content = inputs;
             await Task.Delay(1500);
             await Save(inputs, $"windows-inputs-{theme}");
+            problems.AddRange(MissingChoices(inputs));
             problems.AddRange(await inputs.Check());
 
             var navigation = new NavigationGallery { RequestedTheme = requested };
             Root.Content = navigation;
             await Task.Delay(1500);
             await Save(navigation, $"windows-navigation-{theme}");
+            problems.AddRange(MissingChoices(navigation));
             problems.AddRange(await navigation.Check());
 
             var data = new DataGallery { RequestedTheme = requested };
@@ -96,6 +99,7 @@ public sealed partial class MainWindow : Window
             Root.Content = schedule;
             await Task.Delay(1500);
             await Save(schedule, $"windows-schedule-{theme}");
+            problems.AddRange(MissingChoices(schedule));
             problems.AddRange(await schedule.Check());
 
             var windows = new ChatWindows { RequestedTheme = requested };
@@ -162,6 +166,22 @@ public sealed partial class MainWindow : Window
             return;
         }
         throw new InvalidOperationException($"{name} did not open");
+    }
+
+    private static IEnumerable<string> MissingChoices(DependencyObject gallery) =>
+        from bar in Find<SelectorBar>(gallery)
+        let shown = Find<SelectorBarItem>(bar).Count(item => item.ActualWidth > 0)
+        where shown != bar.Items.Count
+        select $"{bar.Items[0].Text} and its {bar.Items.Count - 1} neighbors: {shown} are shown";
+
+    private static IEnumerable<T> Find<T>(DependencyObject parent)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is T found) yield return found;
+            foreach (var below in Find<T>(child)) yield return below;
+        }
     }
 
     private static async Task Save(UIElement element, string name)

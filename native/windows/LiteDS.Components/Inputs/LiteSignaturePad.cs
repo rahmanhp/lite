@@ -179,7 +179,7 @@ public sealed partial class LiteSignaturePad : UserControl
     {
         var words = LiteInputLabels.Current;
         bool isEmpty = Svg is null;
-        var modes = _kit.Keep(new SelectorBar());
+        var modes = _kit.Choices();
         modes.Items.Add(new SelectorBarItem { Text = words.Draw, IsSelected = !_isTyping });
         modes.Items.Add(new SelectorBarItem { Text = words.Type, IsSelected = _isTyping });
         modes.SelectionChanged += (_, _) =>

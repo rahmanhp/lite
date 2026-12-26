@@ -45,8 +45,8 @@
       <StackPanel Orientation="Horizontal" Spacing="12">
         <lite:LiteHoldToConfirm x:Name="Hold" Glyph="&#xE74D;" Text="Hold to delete" />
         <lite:LiteHoldToConfirm IsEnabled="False" Text="Hold to delete" />
-        <lite:LiteHoldToConfirm IsDangerous="False" Text="Hold to publish" />
       </StackPanel>
+      <lite:LiteHoldToConfirm HorizontalAlignment="Left" IsDangerous="False" Text="Hold to publish" />
       <lite:LiteSwipeToConfirm x:Name="Pay" Text="Swipe to pay $24.00" />
       <lite:LiteSwipeToConfirm IsEnabled="False" Text="Add a card first" />
       <lite:LiteFloatingToolbar x:Name="Tools" Margin="0,40,0,0" />

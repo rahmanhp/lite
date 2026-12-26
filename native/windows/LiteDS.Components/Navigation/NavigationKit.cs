@@ -56,8 +56,7 @@ internal static class NavigationKit
     /// <summary>Two or more choices next to each other. The chosen one is told to <paramref name="pick"/>.</summary>
     public static SelectorBar Choices(this Kit kit, string name, int chosen, Action<int> pick, params string[] texts)
     {
-        var bar = kit.Keep(new SelectorBar { HorizontalAlignment = HorizontalAlignment.Left });
-        AutomationProperties.SetName(bar, name);
+        var bar = kit.Choices(name);
         for (int i = 0; i < texts.Length; i++) bar.Items.Add(new SelectorBarItem { Text = texts[i], IsSelected = i == chosen });
         bar.SelectionChanged += (_, _) =>
         {

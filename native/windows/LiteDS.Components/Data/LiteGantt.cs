@@ -93,8 +93,8 @@ public sealed partial class LiteGantt : UserControl
             Content = null;
             return;
         }
-        var zooms = _kit.Keep(new SelectorBar { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(4, 0, 0, 0) });
-        AutomationProperties.SetName(zooms, DataKit.Words.View);
+        var zooms = _kit.Choices(DataKit.Words.View);
+        zooms.Margin = new Thickness(4, 0, 0, 0);
         string[] names = [DataKit.Words.Days, DataKit.Words.Weeks, DataKit.Words.Months];
         for (int i = 0; i < names.Length; i++) zooms.Items.Add(new SelectorBarItem { Text = names[i], IsSelected = i == (int)Zoom });
         zooms.SelectionChanged += (_, _) =>

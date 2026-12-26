@@ -109,9 +109,11 @@ public sealed partial class LiteLightbox : UserControl
         var picture = Pictures[At];
         var image = new Image { Source = picture.Source, Stretch = Stretch.Uniform };
         AutomationProperties.SetName(image, picture.Description);
+        // The grid keeps a picture with another shape in the middle.
+        var room = new Grid { Children = { image } };
         _stage = new ScrollViewer
         {
-            Content = image,
+            Content = room,
             ZoomMode = ZoomMode.Enabled,
             MinZoomFactor = 1,
             MaxZoomFactor = 4,
@@ -121,7 +123,7 @@ public sealed partial class LiteLightbox : UserControl
             IsTabStop = false,
         };
         // At its normal size the picture just fits.
-        _stage.SizeChanged += (_, e) => (image.Width, image.Height) = (e.NewSize.Width, e.NewSize.Height);
+        _stage.SizeChanged += (_, e) => (room.Width, room.Height) = (e.NewSize.Width, e.NewSize.Height);
         _stage.ViewChanged += (_, _) => DescribeZoom();
         image.DoubleTapped += (_, _) => Zoom();
 

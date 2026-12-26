@@ -141,7 +141,8 @@ public sealed partial class LiteArtifactPanel : UserControl
         SelectorBar? views = null;
         if (hasCode && Preview is not null)
         {
-            views = _kit.Keep(new SelectorBar { VerticalAlignment = VerticalAlignment.Center });
+            views = _kit.Choices();
+            views.VerticalAlignment = VerticalAlignment.Center;
             views.Items.Add(new SelectorBarItem { Text = Kit.Words.Preview, IsSelected = !ShowsCode });
             views.Items.Add(new SelectorBarItem { Text = Kit.Words.Code, IsSelected = ShowsCode });
             // Later, because the bar is built again and can't go away in the middle of its own event.
