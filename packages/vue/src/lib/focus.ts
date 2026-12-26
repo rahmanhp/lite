@@ -21,9 +21,11 @@ export const vFocus: ObjectDirective<HTMLElement> = {
  */
 export function keepFocus() {
   const held = document.activeElement;
-  void nextTick(() => {
+  const restore = () => {
     if (held instanceof HTMLElement && held.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
-  });
+  };
+  // The change comes after this call, so wait for it before asking Vue when the page is up to date.
+  void Promise.resolve().then(() => nextTick(restore));
 }
 
 /**
