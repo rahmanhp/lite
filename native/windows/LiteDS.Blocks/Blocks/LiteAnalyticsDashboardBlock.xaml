@@ -29,7 +29,7 @@
   <ScrollViewer Background="{ThemeResource LiteBgBrush}">
     <StackPanel MaxWidth="1168" Padding="24" SizeChanged="OnSize" Spacing="{StaticResource LiteSpace4}">
       <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
-      <SelectorBar x:Name="Tabs" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.Period}" SelectionChanged="OnTab" />
+      <controls:LiteSelectorBar x:Name="Tabs" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.Period}" SelectionChanged="OnTab" />
       <ItemsRepeater x:Name="Cards" ElementPrepared="OnCard">
         <ItemsRepeater.Layout>
           <UniformGridLayout ItemsStretch="Fill" MinColumnSpacing="12" MinItemHeight="112" MinItemWidth="192" MinRowSpacing="12" />

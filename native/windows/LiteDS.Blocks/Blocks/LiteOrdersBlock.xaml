@@ -31,11 +31,11 @@
   <ScrollViewer Background="{ThemeResource LiteBgBrush}">
     <StackPanel MaxWidth="768" Padding="24" Spacing="{StaticResource LiteSpace3}">
       <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
-      <SelectorBar x:Name="Tabs" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.Show}" SelectionChanged="OnTab">
+      <controls:LiteSelectorBar x:Name="Tabs" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.Show}" SelectionChanged="OnTab">
         <SelectorBarItem IsSelected="True" Text="{x:Bind Words.All}" />
         <SelectorBarItem Text="{x:Bind Words.OnTheWay}" />
         <SelectorBarItem Text="{x:Bind Words.Delivered}" />
-      </SelectorBar>
+      </controls:LiteSelectorBar>
       <TextBlock x:Name="Nothing" Padding="0,40" HorizontalAlignment="Center" Style="{StaticResource Muted}" Text="{x:Bind Words.Nothing}" Visibility="Collapsed" />
       <ItemsControl x:Name="List" IsTabStop="False">
         <ItemsControl.ItemTemplate>

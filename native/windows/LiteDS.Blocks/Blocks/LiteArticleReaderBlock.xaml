@@ -58,7 +58,7 @@
             <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.Details}" />
           </StackPanel>
         </Grid>
-        <SelectorBar x:Name="Sizes" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.Size}" SelectionChanged="OnTextSize" />
+        <controls:LiteSelectorBar x:Name="Sizes" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.Size}" SelectionChanged="OnTextSize" />
         <StackPanel x:Name="Article" Spacing="{StaticResource LiteSpace6}" />
       </StackPanel>
     </ScrollViewer>

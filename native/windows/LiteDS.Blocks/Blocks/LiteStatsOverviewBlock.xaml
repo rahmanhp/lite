@@ -2,6 +2,7 @@
     x:Class="LiteDS.Blocks.LiteStatsOverviewBlock"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LiteDS.Components"
     xmlns:lite="using:LiteDS.Blocks">
   <UserControl.Resources>
     <Style x:Key="Card" TargetType="Border">
@@ -15,7 +16,7 @@
 
   <ScrollViewer Background="{ThemeResource LiteBgBrush}">
     <StackPanel Padding="24" Spacing="{StaticResource LiteSpace4}">
-      <SelectorBar x:Name="Periods" Margin="-12,0,0,0" SelectionChanged="OnPeriod" />
+      <controls:LiteSelectorBar x:Name="Periods" Margin="-12,0,0,0" SelectionChanged="OnPeriod" />
       <ItemsRepeater x:Name="Stats">
         <ItemsRepeater.Layout>
           <UniformGridLayout ItemsStretch="Fill" MinColumnSpacing="12" MinItemWidth="140" MinRowSpacing="12" />

@@ -51,10 +51,10 @@
         <Button x:Name="FollowButton" Grid.Column="2" MinWidth="96" VerticalAlignment="Center" Click="OnFollow" />
       </Grid>
       <controls:LiteAudioPlayer x:Name="Player" />
-      <SelectorBar x:Name="Tabs" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.View}" SelectionChanged="OnTab">
+      <controls:LiteSelectorBar x:Name="Tabs" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.View}" SelectionChanged="OnTab">
         <SelectorBarItem IsSelected="True" Text="{x:Bind Words.Notes}" />
         <SelectorBarItem Text="{x:Bind Words.Transcript}" />
-      </SelectorBar>
+      </controls:LiteSelectorBar>
       <ItemsControl x:Name="NoteList" IsTabStop="False">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="x:String">

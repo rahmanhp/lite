@@ -2,6 +2,7 @@
     x:Class="LiteDS.Blocks.LiteUserProfileBlock"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LiteDS.Components"
     xmlns:lite="using:LiteDS.Blocks">
   <UserControl.Resources>
     <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
@@ -72,10 +73,10 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
-      <SelectorBar Margin="-12,0,0,0" SelectionChanged="OnTab">
+      <controls:LiteSelectorBar Margin="-12,0,0,0" SelectionChanged="OnTab">
         <SelectorBarItem x:Name="WorkTab" IsSelected="True" Text="{x:Bind Words.Work}" />
         <SelectorBarItem Text="{x:Bind Words.More}" />
-      </SelectorBar>
+      </controls:LiteSelectorBar>
       <ListView x:Name="WorkList" Margin="-12,0" IsItemClickEnabled="True" ItemClick="OnWork" ItemsSource="{x:Bind Words.Items}" SelectionMode="None" ItemContainerStyle="{StaticResource Row}">
         <ListView.ItemTemplate>
           <DataTemplate x:DataType="lite:LiteWorkItem">

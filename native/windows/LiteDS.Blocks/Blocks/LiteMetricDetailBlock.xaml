@@ -59,7 +59,7 @@
         <Border Style="{StaticResource Box}">
           <StackPanel Spacing="{StaticResource LiteSpace3}">
             <TextBlock Style="{StaticResource Part}" Text="{x:Bind Words.Split}" />
-            <SelectorBar x:Name="Tabs" Margin="-12,-8,0,0" AutomationProperties.Name="{x:Bind Words.Split}" SelectionChanged="OnTab" />
+            <controls:LiteSelectorBar x:Name="Tabs" Margin="-12,-8,0,0" AutomationProperties.Name="{x:Bind Words.Split}" SelectionChanged="OnTab" />
             <StackPanel x:Name="SplitList" Spacing="{StaticResource LiteSpace3}" />
           </StackPanel>
         </Border>

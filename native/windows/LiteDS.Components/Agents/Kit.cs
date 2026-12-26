@@ -289,30 +289,12 @@ internal sealed class Kit
         return control;
     }
 
-    /// <summary>
-    /// A bar with choices next to each other. On its own the bar only makes the choices it can see, and it sees one
-    /// when the control is built again while it loads, so it gets a row that always has them all.
-    /// </summary>
+    /// <summary>A bar with choices next to each other.</summary>
     public SelectorBar Choices(string? name = null)
     {
-        var bar = Keep(new SelectorBar());
+        var bar = Keep(new LiteSelectorBar());
         if (name is not null) AutomationProperties.SetName(bar, name);
-        // Loaded can come before the bar has its parts, the first size can not.
-        bar.SizeChanged += (_, _) =>
-        {
-            if (Inside(bar) is { Layout: not ChoiceRow } items) items.Layout = new ChoiceRow();
-        };
         return bar;
-
-        static ItemsView? Inside(DependencyObject parent)
-        {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
-            {
-                var child = VisualTreeHelper.GetChild(parent, i);
-                if ((child as ItemsView ?? Inside(child)) is { } found) return found;
-            }
-            return null;
-        }
     }
 
     public Border Card(UIElement content, double padding = 12) =>
@@ -428,33 +410,4 @@ internal sealed class Kit
     }
 
     public static string Join(params string?[] parts) => string.Join(", ", parts.Where(part => !string.IsNullOrEmpty(part)));
-}
-
-/// <summary>Puts all items next to each other, also the ones outside of the screen.</summary>
-internal sealed partial class ChoiceRow : NonVirtualizingLayout
-{
-    public ChoiceRow() => SetIndexBasedLayoutOrientation(IndexBasedLayoutOrientation.LeftToRight);
-
-    protected override Size MeasureOverride(NonVirtualizingLayoutContext context, Size availableSize)
-    {
-        double width = 0, height = 0;
-        foreach (var child in context.Children)
-        {
-            child.Measure(new Size(double.PositiveInfinity, availableSize.Height));
-            width += child.DesiredSize.Width;
-            height = Math.Max(height, child.DesiredSize.Height);
-        }
-        return new Size(width, height);
-    }
-
-    protected override Size ArrangeOverride(NonVirtualizingLayoutContext context, Size finalSize)
-    {
-        double x = 0;
-        foreach (var child in context.Children)
-        {
-            child.Arrange(new Rect(x, 0, child.DesiredSize.Width, finalSize.Height));
-            x += child.DesiredSize.Width;
-        }
-        return finalSize;
-    }
 }

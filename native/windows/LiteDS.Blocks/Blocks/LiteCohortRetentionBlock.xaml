@@ -20,10 +20,10 @@
         <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
         <TextBlock Style="{StaticResource Muted}" Text="{x:Bind Words.Lead}" />
       </StackPanel>
-      <SelectorBar x:Name="Tabs" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.Unit}" SelectionChanged="OnTab">
+      <controls:LiteSelectorBar x:Name="Tabs" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.Unit}" SelectionChanged="OnTab">
         <SelectorBarItem Text="{x:Bind Words.Share}" />
         <SelectorBarItem Text="{x:Bind Words.People}" />
-      </SelectorBar>
+      </controls:LiteSelectorBar>
       <Grid x:Name="Parts" ColumnSpacing="16" RowSpacing="16">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="3*" />

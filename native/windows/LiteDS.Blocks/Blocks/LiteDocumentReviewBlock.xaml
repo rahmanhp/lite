@@ -56,10 +56,10 @@
         <RowDefinition Height="Auto" />
         <RowDefinition Height="*" />
       </Grid.RowDefinitions>
-      <SelectorBar x:Name="Tabs" Padding="4,8" AutomationProperties.Name="{x:Bind Words.Side}" SelectionChanged="OnTab">
+      <controls:LiteSelectorBar x:Name="Tabs" Padding="4,8" AutomationProperties.Name="{x:Bind Words.Side}" SelectionChanged="OnTab">
         <SelectorBarItem x:Name="CommentsTab" IsSelected="True" Text="{x:Bind Words.Comments}" />
         <SelectorBarItem Text="{x:Bind Words.Versions}" />
-      </SelectorBar>
+      </controls:LiteSelectorBar>
       <ScrollViewer Grid.Row="1">
         <Grid Padding="16,8,16,16">
           <StackPanel x:Name="Talks" Spacing="{StaticResource LiteSpace3}">

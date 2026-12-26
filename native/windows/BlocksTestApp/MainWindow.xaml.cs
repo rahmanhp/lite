@@ -296,12 +296,14 @@ public sealed partial class MainWindow : Window
                 if (name is "csv-import-match" or "csv-import-check") await Press(Button(window, "Try an example file"));
                 if (name is "csv-import-check") await Press(Button(window, "Continue"));
                 await Save(window, $"windows-block-{name}-{suffix}");
+                problems.AddRange(MissingChoices(window).Select(missing => $"{name} {suffix}: {missing}"));
             }
             foreach (var (name, create, place, path) in Pages)
             {
                 var block = create();
                 var shell = new LiteAppShellBlock { SelectedId = place, Path = path, Page = block };
                 await Save(await Show(shell, theme, 800, 480), $"windows-block-{name}-{suffix}");
+                problems.AddRange(MissingChoices(shell).Select(missing => $"{name} {suffix}: {missing}"));
                 if (block is LiteConfirmDeleteBlock delete) await SaveDialog(delete, suffix);
             }
             await Save(await Show(Panel(), theme, 1000, 520), $"windows-block-assistant-panel-{suffix}");
@@ -1054,6 +1056,13 @@ public sealed partial class MainWindow : Window
         var open = new LiteFilterGroup("open") { Items = [new LiteFilterRule("rule", "name", LiteFilterOperator.Contains)] };
         expect(views.Customers.All(customer => customer.Fits(open)), "A rule without a value hides customers");
     }
+
+    private static IEnumerable<string> MissingChoices(DependencyObject parent) =>
+        from bar in Find<SelectorBar>(parent)
+        where IsVisible(bar)
+        let shown = Find<SelectorBarItem>(bar).Count(item => item.ActualWidth > 0)
+        where shown != bar.Items.Count
+        select $"{shown} of {bar.Items.Count} tabs are shown";
 
     private static async Task Choose(DependencyObject parent, int tab)
     {
