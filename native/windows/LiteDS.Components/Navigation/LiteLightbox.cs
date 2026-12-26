@@ -141,7 +141,8 @@ public sealed partial class LiteLightbox : UserControl
                 middle.Children.Add(button);
             }
         }
-        var caption = _kit.Text(picture.Caption, "ChatText", "LiteWhite");
+        var caption = _kit.Text(picture.Caption, "ChatText");
+        caption.Foreground = new SolidColorBrush(Microsoft.UI.Colors.White);
         (caption.HorizontalAlignment, caption.TextAlignment) = (HorizontalAlignment.Center, TextAlignment.Center);
         Content = new Grid
         {

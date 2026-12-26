@@ -1,0 +1,67 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteBulkEditBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lite="using:LiteDS.Blocks"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Heading" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Pill" TargetType="Border">
+      <Setter Property="Padding" Value="8,2" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="CornerRadius" Value="10" />
+    </Style>
+    <Style x:Key="Row" BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+  </UserControl.Resources>
+
+  <Grid Background="{ThemeResource LiteBgBrush}">
+    <Grid MaxWidth="768" Padding="24,24,24,0" RowSpacing="8">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <TextBlock Style="{StaticResource Heading}" Text="{x:Bind Words.Heading}" />
+      <CheckBox x:Name="All" Grid.Row="1" Margin="16,0,0,0" Click="OnAll" Content="{x:Bind Words.All}" />
+      <ListView x:Name="List" Grid.Row="2" Padding="0,0,0,88" AutomationProperties.Name="{x:Bind Words.Heading}" ItemContainerStyle="{StaticResource Row}" SelectionChanged="OnSelection" SelectionMode="Multiple">
+        <ListView.ItemTemplate>
+          <DataTemplate x:DataType="lite:LiteBulkTask">
+            <Grid Padding="0,8" ColumnSpacing="12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="{x:Bind Name}" TextWrapping="Wrap" />
+                <TextBlock Style="{StaticResource Details}" Text="{x:Bind Team}" />
+              </StackPanel>
+              <Border Grid.Column="1" Background="{ThemeResource LiteSuccessSubtleBrush}" Style="{StaticResource Pill}" Visibility="{x:Bind IsDone}">
+                <TextBlock Foreground="{ThemeResource LiteSuccessBrush}" Loaded="OnDoneLoaded" Style="{StaticResource CaptionTextBlockStyle}" />
+              </Border>
+            </Grid>
+          </DataTemplate>
+        </ListView.ItemTemplate>
+      </ListView>
+      <TextBlock x:Name="Nothing" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource Muted}" Text="{x:Bind Words.Empty}" Visibility="Collapsed" />
+    </Grid>
+    <InfoBar x:Name="Changed" MaxWidth="480" Margin="24" VerticalAlignment="Bottom" Severity="Success">
+      <InfoBar.ActionButton>
+        <Button Click="OnUndo" Content="{x:Bind Words.Undo}" />
+      </InfoBar.ActionButton>
+    </InfoBar>
+    <controls:LiteActionBar x:Name="Bar" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Bottom" Cleared="OnCleared" />
+  </Grid>
+</UserControl>

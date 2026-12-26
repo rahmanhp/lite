@@ -1,0 +1,33 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteNoteEditorBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Muted" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Resources>
+
+  <NavigationView x:Name="Folders" CompactModeThresholdWidth="640" ExpandedModeThresholdWidth="640" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" OpenPaneLength="256" PaneTitle="{x:Bind Words.Heading}" SelectionChanged="OnSelect">
+    <NavigationView.PaneCustomContent>
+      <Button Margin="16,4,16,8" HorizontalAlignment="Stretch" AutomationProperties.Name="{x:Bind Words.New}" Click="OnNew">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <FontIcon FontSize="16" Glyph="&#xE70F;" />
+          <TextBlock Text="{x:Bind Words.New}" />
+        </StackPanel>
+      </Button>
+    </NavigationView.PaneCustomContent>
+    <Grid Background="{ThemeResource LiteBgBrush}">
+      <TextBlock x:Name="Nothing" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource Muted}" Text="{x:Bind Words.NothingOpen}" />
+      <ScrollViewer x:Name="Page" Visibility="Collapsed">
+        <StackPanel MaxWidth="768" Padding="24" Spacing="{StaticResource LiteSpace3}">
+          <controls:LiteStatusIndicator x:Name="Status" HorizontalAlignment="Left" IsSmall="True" />
+          <Border x:Name="TitleHost" Margin="-8,0,0,0" />
+          <controls:LiteRichTextEditor x:Name="NoteText" MinHeight="240" HtmlChanged="OnText" PlaceholderText="{x:Bind Words.Placeholder}" />
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </NavigationView>
+</UserControl>

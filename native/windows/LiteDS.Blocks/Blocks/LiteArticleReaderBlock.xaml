@@ -1,0 +1,67 @@
+<UserControl
+    x:Class="LiteDS.Blocks.LiteArticleReaderBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:LiteDS.Components">
+  <UserControl.Resources>
+    <Style x:Key="Chapter" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Details" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{ThemeResource LiteFgMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="IconButton" BasedOn="{StaticResource SubtleButtonStyle}" TargetType="Button">
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style x:Key="Quote" TargetType="Border">
+      <Setter Property="Padding" Value="16,0,0,0" />
+      <Setter Property="BorderBrush" Value="{ThemeResource LitePrimaryBrush}" />
+      <Setter Property="BorderThickness" Value="2,0,0,0" />
+    </Style>
+  </UserControl.Resources>
+
+  <Grid Background="{ThemeResource LiteBgBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <controls:LiteScrollProgress x:Name="Progress" />
+    <ScrollViewer x:Name="Scroll" Grid.Row="1">
+      <StackPanel MaxWidth="688" Padding="24,24,24,72" Spacing="{StaticResource LiteSpace6}">
+        <StackPanel Spacing="{StaticResource LiteSpace3}">
+          <Grid>
+            <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource LiteLinkBrush}" Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Words.Topic}" />
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="4">
+              <ToggleButton x:Name="SaveButton" Width="32" Height="32" Padding="0" AutomationProperties.Name="{x:Bind Words.Save}" Click="OnSave" ToolTipService.ToolTip="{x:Bind Words.Save}">
+                <FontIcon FontSize="16" Glyph="&#xE8A4;" />
+              </ToggleButton>
+              <Button AutomationProperties.Name="{x:Bind Words.Share}" Click="OnShare" Style="{StaticResource IconButton}" ToolTipService.ToolTip="{x:Bind Words.Share}">
+                <FontIcon FontSize="16" Glyph="&#xE72D;" />
+              </Button>
+            </StackPanel>
+          </Grid>
+          <TextBlock AutomationProperties.HeadingLevel="Level1" Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind Words.Heading}" TextWrapping="Wrap" />
+          <TextBlock FontSize="18" Foreground="{ThemeResource LiteFgMutedBrush}" Text="{x:Bind Words.Lead}" TextWrapping="Wrap" />
+        </StackPanel>
+        <Grid ColumnSpacing="12">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <PersonPicture Width="40" Height="40" AutomationProperties.AccessibilityView="Raw" DisplayName="{x:Bind Words.Author}" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Words.Author}" />
+            <TextBlock Style="{StaticResource Details}" Text="{x:Bind Words.Details}" />
+          </StackPanel>
+        </Grid>
+        <SelectorBar x:Name="Sizes" Margin="-12,0,0,0" AutomationProperties.Name="{x:Bind Words.Size}" SelectionChanged="OnTextSize" />
+        <StackPanel x:Name="Article" Spacing="{StaticResource LiteSpace6}" />
+      </StackPanel>
+    </ScrollViewer>
+    <controls:LiteScrollToTop x:Name="Top" Grid.Row="1" Margin="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+  </Grid>
+</UserControl>

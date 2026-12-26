@@ -1,6 +1,6 @@
 # LiteDS.Blocks
 
-Lite Design System blocks for WinUI 3 (Windows App SDK 1.8): 99 ready screens and dialogs, built from the system
+Lite Design System blocks for WinUI 3 (Windows App SDK 1.8): 110 ready screens and dialogs, built from the system
 controls in Lite colors, in Light and Dark.
 
 ```bash

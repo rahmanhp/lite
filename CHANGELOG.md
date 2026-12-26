@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file. See [standa
 ### Features
 
 * Lite components for native apps, on the system's own controls and in Light and Dark: 139 for iOS and iPadOS and 144 for macOS in SwiftUI (`LiteDSComponents`), 141 for Android in Jetpack Compose (`io.github.rahmanhp:liteds-components`) and 142 for Windows in WinUI 3 (`LiteDS.Components`)
-* Lite blocks for native apps, whole screens built from those components for sign-in, onboarding, settings, screen states, AI chat, AI agents, records, billing, shopping, projects, files, media and more, in Light and Dark: 99 for iOS and iPadOS and 110 for macOS in SwiftUI (`LiteDSBlocks`), 100 for Android in Jetpack Compose (`io.github.rahmanhp:liteds-blocks`) and 99 for Windows in WinUI 3 (`LiteDS.Blocks`)
+* Lite blocks for native apps, whole screens built from those components for sign-in, onboarding, settings, screen states, AI chat, AI agents, records, billing, shopping, projects, files, media and more, in Light and Dark: 99 for iOS and iPadOS and 110 for macOS in SwiftUI (`LiteDSBlocks`), 100 for Android in Jetpack Compose (`io.github.rahmanhp:liteds-blocks`) and 110 for Windows in WinUI 3 (`LiteDS.Blocks`)
 * Lite tokens as native packages: `LiteDS` for Swift, `io.github.rahmanhp:liteds-tokens` for Android, `LiteDS.Tokens` for Windows and `@liteds/tokens-react-native` for React Native
 * The 566 native component pages show the code with the Lite packages, and each platform page shows how to set them up
 * 16 AI chat components, from Prompt input and Conversation to Tool call, Approval and Sources, for the Web and for native apps on iOS and iPadOS, macOS, Android and Windows, each with its own page and live demos on the Web

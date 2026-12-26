@@ -109,6 +109,23 @@ public sealed partial class MainWindow : Window
         ("ai-usage", () => new LiteAiUsageBlock(), 800, 1040),
         ("cohort-retention", () => new LiteCohortRetentionBlock(), 1000, 600),
         ("cohort-retention-narrow", () => new LiteCohortRetentionBlock(), 480, 900),
+        ("limit-reached", () => new LiteLimitReachedBlock(), 768, 520),
+        ("limit-reached-narrow", () => new LiteLimitReachedBlock(), 480, 680),
+        ("product-tour", () => new LiteProductTourBlock(), 640, 560),
+        ("product-tour-stop", () => new LiteProductTourBlock { FirstStop = 1 }, 640, 560),
+        ("saved-views", () => new LiteSavedViewsBlock { Chosen = "all" }, 800, 480),
+        ("bulk-edit", () => new LiteBulkEditBlock { Selected = ["copy", "logos"] }, 640, 520),
+        ("note-editor", () => new LiteNoteEditorBlock { OpenId = "kickoff" }, 960, 560),
+        ("note-editor-narrow", () => new LiteNoteEditorBlock { OpenId = "kickoff" }, 480, 560),
+        ("notifications-inbox", () => new LiteNotificationsInboxBlock { OpenId = "invite" }, 880, 520),
+        ("notifications-inbox-narrow", () => new LiteNotificationsInboxBlock(), 480, 520),
+        ("mail-inbox", () => new LiteMailInboxBlock { OpenId = "press" }, 960, 520),
+        ("mail-inbox-narrow", () => new LiteMailInboxBlock { OpenId = "venue" }, 480, 520),
+        ("plan-usage", () => new LitePlanUsageBlock(), 720, 840),
+        ("photo-gallery", () => new LitePhotoGalleryBlock(), 960, 720),
+        ("photo-gallery-narrow", () => new LitePhotoGalleryBlock(), 480, 720),
+        ("article-reader", () => new LiteArticleReaderBlock { IsSaved = true }, 720, 760),
+        ("service-status", () => new LiteServiceStatusBlock(), 720, 960),
     ];
 
     /// <summary>The blocks that are a page of an app, with the place they are in.</summary>
@@ -404,6 +421,7 @@ public sealed partial class MainWindow : Window
         await CheckWork(Expect);
         await CheckMedia(Expect);
         await CheckCharts(Expect);
+        await CheckNavigation(Expect);
     }
 
     private async Task CheckForms(Action<bool, string> expect)
@@ -947,6 +965,94 @@ public sealed partial class MainWindow : Window
         expect(stops == false && !usage.StopsAtBudget, "Agents still stop at the budget");
         await Choose(usage, 1);
         expect(HasText(usage, "Dina Kusuma"), "The costs are not grouped by person");
+    }
+
+    private async Task CheckNavigation(Action<bool, string> expect)
+    {
+        var tour = new LiteProductTourBlock();
+        await Show(tour, ElementTheme.Light, 640, 560);
+        await Press(Button(tour, "Take the tour"));
+        var stops = Find<LiteCoachmark>(tour).First();
+        expect(stops.Step == 0 && stops.Steps.Count == 3, "The tour does not start");
+        stops.Step = -1;
+        await Task.Delay(300);
+
+        var bulk = new LiteBulkEditBlock { Selected = ["copy", "logos"] };
+        await Show(bulk, ElementTheme.Light, 640, 520);
+        await Task.Delay(300);
+        var bar = Find<LiteActionBar>(bulk).First();
+        expect(bar.Count == 2, $"The bar counts {bar.Count} tasks");
+        bar.Actions[1].Invoke();
+        await Task.Delay(300);
+        expect(bulk.Tasks.Count == 3 && bar.Count == 0, "The selected tasks are not archived");
+        expect(Find<InfoBar>(bulk).First() is { IsOpen: true, Title: "2 archived" }, "The block does not say what it archived");
+        await Press(Button(bulk, "Undo"));
+        expect(bulk.Tasks.Count == 5, "Undo does not bring the tasks back");
+
+        var notes = new LiteNoteEditorBlock { OpenId = "ideas" };
+        await Show(notes, ElementTheme.Light, 960, 560);
+        await Task.Delay(300);
+        expect(Find<LiteInlineEdit>(notes).First().Text == "Ideas for later", "The wrong note is open");
+        await Press(Find<Button>(notes).First(button => AutomationProperties.GetName(button) == "New note"));
+        expect(notes.Notes.Count == 4 && notes.OpenId == notes.Notes[^1].Id, "A new note does not open");
+        expect(Find<LiteInlineEdit>(notes).First().Text == "", "A new note has the title of another one");
+
+        var inbox = new LiteNotificationsInboxBlock { OpenId = "invite" };
+        await Show(inbox, ElementTheme.Light, 880, 520);
+        await Task.Delay(300);
+        await Press(Button(inbox, "Accept"));
+        expect(inbox.Items[1].IsAccepted == true && HasText(inbox, "You joined the project."), "The invite is not accepted");
+
+        var mail = new LiteMailInboxBlock { OpenId = "press" };
+        string? answered = null;
+        mail.ReplyClick += (_, id) => answered = id;
+        await Show(mail, ElementTheme.Light, 960, 520);
+        await Task.Delay(300);
+        expect(!mail.Mails[0].IsUnread, "An open mail stays unread");
+        await Press(Find<Button>(mail).First(button => AutomationProperties.GetName(button) == "Reply"));
+        expect(answered == "press", $"The answer goes to {answered}");
+        await Press(Find<Button>(mail).First(button => AutomationProperties.GetName(button) == "Archive"));
+        var list = Find<ListView>(mail).First();
+        expect(mail.Mails[0].Folder == LiteMailFolder.Archive && mail.OpenId is null && list.Items.Count == 3, "The mail is not archived");
+        await Press(Button(mail, "Undo"));
+        expect(list.Items.Count == 4, "Undo does not bring the mail back");
+        Find<AutoSuggestBox>(mail).First().Text = "harbor";
+        await Task.Delay(300);
+        expect(list.Items.Count == 1, "The mails are not searched");
+
+        var gallery = new LitePhotoGalleryBlock();
+        await Show(gallery, ElementTheme.Light, 960, 720);
+        await Task.Delay(300);
+        Tick(Find<LiteFilterChips>(gallery).First(), 2);
+        await Task.Delay(300);
+        var photos = Find<Button>(gallery).Where(button => AutomationProperties.GetName(button).StartsWith("Open ")).ToList();
+        expect(photos.Count == 2, $"The evening has {photos.Count} photos");
+        await Press(photos[0]);
+        var popups = VisualTreeHelper.GetOpenPopupsForXamlRoot(gallery.XamlRoot);
+        expect(popups.Count > 0, "A photo does not open");
+        foreach (var popup in popups) popup.IsOpen = false;
+        await Task.Delay(300);
+
+        var article = new LiteArticleReaderBlock();
+        await Show(article, ElementTheme.Light, 720, 640);
+        await Task.Delay(300);
+        await Choose(article, 2);
+        expect(Find<TextBlock>(article).Any(text => text.Text.StartsWith("Every screen") && text.FontSize == 20), "The text does not grow");
+
+        var status = new LiteServiceStatusBlock();
+        await Show(status, ElementTheme.Light, 720, 960);
+        await Task.Delay(300);
+        status.IsFollowing = true;
+        expect(Find<ToggleButton>(status).First().Content as string == "We will tell you", "The button does not say that people follow the problem");
+
+        var views = new LiteSavedViewsBlock();
+        await Show(views, ElementTheme.Light, 800, 480);
+        await Task.Delay(300);
+        expect(HasText(views, "2 customers") && HasText(views, "Harbor Labs") && !HasText(views, "Kopi Pagi"), "The view does not filter");
+        await Choose(views, 2);
+        expect(HasText(views, "3 customers"), "The large teams are not found");
+        var open = new LiteFilterGroup("open") { Items = [new LiteFilterRule("rule", "name", LiteFilterOperator.Contains)] };
+        expect(views.Customers.All(customer => customer.Fits(open)), "A rule without a value hides customers");
     }
 
     private static async Task Choose(DependencyObject parent, int tab)
