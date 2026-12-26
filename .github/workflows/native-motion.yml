@@ -37,3 +37,39 @@ jobs:
           path: native/apple/Gallery/.build/gallery/motion-*.png
           include-hidden-files: true
           retention-days: 7
+
+  windows:
+    name: Windows
+    if: inputs.system != 'macos'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: native/windows
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet pack LiteDS.Tokens -c Release -o artifacts
+      - run: dotnet pack LiteDS.Components -c Release -o artifacts
+      - run: dotnet build ComponentsTestApp -c Release -p:Platform=x64 -o ComponentsTestApp/out
+      - name: Turn animations on
+        run: |
+          Add-Type -Namespace Win32 -Name Settings -MemberDefinition '[DllImport("user32.dll", SetLastError = true)] public static extern bool SystemParametersInfo(uint action, uint number, IntPtr value, uint how);'
+          # SPI_SETCLIENTAREAANIMATION, the switch "Animation effects" in Settings, also for the next programs.
+          [Win32.Settings]::SystemParametersInfo(0x1043, 0, [IntPtr]1, 3)
+      - name: Film the controls
+        run: |
+          $arguments = @("motion")
+          if ($env:ONLY) { $arguments += $env:ONLY }
+          $app = Start-Process ComponentsTestApp/out/ComponentsTestApp.exe -ArgumentList $arguments -PassThru
+          if (-not $app.WaitForExit(600000)) { $app.Kill(); throw "The app did not finish in 10 minutes" }
+          Get-Content ComponentsTestApp/out/result.txt
+          if ($app.ExitCode -ne 0) { throw "Exit code $($app.ExitCode)" }
+        env:
+          ONLY: ${{ inputs.only }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: motion-windows
+          path: native/windows/ComponentsTestApp/out/gallery/motion-*.png
+          retention-days: 7

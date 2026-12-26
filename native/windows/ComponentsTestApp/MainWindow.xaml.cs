@@ -25,7 +25,8 @@ public sealed partial class MainWindow : Window
         {
             try
             {
-                App.Finish(await Run());
+                string[] arguments = Environment.GetCommandLineArgs();
+                App.Finish(arguments.ElementAtOrDefault(1) == "motion" ? await MotionCamera.Film(this, Root, Pictures, arguments.ElementAtOrDefault(2) ?? "") : await Run());
             }
             catch (Exception e)
             {
