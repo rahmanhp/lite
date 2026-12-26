@@ -42,17 +42,25 @@ export type LayoutProps = {
   size?: number;
   w?: DimensionValue;
   h?: DimensionValue;
+  /** The smallest and largest size in dp. */
+  minW?: DimensionValue;
+  maxW?: DimensionValue;
+  minH?: DimensionValue;
+  maxH?: DimensionValue;
   bg?: Color;
   radius?: Radius | number;
   /** A 1 dp line: `true` for `line`, or a color. */
   border?: Color | boolean;
+  /** The same line on one side only. */
+  borderTop?: Color | boolean;
+  borderBottom?: Color | boolean;
   /** Fills the parent. */
   fill?: boolean;
 };
 
 const step = (n: number | undefined) => (n === undefined ? undefined : n * 4);
 const KEYS = new Set<string>(
-  "row,wrap,align,self,justify,gap,gapX,gapY,p,px,py,pt,pb,pl,pr,m,mx,my,mt,mb,ml,mr,flex,shrink,size,w,h,bg,radius,border,fill".split(","),
+  "row,wrap,align,self,justify,gap,gapX,gapY,p,px,py,pt,pb,pl,pr,m,mx,my,mt,mb,ml,mr,flex,shrink,size,w,h,minW,maxW,minH,maxH,bg,radius,border,borderTop,borderBottom,fill".split(","),
 );
 
 /** Splits the layout props from the rest, and gives them as a style. */
@@ -66,6 +74,7 @@ export function takeLayout<P extends LayoutProps>(props: P, colors: LiteColors):
   const others = rest as Omit<P, keyof LayoutProps>;
   if (!used) return [{}, others];
   const p: LayoutProps = props;
+  const line = (color: Color | boolean | undefined) => (color ? colorOf(colors, color === true ? "line" : color) : undefined);
   const style: ViewStyle = {
     flexDirection: p.row ? "row" : undefined,
     flexWrap: p.wrap ? "wrap" : undefined,
@@ -93,10 +102,18 @@ export function takeLayout<P extends LayoutProps>(props: P, colors: LiteColors):
     flexShrink: p.shrink === undefined ? undefined : p.shrink ? 1 : 0,
     width: p.w ?? p.size,
     height: p.h ?? p.size,
+    minWidth: p.minW,
+    maxWidth: p.maxW,
+    minHeight: p.minH,
+    maxHeight: p.maxH,
     backgroundColor: p.bg && colorOf(colors, p.bg),
     borderRadius: p.radius === undefined ? undefined : radiusOf(p.radius),
     borderWidth: p.border ? border.default : undefined,
-    borderColor: p.border ? colorOf(colors, p.border === true ? "line" : p.border) : undefined,
+    borderColor: line(p.border),
+    borderTopWidth: p.borderTop ? border.default : undefined,
+    borderTopColor: line(p.borderTop),
+    borderBottomWidth: p.borderBottom ? border.default : undefined,
+    borderBottomColor: line(p.borderBottom),
     ...(p.fill ? { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 } : null),
   };
   // An `undefined` would undo a value from an earlier style in the array.
