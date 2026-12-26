@@ -95,3 +95,12 @@ jest.mock("react-native-webview", () => ({ WebView: require("react-native").View
 
 // There are no pictures to measure in the tests.
 require("react-native").Image.getSize = (src, found) => found(600, 400);
+
+jest.mock("expo-audio", () => ({
+  useAudioPlayer: () => ({ play() {}, pause() {}, seekTo: async () => {}, setPlaybackRate() {} }),
+  useAudioPlayerStatus: () => ({ playing: false, currentTime: 12, duration: 90, error: null, didJustFinish: false }),
+}));
+jest.mock("expo-video", () => ({
+  VideoView: require("react-native").View,
+  useVideoPlayer: () => ({ playing: false, currentTime: 12, duration: 90, status: "readyToPlay", muted: false, availableSubtitleTracks: [], subtitleTrack: null, addListener: () => ({ remove() {} }), play() {}, pause() {} }),
+}));
