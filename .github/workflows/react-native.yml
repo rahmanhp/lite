@@ -8,8 +8,12 @@ on:
       system:
         description: Which system
         type: choice
-        options: [both, android, ios]
+        options: [both, android, ios, snack]
         default: both
+      snack:
+        description: For "snack", the id of a Snack to open in Expo Go on an iPhone simulator
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -20,7 +24,7 @@ env:
 jobs:
   android:
     name: Android
-    if: inputs.system != 'ios'
+    if: inputs.system == 'both' || inputs.system == 'android'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -70,7 +74,7 @@ jobs:
 
   ios:
     name: iOS
-    if: inputs.system != 'android'
+    if: inputs.system == 'both' || inputs.system == 'ios'
     runs-on: macos-26
     timeout-minutes: 75
     steps:
@@ -104,4 +108,31 @@ jobs:
         with:
           name: react-native-ios
           path: ${{ runner.temp }}/film
+          retention-days: 7
+
+  snack:
+    name: Snack in Expo Go
+    if: inputs.system == 'snack'
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - name: Open it and take pictures
+        env:
+          SNACK: ${{ inputs.snack }}
+        run: |
+          device=$(xcrun simctl list devices available | grep "iPhone" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$device" && xcrun simctl bootstatus "$device"
+          client=$(curl -fsSL https://exp.host/--/api/v2/versions/latest | python3 -c 'import json, sys; print(json.load(sys.stdin)["data"]["sdkVersions"]["58.0.0"]["iosClientUrl"])')
+          mkdir ExpoGo.app && curl -fsSL "$client" | tar xz -C ExpoGo.app
+          xcrun simctl install "$device" ExpoGo.app
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          export PATH="$HOME/.maestro/bin:$PATH"
+          url="exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=$SNACK"
+          printf 'appId: host.exp.Exponent\n---\n- launchApp\n- openLink: "%s"\n- tapOn:\n    text: "Open"\n    optional: true\n- extendedWaitUntil:\n    visible: "swipe-deck"\n    timeout: 120000\n    optional: true\n- takeScreenshot: list\n- tapOn: "swipe-deck"\n- swipe:\n    from:\n      text: "Chicken soto"\n    direction: RIGHT\n- takeScreenshot: deck\n' "$url" > snack.yaml
+          mkdir film && maestro test --test-output-dir "$PWD/film" snack.yaml || { xcrun simctl io "$device" screenshot film/end.png; exit 1; }
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: react-native-snack
+          path: film
           retention-days: 7
