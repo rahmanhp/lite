@@ -26,7 +26,7 @@ export default function App() {
   Lite Sans and Lite Mono (`@liteds/fonts-react-native`).
 - Import one component with its path, such as `@liteds/react-native/button`. Some need one more package and are only there:
   `/audio-player` (`expo-audio`), `/video-player` (`expo-video`) and `/web-preview` (`react-native-webview`).
-- Copying text needs `expo-clipboard`.
+- Copying text needs `expo-clipboard`, or `@react-native-clipboard/clipboard` without Expo.
 - It needs React Native 0.81 or later with the New Architecture. Without Expo, add the Babel plugin of `react-native-worklets`.
 
 Rather have the code in your app, or want the 98 blocks? Use `npx @liteds/cli init` and `npx @liteds/cli add button`.

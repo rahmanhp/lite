@@ -151,9 +151,38 @@ function addAlias(cwd, src) {
   const text = existsSync(file) ? readFileSync(file, "utf8") : "";
   if (text.includes('"@/*"')) return;
   const start = /"compilerOptions"\s*:\s*\{/;
+  const paths = `"paths": { "@/*": ["./${src}*"] }`;
+  // The tsconfig.json of a new React Native app only extends another one.
+  if (/^\s*\{/.test(text) && !text.includes('"compilerOptions"')) {
+    writeFileSync(file, text.replace("{", `{\n  "compilerOptions": { ${paths} },`));
+    return log("Added the @/ alias to tsconfig.json");
+  }
   if (!start.test(text) || text.includes('"paths"')) return log(`Add "@/*": ["./${src}*"] to the paths in tsconfig.json.`);
-  writeFileSync(file, text.replace(start, (found) => `${found}\n    "paths": { "@/*": ["./${src}*"] },`));
+  writeFileSync(file, text.replace(start, (found) => `${found}\n    ${paths},`));
   log("Added the @/ alias to tsconfig.json");
+}
+
+/** React Native without Expo: its bundler doesn't read tsconfig.json, and Reanimated needs a Babel plugin. */
+function babelConfig(cwd, src, opts) {
+  const alias = `["module-resolver", { alias: { "@": "./${src.replace(/\/$/, "")}" } }]`;
+  const worklets = '"react-native-worklets/plugin"';
+  const file = join(cwd, "babel.config.js");
+  const text = existsSync(file) ? readFileSync(file, "utf8") : "";
+  if (text.includes("module-resolver") && text.includes("react-native-worklets/plugin")) return;
+  install(cwd, ["babel-plugin-module-resolver", "react-native-worklets"], opts);
+  // Only a config that looks like that of a new app: one with plugins of its own is for its owner to change.
+  const start = /module\.exports\s*=\s*\{/;
+  if (!start.test(text) || /\bplugins\b/.test(text)) return log(`Add these to the plugins in babel.config.js, the last one at the end: ${alias}, ${worklets}`);
+  writeFileSync(file, text.replace(start, (found) => `${found}\n  // The worklets plugin has to stay last.\n  plugins: [${alias}, ${worklets}],`));
+  log("Added the @/ alias and the plugin of react-native-worklets to babel.config.js. Start Metro once with --reset-cache.");
+}
+
+/** What a React Native app without Expo installs. Expo modules don't build there until the app is set up for them. */
+function withoutExpo(deps) {
+  const own = [...deps].map((dep) => (dep === "expo-clipboard" ? "@react-native-clipboard/clipboard" : dep));
+  const expo = own.filter((dep) => dep.startsWith("expo-"));
+  if (expo.length) log(`Not installed, because they are Expo modules: ${expo.join(", ")}. Run \`npx install-expo-modules@latest\` in your app, then \`npx expo install ${expo.join(" ")}\`.`);
+  return own.filter((dep) => !expo.includes(dep));
 }
 
 /** Nuxt names every file in `components` after its path, so `button.ts` and `index.ts` would get the name of `Button.vue`. */
@@ -190,7 +219,7 @@ function init(cwd, opts) {
   log(`Wrote ${CONFIG} for ${NAMES[framework]}`);
   if (native) {
     addAlias(cwd, src);
-    if (!dependenciesOf(cwd).expo) log("Without Expo, also set the @/ alias up in Babel (babel-plugin-module-resolver) and add the plugin of react-native-worklets.");
+    if (!dependenciesOf(cwd).expo) babelConfig(cwd, src, opts);
     log("Lite is ready. Add components with `npx @liteds/cli add button`, then put LiteProvider from @/lib/theme around your app.");
     return;
   }
@@ -251,7 +280,8 @@ async function add(cwd, names, opts) {
       log(`Added ${shown}`);
     }
   }
-  install(cwd, [...deps], opts);
+  const bare = (opts.framework ?? config.framework) === "react-native" && !dependenciesOf(cwd).expo;
+  install(cwd, bare ? withoutExpo(deps) : [...deps], opts);
 }
 
 async function list(cwd, opts) {

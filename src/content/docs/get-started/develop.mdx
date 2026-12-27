@@ -165,6 +165,8 @@ export default function App() {
 }
 ```
 
+Without Expo it works too, except the audio and video player. `init` also adds the `@/` alias and the plugin of `react-native-worklets` to `babel.config.js`, and `add` installs `@react-native-clipboard/clipboard` to copy text. Run `npx pod-install` for iOS after it, then start Metro once with `--reset-cache`.
+
 Lite Sans is optional: install it with `npx expo install @liteds/fonts-react-native expo-font`, or leave `fonts` out for the system font.
 
 Prefer a package? Install `@liteds/react-native` and import from it: `import { Button, LiteProvider } from "@liteds/react-native"`. The audio player, video player and web preview need a package of their own, so import them alone, such as `@liteds/react-native/video-player`.

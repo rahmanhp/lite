@@ -117,6 +117,9 @@ const nameOf = (file: string) => file.replace(/\.\w+$/, "");
 /** Everything a file imports. `require` counts for packages only. */
 const imports = (content: string) => [...content.matchAll(/(?:from|import)\s+"([^"]+)"|require\("([^."][^"]*)"\)/g)].map((m) => m[1] ?? m[2]);
 
+/** Only for a React Native app without Expo: there the CLI installs it instead of `expo-clipboard`. */
+const BARE_CLIPBOARD = "@react-native-clipboard/clipboard";
+
 type File = RegistryItem["files"][number];
 
 const built = new Map<Framework, RegistryItem[]>();
@@ -136,7 +139,7 @@ function readRegistry(framework: Framework): RegistryItem[] {
     peerDependencies?: Record<string, string>;
   };
   const addPackage = (deps: Set<string>, name: string) => {
-    if (FRAMEWORK_PACKAGES.includes(name)) return;
+    if (FRAMEWORK_PACKAGES.includes(name) || name === BARE_CLIPBOARD) return;
     if (pkg.dependencies[name]) deps.add(`${name}@${pkg.dependencies[name]}`);
     else if (source.needs && pkg.peerDependencies?.[name]) deps.add(name);
     for (const other of source.needs?.[name] ?? []) addPackage(deps, other);

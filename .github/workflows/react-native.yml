@@ -1,0 +1,101 @@
+name: React Native without Expo
+
+# Makes a new React Native app without Expo, adds every component and block with the Lite CLI, builds it for release and films
+# the gestures on an Android emulator and an iPhone simulator. Only by hand: it takes about half an hour.
+on:
+  workflow_dispatch:
+    inputs:
+      system:
+        description: Which system
+        type: choice
+        options: [both, android, ios]
+        default: both
+
+permissions:
+  contents: read
+
+env:
+  MAESTRO_CLI_NO_ANALYTICS: 1
+
+jobs:
+  android:
+    name: Android
+    if: inputs.system != 'ios'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: node packages/react-native/bare/create.mjs "$RUNNER_TEMP/bare"
+      - name: Type check and build
+        run: |
+          cd "$RUNNER_TEMP/bare/LiteBare"
+          npx tsc --noEmit
+          cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --console=plain -q
+      - name: Start an emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image="system-images;android-35;google_apis;x86_64"
+          yes | "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null
+          echo no | "$tools/avdmanager" create avd -n phone -k "$image" -d pixel_7
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect > /dev/null 2>&1 &
+          "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done'
+          "$ANDROID_HOME/platform-tools/adb" install "$RUNNER_TEMP/bare/LiteBare/android/app/build/outputs/apk/release/app-release.apk"
+      - name: Film the gestures
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          PATH="$HOME/.maestro/bin:$ANDROID_HOME/platform-tools:$PATH" packages/react-native/bare/film.sh "$RUNNER_TEMP/film" com.litebare
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: react-native-android
+          path: ${{ runner.temp }}/film
+          retention-days: 7
+
+  ios:
+    name: iOS
+    if: inputs.system != 'android'
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: node packages/react-native/bare/create.mjs "$RUNNER_TEMP/bare"
+      - name: Build
+        run: |
+          cd "$RUNNER_TEMP/bare/LiteBare/ios"
+          pod install
+          xcodebuild -quiet -workspace LiteBare.xcworkspace -scheme LiteBare -configuration Release -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath build
+      - name: Film the gestures
+        run: |
+          device=$(xcrun simctl list devices available | grep "iPhone" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$device" && xcrun simctl bootstatus "$device"
+          app="$RUNNER_TEMP/bare/LiteBare/ios/build/Build/Products/Release-iphonesimulator/LiteBare.app"
+          xcrun simctl install "$device" "$app"
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          PATH="$HOME/.maestro/bin:$PATH" packages/react-native/bare/film.sh "$RUNNER_TEMP/film" "$(defaults read "$app/Info" CFBundleIdentifier)"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: react-native-ios
+          path: ${{ runner.temp }}/film
+          retention-days: 7

@@ -52,6 +52,7 @@
     "@liteds/tokens-react-native": "0.0.3"
   },
   "peerDependencies": {
+    "@react-native-clipboard/clipboard": "*",
     "expo-audio": "*",
     "expo-clipboard": "*",
     "expo-video": "*",
@@ -65,6 +66,9 @@
     "react-native-worklets": ">=0.5"
   },
   "peerDependenciesMeta": {
+    "@react-native-clipboard/clipboard": {
+      "optional": true
+    },
     "expo-audio": {
       "optional": true
     },

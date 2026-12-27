@@ -297,7 +297,7 @@ export const navigation = {
   ),
   "swipe-to-confirm": () => (
     <Box gap={3}>
-      <SwipeToConfirm label="Swipe to pay $24.00" onConfirm={() => new Promise((resolve) => setTimeout(resolve, 1000))} />
+      <SwipeToConfirm label="Swipe to pay $24.00" onConfirm={() => new Promise<void>((resolve) => setTimeout(() => resolve(), 1000))} />
       <SwipeToConfirm label="Add a card first" disabled onConfirm={() => {}} />
     </Box>
   ),

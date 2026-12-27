@@ -197,6 +197,26 @@ describe("@liteds/cli", () => {
     expect(out).toMatch(/Skipped: npm install .*@liteds\/icons-angular@/);
   });
 
+  it("sets a React Native app without Expo up with Babel, and leaves Expo modules out", () => {
+    const app = join(dir, "bare-app");
+    mkdirSync(app, { recursive: true });
+    writeFileSync(join(app, "package.json"), JSON.stringify({ dependencies: { react: "19.3.0", "react-native": "0.88.2" } }));
+    writeFileSync(join(app, "tsconfig.json"), '{\n  "extends": "@react-native/typescript-config"\n}\n');
+    writeFileSync(join(app, "babel.config.js"), "module.exports = {\n  presets: ['module:@react-native/babel-preset'],\n};\n");
+    const bare = (...args: string[]) =>
+      execFileSync("node", [join(ROOT, "packages/cli/index.mjs"), ...args, "--cwd", app, "--no-install"], { encoding: "utf8" });
+    expect(bare("init", "--registry", registry)).toContain("Skipped: npm install babel-plugin-module-resolver react-native-worklets");
+    const babel = readFileSync(join(app, "babel.config.js"), "utf8");
+    expect(babel).toContain('plugins: [["module-resolver", { alias: { "@": "./" } }], "react-native-worklets/plugin"],');
+    expect(readFileSync(join(app, "tsconfig.json"), "utf8")).toContain('"compilerOptions": { "paths": { "@/*": ["./*"] } },');
+    bare("init", "--registry", registry);
+    expect(readFileSync(join(app, "babel.config.js"), "utf8")).toBe(babel);
+    const out = bare("add", "copy-field", "audio-player");
+    expect(out).toContain("npx expo install expo-audio");
+    expect(out).toMatch(/Skipped: npm install .*@react-native-clipboard\/clipboard/);
+    expect(out).not.toMatch(/npm install .*expo-/);
+  });
+
   it("sets an Expo app up without CSS and adds React Native files to it", () => {
     const app = join(dir, "expo-app");
     mkdirSync(join(app, "src"), { recursive: true });

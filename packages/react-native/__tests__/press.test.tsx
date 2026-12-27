@@ -13,7 +13,7 @@ const name = (role: string, node: Found) => {
 
 jest.useFakeTimers();
 // The share sheet belongs to the phone, and so does full screen (skipped below).
-jest.spyOn(Share, "share").mockResolvedValue({ action: "sharedAction" });
+jest.spyOn(Share, "share").mockResolvedValue({ action: "sharedAction", activityType: undefined });
 /** Presses everything that can be pressed, one after the other, also what a press brings up. Nothing may break or complain. */
 test.each(Object.keys(demos))("%s", async (demo) => {
   const complain = jest.spyOn(console, "error").mockImplementation(() => {});

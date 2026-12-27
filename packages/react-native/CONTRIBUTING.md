@@ -10,6 +10,7 @@ gestures come from the native Lite components for iOS and Android. What every fr
 | `src/blocks` | The blocks. Only copied by the CLI |
 | `examples` | The code of the React Native tab on the component pages, as short as the React one (not compiled) |
 | `gallery` | A private Expo app that shows everything, with its own lockfile. The type check, the tests and the build use its packages |
+| `bare` | Makes a new app without Expo with everything in it. The workflow react-native.yml builds it for iOS and Android and films the gestures |
 | `__tests__` | Jest tests, run from `gallery` for iOS and Android |
 
 ```bash
