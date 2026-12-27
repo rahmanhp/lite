@@ -8,8 +8,10 @@ node "$here/flows.mjs" flows "$2"
 failed=()
 for flow in flows/*.yaml; do
   name=$(basename "$flow" .yaml)
-  maestro test "$flow" > "$name.log" 2>&1 || failed+=("$name")
+  maestro test --test-output-dir "$PWD/$name" "$flow" > "$name.log" 2>&1 || failed+=("$name")
 done
+# Where Maestro puts the films depends on its version.
+cp -r "$HOME/.maestro/tests" tests 2> /dev/null || true
 echo "Failed scenes: ${failed[*]:-none}" | tee result.txt
 # The app itself has to open; the rest is for people to look at.
 [[ ! " ${failed[*]:-} " == *" button "* ]]

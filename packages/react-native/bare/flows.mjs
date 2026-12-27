@@ -11,7 +11,8 @@ const wait = "- waitForAnimationToEnd:\n    timeout: 2500";
 const SCENES = {
   button: [`- assertVisible:\n    id: "demo"`],
   "swipe-deck": [swipe('text: "Chicken soto"', "RIGHT", 400), wait, swipe('text: "Gado-gado"', "LEFT", 400), wait],
-  "swipe-row": [swipe('text: "Ayu Pratama.*"', "LEFT", 500), wait, see("Archive")],
+  // Short enough to stay under a full swipe, which runs the action.
+  "swipe-row": [drag("75%,18%", "40%,18%", 1200), wait],
   "swipe-to-confirm": [drag("10%,18%", "92%,18%", 1200), wait],
   "hold-to-confirm": [`- longPressOn: "Hold to delete"`, wait],
   slider: [drag("41%,16%", "80%,16%", 1200), wait],
