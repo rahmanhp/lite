@@ -91,3 +91,8 @@ export function InstallCommand(props: CodeTabsProps<PackageManager>) {
 export function FrameworkCode(props: CodeTabsProps<Framework>) {
   return <CodeTabs slot="framework-code" picked={framework.useValue()} onPick={framework.set} {...props} />;
 }
+
+/** Shows what belongs to the picked framework, such as its props, and `children` for every other one. */
+export function ByFramework({ versions, children }: { versions: Partial<Record<Framework, ReactNode>>; children: ReactNode }) {
+  return versions[framework.useValue()] ?? children;
+}

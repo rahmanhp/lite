@@ -22,8 +22,8 @@ await Promise.all(
   names.split("+").flatMap((group) =>
     (theme === "both" ? ["light", "dark"] : [theme]).map(async (mode) => {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      // The example pictures come from the site: here from its folder, so a new one shows before it is online.
-      await page.route("https://litedesignsystem.vercel.app/demo/*", (route) => route.fulfill({ path: join(import.meta.dirname, "../../../public/demo", new URL(route.request().url()).pathname.slice(6)) }));
+      // The example pictures come from this checkout, so a new one shows before it is pushed.
+      await page.route("**/public/demo/*", (route) => route.fulfill({ path: join(import.meta.dirname, "../../../public/demo", new URL(route.request().url()).pathname.split("/").at(-1)) }));
       page.on("console", (message) => ["error", "warning"].includes(message.type()) && console.log(group.slice(0, 20), message.type(), message.text().slice(0, 300)));
       page.on("pageerror", (error) => console.log(group.slice(0, 20), "PAGE", error.message.slice(0, 400)));
       await page.goto(`http://localhost:${port}/?show=${group.split("@")[0]}&theme=${mode}`);

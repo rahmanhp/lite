@@ -1,10 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { FRAMEWORK_IDS } from "../../src/lib/frameworks";
 import { getRegistry, getRegistryIndex } from "../../src/lib/registry";
+import { nativePropsFile, readNativeProps } from "../build-react-native-props";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { plainCss } = require("../build-packages.js");
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -87,6 +88,32 @@ describe.each(FRAMEWORK_IDS)("Lite registry for %s", (framework) => {
           const found = ["", ".ts", ".tsx", "/index.ts"].some((end) => paths.has(target + end));
           expect(found, `${file.path} → ${spec}`).toBe(true);
         }
+  });
+});
+
+describe("the example files of the blocks", () => {
+  it("are all on the site, which the copied code loads them from", () => {
+    const names = readdirSync(join(ROOT, "public/demo")).map((f) => f.replace(/\.\w+$/, ""));
+    const code = getRegistry("react-native").flatMap((item) => item.files.map((file) => file.content)).join("\n");
+    const urls = [...code.matchAll(/litedesignsystem\.vercel\.app\/demo\/([\w-]+)\.\w+/g)].map((m) => m[1]);
+    const pictures = [...code.matchAll(/\bpicture\("([\w-]+)"\)/g)].map((m) => m[1]);
+    expect(urls.length).toBeGreaterThan(0);
+    expect(pictures.length).toBeGreaterThan(0);
+    for (const name of [...urls, ...pictures]) expect(names).toContain(name);
+  });
+});
+
+describe("the React Native props of the docs", () => {
+  it("are up to date (npx tsx scripts/build-react-native-props.ts)", () => {
+    expect(readFileSync(join(ROOT, "packages/react-native/props.json"), "utf8")).toBe(nativePropsFile());
+  });
+
+  it("cover every component, and say what it takes", () => {
+    const props = readNativeProps();
+    for (const file of readdirSync(join(ROOT, "packages/react-native/examples")).map((f) => f.replace(".tsx", "")).filter((f) => f !== "develop")) {
+      expect(props[file]?.length, file).toBeGreaterThan(0);
+      for (const component of props[file]) expect(component.props.length > 0 || component.extends, component.name).toBeTruthy();
+    }
   });
 });
 

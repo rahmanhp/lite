@@ -14,13 +14,14 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { PageNav } from "@/components/ui/page-nav";
 import { DocCode } from "@/components/docs/code";
+import { type DocTags, DocTable } from "@/components/docs/native-props";
 import { DOC_CONTENT } from "@/content/docs";
 import { en as copy } from "@/content/en";
 import { getHeadings } from "@/lib/docs";
 import { type DocEntry, getDoc, getPager, READY_DOCS, sectionHref } from "@/lib/docs-nav";
 import { pageSocial } from "@/lib/seo";
 import { SITE } from "@/lib/site";
-import { InlineCode, WebPackages } from "@/mdx-components";
+import { InlineCode, useMDXComponents as getMDXComponents, WebPackages } from "@/mdx-components";
 
 type Params = { section: string; slug: string[] };
 
@@ -83,6 +84,7 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
   const figmaHref = SITE.figmaFile && entry.page.figma ? `${SITE.figmaFile}?node-id=${entry.page.figma.replace(":", "-")}` : null;
   const sectionLink = sectionHref(entry.section.slug);
 
+  const mdx = getMDXComponents() as DocTags;
   return (
     <div className="flex justify-center px-5 pt-8 pb-32 md:px-8 wide:gap-16 wide:px-16 wide:pt-12 wide:pb-24">
       <main id="main" className="w-full min-w-0 wide:max-w-190">
@@ -135,6 +137,7 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
             components={{
               code: (props: ComponentProps<"code">) => <InlineCode {...props} currentHref={entry.href} />,
               pre: (props: ComponentProps<"pre">) => <DocCode {...props} page={entry.key} />,
+              table: (props: ComponentProps<"table">) => <DocTable page={entry.key} table={<mdx.table {...props} />} tags={mdx} />,
               WebPackages: () => <WebPackages page={entry.key} />,
             }}
           />

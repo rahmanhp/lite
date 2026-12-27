@@ -43,5 +43,11 @@ for (const file of readdirSync(demos)) {
     .replace(/^ {2}"(?:video-player|block-audio-page|block-video-page)": .*\n/gm, "");
   writeFileSync(join(demos, file), text);
 }
+// The example pictures are on the site only after a release: until then this app takes them from the repo, as the gallery does.
+for (const folder of ["demos", "components/blocks"])
+  for (const file of readdirSync(join(app, folder))) {
+    const path = join(app, folder, file);
+    writeFileSync(path, readFileSync(path, "utf8").replaceAll("https://litedesignsystem.vercel.app/demo", "https://raw.githubusercontent.com/rahmanhp/lite/dev/public/demo"));
+  }
 cpSync(join(import.meta.dirname, "App.tsx"), join(app, "App.tsx"));
 rmSync(join(app, "__tests__"), { recursive: true, force: true });

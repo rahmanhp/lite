@@ -39,6 +39,12 @@ npm run bundle          # does Metro find everything for iOS and Android?
 `cn` holds `theme.tsx`, and every other file of `src/lib` is an item of its own (`lib-motion`), so an app only gets what it
 uses. Native packages have no version in the registry: the CLI installs them with `npx expo install`.
 
+## Props in the docs
+
+`props.json` holds the props of every component, read from the source with `npx tsx scripts/build-react-native-props.ts` from the
+root. Run it after a change of a prop, a start value or a comment above a prop; a unit test tells when you forget. The component
+pages show it to people who picked React Native.
+
 ## Left out
 
 What only fits a pointer, a wide screen or a website has no version here. The list is `NOT_ON_A_PHONE` in

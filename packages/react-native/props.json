@@ -1,0 +1,8373 @@
+{
+ "accordion": [
+  {
+   "name": "TurningChevron",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "default": "16"
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "default": "\"fgMuted\""
+    },
+    {
+     "name": "tree",
+     "type": "boolean"
+    }
+   ]
+  },
+  {
+   "name": "Accordion",
+   "props": [
+    {
+     "name": "type",
+     "type": "\"single\" | \"multiple\"",
+     "default": "\"single\""
+    },
+    {
+     "name": "collapsible",
+     "type": "boolean | undefined",
+     "default": "true"
+    },
+    {
+     "name": "value",
+     "type": "string | string[]"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string | string[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void | (value: string[]) => void"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "AccordionItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "AccordionTrigger",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "AccordionContent",
+   "props": [],
+   "extends": "Box"
+  }
+ ],
+ "action-bar": [
+  {
+   "name": "ActionBar",
+   "props": [
+    {
+     "name": "count",
+     "type": "number",
+     "required": true,
+     "description": "How many things are selected. The bar shows from 1 on."
+    },
+    {
+     "name": "onClear",
+     "type": "() => void",
+     "required": true,
+     "description": "Called by the ×."
+    },
+    {
+     "name": "position",
+     "type": "\"absolute\" | \"static\"",
+     "description": "At the bottom of the parent, over its content, or in the flow.",
+     "default": "\"absolute\""
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The actions: ghost Buttons, size sm. They scroll sideways when they don't fit."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "activity-feed": [
+  {
+   "name": "ActivityFeed",
+   "props": [
+    {
+     "name": "items",
+     "type": "readonly ActivityItem[]",
+     "required": true,
+     "description": "Newest first."
+    },
+    {
+     "name": "pageSize",
+     "type": "number",
+     "description": "Items shown at first; a button shows more.",
+     "default": "10"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "agent-card": [
+  {
+   "name": "AgentCard",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "role",
+     "type": "ReactNode",
+     "description": "What this agent is for, in one line."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "description": "An icon or an image. A robot when left out."
+    },
+    {
+     "name": "status",
+     "type": "WorkStatus",
+     "default": "\"pending\""
+    },
+    {
+     "name": "activity",
+     "type": "ReactNode",
+     "description": "What it does right now, or what came out."
+    },
+    {
+     "name": "tools",
+     "type": "string[]",
+     "description": "The tools it can use.",
+     "default": "[]"
+    },
+    {
+     "name": "facts",
+     "type": "{ label: string; value: ReactNode }[]",
+     "description": "Small facts in the footer, such as the model, the time and the cost.",
+     "default": "[]"
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "description": "Buttons, such as Open or Stop."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "alert-dialog": [
+  {
+   "name": "AlertDialog",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "AlertDialogTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "description": "Uses the child, such as a Button, instead of putting a pressable around it."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "AlertDialogTitle",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "AlertDialogDescription",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "AlertDialogFooter",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "AlertDialogContent",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string"
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "AlertDialogAction",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"default\" | \"destructive\"",
+     "default": "\"default\""
+    }
+   ],
+   "extends": "Button"
+  },
+  {
+   "name": "AlertDialogCancel",
+   "props": [],
+   "extends": "Button"
+  }
+ ],
+ "alert": [
+  {
+   "name": "Alert",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+     "default": "\"info\""
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "description": "Replaces the icon of the tone; `null` for none."
+    },
+    {
+     "name": "action",
+     "type": "ReactNode",
+     "description": "Shown at the end, such as a close IconButton."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "AlertTitle",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "AlertDescription",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "AlertActions",
+   "props": [],
+   "extends": "Box"
+  }
+ ],
+ "animated-beam": [
+  {
+   "name": "AnimatedBeam",
+   "props": [
+    {
+     "name": "container",
+     "type": "Place",
+     "required": true,
+     "description": "The box around both ends. Put the beam in it, before the things it connects."
+    },
+    {
+     "name": "from",
+     "type": "Place",
+     "required": true
+    },
+    {
+     "name": "to",
+     "type": "Place",
+     "required": true
+    },
+    {
+     "name": "curve",
+     "type": "number",
+     "description": "How far the line bends, in dp. Negative bends it down.",
+     "default": "0"
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "description": "Seconds for one trip of the light.",
+     "default": "3"
+    },
+    {
+     "name": "delay",
+     "type": "number",
+     "description": "Seconds before the first trip.",
+     "default": "0"
+    },
+    {
+     "name": "reverse",
+     "type": "boolean",
+     "description": "The light goes from `to` back to `from`.",
+     "default": "false"
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "default": "\"link\""
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "animated-list": [
+  {
+   "name": "AnimatedList",
+   "props": [
+    {
+     "name": "interval",
+     "type": "number",
+     "description": "Milliseconds between two items. Leave it out to show what is there, and only move in new ones."
+    },
+    {
+     "name": "from",
+     "type": "\"top\" | \"bottom\"",
+     "description": "New items come in at the top, or at the bottom.",
+     "default": "\"top\""
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "approval": [
+  {
+   "name": "Approval",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The action as a short question, such as \"Send this email?\"."
+    },
+    {
+     "name": "details",
+     "type": "string",
+     "description": "Who or what it touches, and if it can be undone."
+    },
+    {
+     "name": "status",
+     "type": "\"waiting\" | \"approved\" | \"denied\"",
+     "description": "Hides the buttons after an answer.",
+     "default": "\"waiting\""
+    },
+    {
+     "name": "result",
+     "type": "string",
+     "description": "The line after an answer, such as \"Allowed once, at 9:41\"."
+    },
+    {
+     "name": "onAllow",
+     "type": "(scope: \"once\" | \"always\") => void"
+    },
+    {
+     "name": "onDeny",
+     "type": "() => void"
+    },
+    {
+     "name": "allowAlways",
+     "type": "boolean",
+     "description": "Set to false for actions that need a yes every time, such as a payment.",
+     "default": "true"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "area-chart": [
+  {
+   "name": "AreaChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "Says what the chart measures, such as \"Visitors\"."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels>",
+     "description": "Replaces the built-in words."
+    },
+    {
+     "name": "series",
+     "type": "string[]",
+     "required": true,
+     "description": "Names of the series, in the order of `values`."
+    },
+    {
+     "name": "data",
+     "type": "SeriesDatum[]",
+     "required": true
+    },
+    {
+     "name": "stacked",
+     "type": "boolean",
+     "description": "Adds the series up, so the top line is the total.",
+     "default": "false"
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "description": "Height of the plot.",
+     "default": "180"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "artifact-panel": [
+  {
+   "name": "ArtifactPanel",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "type",
+     "type": "string",
+     "description": "The kind of work, such as \"Document\" or \"Web page\"."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode"
+    },
+    {
+     "name": "preview",
+     "type": "ReactNode",
+     "description": "The finished work, as people will see it."
+    },
+    {
+     "name": "code",
+     "type": "string",
+     "description": "Its source. With both, Preview and Code show up as two views."
+    },
+    {
+     "name": "codeView",
+     "type": "ReactNode",
+     "description": "Highlighted code, shown instead of the plain `code`."
+    },
+    {
+     "name": "status",
+     "type": "\"ready\" | \"writing\"",
+     "description": "`writing` shows a spinner next to the type while the work comes in.",
+     "default": "\"ready\""
+    },
+    {
+     "name": "version",
+     "type": "number",
+     "description": "The version on screen, from 0, and how many there are.",
+     "default": "0"
+    },
+    {
+     "name": "versions",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "onVersionChange",
+     "type": "(version: number) => void"
+    },
+    {
+     "name": "onDownload",
+     "type": "() => void",
+     "description": "Shows Download when set: save or share the file."
+    },
+    {
+     "name": "expanded",
+     "type": "boolean",
+     "description": "Shows Full screen when set.",
+     "default": "false"
+    },
+    {
+     "name": "onExpandedChange",
+     "type": "(expanded: boolean) => void"
+    },
+    {
+     "name": "onClose",
+     "type": "() => void",
+     "description": "Shows Close when set."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "aspect-ratio": [
+  {
+   "name": "AspectRatio",
+   "props": [
+    {
+     "name": "ratio",
+     "type": "number",
+     "default": "1"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "attachment": [
+  {
+   "name": "Attachment",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "File name. A long one is cut in the middle, so the extension stays visible."
+    },
+    {
+     "name": "type",
+     "type": "string",
+     "description": "The kind of file in words, such as \"PDF\". Taken from the extension when left out."
+    },
+    {
+     "name": "fileSize",
+     "type": "number",
+     "description": "Size in bytes, shown as KB or MB."
+    },
+    {
+     "name": "src",
+     "type": "string",
+     "description": "Image to show as the thumbnail."
+    },
+    {
+     "name": "status",
+     "type": "\"ready\" | \"uploading\" | \"error\"",
+     "default": "\"ready\""
+    },
+    {
+     "name": "progress",
+     "type": "number",
+     "description": "0 to 100 while uploading."
+    },
+    {
+     "name": "onRemove",
+     "type": "() => void",
+     "description": "Shows Remove when set. Leave it out once the message is sent."
+    },
+    {
+     "name": "onRetry",
+     "type": "() => void",
+     "description": "Shows Try again after an error."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "audio-player": [
+  {
+   "name": "AudioPlayer",
+   "props": [
+    {
+     "name": "src",
+     "type": "string | number",
+     "required": true,
+     "description": "The address of the file, or `require(\"./sound.mp3\")`."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "artist",
+     "type": "string",
+     "description": "Who made it, or the name of the show."
+    },
+    {
+     "name": "cover",
+     "type": "ReactNode",
+     "description": "A picture. Without one there is a note."
+    },
+    {
+     "name": "peaks",
+     "type": "readonly number[]",
+     "description": "The shape of the sound, from 0 to 1, drawn in place of the bar."
+    },
+    {
+     "name": "size",
+     "type": "\"default\" | \"compact\"",
+     "description": "`compact` is one row, for a voice message or a list.",
+     "default": "\"default\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "avatar": [
+  {
+   "name": "Avatar",
+   "props": [
+    {
+     "name": "size",
+     "type": "20 | 24 | 32 | 40 | 56",
+     "default": "32"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "AvatarImage",
+   "props": [
+    {
+     "name": "src",
+     "type": "string"
+    },
+    {
+     "name": "alt",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "extends": "Image"
+  },
+  {
+   "name": "AvatarFallback",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "AvatarGroup",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "AvatarGroupCount",
+   "props": [
+    {
+     "name": "size",
+     "type": "20 | 24 | 32 | 40 | 56",
+     "default": "32"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "badge": [
+  {
+   "name": "Badge",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"secondary\" | \"outline\" | \"success\" | \"warning\" | \"danger\"",
+     "default": "\"default\""
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\"",
+     "default": "\"sm\""
+    },
+    {
+     "name": "dot",
+     "type": "boolean",
+     "description": "A small dot in the text color before the label."
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "bar-chart": [
+  {
+   "name": "BarChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "Says what the chart measures, such as \"Visitors\"."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels>",
+     "description": "Replaces the built-in words."
+    },
+    {
+     "name": "series",
+     "type": "string[]",
+     "required": true,
+     "description": "Names of the series, in the order of `values`."
+    },
+    {
+     "name": "data",
+     "type": "SeriesDatum[]",
+     "required": true
+    },
+    {
+     "name": "layout",
+     "type": "\"grouped\" | \"stacked\"",
+     "description": "`grouped` puts the bars of a place side by side, `stacked` on top of each other.",
+     "default": "\"grouped\""
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "description": "Height of the plot.",
+     "default": "180"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "bento-grid": [
+  {
+   "name": "BentoGrid",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "BentoCard",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "string"
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "description": "A Lite icon."
+    },
+    {
+     "name": "columns",
+     "type": "1 | 2 | 3",
+     "description": "How many columns the card takes, when there is space for them.",
+     "default": "1"
+    },
+    {
+     "name": "onPress",
+     "type": "() => void",
+     "description": "Makes the whole card a button."
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "blur-fade": [
+  {
+   "name": "BlurFade",
+   "props": [
+    {
+     "name": "delay",
+     "type": "number",
+     "description": "Milliseconds to wait. Count up in a group: 0, 80, 160…",
+     "default": "0"
+    },
+    {
+     "name": "direction",
+     "type": "\"up\" | \"down\" | \"left\" | \"right\" | \"none\"",
+     "description": "The way it moves while it comes in.",
+     "default": "\"up\""
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "border-beam": [
+  {
+   "name": "BorderBeam",
+   "props": [
+    {
+     "name": "radius",
+     "type": " | \"control\" | \"card\" | \"sheet\" | \"button\" | number",
+     "description": "The corners of the box it is in.",
+     "default": "\"card\""
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "description": "Seconds for one round.",
+     "default": "6"
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "description": "How thick the light is, in dp.",
+     "default": "1.5"
+    },
+    {
+     "name": "length",
+     "type": "number",
+     "description": "How much of the border it covers, from 0 to 1.",
+     "default": "0.25"
+    },
+    {
+     "name": "offset",
+     "type": "number",
+     "description": "Seconds it is ahead, for a second beam in the same box.",
+     "default": "0"
+    },
+    {
+     "name": "reverse",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "default": "\"link\""
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "bottom-tab-bar": [
+  {
+   "name": "BottomTabBar",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "Names the bar for screen readers, such as \"Main\"."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "BottomTabBarItem",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The icon: use the Stroke style."
+    },
+    {
+     "name": "activeIcon",
+     "type": "ReactNode",
+     "description": "The icon of the open place: the same one in the Solid style."
+    },
+    {
+     "name": "active",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "badge",
+     "type": "ReactNode",
+     "description": "A count on the icon; `true` shows a dot only."
+    },
+    {
+     "name": "badgeLabel",
+     "type": "string",
+     "description": "What the badge means for screen readers, such as \"3 new messages\"."
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "box-plot": [
+  {
+   "name": "BoxPlot",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "description": "Says what the chart measures, such as \"Visitors\".",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "data",
+     "type": "BoxDatum[]",
+     "required": true
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "description": "Height of the plot.",
+     "default": "220"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels & Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "box": [
+  {
+   "name": "Box",
+   "props": [
+    {
+     "name": "ref",
+     "type": "Ref<ComponentRef<typeof View>>"
+    },
+    {
+     "name": "divide",
+     "type": "boolean",
+     "description": "A line between the children, as in a list."
+    },
+    {
+     "name": "cols",
+     "type": "number | Record<number, number>",
+     "description": "Children in columns of equal width. By the width of the Box in dp: `{ 0: 1, 480: 2 }` is two columns from 480."
+    }
+   ],
+   "extends": "View"
+  }
+ ],
+ "branch-switcher": [
+  {
+   "name": "BranchSwitcher",
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "required": true,
+     "description": "The version on the screen, from 0."
+    },
+    {
+     "name": "count",
+     "type": "number",
+     "required": true,
+     "description": "How many versions there are. Shows nothing below 2."
+    },
+    {
+     "name": "onIndexChange",
+     "type": "(index: number) => void"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "bullet-chart": [
+  {
+   "name": "BulletChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "description": "Says what the chart measures, such as \"Visitors\".",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "data",
+     "type": "BulletItem[]",
+     "required": true
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels & Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "button-group": [
+  {
+   "name": "ButtonGroup",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "ButtonGroupItem",
+   "props": [
+    {
+     "name": "active",
+     "type": "boolean"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "button": [
+  {
+   "name": "Button",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+     "default": "\"primary\""
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "description": "Shows a spinner instead of the content and takes no taps, while the action runs.",
+     "default": "false"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "calendar": [
+  {
+   "name": "Calendar",
+   "props": [
+    {
+     "name": "disabled",
+     "type": "(date: Date) => boolean",
+     "description": "Days that can't be chosen."
+    },
+    {
+     "name": "month",
+     "type": "Date",
+     "description": "The month on the screen."
+    },
+    {
+     "name": "defaultMonth",
+     "type": "Date"
+    },
+    {
+     "name": "onMonthChange",
+     "type": "(month: Date) => void"
+    },
+    {
+     "name": "weekStartsOn",
+     "type": "number",
+     "description": "0 is Sunday, 1 is Monday."
+    },
+    {
+     "name": "captionLayout",
+     "type": "\"label\" | \"dropdown\"",
+     "description": "`dropdown` has menus for the month and the year, for dates far away such as a birthday."
+    },
+    {
+     "name": "startMonth",
+     "type": "Date",
+     "description": "The years in the menu: 100 back and 10 ahead unless you say otherwise."
+    },
+    {
+     "name": "endMonth",
+     "type": "Date"
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    },
+    {
+     "name": "mode",
+     "type": "\"single\" | \"multiple\" | \"range\""
+    },
+    {
+     "name": "selected",
+     "type": "Date | Date[] | DateRange"
+    },
+    {
+     "name": "onSelect",
+     "type": "(date: Date | undefined) => void | (dates: Date[]) => void | (range: DateRange | undefined) => void"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "candlestick-chart": [
+  {
+   "name": "CandlestickChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "description": "Says what the chart measures, such as \"Visitors\".",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "data",
+     "type": "Candle[]",
+     "required": true
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "description": "Height of the plot.",
+     "default": "220"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels & Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "card": [
+  {
+   "name": "Card",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"outlined\" | \"elevated\"",
+     "default": "\"outlined\""
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "CardHeader",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "CardTitle",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "CardDescription",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "CardContent",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "CardFooter",
+   "props": [],
+   "extends": "Box"
+  }
+ ],
+ "carousel": [
+  {
+   "name": "Carousel",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "What the slides are, such as \"Photos of the room\"."
+    },
+    {
+     "name": "perView",
+     "type": "1 | 2 | 3",
+     "description": "Slides next to each other where there is room, as on a tablet. A phone always shows one, with a bit of the next.",
+     "default": "1"
+    },
+    {
+     "name": "dots",
+     "type": "boolean",
+     "description": "Dots under the slides.",
+     "default": "true"
+    },
+    {
+     "name": "onSlideChange",
+     "type": "(index: number) => void"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "chart": [
+  {
+   "name": "Chart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "Says what the chart measures, such as \"Visitors\"."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels>",
+     "description": "Replaces the built-in words."
+    },
+    {
+     "name": "type",
+     "type": "\"bar\" | \"line\"",
+     "default": "\"bar\""
+    },
+    {
+     "name": "series",
+     "type": "string",
+     "required": true,
+     "description": "What the numbers are, such as \"This year\"."
+    },
+    {
+     "name": "data",
+     "type": "ChartDatum[]",
+     "required": true
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "description": "Height of the plot.",
+     "default": "140"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "checkbox-tree": [
+  {
+   "name": "CheckboxTree",
+   "props": [
+    {
+     "name": "items",
+     "type": "TreeItem[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "description": "Ids of the checked items at the ends of the branches. A branch follows from what is in it."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "default": "[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(ids: string[]) => void"
+    },
+    {
+     "name": "defaultExpanded",
+     "type": "string[]",
+     "description": "Ids of the branches that start open.",
+     "default": "[]"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "checkbox": [
+  {
+   "name": "CheckMark",
+   "props": [
+    {
+     "name": "checked",
+     "type": "CheckedState",
+     "required": true
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    }
+   ]
+  },
+  {
+   "name": "Checkbox",
+   "props": [
+    {
+     "name": "checked",
+     "type": "CheckedState"
+    },
+    {
+     "name": "defaultChecked",
+     "type": "CheckedState",
+     "default": "false"
+    },
+    {
+     "name": "onCheckedChange",
+     "type": "(checked: boolean) => void"
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\""
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": "The label. The whole row can be tapped and is read as one control. Without it, give an `aria-label`."
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "checkpoint": [
+  {
+   "name": "Checkpoint",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "What was saved, such as \"Before the new header\"."
+    },
+    {
+     "name": "details",
+     "type": "ReactNode",
+     "description": "When it was saved, or what changed since, such as \"9:41\"."
+    },
+    {
+     "name": "onRestore",
+     "type": "() => void",
+     "description": "Shows Restore when set. Called after the question is answered with yes."
+    },
+    {
+     "name": "restored",
+     "type": "boolean",
+     "description": "This is where the conversation is now, after going back to it.",
+     "default": "false"
+    },
+    {
+     "name": "warning",
+     "type": "ReactNode",
+     "description": "What is lost, asked before going back."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "clarifying-question": [
+  {
+   "name": "ClarifyingQuestion",
+   "props": [
+    {
+     "name": "question",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "answers",
+     "type": "string[]",
+     "required": true,
+     "description": "Two to four ready answers, the recommended one first."
+    },
+    {
+     "name": "multiple",
+     "type": "boolean",
+     "description": "More than one answer can be on.",
+     "default": "false"
+    },
+    {
+     "name": "answer",
+     "type": "string[]",
+     "description": "The answer that was given. Leave it out to let the card keep it; an empty list means it was skipped."
+    },
+    {
+     "name": "onSend",
+     "type": "(answers: string[]) => void"
+    },
+    {
+     "name": "onSkip",
+     "type": "() => void",
+     "description": "Shows Skip when set: the assistant chooses."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "coachmark": [
+  {
+   "name": "Coachmark",
+   "props": [
+    {
+     "name": "steps",
+     "type": "readonly CoachmarkStep[]",
+     "required": true
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": true,
+     "description": "Called with `false` when people finish the tour or leave it."
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "description": "The step to show, from 0."
+    },
+    {
+     "name": "onStepChange",
+     "type": "(step: number) => void"
+    },
+    {
+     "name": "onComplete",
+     "type": "() => void",
+     "description": "Called only when people reach the end."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ]
+  }
+ ],
+ "code-block": [
+  {
+   "name": "CopyButton",
+   "props": [
+    {
+     "name": "text",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "copiedLabel",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "onCopy",
+     "type": "(text: string) => void",
+     "description": "Copies in your own way instead of with `expo-clipboard`."
+    }
+   ],
+   "extends": "IconButton"
+  },
+  {
+   "name": "CodeBlock",
+   "props": [
+    {
+     "name": "code",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "description": "Header text, such as a file name."
+    },
+    {
+     "name": "copyLabel",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "copiedLabel",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": "The code in colors, as Text inside Text; the plain `code` when left out."
+    },
+    {
+     "name": "copyButton",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "collapsible": [
+  {
+   "name": "Collapsible",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "CollapsibleTrigger",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "CollapsibleContent",
+   "props": [],
+   "extends": "Box"
+  }
+ ],
+ "color-picker": [
+  {
+   "name": "ColorPanel",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "description": "Hex color, such as \"#1955ff\"."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"#1955ff\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(hex: string) => void"
+    },
+    {
+     "name": "presets",
+     "type": "string[]",
+     "description": "Colors to choose with one tap, such as the brand palette.",
+     "default": "[]"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "ColorPicker",
+   "props": [
+    {
+     "name": "ref",
+     "type": "Ref<ViewRef>"
+    },
+    {
+     "name": "size",
+     "type": "InputSize"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "valueText",
+     "type": "string",
+     "description": "What is chosen, for screen readers."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "Hex color, such as \"#1955ff\"."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(hex: string) => void"
+    },
+    {
+     "name": "presets",
+     "type": "string[]",
+     "description": "Colors to choose with one tap, such as the brand palette."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "combobox": [
+  {
+   "name": "Combobox",
+   "props": [
+    {
+     "name": "options",
+     "type": "ComboboxOption[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void"
+    },
+    {
+     "name": "aria-label",
+     "type": "string"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "description": "In the closed field, and in the search field of the list."
+    },
+    {
+     "name": "emptyText",
+     "type": "string",
+     "required": true,
+     "description": "Shown when nothing matches."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    }
+   ]
+  }
+ ],
+ "comment-thread": [
+  {
+   "name": "CommentThread",
+   "props": [
+    {
+     "name": "comments",
+     "type": "readonly ThreadComment[]",
+     "required": true,
+     "description": "The first comment and its replies, oldest first."
+    },
+    {
+     "name": "me",
+     "type": "PickablePerson",
+     "description": "The person who writes, next to the reply field."
+    },
+    {
+     "name": "people",
+     "type": "readonly PickablePerson[]",
+     "description": "People to mention with",
+     "default": "[]"
+    },
+    {
+     "name": "quote",
+     "type": "string",
+     "description": "The part of the page the comment is about, quoted on top."
+    },
+    {
+     "name": "resolved",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "maxReplies",
+     "type": "number",
+     "description": "Replies in the middle fold away when there are more than this.",
+     "default": "4"
+    },
+    {
+     "name": "onReply",
+     "type": "(text: string, mentioned: string[]) => void",
+     "description": "Without it, nobody can reply. `mentioned` has the ids of the people in the text."
+    },
+    {
+     "name": "onEdit",
+     "type": "(id: string, text: string) => void"
+    },
+    {
+     "name": "onDelete",
+     "type": "(id: string) => void"
+    },
+    {
+     "name": "onReact",
+     "type": "(id: string, reactions: Reaction[]) => void"
+    },
+    {
+     "name": "onResolvedChange",
+     "type": "(resolved: boolean) => void"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "comparison-table": [
+  {
+   "name": "ComparisonTable",
+   "props": [
+    {
+     "name": "caption",
+     "type": "string",
+     "required": true,
+     "description": "What is compared, read by screen readers."
+    },
+    {
+     "name": "columns",
+     "type": "readonly ComparisonColumn[]",
+     "required": true
+    },
+    {
+     "name": "groups",
+     "type": "readonly { title?: string; rows: readonly ComparisonRow[] }[]",
+     "required": true
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "confetti": [
+  {
+   "name": "Confetti",
+   "props": [
+    {
+     "name": "x",
+     "type": "number",
+     "description": "Where it starts, in dp in its box. The default is the middle, a little above the bottom."
+    },
+    {
+     "name": "y",
+     "type": "number"
+    },
+    {
+     "name": "count",
+     "type": "number",
+     "default": "70"
+    },
+    {
+     "name": "spread",
+     "type": "number",
+     "description": "How wide it opens, in degrees.",
+     "default": "70"
+    },
+    {
+     "name": "colors",
+     "type": "string[]",
+     "description": "The default is five Lite colors."
+    },
+    {
+     "name": "fire",
+     "type": "number",
+     "required": true,
+     "description": "Throws it each time this number goes up. 0 throws nothing."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "ConfettiButton",
+   "props": [
+    {
+     "name": "options",
+     "type": "ConfettiOptions"
+    }
+   ],
+   "extends": "Button"
+  }
+ ],
+ "context-menu": [
+  {
+   "name": "ContextMenu",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "ContextMenuContent",
+   "props": [
+    {
+     "name": "align",
+     "type": "\"start\" | \"center\" | \"end\""
+    },
+    {
+     "name": "sideOffset",
+     "type": "number"
+    },
+    {
+     "name": "width",
+     "type": "number"
+    },
+    {
+     "name": "aria-label",
+     "type": "string"
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "ContextMenuGroup",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "ContextMenuItem",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"default\" | \"danger\""
+    },
+    {
+     "name": "selected",
+     "type": "boolean"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode"
+    },
+    {
+     "name": "onSelect",
+     "type": "() => void",
+     "description": "Called when the item is chosen, after which the menu closes."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "ContextMenuLabel",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "ContextMenuSeparator",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "ContextMenuShortcut",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "ContextMenuTrigger",
+   "props": [
+    {
+     "name": "menuLabel",
+     "type": "string",
+     "default": "\"Open menu\""
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "context-meter": [
+  {
+   "name": "Ring",
+   "props": [
+    {
+     "name": "percent",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "default": "18"
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "default": "2.5"
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "required": true
+    },
+    {
+     "name": "track",
+     "type": "Color",
+     "default": "\"line\""
+    }
+   ]
+  },
+  {
+   "name": "ContextMeter",
+   "props": [
+    {
+     "name": "used",
+     "type": "number",
+     "required": true,
+     "description": "Tokens in use."
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": true,
+     "description": "The most the model can hold."
+    },
+    {
+     "name": "variant",
+     "type": "\"ring\" | \"bar\"",
+     "default": "\"ring\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "conversation-list": [
+  {
+   "name": "ConversationList",
+   "props": [
+    {
+     "name": "items",
+     "type": "ConversationItem[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "Id of the open conversation."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(id: string) => void"
+    },
+    {
+     "name": "onNew",
+     "type": "() => void",
+     "description": "Shows New chat when set."
+    },
+    {
+     "name": "menu",
+     "type": "(item: ConversationItem) => ReactNode",
+     "description": "Rows of the menu of a conversation (DropdownMenuItem): rename, share, delete."
+    },
+    {
+     "name": "now",
+     "type": "Date",
+     "description": "The day that counts as today."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "description": "Language of the month names, such as \"en-US\".",
+     "default": "\"en-US\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "conversation": [
+  {
+   "name": "Conversation",
+   "props": [
+    {
+     "name": "empty",
+     "type": "ReactNode",
+     "description": "Shown when there are no messages: a question and Suggestions."
+    },
+    {
+     "name": "follow",
+     "type": "boolean",
+     "description": "Follows new text while the end is in view.",
+     "default": "true"
+    },
+    {
+     "name": "onReachStart",
+     "type": "() => void",
+     "description": "Called near the first message, to load older ones above it."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "copy-field": [
+  {
+   "name": "CopyField",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": "The text to copy, such as a link or an API key."
+    },
+    {
+     "name": "size",
+     "type": "InputSize",
+     "default": "\"md\""
+    },
+    {
+     "name": "secret",
+     "type": "boolean",
+     "description": "Hides the text behind dots, with a button to show it. Copy still copies the real text.",
+     "default": "false"
+    },
+    {
+     "name": "onCopy",
+     "type": "(text: string) => void",
+     "description": "Copies in your own way instead of with `expo-clipboard`."
+    },
+    {
+     "name": "aria-label",
+     "type": "string"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ]
+  }
+ ],
+ "countdown": [
+  {
+   "name": "Countdown",
+   "props": [
+    {
+     "name": "to",
+     "type": "Date | number | string",
+     "required": true,
+     "description": "The moment it counts down to."
+    },
+    {
+     "name": "units",
+     "type": "readonly Unit[]",
+     "description": "The units to show, from big to small. The first one takes what is left above it."
+    },
+    {
+     "name": "variant",
+     "type": "\"boxes\" | \"inline\"",
+     "description": "Big numbers in boxes with their names under them, or one line such as 04:32.",
+     "default": "\"boxes\""
+    },
+    {
+     "name": "onEnd",
+     "type": "() => void",
+     "description": "Called once when it gets to zero."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Record<Unit, readonly [one: string, many: string]> & { ended: string }>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "country-picker": [
+  {
+   "name": "CountrySheet",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "onClose",
+     "type": "() => void",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "onPick",
+     "type": "(code: string) => void",
+     "required": true
+    },
+    {
+     "name": "countries",
+     "type": "string[]",
+     "description": "Codes to offer, such as the countries you ship to. All of them by default."
+    },
+    {
+     "name": "suggested",
+     "type": "string[]",
+     "description": "Codes to put first, such as the countries most of your customers live in."
+    },
+    {
+     "name": "dial",
+     "type": "boolean",
+     "description": "Shows the calling codes, and finds a country by them.",
+     "default": "false"
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "description": "Language of the country names. English when the engine of the app has no names in it.",
+     "default": "\"en\""
+    },
+    {
+     "name": "names",
+     "type": "Record<string, string>",
+     "description": "Your own names, by code."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ]
+  },
+  {
+   "name": "CountryPicker",
+   "props": [
+    {
+     "name": "ref",
+     "type": "Ref<ViewRef>"
+    },
+    {
+     "name": "size",
+     "type": "InputSize"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "valueText",
+     "type": "string",
+     "description": "What is chosen, for screen readers."
+    },
+    {
+     "name": "countries",
+     "type": "string[]",
+     "description": "Codes to offer, such as the countries you ship to. All of them by default."
+    },
+    {
+     "name": "suggested",
+     "type": "string[]",
+     "description": "Codes to put first, such as the countries most of your customers live in."
+    },
+    {
+     "name": "dial",
+     "type": "boolean",
+     "description": "Shows the calling codes, and finds a country by them."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "description": "Language of the country names. English when the engine of the app has no names in it.",
+     "default": "\"en\""
+    },
+    {
+     "name": "names",
+     "type": "Record<string, string>",
+     "description": "Your own names, by code."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "Two-letter code, such as \"ID\". Empty when nothing is chosen."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(code: string) => void"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "currency-input": [
+  {
+   "name": "CurrencyInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "number | null"
+    },
+    {
+     "name": "defaultValue",
+     "type": "number | null"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number | null) => void",
+     "description": "`null` when the field is empty."
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": true,
+     "description": "Three-letter code, such as \"IDR\"."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "description": "Decides the separators and where the symbol goes: \"id-ID\" writes \"Rp 1.250.000\".",
+     "default": "\"en-US\""
+    },
+    {
+     "name": "decimals",
+     "type": "number",
+     "description": "Digits after the separator. By default what the currency uses."
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "default": "0"
+    },
+    {
+     "name": "max",
+     "type": "number"
+    }
+   ],
+   "extends": "Input"
+  }
+ ],
+ "date-picker": [
+  {
+   "name": "DatePicker",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "description": "Shown when nothing is picked.",
+     "required": true
+    },
+    {
+     "name": "format",
+     "type": "(date: Date) => string",
+     "description": "How a day is written in the field; the way of the device when left out."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "calendar",
+     "type": "Pick<CalendarProps, \"disabled\" | \"weekStartsOn\" | \"captionLayout\" | \"startMonth\" | \"endMonth\" | \"locale\" | \"labels\">",
+     "description": "More settings for the calendar, such as the days that can't be chosen."
+    },
+    {
+     "name": "mode",
+     "type": "\"single\" | \"range\""
+    },
+    {
+     "name": "value",
+     "type": "Date | DateRange"
+    },
+    {
+     "name": "defaultValue",
+     "type": "Date | DateRange"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: Date | undefined) => void | (value: DateRange | undefined) => void"
+    }
+   ]
+  }
+ ],
+ "dialog": [
+  {
+   "name": "Dialog",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "DialogTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "description": "Uses the child, such as a Button, instead of putting a pressable around it."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "DialogClose",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "description": "Uses the child, such as a Button, instead of putting a pressable around it."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "DialogContent",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"sm\""
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "description": "The name of the close button; leave it out to hide the button."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "description": "The name of the dialog, when it has no DialogTitle."
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "DialogHeader",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "DialogTitle",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "DialogDescription",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "DialogFooter",
+   "props": [],
+   "extends": "Box"
+  }
+ ],
+ "diff-viewer": [
+  {
+   "name": "DiffViewer",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "Path of the file."
+    },
+    {
+     "name": "before",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "after",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "context",
+     "type": "number",
+     "description": "Lines without changes that stay visible around a change.",
+     "default": "3"
+    },
+    {
+     "name": "status",
+     "type": "\"waiting\" | \"accepted\" | \"rejected\"",
+     "description": "Shows Accept and Reject. After an answer, the header says which one."
+    },
+    {
+     "name": "onAccept",
+     "type": "() => void"
+    },
+    {
+     "name": "onReject",
+     "type": "() => void"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "donut-chart": [
+  {
+   "name": "DonutChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "Says what the chart measures, such as \"Visitors\"."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels>",
+     "description": "Replaces the built-in words."
+    },
+    {
+     "name": "data",
+     "type": "ChartItem[]",
+     "required": true,
+     "description": "Up to five parts; combine the rest into \"Other\"."
+    },
+    {
+     "name": "centerLabel",
+     "type": "string",
+     "description": "The words under the total in the middle."
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "dot-pattern": [
+  {
+   "name": "DotPattern",
+   "props": [
+    {
+     "name": "gap",
+     "type": "number",
+     "description": "From one dot to the next, in dp.",
+     "default": "16"
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "description": "How wide a dot is, in dp.",
+     "default": "2"
+    },
+    {
+     "name": "fade",
+     "type": "\"none\" | \"edges\" | \"top\" | \"right\" | \"bottom\" | \"left\"",
+     "default": "\"edges\""
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "default": "\"lineStrong\""
+    },
+    {
+     "name": "shine",
+     "type": "boolean",
+     "description": "A band of light that passes over the dots.",
+     "default": "false"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "dropdown-menu": [
+  {
+   "name": "DropdownMenu",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "DropdownMenuLabel",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "DropdownMenuSeparator",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "DropdownMenuGroup",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "DropdownMenuTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "description": "Uses the child, such as a Button, instead of putting a pressable around it."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "DropdownMenuContent",
+   "props": [
+    {
+     "name": "align",
+     "type": "\"start\" | \"center\" | \"end\""
+    },
+    {
+     "name": "sideOffset",
+     "type": "number"
+    },
+    {
+     "name": "width",
+     "type": "number"
+    },
+    {
+     "name": "aria-label",
+     "type": "string"
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "DropdownMenuItem",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"default\" | \"danger\""
+    },
+    {
+     "name": "selected",
+     "type": "boolean"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode"
+    },
+    {
+     "name": "onSelect",
+     "type": "() => void",
+     "description": "Called when the item is chosen, after which the menu closes."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "DropdownMenuShortcut",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  }
+ ],
+ "editable-grid": [
+  {
+   "name": "EditableGrid",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "What the table holds, read by screen readers."
+    },
+    {
+     "name": "columns",
+     "type": "readonly GridColumn[]",
+     "required": true
+    },
+    {
+     "name": "rows",
+     "type": "readonly GridRow[]"
+    },
+    {
+     "name": "defaultRows",
+     "type": "readonly GridRow[]",
+     "default": "[]"
+    },
+    {
+     "name": "onRowsChange",
+     "type": "(rows: readonly GridRow[]) => void"
+    },
+    {
+     "name": "onAddRow",
+     "type": "() => GridRow",
+     "description": "Adds a button under the last row. Return the new row."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "emoji-picker": [
+  {
+   "name": "EmojiPicker",
+   "props": [
+    {
+     "name": "onSelect",
+     "type": "(emoji: string) => void",
+     "required": true
+    },
+    {
+     "name": "groups",
+     "type": "EmojiGroup[]",
+     "description": "Your own groups, or `EMOJI_GROUPS` with one of recent emoji in front."
+    },
+    {
+     "name": "listHeight",
+     "type": "number",
+     "description": "The height of the list, in dp.",
+     "default": "280"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "empty-state": [
+  {
+   "name": "EmptyState",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "EmptyStateIcon",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "EmptyStateTitle",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "EmptyStateDescription",
+   "props": [],
+   "extends": "Text"
+  }
+ ],
+ "event-calendar": [
+  {
+   "name": "EventCalendar",
+   "props": [
+    {
+     "name": "events",
+     "type": "readonly CalendarEvent[]",
+     "required": true
+    },
+    {
+     "name": "defaultDate",
+     "type": "string",
+     "description": "The day in view, as \"2026-12-25\"."
+    },
+    {
+     "name": "view",
+     "type": "\"month\" | \"week\" | \"list\""
+    },
+    {
+     "name": "defaultView",
+     "type": "\"month\" | \"week\" | \"list\"",
+     "default": "\"month\""
+    },
+    {
+     "name": "onViewChange",
+     "type": "(view: CalendarView) => void"
+    },
+    {
+     "name": "today",
+     "type": "string",
+     "description": "Today, as \"2026-12-25\"."
+    },
+    {
+     "name": "onEventSelect",
+     "type": "(event: CalendarEvent) => void"
+    },
+    {
+     "name": "onDaySelect",
+     "type": "(day: string) => void",
+     "description": "Called with the day people tap in the month. Its events show under the month either way."
+    },
+    {
+     "name": "weekStartsOn",
+     "type": "0 | 1",
+     "default": "1"
+    },
+    {
+     "name": "hours",
+     "type": "readonly [number, number]",
+     "description": "The hours of the week view, such as `[7, 20]`."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "default": "\"en-US\""
+    },
+    {
+     "name": "hour12",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "field": [
+  {
+   "name": "Field",
+   "props": [
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "description": "The control turns red and the message shows a warning icon.",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "FieldLabel",
+   "props": [],
+   "extends": "Label"
+  },
+  {
+   "name": "FieldControl",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "FieldMessage",
+   "props": [],
+   "extends": "Text"
+  }
+ ],
+ "file-manager": [
+  {
+   "name": "FileManager",
+   "props": [
+    {
+     "name": "files",
+     "type": "readonly FileItem[]",
+     "required": true,
+     "description": "Every file and folder, in one flat list."
+    },
+    {
+     "name": "folder",
+     "type": "string | null",
+     "description": "The folder in view, by id. `null` is the top level."
+    },
+    {
+     "name": "defaultFolder",
+     "type": "string | null"
+    },
+    {
+     "name": "onFolderChange",
+     "type": "(folder: string | null) => void"
+    },
+    {
+     "name": "defaultView",
+     "type": "\"list\" | \"grid\"",
+     "default": "\"list\""
+    },
+    {
+     "name": "onOpen",
+     "type": "(file: FileItem) => void",
+     "description": "A file was opened. Folders open by themselves."
+    },
+    {
+     "name": "onRename",
+     "type": "(file: FileItem, name: string) => void",
+     "description": "Each of these adds its action. Change `files` in it."
+    },
+    {
+     "name": "onMove",
+     "type": "(ids: string[], folder: string | null) => void"
+    },
+    {
+     "name": "onDelete",
+     "type": "(ids: string[]) => void"
+    },
+    {
+     "name": "onNewFolder",
+     "type": "(folder: string | null) => void"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "file-upload": [
+  {
+   "name": "FileUpload",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The main line, such as \"Choose files\"."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "description": "The types and size it takes, such as \"PNG, JPG or PDF, up to 10 MB\"."
+    },
+    {
+     "name": "onPick",
+     "type": "() => void",
+     "required": true,
+     "description": "Opens your file or photo picker, such as expo-document-picker or expo-image-picker."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": "The files, under the area (FileUploadItem)."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "FileUploadItem",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "detail",
+     "type": "string",
+     "description": "The size or the state, after the name."
+    },
+    {
+     "name": "progress",
+     "type": "number",
+     "description": "0 to 100 while it uploads; leave it out when it is done."
+    },
+    {
+     "name": "onRemove",
+     "type": "() => void"
+    },
+    {
+     "name": "removeLabel",
+     "type": "string"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "filter-builder": [
+  {
+   "name": "FilterBuilder",
+   "props": [
+    {
+     "name": "fields",
+     "type": "readonly FilterField[]",
+     "required": true,
+     "description": "What people can filter by."
+    },
+    {
+     "name": "value",
+     "type": "FilterGroup",
+     "required": true
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: FilterGroup) => void",
+     "required": true
+    },
+    {
+     "name": "maxDepth",
+     "type": "number",
+     "description": "How many groups fit in each other: 1 allows no groups in the list.",
+     "default": "2"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Omit<Labels, \"operators\">> & { operators?: Partial<(Labels)[\"operators\"]> }"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "filter-chips": [
+  {
+   "name": "FilterChips",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "Names the group, such as \"Filter tasks\"."
+    },
+    {
+     "name": "onClear",
+     "type": "() => void",
+     "description": "Shows Clear all when set. Set it only while a filter is on."
+    },
+    {
+     "name": "wrap",
+     "type": "boolean",
+     "description": "Lets the chips wrap onto more lines instead of scrolling sideways.",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "FilterChip",
+   "props": [
+    {
+     "name": "pressed",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultPressed",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "onPressedChange",
+     "type": "(pressed: boolean) => void"
+    },
+    {
+     "name": "count",
+     "type": "number",
+     "description": "How many results the filter gives."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "description": "Shown while the chip is off; the check takes its place."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "FilterChipMenu",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What the values are, such as \"Status\"."
+    },
+    {
+     "name": "options",
+     "type": "{ value: string; label: string }[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string[]"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "default": "[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string[]) => void"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "funnel-chart": [
+  {
+   "name": "FunnelChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "description": "Says what the chart measures, such as \"Visitors\".",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "data",
+     "type": "ChartItem[]",
+     "required": true,
+     "description": "The steps in order, the largest first."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels & Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "gantt": [
+  {
+   "name": "Gantt",
+   "props": [
+    {
+     "name": "tasks",
+     "type": "readonly GanttTask[]"
+    },
+    {
+     "name": "defaultTasks",
+     "type": "readonly GanttTask[]",
+     "default": "[]"
+    },
+    {
+     "name": "onTasksChange",
+     "type": "(tasks: readonly GanttTask[]) => void",
+     "description": "Lets people move tasks and change their end."
+    },
+    {
+     "name": "zoom",
+     "type": "\"day\" | \"week\" | \"month\""
+    },
+    {
+     "name": "defaultZoom",
+     "type": "\"day\" | \"week\" | \"month\"",
+     "default": "\"week\""
+    },
+    {
+     "name": "onZoomChange",
+     "type": "(zoom: GanttZoom) => void"
+    },
+    {
+     "name": "onTaskSelect",
+     "type": "(task: GanttTask) => void"
+    },
+    {
+     "name": "today",
+     "type": "string",
+     "description": "Today, as \"2026-12-25\"."
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean",
+     "description": "Tasks can't be moved.",
+     "default": "false"
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "default": "\"en-US\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "gauge-chart": [
+  {
+   "name": "GaugeChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "description": "Says what the chart measures, such as \"Visitors\".",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "default": "0"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "default": "100"
+    },
+    {
+     "name": "zones",
+     "type": "GaugeZone[]",
+     "description": "Zones from low to high. The arc takes the color of the zone the value is in, and its label is written below.",
+     "default": "[]"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "globe": [
+  {
+   "name": "Globe",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "What the globe shows, for screen readers: “Our offices in Jakarta, Berlin and Austin”."
+    },
+    {
+     "name": "markers",
+     "type": "readonly GlobeMarker[]"
+    },
+    {
+     "name": "arcs",
+     "type": "readonly GlobeArc[]"
+    },
+    {
+     "name": "speed",
+     "type": "number",
+     "description": "Turns by itself. 0 stands still.",
+     "default": "1"
+    },
+    {
+     "name": "longitude",
+     "type": "number",
+     "description": "The longitude that faces people at first.",
+     "default": "105"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "gradient-text": [
+  {
+   "name": "GradientText",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "tone",
+     "type": "\"brand\" | \"cool\" | \"warm\" | \"fade\"",
+     "default": "\"brand\""
+    },
+    {
+     "name": "animate",
+     "type": "boolean",
+     "description": "Lets the colors move there and back. For a word or two.",
+     "default": "false"
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "description": "Seconds for the colors to move there and back.",
+     "default": "8"
+    }
+   ],
+   "extends": "Text"
+  }
+ ],
+ "grid-pattern": [
+  {
+   "name": "GridPattern",
+   "props": [
+    {
+     "name": "size",
+     "type": "number",
+     "description": "The side of a square, in dp.",
+     "default": "40"
+    },
+    {
+     "name": "dashed",
+     "type": "boolean",
+     "description": "Broken lines.",
+     "default": "false"
+    },
+    {
+     "name": "squares",
+     "type": "readonly (readonly [number, number])[]",
+     "description": "Squares to fill, as [column, row] from the top left.",
+     "default": "[]"
+    },
+    {
+     "name": "pulse",
+     "type": "boolean",
+     "description": "Lets the filled squares come and go, one after the other.",
+     "default": "false"
+    },
+    {
+     "name": "fade",
+     "type": "\"none\" | \"edges\" | \"top\" | \"right\" | \"bottom\" | \"left\"",
+     "default": "\"edges\""
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "default": "\"line\""
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "heatmap": [
+  {
+   "name": "Heatmap",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "description": "Says what the chart measures, such as \"Visitors\".",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "columns",
+     "type": "string[]",
+     "required": true,
+     "description": "Names across the top, such as hours."
+    },
+    {
+     "name": "rows",
+     "type": "{ label: string; values: (number | null)[] }[]",
+     "required": true,
+     "description": "A row per name; `null` leaves a cell empty."
+    },
+    {
+     "name": "showValues",
+     "type": "boolean",
+     "description": "Writes the number in every cell. Use it with five columns or fewer.",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels & Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "hold-to-confirm": [
+  {
+   "name": "HoldToConfirm",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "description": "What happens, such as \"Hold to delete\"."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode"
+    },
+    {
+     "name": "onConfirm",
+     "type": "() => void",
+     "required": true
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "description": "How long to hold, in milliseconds.",
+     "default": "1200"
+    },
+    {
+     "name": "tone",
+     "type": "\"danger\" | \"primary\"",
+     "default": "\"danger\""
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "icon-button": [
+  {
+   "name": "IconButton",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "Required: an icon alone needs a name for screen readers."
+    },
+    {
+     "name": "variant",
+     "type": "\"primary\" | \"secondary\" | \"ghost\"",
+     "default": "\"ghost\""
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "description": "The color of the icon, when it is not the one of the variant."
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "icon": [
+  {
+   "name": "Icon",
+   "props": [
+    {
+     "name": "as",
+     "type": "LiteIcon",
+     "required": true
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "default": "\"fg\""
+    }
+   ],
+   "extends": "LiteIcon"
+  }
+ ],
+ "image-compare": [
+  {
+   "name": "ImageCompare",
+   "props": [
+    {
+     "name": "before",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The first image, on the left: an Image that fills its space, or anything else that does."
+    },
+    {
+     "name": "after",
+     "type": "ReactNode",
+     "required": true
+    },
+    {
+     "name": "aspect",
+     "type": "number",
+     "description": "Width divided by height."
+    },
+    {
+     "name": "defaultPosition",
+     "type": "number",
+     "description": "Where the line starts, from 0 to 100.",
+     "default": "50"
+    },
+    {
+     "name": "tags",
+     "type": "boolean",
+     "description": "The names of the two sides, in the corners.",
+     "default": "true"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "image-cropper": [
+  {
+   "name": "ImageCropper",
+   "props": [
+    {
+     "name": "src",
+     "type": "string",
+     "required": true,
+     "description": "The address of the picture: a file on the device or a web address."
+    },
+    {
+     "name": "aspect",
+     "type": "number",
+     "description": "Width divided by height: 1 for a square, 16 / 9 for a cover.",
+     "default": "1"
+    },
+    {
+     "name": "round",
+     "type": "boolean",
+     "description": "A round frame, for profile pictures. The crop itself is still a square.",
+     "default": "false"
+    },
+    {
+     "name": "maxZoom",
+     "type": "number",
+     "default": "4"
+    },
+    {
+     "name": "onCropChange",
+     "type": "(area: CropArea) => void",
+     "description": "Called with the crop when the picture loads and after every change. Cut it with `expo-image-manipulator`: `crop({ originX: x, originY: y, width, height })`."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "image-generation": [
+  {
+   "name": "ImageGeneration",
+   "props": [
+    {
+     "name": "images",
+     "type": "GeneratedImage[]",
+     "required": true
+    },
+    {
+     "name": "prompt",
+     "type": "string",
+     "description": "What people asked for, shown under the images."
+    },
+    {
+     "name": "ratio",
+     "type": "\"1/1\" | \"4/3\" | \"3/4\" | \"16/9\" | \"9/16\"",
+     "description": "Width by height.",
+     "default": "\"1/1\""
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "Id of the chosen image."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(id: string) => void",
+     "description": "Makes the finished images buttons, to choose one to go on with."
+    },
+    {
+     "name": "onDownload",
+     "type": "(image: GeneratedImage) => void",
+     "description": "Shows Download on every finished image: save or share the file."
+    },
+    {
+     "name": "onRetry",
+     "type": "(image: GeneratedImage) => void",
+     "description": "Shows Try again on an image that failed."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "inline-edit": [
+  {
+   "name": "InlineEdit",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What the text is, such as \"Project name\". Names the button and the field."
+    },
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onSave",
+     "type": "(value: string) => void | Promise<unknown>",
+     "description": "Called with the new text. While a promise runs the field waits; if it fails, the field stays open."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "description": "Shown while there is no text."
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "description": "An empty text is not saved: the old one comes back.",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "variant",
+     "type": "\"display\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"bodyLg\" | \"body\" | \"small\" | \"caption\" | \"captionSm\" | \"captionXs\" | \"code\"",
+     "description": "The type style of the text, the same while it is edited.",
+     "default": "\"body\""
+    },
+    {
+     "name": "weight",
+     "type": "\"regular\" | \"medium\" | \"semibold\" | \"bold\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "input-otp": [
+  {
+   "name": "InputOTP",
+   "props": [
+    {
+     "name": "maxLength",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void"
+    },
+    {
+     "name": "onComplete",
+     "type": "(value: string) => void",
+     "description": "Called once every slot is filled."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "autoFocus",
+     "type": "boolean"
+    },
+    {
+     "name": "letters",
+     "type": "boolean",
+     "description": "Also takes letters."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "InputOTPGroup",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "InputOTPSlot",
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "InputOTPSeparator",
+   "props": [],
+   "extends": "Box"
+  }
+ ],
+ "input": [
+  {
+   "name": "InputBox",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "focused",
+     "type": "boolean"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    }
+   ]
+  },
+  {
+   "name": "Input",
+   "props": [
+    {
+     "name": "ref",
+     "type": "Ref<ComponentRef<typeof TextInput>>"
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "description": "Called with the text. The same as `onChangeText`."
+    },
+    {
+     "name": "leadingIcon",
+     "type": "ReactNode",
+     "description": "An icon before the text."
+    },
+    {
+     "name": "trailing",
+     "type": "ReactNode",
+     "description": "Something after the text, such as a unit or a button."
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>",
+     "description": "The box around the field."
+    },
+    {
+     "name": "inputStyle",
+     "type": "StyleProp<TextStyle>",
+     "description": "The text itself."
+    }
+   ],
+   "extends": "TextInput"
+  }
+ ],
+ "json-viewer": [
+  {
+   "name": "JsonViewer",
+   "props": [
+    {
+     "name": "value",
+     "type": "unknown",
+     "required": true,
+     "description": "Anything `JSON.stringify` can write."
+    },
+    {
+     "name": "defaultDepth",
+     "type": "number",
+     "description": "Levels that are open at the start.",
+     "default": "1"
+    },
+    {
+     "name": "pageSize",
+     "type": "number",
+     "description": "Entries of a list or an object shown at first; a button shows more.",
+     "default": "50"
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "description": "In the bar on top, such as a file name."
+    },
+    {
+     "name": "maxHeight",
+     "type": "number",
+     "description": "The most height it takes, in dp. Longer data scrolls.",
+     "default": "384"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "kanban": [
+  {
+   "name": "Kanban",
+   "props": [
+    {
+     "name": "columns",
+     "type": "readonly KanbanColumn[]",
+     "required": true
+    },
+    {
+     "name": "cards",
+     "type": "readonly Card[]",
+     "description": "All cards, in the order they have in their columns."
+    },
+    {
+     "name": "defaultCards",
+     "type": "readonly Card[]",
+     "default": "[]"
+    },
+    {
+     "name": "onCardsChange",
+     "type": "(cards: readonly Card[]) => void"
+    },
+    {
+     "name": "renderCard",
+     "type": "(card: Card) => ReactNode",
+     "description": "The content of a card, in place of the title and `meta`."
+    },
+    {
+     "name": "onCardSelect",
+     "type": "(card: Card) => void"
+    },
+    {
+     "name": "onAdd",
+     "type": "(column: string) => void",
+     "description": "Adds a + button to each column."
+    },
+    {
+     "name": "columnWidth",
+     "type": "number",
+     "description": "The width of a column, in dp.",
+     "default": "272"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "key-value-list": [
+  {
+   "name": "KeyValueList",
+   "props": [
+    {
+     "name": "items",
+     "type": "readonly KeyValueItem[]",
+     "required": true
+    },
+    {
+     "name": "layout",
+     "type": "\"rows\" | \"stacked\" | \"grid\"",
+     "description": "`rows` has the name left and the value right, `stacked` has the value under the name, `grid` sets those in two columns.",
+     "default": "\"rows\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "keypad": [
+  {
+   "name": "Keypad",
+   "props": [
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void"
+    },
+    {
+     "name": "length",
+     "type": "number",
+     "description": "Digits in a code. Shows a dot for each one and stops there. Without it, any number can be typed."
+    },
+    {
+     "name": "onComplete",
+     "type": "(value: string) => void",
+     "description": "Called when the last digit of a code is in."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "description": "The code was wrong: the dots turn red and shake. Empty the value to try again.",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "decimal",
+     "type": "boolean",
+     "description": "Adds a decimal point in the free corner, for amounts.",
+     "default": "false"
+    },
+    {
+     "name": "extraKey",
+     "type": "ReactNode",
+     "description": "Your own key in the free corner, such as a Face ID or fingerprint button."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "label": [
+  {
+   "name": "Label",
+   "props": [
+    {
+     "name": "required",
+     "type": "boolean",
+     "description": "Adds a red asterisk."
+    },
+    {
+     "name": "hint",
+     "type": "ReactNode",
+     "description": "Muted text after the label, such as \"(optional)\"."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "extends": "Text"
+  }
+ ],
+ "leaderboard": [
+  {
+   "name": "Leaderboard",
+   "props": [
+    {
+     "name": "entries",
+     "type": "readonly LeaderboardEntry[]",
+     "required": true,
+     "description": "In any order: the highest score comes first. The same score gives the same place."
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "description": "After the score, such as \"pts\"."
+    },
+    {
+     "name": "bars",
+     "type": "boolean",
+     "description": "A bar under each name that shows its score next to the first.",
+     "default": "false"
+    },
+    {
+     "name": "renderEnd",
+     "type": "(entry: LeaderboardEntry) => ReactNode",
+     "description": "At the end of a row, in place of the change."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "lightbox": [
+  {
+   "name": "Lightbox",
+   "props": [
+    {
+     "name": "images",
+     "type": "readonly LightboxImage[]",
+     "required": true
+    },
+    {
+     "name": "index",
+     "type": "number | null",
+     "required": true,
+     "description": "The picture that is open, or null when the viewer is closed."
+    },
+    {
+     "name": "onIndexChange",
+     "type": "(index: number | null) => void",
+     "required": true
+    },
+    {
+     "name": "thumbnails",
+     "type": "boolean",
+     "description": "The strip of small pictures at the bottom."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ]
+  }
+ ],
+ "link": [
+  {
+   "name": "Link",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"default\" | \"muted\"",
+     "default": "\"default\""
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "description": "Opened in the browser or the app it belongs to. For a screen of your own app use `onPress` with your router."
+    }
+   ],
+   "extends": "Text"
+  }
+ ],
+ "live-cursors": [
+  {
+   "name": "LiveCursors",
+   "props": [
+    {
+     "name": "cursors",
+     "type": "readonly LiveCursor[]",
+     "required": true,
+     "description": "The cursors of the others."
+    },
+    {
+     "name": "onMove",
+     "type": "(point: { x: number; y: number } | null) => void",
+     "description": "Where this person's finger is, from 0 to 100, or `null` when it lets go. Send it to the others, about ten times a second."
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "marquee": [
+  {
+   "name": "Marquee",
+   "props": [
+    {
+     "name": "duration",
+     "type": "number",
+     "description": "Seconds for one round.",
+     "default": "40"
+    },
+    {
+     "name": "gap",
+     "type": "number",
+     "description": "Space between the items, in steps of 4 dp.",
+     "default": "4"
+    },
+    {
+     "name": "reverse",
+     "type": "boolean",
+     "description": "Runs to the right, or down.",
+     "default": "false"
+    },
+    {
+     "name": "vertical",
+     "type": "boolean",
+     "description": "Runs upwards instead of sideways. Give it a height.",
+     "default": "false"
+    },
+    {
+     "name": "fade",
+     "type": "Color | false",
+     "description": "Fades the two ends into this color, the background it stands on. `false` cuts them off.",
+     "default": "\"bg\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "mention-input": [
+  {
+   "name": "MentionInput",
+   "props": [
+    {
+     "name": "people",
+     "type": "PickablePerson[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string, mentioned: string[]) => void",
+     "description": "The text, and the ids of the people whose names are in it."
+    },
+    {
+     "name": "onSearch",
+     "type": "(query: string) => void",
+     "description": "Called with what is typed after the"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Textarea"
+  }
+ ],
+ "message-actions": [
+  {
+   "name": "MessageActions",
+   "props": [
+    {
+     "name": "text",
+     "type": "string",
+     "description": "What Copy puts on the clipboard. Shows Copy when set."
+    },
+    {
+     "name": "onCopy",
+     "type": "(text: string) => void",
+     "description": "Copies in your own way instead of with `expo-clipboard`."
+    },
+    {
+     "name": "rating",
+     "type": "\"good\" | \"bad\" | null"
+    },
+    {
+     "name": "onRatingChange",
+     "type": "(rating: MessageRating) => void",
+     "description": "Shows Good and Bad when set. A second tap on the chosen one gives `null`."
+    },
+    {
+     "name": "onRetry",
+     "type": "() => void",
+     "description": "Shows Try again when set."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": "More controls at the end of the row, such as BranchSwitcher."
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "message": [
+  {
+   "name": "AssistantMark",
+   "props": [
+    {
+     "name": "size",
+     "type": "number",
+     "default": "28"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode"
+    }
+   ]
+  },
+  {
+   "name": "Message",
+   "props": [
+    {
+     "name": "from",
+     "type": "\"user\" | \"assistant\"",
+     "description": "Who is speaking.",
+     "default": "\"assistant\""
+    },
+    {
+     "name": "status",
+     "type": "\"done\" | \"writing\" | \"error\"",
+     "description": "`writing` shows a round cursor, `error` shows what went wrong and Try again.",
+     "default": "\"done\""
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "description": "Row under a finished reply, such as MessageActions."
+    },
+    {
+     "name": "error",
+     "type": "ReactNode",
+     "description": "What went wrong, in words."
+    },
+    {
+     "name": "onRetry",
+     "type": "() => void",
+     "description": "Shows Try again after an error."
+    },
+    {
+     "name": "mark",
+     "type": "ReactNode",
+     "description": "Replaces the mark of the assistant, such as an Avatar."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "model-picker": [
+  {
+   "name": "ModelPicker",
+   "props": [
+    {
+     "name": "models",
+     "type": "Model[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": "Id of the model in use."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(id: string) => void"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "morphing-dialog": [
+  {
+   "name": "MorphingDialog",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "MorphingDialogTrigger",
+   "props": [],
+   "extends": "Pressable"
+  },
+  {
+   "name": "MorphingDialogContent",
+   "props": [
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "description": "Names the × button.",
+     "default": "\"Close\""
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "MorphingDialogTitle",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "MorphingDialogBody",
+   "props": [],
+   "extends": "Box"
+  }
+ ],
+ "notification-center": [
+  {
+   "name": "NotificationList",
+   "props": [
+    {
+     "name": "items",
+     "type": "readonly NotificationEntry[]",
+     "required": true
+    },
+    {
+     "name": "onSelect",
+     "type": "(id: string) => void",
+     "description": "Called when people open one. Mark it as read here."
+    },
+    {
+     "name": "onMarkAllRead",
+     "type": "() => void"
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "description": "A link or a button at the bottom, such as \"See all\"."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "NotificationCenter",
+   "props": [
+    {
+     "name": "items",
+     "type": "readonly NotificationEntry[]",
+     "required": true
+    },
+    {
+     "name": "onSelect",
+     "type": "(id: string) => void",
+     "description": "Called when people open one. Mark it as read here."
+    },
+    {
+     "name": "onMarkAllRead",
+     "type": "() => void"
+    },
+    {
+     "name": "footer",
+     "type": "ReactNode",
+     "description": "A link or a button at the bottom, such as \"See all\"."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "number-input": [
+  {
+   "name": "NumberInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "number | null"
+    },
+    {
+     "name": "defaultValue",
+     "type": "number | null"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number | null) => void",
+     "description": "`null` when the field is empty."
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "default": "-Infinity"
+    },
+    {
+     "name": "max",
+     "type": "number"
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "description": "How much a button adds.",
+     "default": "1"
+    },
+    {
+     "name": "suffix",
+     "type": "string",
+     "description": "A unit after the number, such as \"kg\"."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Input"
+  }
+ ],
+ "orbiting-circles": [
+  {
+   "name": "OrbitingCircles",
+   "props": [
+    {
+     "name": "center",
+     "type": "ReactNode",
+     "description": "What stands in the middle, such as a logo."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "OrbitRing",
+   "props": [
+    {
+     "name": "radius",
+     "type": "number",
+     "description": "From the middle to the ring, as a share of the width of the stage: up to 45.",
+     "default": "40"
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "description": "Seconds for one round.",
+     "default": "24"
+    },
+    {
+     "name": "reverse",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "line",
+     "type": "boolean",
+     "description": "Draws the ring.",
+     "default": "true"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode"
+    }
+   ]
+  }
+ ],
+ "org-chart": [
+  {
+   "name": "OrgChart",
+   "props": [
+    {
+     "name": "root",
+     "type": "OrgPerson",
+     "required": true
+    },
+    {
+     "name": "layout",
+     "type": "\"tree\" | \"list\"",
+     "description": "`list` goes down the page with steps to the right and fits a phone. `tree` spreads sideways and scrolls.",
+     "default": "\"list\""
+    },
+    {
+     "name": "defaultDepth",
+     "type": "number",
+     "description": "Levels that are open at the start.",
+     "default": "2"
+    },
+    {
+     "name": "onPersonSelect",
+     "type": "(person: OrgPerson) => void"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "page-header": [
+  {
+   "name": "PageHeader",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "ReactNode",
+     "description": "One or two sentences under the title."
+    },
+    {
+     "name": "nav",
+     "type": "ReactNode",
+     "description": "Above the title: a PageHeaderBack."
+    },
+    {
+     "name": "media",
+     "type": "ReactNode",
+     "description": "Before the title: an Avatar or an icon, 40 dp."
+    },
+    {
+     "name": "status",
+     "type": "ReactNode",
+     "description": "After the title: a Badge with the state of the page."
+    },
+    {
+     "name": "meta",
+     "type": "ReactNode",
+     "description": "Small facts in a row under the description: an owner, a date."
+    },
+    {
+     "name": "actions",
+     "type": "ReactNode",
+     "description": "The buttons of the page, with the primary one last."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": "Tabs under the header."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "PageHeaderMeta",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "PageHeaderBack",
+   "props": [],
+   "extends": "Pressable"
+  }
+ ],
+ "pagination": [
+  {
+   "name": "Pagination",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "PaginationContent",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "PaginationItem",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "PaginationLink",
+   "props": [
+    {
+     "name": "isActive",
+     "type": "boolean"
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "PaginationPrevious",
+   "props": [],
+   "extends": "Button"
+  },
+  {
+   "name": "PaginationNext",
+   "props": [],
+   "extends": "Button"
+  },
+  {
+   "name": "PaginationEllipsis",
+   "props": [],
+   "extends": "Box"
+  }
+ ],
+ "particles": [
+  {
+   "name": "Particles",
+   "props": [
+    {
+     "name": "quantity",
+     "type": "number",
+     "description": "How many. Fewer is calmer, and easier on the battery.",
+     "default": "40"
+    },
+    {
+     "name": "speed",
+     "type": "number",
+     "description": "1 is a slow drift.",
+     "default": "1"
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "description": "The biggest one, in dp.",
+     "default": "3"
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "default": "\"link\""
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "password-input": [
+  {
+   "name": "PasswordInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "rules",
+     "type": "PasswordRule[]",
+     "description": "For a new password: what it needs, as a list that ticks off while people type, with a strength bar."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Input"
+  }
+ ],
+ "people-picker": [
+  {
+   "name": "PersonAvatar",
+   "props": [
+    {
+     "name": "person",
+     "type": "Pick<PickablePerson, \"name\" | \"src\">",
+     "required": true
+    },
+    {
+     "name": "size",
+     "type": "AvatarSize",
+     "default": "32"
+    }
+   ]
+  },
+  {
+   "name": "PersonOption",
+   "props": [
+    {
+     "name": "person",
+     "type": "PickablePerson",
+     "required": true
+    },
+    {
+     "name": "selected",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "onPress",
+     "type": "() => void",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "PeoplePicker",
+   "props": [
+    {
+     "name": "people",
+     "type": "PickablePerson[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "description": "Ids of the chosen people."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "default": "[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(ids: string[]) => void"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "description": "The most people to choose. With 1, a new choice replaces the old one."
+    },
+    {
+     "name": "onSearch",
+     "type": "(query: string) => void",
+     "description": "Called while people type, to load others from a server. Set `people` to the result."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Input"
+  }
+ ],
+ "phone-input": [
+  {
+   "name": "PhoneInput",
+   "props": [
+    {
+     "name": "countries",
+     "type": "CountrySheetProps[\"countries\"]"
+    },
+    {
+     "name": "suggested",
+     "type": "CountrySheetProps[\"suggested\"]"
+    },
+    {
+     "name": "locale",
+     "type": "CountrySheetProps[\"locale\"]",
+     "default": "\"en\""
+    },
+    {
+     "name": "names",
+     "type": "CountrySheetProps[\"names\"]"
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "The full number with its calling code and no spaces, such as \"+628123456789\". Empty when nothing is typed."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void"
+    },
+    {
+     "name": "defaultCountry",
+     "type": "string",
+     "description": "Country to start with while the number is empty.",
+     "default": "\"US\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Input"
+  }
+ ],
+ "plan": [
+  {
+   "name": "Plan",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The goal in a few words."
+    },
+    {
+     "name": "summary",
+     "type": "ReactNode",
+     "description": "One or two sentences about the approach."
+    },
+    {
+     "name": "steps",
+     "type": "PlanStep[]",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "\"writing\" | \"ready\" | \"approved\"",
+     "description": "`writing` while the steps come in, `ready` for an answer, `approved` once it started.",
+     "default": "\"ready\""
+    },
+    {
+     "name": "note",
+     "type": "ReactNode",
+     "description": "The line next to the buttons, such as \"About 10 minutes\"."
+    },
+    {
+     "name": "onStart",
+     "type": "() => void"
+    },
+    {
+     "name": "onEdit",
+     "type": "() => void",
+     "description": "Shows Edit plan when set."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "poll": [
+  {
+   "name": "Poll",
+   "props": [
+    {
+     "name": "question",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "options",
+     "type": "PollOption[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "description": "Ids this person voted for. An empty list shows the choices."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "default": "[]"
+    },
+    {
+     "name": "onVote",
+     "type": "(ids: string[]) => void"
+    },
+    {
+     "name": "multiple",
+     "type": "boolean",
+     "description": "More than one answer can be chosen.",
+     "default": "false"
+    },
+    {
+     "name": "closed",
+     "type": "boolean",
+     "description": "Voting is over: only the results show.",
+     "default": "false"
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "description": "Text after the number of votes, such as \"2 days left\"."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "popover": [
+  {
+   "name": "Popover",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "PopoverClose",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "description": "Uses the child, such as a Button, instead of putting a pressable around it."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "PopoverTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "description": "Uses the child, such as a Button, instead of putting a pressable around it."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "PopoverContent",
+   "props": [
+    {
+     "name": "align",
+     "type": "\"start\" | \"center\" | \"end\""
+    },
+    {
+     "name": "sideOffset",
+     "type": "number",
+     "default": "8"
+    },
+    {
+     "name": "matchWidth",
+     "type": "boolean",
+     "description": "At least as wide as the anchor."
+    },
+    {
+     "name": "width",
+     "type": "number",
+     "default": "280"
+    },
+    {
+     "name": "aria-label",
+     "type": "string"
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  }
+ ],
+ "presence-bar": [
+  {
+   "name": "PresenceBar",
+   "props": [
+    {
+     "name": "people",
+     "type": "readonly PresentPerson[]",
+     "required": true
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "description": "Pictures shown; the rest is a number.",
+     "default": "4"
+    },
+    {
+     "name": "following",
+     "type": "string | null",
+     "description": "The person whose view is followed, by id."
+    },
+    {
+     "name": "onFollow",
+     "type": "(id: string | null) => void",
+     "description": "Adds a Follow button for each person in the list."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "pressable": [
+  {
+   "name": "Pressable",
+   "props": [
+    {
+     "name": "ref",
+     "type": "Ref<ComponentRef<typeof View>>"
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    },
+    {
+     "name": "pressedBg",
+     "type": "Color",
+     "description": "The color while a finger is on it. Without it, the content fades a little."
+    },
+    {
+     "name": "inert",
+     "type": "boolean",
+     "description": "Not a button here: it can't be pressed, and it doesn't look disabled."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "progress": [
+  {
+   "name": "Bar",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "default": "\"primary\""
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "default": "6"
+    },
+    {
+     "name": "track",
+     "type": "Color",
+     "default": "\"muted\""
+    }
+   ]
+  },
+  {
+   "name": "Progress",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": "0 to 100."
+    },
+    {
+     "name": "label",
+     "type": "ReactNode",
+     "description": "Shown above the bar with the percentage. Without it, give an `aria-label`."
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "prompt-input": [
+  {
+   "name": "PromptInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": "The text. Clear it yourself once the message is really sent."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": true
+    },
+    {
+     "name": "files",
+     "type": "PromptFile[]",
+     "default": "[]"
+    },
+    {
+     "name": "onFilesChange",
+     "type": "(files: PromptFile[]) => void",
+     "description": "Shows Remove on the files. Called with the whole list after a change."
+    },
+    {
+     "name": "onAdd",
+     "type": "() => void",
+     "description": "Shows Add. Opens your file or photo picker; put what was picked in `files`."
+    },
+    {
+     "name": "onFileRetry",
+     "type": "(file: PromptFile) => void",
+     "description": "Called by Try again on a file that failed."
+    },
+    {
+     "name": "status",
+     "type": "\"ready\" | \"writing\"",
+     "description": "`writing` turns Send into Stop. People can already type the next message.",
+     "default": "\"ready\""
+    },
+    {
+     "name": "onSend",
+     "type": "() => void"
+    },
+    {
+     "name": "onStop",
+     "type": "() => void"
+    },
+    {
+     "name": "onVoice",
+     "type": "() => void",
+     "description": "Shows Voice when set."
+    },
+    {
+     "name": "toolbar",
+     "type": "ReactNode",
+     "description": "More controls after Add, such as ModelPicker or ContextMeter."
+    },
+    {
+     "name": "message",
+     "type": "ReactNode",
+     "description": "One line under the field, such as why the message can't be sent."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "queue": [
+  {
+   "name": "Queue",
+   "props": [
+    {
+     "name": "title",
+     "type": "string"
+    },
+    {
+     "name": "items",
+     "type": "QueueItem[]",
+     "required": true,
+     "description": "In the order they are sent. Renders nothing when it is empty."
+    },
+    {
+     "name": "onItemsChange",
+     "type": "(items: QueueItem[]) => void",
+     "required": true,
+     "description": "Called with the new order after a drag, and without the item after Remove."
+    },
+    {
+     "name": "onSendNow",
+     "type": "(item: QueueItem) => void",
+     "description": "Shows Send now when set. It stops the current reply and sends this one."
+    },
+    {
+     "name": "onEdit",
+     "type": "(item: QueueItem) => void",
+     "description": "Shows Edit when set. Put the text back in PromptInput."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "radar-chart": [
+  {
+   "name": "RadarChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "Says what the chart measures, such as \"Visitors\"."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels>",
+     "description": "Replaces the built-in words."
+    },
+    {
+     "name": "series",
+     "type": "string[]",
+     "required": true,
+     "description": "Up to three series, or the shapes hide each other."
+    },
+    {
+     "name": "data",
+     "type": "SeriesDatum[]",
+     "required": true,
+     "description": "Three or more measures, all on the same scale."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "description": "The value at the edge; by default a round number above the highest one."
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "radial-chart": [
+  {
+   "name": "RadialChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "Says what the chart measures, such as \"Visitors\"."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels>",
+     "description": "Replaces the built-in words."
+    },
+    {
+     "name": "data",
+     "type": "ChartItem[]",
+     "required": true,
+     "description": "Up to four rings, the first one outside."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "description": "The value of a full ring.",
+     "default": "100"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "radio-group": [
+  {
+   "name": "RadioGroup",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "RadioMark",
+   "props": [
+    {
+     "name": "checked",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    }
+   ]
+  },
+  {
+   "name": "RadioGroupItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\""
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": "The label. The whole row can be tapped and is read as one control. Without it, give an `aria-label`."
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "rating": [
+  {
+   "name": "Rating",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "description": "0 means no rating yet. With `readOnly`, parts of a star show too, such as 4.3."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number",
+     "default": "0"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number) => void",
+     "description": "Called with 0 when people tap the rating they already gave."
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "default": "5"
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "icon",
+     "type": "\"star\" | \"heart\"",
+     "default": "\"star\""
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean",
+     "description": "Shows a score instead of asking for one.",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "reaction-bar": [
+  {
+   "name": "ReactionBar",
+   "props": [
+    {
+     "name": "value",
+     "type": "readonly Reaction[]"
+    },
+    {
+     "name": "defaultValue",
+     "type": "readonly Reaction[]",
+     "default": "[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: Reaction[]) => void"
+    },
+    {
+     "name": "quick",
+     "type": "readonly string[]",
+     "description": "The emoji offered first. The button after them opens all emoji."
+    },
+    {
+     "name": "canAdd",
+     "type": "boolean",
+     "description": "Turn it off to show only the reactions that are there.",
+     "default": "true"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "reasoning": [
+  {
+   "name": "Reasoning",
+   "props": [
+    {
+     "name": "status",
+     "type": "\"thinking\" | \"done\"",
+     "default": "\"done\""
+    },
+    {
+     "name": "seconds",
+     "type": "number",
+     "description": "Time shown in the label once it is done."
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "description": "Open while it thinks. It closes by itself when it is done, unless people used the header.",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": "A summary of the steps. Without it the header is plain text."
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "rich-text-editor": [
+  {
+   "name": "RichText",
+   "props": [
+    {
+     "name": "html",
+     "type": "string",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "RichTextEditor",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "description": "HTML, the same as the editors of Lite on the web, iOS, Android and Windows write. Empty text gives an empty string."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(html: string) => void"
+    },
+    {
+     "name": "placeholder",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "minHeight",
+     "type": "number",
+     "description": "The height of the text area at least, in dp.",
+     "default": "140"
+    },
+    {
+     "name": "aria-label",
+     "type": "string"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ]
+  }
+ ],
+ "rolling-number": [
+  {
+   "name": "RollingNumber",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "format",
+     "type": "Intl.NumberFormatOptions",
+     "description": "How the number is written: `{ style: \"currency\", currency: \"USD\" }`, `{ notation: \"compact\" }`…"
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "default": "\"en-US\""
+    },
+    {
+     "name": "prefix",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "suffix",
+     "type": "string",
+     "default": "\"\""
+    }
+   ],
+   "extends": "Text"
+  }
+ ],
+ "run-timeline": [
+  {
+   "name": "RunTimeline",
+   "props": [
+    {
+     "name": "spans",
+     "type": "RunSpan[]",
+     "required": true
+    },
+    {
+     "name": "now",
+     "type": "number",
+     "description": "How long the run has taken so far, in milliseconds. Needed while a step has no end."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "sankey-chart": [
+  {
+   "name": "SankeyChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "Says what the chart measures, such as \"Visitors\"."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels>",
+     "description": "Replaces the built-in words."
+    },
+    {
+     "name": "links",
+     "type": "SankeyLink[]",
+     "required": true,
+     "description": "The flows. Every name used in `from` or `to` becomes a block."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "description": "Height of the plot.",
+     "default": "240"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "scatter-chart": [
+  {
+   "name": "ScatterChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "Says what the chart measures, such as \"Visitors\"."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels>",
+     "description": "Replaces the built-in words."
+    },
+    {
+     "name": "series",
+     "type": "ScatterSeries[]",
+     "required": true,
+     "description": "Up to three groups."
+    },
+    {
+     "name": "xLabel",
+     "type": "string",
+     "required": true,
+     "description": "What the horizontal axis measures."
+    },
+    {
+     "name": "yLabel",
+     "type": "string",
+     "required": true,
+     "description": "What the vertical axis measures."
+    },
+    {
+     "name": "xFormat",
+     "type": "ChartFormat",
+     "description": "How numbers on the horizontal axis are written; `format` is for the vertical one."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "description": "Height of the plot.",
+     "default": "220"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "scroll-progress": [
+  {
+   "name": "ScrollProgress",
+   "props": [
+    {
+     "name": "progress",
+     "type": "ScrollProgressValue",
+     "required": true
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "ScrollToTop",
+   "props": [
+    {
+     "name": "progress",
+     "type": "ScrollProgressValue",
+     "required": true
+    },
+    {
+     "name": "showAfter",
+     "type": "number",
+     "description": "It shows once this share of the way is scrolled, from 0 to 1.",
+     "default": "0.1"
+    },
+    {
+     "name": "onPress",
+     "type": "() => void",
+     "required": true,
+     "description": "Scroll the list to its start here."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "search-input": [
+  {
+   "name": "SearchInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onSearch",
+     "type": "(value: string) => void",
+     "description": "Called by the search key of the keyboard."
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "description": "Turns the icon into a spinner while results load.",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Input"
+  }
+ ],
+ "select": [
+  {
+   "name": "SelectLabel",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "SelectSeparator",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "Select",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "SelectTrigger",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "SelectValue",
+   "props": [
+    {
+     "name": "placeholder",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "name": "SelectContent",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    }
+   ]
+  },
+  {
+   "name": "SelectItem",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"default\" | \"danger\""
+    },
+    {
+     "name": "selected",
+     "type": "boolean"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode"
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "SelectGroup",
+   "props": [],
+   "extends": "Box"
+  }
+ ],
+ "separator": [
+  {
+   "name": "Separator",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "\"horizontal\" | \"vertical\"",
+     "default": "\"horizontal\""
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "SeparatorLabel",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "sheet": [
+  {
+   "name": "Sheet",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "SheetTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "description": "Uses the child, such as a Button, instead of putting a pressable around it."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "SheetClose",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "description": "Uses the child, such as a Button, instead of putting a pressable around it."
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "SheetTitle",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "SheetDescription",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "SheetContent",
+   "props": [
+    {
+     "name": "side",
+     "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+     "default": "\"bottom\""
+    },
+    {
+     "name": "closeLabel",
+     "type": "string"
+    },
+    {
+     "name": "aria-label",
+     "type": "string"
+    },
+    {
+     "name": "scroll",
+     "type": "boolean",
+     "description": "Turn it off when the content scrolls by itself, such as a FlatList."
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "SheetHeader",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "SheetFooter",
+   "props": [],
+   "extends": "Box"
+  }
+ ],
+ "shimmer-button": [
+  {
+   "name": "ShimmerButton",
+   "props": [
+    {
+     "name": "duration",
+     "type": "number",
+     "description": "Seconds from one pass of the light to the next.",
+     "default": "4"
+    }
+   ],
+   "extends": "Button"
+  }
+ ],
+ "signature-pad": [
+  {
+   "name": "SignaturePad",
+   "props": [
+    {
+     "name": "onValueChange",
+     "type": "(svg: string | null) => void",
+     "description": "Called with the signature as an SVG, or `null` once it is empty."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "skeleton": [
+  {
+   "name": "Skeleton",
+   "props": [
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "slider": [
+  {
+   "name": "Slider",
+   "props": [
+    {
+     "name": "value",
+     "type": "number[]",
+     "description": "One number, or two for a range."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number[]) => void"
+    },
+    {
+     "name": "onValueCommit",
+     "type": "(value: number[]) => void",
+     "description": "Called when the finger lets go."
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "default": "0"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "default": "100"
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "thumbLabels",
+     "type": "string[]",
+     "required": true,
+     "description": "The names of the thumbs for screen readers, in order."
+    },
+    {
+     "name": "valueText",
+     "type": "(value: number) => string",
+     "description": "What a value is read as, such as \"40 percent\"."
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    }
+   ]
+  }
+ ],
+ "sortable-list": [
+  {
+   "name": "SortableList",
+   "props": [
+    {
+     "name": "items",
+     "type": "Item[]"
+    },
+    {
+     "name": "defaultItems",
+     "type": "Item[]",
+     "default": "[]"
+    },
+    {
+     "name": "onItemsChange",
+     "type": "(items: Item[]) => void"
+    },
+    {
+     "name": "renderItem",
+     "type": "(item: Item, index: number) => ReactNode",
+     "description": "The content of a row, in place of the icon, label and detail."
+    },
+    {
+     "name": "moveButtons",
+     "type": "boolean",
+     "description": "Up and down buttons next to the handle, for people who find dragging hard. Screen readers can always move a row.",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "sources": [
+  {
+   "name": "SourceList",
+   "props": [
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    },
+    {
+     "name": "onOpen",
+     "type": "(source: Source) => void"
+    },
+    {
+     "name": "items",
+     "type": "Source[]",
+     "required": true
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "Sources",
+   "props": [
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    },
+    {
+     "name": "onOpen",
+     "type": "(source: Source) => void"
+    },
+    {
+     "name": "items",
+     "type": "Source[]",
+     "required": true
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "SourceMark",
+   "props": [
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    },
+    {
+     "name": "onOpen",
+     "type": "(source: Source) => void"
+    },
+    {
+     "name": "source",
+     "type": "Source",
+     "required": true
+    },
+    {
+     "name": "number",
+     "type": "number",
+     "default": "1"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "sparkline": [
+  {
+   "name": "Sparkline",
+   "props": [
+    {
+     "name": "data",
+     "type": "number[]",
+     "required": true
+    },
+    {
+     "name": "type",
+     "type": "\"line\" | \"area\" | \"bar\"",
+     "default": "\"line\""
+    },
+    {
+     "name": "tone",
+     "type": "\"primary\" | \"muted\" | \"success\" | \"warning\" | \"danger\"",
+     "description": "`success` or `danger` only when the trend itself is good or bad.",
+     "default": "\"primary\""
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "description": "Says the trend in words, such as \"Visitors, up 12% in 7 days\". Leave it out when the text beside it says so."
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "speed-dial": [
+  {
+   "name": "SpeedDial",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "Names the button, such as \"Create\"."
+    },
+    {
+     "name": "actions",
+     "type": "readonly SpeedDialAction[]",
+     "required": true
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "description": "The icon of the button; it turns by 45 degrees while the actions are open."
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "spinner": [
+  {
+   "name": "Spinner",
+   "props": [
+    {
+     "name": "size",
+     "type": "number",
+     "default": "20"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "description": "What is loading, for screen readers. Leave it out only when text next to it already says it."
+    },
+    {
+     "name": "color",
+     "type": "Color",
+     "default": "\"primary\""
+    },
+    {
+     "name": "style",
+     "type": "StyleProp<ViewStyle>"
+    }
+   ]
+  }
+ ],
+ "split-button": [
+  {
+   "name": "SplitButton",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"primary\" | \"secondary\" | \"danger\"",
+     "default": "\"primary\""
+    },
+    {
+     "name": "menu",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The other ways to do it: `DropdownMenuItem`s."
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"center\" | \"end\"",
+     "description": "Which side of the button the menu lines up with.",
+     "default": "\"end\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Button"
+  }
+ ],
+ "stack-trace": [
+  {
+   "name": "StackTrace",
+   "props": [
+    {
+     "name": "stack",
+     "type": "string",
+     "required": true,
+     "description": "The `stack` of an error."
+    },
+    {
+     "name": "excerpt",
+     "type": "StackExcerpt",
+     "description": "The code around the place that failed."
+    },
+    {
+     "name": "onOpen",
+     "type": "(frame: StackFrame) => void",
+     "description": "Makes the places of your own code buttons."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "status-indicator": [
+  {
+   "name": "StatusIndicator",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\"",
+     "default": "\"neutral\""
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true,
+     "description": "The state in words, such as \"Online\". Screen readers always hear it."
+    },
+    {
+     "name": "hideLabel",
+     "type": "boolean",
+     "description": "Shows the dot alone, on an Avatar or in a tight list.",
+     "default": "false"
+    },
+    {
+     "name": "pulse",
+     "type": "boolean",
+     "description": "Waves around the dot, for something that happens right now.",
+     "default": "false"
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "status-mark": [
+  {
+   "name": "StatusMark",
+   "props": [
+    {
+     "name": "status",
+     "type": "\"pending\" | \"running\" | \"waiting\" | \"done\" | \"error\" | \"skipped\"",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "description": "Read by screen readers. Leave it out when the state is written next to the mark."
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "default": "20"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "stepper": [
+  {
+   "name": "Stepper",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "\"horizontal\" | \"vertical\"",
+     "default": "\"horizontal\""
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "Step",
+   "props": [
+    {
+     "name": "status",
+     "type": "\"done\" | \"current\" | \"upcoming\"",
+     "required": true
+    },
+    {
+     "name": "index",
+     "type": "number",
+     "required": true,
+     "description": "The number, shown until the step is done."
+    },
+    {
+     "name": "statusLabel",
+     "type": "string",
+     "description": "Read after the label, such as \"completed\"."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "subagent-tree": [
+  {
+   "name": "SubagentTree",
+   "props": [
+    {
+     "name": "agents",
+     "type": "readonly AgentNode[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "Id of the agent that is shown elsewhere on the screen."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(id: string) => void"
+    },
+    {
+     "name": "defaultClosed",
+     "type": "string[]",
+     "description": "Ids that start closed. All others are open.",
+     "default": "[]"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "suggestions": [
+  {
+   "name": "Suggestions",
+   "props": [
+    {
+     "name": "layout",
+     "type": "\"row\" | \"list\"",
+     "description": "Pills that wrap, or rows with a line between them.",
+     "default": "\"row\""
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "Names the group, such as \"Suggestions\"."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "Suggestion",
+   "props": [
+    {
+     "name": "onSelect",
+     "type": "(text: string) => void",
+     "description": "Called with the prompt: `value`, or the text of the button."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "The prompt to send when it is longer than the text on the screen."
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "swipe-deck": [
+  {
+   "name": "SwipeDeck",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "What people decide about, such as \"Photos to keep\"."
+    },
+    {
+     "name": "cards",
+     "type": "readonly SwipeCard[]",
+     "required": true
+    },
+    {
+     "name": "onSwipe",
+     "type": "(card: SwipeCard, side: SwipeSide) => void"
+    },
+    {
+     "name": "onUndo",
+     "type": "(card: SwipeCard) => void"
+    },
+    {
+     "name": "empty",
+     "type": "ReactNode",
+     "description": "Shown when all cards are gone."
+    },
+    {
+     "name": "icons",
+     "type": "{ left: ReactNode; right: ReactNode }",
+     "description": "The icons of the two buttons: a cross and a heart if left out."
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "description": "The height of the cards, in dp.",
+     "default": "320"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "swipe-row": [
+  {
+   "name": "SwipeRow",
+   "props": [
+    {
+     "name": "leading",
+     "type": "readonly SwipeRowAction[]",
+     "description": "Shown when the row goes to the right.",
+     "default": "[]"
+    },
+    {
+     "name": "trailing",
+     "type": "readonly SwipeRowAction[]",
+     "description": "Shown when the row goes to the left. The last one runs on a full swipe.",
+     "default": "[]"
+    },
+    {
+     "name": "fullSwipe",
+     "type": "boolean",
+     "description": "Whether a long swipe runs the outer action at once.",
+     "default": "true"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "swipe-to-confirm": [
+  {
+   "name": "SwipeToConfirm",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What the swipe does, such as \"Swipe to pay $24.00\"."
+    },
+    {
+     "name": "onConfirm",
+     "type": "() => void | Promise<unknown>",
+     "required": true,
+     "description": "Return a promise to show a spinner until it settles. When it fails, the handle goes back."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "description": "The icon on the handle."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "switch": [
+  {
+   "name": "Switch",
+   "props": [
+    {
+     "name": "checked",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultChecked",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "onCheckedChange",
+     "type": "(checked: boolean) => void"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": "The label, before the switch. The whole row can be tapped and is read as one control. Without it, give an `aria-label`."
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "table": [
+  {
+   "name": "Table",
+   "props": [
+    {
+     "name": "minWidth",
+     "type": "number",
+     "description": "The width the columns need. On a narrower screen the table scrolls sideways."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "TableHeader",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "TableBody",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "TableFooter",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "TableRow",
+   "props": [
+    {
+     "name": "selected",
+     "type": "boolean"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "TableHead",
+   "props": [
+    {
+     "name": "textAlign",
+     "type": "\"start\" | \"center\" | \"end\"",
+     "description": "`end` for numbers."
+    },
+    {
+     "name": "lines",
+     "type": "number",
+     "description": "Lines before the text ends in \"…\"."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "TableCell",
+   "props": [
+    {
+     "name": "textAlign",
+     "type": "\"start\" | \"center\" | \"end\"",
+     "description": "`end` for numbers."
+    },
+    {
+     "name": "lines",
+     "type": "number",
+     "description": "Lines before the text ends in \"…\"."
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "TableCaption",
+   "props": [],
+   "extends": "Text"
+  }
+ ],
+ "tabs": [
+  {
+   "name": "Tabs",
+   "props": [
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "TabsList",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"line\" | \"pill\"",
+     "default": "\"line\""
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "TabsTrigger",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "extends": "Pressable"
+  },
+  {
+   "name": "TabsContent",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "tag-input": [
+  {
+   "name": "TagChip",
+   "props": [
+    {
+     "name": "leading",
+     "type": "ReactNode",
+     "description": "Picture before the text, such as an avatar."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "onRemove",
+     "type": "() => void",
+     "description": "Shows the remove button when set."
+    },
+    {
+     "name": "removeLabel",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "children",
+     "type": "string",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "TagInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "string[]"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "default": "[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(tags: string[]) => void"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "description": "The most tags the field takes."
+    },
+    {
+     "name": "pattern",
+     "type": "string",
+     "description": "A regular expression every tag should match, such as an email address. Tags that don't are shown as errors."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Input"
+  }
+ ],
+ "task-list": [
+  {
+   "name": "TaskList",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "title",
+     "type": "string"
+    },
+    {
+     "name": "tasks",
+     "type": "TaskItem[]",
+     "required": true
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "terminal": [
+  {
+   "name": "Terminal",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "description": "Header text, such as the folder."
+    },
+    {
+     "name": "entries",
+     "type": "TerminalEntry[]",
+     "required": true
+    },
+    {
+     "name": "prompt",
+     "type": "string",
+     "description": "The sign before a command.",
+     "default": "\"$\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "test-results": [
+  {
+   "name": "TestResults",
+   "props": [
+    {
+     "name": "suites",
+     "type": "TestSuite[]",
+     "required": true
+    },
+    {
+     "name": "onRerun",
+     "type": "() => void",
+     "description": "Shows the button after a failed run."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "testimonial-card": [
+  {
+   "name": "TestimonialCard",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true,
+     "description": "What the person said, in their own words."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "role",
+     "type": "string",
+     "description": "Their job and company."
+    },
+    {
+     "name": "avatar",
+     "type": "ReactNode",
+     "description": "An Avatar."
+    },
+    {
+     "name": "logo",
+     "type": "ReactNode",
+     "description": "The logo of the company."
+    },
+    {
+     "name": "rating",
+     "type": "1 | 2 | 3 | 4 | 5",
+     "description": "Stars, from 1 to 5."
+    },
+    {
+     "name": "size",
+     "type": "\"md\" | \"lg\"",
+     "description": "Large words without a box, for one quote on its own.",
+     "default": "\"md\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "text-morph": [
+  {
+   "name": "TextMorph",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "extends": "Text"
+  }
+ ],
+ "text-reveal": [
+  {
+   "name": "TextReveal",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "stagger",
+     "type": "number",
+     "description": "Milliseconds between two words.",
+     "default": "50"
+    },
+    {
+     "name": "progress",
+     "type": "SharedValue<number>",
+     "description": "How far a list is scrolled, from `useScrollProgress`. The words then get their color while people scroll."
+    }
+   ],
+   "extends": "Text"
+  }
+ ],
+ "text-scramble": [
+  {
+   "name": "TextScramble",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true,
+     "description": "A new text starts it again."
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "description": "Milliseconds until every letter is right.",
+     "default": "900"
+    },
+    {
+     "name": "letters",
+     "type": "string",
+     "description": "The signs it picks from."
+    }
+   ],
+   "extends": "Text"
+  }
+ ],
+ "text-shimmer": [
+  {
+   "name": "TextShimmer",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "description": "Seconds for one pass of the light.",
+     "default": "2.4"
+    }
+   ],
+   "extends": "Text"
+  }
+ ],
+ "text": [
+  {
+   "name": "Text",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"display\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"bodyLg\" | \"body\" | \"small\" | \"caption\" | \"captionSm\" | \"captionXs\" | \"code\"",
+     "description": "The size, from the type scale of the device. Text inside other text keeps the size around it."
+    },
+    {
+     "name": "color",
+     "type": "Color"
+    },
+    {
+     "name": "weight",
+     "type": "\"regular\" | \"medium\" | \"semibold\" | \"bold\""
+    },
+    {
+     "name": "mono",
+     "type": "boolean"
+    },
+    {
+     "name": "align",
+     "type": "\"left\" | \"center\" | \"right\""
+    },
+    {
+     "name": "tabular",
+     "type": "boolean",
+     "description": "Digits of equal width, for numbers that change or stand in columns."
+    },
+    {
+     "name": "truncate",
+     "type": "boolean",
+     "description": "One line that ends in \"…\". The same as `numberOfLines={1}`."
+    }
+   ]
+  }
+ ],
+ "textarea": [
+  {
+   "name": "Textarea",
+   "props": [
+    {
+     "name": "rows",
+     "type": "number",
+     "description": "The height in lines. It grows with the text up to `maxRows`.",
+     "default": "3"
+    },
+    {
+     "name": "maxRows",
+     "type": "number",
+     "default": "8"
+    }
+   ],
+   "extends": "Input"
+  }
+ ],
+ "theme-toggle": [
+  {
+   "name": "ThemeToggle",
+   "props": [
+    {
+     "name": "value",
+     "type": "\"light\" | \"dark\" | \"system\"",
+     "required": true
+    },
+    {
+     "name": "onValueChange",
+     "type": "(theme: ThemeChoice) => void",
+     "required": true
+    },
+    {
+     "name": "variant",
+     "type": "\"button\" | \"segmented\"",
+     "description": "One button that switches between Light and Dark, or three choices next to each other.",
+     "default": "\"button\""
+    },
+    {
+     "name": "showLabels",
+     "type": "boolean",
+     "description": "In the segmented one: the names next to the icons.",
+     "default": "false"
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ]
+  }
+ ],
+ "time-picker": [
+  {
+   "name": "TimePicker",
+   "props": [
+    {
+     "name": "ref",
+     "type": "Ref<ViewRef>"
+    },
+    {
+     "name": "size",
+     "type": "InputSize"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "valueText",
+     "type": "string",
+     "description": "What is chosen, for screen readers."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "24-hour time, such as \"14:30\". Empty until a time is chosen."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void"
+    },
+    {
+     "name": "hour12",
+     "type": "boolean",
+     "description": "12-hour clock with AM and PM, or 24-hour. The value is 24-hour either way.",
+     "default": "true"
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "description": "Minutes between two options.",
+     "default": "5"
+    },
+    {
+     "name": "placeholder",
+     "type": "string"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "timeline": [
+  {
+   "name": "Timeline",
+   "props": [
+    {
+     "name": "layout",
+     "type": "\"stacked\" | \"split\"",
+     "description": "`split` puts the time to the left of the line.",
+     "default": "\"stacked\""
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "TimelineItem",
+   "props": [
+    {
+     "name": "title",
+     "type": "ReactNode",
+     "required": true
+    },
+    {
+     "name": "time",
+     "type": "string",
+     "description": "When it happened, as people read it: \"9:41 AM\", \"12 Dec\"."
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "description": "An icon in a circle. Without one, the item gets a dot."
+    },
+    {
+     "name": "tone",
+     "type": "\"neutral\" | \"blue\" | \"green\" | \"amber\" | \"red\" | \"cyan\"",
+     "default": "\"neutral\""
+    },
+    {
+     "name": "state",
+     "type": "\"done\" | \"current\" | \"upcoming\"",
+     "description": "`current` is where things are now, `upcoming` has not happened: its line is dashed.",
+     "default": "\"done\""
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "toast": [
+  {
+   "name": "ToastProvider",
+   "props": [
+    {
+     "name": "duration",
+     "type": "number",
+     "default": "5000"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "ToastViewport",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "Toast",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "tone",
+     "type": "\"default\" | \"success\" | \"danger\""
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "description": "How long it stays, in milliseconds. `Infinity` waits for people to close it."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "ToastBody",
+   "props": [],
+   "extends": "Box"
+  },
+  {
+   "name": "ToastTitle",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "ToastDescription",
+   "props": [],
+   "extends": "Text"
+  },
+  {
+   "name": "ToastAction",
+   "props": [],
+   "extends": "Button"
+  },
+  {
+   "name": "ToastClose",
+   "props": [],
+   "extends": "IconButton"
+  }
+ ],
+ "toggle-group": [
+  {
+   "name": "ToggleGroup",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "type",
+     "type": "\"single\" | \"multiple\"",
+     "default": "\"single\""
+    },
+    {
+     "name": "value",
+     "type": "string | string[]"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string | string[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void | (value: string[]) => void"
+    }
+   ],
+   "extends": "Box"
+  },
+  {
+   "name": "ToggleGroupItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "toggle": [
+  {
+   "name": "Toggle",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "default": "\"md\""
+    },
+    {
+     "name": "pressed",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultPressed",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "onPressedChange",
+     "type": "(pressed: boolean) => void"
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "required": true
+    }
+   ],
+   "extends": "Pressable"
+  }
+ ],
+ "tool-call": [
+  {
+   "name": "ToolCall",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "What the tool does, for people: a verb and an object, such as \"Search files\"."
+    },
+    {
+     "name": "status",
+     "type": "\"running\" | \"done\" | \"error\"",
+     "default": "\"running\""
+    },
+    {
+     "name": "details",
+     "type": "string",
+     "description": "One line: what it is doing, what came out, or what went wrong."
+    },
+    {
+     "name": "input",
+     "type": "string | object",
+     "description": "The exact data, shown when it is open. Objects are written as JSON."
+    },
+    {
+     "name": "output",
+     "type": "string | object"
+    },
+    {
+     "name": "icon",
+     "type": "ReactNode",
+     "description": "Icon of the tool. A wrench when left out."
+    },
+    {
+     "name": "onRetry",
+     "type": "() => void",
+     "description": "Shows Try again after an error."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "transcript": [
+  {
+   "name": "Transcript",
+   "props": [
+    {
+     "name": "segments",
+     "type": "TranscriptSegment[]",
+     "required": true
+    },
+    {
+     "name": "time",
+     "type": "number",
+     "description": "Where the recording is, in seconds. Lights up the words up to here. Leave it out for a live transcript."
+    },
+    {
+     "name": "onSeek",
+     "type": "(time: number) => void",
+     "description": "Makes every segment a button that plays from there."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "transfer-list": [
+  {
+   "name": "TransferList",
+   "props": [
+    {
+     "name": "items",
+     "type": "TransferItem[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "description": "Ids in the second list, in their order."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "default": "[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(ids: string[]) => void"
+    },
+    {
+     "name": "searchable",
+     "type": "boolean",
+     "description": "Shows a search field above each list.",
+     "default": "true"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "tree-view": [
+  {
+   "name": "TreeView",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "Names the tree for screen readers."
+    },
+    {
+     "name": "items",
+     "type": "readonly TreeViewItem[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "The id of the chosen item."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(id: string) => void"
+    },
+    {
+     "name": "expanded",
+     "type": "readonly string[]",
+     "description": "The ids of the open items."
+    },
+    {
+     "name": "defaultExpanded",
+     "type": "readonly string[]",
+     "default": "[]"
+    },
+    {
+     "name": "onExpandedChange",
+     "type": "(ids: string[]) => void"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "treemap": [
+  {
+   "name": "Treemap",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "Says what the chart measures, such as \"Visitors\"."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels>",
+     "description": "Replaces the built-in words."
+    },
+    {
+     "name": "data",
+     "type": "ChartItem[]",
+     "required": true
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "description": "Height of the plot.",
+     "default": "240"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "typewriter": [
+  {
+   "name": "Typewriter",
+   "props": [
+    {
+     "name": "words",
+     "type": "string[]",
+     "required": true,
+     "description": "The words or sentences it types, one after the other."
+    },
+    {
+     "name": "before",
+     "type": "string",
+     "description": "Text in front of them that stays, such as \"Lite is made for \".",
+     "default": "\"\""
+    },
+    {
+     "name": "speed",
+     "type": "number",
+     "description": "Milliseconds for a letter. Erasing takes half of it.",
+     "default": "70"
+    },
+    {
+     "name": "pause",
+     "type": "number",
+     "description": "Milliseconds a finished word stays.",
+     "default": "1800"
+    },
+    {
+     "name": "loop",
+     "type": "boolean",
+     "description": "Starts again after the last one. Without it, the last one stays.",
+     "default": "true"
+    },
+    {
+     "name": "hideCursor",
+     "type": "boolean",
+     "description": "Hides the cursor.",
+     "default": "false"
+    }
+   ],
+   "extends": "Text"
+  }
+ ],
+ "typing-indicator": [
+  {
+   "name": "TypingIndicator",
+   "props": [
+    {
+     "name": "label",
+     "type": "string"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "usage-meter": [
+  {
+   "name": "UsageMeter",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What is counted, such as \"Storage\"."
+    },
+    {
+     "name": "used",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "limit",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "format",
+     "type": "(value: number) => string",
+     "description": "Writes a number the way people read it: ``(n) => `${n} GB` ``."
+    },
+    {
+     "name": "parts",
+     "type": "readonly UsagePart[]",
+     "description": "What the use is made of. The bar shows the parts, with a legend under it."
+    },
+    {
+     "name": "warnAt",
+     "type": "number",
+     "description": "From here on, a share of the limit from 0 to 1, the bar turns to the warning color.",
+     "default": "0.8"
+    },
+    {
+     "name": "note",
+     "type": "ReactNode",
+     "description": "A line at the bottom, such as when the count starts again."
+    },
+    {
+     "name": "action",
+     "type": "ReactNode",
+     "description": "A small button or link next to the note, such as \"Upgrade\"."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "version-history": [
+  {
+   "name": "VersionHistory",
+   "props": [
+    {
+     "name": "versions",
+     "type": "readonly Version[]",
+     "required": true,
+     "description": "Newest first. The first one is the current version."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "The version in view, by id."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(id: string) => void"
+    },
+    {
+     "name": "onRestore",
+     "type": "(version: Version) => void",
+     "description": "Adds a button to the chosen version, unless it is the current one."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "video-player": [
+  {
+   "name": "VideoPlayer",
+   "props": [
+    {
+     "name": "src",
+     "type": "string | number",
+     "required": true,
+     "description": "The address of the file or the stream, or `require(\"./film.mp4\")`. Captions that are in it get a button."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "What the video is, for screen readers and on top of the picture."
+    },
+    {
+     "name": "poster",
+     "type": "string",
+     "description": "The picture before it plays."
+    },
+    {
+     "name": "aspect",
+     "type": "number",
+     "description": "Width divided by height."
+    },
+    {
+     "name": "loop",
+     "type": "boolean",
+     "description": "Plays again from the start when it ends.",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "voice-input": [
+  {
+   "name": "VoiceInput",
+   "props": [
+    {
+     "name": "status",
+     "type": "\"idle\" | \"listening\" | \"processing\" | \"error\"",
+     "default": "\"idle\""
+    },
+    {
+     "name": "level",
+     "type": "number",
+     "description": "The loudness from 0 to 1, from the metering of your recorder (`expo-audio`). The bars follow the voice.",
+     "default": "0"
+    },
+    {
+     "name": "onStart",
+     "type": "() => void"
+    },
+    {
+     "name": "onCancel",
+     "type": "() => void",
+     "description": "Stops and throws the recording away."
+    },
+    {
+     "name": "onFinish",
+     "type": "() => void",
+     "description": "Stops and keeps the recording."
+    },
+    {
+     "name": "error",
+     "type": "string",
+     "description": "The line for an error."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "voice-orb": [
+  {
+   "name": "VoiceOrb",
+   "props": [
+    {
+     "name": "status",
+     "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\"",
+     "default": "\"idle\""
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\" | \"lg\"",
+     "description": "64, 128 or 192 dp.",
+     "default": "\"md\""
+    },
+    {
+     "name": "level",
+     "type": "number",
+     "description": "The loudness from 0 to 1, of the person or of the assistant. The orb swells with it.",
+     "default": "0"
+    },
+    {
+     "name": "showLabel",
+     "type": "boolean",
+     "description": "Writes the state under the orb. Screen readers always hear it.",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "waterfall-chart": [
+  {
+   "name": "WaterfallChart",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "description": "Says what the chart measures, such as \"Visitors\".",
+     "required": true
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "description": "One line under the title, such as the period."
+    },
+    {
+     "name": "format",
+     "type": "ChartFormat",
+     "description": "How numbers are written: `Intl.NumberFormat` options or a function."
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "showTable",
+     "type": "boolean",
+     "description": "Shows the table with the numbers under the chart."
+    },
+    {
+     "name": "data",
+     "type": "WaterfallStep[]",
+     "required": true
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "description": "Height of the plot.",
+     "default": "200"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ChartLabels & Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ],
+ "web-preview": [
+  {
+   "name": "WebPreview",
+   "props": [
+    {
+     "name": "src",
+     "type": "string",
+     "description": "The page to show."
+    },
+    {
+     "name": "html",
+     "type": "string",
+     "description": "Its HTML, instead of `src`."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "What the page is, for screen readers."
+    },
+    {
+     "name": "address",
+     "type": "string",
+     "description": "The text of the address bar. `src` when left out."
+    },
+    {
+     "name": "onAddressChange",
+     "type": "(address: string) => void",
+     "description": "Lets people type another address. Called on Go."
+    },
+    {
+     "name": "onBack",
+     "type": "() => void",
+     "description": "Back and Forward show up when one of them is set; one that is not set is off."
+    },
+    {
+     "name": "onForward",
+     "type": "() => void"
+    },
+    {
+     "name": "status",
+     "type": "\"ready\" | \"loading\" | \"error\"",
+     "default": "\"ready\""
+    },
+    {
+     "name": "openHref",
+     "type": "string",
+     "description": "Shows a button that opens this address in the browser."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Labels>"
+    }
+   ],
+   "extends": "Box"
+  }
+ ]
+}

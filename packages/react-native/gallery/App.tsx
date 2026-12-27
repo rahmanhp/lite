@@ -14,6 +14,13 @@ import { ToastProvider, ToastViewport } from "@/components/ui/toast";
 import { demos } from "./demos";
 
 const FONTS = { sans: "LiteSans", mono: "LiteMono" };
+/** What a finger has to judge: shown first. */
+const TOUCH = [
+  "swipe-deck", "swipe-row", "swipe-to-confirm", "hold-to-confirm", "sortable-list", "kanban", "slider", "image-compare", "image-cropper",
+  "lightbox", "carousel", "signature-pad", "keypad", "rating", "color-picker", "gantt", "globe", "sheet", "morphing-dialog", "toast", "rolling-number",
+  "text-morph", "animated-list", "confetti",
+];
+const GROUPS = { "Gestures and motion": TOUCH, "All components": Object.keys(demos).filter((n) => !n.startsWith("block-")), Blocks: Object.keys(demos).filter((n) => n.startsWith("block-")) };
 /** On the web the address picks what to show, for screenshots: `?show=button,card&theme=dark`. */
 const query = new URLSearchParams(Platform.OS === "web" ? (globalThis as unknown as { location: { search: string } }).location.search : "");
 
@@ -40,7 +47,14 @@ function Gallery() {
       <StatusBar style={dark ? "light" : "dark"} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 24 }}>
-          {shown.length === 0 && Object.keys(demos).map((name) => <MenuRow key={name} role="button" onPress={() => setShown([name])}>{name}</MenuRow>)}
+          {shown.length === 0 &&
+            Object.entries(GROUPS).map(([title, names]) => (
+              <Box key={title}>
+                <Text variant="h4" style={{ paddingHorizontal: 12 }}>{title}</Text>
+                {names.map((name) => <MenuRow key={name} role="button" onPress={() => setShown([name])}>{name}</MenuRow>)}
+              </Box>
+            ))}
+          {shown.length > 0 && !query.has("show") && <Button variant="secondary" self="start" onPress={() => setShown([])}>Back to the list</Button>}
           {shown.map((name) => {
             const Demo = demos[name];
             return Demo && (
@@ -50,7 +64,6 @@ function Gallery() {
               </Box>
             );
           })}
-          {shown.length > 0 && !query.has("show") && <Button variant="secondary" onPress={() => setShown([])}>All components</Button>}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

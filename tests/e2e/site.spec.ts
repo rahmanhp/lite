@@ -108,3 +108,12 @@ test("shortcut hints show only with a keyboard", async ({ page, isMobile }) => {
     await expect(page.getByRole("button", { name: "Search the docs" }).locator("kbd")).toBeVisible();
   }
 });
+
+test("the props table follows React Native, and goes back to the Web one", async ({ page }) => {
+  await openPage(page, "/components/web/slider");
+  await expect(page.getByRole("cell", { name: "thumbLabels" })).toHaveCount(1);
+  await page.getByRole("tab", { name: "React Native" }).click();
+  await expect(page.getByRole("cell", { name: "Called when the finger lets go." })).toBeVisible();
+  await page.getByRole("tab", { name: "Vue" }).click();
+  await expect(page.getByRole("cell", { name: "Called when the finger lets go." })).toHaveCount(0);
+});

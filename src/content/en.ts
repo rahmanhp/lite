@@ -92,6 +92,14 @@ export const en = {
       packageManager: "Package manager",
       packageManagers: { npm: "npm", pnpm: "pnpm", yarn: "yarn", bun: "bun" },
     },
+    /** The props of the React Native version, in place of the Web ones when the visitor picks React Native. */
+    nativeProps: {
+      columns: { prop: "Prop", type: "Type", default: "Default" },
+      required: "required",
+      none: "—",
+      /** Before and after the name of the component whose props this one takes too. */
+      extends: ["Also takes the props of ", "."],
+    },
   },
   home: {
     meta: {
