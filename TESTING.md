@@ -13,8 +13,8 @@ E2e runs in GitHub Actions (`.github/workflows/ci.yml`), next to lint, typecheck
 | When | E2e tests |
 | ---- | --------- |
 | Push to `dev` | The smoke set, tests tagged `@smoke` (`npm run test:e2e:smoke`) |
-| Push to `staging` | The full suite; it must be green before `main` is updated |
-| By hand (Actions → CI → Run workflow) | The full suite, on any branch |
+| Push to `staging` | The full suite, split over 12 machines; it must be green before `main` is updated |
+| By hand (Actions → CI → Run workflow) | The full suite the same way, on any branch |
 
 Pushes that change only `*.md` files (except `CHANGELOG.md`) or `docs/` start no run. The smoke set covers one route
 per kind of page (`SMOKE_ROUTES` in `tests/e2e/helpers.ts`) and the main flows; keep it small. In the cloud session run

@@ -11,8 +11,22 @@ const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
  */
 const KNOWN_ISSUES: { rule: string; selector: string; note: string }[] = [];
 
-/** Violations as "rule: selector", minus the known issues above. */
+/**
+ * Violations as "rule: selector", minus the known issues above. Text that is still fading in, such as a new row of
+ * Animated List, has too little contrast for a moment: what is found counts only when it is still there once the page is
+ * at rest.
+ */
 async function newViolations(page: Page) {
+  const deadline = Date.now() + 8_000;
+  let found = await scan(page);
+  while (found.length > 0 && Date.now() < deadline) {
+    await page.waitForTimeout(1_000);
+    found = await scan(page);
+  }
+  return found;
+}
+
+async function scan(page: Page) {
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
   const found: string[] = [];
   for (const { id, nodes } of results.violations) {
