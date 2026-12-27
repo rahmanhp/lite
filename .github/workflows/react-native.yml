@@ -46,7 +46,9 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           tools="$ANDROID_HOME/cmdline-tools/latest/bin"
           image="system-images;android-35;google_apis;x86_64"
-          yes | "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null
+          yes 2> /dev/null | "$tools/sdkmanager" --licenses > /dev/null || true
+          # The download fails now and then.
+          for try in 1 2 3 4; do "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null && break; [ "$try" = 4 ] && exit 1; sleep 15; done
           echo no | "$tools/avdmanager" create avd -n phone -k "$image" -d pixel_7
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect > /dev/null 2>&1 &
           "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done'
