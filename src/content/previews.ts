@@ -15,35 +15,34 @@ export type PreviewPart = {
 export type PreviewDevice = {
   id: string;
   label: string;
-  icon: "desktop" | "laptop" | "tablet" | "phone" | "window";
   /** How wide the content is in px. Without it the content fills the preview. */
   width?: number;
 };
 
 const PHONES_AND_TABLETS: PreviewDevice[] = [
-  { id: "phone-portrait", label: "Phone Portrait", icon: "phone", width: 375 },
-  { id: "phone-landscape", label: "Phone Landscape", icon: "phone", width: 640 },
-  { id: "tablet-portrait", label: "Tablet Portrait", icon: "tablet", width: 560 },
-  { id: "tablet-landscape", label: "Tablet Landscape", icon: "tablet", width: 680 },
+  { id: "phone-portrait", label: "Phone Portrait", width: 375 },
+  { id: "phone-landscape", label: "Phone Landscape", width: 640 },
+  { id: "tablet-portrait", label: "Tablet Portrait", width: 560 },
+  { id: "tablet-landscape", label: "Tablet Landscape", width: 680 },
 ];
 
 export const DEVICES: Record<PlatformId, PreviewDevice[]> = {
   web: [
-    { id: "desktop", label: "Desktop", icon: "desktop" },
-    { id: "laptop", label: "Laptop", icon: "laptop", width: 640 },
-    { id: "tablet", label: "Tablet", icon: "tablet", width: 544 },
-    { id: "mobile", label: "Mobile", icon: "phone", width: 375 },
+    { id: "desktop", label: "Desktop" },
+    { id: "laptop", label: "Laptop", width: 640 },
+    { id: "tablet", label: "Tablet", width: 544 },
+    { id: "mobile", label: "Mobile", width: 375 },
   ],
   ios: PHONES_AND_TABLETS.map((device) => ({ ...device, label: device.label.replace("Phone", "iPhone").replace("Tablet", "iPad") })),
   macos: [
-    { id: "wide", label: "Wide window", icon: "desktop", width: 640 },
-    { id: "small", label: "Small window", icon: "window", width: 400 },
+    { id: "wide", label: "Wide window", width: 640 },
+    { id: "small", label: "Small window", width: 400 },
   ],
   android: PHONES_AND_TABLETS,
   windows: [
-    { id: "desktop", label: "Desktop", icon: "desktop", width: 680 },
-    { id: "laptop", label: "Laptop", icon: "laptop", width: 600 },
-    { id: "tablet", label: "Tablet", icon: "tablet", width: 480 },
+    { id: "desktop", label: "Desktop", width: 680 },
+    { id: "laptop", label: "Laptop", width: 600 },
+    { id: "tablet", label: "Tablet", width: 480 },
   ],
   "react-native": PHONES_AND_TABLETS,
 };

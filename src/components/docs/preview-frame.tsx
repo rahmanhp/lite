@@ -1,13 +1,8 @@
 "use client";
 
 import {
-  WindowAppStrokeIcon,
   ArrowRightStrokeIcon,
-  DesktopStrokeIcon,
-  DeviceMobileStrokeIcon,
-  DeviceTabletStrokeIcon,
   InformationStrokeIcon,
-  LaptopStrokeIcon,
   MoonStrokeIcon,
   SunStrokeIcon,
 } from "@liteds/icons-react";
@@ -23,7 +18,6 @@ import type { PlatformId } from "@/lib/platforms";
 import { currentTheme, withoutTransitions } from "@/lib/theme";
 
 const t = copy.docs.frame;
-const ICONS = { desktop: DesktopStrokeIcon, laptop: LaptopStrokeIcon, tablet: DeviceTabletStrokeIcon, phone: DeviceMobileStrokeIcon, window: WindowAppStrokeIcon };
 
 /** With a mouse on a wide screen a part explains itself on hover; everywhere else the legend under the preview does. */
 const HOVER = "(pointer: fine) and (width > 64rem)";
@@ -159,7 +153,7 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
   };
 
   const now = parts[active];
-  // "iPhone Landscape": with four of those, one row has no room for the icons.
+  // "iPhone Landscape": with four of those, one row needs tighter tabs.
   const long = devices.some((one) => one.label.length > 12);
   const half = box ? Math.min(TIP, box.stage / 2) : 0;
   const above = box !== null && box.top > 80;
@@ -178,22 +172,18 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
           {/* The code is the same on every device. */}
           {view === "preview" && (
           <div role="group" aria-label={t.devices} data-slide className="order-last flex w-full gap-0.5 rounded-md bg-muted p-1 sm:order-none sm:ml-auto sm:w-auto">
-            {devices.map(({ id, label: name, icon }) => {
-              const Icon = ICONS[icon];
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={id === device.id}
-                  onClick={() => setPicked(id)}
-                  className={cn("relative isolate flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm px-2 py-1.5 text-center text-caption font-medium text-fg-muted transition-colors hover:text-fg aria-pressed:text-fg sm:h-8 sm:flex-row sm:gap-1.5 sm:py-0 sm:whitespace-nowrap", long && "sm:flex-auto sm:px-1.5")}
-                >
-                  {id === device.id && <SlidingMark className="bg-bg shadow-sm" />}
-                  <Icon aria-hidden="true" className={cn("size-4 shrink-0", long && "sm:hidden")} />
-                  {name}
-                </button>
-              );
-            })}
+            {devices.map(({ id, label: name }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={id === device.id}
+                onClick={() => setPicked(id)}
+                className={cn("relative isolate flex min-h-8 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-sm px-2 py-1 text-center text-caption font-medium text-fg-muted transition-colors hover:text-fg aria-pressed:text-fg sm:flex-auto sm:py-0 sm:whitespace-nowrap", long && "sm:px-1.5")}
+              >
+                {id === device.id && <SlidingMark className="bg-bg shadow-sm" />}
+                {name}
+              </button>
+            ))}
           </div>
           )}
           <button
