@@ -4,6 +4,7 @@ import { pauseSolidIcon, playSolidIcon } from "@liteds/icons-angular";
 import { cn } from "@/lib/cn";
 import { Icon } from "@/lib/icon";
 import { Item } from "@/lib/render";
+import { useCalm } from "./effect-utils";
 
 const LABELS = { pause: "Pause the moving row", play: "Play the moving row" };
 
@@ -21,10 +22,12 @@ const LABELS = { pause: "Pause the moving row", play: "Play the moving row" };
     "[style]": "{ '--effect-duration': duration() + 's', '--marquee-gap': gap(), ...style() }",
   },
   template: `
+    <!-- Without motion the row scrolls by hand, so the keyboard needs a way in too. -->
     <div
+      [attr.tabindex]="calm() ? 0 : undefined"
       [class]="
         cn(
-          'flex min-h-0 w-full min-w-0 gap-(--marquee-gap) overflow-hidden',
+          'flex min-h-0 w-full min-w-0 gap-(--marquee-gap) overflow-hidden focus-visible:-outline-offset-2',
           vertical() ? 'flex-col motion-reduce:overflow-y-auto' : 'motion-reduce:overflow-x-auto'
         )
       "
@@ -73,6 +76,7 @@ export class Marquee {
   readonly pauseOnHover = input(true, { transform: booleanAttribute });
   readonly labels = input<Partial<typeof LABELS>>();
   protected readonly paused = signal(false);
+  protected readonly calm = useCalm();
   protected readonly l = computed(() => ({ ...LABELS, ...this.labels() }));
   protected readonly side = computed(() => (this.vertical() ? "to bottom" : "to right"));
   protected readonly run = computed(() =>

@@ -2,6 +2,7 @@
 import { PauseSolidIcon, PlaySolidIcon } from "@liteds/icons-vue";
 import { computed, type CSSProperties, type HTMLAttributes, ref } from "vue";
 import { cn } from "@/lib/cn";
+import { useCalm } from "../effect-utils";
 import { LABELS } from "./marquee";
 
 /**
@@ -38,6 +39,7 @@ const {
 } = defineProps<Props>();
 
 const paused = ref(false);
+const calm = useCalm();
 const l = computed(() => ({ ...LABELS, ...labels }));
 const side = computed(() => (vertical ? "to bottom" : "to right"));
 const run = computed(() =>
@@ -59,10 +61,12 @@ const run = computed(() =>
     :class="cn('group/marquee relative flex w-full min-w-0', vertical && 'h-full min-h-0', className)"
     :style="{ '--effect-duration': `${duration}s`, '--marquee-gap': gap, ...style }"
   >
+    <!-- Without motion the row scrolls by hand, so the keyboard needs a way in too. -->
     <div
+      :tabindex="calm ? 0 : undefined"
       :class="
         cn(
-          'flex min-h-0 w-full min-w-0 gap-(--marquee-gap) overflow-hidden',
+          'flex min-h-0 w-full min-w-0 gap-(--marquee-gap) overflow-hidden focus-visible:-outline-offset-2',
           vertical ? 'flex-col motion-reduce:overflow-y-auto' : 'motion-reduce:overflow-x-auto',
         )
       "

@@ -4,6 +4,7 @@ import { type CSSProperties, useState } from "preact/compat";
 import { cn } from "@/lib/cn";
 import { createIcon } from "@/lib/icon";
 import type { ComponentProps } from "@/lib/props";
+import { useCalm } from "../effect-utils/preact";
 import { LABELS } from "./marquee";
 
 const PlaySolidIcon = createIcon(playSolidIcon);
@@ -41,6 +42,7 @@ export function Marquee({
   ...props
 }: MarqueeProps) {
   const [paused, setPaused] = useState(false);
+  const calm = useCalm();
   const l = { ...LABELS, ...labels };
   const side = vertical ? "to bottom" : "to right";
   const run = cn(
@@ -59,9 +61,11 @@ export function Marquee({
       style={{ "--effect-duration": `${duration}s`, "--marquee-gap": gap, ...style } as CSSProperties}
       {...props}
     >
+      {/* Without motion the row scrolls by hand, so the keyboard needs a way in too. */}
       <div
+        tabIndex={calm ? 0 : undefined}
         className={cn(
-          "flex min-h-0 w-full min-w-0 gap-(--marquee-gap) overflow-hidden",
+          "flex min-h-0 w-full min-w-0 gap-(--marquee-gap) overflow-hidden focus-visible:-outline-offset-2",
           vertical ? "flex-col motion-reduce:overflow-y-auto" : "motion-reduce:overflow-x-auto",
         )}
         style={fade ? { maskImage: `linear-gradient(${side}, transparent, #000 12%, #000 88%, transparent)` } : undefined}

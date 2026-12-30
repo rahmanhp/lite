@@ -3,6 +3,7 @@
   import { cn } from "@/lib/cn";
   import { css } from "@/lib/css";
   import type { WithRef } from "@/lib/node";
+  import { useCalm } from "../effect-utils";
   import { LABELS, type MarqueeProps } from "./marquee";
 
   /**
@@ -25,6 +26,7 @@
   }: WithRef<MarqueeProps, "div"> = $props();
 
   let paused = $state(false);
+  const calm = useCalm();
   const l = $derived({ ...LABELS, ...labels });
   const side = $derived(vertical ? "to bottom" : "to right");
   const run = $derived(
@@ -49,9 +51,12 @@
   {style}
   {...rest}
 >
+  <!-- Without motion the row scrolls by hand, so the keyboard needs a way in too. -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div
+    tabindex={calm.current ? 0 : undefined}
     class={cn(
-      "flex min-h-0 w-full min-w-0 gap-(--marquee-gap) overflow-hidden",
+      "flex min-h-0 w-full min-w-0 gap-(--marquee-gap) overflow-hidden focus-visible:-outline-offset-2",
       vertical ? "flex-col motion-reduce:overflow-y-auto" : "motion-reduce:overflow-x-auto",
     )}
     style={fade ? css({ maskImage: `linear-gradient(${side}, transparent, #000 12%, #000 88%, transparent)` }) : undefined}

@@ -45,6 +45,13 @@ describe("Marquee", () => {
     expect(container.firstElementChild).toHaveAttribute("data-paused");
     expect(screen.getByRole("button", { name: "Play the moving row" })).toBeInTheDocument();
   });
+
+  it("takes the keyboard focus only when it scrolls by hand", () => {
+    const row = () => render(<Marquee>Studio Kita</Marquee>).container.querySelector("[data-slot=marquee] > div");
+    expect(row()).not.toHaveAttribute("tabindex");
+    calm = true;
+    expect(row()).toHaveAttribute("tabindex", "0");
+  });
 });
 
 describe("BentoGrid", () => {
