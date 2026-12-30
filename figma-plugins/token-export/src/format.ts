@@ -1,14 +1,29 @@
 /** Figma variables as code: CSS variables, a Tailwind CSS v4 @theme, or JSON in the Lite token format. */
 
+export type Unit = "" | "px" | "ms";
 export type Value =
   | { kind: "color"; hex: string }
-  | { kind: "number"; value: number; unit: "" | "px" }
+  | { kind: "number"; value: number; unit: Unit }
   | { kind: "string"; value: string }
   | { kind: "boolean"; value: boolean }
   | { kind: "alias"; name: string };
-export type ExportVariable = { name: string; type: "color" | "number" | "string" | "boolean"; values: Record<string, Value> };
+/** The token types of the Lite format that a Figma variable can hold. */
+export type TokenType = "color" | "dimension" | "duration" | "number" | "fontWeight" | "fontFamily" | "string" | "boolean";
+export type ExportVariable = { name: string; type: TokenType; values: Record<string, Value> };
 export type ExportCollection = { name: string; modes: { id: string; name: string }[]; variables: ExportVariable[] };
 export type Format = "css" | "tailwind" | "json";
+
+/** What a variable's number or text is. Figma has no type for time, so `motion/*` and `duration/*` are read by name. */
+export function tokenType(name: string, resolved: "COLOR" | "FLOAT" | "STRING" | "BOOLEAN", scopes: readonly string[]): TokenType {
+  if (resolved === "COLOR") return "color";
+  if (resolved === "BOOLEAN") return "boolean";
+  if (resolved === "STRING") return scopes.includes("FONT_FAMILY") ? "fontFamily" : "string";
+  if (/^(motion|duration)\//i.test(name)) return "duration";
+  if (scopes.includes("FONT_WEIGHT")) return "fontWeight";
+  return scopes.includes("OPACITY") || scopes.includes("LINE_HEIGHT") ? "number" : "dimension";
+}
+
+export const unitOf = (type: TokenType): Unit => (type === "duration" ? "ms" : type === "dimension" ? "px" : "");
 
 /** `color/primary-hover` → `--color-primary-hover`. */
 export const cssName = (name: string) =>
@@ -24,7 +39,7 @@ function cssValue(v: Value): string {
     case "color":
       return v.hex.toLowerCase();
     case "number":
-      return `${Math.round(v.value * 1000) / 1000}${v.value === 0 ? "" : v.unit}`;
+      return `${Math.round(v.value * 1000) / 1000}${v.value === 0 && v.unit === "px" ? "" : v.unit}`;
     case "string":
       return JSON.stringify(v.value);
     case "boolean":
@@ -73,7 +88,7 @@ export function exportCollection(c: ExportCollection, format: Format): string {
       let node = tree;
       for (const key of path.slice(0, -1)) node = (node[key] ??= {}) as Record<string, unknown>;
       const [first, ...rest] = c.modes;
-      const token: Record<string, unknown> = { $type: v.type === "number" ? "dimension" : v.type, $value: tokenValue(v.values[first.id]) };
+      const token: Record<string, unknown> = { $type: v.type, $value: tokenValue(v.values[first.id]) };
       if (rest.length)
         token.$extensions = {
           "liteds.modes": Object.fromEntries(c.modes.map((m) => [m.name.toLowerCase(), tokenValue(v.values[m.id])])),

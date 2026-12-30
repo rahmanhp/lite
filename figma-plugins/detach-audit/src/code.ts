@@ -17,6 +17,8 @@ async function colorVariables() {
       value = target && targetCollection ? target.valuesByMode[targetCollection.defaultModeId] : undefined!;
     }
     if (value && typeof value === "object" && "r" in value) {
+      // A see-through variable, such as material/scrim, never matches a solid color.
+      if ("a" in value && value.a < 1) continue;
       const key = hex(value);
       if (!byHex.has(key) || v.name.startsWith("color/")) byHex.set(key, v.name);
     }

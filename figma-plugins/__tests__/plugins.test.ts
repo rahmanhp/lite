@@ -8,7 +8,8 @@ import { applyRule } from "../layer-renamer/src/rename";
 import { nearest, onScale, SCALE } from "../spacing-checker/src/spacing";
 import { existingStates, variantName } from "../state-generator/src/states";
 import { designTheme } from "../theme-designer/src/theme";
-import { duplicateName, exportCollection, type ExportCollection } from "../token-export/src/format";
+import { hexAlpha } from "../shared/main";
+import { duplicateName, exportCollection, tokenType, unitOf, type ExportCollection } from "../token-export/src/format";
 
 const dir = path.join(__dirname, "..");
 const read = (file: string) => fs.readFileSync(path.join(dir, file), "utf8");
@@ -82,6 +83,23 @@ describe("Token Export", () => {
     const json = JSON.parse(exportCollection(collection, "json"));
     expect(json.color.bg).toEqual({ $type: "color", $value: "#ffffff", $extensions: { "liteds.modes": { light: "#ffffff", dark: "#0a0a0a" } } });
     expect(json.color.ring.$value).toBe("{color.fg}");
+  });
+  it("keeps the opacity of a see-through color", () => {
+    expect(hexAlpha({ r: 0, g: 0, b: 0, a: 0.4 })).toBe("#00000066");
+    expect(hexAlpha({ r: 1, g: 1, b: 1, a: 1 })).toBe("#FFFFFF");
+  });
+  it("gives the Lite variables the types and units of the Lite tokens", () => {
+    expect(tokenType("motion/slower", "FLOAT", [])).toBe("duration");
+    expect(tokenType("space/4", "FLOAT", ["WIDTH_HEIGHT", "GAP"])).toBe("dimension");
+    expect(tokenType("weight/medium", "FLOAT", ["FONT_WEIGHT"])).toBe("fontWeight");
+    expect(tokenType("Font/Sans", "STRING", ["FONT_FAMILY"])).toBe("fontFamily");
+    const motion: ExportCollection = {
+      name: "Platform",
+      modes: [{ id: "1", name: "Web" }],
+      variables: [{ name: "motion/loop", type: "duration", values: { 1: { kind: "number", value: 1500, unit: unitOf("duration") } } }],
+    };
+    expect(exportCollection(motion, "css")).toBe(":root {\n  --motion-loop: 1500ms;\n}\n");
+    expect(JSON.parse(exportCollection(motion, "json")).motion.loop).toEqual({ $type: "duration", $value: "1500ms" });
   });
   it("finds names that collide in CSS", () => {
     expect(duplicateName({ ...collection, variables: [...collection.variables, { ...collection.variables[0], name: "color bg" }] })).toBe("color bg");

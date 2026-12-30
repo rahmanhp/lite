@@ -36,10 +36,21 @@
   }
   var channel = (v) => Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16).padStart(2, "0");
   var hex = (c) => `#${channel(c.r)}${channel(c.g)}${channel(c.b)}`.toUpperCase();
+  var hexAlpha = (c) => `${hex(c)}${c.a !== void 0 && c.a < 1 ? channel(c.a).toUpperCase() : ""}`;
+
+  // figma-plugins/token-export/src/format.ts
+  function tokenType(name, resolved, scopes) {
+    if (resolved === "COLOR") return "color";
+    if (resolved === "BOOLEAN") return "boolean";
+    if (resolved === "STRING") return scopes.includes("FONT_FAMILY") ? "fontFamily" : "string";
+    if (/^(motion|duration)\//i.test(name)) return "duration";
+    if (scopes.includes("FONT_WEIGHT")) return "fontWeight";
+    return scopes.includes("OPACITY") || scopes.includes("LINE_HEIGHT") ? "number" : "dimension";
+  }
+  var unitOf = (type) => type === "duration" ? "ms" : type === "dimension" ? "px" : "";
 
   // figma-plugins/token-export/src/code.ts
   openWindow();
-  var UNITLESS = ["OPACITY", "FONT_WEIGHT", "LINE_HEIGHT"];
   async function read() {
     const collections = await figma.variables.getLocalVariableCollectionsAsync();
     const variables = await figma.variables.getLocalVariablesAsync();
@@ -51,8 +62,8 @@
         const name = (_c = (_b = names.get(raw.id)) != null ? _b : (_a = await figma.variables.getVariableByIdAsync(raw.id)) == null ? void 0 : _a.name) != null ? _c : "unknown";
         return { kind: "alias", name };
       }
-      if (typeof raw === "object" && raw && "r" in raw) return { kind: "color", hex: hex(raw) };
-      if (typeof raw === "number") return { kind: "number", value: raw, unit: v.scopes.some((s) => UNITLESS.includes(s)) ? "" : "px" };
+      if (typeof raw === "object" && raw && "r" in raw) return { kind: "color", hex: hexAlpha(raw) };
+      if (typeof raw === "number") return { kind: "number", value: raw, unit: unitOf(tokenType(v.name, v.resolvedType, v.scopes)) };
       if (typeof raw === "boolean") return { kind: "boolean", value: raw };
       return { kind: "string", value: String(raw) };
     };
@@ -66,7 +77,7 @@
         variables: await Promise.all(
           own.map(async (v) => ({
             name: v.name,
-            type: v.resolvedType === "COLOR" ? "color" : v.resolvedType === "FLOAT" ? "number" : v.resolvedType === "BOOLEAN" ? "boolean" : "string",
+            type: tokenType(v.name, v.resolvedType, v.scopes),
             values: Object.fromEntries(await Promise.all(c.modes.map(async (m) => [m.modeId, await value(v, v.valuesByMode[m.modeId])])))
           }))
         )

@@ -113,6 +113,7 @@
         value = target && targetCollection ? target.valuesByMode[targetCollection.defaultModeId] : void 0;
       }
       if (value && typeof value === "object" && "r" in value) {
+        if ("a" in value && value.a < 1) continue;
         const key = hex(value);
         if (!byHex.has(key) || v.name.startsWith("color/")) byHex.set(key, v.name);
       }

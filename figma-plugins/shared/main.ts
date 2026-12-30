@@ -31,6 +31,8 @@ const channel = (v: number) =>
     .toString(16)
     .padStart(2, "0");
 export const hex = (c: Rgb) => `#${channel(c.r)}${channel(c.g)}${channel(c.b)}`.toUpperCase();
+/** The hex of a variable's color; a see-through one, such as `material/scrim`, keeps its opacity (`#00000066`). */
+export const hexAlpha = (c: Rgb & { a?: number }) => `${hex(c)}${c.a !== undefined && c.a < 1 ? channel(c.a).toUpperCase() : ""}`;
 
 /** `Card / Caption`: the layer's parent and its own name, as the designs list layers. */
 export function layerPath(node: BaseNode) {

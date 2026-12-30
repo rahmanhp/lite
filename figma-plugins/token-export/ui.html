@@ -758,7 +758,7 @@ footer {
       case "color":
         return v.hex.toLowerCase();
       case "number":
-        return `${Math.round(v.value * 1e3) / 1e3}${v.value === 0 ? "" : v.unit}`;
+        return `${Math.round(v.value * 1e3) / 1e3}${v.value === 0 && v.unit === "px" ? "" : v.unit}`;
       case "string":
         return JSON.stringify(v.value);
       case "boolean":
@@ -798,7 +798,7 @@ footer {
         let node = tree;
         for (const key of path.slice(0, -1)) node = node[key] ?? (node[key] = {});
         const [first2, ...rest2] = c.modes;
-        const token = { $type: v.type === "number" ? "dimension" : v.type, $value: tokenValue(v.values[first2.id]) };
+        const token = { $type: v.type, $value: tokenValue(v.values[first2.id]) };
         if (rest2.length)
           token.$extensions = {
             "liteds.modes": Object.fromEntries(c.modes.map((m) => [m.name.toLowerCase(), tokenValue(v.values[m.id])]))

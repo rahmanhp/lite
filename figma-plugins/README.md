@@ -6,7 +6,7 @@ window is 360 × 640, follows Figma's Light or Dark theme and has no network acc
 | Folder | Plugin | What it does |
 | --- | --- | --- |
 | `theme-designer` | Lite Theme Designer | One brand color → Light and Dark `color/<role>` variables, with contrast checks |
-| `token-export` | Lite Token Export | Local variables as CSS, a Tailwind CSS v4 `@theme`, or Lite token JSON |
+| `token-export` | Lite Token Export | Local variables as CSS, a Tailwind CSS v4 `@theme`, or Lite token JSON, with opacity and time units kept |
 | `contrast-check` | Lite Contrast Check | WCAG AA for every text in the selection, failing first, with the nearest passing Lite color |
 | `detach-audit` | Lite Detach Audit | Detached instances and colors not bound to a variable, with a matching variable |
 | `spacing-checker` | Lite Spacing Checker | Auto layout gaps and paddings off the Lite space scale, fixed to the nearest step |
