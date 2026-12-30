@@ -22,7 +22,7 @@ permissions:
 jobs:
   apple:
     name: Swift (macOS and iOS)
-    runs-on: macos-latest
+    runs-on: macos-26
     # The pictures take most of it: about 10 seconds for each page in each theme.
     timeout-minutes: 120
     steps:
