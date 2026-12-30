@@ -901,14 +901,18 @@ public struct LiteImageCropper: View {
           isMoving = false
           last = .zero
         }
-    )
-    .simultaneousGesture(
+    ) {
+      isMoving = false
+      last = .zero
+    }
+    .gesture(
       MagnificationGesture()
         .onChanged { value in
           if startZoom == nil { startZoom = state.zoom }
           state.zoom(to: (startZoom ?? 1) * value)
         }
-        .onEnded { _ in startZoom = nil }
-    )
+        .onEnded { _ in startZoom = nil },
+      isSimultaneous: true
+    ) { startZoom = nil }
   }
 }

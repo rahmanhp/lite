@@ -422,7 +422,13 @@ public struct LiteQueue: View {
         .foregroundStyle(LiteTokens.Color.fgMuted)
         .frame(width: LiteTokens.Platform.sizeTarget, height: LiteTokens.Platform.sizeTarget)
         .contentShape(Rectangle())
-        .gesture(drag(item))
+        .gesture(drag(item)) {
+          guard dragged == item.id else { return }
+          withAnimation(LiteTokens.Spring.snappy) {
+            dragged = nil
+            offset = 0
+          }
+        }
         .accessibilityHidden(true)
       VStack(alignment: .leading, spacing: 2) {
         Text(item.text).font(.body).foregroundStyle(LiteTokens.Color.fg).lineLimit(2)

@@ -780,7 +780,9 @@ public struct LiteSwipeDeck<Item: Identifiable, Card: View>: View {
             }
           },
         including: isTop ? .all : .none
-      )
+      ) {
+        if isTop, !isBusy, offset != 0 { withAnimation(LiteTokens.Spring.snappy) { offset = 0 } }
+      }
       .accessibilityHidden(!isTop)
       .accessibilityElement(children: .combine)
       .accessibilityAction(named: right) { choose(true) }

@@ -246,7 +246,13 @@ public struct LiteSortableList: View {
         .foregroundStyle(item.isFixed ? LiteTokens.Color.lineStrong : LiteTokens.Color.fgMuted)
         .frame(width: 44, height: 44)
         .contentShape(Rectangle())
-        .gesture(drag(item), including: item.isFixed ? .none : .all)
+        .gesture(drag(item), including: item.isFixed ? .none : .all) {
+          guard dragged == item.id else { return }
+          withAnimation(LiteTokens.Spring.snappy) {
+            dragged = nil
+            offset = 0
+          }
+        }
         .accessibilityHidden(true)
       VStack(alignment: .leading, spacing: 2) {
         Text(item.title).font(.body.weight(.medium)).foregroundStyle(LiteTokens.Color.fg)

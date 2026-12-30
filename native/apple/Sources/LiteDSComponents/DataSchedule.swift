@@ -628,7 +628,11 @@ public struct LiteGantt: View {
     return Group {
       if let onChange {
         shown
-          .gesture(drag(task))
+          .gesture(drag(task)) {
+            guard held == task.id else { return }
+            held = nil
+            offset = 0
+          }
           .accessibilityAction(named: labels.dayEarlier) { onChange(task.moved(by: -1, calendar)) }
           .accessibilityAction(named: labels.dayLater) { onChange(task.moved(by: 1, calendar)) }
           .accessibilityAction(named: labels.endEarlier) { if length > 1 { onChange(task.moved(by: 0, end: -1, calendar)) } }

@@ -294,7 +294,9 @@ struct ChartPlot<Overlay: View>: View {
         let next = pick.find(points, at: place, in: size)
         chosen = next == chosen ? nil : next
       }
-      .simultaneousGesture(slide(in: size))
+      .gesture(slide(in: size), isSimultaneous: true) {
+        if case .across = pick { chosen = nil }
+      }
       .onContinuousHover(coordinateSpace: .local) { phase in
         switch phase {
         case .active(let place): chosen = pick.find(points, at: place, in: size)

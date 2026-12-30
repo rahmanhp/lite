@@ -648,6 +648,7 @@ public struct LiteWorkflowCanvas: View {
     .accessibilityValue(state)
     .accessibilityAddTraits(step.id == selection ? .isSelected : [])
     .highPriorityGesture(move(step.id, from: step.position, spot: spot, scale: scale), including: onStepMove == nil ? .subviews : .all)
+    .onChange(of: dragging) { if $0 == nil { drop(step.id) } }
   }
 
   private func move(_ id: String, from position: CGPoint?, spot: CGPoint, scale: CGFloat) -> some Gesture {
@@ -657,11 +658,18 @@ public struct LiteWorkflowCanvas: View {
         if dragStart[id] == nil { dragStart[id] = spot }
         moved[id] = CGPoint(x: start.x + value.translation.width / scale, y: start.y + value.translation.height / scale)
       }
-      .onEnded { _ in
-        dragStart[id] = nil
-        if let place = moved[id] { onStepMove?(id, place) }
-      }
+      .updating($dragging) { _, dragging, _ in dragging = id }
+      .onEnded { _ in drop(id) }
   }
+
+  private func drop(_ id: String) {
+    guard dragStart[id] != nil else { return }
+    dragStart[id] = nil
+    if let place = moved[id] { onStepMove?(id, place) }
+  }
+
+  /// The step in motion. SwiftUI empties it by itself, also when the system takes the drag away and `onEnded` stays silent.
+  @GestureState private var dragging: String?
 
   /// Where the steps in motion came from.
   @State private var dragStart: [String: CGPoint] = [:]

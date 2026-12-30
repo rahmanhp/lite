@@ -380,7 +380,7 @@ public struct LiteSignaturePad: View {
             }
           }
           .contentShape(Rectangle())
-          .gesture(drawing(scale))
+          .gesture(drawing(scale), onStop: finish)
           .accessibilityElement(children: .ignore)
           .accessibilityLabel(isEmpty ? labels.signature : labels.signed)
           .accessibilityAddTraits(.allowsDirectInteraction)
@@ -404,10 +404,13 @@ public struct LiteSignaturePad: View {
         // Points closer than this only make the line shake.
         if hypot(point.x - last.x, point.y - last.y) >= 3 { lines[lines.count - 1].append(point) }
       }
-      .onEnded { _ in
-        isDrawing = false
-        onChange(Signature.svg(lines))
-      }
+      .onEnded { _ in finish() }
+  }
+
+  private func finish() {
+    guard isDrawing else { return }
+    isDrawing = false
+    onChange(Signature.svg(lines))
   }
 }
 

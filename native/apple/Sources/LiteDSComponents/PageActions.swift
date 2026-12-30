@@ -371,7 +371,10 @@ public struct LiteHoldToConfirm: View {
           holding = nil
         },
       including: isEnabled ? .all : .none
-    )
+    ) {
+      stop()
+      holding = nil
+    }
     .confirmsWithKeys(isEnabled, shape: RoundedRectangle(cornerRadius: LiteTokens.Platform.radiusControl, style: .continuous)) { press() }
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(label)
@@ -513,7 +516,9 @@ public struct LiteSwipeToConfirm: View {
       .frame(width: Self.handle, height: Self.handle)
       .contentShape(Circle())
       .offset(x: Self.edge + room * place)
-      .gesture(drag(room), including: isEnabled && phase == .ready ? .all : .none)
+      .gesture(drag(room), including: isEnabled && phase == .ready ? .all : .none) {
+        if phase == .ready, place > 0 { withAnimation(LiteTokens.Spring.snappy) { place = 0 } }
+      }
       .simultaneousGesture(TapGesture().onEnded(shake), including: isEnabled && phase == .ready ? .all : .none)
     }
   }
@@ -599,7 +604,11 @@ public struct LiteSwipeRow<Content: View>: View {
       .background(alignment: place > 0 ? .leading : .trailing) { if place != 0 { actions } }
       .background(GeometryReader { room in Color.clear.onAppear { width = room.size.width }.onChange(of: room.size.width) { width = $0 } })
       .clipped()
-      .simultaneousGesture(drag)
+      .gesture(drag, isSimultaneous: true) {
+        guard start != nil else { return }
+        start = nil
+        withAnimation(LiteTokens.Spring.snappy) { place = SwipeMath.rest(place, (place > 0 ? leading : trailing).count) }
+      }
       .onChange(of: isFull) { if $0 { tapHand() } }
       .accessibilityElement(children: .combine)
       .accessibilityActions {
