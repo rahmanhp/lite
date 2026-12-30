@@ -69,10 +69,10 @@ export function SwipeDeck({ cards, onSwipe, onUndo, empty, icons, height = 320, 
     .onUpdate((event) => {
       x.value = event.translationX;
     })
-    .onEnd((event) => {
+    .onEnd((event, success) => {
       const side = event.translationX < 0 ? "left" : "right";
       const fast = Math.abs(event.velocityX) > 700 && event.velocityX * event.translationX > 0;
-      if (Math.abs(event.translationX) > FAR || fast) fling(side);
+      if (success && (Math.abs(event.translationX) > FAR || fast)) fling(side);
       else x.value = withSpring(0, SPRING.snappy);
     });
   const undo = () => {

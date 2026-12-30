@@ -97,8 +97,8 @@ function ToastCard({ tone = "default", duration, open, onClose, children }: Toas
     .onUpdate((event) => {
       x.value = event.translationX;
     })
-    .onEnd((event) => {
-      if (Math.abs(x.value) > 100 || Math.abs(event.velocityX) > 800) {
+    .onEnd((event, success) => {
+      if (success && (Math.abs(x.value) > 100 || Math.abs(event.velocityX) > 800)) {
         x.value = withTiming(Math.sign(x.value) * 400, TIMING.normal);
         runOnJS(onClose)();
       } else x.value = withSpring(0, SPRING.snappy);

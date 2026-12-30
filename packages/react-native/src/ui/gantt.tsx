@@ -126,9 +126,9 @@ export function Gantt({ tasks: tasksProp, defaultTasks = [], onTasksChange, zoom
         const next = Math.round(event.translationX / width);
         setDrag((old) => (old && old.days !== next ? { ...old, days: next } : old));
       })
-      .onEnd((event) => {
+      .onEnd((event, success) => {
         const moved = Math.round(event.translationX / width);
-        if (moved) change(task.id, part, moved);
+        if (success && moved) change(task.id, part, moved);
       })
       .onFinalize(() => setDrag(null));
   const line = { borderColor: colors.line } as const;

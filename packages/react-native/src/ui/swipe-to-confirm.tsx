@@ -60,8 +60,9 @@ export function SwipeToConfirm({ label, onConfirm, icon = <ArrowRightStrokeIcon 
     .onUpdate((event) => {
       x.value = Math.min(room, Math.max(0, event.translationX));
     })
-    .onEnd(() => {
-      if (x.value >= room * ENOUGH) runOnJS(confirm)();
+    // Without success, the system took the drag away: nothing is confirmed.
+    .onEnd((_, success) => {
+      if (success && x.value >= room * ENOUGH) runOnJS(confirm)();
       else x.value = withSpring(0, SPRING.snappy);
     });
   const move = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));

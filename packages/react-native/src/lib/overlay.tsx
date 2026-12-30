@@ -132,9 +132,9 @@ export function EdgePanel({ open, onClose, label, children, side = "bottom", han
     .onUpdate((event) => {
       drag.value = Math.max(0, (upright ? event.translationY : event.translationX) * sign);
     })
-    .onEnd((event) => {
+    .onEnd((event, success) => {
       const speed = (upright ? event.velocityY : event.velocityX) * sign;
-      if (drag.value > length.value / 3 || speed > 800) runOnJS(close)();
+      if (success && (drag.value > length.value / 3 || speed > 800)) runOnJS(close)();
       else drag.value = withSpring(0, SPRING.snappy);
     });
   const corner = radiusOf("sheet");

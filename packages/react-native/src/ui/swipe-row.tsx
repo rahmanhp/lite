@@ -59,11 +59,11 @@ export function SwipeRow({ leading = [], trailing = [], fullSwipe = true, childr
       const past = (n: number, limit: number) => (most !== undefined ? Math.min(n, limit ? most : 0) : n > limit ? limit + (n - limit) * 0.2 : n);
       x.value = to > 0 ? past(to, left) : -past(-to, right);
     })
-    .onEnd((event) => {
+    .onEnd((event, success) => {
       const side = x.value > 0 ? "leading" : "trailing";
       const gone = Math.abs(x.value);
       const room = side === "leading" ? left : right;
-      if (fullSwipe && room > 0 && gone > width * FULL) {
+      if (success && fullSwipe && room > 0 && gone > width * FULL) {
         x.value = withTiming(side === "leading" ? width : -width, TIMING.normal);
         runOnJS(runOuter)(side);
         return;

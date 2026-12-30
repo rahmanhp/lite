@@ -141,8 +141,8 @@ export function Kanban<Card extends KanbanCard>({ columns, cards: cardsProp, def
         held.current.finger = { x: event.absoluteX, y: event.absoluteY, dx: event.translationX, dy: event.translationY };
         follow(card.id);
       })
-      .onEnd(() => {
-        if (drag) drop(drag.id, drag.target);
+      .onEnd((_, success) => {
+        if (success && drag) drop(drag.id, drag.target);
       })
       .onFinalize(() => {
         clearInterval(held.current.timer);
