@@ -2,7 +2,7 @@ import { $, fmt, note, onMessage, rows, segmented, send } from "../../shared/ui"
 
 type Group = "hidden" | "empty" | "styles" | "variables";
 type Scope = "page" | "all";
-type Scan = Record<Group, { ids: string[]; pages: number }>;
+type Scan = Record<Group, { ids: string[]; pages: number }> & { unsure: boolean };
 const TITLE: Record<Group, string> = { hidden: "Hidden layers", empty: "Empty frames", styles: "Unused styles", variables: "Unused variables" };
 const plural = (n: number, w: string) => `${fmt(n)} ${w}${n === 1 ? "" : "s"}`;
 
@@ -43,11 +43,12 @@ onMessage<{ type: string; scan?: Scan; message?: string }>((msg) => {
   if (msg.type !== "results" || !msg.scan) return;
   const result = msg.scan;
   const all = scanned === "all";
+  if (result.unsure) $("notes").innerHTML = note("Some layers couldn’t be read, so unused variables are left out.");
   const groups = (Object.keys(TITLE) as Group[]).filter((g) => result[g].ids.length);
   if (!groups.length) {
     $("empty-title").textContent = all ? "This file is clean" : "This page is clean";
     $("empty-text").textContent = all
-      ? "No hidden layers, empty frames or unused local styles and variables."
+      ? "No hidden layers, empty frames, unused local styles or variables to remove."
       : "No hidden layers or empty frames. Scan all pages to check styles and variables too.";
     show("empty");
     return;
@@ -61,7 +62,7 @@ onMessage<{ type: string; scan?: Scan; message?: string }>((msg) => {
         g === "styles"
           ? "Local styles no layer uses"
           : g === "variables"
-            ? "Local variables nothing refers to"
+            ? "Not used here, not in a library"
             : all
               ? `On ${plural(result[g].pages, "page")}`
               : "On this page",

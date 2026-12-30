@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { buildPlugin, PLUGINS } from "../../scripts/build-figma-plugins";
 import { generate, random } from "../content-filler-id/src/content";
 import { checkText, isLarge } from "../contrast-check/src/contrast";
+import { collect, collectNode } from "../file-cleanup/src/usage";
 import { applyRule } from "../layer-renamer/src/rename";
 import { nearest, onScale, SCALE } from "../spacing-checker/src/spacing";
 import { existingStates, variantName } from "../state-generator/src/states";
@@ -132,6 +133,29 @@ describe("Spacing Checker", () => {
     expect(nearest(0)).toBe(0);
     expect(onScale(13)).toBe(false);
     expect(onScale(0)).toBe(true);
+  });
+});
+
+describe("File Cleanup", () => {
+  const alias = (id: string) => ({ type: "VARIABLE_ALIAS", id });
+  it("finds aliases at any depth and the variables a prototype sets", () => {
+    const used = new Set<string>();
+    collect([{ type: "SOLID", boundVariables: { color: alias("a") } }, null, Symbol("mixed")], used);
+    collect([{ actions: [{ type: "SET_VARIABLE", variableId: "b", variableValue: { type: "VARIABLE_ALIAS", value: alias("c") } }] }], used);
+    expect([...used]).toEqual(["a", "b", "c"]);
+  });
+  it("reads component properties only where they are", () => {
+    const used = new Set<string>();
+    const variant = {
+      type: "COMPONENT",
+      parent: { type: "COMPONENT_SET" },
+      get componentPropertyDefinitions() {
+        throw new Error("Can't read this on a variant");
+      },
+    };
+    collectNode(variant as unknown as BaseNode, used);
+    collectNode({ type: "INSTANCE", componentProperties: { Label: { boundVariables: { value: alias("d") } } } } as unknown as BaseNode, used);
+    expect([...used]).toEqual(["d"]);
   });
 });
 
