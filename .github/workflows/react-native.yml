@@ -128,7 +128,7 @@ jobs:
           curl -fsSL https://get.maestro.mobile.dev | bash
           export PATH="$HOME/.maestro/bin:$PATH"
           url="exp://u.expo.dev/933fd9c0-1666-11e7-afca-d980795c5824?runtime-version=exposdk%3A58.0.0&channel-name=production&snack=$SNACK"
-          printf 'appId: host.exp.Exponent\n---\n- launchApp\n- openLink: "%s"\n- tapOn:\n    text: "Open"\n    optional: true\n- extendedWaitUntil:\n    visible: "swipe-deck"\n    timeout: 120000\n    optional: true\n- takeScreenshot: list\n- tapOn: "swipe-deck"\n- swipe:\n    from:\n      text: "Chicken soto"\n    direction: RIGHT\n- takeScreenshot: deck\n' "$url" > snack.yaml
+          printf 'appId: host.exp.Exponent\n---\n- launchApp\n- openLink: "%s"\n- tapOn:\n    text: "Open"\n    optional: true\n- tapOn:\n    text: "Continue"\n    optional: true\n- extendedWaitUntil:\n    visible: "swipe-deck"\n    timeout: 120000\n    optional: true\n- tapOn:\n    text: "Continue"\n    optional: true\n- takeScreenshot: list\n- tapOn: "swipe-deck"\n- swipe:\n    from:\n      text: "Chicken soto"\n    direction: RIGHT\n- takeScreenshot: deck\n' "$url" > snack.yaml
           mkdir film && maestro test --test-output-dir "$PWD/film" snack.yaml || { xcrun simctl io "$device" screenshot film/end.png; exit 1; }
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
