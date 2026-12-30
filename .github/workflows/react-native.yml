@@ -21,7 +21,7 @@ on:
       mac:
         description: Which Mac image, for when one has no room
         type: choice
-        options: [macos-26, macos-15]
+        options: [macos-26, macos-15, macos-15-intel]
         default: macos-26
 
 permissions:
@@ -112,7 +112,7 @@ jobs:
           cd "$RUNNER_TEMP/bare/LiteBare/ios"
           pod install
           xcodebuild -quiet -workspace LiteBare.xcworkspace -scheme LiteBare -configuration Release -sdk iphonesimulator \
-            -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath build
+            -destination "generic/platform=iOS Simulator" ARCHS="$(uname -m)" -derivedDataPath build
       - name: Film the gestures
         run: |
           device=$(xcrun simctl list devices available | grep "iPhone" | tail -1 | grep -oE "[0-9A-F-]{36}")

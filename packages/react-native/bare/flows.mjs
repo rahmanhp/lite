@@ -27,7 +27,7 @@ const SCENES = {
   "morphing-dialog": [tap("Hills at dawn.*"), wait],
   "rolling-number": [tap("Change the number"), wait, hidden("12,480")],
   // The words of a toast and "Copied" go away by themselves: look for them in the film.
-  toast: [tap("Archive project"), drag("20%,24%", "90%,24%", 500), wait],
+  toast: [tap("Archive project"), drag("20%,91%", "90%,91%", 500), wait],
   "copy-field": [tap("Show"), see("Hide"), `- tapOn:\n    text: "Copy"\n    index: 0`, wait],
 };
 mkdirSync(folder, { recursive: true });
