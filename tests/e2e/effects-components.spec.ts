@@ -1,11 +1,9 @@
-import { expect, test, type Page } from "@playwright/test";
-import { openPage } from "./helpers";
-
-const figure = (page: Page, name: string) => page.locator(`figure[aria-label^="${name}"]`);
+import { expect, test } from "@playwright/test";
+import { example, openPage } from "./helpers";
 
 test("a marquee moves, and stops with its button", { tag: "@smoke" }, async ({ page }) => {
   await openPage(page, "/components/web/effects-and-landing/marquee");
-  const demo = figure(page, "A row of company names");
+  const demo = example(page, "A row of company names");
   const first = demo.getByText("Studio Kita").first();
   const place = () => first.evaluate((element) => element.getBoundingClientRect().x);
   const start = await place();
@@ -30,14 +28,14 @@ test("words get their color on scroll", async ({ page }) => {
 
 test("a new text rolls in and one morphs into the next", async ({ page }) => {
   await openPage(page, "/components/web/effects-and-landing/text-scramble");
-  const text = figure(page, "The letters roll");
+  const text = example(page, "The letters roll");
   await text.getByRole("button", { name: "Change the text" }).click();
   await expect(text.locator("[data-rolling]")).toBeVisible();
   await expect(text.locator("[data-rolling]")).toHaveCount(0);
   await expect(text.locator("p [aria-hidden=true]")).toHaveText("Doors open at 9:00");
 
   await openPage(page, "/components/web/effects-and-landing/text-morph");
-  const save = figure(page, "In a button").getByRole("button");
+  const save = example(page, "In a button").getByRole("button");
   await expect(save).toHaveAccessibleName("Save");
   await save.click();
   await expect(save).toHaveAccessibleName("Saving");
@@ -58,12 +56,12 @@ test("a list fills up from the top, and lines follow their ends", async ({ page 
   await expect(list.getByRole("listitem").first()).toContainText("New order");
 
   await openPage(page, "/components/web/effects-and-landing/animated-beam");
-  await expect(figure(page, "Three sources").locator("[data-slot=animated-beam] path")).toHaveCount(12);
+  await expect(example(page, "Three sources").locator("[data-slot=animated-beam] path")).toHaveCount(12);
 });
 
 test("the globe turns when people drag it", async ({ page }) => {
   await openPage(page, "/components/web/effects-and-landing/globe");
-  const globe = figure(page, "Offices around the world").getByRole("img", { name: /Offices in Jakarta/ });
+  const globe = example(page, "Offices around the world").getByRole("img", { name: /Offices in Jakarta/ });
   await globe.scrollIntoViewIfNeeded();
   await expect(globe).toBeVisible();
   const box = (await globe.boundingBox())!;

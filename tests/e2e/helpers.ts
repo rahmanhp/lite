@@ -54,3 +54,6 @@ export async function openPage(page: Page, path: string) {
     [...document.querySelectorAll("button")].every((button) => Object.keys(button).some((key) => key.startsWith("__reactProps"))),
   );
 }
+
+/** An example on a component page, by its label: the live preview at the top (a group) or a smaller one below it (a figure). */
+export const example = (page: Page, name: string | RegExp) => page.getByRole("figure", { name }).or(page.getByRole("group", { name }));

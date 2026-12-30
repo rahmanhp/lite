@@ -2,10 +2,10 @@ import { expect, test } from "@playwright/test";
 
 test("a block shows its preview, its own code and a copy button", { tag: "@smoke" }, async ({ page }) => {
   await page.goto("/blocks/web/authentication/sign-up");
-  const frame = page.getByRole("region", { name: "Sign up", exact: true });
+  const frame = page.getByRole("region", { name: "Sign up preview", exact: true });
   await expect(frame.getByRole("heading", { name: "Create your account" })).toBeVisible();
-  await expect(frame.getByRole("button", { name: "Copy Sign up code" })).toBeVisible();
   await frame.getByRole("tab", { name: "Code" }).click();
+  await expect(frame.getByRole("button", { name: "Copy Sign up code" })).toBeVisible();
   // The copied file is self-contained: example text lives in the block, not in the site's content files.
   const code = frame.getByRole("tabpanel", { name: "React" });
   await expect(code).toContainText("const content = {");
@@ -14,7 +14,7 @@ test("a block shows its preview, its own code and a copy button", { tag: "@smoke
 
 test("a block and every example follow the framework that was picked", async ({ page }) => {
   await page.goto("/blocks/web/authentication/sign-up");
-  const frame = page.getByRole("region", { name: "Sign up", exact: true });
+  const frame = page.getByRole("region", { name: "Sign up preview", exact: true });
   await frame.getByRole("tab", { name: "Code" }).click();
   await frame.getByRole("tab", { name: "Astro" }).click();
   // The block itself, not only the short file that draws it.

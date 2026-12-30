@@ -35,7 +35,7 @@ test("a card moves to another column from its menu", async ({ page }) => {
 
 test("a row moves with the keyboard", async ({ page }) => {
   await openPage(page, "/components/web/data-and-content/sortable-list");
-  const list = page.getByRole("figure").first();
+  const list = page.locator("[data-device]");
   const handle = list.getByRole("button", { name: /Read the brief/ }).first();
   await handle.focus();
   await page.keyboard.press("Space");
@@ -89,7 +89,7 @@ test("a card is thrown off the deck", async ({ page }) => {
   await page.mouse.move(from.x + 160, from.y, { steps: 8 });
   await page.mouse.up();
   await expect(card).toHaveCount(0);
-  await page.getByRole("button", { name: "Undo" }).click();
+  await page.locator("[data-device]").getByRole("button", { name: "Undo" }).click();
   await expect(card).toBeVisible();
 });
 
@@ -97,7 +97,7 @@ test("the calendar steps through the months without a jump in the text", async (
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await openPage(page, "/components/web/data-and-content/event-calendar");
-  const calendar = page.getByRole("figure").first();
+  const calendar = page.locator("[data-device]");
   await calendar.getByRole("button", { name: "Next: Month" }).click();
   await expect(calendar.getByRole("heading", { name: "January 2027" })).toBeVisible();
   // The server and the browser wrote the same dates.

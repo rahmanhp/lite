@@ -1,8 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { openPage } from "./helpers";
+import { example, openPage } from "./helpers";
 
-const figure = (page: Page, name: string) => page.getByRole("figure", { name });
 /** Checks an open layer, which the page-wide test never sees. */
 async function expectNoIssues(page: Page, selector: string) {
   await page.waitForTimeout(500);
@@ -60,7 +59,7 @@ test("a card morphs into a dialog and back", async ({ page }) => {
 
 test("selected text brings up the tools", async ({ page }) => {
   await openPage(page, "/components/web/actions/floating-toolbar");
-  const text = figure(page, "Select a few words").locator("p[role=textbox]");
+  const text = example(page, "Select a few words").locator("p[role=textbox]");
   await text.scrollIntoViewIfNeeded();
   await text.dblclick({ position: { x: 60, y: 34 } });
   const bar = page.getByRole("toolbar", { name: "Text tools" });
@@ -92,7 +91,7 @@ test("a swipe shows the actions, and a full one runs the outer", { tag: "@smoke"
 
 test("a payment needs the whole swipe", async ({ page }) => {
   await openPage(page, "/components/web/actions/swipe-to-confirm");
-  const demo = figure(page, "Pull the handle");
+  const demo = example(page, "Pull the handle");
   const handle = demo.getByRole("button", { name: "Swipe to pay $24.00" });
   await handle.scrollIntoViewIfNeeded();
   const pull = async (by: number) => {
@@ -111,7 +110,7 @@ test("a payment needs the whole swipe", async ({ page }) => {
 
 test("holding the button confirms, a short press does not", async ({ page }) => {
   await openPage(page, "/components/web/actions/hold-to-confirm");
-  const button = figure(page, "Hold the button").getByRole("button");
+  const button = example(page, "Hold the button").getByRole("button");
   await button.click({ delay: 200 });
   await expect(page.getByText("Nothing is deleted yet.")).toBeVisible();
   await button.click({ delay: 1500 });
@@ -120,7 +119,7 @@ test("holding the button confirms, a short press does not", async ({ page }) => 
 
 test("a photo is cropped into a new picture", async ({ page }) => {
   await openPage(page, "/components/web/inputs/image-cropper");
-  const demo = figure(page, "A round photo");
+  const demo = example(page, "A round photo");
   await demo.getByRole("slider", { name: "Zoom" }).press("PageUp");
   await demo.getByRole("group", { name: /Picture to crop/ }).press("ArrowRight");
   await demo.getByRole("button", { name: "Use this photo" }).click();
@@ -131,12 +130,12 @@ test("a photo is cropped into a new picture", async ({ page }) => {
 
 test("the theme toggle switches the site", async ({ page }) => {
   await openPage(page, "/components/web/actions/theme-toggle");
-  const demo = figure(page, "This one switches");
+  const demo = example(page, "This one switches");
   const before = await demo.getByRole("button").getAttribute("aria-label");
   await demo.getByRole("button").click();
   await expect(demo.getByRole("button")).not.toHaveAttribute("aria-label", before ?? "");
   await expect(page.locator("html")).toHaveAttribute("data-theme", before === "Switch to dark" ? "dark" : "light");
-  await figure(page, "Three choices").getByRole("radio", { name: "System" }).last().click();
+  await example(page, "Three choices").getByRole("radio", { name: "System" }).last().click();
   await expect(page.locator("html")).not.toHaveAttribute("data-theme", /./);
 });
 

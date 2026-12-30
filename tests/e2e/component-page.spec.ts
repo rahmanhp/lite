@@ -55,13 +55,47 @@ test.describe("Component and block pages", () => {
     await expect.poll(async () => (await preview.locator("[data-device]").boundingBox())!.width).toBeLessThanOrEqual(343);
   });
 
-  test("a part of a block opens the page of its component", async ({ page, isMobile }) => {
+  test("a part in the picture of a block opens the page of its component", async ({ page, isMobile }) => {
     // A tap picks the part; the legend has the link then.
     await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(SIGN_IN.replace("/web/", "/ios/"));
+    const preview = page.getByRole("region", { name: "Sign in preview" });
+    const field = (await preview.locator('[data-device] [data-slot="input"]').first().boundingBox())!;
+    const [x, y] = [field.x + field.width / 2, field.y + field.height / 2];
+    if (isMobile) {
+      await page.touchscreen.tap(x, y);
+      await preview.getByRole("button", { name: "Text field" }).click();
+      await page.getByRole("link", { name: "Open Text field" }).click();
+    } else {
+      await page.mouse.move(x, y);
+      await expect(preview.locator('[data-slot="preview-tip"]')).toContainText("Text field");
+      await page.mouse.click(x, y);
+    }
+    await expect(page).toHaveURL("/components/ios/forms/text-field");
+  });
+
+  test("a block on the web works in its preview", async ({ page }) => {
     await page.goto(SIGN_IN);
-    await page.getByRole("region", { name: "Sign in preview" }).getByRole("button", { name: "Sign in" }).click();
-    if (isMobile) await page.getByRole("link", { name: "Open Button" }).click();
-    await expect(page).toHaveURL(new RegExp(`${BUTTON}$`));
+    const box = page.getByRole("region", { name: "Sign in preview" }).getByRole("checkbox");
+    const before = await box.isChecked();
+    await box.click();
+    await expect(box).toBeChecked({ checked: !before });
+    await expect(page).toHaveURL(SIGN_IN);
+  });
+
+  test("every kind of page has its preview, its prompt and more pages", async ({ page }) => {
+    for (const [href, more] of [
+      ["/components/web/feedback/badge", "More components"],
+      ["/components/windows/forms/combo-box", "More components"],
+      ["/components/react-native/ai-chat/message", "More components"],
+      ["/blocks/android/shop/cart", "More blocks"],
+      ["/blocks/macos/onboarding/whats-new", "More blocks"],
+    ]) {
+      await page.goto(href);
+      await expect(page.getByRole("group", { name: "Device" }), href).toBeVisible();
+      for (const name of ["Prompt", more]) await expect(page.getByRole("heading", { name, exact: true }), href).toBeVisible();
+      await expect(page.getByRole("group", { name: "Page actions" }).getByRole("button", { name: "Copy prompt" }), href).toBeVisible();
+    }
   });
 
   test("the install box follows the package manager and the framework", async ({ page }) => {

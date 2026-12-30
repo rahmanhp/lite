@@ -1,11 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { openPage } from "./helpers";
+import { example, openPage } from "./helpers";
 
 test("a queued message can be dragged to another place", async ({ page, isMobile }) => {
   test.skip(isMobile, "dragging is checked with a mouse; the arrow keys have a unit test");
   await openPage(page, "/components/web/ai-agents-and-media/queue");
-  const demo = page.getByRole("figure", { name: /Three waiting messages/ });
+  const demo = example(page, /Three waiting messages/);
   const handles = demo.getByRole("button", { name: /^Move/ });
   await expect(handles).toHaveCount(3);
   await demo.scrollIntoViewIfNeeded();
@@ -20,7 +20,7 @@ test("a queued message can be dragged to another place", async ({ page, isMobile
 
 test("steps of a workflow are laid out and can be chosen with the keyboard", { tag: "@smoke" }, async ({ page }) => {
   await openPage(page, "/components/web/ai-agents-and-media/workflow-canvas");
-  const demo = page.getByRole("figure", { name: /A workflow with a branch/ });
+  const demo = example(page, /A workflow with a branch/);
   const steps = demo.locator(".react-flow__node");
   await expect(steps).toHaveCount(5);
   await expect(steps.last()).toBeVisible();
@@ -37,7 +37,7 @@ test("steps of a workflow are laid out and can be chosen with the keyboard", { t
 
 test("a voice recording starts, and Escape cancels it", async ({ page }) => {
   await openPage(page, "/components/web/ai-agents-and-media/voice-input");
-  const demo = page.getByRole("figure", { name: /A microphone button/ });
+  const demo = example(page, /A microphone button/);
   await demo.getByRole("button", { name: "Start talking" }).click();
   await expect(demo.getByRole("button", { name: "Finish recording" })).toBeFocused();
   await page.keyboard.press("Escape");

@@ -1,10 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { openPage } from "./helpers";
+import { example, openPage } from "./helpers";
 
 test("a phone number takes its country from the list and keeps the focus", { tag: "@smoke" }, async ({ page }) => {
   await openPage(page, "/components/web/inputs/phone-input");
-  const demo = page.getByRole("figure", { name: "A phone number in Indonesia." });
+  const demo = example(page, "A phone number in Indonesia.");
   await demo.getByRole("button").click();
   const search = page.getByRole("combobox", { name: "Search countries" });
   await expect(search).toBeFocused();
@@ -34,9 +34,10 @@ test("a mention goes into the text at the caret", async ({ page }) => {
 
 test("a signature is drawn, taken back and typed", async ({ page }) => {
   await openPage(page, "/components/web/inputs/signature-pad");
-  const demo = page.getByRole("figure", { name: "Sign with a finger or a mouse." });
+  const demo = example(page, "Sign with a finger or a mouse.");
   const pad = demo.getByRole("img", { name: "Signature" });
-  await pad.scrollIntoViewIfNeeded();
+  // To the middle: on a phone "On this page" lies over the bottom of the screen.
+  await pad.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
   const box = await pad.boundingBox();
   if (!box) throw new Error("The pad has no box");
   await page.mouse.move(box.x + 40, box.y + 60);
@@ -53,7 +54,7 @@ test("a signature is drawn, taken back and typed", async ({ page }) => {
 
 test("the rich text editor formats, links and follows Markdown", { tag: "@smoke" }, async ({ page }) => {
   await openPage(page, "/components/web/inputs/rich-text-editor");
-  const demo = page.getByRole("figure", { name: "An empty editor." });
+  const demo = example(page, "An empty editor.");
   const text = demo.getByRole("textbox", { name: "Description" });
   await text.click();
   await page.keyboard.type("## Plan");
@@ -74,7 +75,7 @@ test("the rich text editor formats, links and follows Markdown", { tag: "@smoke"
 
 test("a wrong PIN is refused and emptied, the right one unlocks", async ({ page }) => {
   await openPage(page, "/components/web/inputs/keypad");
-  const demo = page.getByRole("figure", { name: "A PIN of four digits." });
+  const demo = example(page, "A PIN of four digits.");
   const pin = demo.getByRole("group", { name: "PIN" });
   await pin.getByRole("button", { name: "9" }).click();
   await page.keyboard.type("999");

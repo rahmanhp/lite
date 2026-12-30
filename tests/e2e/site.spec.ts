@@ -50,7 +50,9 @@ test("a category opens in place on the Components page", async ({ page }) => {
 
 test("a native block shows its own code", async ({ page }) => {
   await openPage(page, "/blocks/windows/authentication/sign-in");
-  await expect(page.locator("main figure pre")).toContainText("LiteSignInBlock.xaml.cs");
+  const preview = page.getByRole("region", { name: "Sign in preview" });
+  await preview.getByRole("tab", { name: "Code" }).click();
+  await expect(preview.locator("pre").first()).toContainText("LiteSignInBlock");
 });
 
 test("a sidebar link opens the page without loading the site again", { tag: "@smoke" }, async ({ page, isMobile }) => {
