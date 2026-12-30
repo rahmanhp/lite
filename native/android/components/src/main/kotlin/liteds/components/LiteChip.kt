@@ -3,6 +3,7 @@ package liteds.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.FilterChip
@@ -52,7 +53,7 @@ public fun LiteFilterChip(
     FilterChip(
         selected = selected,
         onClick = onClick,
-        label = label,
+        label = { DisableSelection(label) },
         modifier = modifier,
         enabled = enabled,
         leadingIcon = leadingIcon ?: check,
@@ -89,7 +90,7 @@ public fun LiteAssistChip(
     val colors = LiteTheme.colors
     AssistChip(
         onClick = onClick,
-        label = label,
+        label = { DisableSelection(label) },
         modifier = modifier,
         enabled = enabled,
         leadingIcon = leadingIcon,
@@ -125,7 +126,7 @@ public fun LiteInputChip(
     InputChip(
         selected = selected,
         onClick = onClick,
-        label = label,
+        label = { DisableSelection(label) },
         modifier = modifier,
         enabled = enabled,
         avatar = avatar,
@@ -163,7 +164,7 @@ public fun LiteSuggestionChip(
     val colors = LiteTheme.colors
     SuggestionChip(
         onClick = onClick,
-        label = label,
+        label = { DisableSelection(label) },
         modifier = modifier,
         enabled = enabled,
         icon = icon,

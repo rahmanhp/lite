@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
@@ -47,20 +48,22 @@ public fun LiteButton(
     content: @Composable RowScope.() -> Unit,
 ) {
     val colors = buttonColors(variant, destructive)
+    // In a message, holding a finger on a button must not select its words.
+    val words: @Composable RowScope.() -> Unit = { DisableSelection { content() } }
     when (variant) {
         LiteButtonVariant.Filled -> Button(
             onClick, modifier, enabled,
             colors = colors,
             contentPadding = contentPadding ?: ButtonDefaults.ContentPadding,
             interactionSource = interactionSource,
-            content = content,
+            content = words,
         )
         LiteButtonVariant.Tonal -> FilledTonalButton(
             onClick, modifier, enabled,
             colors = colors,
             contentPadding = contentPadding ?: ButtonDefaults.ContentPadding,
             interactionSource = interactionSource,
-            content = content,
+            content = words,
         )
         LiteButtonVariant.Outlined -> OutlinedButton(
             onClick, modifier, enabled,
@@ -68,14 +71,14 @@ public fun LiteButton(
             border = BorderStroke(LiteBorder.Default, if (enabled) LiteTheme.colors.lineStrong else LiteTheme.colors.line),
             contentPadding = contentPadding ?: ButtonDefaults.ContentPadding,
             interactionSource = interactionSource,
-            content = content,
+            content = words,
         )
         LiteButtonVariant.Text -> TextButton(
             onClick, modifier, enabled,
             colors = colors,
             contentPadding = contentPadding ?: ButtonDefaults.TextButtonContentPadding,
             interactionSource = interactionSource,
-            content = content,
+            content = words,
         )
     }
 }

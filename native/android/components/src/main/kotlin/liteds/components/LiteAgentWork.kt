@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -224,30 +225,32 @@ public fun LiteTaskList(tasks: List<LiteTask>, modifier: Modifier = Modifier, ti
     val done = tasks.count { it.status == LiteWorkStatus.Done || it.status == LiteWorkStatus.Skipped }
     val now = tasks.find { it.status == LiteWorkStatus.Running } ?: tasks.find { it.status == LiteWorkStatus.Waiting }
     ChatCard(modifier.semantics { isTraversalGroup = true }) {
-        Row(
-            Modifier.fillMaxWidth().disclosure(open) { open = it }.heightIn(min = LitePlatform.SizeTarget).padding(horizontal = LiteSpace.S4),
-            horizontalArrangement = Arrangement.spacedBy(LiteSpace.S3),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(title ?: labels.tasks, color = colors.fg, style = MaterialTheme.typography.titleMedium)
-            Text(
-                if (open) "" else now?.title.orEmpty(),
-                Modifier.weight(1f),
-                colors.fgMuted,
-                overflow = TextOverflow.Ellipsis,
-                maxLines = 1,
-                style = MaterialTheme.typography.bodySmall,
-            )
-            Text(
-                count(done, tasks.size),
-                Modifier.semantics {
-                    contentDescription = labels.tasksDone(done, tasks.size)
-                    liveRegion = LiveRegionMode.Polite
-                },
-                colors.fgMuted,
-                style = MaterialTheme.typography.bodySmall,
-            )
-            Chevron(open)
+        DisableSelection {
+            Row(
+                Modifier.fillMaxWidth().disclosure(open) { open = it }.heightIn(min = LitePlatform.SizeTarget).padding(horizontal = LiteSpace.S4),
+                horizontalArrangement = Arrangement.spacedBy(LiteSpace.S3),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(title ?: labels.tasks, color = colors.fg, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    if (open) "" else now?.title.orEmpty(),
+                    Modifier.weight(1f),
+                    colors.fgMuted,
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Text(
+                    count(done, tasks.size),
+                    Modifier.semantics {
+                        contentDescription = labels.tasksDone(done, tasks.size)
+                        liveRegion = LiveRegionMode.Polite
+                    },
+                    colors.fgMuted,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Chevron(open)
+            }
         }
         val part by animateFloatAsState(if (tasks.isEmpty()) 0f else done.toFloat() / tasks.size, tween(LitePlatform.MotionSlower), label = "done")
         val tone by animateColorAsState(

@@ -30,6 +30,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -117,29 +118,31 @@ public fun LiteReasoning(
         if (thinking) thought = true else if (thought && !chosen) open = false
     }
     Column(modifier.fillMaxWidth()) {
-        Row(
-            Modifier
-                .clip(RoundedCornerShape(LiteRadius.Md))
-                .disclosure(open) {
-                    open = it
-                    chosen = true
+        DisableSelection {
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(LiteRadius.Md))
+                    .disclosure(open) {
+                        open = it
+                        chosen = true
+                    }
+                    .heightIn(min = LitePlatform.SizeTarget),
+                horizontalArrangement = Arrangement.spacedBy(LiteSpace.S2),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (thinking) {
+                    Working()
+                } else {
+                    Icon(ChatIcons.Brain, contentDescription = null, modifier = Modifier.size(LitePlatform.IconControl), tint = colors.fgMuted)
                 }
-                .heightIn(min = LitePlatform.SizeTarget),
-            horizontalArrangement = Arrangement.spacedBy(LiteSpace.S2),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (thinking) {
-                Working()
-            } else {
-                Icon(ChatIcons.Brain, contentDescription = null, modifier = Modifier.size(LitePlatform.IconControl), tint = colors.fgMuted)
+                Text(
+                    if (thinking) labels.thinking else if (seconds == null) labels.thought else labels.thoughtFor(seconds),
+                    Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    color = colors.fgMuted,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Chevron(open)
             }
-            Text(
-                if (thinking) labels.thinking else if (seconds == null) labels.thought else labels.thoughtFor(seconds),
-                Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                color = colors.fgMuted,
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            Chevron(open)
         }
         Details(open) {
             Row(Modifier.padding(top = LiteSpace.S1).height(IntrinsicSize.Min)) {
@@ -183,33 +186,35 @@ public fun LiteToolCall(
     val hasMore = input != null || output != null
     var open by rememberSaveable { mutableStateOf(initiallyOpen) }
     ChatCard(modifier) {
-        Row(
-            Modifier.fillMaxWidth().then(if (hasMore) Modifier.disclosure(open) { open = it } else Modifier),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        DisableSelection {
             Row(
-                Modifier
-                    .weight(1f)
-                    .padding(horizontal = 14.dp, vertical = LiteSpace.S3)
-                    .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-                horizontalArrangement = Arrangement.spacedBy(LiteSpace.S3),
+                Modifier.fillMaxWidth().then(if (hasMore) Modifier.disclosure(open) { open = it } else Modifier),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconTile(
-                    when (status) {
-                        LiteToolCallStatus.Running -> null
-                        LiteToolCallStatus.Done -> ChatIcons.Wrench
-                        LiteToolCallStatus.Error -> ChatIcons.WarningCircle
-                    },
-                    container = if (error) colors.dangerSubtle else colors.muted,
-                    tint = if (error) colors.danger else colors.fgMuted,
-                )
-                NameAndDetails(name, details, Modifier.weight(1f), if (error) colors.danger else colors.fgMuted)
+                Row(
+                    Modifier
+                        .weight(1f)
+                        .padding(horizontal = 14.dp, vertical = LiteSpace.S3)
+                        .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+                    horizontalArrangement = Arrangement.spacedBy(LiteSpace.S3),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    IconTile(
+                        when (status) {
+                            LiteToolCallStatus.Running -> null
+                            LiteToolCallStatus.Done -> ChatIcons.Wrench
+                            LiteToolCallStatus.Error -> ChatIcons.WarningCircle
+                        },
+                        container = if (error) colors.dangerSubtle else colors.muted,
+                        tint = if (error) colors.danger else colors.fgMuted,
+                    )
+                    NameAndDetails(name, details, Modifier.weight(1f), if (error) colors.danger else colors.fgMuted)
+                }
+                if (error && onRetry != null) {
+                    LiteButton(onRetry, Modifier.padding(end = 14.dp), variant = LiteButtonVariant.Outlined) { Text(labels.retry) }
+                }
+                if (hasMore) Box(Modifier.padding(end = 14.dp)) { Chevron(open) }
             }
-            if (error && onRetry != null) {
-                LiteButton(onRetry, Modifier.padding(end = 14.dp), variant = LiteButtonVariant.Outlined) { Text(labels.retry) }
-            }
-            if (hasMore) Box(Modifier.padding(end = 14.dp)) { Chevron(open) }
         }
         if (hasMore) {
             Details(open && hasMore, Modifier.padding(start = 14.dp, end = 14.dp, bottom = LiteSpace.S3)) {
@@ -358,15 +363,17 @@ public fun LiteClarifyingQuestion(
             ) {
                 answers.forEachIndexed { index, answer ->
                     val on = index in chosen
-                    Answer(
-                        answer,
-                        on,
-                        if (multiple) {
-                            Modifier.toggleable(on, role = Role.Checkbox) { chosen = if (it) chosen + index else chosen - index }
-                        } else {
-                            Modifier.selectable(on, role = Role.RadioButton) { chosen = listOf(index) }
-                        },
-                    )
+                    DisableSelection {
+                        Answer(
+                            answer,
+                            on,
+                            if (multiple) {
+                                Modifier.toggleable(on, role = Role.Checkbox) { chosen = if (it) chosen + index else chosen - index }
+                            } else {
+                                Modifier.selectable(on, role = Role.RadioButton) { chosen = listOf(index) }
+                            },
+                        )
+                    }
                 }
             }
             Row(Modifier.fillMaxWidth()) {
