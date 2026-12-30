@@ -14,11 +14,16 @@ on:
         description: For "snack", the id of a Snack to open in Expo Go on an iPhone simulator
         type: string
         default: ""
+      only:
+        description: Film only these scenes, such as "toast, carousel"
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 env:
+  ONLY: ${{ inputs.only }}
   MAESTRO_CLI_NO_ANALYTICS: 1
   # A simulator that has just started is slow.
   MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000
@@ -66,7 +71,7 @@ jobs:
       - name: Film the gestures
         run: |
           curl -fsSL https://get.maestro.mobile.dev | bash
-          PATH="$HOME/.maestro/bin:$ANDROID_HOME/platform-tools:$PATH" packages/react-native/bare/film.sh "$RUNNER_TEMP/film" com.litebare
+          PATH="$HOME/.maestro/bin:$ANDROID_HOME/platform-tools:$PATH" packages/react-native/bare/film.sh "$RUNNER_TEMP/film" com.litebare "$ONLY"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -104,7 +109,7 @@ jobs:
           app="$RUNNER_TEMP/bare/LiteBare/ios/build/Build/Products/Release-iphonesimulator/LiteBare.app"
           xcrun simctl install "$device" "$app"
           curl -fsSL https://get.maestro.mobile.dev | bash
-          PATH="$HOME/.maestro/bin:$PATH" packages/react-native/bare/film.sh "$RUNNER_TEMP/film" "$(defaults read "$app/Info" CFBundleIdentifier)"
+          PATH="$HOME/.maestro/bin:$PATH" packages/react-native/bare/film.sh "$RUNNER_TEMP/film" "$(defaults read "$app/Info" CFBundleIdentifier)" "$ONLY"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
