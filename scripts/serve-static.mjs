@@ -1,7 +1,8 @@
 /**
  * `npm run start`: serves the static export in `out/` the way Vercel does, for the e2e tests and a local look. URLs have
  * no `.html` (one with it is a 404), redirects and rewrites come from `vercel.json`, and an unknown URL gets `404.html`
- * with status 404.
+ * with status 404. Byte ranges work too: without them a browser keeps the connection of an audio or video file open, and
+ * the page never gets quiet.
  */
 import fs from "node:fs";
 import http from "node:http";
@@ -20,8 +21,11 @@ const TYPES = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".ico": "image/x-icon",
+  ".jpg": "image/jpeg",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".mp3": "audio/mpeg",
+  ".mp4": "video/mp4",
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
@@ -50,11 +54,22 @@ http
     const candidates = wanted.endsWith(".html") ? [] : [wanted, `${wanted}.html`];
     const found = wanted.startsWith(root + path.sep) && candidates.find(isFile);
     const file = found || path.join(root, "404.html");
-    response.writeHead(found ? 200 : 404, {
+    const { size } = fs.statSync(file);
+    const range = found && /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? "");
+    const start = range ? Number(range[1]) : 0;
+    const end = range && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (range && start > end) {
+      response.writeHead(416, { "Content-Range": `bytes */${size}` }).end();
+      return;
+    }
+    response.writeHead(found ? (range ? 206 : 200) : 404, {
+      "Accept-Ranges": "bytes",
+      "Content-Length": end - start + 1,
+      ...(range && { "Content-Range": `bytes ${start}-${end}/${size}` }),
       "Content-Type": TYPES[path.extname(file)] ?? "application/octet-stream",
       "Cache-Control": pathname.startsWith("/_next/static/") ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate",
     });
-    if (request.method === "HEAD") response.end();
-    else fs.createReadStream(file).pipe(response);
+    if (request.method === "HEAD" || size === 0) response.end();
+    else fs.createReadStream(file, { start, end }).on("error", () => response.destroy()).pipe(response);
   })
   .listen(port, () => console.log(`Serving out/ on http://localhost:${port}`));

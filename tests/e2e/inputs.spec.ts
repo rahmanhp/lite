@@ -88,6 +88,8 @@ const section = (page: Page, id: string) => page.locator(`#${id}`);
 
 for (const colorScheme of ["light", "dark"] as const) {
   test(`open inputs have no WCAG 2.1 A/AA violations (${colorScheme})`, async ({ page }) => {
+    // Ten scans of a long page: close to the normal 30 seconds on GitHub's machines.
+    test.slow();
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await openPage(page, "/preview");
     const scan = async (selector: string) => {

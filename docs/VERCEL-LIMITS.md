@@ -29,6 +29,8 @@ The limits themselves can't be changed on Hobby. What we can change is how much 
    `vercel.json` brings its address back. **Don't skip this one**, or Search Console loses the site.
 7. `next start` doesn't work with an export. `npm run start` runs `scripts/serve-static.mjs`, which serves `out/` like
    Vercel; Playwright uses it. In `ci.yml` the build that goes to the e2e machines is `out`, not `.next`.
+   The server must answer byte ranges (it does): without them a page with audio or video stays busy for 15 seconds in a
+   test browser, and its tests run out of time.
 
 It only works when nothing runs per request: no middleware, no `next/image` optimizer, no server actions, no route that
 reads the request.
