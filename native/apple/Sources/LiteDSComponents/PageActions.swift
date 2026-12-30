@@ -517,7 +517,7 @@ public struct LiteSwipeToConfirm: View {
       .contentShape(Circle())
       .offset(x: Self.edge + room * place)
       .gesture(drag(room), including: isEnabled && phase == .ready ? .all : .none) {
-        if phase == .ready, place > 0 { withAnimation(LiteTokens.Spring.snappy) { place = 0 } }
+        if phase == .ready, self.place > 0 { withAnimation(LiteTokens.Spring.snappy) { self.place = 0 } }
       }
       .simultaneousGesture(TapGesture().onEnded(shake), including: isEnabled && phase == .ready ? .all : .none)
     }
