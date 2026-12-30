@@ -58,6 +58,7 @@ docs/            # Release checklist, SEO notes, archived notes
 | [`TESTING.md`](./TESTING.md) | Automated tests and the manual checklist |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Release notes |
 | [`docs/RELEASE-CHECKLIST.md`](./docs/RELEASE-CHECKLIST.md) | Checklist for the next release |
+| [`docs/VERCEL-LIMITS.md`](./docs/VERCEL-LIMITS.md) | How the site stays inside Vercel's free limits, step by step for the other repos |
 | [`docs/SEO.md`](./docs/SEO.md) | Routes, metadata, structured data and what to update |
 | `CLAUDE.md`, `NOTES.md` | Working rules for Claude |
 

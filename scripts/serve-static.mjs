@@ -1,6 +1,7 @@
 /**
  * `npm run start`: serves the static export in `out/` the way Vercel does, for the e2e tests and a local look. URLs have
- * no `.html`, the redirects come from `vercel.json`, and an unknown URL gets `404.html` with status 404.
+ * no `.html` (one with it is a 404), redirects and rewrites come from `vercel.json`, and an unknown URL gets `404.html`
+ * with status 404.
  */
 import fs from "node:fs";
 import http from "node:http";
@@ -11,8 +12,9 @@ const port = Number(flag > 0 ? process.argv[flag + 1] : (process.env.PORT ?? 300
 const root = path.resolve("out");
 if (!fs.existsSync(root)) throw new Error("No out/ folder. Run `npm run build` first.");
 
-const { redirects = [] } = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
+const { redirects = [], rewrites = [] } = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
 const redirectTo = new Map(redirects.map((one) => [one.source, one]));
+const rewriteTo = new Map(rewrites.map((one) => [one.source, one.destination]));
 
 const TYPES = {
   ".css": "text/css; charset=utf-8",
@@ -44,8 +46,9 @@ http
       response.writeHead(redirect.permanent ? 308 : 307, { Location: redirect.destination }).end();
       return;
     }
-    const wanted = path.join(root, pathname === "/" ? "index.html" : pathname);
-    const found = wanted.startsWith(root + path.sep) && [wanted, `${wanted}.html`].find(isFile);
+    const wanted = path.join(root, pathname === "/" ? "index" : (rewriteTo.get(pathname) ?? pathname));
+    const candidates = wanted.endsWith(".html") ? [] : [wanted, `${wanted}.html`];
+    const found = wanted.startsWith(root + path.sep) && candidates.find(isFile);
     const file = found || path.join(root, "404.html");
     response.writeHead(found ? 200 : 404, {
       "Content-Type": TYPES[path.extname(file)] ?? "application/octet-stream",

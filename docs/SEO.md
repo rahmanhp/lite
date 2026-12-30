@@ -23,7 +23,7 @@ Planned (each its own page, added with the full release): `/tools/palette`, `/to
 | JSON-LD builders | `src/lib/seo.ts` |
 | Sitemap / robots / manifest | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/manifest.ts` |
 | Release date (sitemap `lastModified`) | `CHANGELOG.md` via `src/lib/release.ts` |
-| Open Graph image (1200×630, generated) | `src/app/opengraph-image.tsx` |
+| Open Graph image (1200×630, generated) | `src/app/og.png/route.tsx` |
 | Favicon (Lite mark, Auto) / Apple icon / manifest icons | `src/app/icon.svg`, `src/app/apple-icon.png`, `public/icon-*.png`, `public/favicon.ico` (fallback) |
 | IndexNow key / submission | `public/5ca681ef0edb2a2edeac7f938cd55cd6.txt`, `.github/workflows/indexnow.yml` |
 | 404 page (`noindex`, added by Next.js) | `src/app/not-found.tsx` |
@@ -39,7 +39,8 @@ Planned (each its own page, added with the full release): `/tools/palette`, `/to
 ## Search Console
 
 Verified with Google's HTML file: `public/google15f00b94d0e2a82c.html`, served at
-`https://litedesignsystem.vercel.app/google15f00b94d0e2a82c.html` (an e2e test checks it). Keep the file even after
+`https://litedesignsystem.vercel.app/google15f00b94d0e2a82c.html` (an e2e test checks it). A static export drops `.html` from URLs,
+so a rewrite in `vercel.json` keeps this address. Keep the file even after
 verification succeeds: Google re-checks it. A meta tag also works: `googleSiteVerification` in `src/lib/site.ts`
 (or `GOOGLE_SITE_VERIFICATION` in Vercel). Once verified, submit `https://litedesignsystem.vercel.app/sitemap.xml`.
 

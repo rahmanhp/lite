@@ -15,13 +15,13 @@ dev ──▶ staging ──▶ main
 
 | Branch    | Purpose                    | Deploys to |
 | --------- | -------------------------- | ---------- |
-| `dev`     | Daily work, fixes, testing | Vercel preview, https://litedesignsystem-dev.vercel.app |
+| `dev`     | Daily work, fixes, testing | Vercel preview for commits marked `[preview]`, https://litedesignsystem-dev.vercel.app |
 | `staging` | Release candidate buffer   | Vercel preview, https://litedesignsystem-staging.vercel.app |
 | `main`    | Production                 | https://litedesignsystem.vercel.app |
 
 `dev` is the default branch, and these three are the only branches: no other branch is ever created or pushed.
-Develop, fix and test only on `dev`; a push there only creates a Vercel preview, and that preview is where
-changes get checked. `staging` is
+Develop, fix and test only on `dev`; a push there with `[preview]` in the last commit message
+creates a Vercel preview, and that preview is where changes get checked. `staging` is
 updated only by `checkpoint` and `main` only by `deploy`, each after Rahman's go-ahead.
 Fixes to a feature that has not reached production go into the pending release, not a separate patch version.
 
@@ -50,7 +50,8 @@ npx playwright install chromium
 | -------------------- | ------------ |
 | `npm run dev`        | Development server |
 | `npm run build`      | Production build |
-| `npm run start`      | Serves the production build |
+| `npm run start`      | Serves the production build (`out/`) the way Vercel does |
+| `npm run nav`        | Writes `src/content/docs/nav-tree.json` from `nav.ts`; run it after a change to the docs tree |
 | `npm run lint`       | ESLint (Next.js and React rules) |
 | `npm run typecheck`  | TypeScript, whole project (`next typegen` first, so the route types such as `LayoutProps` exist without a build) |
 | `npm test`           | Unit tests (Vitest) |
@@ -72,8 +73,9 @@ those widths for horizontal scroll; the browser check is for how it looks and mo
 E2e runs in GitHub Actions: the smoke set on a push to `dev`, the full suite on a push to `staging` (see
 [TESTING.md](TESTING.md)). `staging` must be green before a release goes to `main`.
 
-Vercel skips a preview build when the commits since the branch's last deployment change only `*.md` files or
-`docs/` (`ignoreCommand` in `vercel.json`); production always builds. This keeps Deployment Storage (a Hobby limit) low.
+Vercel builds `dev` only when the last commit message of a push contains `[preview]` (`ignoreCommand` in `vercel.json`);
+`staging` and `main` always build. This and the static export keep the Hobby limits in reach, see
+[docs/VERCEL-LIMITS.md](docs/VERCEL-LIMITS.md).
 
 ## Commits
 
@@ -230,11 +232,11 @@ typescript-eslint (via eslint-config-next) does not support TypeScript 7 yet.
 **E2E tests fail locally with "Executable doesn't exist".** Run `npx playwright install chromium`. On a machine
 that already has Chromium elsewhere, point to it instead: `PLAYWRIGHT_CHROMIUM_PATH=/path/to/chrome npm run test:e2e`.
 
-**Stale build output.** Remove `.next` and build again:
+**Stale build output.** Remove `.next` and `out` and build again:
 
 ```bash
-rm -rf .next          # macOS / Linux
-rmdir /s /q .next     # Windows
+rm -rf .next out       # macOS / Linux
+rmdir /s /q .next out   # Windows
 ```
 
 ## Reset version

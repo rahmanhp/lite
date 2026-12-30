@@ -47,5 +47,11 @@
       "destination": "/resources/figma-kits",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/google15f00b94d0e2a82c.html",
+      "destination": "/google15f00b94d0e2a82c"
+    }
   ]
 }
