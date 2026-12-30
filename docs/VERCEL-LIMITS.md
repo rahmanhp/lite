@@ -66,11 +66,11 @@ Use `[preview]` when there is something for Rahman to look at, or something that
 
 These are per project, and Rahman sets them (the Vercel connector may not change them).
 
-1. **Block AI crawlers.** Project → Firewall → Rules → Bot Management → AI Bots → Configure: **AI Crawlers = Deny**, **AI
-   Assistants = Allow**, then Review Changes → Publish. Crawlers collect pages to train models. Assistants open a page
+1. **Block AI crawlers.** Project → Firewall → **Bot Management** (its own item in the Firewall sidebar, not on the
+   Rules page) → AI Bots → Configure: **AI Crawlers = Deny**, **AI Assistants = Allow**, then Review Changes → Publish. Crawlers collect pages to train models. Assistants open a page
    because a person asked. Google and other search engines are in neither group.
-2. **Keep previews 14 days.** Project → Settings → Build and Deployment → Deployment Retention Policy: **Pre-Production =
-   14 days**, Production stays as it is, Save. The newest preview of `dev` and `staging` stays longer than that: Vercel
+2. **Keep previews 1 day.** Project → Settings → Build and Deployment → Deployment Retention Policy: **Pre-Production =
+   1 day** (Rahman's choice), Production stays as it is, Save. The newest preview of `dev` and `staging` stays longer than that: Vercel
    keeps the latest Ready deployment of a branch that has its own domain, and skipped builds don't change this.
 
 ## How to check
