@@ -5,6 +5,7 @@ import "@liteds/fonts/sans.css";
 import "@liteds/fonts/mono.css";
 import "./globals.css";
 
+import { ScrollBars } from "@/components/site/scroll-bars";
 import { KEYBOARD_SCRIPT } from "@/lib/keyboard";
 import { FAVICON_SCRIPT, THEME_SCRIPT } from "@/lib/theme";
 import { en as copy } from "@/content/en";
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="min-h-dvh bg-bg text-body text-fg antialiased">
         {children}
+        <ScrollBars />
         {/* Cookieless, anonymous page views and Core Web Vitals (Vercel). */}
         <Analytics />
         <SpeedInsights />

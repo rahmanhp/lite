@@ -6,6 +6,57 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * Site only: the scroll bars are drawn over the content (`src/components/site/scroll-bars.tsx`), so an area keeps its width
+ * when it starts to scroll. Touch screens have such bars already; without scripts or in forced colors the browser's stay.
+ */
+[data-scroll-bar] {
+  display: none;
+}
+@media (scripting: enabled) and (pointer: fine) and (forced-colors: none) {
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+  [data-scroll-bar] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    display: block;
+    padding: 2px;
+    background-color: currentColor;
+    background-clip: content-box;
+    border-radius: var(--radius-full);
+    opacity: 0;
+    pointer-events: none;
+    touch-action: none;
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+  [data-scroll-bar="x"] {
+    height: 10px;
+  }
+  [data-scroll-bar="y"] {
+    width: 10px;
+  }
+  [data-scroll-bar][data-on] {
+    opacity: 0.35;
+    pointer-events: auto;
+  }
+  [data-scroll-bar][data-on]:is(:hover, :active) {
+    opacity: 0.6;
+  }
+}
+@media print {
+  [data-scroll-bar] {
+    display: none !important;
+  }
+}
+
 /* Code highlighting (build time, `src/lib/highlight.tsx`): every token color is a Lite color token. */
 :root {
   --liteds-code-foreground: var(--color-fg);
