@@ -92,7 +92,7 @@ export function Globe({ markers = NONE, arcs = NONE, speed = 1, longitude = 105,
       {!ready && <span className="absolute inset-[10%] rounded-full border border-line bg-surface" />}
       <canvas
         ref={ref}
-        className={cn("absolute inset-0 size-full cursor-grab touch-pan-y opacity-0 transition-opacity duration-(--duration-slowest) active:cursor-grabbing", ready && "opacity-100")}
+        className={cn("absolute inset-0 size-full cursor-grab touch-pan-y opacity-0 transition-opacity select-none duration-(--duration-slowest) active:cursor-grabbing", ready && "opacity-100")}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
           turn.current.grab = { x: event.clientX, y: event.clientY, phi: turn.current.phi, theta: turn.current.theta };

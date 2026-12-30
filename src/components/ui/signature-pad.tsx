@@ -132,7 +132,7 @@ export function SignaturePad({ onValueChange, disabled = false, labels, classNam
           {l.clear}
         </Button>
       </div>
-      <div className="@container relative aspect-3/1 overflow-hidden rounded-lg border border-line bg-bg transition-colors hover:border-line-strong has-[input:focus-visible]:border-link has-[input:focus-visible]:ring-1 has-[input:focus-visible]:ring-link">
+      <div className="@container relative aspect-3/1 overflow-hidden rounded-lg border border-line bg-bg transition-colors select-none hover:border-line-strong has-[input:focus-visible]:border-link has-[input:focus-visible]:ring-1 has-[input:focus-visible]:ring-link">
         <span aria-hidden="true" className="absolute inset-x-6 bottom-[22%] h-px bg-line-strong" />
         {mode === "draw" ? (
           <>

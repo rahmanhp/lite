@@ -127,7 +127,7 @@ function onDivKeydown(event: KeyboardEvent) {
         }"
         :class="
           cn(
-            'absolute inset-0 overflow-hidden rounded-xl border border-line bg-bg text-left shadow-md select-none',
+            'absolute inset-0 overflow-hidden rounded-xl border border-line bg-bg text-left shadow-md select-none [&_img]:pointer-events-none',
             left.indexOf(card) < 0 && 'pointer-events-none opacity-0',
             left.indexOf(card) === 0 && 'cursor-grab touch-pan-y active:cursor-grabbing',
             !(left.indexOf(card) === 0 && drag) && 'transition-[transform,opacity] duration-(--duration-slower) ease-out',

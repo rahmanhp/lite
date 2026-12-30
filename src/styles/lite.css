@@ -440,6 +440,51 @@ body {
     outline: 2px solid var(--color-ring);
     outline-offset: 2px;
   }
+
+  /* Holding a finger on something to press must not select its words. Text to copy inside it asks for it with `select-text`. */
+  :where(
+    button,
+    summary,
+    a[data-slot="button"],
+    [role="button"],
+    [role="tab"],
+    [role="option"],
+    [role^="menuitem"],
+    [role="radio"],
+    [role="switch"],
+    [role="checkbox"]
+  ) {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  :where(input, textarea, [contenteditable]:not([contenteditable="false"])) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Safari on iPhone zooms the page into a field with text under 16px. Only Safari on a phone or tablet knows this property. */
+  @supports (-webkit-touch-callout: none) {
+    :where(
+      input:not([type="checkbox"], [type="radio"], [type="range"]),
+      textarea,
+      select,
+      [contenteditable]:not([contenteditable="false"])
+    ),
+    :where([data-slot="mention-input"] > div) {
+      --text-small: 1rem;
+      --text-caption: 1rem;
+      --text-code: 1rem;
+    }
+
+    :where(
+      input:not([type="checkbox"], [type="radio"], [type="range"]),
+      textarea,
+      select
+    ) {
+      font-size: max(1rem, 1em);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

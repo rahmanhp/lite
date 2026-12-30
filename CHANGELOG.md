@@ -31,6 +31,7 @@ All notable changes to this project will be documented in this file. See [standa
 ### Bug Fixes
 
 * On Home, the header no longer runs off the page between 1025 and 1326px wide, so search and the Figma kit button stay in view
+* Holding a finger on a button no longer selects its words, and Safari on iPhone no longer zooms in when people tap a field
 * The token tables of the native components match what the components use, such as the outline of a checkbox and the color of a selected tab
 
 ## [0.0.2](https://litedesignsystem.vercel.app) (2026-12-24)

@@ -115,7 +115,7 @@ export function SwipeDeck({ cards, onSwipe, onUndo, empty, icons, labels, classN
                     : `translateY(${place * 10}px) scale(${1 - place * 0.04})`,
               }}
               className={cn(
-                "absolute inset-0 overflow-hidden rounded-xl border border-line bg-bg text-left shadow-md select-none",
+                "absolute inset-0 overflow-hidden rounded-xl border border-line bg-bg text-left shadow-md select-none [&_img]:pointer-events-none",
                 out && "pointer-events-none opacity-0",
                 isTop && "cursor-grab touch-pan-y active:cursor-grabbing",
                 !(isTop && drag) && "transition-[transform,opacity] duration-(--duration-slower) ease-out",

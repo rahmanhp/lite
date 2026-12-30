@@ -109,7 +109,7 @@ function onCanvasPointermove(event: PointerEvent) {
       ref="root"
       :class="
         cn(
-          'absolute inset-0 size-full cursor-grab touch-pan-y opacity-0 transition-opacity duration-(--duration-slowest) active:cursor-grabbing',
+          'absolute inset-0 size-full cursor-grab touch-pan-y opacity-0 transition-opacity select-none duration-(--duration-slowest) active:cursor-grabbing',
           ready && 'opacity-100',
         )
       "

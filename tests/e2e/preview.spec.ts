@@ -175,3 +175,24 @@ for (const colorScheme of ["light", "dark"] as const) {
     }
   });
 }
+
+test("a long press never selects the words of a button, and fields can still be selected", async ({
+  page,
+}) => {
+  await openPage(page, "/preview");
+  const select = (one: Element) => getComputedStyle(one).userSelect;
+  const pressable = await page
+    .locator("button, [data-slot=button], [role=tab]")
+    .evaluateAll((all) =>
+      all
+        .filter((one) => getComputedStyle(one).userSelect !== "none")
+        .map((one) => one.outerHTML.slice(0, 120)),
+    );
+  expect(pressable).toEqual([]);
+  expect(
+    await page
+      .locator("input[type=text], input:not([type]), textarea")
+      .first()
+      .evaluate(select),
+  ).toBe("text");
+});

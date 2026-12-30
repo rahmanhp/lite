@@ -18,7 +18,7 @@ export type ImageCompareProps = Omit<ComponentProps<"div">, "children"> & {
   labels?: Partial<typeof LABELS>;
 };
 
-const LAYER = "absolute inset-0 [&>*]:size-full [&>img]:object-cover";
+const LAYER = "absolute inset-0 [&>*]:size-full [&>img]:pointer-events-none [&>img]:object-cover";
 const TAG = "absolute top-3 rounded-sm bg-material-scrim px-2 py-1 text-caption font-medium text-(--liteds-white) transition-opacity";
 
 /** Two versions of one picture on top of each other, with a line people drag to see more of one or the other. */
