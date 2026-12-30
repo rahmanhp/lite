@@ -27,7 +27,7 @@ All notable changes to this project will be documented in this file. See [standa
 * The docs are ordered by platform: Web, iOS and iPadOS, macOS, Android, Windows and React Native each have their own components and blocks in the same categories, at addresses such as `/components/web/actions/button`. Old links still work
 * A new sidebar with icons, where Setup, Components and Blocks follow the platform you pick, and tabs under each title that show the same page on another platform. The site remembers your platform
 * On the Button and Sign in pages: copy a prompt for your AI agent, the code or the whole page, open the prompt in Claude, ChatGPT, Cursor or v0, and share the page
-* Soft motion in the docs and on Home, which stays off when your device asks for less motion
+* Soft motion in the docs, which stays off when your device asks for less motion
 * The Button and Sign in pages have a live preview: pick a device, switch the theme of that box only, and point at a part to see what it is and when to use it
 * `loading` on Button, and `loading`, `open` and `onOpenChange` on Split button, in every framework
 * `data-theme="light"` or `data-theme="dark"` works on any element, so one part of a page can have its own theme

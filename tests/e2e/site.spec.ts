@@ -196,9 +196,3 @@ test("the picked platform stays on every page", { tag: "@smoke" }, async ({ page
   await page.goto("/components");
   await expect(page).toHaveURL("/components/web");
 });
-
-test("Home shows everything at once with less motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await openPage(page, "/");
-  await expect(page.locator('[data-reveal="waits"]')).toHaveCount(0);
-});

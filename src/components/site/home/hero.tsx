@@ -5,7 +5,6 @@ import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import { docHref, sectionHref } from "@/lib/docs-nav";
 import { SITE } from "@/lib/site";
-import { CountUp } from "../motion";
 import { PlatformLink } from "../platform-link";
 import { GUTTER } from "./section";
 import { Stage } from "./stage";
@@ -18,21 +17,12 @@ function Tile({ tone, children }: { tone: "primary" | "subtle" | "muted"; childr
     <span
       aria-hidden="true"
       className={cn(
-        "mx-[0.06em] inline-flex h-[0.86em] w-[1.24em] translate-y-[-0.06em] items-center justify-center rounded-[0.22em] align-middle [&_svg]:size-[0.36em] [&_svg]:animate-hero-icon",
+        "mx-[0.06em] inline-flex h-[0.86em] w-[1.24em] translate-y-[-0.06em] items-center justify-center rounded-[0.22em] align-middle [&_svg]:size-[0.36em]",
         tone === "primary" && "bg-primary text-primary-fg",
         tone === "subtle" && "bg-primary-subtle text-link",
         tone === "muted" && "bg-muted text-fg",
       )}
     >
-      {children}
-    </span>
-  );
-}
-
-/** One line of the headline (from 1280px), which comes in after the one above it. */
-function Line({ at, children }: { at: number; children: React.ReactNode }) {
-  return (
-    <span className="relative animate-hero-line xl:block" style={{ animationDelay: `calc(var(--duration-fast) * ${at})` }}>
       {children}
     </span>
   );
@@ -71,26 +61,20 @@ export function Hero() {
 
         <h1 className="max-w-310 text-display-hero-mobile md:text-display-hero-tablet lg:text-display-hero-laptop xl:text-display-hero">
           <span className="sr-only">{SITE.name}: </span>
-          <Line at={0}>
           {design}{" "}
           <Tile tone="primary">
             <SparkleStrokeIcon />
           </Tile>{" "}
-          {build}
-          </Line>{" "}
-          <Line at={1}>
+          {build} <br className="hidden xl:inline" />
           <Tile tone="subtle">
             <ColorPaletteStrokeIcon />
           </Tile>{" "}
-          {clear}
-          </Line>{" "}
-          <Line at={2}>
+          {clear} <br className="hidden xl:inline" />
           {every}{" "}
           <Tile tone="muted">
             <GridFourStrokeIcon />
           </Tile>{" "}
           <span className="text-fg-muted">{screen}</span>
-          </Line>
         </h1>
 
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
@@ -115,7 +99,7 @@ export function Hero() {
           {t.stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse gap-1 border-b border-line py-6 md:border-b-0">
               <dt className="text-small text-fg-muted">{stat.label}</dt>
-              <dd className="text-h1 text-fg"><CountUp>{stat.value}</CountUp></dd>
+              <dd className="text-h1 text-fg">{stat.value}</dd>
             </div>
           ))}
         </dl>
