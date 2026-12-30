@@ -57,14 +57,17 @@ docs/            # Release checklist, SEO notes, archived notes
 | [`DEVELOPMENT.md`](./DEVELOPMENT.md) | Setup, scripts, checks, branches, release, deploy, troubleshooting |
 | [`TESTING.md`](./TESTING.md) | Automated tests and the manual checklist |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Release notes |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How to report, ask and send a change |
+| [`SECURITY.md`](./SECURITY.md) | How to report a security problem |
 | [`docs/RELEASE-CHECKLIST.md`](./docs/RELEASE-CHECKLIST.md) | Checklist for the next release |
 | [`docs/VERCEL-LIMITS.md`](./docs/VERCEL-LIMITS.md) | How the site stays inside Vercel's free limits, step by step for the other repos |
+| [`docs/WEBSITE-STANDARD.md`](./docs/WEBSITE-STANDARD.md) | How the four Lite websites look and behave |
 | [`docs/SEO.md`](./docs/SEO.md) | Routes, metadata, structured data and what to update |
 | `CLAUDE.md`, `NOTES.md` | Working rules for Claude |
 
 ## Feedback
 
-[Open an issue](https://github.com/rahmanhp/lite/issues/new/choose) to report a bug or make a suggestion. Questions and ideas go to [Discussions](https://github.com/rahmanhp/lite/discussions).
+[Open an issue](https://github.com/rahmanhp/lite/issues/new/choose) to report a bug or make a suggestion. Questions and ideas go to [Discussions](https://github.com/rahmanhp/lite/discussions). See also [CONTRIBUTING.md](./CONTRIBUTING.md); security problems go through [SECURITY.md](./SECURITY.md).
 
 ## License
 
