@@ -1,6 +1,20 @@
-<NativePreview of="ios/time-picker" label="A drawing of the time picker from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the time picker from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+@State private var start: LiteTime? = LiteTime(hour: 9, minute: 30)
+
+LiteTimePicker("Starts at", time: $start)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +44,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Let people type a time as text."><Sample kind="field">{"HH:MM"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the label and the chosen time.
@@ -47,12 +63,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Selected part | `LiteTokens.Color.primary` |
 | Error | `LiteTokens.Color.danger` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-@State private var start: LiteTime? = LiteTime(hour: 9, minute: 30)
-
-LiteTimePicker("Starts at", time: $start)
-```
+<MoreComponents />

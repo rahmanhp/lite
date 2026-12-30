@@ -1,6 +1,26 @@
-<NativePreview of="windows/sources" label="A drawing of the sources from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the sources from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteSources x:Name="Sources" />
+```
+
+```csharp
+Sources.Sources =
+[
+    new("Kyoto travel guide", new Uri("https://example.com/kyoto")),
+    new("brief.pdf", address: "brief.pdf, page 4"),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Add a label that says nothing."><Sample kind="text">{"Learn more"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - A mark is named after its source, such as “Source 1, Kyoto travel guide”.
@@ -48,18 +70,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Mark | `{ThemeResource LiteMutedBrush}` |
 | Address | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteSources x:Name="Sources" />
-```
-
-```csharp
-Sources.Sources =
-[
-    new("Kyoto travel guide", new Uri("https://example.com/kyoto")),
-    new("brief.pdf", address: "brief.pdf, page 4"),
-];
-```
+<MoreComponents />

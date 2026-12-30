@@ -1,6 +1,28 @@
-<NativePreview of="ios/waterfall-chart" label="A drawing of the waterfall chart from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the waterfall chart from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteWaterfallChart(
+  "Cash this quarter",
+  data: [
+    LiteWaterfallStep("Start", 24000, isTotal: true),
+    LiteWaterfallStep("Sales", 18500),
+    LiteWaterfallStep("Pay", -11200),
+    LiteWaterfallStep("Ads", -4300),
+    LiteWaterfallStep("End", isTotal: true),
+  ],
+  format: .currency("USD", fractionDigits: 0)
+)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +52,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Waterfall"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver finds every point as its own item and reads its name and its values.
@@ -51,20 +75,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Lines behind the plot | `LiteTokens.Color.line` |
 | Numbers and names | `LiteTokens.Color.fgMuted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteWaterfallChart(
-  "Cash this quarter",
-  data: [
-    LiteWaterfallStep("Start", 24000, isTotal: true),
-    LiteWaterfallStep("Sales", 18500),
-    LiteWaterfallStep("Pay", -11200),
-    LiteWaterfallStep("Ads", -4300),
-    LiteWaterfallStep("End", isTotal: true),
-  ],
-  format: .currency("USD", fractionDigits: 0)
-)
-```
+<MoreComponents />

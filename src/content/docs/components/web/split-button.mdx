@@ -1,17 +1,31 @@
-<Preview label="Save, with two other ways to save in a menu.">
-  <SplitButton
-    menu={
-      <>
-        <DropdownMenuItem>Save as a copy</DropdownMenuItem>
-        <DropdownMenuItem>Save and close</DropdownMenuItem>
-      </>
-    }
-  >
-    {"Save"}
-  </SplitButton>
-</Preview>
+<LivePreview label="Save, with two other ways to save in a menu.">
+  <LiveDemo>
+    <SplitButton
+      menu={
+        <>
+          <DropdownMenuItem>Save as a copy</DropdownMenuItem>
+          <DropdownMenuItem>Save and close</DropdownMenuItem>
+        </>
+      }
+    >
+      {"Save"}
+    </SplitButton>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { SplitButton } from "@/components/ui/split-button";
+
+<SplitButton onClick={save} menu={<DropdownMenuItem onSelect={saveCopy}>Save as a copy</DropdownMenuItem>}>
+  Save
+</SplitButton>
+```
+
+</LivePreview>
+
+<InstallBox add="split-button" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -48,7 +62,10 @@
 
 Set `loading` while the action runs. Neither part takes a click, and the button keeps its width.
 
-## Content
+## Do and don't
+
+- Put the action most people want on the button, and never change it by itself.
+- Start every option with a verb.
 
 <DoDont>
   <Do caption="Keep the menu to other ways to do the same thing.">
@@ -59,24 +76,9 @@ Set `loading` while the action runs. Neither part takes a click, and the button 
   </Dont>
 </DoDont>
 
-- Put the action most people want on the button, and never change it by itself.
-- Start every option with a verb.
+<PromptSection />
 
-## Accessibility
-
-- There are two buttons: the action, and one named “More options” that opens the menu.
-- The arrow keys move through the menu, Enter chooses and Escape closes it.
-
-## Code
-
-```tsx
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
-import { SplitButton } from "@/components/ui/split-button";
-
-<SplitButton onClick={save} menu={<DropdownMenuItem onSelect={saveCopy}>Save as a copy</DropdownMenuItem>}>
-  Save
-</SplitButton>
-```
+## Props
 
 | Prop     | Type                                     | Default     |
 | -------- | ---------------------------------------- | ----------- |
@@ -88,3 +90,10 @@ import { SplitButton } from "@/components/ui/split-button";
 | loading  | `boolean`                                | `false`     |
 | open / onOpenChange | `boolean` / `(open: boolean) => void` | —  |
 | labels   | `Partial<Labels>`                        | English     |
+
+## Keyboard and accessibility
+
+- There are two buttons: the action, and one named “More options” that opens the menu.
+- The arrow keys move through the menu, Enter chooses and Escape closes it.
+
+<MoreComponents />

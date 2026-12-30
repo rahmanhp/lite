@@ -1,8 +1,23 @@
-<Preview label="The bar of a shop app on a phone.">
-  <BottomTabBarDemo />
-</Preview>
+<LivePreview label="The bar of a shop app on a phone.">
+  <LiveDemo>
+    <BottomTabBarDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { BottomTabBar, BottomTabBarItem } from "@/components/ui/bottom-tab-bar";
+
+<BottomTabBar aria-label="Main" className="md:hidden">
+  <BottomTabBarItem asChild label="Home" icon={<HomeStrokeIcon />} activeIcon={<HomeSolidIcon />} active>
+    <Link href="/" />
+  </BottomTabBarItem>
+</BottomTabBar>
+```
+
+</LivePreview>
+
+<InstallBox add="bottom-tab-bar" />
+
+<WhenToUse />
 
 ## States
 
@@ -20,23 +35,9 @@
 - One word for each place, such as Home or Orders.
 - Only places, never actions. A button such as New belongs in the page or in a [Speed dial](/components/web/actions/speed-dial).
 
-## Accessibility
+<PromptSection />
 
-- The bar is a `nav` with a name, and the open place is marked with `aria-current`.
-- Every tab is at least 64px high, so it is easy to hit.
-- Names are always visible. An icon alone makes people guess.
-
-## Code
-
-```tsx
-import { BottomTabBar, BottomTabBarItem } from "@/components/ui/bottom-tab-bar";
-
-<BottomTabBar aria-label="Main" className="md:hidden">
-  <BottomTabBarItem asChild label="Home" icon={<HomeStrokeIcon />} activeIcon={<HomeSolidIcon />} active>
-    <Link href="/" />
-  </BottomTabBarItem>
-</BottomTabBar>
-```
+## Props
 
 `BottomTabBarItem`:
 
@@ -49,3 +50,11 @@ import { BottomTabBar, BottomTabBarItem } from "@/components/ui/bottom-tab-bar";
 | badge      | `ReactNode` | —        |
 | badgeLabel | `string`    | —        |
 | asChild    | `boolean`   | `false`  |
+
+## Keyboard and accessibility
+
+- The bar is a `nav` with a name, and the open place is marked with `aria-current`.
+- Every tab is at least 64px high, so it is easy to hit.
+- Names are always visible. An icon alone makes people guess.
+
+<MoreComponents />

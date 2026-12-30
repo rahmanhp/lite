@@ -1,6 +1,18 @@
-<NativePreview of="windows/rolling-number" label="A drawing of the rolling number from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the rolling number from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteRollingNumber FontSize="40" FontWeight="SemiBold" Text="{x:Bind Sales, Mode=OneWay}" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +42,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the raw value."><Sample kind="title">{"1284.0000"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the whole number once, not each digit.
@@ -44,10 +58,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | --- | --- |
 | Text | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteRollingNumber FontSize="40" FontWeight="SemiBold" Text="{x:Bind Sales, Mode=OneWay}" />
-```
+<MoreComponents />

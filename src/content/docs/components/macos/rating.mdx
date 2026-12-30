@@ -1,6 +1,23 @@
-<NativePreview of="macos/rating" label="A drawing of the rating from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the rating from the Lite macOS UI Kit.">
+
+```swift
+// To give
+@State private var stars = 0
+LiteRating(rating: $stars)
+
+// To read
+LiteRating(value: 4.6)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Ask about everything at once."><Sample kind="text">{"Rate your trip, hotel and food"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the score as “4 of 5” and can move it up and down.
@@ -46,15 +65,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Empty star | `LiteTokens.Color.lineStrong` |
 | Heart | `LiteTokens.Color.danger` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-// To give
-@State private var stars = 0
-LiteRating(rating: $stars)
-
-// To read
-LiteRating(value: 4.6)
-```
+<MoreComponents />

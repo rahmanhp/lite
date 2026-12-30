@@ -1,6 +1,23 @@
-<NativePreview of="android/voice-orb" label="A drawing of the voice orb from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the voice orb from the Lite Android UI Kit.">
+
+```kotlin
+LiteVoiceOrb(
+  status = call.status,
+  level = call.level,
+  size = LiteVoiceOrbSize.Large,
+  showLabel = true,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Make it a button without a name."><Sample kind="text">{"Tap the ball"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack always reads the state in words. Turn the label on to show it to everyone.
@@ -49,15 +68,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Ring that follows the voice | `colors.primary` |
 | Label | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteVoiceOrb(
-  status = call.status,
-  level = call.level,
-  size = LiteVoiceOrbSize.Large,
-  showLabel = true,
-)
-```
+<MoreComponents />

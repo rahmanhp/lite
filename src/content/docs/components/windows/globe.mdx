@@ -1,6 +1,24 @@
-<NativePreview of="windows/globe" label="A drawing of the globe from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the globe from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteGlobe x:Name="Offices" Description="Offices in Jakarta and Tokyo" />
+```
+
+```csharp
+LiteGlobePlace jakarta = new(-6.2, 106.8), tokyo = new(35.7, 139.7);
+Offices.Places = [jakarta, tokyo];
+Offices.Arcs = [new(jakarta, tokyo)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use it to choose a place."><Sample kind="text">{"Pick your city"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Give it a description: Narrator reads it as a picture.
@@ -49,16 +69,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Land | `{ThemeResource LiteFgMutedBrush}` |
 | Places and lines | `{ThemeResource LiteLinkBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteGlobe x:Name="Offices" Description="Offices in Jakarta and Tokyo" />
-```
-
-```csharp
-LiteGlobePlace jakarta = new(-6.2, 106.8), tokyo = new(35.7, 139.7);
-Offices.Places = [jakarta, tokyo];
-Offices.Arcs = [new(jakarta, tokyo)];
-```
+<MoreComponents />

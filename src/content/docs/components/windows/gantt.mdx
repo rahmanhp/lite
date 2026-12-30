@@ -1,6 +1,27 @@
-<NativePreview of="windows/gantt" label="A drawing of the Gantt chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the Gantt chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteGantt x:Name="Plan" CanMove="True" TaskChanged="OnTaskChanged" />
+```
+
+```csharp
+Plan.Tasks =
+[
+    new("brief", "Write the brief", new DateTime(2026, 12, 14), new DateTime(2026, 12, 15), 1),
+    new("design", "Design the pages", new DateTime(2026, 12, 16), new DateTime(2026, 12, 24), 0.4, ["brief"]),
+    new("launch", "Launch", new DateTime(2027, 1, 18), new DateTime(2027, 1, 18), After: ["design"], IsMilestone: true),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the phase."><Sample kind="text">{"Phase 2.1"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each task with its days, its progress and what it waits for.
@@ -49,19 +72,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Lines | `{ThemeResource LiteLineStrongBrush}` |
 | Days | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteGantt x:Name="Plan" CanMove="True" TaskChanged="OnTaskChanged" />
-```
-
-```csharp
-Plan.Tasks =
-[
-    new("brief", "Write the brief", new DateTime(2026, 12, 14), new DateTime(2026, 12, 15), 1),
-    new("design", "Design the pages", new DateTime(2026, 12, 16), new DateTime(2026, 12, 24), 0.4, ["brief"]),
-    new("launch", "Launch", new DateTime(2027, 1, 18), new DateTime(2027, 1, 18), After: ["design"], IsMilestone: true),
-];
-```
+<MoreComponents />

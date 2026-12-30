@@ -1,6 +1,26 @@
-<NativePreview of="windows/sankey-chart" label="A drawing of the Sankey chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the Sankey chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteSankeyChart x:Name="Visits" Title="From visit to result" />
+```
+
+```csharp
+Visits.Flows =
+[
+    new("Search", "Home", 420), new("Social", "Home", 310),
+    new("Home", "Sign-up", 240), new("Home", "Left", 490),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +50,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Use a title without the ends."><Sample kind="title">{"Flow data"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -47,18 +69,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Blocks and flows | `{ThemeResource LitePrimaryBrush}` |
 | Names | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteSankeyChart x:Name="Visits" Title="From visit to result" />
-```
-
-```csharp
-Visits.Flows =
-[
-    new("Search", "Home", 420), new("Social", "Home", 310),
-    new("Home", "Sign-up", 240), new("Home", "Left", 490),
-];
-```
+<MoreComponents />

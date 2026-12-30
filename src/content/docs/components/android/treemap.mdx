@@ -1,6 +1,30 @@
-<NativePreview of="android/treemap" label="A drawing of the treemap from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the treemap from the Lite Android UI Kit.">
+
+```kotlin
+LiteTreemap(
+  title = "Spending",
+  description = "This year, by category",
+  data = listOf(
+    LiteChartItem("Salaries", 48000.0),
+    LiteChartItem("Hosting", 21000.0),
+    LiteChartItem("Marketing", 17500.0),
+    LiteChartItem("Office", 12000.0),
+    LiteChartItem("Travel", 7400.0),
+    LiteChartItem("Tools", 6100.0),
+  ),
+  format = LiteChartFormat.currency("USD", 0),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +54,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Use long names that do not fit."><Sample kind="title">{"Hosting and server costs"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack finds every point as its own item and reads its name and its values.
@@ -47,22 +73,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Name and share | `colors.primaryFg` |
 | Space between tiles | `colors.bg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteTreemap(
-  title = "Spending",
-  description = "This year, by category",
-  data = listOf(
-    LiteChartItem("Salaries", 48000.0),
-    LiteChartItem("Hosting", 21000.0),
-    LiteChartItem("Marketing", 17500.0),
-    LiteChartItem("Office", 12000.0),
-    LiteChartItem("Travel", 7400.0),
-    LiteChartItem("Tools", 6100.0),
-  ),
-  format = LiteChartFormat.currency("USD", 0),
-)
-```
+<MoreComponents />

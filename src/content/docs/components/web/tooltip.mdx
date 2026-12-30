@@ -1,13 +1,31 @@
-<Preview label="An icon button with a Copy link tooltip. Hover or focus it.">
-  <TooltipProvider>
-    <Tooltip>
-      <TooltipTrigger asChild><IconButton variant="secondary" aria-label="Copy link"><LinkIcon /></IconButton></TooltipTrigger>
-      <TooltipContent>Copy link</TooltipContent>
-    </Tooltip>
-  </TooltipProvider>
-</Preview>
+<LivePreview label="An icon button with a Copy link tooltip. Hover or focus it.">
+  <LiveDemo>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild><IconButton variant="secondary" aria-label="Copy link"><LinkIcon /></IconButton></TooltipTrigger>
+        <TooltipContent>Copy link</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <IconButton aria-label="Copy link"><LinkStrokeIcon /></IconButton>
+    </TooltipTrigger>
+    <TooltipContent>Copy link</TooltipContent>
+  </Tooltip>
+</TooltipProvider>
+```
+
+</LivePreview>
+
+<InstallBox add="tooltip" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -34,7 +52,10 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 Tooltips open above by default and flip when there is no room.
 
-## Layout
+## Do and don't
+
+- Keep it to a few words, with no period: "Copy link".
+- Add the shortcut when there is one: "Search ⌘ K".
 
 <DoDont>
   <Do caption="Add a tooltip to icon-only buttons, with the same text as the label.">
@@ -55,34 +76,20 @@ Tooltips open above by default and flip when there is no room.
   </Dont>
 </DoDont>
 
-## Content
+<PromptSection />
 
-- Keep it to a few words, with no period: "Copy link".
-- Add the shortcut when there is one: "Search ⌘ K".
-
-## Accessibility
-
-- Tooltips open on hover and on keyboard focus, and Escape closes them.
-- The tooltip describes the trigger with `aria-describedby`; the trigger still needs its own name.
-- Only put tooltips on elements that can take focus.
-
-## Code
-
-```tsx
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-
-<TooltipProvider>
-  <Tooltip>
-    <TooltipTrigger asChild>
-      <IconButton aria-label="Copy link"><LinkStrokeIcon /></IconButton>
-    </TooltipTrigger>
-    <TooltipContent>Copy link</TooltipContent>
-  </Tooltip>
-</TooltipProvider>
-```
+## Props
 
 | Prop                        | Type                                     | Default |
 | --------------------------- | ---------------------------------------- | ------- |
 | side (content)              | `"top" \| "right" \| "bottom" \| "left"` | `"top"` |
 | delayDuration (provider)    | `number` (ms)                            | `300`   |
 | open / onOpenChange         | `boolean` / `(open: boolean) => void`    | —       |
+
+## Keyboard and accessibility
+
+- Tooltips open on hover and on keyboard focus, and Escape closes them.
+- The tooltip describes the trigger with `aria-describedby`; the trigger still needs its own name.
+- Only put tooltips on elements that can take focus.
+
+<MoreComponents />

@@ -1,6 +1,24 @@
-<NativePreview of="macos/toolbar" label="A drawing of the toolbar from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the toolbar from the Lite macOS UI Kit.">
+
+```swift
+NoteList()
+  .toolbar {
+    ToolbarItem(placement: .primaryAction) {
+      Button("New", systemImage: "plus") { create() }
+    }
+  }
+  .liteToolbar()
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +49,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Crowd the toolbar."><Sample kind="text">{"Every command of the app"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the toolbar as a group; every item has a label.
@@ -47,16 +67,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Symbols | `LiteTokens.Color.fgMuted` |
 | Icon size | `LiteTokens.Platform.iconNav` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-NoteList()
-  .toolbar {
-    ToolbarItem(placement: .primaryAction) {
-      Button("New", systemImage: "plus") { create() }
-    }
-  }
-  .liteToolbar()
-```
+<MoreComponents />

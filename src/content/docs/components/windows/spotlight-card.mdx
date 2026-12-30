@@ -1,6 +1,20 @@
-<NativePreview of="windows/spotlight-card" label="A drawing of the spotlight card from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the spotlight card from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteSpotlightCard>
+  <TextBlock Text="Works offline" />
+</lite:LiteSpotlightCard>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +44,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Hide something until people point at it."><Sample kind="text">{"Point here to see the price"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator skips the light, and clicks go through it.
@@ -46,12 +62,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Border | `{ThemeResource LiteLineBrush}` |
 | Light | `{ThemeResource LiteLinkBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteSpotlightCard>
-  <TextBlock Text="Works offline" />
-</lite:LiteSpotlightCard>
-```
+<MoreComponents />

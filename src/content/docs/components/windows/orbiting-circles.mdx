@@ -1,6 +1,27 @@
-<NativePreview of="windows/orbiting-circles" label="A drawing of the orbiting circles from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the orbiting circles from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteOrbitingCircles>
+  <lite:LiteOrbitRing Radius="0.42">
+    <Image Width="40" Source="Assets/Mail.png" />
+    <Image Width="40" Source="Assets/Files.png" />
+    <Image Width="40" Source="Assets/Chat.png" />
+  </lite:LiteOrbitRing>
+  <lite:LiteOrbitingCircles.Center>
+    <Image Width="56" Source="Assets/Logo.png" />
+  </lite:LiteOrbitingCircles.Center>
+</lite:LiteOrbitingCircles>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use it as a menu."><Sample kind="text">{"Buttons that move away"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Things stay upright, so they are easy to recognise.
@@ -45,19 +68,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | --- | --- |
 | Orbit | `{ThemeResource LiteLineBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteOrbitingCircles>
-  <lite:LiteOrbitRing Radius="0.42">
-    <Image Width="40" Source="Assets/Mail.png" />
-    <Image Width="40" Source="Assets/Files.png" />
-    <Image Width="40" Source="Assets/Chat.png" />
-  </lite:LiteOrbitRing>
-  <lite:LiteOrbitingCircles.Center>
-    <Image Width="56" Source="Assets/Logo.png" />
-  </lite:LiteOrbitingCircles.Center>
-</lite:LiteOrbitingCircles>
-```
+<MoreComponents />

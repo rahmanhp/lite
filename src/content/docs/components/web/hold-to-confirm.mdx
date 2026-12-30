@@ -1,8 +1,21 @@
-<Preview label="Hold the button until it is full.">
-  <HoldToConfirmDemo />
-</Preview>
+<LivePreview label="Hold the button until it is full.">
+  <LiveDemo>
+    <HoldToConfirmDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
+
+<HoldToConfirm icon={<TrashStrokeIcon aria-hidden="true" />} onConfirm={remove}>
+  Hold to delete
+</HoldToConfirm>
+```
+
+</LivePreview>
+
+<InstallBox add="hold-to-confirm" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -24,21 +37,9 @@
 - Say the action with the hold: “Hold to delete”. Without that word people press once and nothing happens.
 - Use it where a [Dialog](/components/web/overlays/dialog) would be too much. For something very large, ask in a dialog.
 
-## Accessibility
+<PromptSection />
 
-- Space and Enter can be held as well.
-- Screen readers and voice control can't hold, so they get “Press again to confirm”.
-- Keep it at 1 to 2 seconds. Longer is hard for people with less strength in their hands.
-
-## Code
-
-```tsx
-import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
-
-<HoldToConfirm icon={<TrashStrokeIcon aria-hidden="true" />} onConfirm={remove}>
-  Hold to delete
-</HoldToConfirm>
-```
+## Props
 
 | Prop      | Type                     | Default    |
 | --------- | ------------------------ | ---------- |
@@ -49,3 +50,11 @@ import { HoldToConfirm } from "@/components/ui/hold-to-confirm";
 | size      | `"sm"` / `"md"` / `"lg"` | `"md"`     |
 | icon      | `ReactNode`              | —          |
 | labels    | `Partial<Labels>`        | English    |
+
+## Keyboard and accessibility
+
+- Space and Enter can be held as well.
+- Screen readers and voice control can't hold, so they get “Press again to confirm”.
+- Keep it at 1 to 2 seconds. Longer is hard for people with less strength in their hands.
+
+<MoreComponents />

@@ -1,10 +1,22 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="Three goals of a quarter.">
-  <BulletChart {...demo.bullet} />
-</Preview>
+<LivePreview label="Three goals of a quarter.">
+  <LiveDemo>
+    <BulletChart {...demo.bullet} />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { BulletChart } from "@/components/ui/bullet-chart";
+
+<BulletChart
+  title="Goals this quarter"
+  data={[{ label: "New customers", value: 270, target: 250, max: 300, ranges: [150, 225] }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="bullet-chart" />
 
 ## When to use
 
@@ -17,21 +29,9 @@ import { chartsDemo as demo } from "@/content/charts-demo";
 - Write the unit in the label or with `format`.
 - Use the same number of ranges in every row.
 
-## Accessibility
+<PromptSection />
 
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-
-## Code
-
-```tsx
-import { BulletChart } from "@/components/ui/bullet-chart";
-
-<BulletChart
-  title="Goals this quarter"
-  data={[{ label: "New customers", value: 270, target: 250, max: 300, ranges: [150, 225] }]}
-/>
-```
+## Props
 
 | Prop        | Type                                                                                   | Default   |
 | ----------- | -------------------------------------------------------------------------------------- | --------- |
@@ -42,3 +42,10 @@ import { BulletChart } from "@/components/ui/bullet-chart";
 | locale      | `string`                                                                               | `"en-US"` |
 | showTable   | `boolean`                                                                              | `false`   |
 | labels      | `Partial<Labels>`                                                                      | English   |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+<MoreComponents />

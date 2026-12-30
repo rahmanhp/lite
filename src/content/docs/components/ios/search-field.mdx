@@ -1,6 +1,25 @@
-<NativePreview of="ios/search-field" label="A drawing of the search field from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the search field from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+// For the whole screen
+NavigationStack {
+  NoteList(query: query)
+    .liteSearchable(text: $query, prompt: "Search notes")
+}
+
+// Inside a panel
+LiteSearchField(text: $query, prompt: "Search notes")
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Leave the prompt generic when the scope is narrow."><Sample kind="field">{"Search"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The field reads as "search field"; the clear button has a label.
@@ -48,17 +69,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Prompt | `LiteTokens.Color.fgSubtle` |
 | Corner | `LiteTokens.Platform.radiusControl` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-// For the whole screen
-NavigationStack {
-  NoteList(query: query)
-    .liteSearchable(text: $query, prompt: "Search notes")
-}
-
-// Inside a panel
-LiteSearchField(text: $query, prompt: "Search notes")
-```
+<MoreComponents />

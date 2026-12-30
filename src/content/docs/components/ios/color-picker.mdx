@@ -1,6 +1,23 @@
-<NativePreview of="ios/color-picker" label="A drawing of the color picker from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the color picker from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+@State private var color = Color(red: 0.1, green: 0.3, blue: 1)
+
+LiteColorPicker(
+  color: $color,
+  presets: [.red, .orange, .green, .blue]
+)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use a color as the only sign."><Sample kind="text">{"Red means late"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The area and the hue can be changed without dragging.
@@ -49,15 +68,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Ring of a chosen preset | `LiteTokens.Color.ring` |
 | Labels | `LiteTokens.Color.fgMuted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-@State private var color = Color(red: 0.1, green: 0.3, blue: 1)
-
-LiteColorPicker(
-  color: $color,
-  presets: [.red, .orange, .green, .blue]
-)
-```
+<MoreComponents />

@@ -1,6 +1,22 @@
-<NativePreview of="android/bottom-sheet" label="A drawing of the bottom sheet from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the bottom sheet from the Lite Android UI Kit.">
+
+```kotlin
+if (open) {
+  LiteModalBottomSheet(onDismissRequest = { open = false }) {
+    LiteListItem(headline = { Text("Copy link") }, onClick = { copy() })
+  }
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Put long tasks in a sheet."><Sample kind="text">{"A whole sign-up flow"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The drag handle has a description and actions for TalkBack.
@@ -48,14 +66,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Scrim | `colors.materialScrim` |
 | Shape | `LitePlatform.RadiusSheet` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-if (open) {
-  LiteModalBottomSheet(onDismissRequest = { open = false }) {
-    LiteListItem(headline = { Text("Copy link") }, onClick = { copy() })
-  }
-}
-```
+<MoreComponents />

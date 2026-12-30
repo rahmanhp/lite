@@ -1,6 +1,23 @@
-<NativePreview of="android/reasoning" label="A drawing of the reasoning from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the reasoning from the Lite Android UI Kit.">
+
+```kotlin
+LiteReasoning(
+  status = if (reply.isThinking) LiteReasoningStatus.Thinking else LiteReasoningStatus.Done,
+  seconds = reply.seconds,
+) {
+  reply.steps.forEach { Text(it) }
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use jokes in place of a status."><Sample kind="text">{"Brewing some magic…"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack says if the steps are open or closed.
@@ -46,15 +65,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Text | `colors.fgMuted` |
 | Line | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteReasoning(
-  status = if (reply.isThinking) LiteReasoningStatus.Thinking else LiteReasoningStatus.Done,
-  seconds = reply.seconds,
-) {
-  reply.steps.forEach { Text(it) }
-}
-```
+<MoreComponents />

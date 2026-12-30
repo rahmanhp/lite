@@ -1,6 +1,31 @@
-<NativePreview of="windows/lightbox" label="A drawing of the lightbox from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the lightbox from the Lite Windows UI Kit.">
+
+```xml
+<Button Content="Show photos" Click="OnShowPhotos" />
+```
+
+```csharp
+private readonly LiteLightbox _photos = new()
+{
+    Pictures =
+    [
+        new(new BitmapImage(new Uri("ms-appx:///Assets/dawn.jpg")), "Hills at dawn", "Dieng, Central Java"),
+        new(new BitmapImage(new Uri("ms-appx:///Assets/noon.jpg")), "Hills at noon"),
+    ],
+};
+
+private void OnShowPhotos(object sender, RoutedEventArgs e) => _photos.Open(XamlRoot);
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +56,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Repeat the file name."><Sample kind="text">{"IMG_4021.jpg"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the description and “1 of 4”.
@@ -47,23 +74,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Text on the picture | `{ThemeResource LiteWhiteBrush}` |
 | Focus | `{ThemeResource LiteRingBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<Button Content="Show photos" Click="OnShowPhotos" />
-```
-
-```csharp
-private readonly LiteLightbox _photos = new()
-{
-    Pictures =
-    [
-        new(new BitmapImage(new Uri("ms-appx:///Assets/dawn.jpg")), "Hills at dawn", "Dieng, Central Java"),
-        new(new BitmapImage(new Uri("ms-appx:///Assets/noon.jpg")), "Hills at noon"),
-    ],
-};
-
-private void OnShowPhotos(object sender, RoutedEventArgs e) => _photos.Open(XamlRoot);
-```
+<MoreComponents />

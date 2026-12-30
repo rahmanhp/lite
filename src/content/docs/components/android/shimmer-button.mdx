@@ -1,6 +1,20 @@
-<NativePreview of="android/shimmer-button" label="A drawing of the shimmer button from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the shimmer button from the Lite Android UI Kit.">
+
+```kotlin
+LiteShimmerButton(onClick = onStart) {
+  Text("Start for free")
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say nothing."><Sample kind="text">{"Click here"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - It is a normal button for TalkBack and the keyboard.
@@ -47,12 +63,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Button | `colors.primary` |
 | Label and light | `colors.primaryFg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteShimmerButton(onClick = onStart) {
-  Text("Start for free")
-}
-```
+<MoreComponents />

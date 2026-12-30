@@ -1,6 +1,19 @@
-<NativePreview of="windows/toggle-switch" label="A drawing of the toggle switch from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the toggle switch from the Lite Windows UI Kit.">
+
+```xml
+<ToggleSwitch Header="Notifications"
+              IsOn="{x:Bind ViewModel.Notifications, Mode=TwoWay}" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +43,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write the action in the header."><Sample kind="text">{"Turn notifications on"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the header and "on" or "off".
@@ -47,11 +62,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Knob (on) | `{ThemeResource LitePrimaryFgBrush}` |
 | Knob (off) | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<ToggleSwitch Header="Notifications"
-              IsOn="{x:Bind ViewModel.Notifications, Mode=TwoWay}" />
-```
+<MoreComponents />

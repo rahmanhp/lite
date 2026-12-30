@@ -1,6 +1,31 @@
-<NativePreview of="windows/editable-grid" label="A drawing of the editable grid from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the editable grid from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteEditableGrid x:Name="Stock" CellChanged="OnCellChanged" Label="Products" />
+```
+
+```csharp
+Stock.Columns =
+[
+    new("product", "Product", 160),
+    new("stock", "In stock", Kind: LiteGridKind.Number, Check: text => int.TryParse(text, out _) ? null : "Use a whole number"),
+];
+Stock.Rows =
+[
+    new("1", new Dictionary<string, string> { ["product"] = "Desk lamp", ["stock"] = "24" }),
+    new("2", new Dictionary<string, string> { ["product"] = "Oak shelf", ["stock"] = "6" }),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +58,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say only that it is wrong."><Sample kind="text">{"Invalid input"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the name of the column and the row with each cell.
@@ -51,23 +78,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Cell in focus | `{ThemeResource LiteRingBrush}` |
 | Wrong value | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteEditableGrid x:Name="Stock" CellChanged="OnCellChanged" Label="Products" />
-```
-
-```csharp
-Stock.Columns =
-[
-    new("product", "Product", 160),
-    new("stock", "In stock", Kind: LiteGridKind.Number, Check: text => int.TryParse(text, out _) ? null : "Use a whole number"),
-];
-Stock.Rows =
-[
-    new("1", new Dictionary<string, string> { ["product"] = "Desk lamp", ["stock"] = "24" }),
-    new("2", new Dictionary<string, string> { ["product"] = "Oak shelf", ["stock"] = "6" }),
-];
-```
+<MoreComponents />

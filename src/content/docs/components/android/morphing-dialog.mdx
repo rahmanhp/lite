@@ -1,6 +1,25 @@
-<NativePreview of="android/morphing-dialog" label="A drawing of the morphing dialog from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the morphing dialog from the Lite Android UI Kit.">
+
+```kotlin
+LiteMorphingDialog(
+  title = "Hills at dawn",
+  details = "Dieng, Central Java",
+  picture = { Image(painterResource(R.drawable.dawn), null, contentScale = ContentScale.Crop) },
+) {
+  Text("Leave before four in the morning for the first light.")
+  LiteButton(onClick = ::savePlace) { Text("Save this place") }
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -29,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use the title as a button."><Sample kind="text">{"Tap to see more"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The focus goes into the dialog, and back to the card at the end.
@@ -48,17 +69,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Details | `colors.fgMuted` |
 | Behind it | `colors.materialScrim` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteMorphingDialog(
-  title = "Hills at dawn",
-  details = "Dieng, Central Java",
-  picture = { Image(painterResource(R.drawable.dawn), null, contentScale = ContentScale.Crop) },
-) {
-  Text("Leave before four in the morning for the first light.")
-  LiteButton(onClick = ::savePlace) { Text("Save this place") }
-}
-```
+<MoreComponents />

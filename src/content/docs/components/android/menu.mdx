@@ -1,6 +1,21 @@
-<NativePreview of="android/menu" label="A drawing of the menu from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the menu from the Lite Android UI Kit.">
+
+```kotlin
+LiteDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+  LiteDropdownMenuItem(text = { Text("Rename") }, onClick = { rename() })
+  LiteDropdownMenuItem(text = { Text("Delete") }, onClick = { delete() }, destructive = true)
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +46,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Mix unrelated items."><Sample kind="text">{"Settings · Help · Delete · About"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads each item; focus moves into the menu when it opens.
@@ -48,13 +65,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Destructive | `colors.danger` |
 | Shape | `LiteRadius.Sm` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-  LiteDropdownMenuItem(text = { Text("Rename") }, onClick = { rename() })
-  LiteDropdownMenuItem(text = { Text("Delete") }, onClick = { delete() }, destructive = true)
-}
-```
+<MoreComponents />

@@ -1,6 +1,26 @@
-<NativePreview of="ios/badge" label="A drawing of the badge from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the badge from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+// On a tab, the system badge
+TabView {
+  InboxView()
+    .tabItem { Label("Inbox", systemImage: "tray") }
+    .badge(3)
+}
+
+// In your own rows
+LiteBadge(3)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use a badge to advertise."><Sample kind="text">{"Settings  New"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the badge after the item, such as "Inbox, 3 items".
@@ -46,18 +68,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Fill | `LiteTokens.Color.dangerSolid` |
 | Text | `LiteTokens.Color.primaryFg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-// On a tab, the system badge
-TabView {
-  InboxView()
-    .tabItem { Label("Inbox", systemImage: "tray") }
-    .badge(3)
-}
-
-// In your own rows
-LiteBadge(3)
-```
+<MoreComponents />

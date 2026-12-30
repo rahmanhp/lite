@@ -1,6 +1,27 @@
-<NativePreview of="android/file-manager" label="A drawing of the file manager from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the file manager from the Lite Android UI Kit.">
+
+```kotlin
+LiteFileManager(
+  files = files,
+  actions = LiteFileActions(
+    onOpen = { opened = it },
+    onRename = { id, name -> store.rename(id, name) },
+    onDelete = { id -> store.delete(id) },
+    onMove = { id, folder -> store.move(id, folder) },
+    onNewFolder = { name, folder -> store.addFolder(name, folder) },
+  ),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Write the time of the server."><Sample kind="text">{"2026-12-24T09:41:07Z"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the name of a file with its size and date.
@@ -50,19 +73,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Size and date | `colors.fgMuted` |
 | Lines | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteFileManager(
-  files = files,
-  actions = LiteFileActions(
-    onOpen = { opened = it },
-    onRename = { id, name -> store.rename(id, name) },
-    onDelete = { id -> store.delete(id) },
-    onMove = { id, folder -> store.move(id, folder) },
-    onNewFolder = { name, folder -> store.addFolder(name, folder) },
-  ),
-)
-```
+<MoreComponents />

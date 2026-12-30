@@ -1,8 +1,21 @@
-<Preview label="Notes come in at the top.">
-  <AnimatedListDemo />
-</Preview>
+<LivePreview label="Notes come in at the top.">
+  <LiveDemo>
+    <AnimatedListDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { AnimatedList } from "@/components/ui/animated-list";
+
+<AnimatedList aria-label="New orders" interval={900}>
+  {orders.map((order) => <OrderRow key={order.id} {...order} />)}
+</AnimatedList>
+```
+
+</LivePreview>
+
+<InstallBox add="animated-list" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -15,24 +28,20 @@
 - Give the box around it a height and `overflow-hidden`, so the page below stays where it is.
 - The first child is the oldest item, at both ends.
 
-## Accessibility
+<PromptSection />
 
-- It is a real list, so give it a name with `aria-label`.
-- For real news, put `aria-live="polite"` on it, so screen readers hear new items.
-- With reduced motion all items are there at once.
-
-## Code
-
-```tsx
-import { AnimatedList } from "@/components/ui/animated-list";
-
-<AnimatedList aria-label="New orders" interval={900}>
-  {orders.map((order) => <OrderRow key={order.id} {...order} />)}
-</AnimatedList>
-```
+## Props
 
 | Prop     | Type                           | Default  |
 | -------- | ------------------------------ | -------- |
 | children | `ReactNode`, each with a `key` | required |
 | interval | `number` (ms)                  | —        |
 | from     | `"top"` / `"bottom"`           | `"top"`  |
+
+## Keyboard and accessibility
+
+- It is a real list, so give it a name with `aria-label`.
+- For real news, put `aria-live="polite"` on it, so screen readers hear new items.
+- With reduced motion all items are there at once.
+
+<MoreComponents />

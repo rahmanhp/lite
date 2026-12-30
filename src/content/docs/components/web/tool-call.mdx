@@ -1,16 +1,27 @@
-<Preview label="A finished search that can be opened to see its input and output.">
-  <div className="w-full max-w-120">
-    <ToolCall
-      name="Search files"
-      status="done"
-      details="3 files found"
-      input={'query: "launch plan"\nfolder: "Marketing"'}
-      output={"launch-plan.md\nlaunch-budget.csv\nlaunch-notes.md"}
-    />
-  </div>
-</Preview>
+<LivePreview label="A finished search that can be opened to see its input and output.">
+  <LiveDemo>
+    <div className="w-full max-w-120">
+      <ToolCall
+        name="Search files"
+        status="done"
+        details="3 files found"
+        input={'query: "launch plan"\nfolder: "Marketing"'}
+        output={"launch-plan.md\nlaunch-budget.csv\nlaunch-notes.md"}
+      />
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { ToolCall } from "@/components/ui/tool-call";
+
+<ToolCall name="Search files" status="done" details="3 files found" input={input} output={output} />
+```
+
+</LivePreview>
+
+<InstallBox add="tool-call" />
+
+<WhenToUse />
 
 ## States
 
@@ -26,13 +37,11 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Error: the reason, and Try again when `onRetry` is set.
 - Open: the exact input and output.
 
-## Layout
+## Do and don't
 
 - Put calls that belong together under each other, without other text between them.
 - Keep it closed by default, also after an error.
 - Use Reasoning for steps in the thinking, and Approval for an action that needs a yes first.
-
-## Content
 
 <DoDont>
   <Do caption="Use a verb and an object.">
@@ -43,20 +52,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- The header is a button that says if the details are open or closed.
-- The start and the result are announced once: "Search files, 3 files found".
-- The words say what went wrong. The danger color only supports them.
-- Input and output are text that can be selected and copied.
-
-## Code
-
-```tsx
-import { ToolCall } from "@/components/ui/tool-call";
-
-<ToolCall name="Search files" status="done" details="3 files found" input={input} output={output} />
-```
+## Props
 
 | Prop               | Type                               | Default     |
 | ------------------ | ---------------------------------- | ----------- |
@@ -68,3 +66,12 @@ import { ToolCall } from "@/components/ui/tool-call";
 | onRetry            | `() => void`                       | —           |
 | open / defaultOpen | `boolean`                          | closed      |
 | labels             | `Partial<Labels>`                  | English     |
+
+## Keyboard and accessibility
+
+- The header is a button that says if the details are open or closed.
+- The start and the result are announced once: "Search files, 3 files found".
+- The words say what went wrong. The danger color only supports them.
+- Input and output are text that can be selected and copied.
+
+<MoreComponents />

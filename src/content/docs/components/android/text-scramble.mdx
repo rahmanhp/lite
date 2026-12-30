@@ -1,6 +1,21 @@
-<NativePreview of="android/text-scramble" label="A drawing of the text scramble from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the text scramble from the Lite Android UI Kit.">
+
+```kotlin
+LiteTextScramble(
+  text = code,
+  style = MaterialTheme.typography.titleLarge.copy(fontFamily = FontFamily.Monospace),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Scramble a sentence."><Sample kind="text">{"Your order is on its way to you"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the whole text once, not letter by letter.
@@ -45,13 +62,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Text | `colors.fg` |
 | Letters that roll | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteTextScramble(
-  text = code,
-  style = MaterialTheme.typography.titleLarge.copy(fontFamily = FontFamily.Monospace),
-)
-```
+<MoreComponents />

@@ -1,6 +1,28 @@
-<NativePreview of="android/waterfall-chart" label="A drawing of the waterfall chart from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the waterfall chart from the Lite Android UI Kit.">
+
+```kotlin
+LiteWaterfallChart(
+  title = "Cash this quarter",
+  data = listOf(
+    LiteWaterfallStep("Start", 24000.0, total = true),
+    LiteWaterfallStep("Sales", 18500.0),
+    LiteWaterfallStep("Pay", -11200.0),
+    LiteWaterfallStep("Ads", -4300.0),
+    LiteWaterfallStep("End", total = true),
+  ),
+  format = LiteChartFormat.currency("USD", 0),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +52,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Waterfall"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack finds every point as its own item and reads its name and its values.
@@ -51,20 +75,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Lines behind the plot | `colors.line` |
 | Numbers and names | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteWaterfallChart(
-  title = "Cash this quarter",
-  data = listOf(
-    LiteWaterfallStep("Start", 24000.0, total = true),
-    LiteWaterfallStep("Sales", 18500.0),
-    LiteWaterfallStep("Pay", -11200.0),
-    LiteWaterfallStep("Ads", -4300.0),
-    LiteWaterfallStep("End", total = true),
-  ),
-  format = LiteChartFormat.currency("USD", 0),
-)
-```
+<MoreComponents />

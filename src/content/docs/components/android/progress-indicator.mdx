@@ -1,6 +1,21 @@
-<NativePreview of="android/progress-indicator" label="A drawing of the progress indicator from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the progress indicator from the Lite Android UI Kit.">
+
+```kotlin
+LiteLinearProgressIndicator(progress = { uploaded / 8f })
+
+// When the length is unknown
+LiteCircularProgressIndicator()
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +46,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Show many indicators at once."><Sample kind="text">{"⟳ ⟳ ⟳"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the progress as a percent.
@@ -46,13 +63,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Indicator | `colors.primary` |
 | Track | `colors.muted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteLinearProgressIndicator(progress = { uploaded / 8f })
-
-// When the length is unknown
-LiteCircularProgressIndicator()
-```
+<MoreComponents />

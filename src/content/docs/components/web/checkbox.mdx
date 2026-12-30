@@ -1,11 +1,38 @@
-<Preview label="A checkbox to accept the terms, checked.">
-  <div className="flex items-center gap-2">
-    <Checkbox id="checkbox-terms" defaultChecked />
-    <Label htmlFor="checkbox-terms" className="font-regular">I agree to the terms</Label>
-  </div>
-</Preview>
+<LivePreview label="A list of emails to pick from, with Select all half checked.">
+  <LiveDemo>
+    <div className="flex w-full max-w-70 flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <Checkbox id="checkbox-all" checked="indeterminate" />
+        <Label htmlFor="checkbox-all">All emails</Label>
+      </div>
+      <div className="flex items-center gap-2 pl-6">
+        <Checkbox id="checkbox-news" defaultChecked />
+        <Label htmlFor="checkbox-news" className="font-regular">Product news</Label>
+      </div>
+      <div className="flex items-center gap-2 pl-6">
+        <Checkbox id="checkbox-tips" />
+        <Label htmlFor="checkbox-tips" className="font-regular">Tips for my team</Label>
+      </div>
+      <div className="flex items-center gap-2 pl-6">
+        <Checkbox id="checkbox-security" checked disabled />
+        <Label htmlFor="checkbox-security" className="font-regular">Security, always on</Label>
+      </div>
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+
+<Checkbox id="terms" />
+<Label htmlFor="terms">I agree to the terms</Label>
+```
+
+</LivePreview>
+
+<InstallBox add="checkbox" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -56,7 +83,7 @@ Mixed shows that some, but not all, of the items below it are checked.
   </div>
 </Preview>
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Stack options in a column, with the box before the label.">
@@ -77,11 +104,6 @@ Mixed shows that some, but not all, of the items below it are checked.
       <Checkbox id="checkbox-dont" />
     </div>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Write the label as a positive statement.">
     <div className="flex items-center gap-2">
       <Checkbox id="checkbox-content-do" />
@@ -96,22 +118,9 @@ Mixed shows that some, but not all, of the items below it are checked.
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Link every checkbox to a Label with `htmlFor`, so clicking the text checks the box.
-- Space checks and unchecks it; mixed is announced as "mixed".
-- Wrap a set in a `fieldset` with a `legend`, or a group with an `aria-label`.
-- The check mark, not color alone, shows the state.
-
-## Code
-
-```tsx
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-
-<Checkbox id="terms" />
-<Label htmlFor="terms">I agree to the terms</Label>
-```
+## Props
 
 | Prop            | Type                                        | Default |
 | --------------- | ------------------------------------------- | ------- |
@@ -120,3 +129,12 @@ import { Label } from "@/components/ui/label";
 | onCheckedChange | `(checked: boolean \| "indeterminate") => void` | —   |
 | size            | `"sm" \| "md" \| "lg"`                      | `"md"`  |
 | disabled        | `boolean`                                   | `false` |
+
+## Keyboard and accessibility
+
+- Link every checkbox to a Label with `htmlFor`, so clicking the text checks the box.
+- Space checks and unchecks it; mixed is announced as "mixed".
+- Wrap a set in a `fieldset` with a `legend`, or a group with an `aria-label`.
+- The check mark, not color alone, shows the state.
+
+<MoreComponents />

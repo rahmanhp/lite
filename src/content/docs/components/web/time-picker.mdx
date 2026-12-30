@@ -1,11 +1,22 @@
-<Preview label="A start time.">
-  <div className="flex flex-col gap-1.5">
-    <Label htmlFor="time-start">Start time</Label>
-    <TimePicker id="time-start" aria-label="Start time" defaultValue="09:30" />
-  </div>
-</Preview>
+<LivePreview label="A start time.">
+  <LiveDemo>
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor="time-start">Start time</Label>
+      <TimePicker id="time-start" aria-label="Start time" defaultValue="09:30" />
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { TimePicker } from "@/components/ui/time-picker";
+
+<TimePicker aria-label="Start time" value={start} onValueChange={setStart} />
+```
+
+</LivePreview>
+
+<InstallBox add="time-picker" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -31,19 +42,9 @@ The value stays empty until both hour and minute are there.
 - Name the time zone next to the field when people are in different ones.
 - For a few fixed times, such as appointments, show them as a Radio Group.
 
-## Accessibility
+<PromptSection />
 
-- Hour and minute are `spinbutton` fields in a group with your label.
-- Typing goes on to the next part by itself. The left and right arrows move, and the up and down arrows change.
-- In the panel, each column is one Tab stop and the arrow keys choose.
-
-## Code
-
-```tsx
-import { TimePicker } from "@/components/ui/time-picker";
-
-<TimePicker aria-label="Start time" value={start} onValueChange={setStart} />
-```
+## Props
 
 The value is always 24-hour, such as `14:30`.
 
@@ -58,3 +59,11 @@ The value is always 24-hour, such as `14:30`.
 | name          | `string`                  | —       |
 | size          | `"sm"` / `"md"` / `"lg"`  | `"md"`  |
 | labels        | `Partial<Labels>`         | English |
+
+## Keyboard and accessibility
+
+- Hour and minute are `spinbutton` fields in a group with your label.
+- Typing goes on to the next part by itself. The left and right arrows move, and the up and down arrows change.
+- In the panel, each column is one Tab stop and the arrow keys choose.
+
+<MoreComponents />

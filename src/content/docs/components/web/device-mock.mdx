@@ -1,8 +1,21 @@
-<Preview label="A shop on a phone.">
-  <DeviceMockDemo />
-</Preview>
+<LivePreview label="A shop on a phone.">
+  <LiveDemo>
+    <DeviceMockDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { DeviceMock } from "@/components/ui/device-mock";
+
+<DeviceMock device="browser" url="studiokita.example">
+  <img src={src} alt="The dashboard with 128 orders" className="size-full object-cover" />
+</DeviceMock>
+```
+
+</LivePreview>
+
+<InstallBox add="device-mock" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -27,22 +40,18 @@
 - Put a picture in it, or a small live page. Everything outside the screen is cut off.
 - On a phone, leave 48px free at the top for the camera.
 
-## Accessibility
+<PromptSection />
 
-- The frame says nothing to screen readers. Give the picture in it an `alt`.
-- Don't put a page people have to use in it. It is a picture of a product.
-
-## Code
-
-```tsx
-import { DeviceMock } from "@/components/ui/device-mock";
-
-<DeviceMock device="browser" url="studiokita.example">
-  <img src={src} alt="The dashboard with 128 orders" className="size-full object-cover" />
-</DeviceMock>
-```
+## Props
 
 | Prop   | Type                                              | Default   |
 | ------ | ------------------------------------------------- | --------- |
 | device | `"phone"` / `"tablet"` / `"laptop"` / `"browser"` | `"phone"` |
 | url    | `ReactNode`                                       | —         |
+
+## Keyboard and accessibility
+
+- The frame says nothing to screen readers. Give the picture in it an `alt`.
+- Don't put a page people have to use in it. It is a picture of a product.
+
+<MoreComponents />

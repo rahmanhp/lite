@@ -1,11 +1,37 @@
-<Preview label="An info alert about scheduled maintenance.">
-  <Alert className="max-w-120">
-    <AlertTitle>Scheduled maintenance</AlertTitle>
-    <AlertDescription>Sign-in may be slow on Sunday from 01:00 to 02:00 UTC.</AlertDescription>
-  </Alert>
-</Preview>
+<LivePreview label="Four alerts: Info, Success, Warning and Danger.">
+  <LiveDemo className="mx-auto max-w-120 flex-col items-stretch gap-3">
+    <Alert tone="info">
+      <AlertTitle>Scheduled maintenance</AlertTitle>
+      <AlertDescription>Sign-in may be slow on Sunday from 01:00 to 02:00 UTC.</AlertDescription>
+    </Alert>
+    <Alert tone="success">
+      <AlertTitle>Profile updated</AlertTitle>
+      <AlertDescription>Your changes are saved.</AlertDescription>
+    </Alert>
+    <Alert tone="warning">
+      <AlertTitle>Storage almost full</AlertTitle>
+      <AlertDescription>You have used 90% of your space.</AlertDescription>
+    </Alert>
+    <Alert tone="danger">
+      <AlertTitle>Payment failed</AlertTitle>
+      <AlertDescription>Update your card to keep your plan.</AlertDescription>
+    </Alert>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
+<Alert tone="success">
+  <AlertTitle>Profile updated</AlertTitle>
+  <AlertDescription>Your changes are saved.</AlertDescription>
+</Alert>
+```
+
+</LivePreview>
+
+<InstallBox add="alert" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -45,7 +71,7 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Alert>
 </Preview>
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Place the alert near what it is about, at the top of the form or section.">
@@ -63,11 +89,6 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
       <Alert tone="danger"><AlertTitle>Error</AlertTitle></Alert>
     </div>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Say what happened and what to do next.">
     <Alert tone="danger" className="w-full">
       <AlertTitle>Payment failed</AlertTitle>
@@ -82,26 +103,21 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Danger and Warning alerts use `role="alert"` and are read right away; Info and Success use `role="status"`.
-- The tone is shown by an icon and the title, not by color alone.
-- Only add an alert after load when something changes; alerts present at load are read as normal content.
-- A close button needs an `aria-label`.
-
-## Code
-
-```tsx
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-
-<Alert tone="success">
-  <AlertTitle>Profile updated</AlertTitle>
-  <AlertDescription>Your changes are saved.</AlertDescription>
-</Alert>
-```
+## Props
 
 | Prop   | Type                                          | Default  |
 | ------ | --------------------------------------------- | -------- |
 | tone   | `"info" \| "success" \| "warning" \| "danger"` | `"info"` |
 | icon   | `ReactNode \| null`                           | tone icon |
 | action | `ReactNode`                                   | —        |
+
+## Keyboard and accessibility
+
+- Danger and Warning alerts use `role="alert"` and are read right away; Info and Success use `role="status"`.
+- The tone is shown by an icon and the title, not by color alone.
+- Only add an alert after load when something changes; alerts present at load are read as normal content.
+- A close button needs an `aria-label`.
+
+<MoreComponents />

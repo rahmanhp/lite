@@ -1,10 +1,22 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="Spending this year, by category.">
-  <Treemap {...demo.treemap} />
-</Preview>
+<LivePreview label="Spending this year, by category.">
+  <LiveDemo>
+    <Treemap {...demo.treemap} />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Treemap } from "@/components/ui/treemap";
+
+<Treemap
+  title="Spending"
+  data={[{ label: "Salaries", value: 48000 }, { label: "Hosting", value: 21000 }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="treemap" />
 
 ## When to use
 
@@ -16,21 +28,9 @@ import { chartsDemo as demo } from "@/content/charts-demo";
 - Give every chart a title that says what it measures.
 - Keep names short. A tile too small for its name stays empty, and the tooltip says what it is.
 
-## Accessibility
+<PromptSection />
 
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-
-## Code
-
-```tsx
-import { Treemap } from "@/components/ui/treemap";
-
-<Treemap
-  title="Spending"
-  data={[{ label: "Salaries", value: 48000 }, { label: "Hosting", value: 21000 }]}
-/>
-```
+## Props
 
 | Prop        | Type                                                     | Default   |
 | ----------- | -------------------------------------------------------- | --------- |
@@ -42,3 +42,10 @@ import { Treemap } from "@/components/ui/treemap";
 | locale      | `string`                                                 | `"en-US"` |
 | showTable   | `boolean`                                                | `false`   |
 | labels      | `Partial<Labels>`                                        | English   |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+<MoreComponents />

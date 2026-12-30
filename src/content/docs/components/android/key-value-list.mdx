@@ -1,6 +1,24 @@
-<NativePreview of="android/key-value-list" label="A drawing of the key value list from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the key value list from the Lite Android UI Kit.">
+
+```kotlin
+LiteKeyValueList(
+  listOf(
+    LiteKeyValue("Order number", "10482", copy = "10482"),
+    LiteKeyValue("Placed", "24 December 2026"),
+    LiteKeyValue("Note for the driver"),
+  ),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use the name of the field."><Sample kind="text">{"payment_method_id"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the name and the value together.
@@ -47,16 +67,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Value | `colors.fg` |
 | Lines | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteKeyValueList(
-  listOf(
-    LiteKeyValue("Order number", "10482", copy = "10482"),
-    LiteKeyValue("Placed", "24 December 2026"),
-    LiteKeyValue("Note for the driver"),
-  ),
-)
-```
+<MoreComponents />

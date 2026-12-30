@@ -1,23 +1,7 @@
-<Preview label="Recipes for the week.">
-  <SwipeDeckDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## Content
-
-- Use it for quick choices with two answers. A list is better when people compare.
-- Show enough on the card to decide without opening it.
-- Name both sides after what happens: “Keep” and “Delete”.
-- Always offer Undo, because a throw is easy to do by mistake.
-
-## Accessibility
-
-- The buttons do the same as a swipe. With the focus on the cards, the left and right arrow keys work too, and Backspace takes the last one back.
-- Screen readers hear the choice and the next card.
-- A finger can still scroll the page up and down.
-
-## Code
+<LivePreview label="Recipes for the week.">
+  <LiveDemo>
+    <SwipeDeckDemo />
+  </LiveDemo>
 
 ```tsx
 import { SwipeDeck } from "@/components/ui/swipe-deck";
@@ -30,6 +14,23 @@ import { SwipeDeck } from "@/components/ui/swipe-deck";
 />
 ```
 
+</LivePreview>
+
+<InstallBox add="swipe-deck" />
+
+<WhenToUse />
+
+## Content
+
+- Use it for quick choices with two answers. A list is better when people compare.
+- Show enough on the card to decide without opening it.
+- Name both sides after what happens: “Keep” and “Delete”.
+- Always offer Undo, because a throw is easy to do by mistake.
+
+<PromptSection />
+
+## Props
+
 | Prop       | Type                                                  | Default             |
 | ---------- | ----------------------------------------------------- | ------------------- |
 | aria-label | `string`                                              | required            |
@@ -39,3 +40,11 @@ import { SwipeDeck } from "@/components/ui/swipe-deck";
 | empty      | `ReactNode`                                           | —                   |
 | icons      | `{ left: ReactNode; right: ReactNode }`               | a cross and a heart |
 | labels     | `Partial<Labels>`                                     | English             |
+
+## Keyboard and accessibility
+
+- The buttons do the same as a swipe. With the focus on the cards, the left and right arrow keys work too, and Backspace takes the last one back.
+- Screen readers hear the choice and the next card.
+- A finger can still scroll the page up and down.
+
+<MoreComponents />

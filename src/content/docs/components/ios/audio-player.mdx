@@ -1,6 +1,20 @@
-<NativePreview of="ios/audio-player" label="A drawing of the audio player from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the audio player from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+@StateObject private var episode = LiteMedia(episodeURL, duration: 204)
+
+LiteAudioPlayer("A slow morning", details: "Lite sessions, part 4", media: episode, peaks: peaks)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the name of the file."><Sample kind="title">{"ep04_final_v2.mp3"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Play, pause and the speed are buttons with names. VoiceOver says the name of the track first.
@@ -48,12 +64,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Rest | `LiteTokens.Color.lineStrong` |
 | Times and details | `LiteTokens.Color.fgMuted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-@StateObject private var episode = LiteMedia(episodeURL, duration: 204)
-
-LiteAudioPlayer("A slow morning", details: "Lite sessions, part 4", media: episode, peaks: peaks)
-```
+<MoreComponents />

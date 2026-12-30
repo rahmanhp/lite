@@ -1,6 +1,23 @@
-<NativePreview of="android/countdown" label="A drawing of the countdown from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the countdown from the Lite Android UI Kit.">
+
+```kotlin
+LiteCountdown(
+  to = launchAt,
+  units = listOf(LiteCountdownUnit.Days, LiteCountdownUnit.Hours, LiteCountdownUnit.Minutes),
+  endedText = "We are live",
+  onEnd = ::showLaunch,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Only push people."><Sample kind="text">{"Hurry! 09:59"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the time left when people ask for it, not every second.
@@ -49,15 +68,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Name of the unit | `colors.fgMuted` |
 | Border | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteCountdown(
-  to = launchAt,
-  units = listOf(LiteCountdownUnit.Days, LiteCountdownUnit.Hours, LiteCountdownUnit.Minutes),
-  endedText = "We are live",
-  onEnd = ::showLaunch,
-)
-```
+<MoreComponents />

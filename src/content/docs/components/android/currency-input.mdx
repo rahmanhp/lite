@@ -1,6 +1,26 @@
-<NativePreview of="android/currency-input" label="A drawing of the currency input from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the currency input from the Lite Android UI Kit.">
+
+```kotlin
+var price by remember { mutableStateOf<Double?>(24.5) }
+
+LiteCurrencyInput(
+  value = price,
+  onValueChange = { price = it },
+  label = "Price",
+  currency = "EUR",
+  max = 5_000.0,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave it open."><Sample kind="text">{"Amount"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The number keyboard opens.
@@ -49,18 +71,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Focus | `colors.ring` |
 | Error | `colors.danger` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var price by remember { mutableStateOf<Double?>(24.5) }
-
-LiteCurrencyInput(
-  value = price,
-  onValueChange = { price = it },
-  label = "Price",
-  currency = "EUR",
-  max = 5_000.0,
-)
-```
+<MoreComponents />

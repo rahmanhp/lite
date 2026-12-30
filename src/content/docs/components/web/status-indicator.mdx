@@ -1,12 +1,25 @@
-<Preview label="Five states.">
-  <StatusIndicator tone="success">Online</StatusIndicator>
-  <StatusIndicator tone="warning">Slow</StatusIndicator>
-  <StatusIndicator tone="danger">Down</StatusIndicator>
-  <StatusIndicator tone="info">Updating</StatusIndicator>
-  <StatusIndicator>Offline</StatusIndicator>
-</Preview>
+<LivePreview label="Five states.">
+  <LiveDemo>
+    <StatusIndicator tone="success">Online</StatusIndicator>
+    <StatusIndicator tone="warning">Slow</StatusIndicator>
+    <StatusIndicator tone="danger">Down</StatusIndicator>
+    <StatusIndicator tone="info">Updating</StatusIndicator>
+    <StatusIndicator>Offline</StatusIndicator>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { StatusIndicator } from "@/components/ui/status-indicator";
+
+<StatusIndicator tone="success" pulse>
+  Online
+</StatusIndicator>
+```
+
+</LivePreview>
+
+<InstallBox add="status-indicator" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -32,21 +45,9 @@
 - Use the same word for the same state everywhere.
 - For a label on a thing, such as Draft or Paid, use a [Badge](/components/web/feedback/badge).
 
-## Accessibility
+<PromptSection />
 
-- The word carries the meaning, and the color only helps to find it.
-- The neutral dot is an open ring, so off looks different from on without color.
-- With reduced motion the waves run once and stop.
-
-## Code
-
-```tsx
-import { StatusIndicator } from "@/components/ui/status-indicator";
-
-<StatusIndicator tone="success" pulse>
-  Online
-</StatusIndicator>
-```
+## Props
 
 | Prop      | Type                                                            | Default     |
 | --------- | --------------------------------------------------------------- | ----------- |
@@ -55,3 +56,11 @@ import { StatusIndicator } from "@/components/ui/status-indicator";
 | pulse     | `boolean`                                                       | `false`     |
 | hideLabel | `boolean`                                                       | `false`     |
 | size      | `"sm"` / `"md"` / `"lg"`                                        | `"md"`      |
+
+## Keyboard and accessibility
+
+- The word carries the meaning, and the color only helps to find it.
+- The neutral dot is an open ring, so off looks different from on without color.
+- With reduced motion the waves run once and stop.
+
+<MoreComponents />

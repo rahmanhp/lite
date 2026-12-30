@@ -1,21 +1,37 @@
-<Preview label="People to invite.">
-  <div className="flex w-full max-w-100 flex-col gap-1.5">
-    <Label htmlFor="people-invite">Invite</Label>
-    <PeoplePicker
-      id="people-invite"
-      placeholder="Search people"
-      defaultValue={["ayu"]}
-      people={[
-        { id: "ayu", name: "Ayu Pratama", detail: "Design" },
-        { id: "budi", name: "Budi Santoso", detail: "Engineering" },
-        { id: "citra", name: "Citra Lestari", detail: "Product" },
-        { id: "dewi", name: "Dewi Anggraini", detail: "Engineering" },
-      ]}
-    />
-  </div>
-</Preview>
+<LivePreview label="People to invite.">
+  <LiveDemo>
+    <div className="flex w-full max-w-100 flex-col gap-1.5">
+      <Label htmlFor="people-invite">Invite</Label>
+      <PeoplePicker
+        id="people-invite"
+        placeholder="Search people"
+        defaultValue={["ayu"]}
+        people={[
+          { id: "ayu", name: "Ayu Pratama", detail: "Design" },
+          { id: "budi", name: "Budi Santoso", detail: "Engineering" },
+          { id: "citra", name: "Citra Lestari", detail: "Product" },
+          { id: "dewi", name: "Dewi Anggraini", detail: "Engineering" },
+        ]}
+      />
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { PeoplePicker } from "@/components/ui/people-picker";
+
+<PeoplePicker
+  aria-label="Invite"
+  people={[{ id: "ayu", name: "Ayu Pratama", detail: "Design" }]}
+  value={invited}
+  onValueChange={setInvited}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="people-picker" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -50,24 +66,9 @@ Load people from a server with `onSearch`, and set `people` to the result.
 - Show something that tells two people with the same name apart, such as a team or an email address.
 - Put the people someone works with most at the top.
 
-## Accessibility
+<PromptSection />
 
-- The field is a `combobox`. The arrow keys move through the list, Enter adds or removes, and Escape closes it.
-- In the empty field, Backspace goes to the last person, and once more removes them.
-- Pictures are decoration, because the name is next to them.
-
-## Code
-
-```tsx
-import { PeoplePicker } from "@/components/ui/people-picker";
-
-<PeoplePicker
-  aria-label="Invite"
-  people={[{ id: "ayu", name: "Ayu Pratama", detail: "Design" }]}
-  value={invited}
-  onValueChange={setInvited}
-/>
-```
+## Props
 
 | Prop          | Type                                                            | Default  |
 | ------------- | --------------------------------------------------------------- | -------- |
@@ -79,3 +80,11 @@ import { PeoplePicker } from "@/components/ui/people-picker";
 | onSearch      | `(query: string) => void`                                       | —        |
 | name          | `string`                                                        | —        |
 | labels        | `Partial<Labels>`                                               | English  |
+
+## Keyboard and accessibility
+
+- The field is a `combobox`. The arrow keys move through the list, Enter adds or removes, and Escape closes it.
+- In the empty field, Backspace goes to the last person, and once more removes them.
+- Pictures are decoration, because the name is next to them.
+
+<MoreComponents />

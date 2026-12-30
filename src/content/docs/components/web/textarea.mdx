@@ -1,11 +1,22 @@
-<Preview label="A message field with a label and four rows.">
-  <div className="flex w-full max-w-80 flex-col gap-1.5">
-    <Label htmlFor="textarea-message">Message</Label>
-    <Textarea id="textarea-message" rows={4} placeholder="Tell us how we can help" />
-  </div>
-</Preview>
+<LivePreview label="A message field with a label and four rows.">
+  <LiveDemo>
+    <div className="flex w-full max-w-80 flex-col gap-1.5">
+      <Label htmlFor="textarea-message">Message</Label>
+      <Textarea id="textarea-message" rows={4} placeholder="Tell us how we can help" />
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Textarea } from "@/components/ui/textarea";
+
+<Textarea id="message" rows={4} />
+```
+
+</LivePreview>
+
+<InstallBox add="textarea" />
+
+<WhenToUse />
 
 ## Sizes
 
@@ -24,7 +35,7 @@ Set `rows` to the length you expect. People can resize it down the page.
   <Textarea aria-label="Disabled textarea" placeholder="Disabled" disabled className="w-52" />
 </Preview>
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Give room for the answer you expect.">
@@ -33,11 +44,6 @@ Set `rows` to the length you expect. People can resize it down the page.
   <Dont caption="Use a one-row textarea for long answers.">
     <Textarea rows={1} aria-label="Bio, one row" placeholder="A few sentences about you" className="w-full" />
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Say what to write and how long, in the label or help text.">
     <Field className="w-full">
       <FieldLabel>Feedback</FieldLabel>
@@ -53,22 +59,20 @@ Set `rows` to the length you expect. People can resize it down the page.
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Every textarea has a visible label, linked with `htmlFor` or by Field.
-- If there is a limit, say it before people type, and announce the count politely.
-- Errors set `aria-invalid` and point to the message.
-
-## Code
-
-```tsx
-import { Textarea } from "@/components/ui/textarea";
-
-<Textarea id="message" rows={4} />
-```
+## Props
 
 | Prop     | Type      | Default |
 | -------- | --------- | ------- |
 | rows     | `number`  | `3`     |
 | disabled | `boolean` | `false` |
 | aria-invalid | `boolean` | —   |
+
+## Keyboard and accessibility
+
+- Every textarea has a visible label, linked with `htmlFor` or by Field.
+- If there is a limit, say it before people type, and announce the count politely.
+- Errors set `aria-invalid` and point to the message.
+
+<MoreComponents />

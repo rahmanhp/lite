@@ -1,22 +1,7 @@
-<Preview label="What a team did.">
-  <ActivityFeedDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## Content
-
-- Write one line for each thing: who, what they did, and to what.
-- Join small things of the same kind: “added 3 files”, not three lines.
-- Link the thing that changed, so people can go there.
-
-## Accessibility
-
-- Each day is a heading with a list under it.
-- “New” is read out for items that are not read yet, next to the blue dot.
-- New items come in at the top and don’t take the focus.
-
-## Code
+<LivePreview label="What a team did.">
+  <LiveDemo>
+    <ActivityFeedDemo />
+  </LiveDemo>
 
 ```tsx
 import { ActivityFeed } from "@/components/ui/activity-feed";
@@ -28,8 +13,32 @@ import { ActivityFeed } from "@/components/ui/activity-feed";
 />
 ```
 
+</LivePreview>
+
+<InstallBox add="activity-feed" />
+
+<WhenToUse />
+
+## Content
+
+- Write one line for each thing: who, what they did, and to what.
+- Join small things of the same kind: “added 3 files”, not three lines.
+- Link the thing that changed, so people can go there.
+
+<PromptSection />
+
+## Props
+
 | Prop     | Type                                                                                                                                                                           | Default  |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
 | items    | `{ id: string; person?: Person; action: ReactNode; time: string; dateTime?: string; day?: string; icon?: ReactNode; tone?: DataTone; detail?: ReactNode; unread?: boolean }[]` | required |
 | pageSize | `number`                                                                                                                                                                       | `10`     |
 | labels   | `Partial<Labels>`                                                                                                                                                              | English  |
+
+## Keyboard and accessibility
+
+- Each day is a heading with a list under it.
+- “New” is read out for items that are not read yet, next to the blue dot.
+- New items come in at the top and don’t take the focus.
+
+<MoreComponents />

@@ -1,6 +1,18 @@
-<NativePreview of="windows/shimmer-button" label="A drawing of the shimmer button from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the shimmer button from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteShimmerButton Text="Start for free" Click="OnStart" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +43,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say nothing."><Sample kind="text">{"Click here"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - It is a normal button for Narrator and the keyboard.
@@ -47,10 +61,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Button | `{ThemeResource LitePrimaryBrush}` |
 | Label and light | `{ThemeResource LitePrimaryFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteShimmerButton Text="Start for free" Click="OnStart" />
-```
+<MoreComponents />

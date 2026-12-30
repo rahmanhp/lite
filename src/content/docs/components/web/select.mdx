@@ -1,20 +1,39 @@
-<Preview label="A Theme select with Light, Dark and System.">
-  <div className="flex w-full max-w-60 flex-col gap-1.5">
-    <Label id="select-theme-label">Theme</Label>
-    <Select defaultValue="system">
-      <SelectTrigger aria-labelledby="select-theme-label" className="w-full">
-        <SelectValue placeholder="Choose a theme" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="light">Light</SelectItem>
-        <SelectItem value="dark">Dark</SelectItem>
-        <SelectItem value="system">System</SelectItem>
-      </SelectContent>
-    </Select>
-  </div>
-</Preview>
+<LivePreview label="A Theme select with Light, Dark and System.">
+  <LiveDemo>
+    <div className="flex w-full max-w-60 flex-col gap-1.5">
+      <Label id="select-theme-label">Theme</Label>
+      <Select defaultValue="system">
+        <SelectTrigger aria-labelledby="select-theme-label" className="w-full">
+          <SelectValue placeholder="Choose a theme" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="light">Light</SelectItem>
+          <SelectItem value="dark">Dark</SelectItem>
+          <SelectItem value="system">System</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+<Select defaultValue="system">
+  <SelectTrigger aria-label="Theme">
+    <SelectValue placeholder="Choose a theme" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="light">Light</SelectItem>
+    <SelectItem value="dark">Dark</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+</LivePreview>
+
+<InstallBox add="select" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -69,7 +88,7 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Select>
 </Preview>
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Use a select for 5 to 15 options.">
@@ -91,11 +110,6 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
       </SelectContent>
     </Select>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Sort options in a way people expect: by size, by time or A to Z.">
     <Select defaultValue="week">
       <SelectTrigger aria-label="Range, sorted" className="w-40"><SelectValue /></SelectTrigger>
@@ -114,28 +128,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- The trigger needs a label: `aria-labelledby` pointing at a Label, or an `aria-label`.
-- Enter, Space and the arrow keys open the list; typing jumps to an option; Escape closes it.
-- The selected option is marked with a check and `aria-selected`.
-- For more than 15 options, use a Combobox so people can type to search.
-
-## Code
-
-```tsx
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-
-<Select defaultValue="system">
-  <SelectTrigger aria-label="Theme">
-    <SelectValue placeholder="Choose a theme" />
-  </SelectTrigger>
-  <SelectContent>
-    <SelectItem value="light">Light</SelectItem>
-    <SelectItem value="dark">Dark</SelectItem>
-  </SelectContent>
-</Select>
-```
+## Props
 
 | Prop          | Type                      | Default |
 | ------------- | ------------------------- | ------- |
@@ -144,3 +139,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 | onValueChange | `(value: string) => void` | —       |
 | disabled      | `boolean`                 | `false` |
 | size (trigger) | `"sm" \| "md" \| "lg"`   | `"md"`  |
+
+## Keyboard and accessibility
+
+- The trigger needs a label: `aria-labelledby` pointing at a Label, or an `aria-label`.
+- Enter, Space and the arrow keys open the list; typing jumps to an option; Escape closes it.
+- The selected option is marked with a check and `aria-selected`.
+- For more than 15 options, use a Combobox so people can type to search.
+
+<MoreComponents />

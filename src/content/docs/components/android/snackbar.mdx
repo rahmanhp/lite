@@ -1,6 +1,25 @@
-<NativePreview of="android/snackbar" label="A drawing of the snackbar from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the snackbar from the Lite Android UI Kit.">
+
+```kotlin
+Scaffold(snackbarHost = { LiteSnackbarHost(snackbar) }) { padding ->
+  Content(Modifier.padding(padding))
+}
+
+scope.launch {
+  val result = snackbar.showSnackbar("Message archived", actionLabel = "Undo")
+  if (result == SnackbarResult.ActionPerformed) undo()
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write vague text."><Sample kind="text">{"Success!"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack announces the message when it appears.
@@ -48,17 +69,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Action | `colors.primarySubtle` |
 | Shape | `LiteRadius.Sm` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-Scaffold(snackbarHost = { LiteSnackbarHost(snackbar) }) { padding ->
-  Content(Modifier.padding(padding))
-}
-
-scope.launch {
-  val result = snackbar.showSnackbar("Message archived", actionLabel = "Undo")
-  if (result == SnackbarResult.ActionPerformed) undo()
-}
-```
+<MoreComponents />

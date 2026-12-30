@@ -1,6 +1,25 @@
-<NativePreview of="windows/color-picker" label="A drawing of the color picker from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the color picker from the Lite Windows UI Kit.">
+
+```xml
+<Button Content="Choose a color">
+  <Button.Flyout>
+    <Flyout>
+      <ColorPicker Color="{x:Bind Brand.Color, Mode=TwoWay}"
+                   IsMoreButtonVisible="True" />
+    </Flyout>
+  </Button.Flyout>
+</Button>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use a color as the only sign."><Sample kind="text">{"Red means late"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The area and the hue can be changed without dragging.
@@ -48,17 +69,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Ring of a chosen preset | `{ThemeResource LiteRingBrush}` |
 | Labels | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<Button Content="Choose a color">
-  <Button.Flyout>
-    <Flyout>
-      <ColorPicker Color="{x:Bind Brand.Color, Mode=TwoWay}"
-                   IsMoreButtonVisible="True" />
-    </Flyout>
-  </Button.Flyout>
-</Button>
-```
+<MoreComponents />

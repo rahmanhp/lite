@@ -1,6 +1,25 @@
-<NativePreview of="android/queue" label="A drawing of the queue from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the queue from the Lite Android UI Kit.">
+
+```kotlin
+var waiting by remember { mutableStateOf(emptyList<LiteQueueItem>()) }
+
+LiteQueue(
+  items = waiting,
+  onItemsChange = { waiting = it },
+  onSendNow = { item -> chat.send(item.text) },
+  onEdit = { item -> draft = item.text },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Rewrite the message for them."><Sample kind="text">{"User wants a mobile test"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The order can be changed without dragging: TalkBack has the actions “Move up” and “Move down” on every row.
@@ -49,17 +70,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Handle and count | `colors.fgMuted` |
 | Border | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var waiting by remember { mutableStateOf(emptyList<LiteQueueItem>()) }
-
-LiteQueue(
-  items = waiting,
-  onItemsChange = { waiting = it },
-  onSendNow = { item -> chat.send(item.text) },
-  onEdit = { item -> draft = item.text },
-)
-```
+<MoreComponents />

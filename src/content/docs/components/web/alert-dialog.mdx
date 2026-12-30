@@ -1,18 +1,41 @@
-<Preview label="A button that opens a Delete project confirmation.">
-  <AlertDialog>
-    <AlertDialogTrigger asChild><Button variant="danger">Delete project</Button></AlertDialogTrigger>
-    <AlertDialogContent>
-      <AlertDialogTitle>Delete “Website redesign”?</AlertDialogTitle>
-      <AlertDialogDescription>The project and its 24 pages will be deleted for everyone. This can’t be undone.</AlertDialogDescription>
-      <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
-        <AlertDialogAction tone="destructive">Delete project</AlertDialogAction>
-      </AlertDialogFooter>
-    </AlertDialogContent>
-  </AlertDialog>
-</Preview>
+<LivePreview label="A button that opens a Delete project confirmation.">
+  <LiveDemo>
+    <AlertDialog>
+      <AlertDialogTrigger asChild><Button variant="danger">Delete project</Button></AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogTitle>Delete “Website redesign”?</AlertDialogTitle>
+        <AlertDialogDescription>The project and its 24 pages will be deleted for everyone. This can’t be undone.</AlertDialogDescription>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction tone="destructive">Delete project</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="danger">Delete project</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogTitle>Delete project?</AlertDialogTitle>
+    <AlertDialogDescription>This can’t be undone.</AlertDialogDescription>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction tone="destructive" onClick={remove}>Delete project</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+</LivePreview>
+
+<InstallBox add="alert-dialog" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -46,12 +69,10 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 | Default     | Confirming a choice that is not destructive.    |
 | Destructive | Deleting, removing or anything that can't be undone. |
 
-## Layout
+## Do and don't
 
 - Ask only when the action is hard to undo. For anything that can be undone, act right away and offer Undo in a Toast.
 - Cancel comes first, the action last.
-
-## Content
 
 <DoDont>
   <Do caption="Ask a clear question and repeat the action on the button.">
@@ -74,33 +95,19 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- It has `role="alertdialog"`; the title and description are read when it opens.
-- Focus starts on Cancel, the safe choice, so Enter never deletes by accident.
-- Clicking outside does not close it; people must choose. Escape cancels.
-
-## Code
-
-```tsx
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-
-<AlertDialog>
-  <AlertDialogTrigger asChild>
-    <Button variant="danger">Delete project</Button>
-  </AlertDialogTrigger>
-  <AlertDialogContent>
-    <AlertDialogTitle>Delete project?</AlertDialogTitle>
-    <AlertDialogDescription>This can’t be undone.</AlertDialogDescription>
-    <AlertDialogFooter>
-      <AlertDialogCancel>Cancel</AlertDialogCancel>
-      <AlertDialogAction tone="destructive" onClick={remove}>Delete project</AlertDialogAction>
-    </AlertDialogFooter>
-  </AlertDialogContent>
-</AlertDialog>
-```
+## Props
 
 | Prop                 | Type                                  | Default     |
 | -------------------- | ------------------------------------- | ----------- |
 | open / onOpenChange  | `boolean` / `(open: boolean) => void` | —           |
 | tone (action)        | `"default" \| "destructive"`          | `"default"` |
+
+## Keyboard and accessibility
+
+- It has `role="alertdialog"`; the title and description are read when it opens.
+- Focus starts on Cancel, the safe choice, so Enter never deletes by accident.
+- Clicking outside does not close it; people must choose. Escape cancels.
+
+<MoreComponents />

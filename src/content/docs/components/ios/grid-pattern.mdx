@@ -1,6 +1,21 @@
-<NativePreview of="ios/grid-pattern" label="A drawing of the grid pattern from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the grid pattern from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+Hero()
+  .background {
+    LiteGridPattern(squares: [LiteGridSquare(column: 3, row: 1)], pulses: true)
+  }
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Put it behind a table."><Sample kind="text">{"Rows, columns and more lines"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver skips it, and taps go through it.
@@ -47,13 +64,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Lines | `LiteTokens.Color.line` |
 | Filled squares | `LiteTokens.Color.link` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-Hero()
-  .background {
-    LiteGridPattern(squares: [LiteGridSquare(column: 3, row: 1)], pulses: true)
-  }
-```
+<MoreComponents />

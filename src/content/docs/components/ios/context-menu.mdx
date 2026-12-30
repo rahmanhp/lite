@@ -1,6 +1,22 @@
-<NativePreview of="ios/context-menu" label="A drawing of the context menu from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the context menu from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+NoteRow(note)
+  .liteContextMenu {
+    Button("Copy", systemImage: "doc.on.doc") { copy(note) }
+    Button("Delete", systemImage: "trash", role: .destructive) { delete(note) }
+  }
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Put app-wide actions in it."><Sample kind="text">{"Settings · Help"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver lists the actions in the Actions rotor, so people don't need the touch-and-hold gesture.
@@ -48,14 +66,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Destructive | `LiteTokens.Color.danger` |
 | Corner | `LiteTokens.Platform.radiusCard` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-NoteRow(note)
-  .liteContextMenu {
-    Button("Copy", systemImage: "doc.on.doc") { copy(note) }
-    Button("Delete", systemImage: "trash", role: .destructive) { delete(note) }
-  }
-```
+<MoreComponents />

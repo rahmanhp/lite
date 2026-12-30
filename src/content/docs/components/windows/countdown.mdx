@@ -1,6 +1,21 @@
-<NativePreview of="windows/countdown" label="A drawing of the countdown from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the countdown from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteCountdown End="{x:Bind Launch}"
+                    Units="Days,Hours,Minutes"
+                    EndedText="We are live"
+                    Ended="OnLaunch" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Only push people."><Sample kind="text">{"Hurry! 09:59"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the time left when people ask for it, not every second.
@@ -49,13 +66,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Name of the unit | `{ThemeResource LiteFgMutedBrush}` |
 | Border | `{ThemeResource LiteLineBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteCountdown End="{x:Bind Launch}"
-                    Units="Days,Hours,Minutes"
-                    EndedText="We are live"
-                    Ended="OnLaunch" />
-```
+<MoreComponents />

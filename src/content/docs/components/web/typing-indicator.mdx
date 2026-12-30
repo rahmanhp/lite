@@ -1,17 +1,29 @@
-<Preview label="Three moving dots, alone and with a label.">
-  <TypingIndicator />
-  <TypingIndicator label="Thinking" />
-</Preview>
+<LivePreview label="Three moving dots, alone and with a label.">
+  <LiveDemo>
+    <TypingIndicator />
+    <TypingIndicator label="Thinking" />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { TypingIndicator } from "@/components/ui/typing-indicator";
 
-## Layout
+<TypingIndicator />
+<TypingIndicator label="Thinking" />
+```
+
+</LivePreview>
+
+<InstallBox add="typing-indicator" />
+
+<WhenToUse />
+
+## Do and don't
 
 - Put it where the reply will appear, at the start side of the conversation.
 - It fades in after 300ms, so fast replies do not make it flash.
 - Replace it with the reply in one step. Never show both.
 
-## Content
+For long work with steps, use Reasoning or Tool Call. For a page or a list that loads, use Skeleton or Spinner.
 
 <DoDont>
   <Do caption="Use one word on what is happening, or none.">
@@ -22,23 +34,18 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-For long work with steps, use Reasoning or Tool Call. For a page or a list that loads, use Skeleton or Spinner.
+<PromptSection />
 
-## Accessibility
-
-- It is a status with one label, "Typing" or the visible text. The dots are decorative.
-- With reduced motion, the dots stay still.
-
-## Code
-
-```tsx
-import { TypingIndicator } from "@/components/ui/typing-indicator";
-
-<TypingIndicator />
-<TypingIndicator label="Thinking" />
-```
+## Props
 
 | Prop       | Type     | Default    |
 | ---------- | -------- | ---------- |
 | label      | `string` | —          |
 | aria-label | `string` | `"Typing"` |
+
+## Keyboard and accessibility
+
+- It is a status with one label, "Typing" or the visible text. The dots are decorative.
+- With reduced motion, the dots stay still.
+
+<MoreComponents />

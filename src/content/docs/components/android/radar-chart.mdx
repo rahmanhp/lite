@@ -1,6 +1,29 @@
-<NativePreview of="android/radar-chart" label="A drawing of the radar chart from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the radar chart from the Lite Android UI Kit.">
+
+```kotlin
+LiteRadarChart(
+  title = "Phone comparison",
+  series = listOf("Phone A", "Phone B"),
+  data = listOf(
+    LiteChartValues("Camera", 9, 7),
+    LiteChartValues("Battery", 6, 9),
+    LiteChartValues("Screen", 8, 8),
+    LiteChartValues("Speed", 9, 6),
+    LiteChartValues("Price", 4, 8),
+  ),
+  max = 10.0,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +54,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Use long names around the chart."><Sample kind="title">{"How long the battery lasts"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack finds every point as its own item and reads its name and its values.
@@ -50,21 +75,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Rings and spokes | `colors.line` |
 | Names | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteRadarChart(
-  title = "Phone comparison",
-  series = listOf("Phone A", "Phone B"),
-  data = listOf(
-    LiteChartValues("Camera", 9, 7),
-    LiteChartValues("Battery", 6, 9),
-    LiteChartValues("Screen", 8, 8),
-    LiteChartValues("Speed", 9, 6),
-    LiteChartValues("Price", 4, 8),
-  ),
-  max = 10.0,
-)
-```
+<MoreComponents />

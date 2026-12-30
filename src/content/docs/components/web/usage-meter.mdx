@@ -1,8 +1,19 @@
-<Preview label="Fine, near the limit and full." className="p-4 sm:px-6 sm:py-10">
-  <UsageMeterDemo />
-</Preview>
+<LivePreview label="Fine, near the limit and full.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <UsageMeterDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { UsageMeter } from "@/components/ui/usage-meter";
+
+<UsageMeter label="Storage" used={88} limit={100} format={(n) => `${n} GB`} note="Starts again on 1 January" />
+```
+
+</LivePreview>
+
+<InstallBox add="usage-meter" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -25,19 +36,9 @@
 - Say in `note` when it starts again.
 - Near the limit, offer a way on in `action`, such as Upgrade.
 
-## Accessibility
+<PromptSection />
 
-- It is a `meter` with a name, and screen readers hear the numbers and what is left.
-- The state is in the words too, so nobody has to read the color.
-- For work that goes on, use [Progress](/components/web/feedback/progress).
-
-## Code
-
-```tsx
-import { UsageMeter } from "@/components/ui/usage-meter";
-
-<UsageMeter label="Storage" used={88} limit={100} format={(n) => `${n} GB`} note="Starts again on 1 January" />
-```
+## Props
 
 | Prop   | Type                        | Default  |
 | ------ | --------------------------- | -------- |
@@ -50,3 +51,11 @@ import { UsageMeter } from "@/components/ui/usage-meter";
 | note   | `ReactNode`                 | —        |
 | action | `ReactNode`                 | —        |
 | labels | `Partial<Labels>`           | English  |
+
+## Keyboard and accessibility
+
+- It is a `meter` with a name, and screen readers hear the numbers and what is left.
+- The state is in the words too, so nobody has to read the color.
+- For work that goes on, use [Progress](/components/web/feedback/progress).
+
+<MoreComponents />

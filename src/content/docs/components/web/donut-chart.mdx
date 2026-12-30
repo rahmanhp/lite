@@ -1,10 +1,23 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="Traffic sources of the last 30 days.">
-  <DonutChart {...demo.donut} />
-</Preview>
+<LivePreview label="Traffic sources of the last 30 days.">
+  <LiveDemo>
+    <DonutChart {...demo.donut} />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { DonutChart } from "@/components/ui/donut-chart";
+
+<DonutChart
+  title="Traffic sources"
+  centerLabel="Visits"
+  data={[{ label: "Search", value: 4820 }, { label: "Direct", value: 2640 }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="donut-chart" />
 
 ## When to use
 
@@ -21,22 +34,9 @@ Series take their color from their place, always in the same order. The order wa
 - Sort from large to small.
 - Combine small parts into “Other” and put it last.
 
-## Accessibility
+<PromptSection />
 
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-
-## Code
-
-```tsx
-import { DonutChart } from "@/components/ui/donut-chart";
-
-<DonutChart
-  title="Traffic sources"
-  centerLabel="Visits"
-  data={[{ label: "Search", value: 4820 }, { label: "Direct", value: 2640 }]}
-/>
-```
+## Props
 
 | Prop        | Type                                                     | Default   |
 | ----------- | -------------------------------------------------------- | --------- |
@@ -48,3 +48,10 @@ import { DonutChart } from "@/components/ui/donut-chart";
 | locale      | `string`                                                 | `"en-US"` |
 | showTable   | `boolean`                                                | `false`   |
 | labels      | `Partial<Labels>`                                        | English   |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+<MoreComponents />

@@ -1,6 +1,18 @@
-<NativePreview of="windows/branch-switcher" label="A drawing of the branch switcher from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the branch switcher from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteBranchSwitcher Count="3" Index="2" IndexChanged="OnVersionChanged" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +43,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use words that hide how many there are."><Sample kind="text">{"Older version"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The buttons are named “Previous version” and “Next version”.
@@ -46,10 +60,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Icon | `{ThemeResource LiteFgMutedBrush}` |
 | Text | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteBranchSwitcher Count="3" Index="2" IndexChanged="OnVersionChanged" />
-```
+<MoreComponents />

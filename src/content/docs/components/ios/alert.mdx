@@ -1,6 +1,26 @@
-<NativePreview of="ios/alert" label="A drawing of the alert from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the alert from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+.liteAlert(
+  "Delete note?",
+  isPresented: $confirm,
+  message: "This note will be deleted from all your devices.",
+  action: "Delete",
+  role: .destructive
+) {
+  delete()
+}
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +52,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Ask a vague question."><Sample kind="title">{"Are you sure?"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the title and message when the alert opens, and focus moves to it.
@@ -49,18 +71,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Button | `LiteTokens.Color.link` |
 | Corner | `LiteTokens.Platform.radiusSheet` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-.liteAlert(
-  "Delete note?",
-  isPresented: $confirm,
-  message: "This note will be deleted from all your devices.",
-  action: "Delete",
-  role: .destructive
-) {
-  delete()
-}
-```
+<MoreComponents />

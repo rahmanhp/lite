@@ -1,6 +1,22 @@
-<NativePreview of="android/tabs" label="A drawing of the tabs from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the tabs from the Lite Android UI Kit.">
+
+```kotlin
+LiteTabRow(selectedTabIndex = selected) {
+  tabs.forEachIndexed { i, title ->
+    LiteTab(selected = i == selected, onClick = { selected = i }, text = { Text(title) })
+  }
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +48,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Put actions in tabs."><Sample kind="text">{"Overview · Buy now"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads each tab with its selection and position.
@@ -49,14 +67,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Label | `colors.fgMuted` |
 | Divider | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteTabRow(selectedTabIndex = selected) {
-  tabs.forEachIndexed { i, title ->
-    LiteTab(selected = i == selected, onClick = { selected = i }, text = { Text(title) })
-  }
-}
-```
+<MoreComponents />

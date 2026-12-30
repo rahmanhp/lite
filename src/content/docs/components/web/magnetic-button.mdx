@@ -1,8 +1,19 @@
-<Preview label="Bring the mouse near the button.">
-  <MagneticButtonDemo />
-</Preview>
+<LivePreview label="Bring the mouse near the button.">
+  <LiveDemo>
+    <MagneticButtonDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { MagneticButton } from "@/components/ui/magnetic-button";
+
+<MagneticButton size="lg">Get started</MagneticButton>
+```
+
+</LivePreview>
+
+<InstallBox add="magnetic-button" />
+
+<WhenToUse />
 
 ## States
 
@@ -15,18 +26,9 @@
 - Leave as much free space around it as `reach`, so it never covers its neighbor.
 - For one button on a landing page. In an app, use a normal [Button](/components/web/actions/button).
 
-## Accessibility
+<PromptSection />
 
-- It is a normal button for the keyboard and screen readers.
-- With reduced motion it doesn't move.
-
-## Code
-
-```tsx
-import { MagneticButton } from "@/components/ui/magnetic-button";
-
-<MagneticButton size="lg">Get started</MagneticButton>
-```
+## Props
 
 Every prop of [Button](/components/web/actions/button), and:
 
@@ -34,3 +36,10 @@ Every prop of [Button](/components/web/actions/button), and:
 | -------- | ---------------- | ------- |
 | reach    | `number` (px)    | `48`    |
 | strength | `number`, 0 to 1 | `0.3`   |
+
+## Keyboard and accessibility
+
+- It is a normal button for the keyboard and screen readers.
+- With reduced motion it doesn't move.
+
+<MoreComponents />

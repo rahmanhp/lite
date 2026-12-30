@@ -1,6 +1,20 @@
-<NativePreview of="ios/reasoning" label="A drawing of the reasoning from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the reasoning from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteReasoning(reply.isThinking ? .thinking : .done, seconds: reply.seconds) {
+  ForEach(reply.steps, id: \.self) { Text($0) }
+}
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use jokes in place of a status."><Sample kind="text">{"Brewing some magic…"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver says if the steps are open or closed.
@@ -46,12 +62,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Text | `LiteTokens.Color.fgMuted` |
 | Line | `LiteTokens.Color.line` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteReasoning(reply.isThinking ? .thinking : .done, seconds: reply.seconds) {
-  ForEach(reply.steps, id: \.self) { Text($0) }
-}
-```
+<MoreComponents />

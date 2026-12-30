@@ -1,6 +1,27 @@
-<NativePreview of="windows/leaderboard" label="A drawing of the leaderboard from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the leaderboard from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteLeaderboard x:Name="Scores" ShowsBars="True" Unit="pts" />
+```
+
+```csharp
+Scores.Entries =
+[
+    new(new("ayu", "Ayu Pratama"), 1280, 2),
+    new(new("budi", "Budi Santoso"), 1195, -1),
+    new(new("dewi", "Dewi Anggraini"), 1045, IsYou: true),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say only that it is a ranking."><Sample kind="title">{"Leaderboard"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the place, the name, the score and the change in one go.
@@ -49,19 +72,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Up | `{ThemeResource LiteSuccessBrush}` |
 | Down | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteLeaderboard x:Name="Scores" ShowsBars="True" Unit="pts" />
-```
-
-```csharp
-Scores.Entries =
-[
-    new(new("ayu", "Ayu Pratama"), 1280, 2),
-    new(new("budi", "Budi Santoso"), 1195, -1),
-    new(new("dewi", "Dewi Anggraini"), 1045, IsYou: true),
-];
-```
+<MoreComponents />

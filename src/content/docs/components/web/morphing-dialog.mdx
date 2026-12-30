@@ -1,28 +1,7 @@
-<Preview label="A card that opens into its details.">
-  <MorphingDialogDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons · Library: Motion
-
-## States
-
-- Card: a button with what people need to choose.
-- Open: the same picture and title, larger, with the rest under them.
-- Closed: it shrinks back into the place it came from.
-
-## Layout
-
-- Put the parts that are in both the card and the dialog in a `MorphingDialogPart` with the same `name`.
-- What only the dialog has goes in `MorphingDialogBody`, which fades in a little later.
-- Use it for one thing people look at, such as a photo or a product. For a question or a form, use a [Dialog](/components/web/overlays/dialog).
-
-## Accessibility
-
-- It is a real dialog: the focus stays in it, and Escape closes it.
-- `MorphingDialogTitle` names it for screen readers.
-- With reduced motion it opens in place without growing.
-
-## Code
+<LivePreview label="A card that opens into its details.">
+  <LiveDemo>
+    <MorphingDialogDemo />
+  </LiveDemo>
 
 ```tsx
 import { MorphingDialog, MorphingDialogTrigger, MorphingDialogContent, MorphingDialogPart, MorphingDialogTitle, MorphingDialogBody } from "@/components/ui/morphing-dialog";
@@ -40,6 +19,30 @@ import { MorphingDialog, MorphingDialogTrigger, MorphingDialogContent, MorphingD
 </MorphingDialog>
 ```
 
+</LivePreview>
+
+<InstallBox add="morphing-dialog" />
+
+It brings one library along: Motion.
+
+<WhenToUse />
+
+## States
+
+- Card: a button with what people need to choose.
+- Open: the same picture and title, larger, with the rest under them.
+- Closed: it shrinks back into the place it came from.
+
+## Layout
+
+- Put the parts that are in both the card and the dialog in a `MorphingDialogPart` with the same `name`.
+- What only the dialog has goes in `MorphingDialogBody`, which fades in a little later.
+- Use it for one thing people look at, such as a photo or a product. For a question or a form, use a [Dialog](/components/web/overlays/dialog).
+
+<PromptSection />
+
+## Props
+
 `MorphingDialog`:
 
 | Prop         | Type                      | Default |
@@ -48,3 +51,11 @@ import { MorphingDialog, MorphingDialogTrigger, MorphingDialogContent, MorphingD
 | onOpenChange | `(open: boolean) => void` | —       |
 
 `MorphingDialogPart` needs a `name`, and `MorphingDialogContent` takes a `closeLabel`.
+
+## Keyboard and accessibility
+
+- It is a real dialog: the focus stays in it, and Escape closes it.
+- `MorphingDialogTitle` names it for screen readers.
+- With reduced motion it opens in place without growing.
+
+<MoreComponents />

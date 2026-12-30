@@ -1,8 +1,22 @@
-<Preview label="Filters over a list of tasks.">
-  <FilterChipsDemo />
-</Preview>
+<LivePreview label="Filters over a list of tasks.">
+  <LiveDemo>
+    <FilterChipsDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { FilterChip, FilterChipMenu, FilterChips } from "@/components/ui/filter-chips";
+
+<FilterChips aria-label="Filter tasks" onClear={clear}>
+  <FilterChip pressed={mine} onPressedChange={setMine}>My tasks</FilterChip>
+  <FilterChipMenu label="Status" options={statuses} value={status} onValueChange={setStatus} />
+</FilterChips>
+```
+
+</LivePreview>
+
+<InstallBox add="filter-chips" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -42,22 +56,9 @@
 - Put the filters people use most first.
 - Say how many results are left.
 
-## Accessibility
+<PromptSection />
 
-- Each chip is a button that says if it is on. A check mark shows it next to the color.
-- The menu stays open, so people can choose more than one value.
-- Give the group a name with `aria-label`.
-
-## Code
-
-```tsx
-import { FilterChip, FilterChipMenu, FilterChips } from "@/components/ui/filter-chips";
-
-<FilterChips aria-label="Filter tasks" onClear={clear}>
-  <FilterChip pressed={mine} onPressedChange={setMine}>My tasks</FilterChip>
-  <FilterChipMenu label="Status" options={statuses} value={status} onValueChange={setStatus} />
-</FilterChips>
-```
+## Props
 
 | Prop                            | Type                                           | Default  |
 | ------------------------------- | ---------------------------------------------- | -------- |
@@ -70,3 +71,11 @@ import { FilterChip, FilterChipMenu, FilterChips } from "@/components/ui/filter-
 | label, options (FilterChipMenu) | `string`, `{ value: string; label: string }[]` | required |
 | value (FilterChipMenu)          | `string[]`                                     | —        |
 | onValueChange (FilterChipMenu)  | `(value: string[]) => void`                    | —        |
+
+## Keyboard and accessibility
+
+- Each chip is a button that says if it is on. A check mark shows it next to the color.
+- The menu stays open, so people can choose more than one value.
+- Give the group a name with `aria-label`.
+
+<MoreComponents />

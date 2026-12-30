@@ -1,6 +1,19 @@
-<NativePreview of="macos/date-picker" label="A drawing of the date picker from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the date picker from the Lite macOS UI Kit.">
+
+```swift
+DatePicker("Due", selection: $due, displayedComponents: .date)
+  .liteDatePicker()
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +44,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Pick a format that some people misread."><Sample kind="text">{"Due: 12/08/26"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads each part of the date; people change it with the arrow keys.
@@ -48,11 +63,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Field | `LiteTokens.Color.bg` |
 | Corner | `LiteTokens.Platform.radiusControl` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-DatePicker("Due", selection: $due, displayedComponents: .date)
-  .liteDatePicker()
-```
+<MoreComponents />

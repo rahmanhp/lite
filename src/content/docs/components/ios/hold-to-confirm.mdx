@@ -1,6 +1,20 @@
-<NativePreview of="ios/hold-to-confirm" label="A drawing of the hold to confirm from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the hold to confirm from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteHoldToConfirm("Hold to delete", systemImage: "trash") {
+  deleteProject()
+}
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Look like a normal button."><Sample kind="button">{"Delete"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - With VoiceOver or a keyboard, a second press confirms: nobody has to hold.
@@ -48,12 +64,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Part that is full | `LiteTokens.Color.dangerSolid` |
 | Text on it | `LiteTokens.Color.primaryFg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteHoldToConfirm("Hold to delete", systemImage: "trash") {
-  deleteProject()
-}
-```
+<MoreComponents />

@@ -1,6 +1,23 @@
-<NativePreview of="android/sparkline" label="A drawing of the sparkline from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the sparkline from the Lite Android UI Kit.">
+
+```kotlin
+LiteSparkline(
+  data = listOf(12.0, 15.0, 13.0, 18.0, 17.0, 22.0, 21.0, 26.0),
+  contentDescription = "Visitors, up 12% in 7 days",
+  type = LiteSparklineType.Area,
+  tone = LiteChartTone.Success,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +49,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Let people guess the value."><Sample kind="title">{"Visitors"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - With `contentDescription` it is one picture that TalkBack reads. Say the trend, not only the topic.
@@ -49,15 +68,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Bad trend | `colors.danger` |
 | Quiet trend | `colors.fgSubtle` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSparkline(
-  data = listOf(12.0, 15.0, 13.0, 18.0, 17.0, 22.0, 21.0, 26.0),
-  contentDescription = "Visitors, up 12% in 7 days",
-  type = LiteSparklineType.Area,
-  tone = LiteChartTone.Success,
-)
-```
+<MoreComponents />

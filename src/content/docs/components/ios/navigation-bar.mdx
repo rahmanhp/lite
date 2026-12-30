@@ -1,6 +1,22 @@
-<NativePreview of="ios/navigation-bar" label="A drawing of the navigation bar from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the navigation bar from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+NavigationStack {
+  NoteList()
+    .liteNavigationBar("Notes")
+    .toolbar { Button("New", systemImage: "square.and.pencil") { compose() } }
+}
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write a sentence as the title."><Sample kind="title">{"Here are all of your notes"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The title is a header for VoiceOver; the back button reads the previous screen's name.
@@ -47,14 +65,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Title | `LiteTokens.Color.fg` |
 | Buttons | `LiteTokens.Color.link` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-NavigationStack {
-  NoteList()
-    .liteNavigationBar("Notes")
-    .toolbar { Button("New", systemImage: "square.and.pencil") { compose() } }
-}
-```
+<MoreComponents />

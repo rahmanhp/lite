@@ -1,6 +1,22 @@
-<NativePreview of="ios/stepper" label="A drawing of the stepper from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the stepper from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+Stepper("Guests: \(guests)", value: $guests, in: 1...10)
+  .liteStepper()
+
+// With a number people can type
+LiteStepperField("Guests", value: $guests, in: 1...10)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Leave people to guess what the number is."><Sample kind="text">{"+ / −"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the label and value, and people swipe up or down to change it.
@@ -47,14 +65,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Symbols | `LiteTokens.Color.fg` |
 | Corner | `LiteTokens.Platform.radiusControl` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-Stepper("Guests: \(guests)", value: $guests, in: 1...10)
-  .liteStepper()
-
-// With a number people can type
-LiteStepperField("Guests", value: $guests, in: 1...10)
-```
+<MoreComponents />

@@ -1,21 +1,37 @@
-<Preview label="A comment. Type an @ to mention someone.">
-  <div className="flex w-full max-w-120 flex-col gap-1.5 text-left">
-    <Label htmlFor="mention-comment">Comment</Label>
-    <MentionInput
-      id="mention-comment"
-      defaultValue="@Ayu Pratama can you look at the new header?"
-      placeholder="Write a comment"
-      people={[
-        { id: "ayu", name: "Ayu Pratama", detail: "Design" },
-        { id: "budi", name: "Budi Santoso", detail: "Engineering" },
-        { id: "citra", name: "Citra Lestari", detail: "Product" },
-        { id: "dewi", name: "Dewi Anggraini", detail: "Engineering" },
-      ]}
-    />
-  </div>
-</Preview>
+<LivePreview label="A comment. Type an @ to mention someone.">
+  <LiveDemo>
+    <div className="flex w-full max-w-120 flex-col gap-1.5 text-left">
+      <Label htmlFor="mention-comment">Comment</Label>
+      <MentionInput
+        id="mention-comment"
+        defaultValue="@Ayu Pratama can you look at the new header?"
+        placeholder="Write a comment"
+        people={[
+          { id: "ayu", name: "Ayu Pratama", detail: "Design" },
+          { id: "budi", name: "Budi Santoso", detail: "Engineering" },
+          { id: "citra", name: "Citra Lestari", detail: "Product" },
+          { id: "dewi", name: "Dewi Anggraini", detail: "Engineering" },
+        ]}
+      />
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { MentionInput } from "@/components/ui/mention-input";
+
+<MentionInput
+  aria-label="Comment"
+  people={[{ id: "ayu", name: "Ayu Pratama", detail: "Design" }]}
+  value={text}
+  onValueChange={(text, mentioned) => update(text, mentioned)}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="mention-input" />
+
+<WhenToUse />
 
 ## States
 
@@ -32,24 +48,9 @@
 - Offer only people who can see the comment.
 - Tell people in the help text that a mention sends a message.
 
-## Accessibility
+<PromptSection />
 
-- While the list is open, the arrow keys move, Enter or Tab chooses and Escape closes it.
-- The focus stays in the text, and screen readers hear the active person.
-- A mention is marked with a background as well as a color.
-
-## Code
-
-```tsx
-import { MentionInput } from "@/components/ui/mention-input";
-
-<MentionInput
-  aria-label="Comment"
-  people={[{ id: "ayu", name: "Ayu Pratama", detail: "Design" }]}
-  value={text}
-  onValueChange={(text, mentioned) => update(text, mentioned)}
-/>
-```
+## Props
 
 | Prop          | Type                                                            | Default  |
 | ------------- | --------------------------------------------------------------- | -------- |
@@ -59,3 +60,11 @@ import { MentionInput } from "@/components/ui/mention-input";
 | onSearch      | `(query: string) => void`                                       | —        |
 | rows          | `number`                                                        | `3`      |
 | labels        | `Partial<Labels>`                                               | English  |
+
+## Keyboard and accessibility
+
+- While the list is open, the arrow keys move, Enter or Tab chooses and Escape closes it.
+- The focus stays in the text, and screen readers hear the active person.
+- A mention is marked with a background as well as a color.
+
+<MoreComponents />

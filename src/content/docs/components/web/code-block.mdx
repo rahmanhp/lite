@@ -1,8 +1,19 @@
-<Preview label="A code block with a file name and a copy button.">
-  <CodeBlock className="w-full max-w-120" title="Terminal" code={"npx @liteds/cli add button\nnpx @liteds/cli add dialog"} copyLabel="Copy code" copiedLabel="Copied" />
-</Preview>
+<LivePreview label="A code block with a file name and a copy button.">
+  <LiveDemo>
+    <CodeBlock className="w-full max-w-120" title="Terminal" code={"npx @liteds/cli add button\nnpx @liteds/cli add dialog"} copyLabel="Copy code" copiedLabel="Copied" />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { CodeBlock } from "@/components/ui/code-block";
+
+<CodeBlock title="Terminal" code="npx @liteds/cli add button" copyLabel="Copy code" copiedLabel="Copied" />
+```
+
+</LivePreview>
+
+<InstallBox add="code-block" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -15,12 +26,10 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 | With header | Files and commands, with the name on top.      |
 | Plain       | Short snippets inside text.                    |
 
-## Layout
+## Do and don't
 
 - Long lines scroll sideways inside the block; the page never scrolls.
 - Keep one idea per block, such as one command or one file.
-
-## Content
 
 <DoDont>
   <Do caption="Show code people can copy and run as it is.">
@@ -31,19 +40,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- The code is in a `pre` and `code`, scrollable with the keyboard.
-- The copy button has a label and announces "Copied" when done.
-- Text uses `color/fg` on `color/surface`, which passes contrast in both themes.
-
-## Code
-
-```tsx
-import { CodeBlock } from "@/components/ui/code-block";
-
-<CodeBlock title="Terminal" code="npx @liteds/cli add button" copyLabel="Copy code" copiedLabel="Copied" />
-```
+## Props
 
 | Prop        | Type        | Default |
 | ----------- | ----------- | ------- |
@@ -52,3 +51,11 @@ import { CodeBlock } from "@/components/ui/code-block";
 | copyLabel   | `string`    | —       |
 | copiedLabel | `string`    | —       |
 | copyButton  | `boolean`   | `true`  |
+
+## Keyboard and accessibility
+
+- The code is in a `pre` and `code`, scrollable with the keyboard.
+- The copy button has a label and announces "Copied" when done.
+- Text uses `color/fg` on `color/surface`, which passes contrast in both themes.
+
+<MoreComponents />

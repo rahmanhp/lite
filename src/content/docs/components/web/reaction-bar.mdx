@@ -1,8 +1,19 @@
-<Preview label="Press one to join, or add your own.">
-  <ReactionBarDemo />
-</Preview>
+<LivePreview label="Press one to join, or add your own.">
+  <LiveDemo>
+    <ReactionBarDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { ReactionBar } from "@/components/ui/reaction-bar";
+
+<ReactionBar value={reactions} onValueChange={setReactions} />
+```
+
+</LivePreview>
+
+<InstallBox add="reaction-bar" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -15,18 +26,9 @@
 - Offer five or six emoji first, picked for your place: a team chat needs others than a shop.
 - Use reactions for a quick answer. A question still needs words.
 
-## Accessibility
+<PromptSection />
 
-- Each reaction is a button that says who chose it and if you did.
-- The panel with emoji opens and closes with the keyboard, and the full list has a search.
-
-## Code
-
-```tsx
-import { ReactionBar } from "@/components/ui/reaction-bar";
-
-<ReactionBar value={reactions} onValueChange={setReactions} />
-```
+## Props
 
 | Prop          | Type                                                                    | Default    |
 | ------------- | ----------------------------------------------------------------------- | ---------- |
@@ -36,3 +38,10 @@ import { ReactionBar } from "@/components/ui/reaction-bar";
 | quick         | `string[]`                                                              | five emoji |
 | canAdd        | `boolean`                                                               | `true`     |
 | labels        | `Partial<Labels>`                                                       | English    |
+
+## Keyboard and accessibility
+
+- Each reaction is a button that says who chose it and if you did.
+- The panel with emoji opens and closes with the keyboard, and the full list has a search.
+
+<MoreComponents />

@@ -1,15 +1,31 @@
-<Preview label="An app sidebar with Home, Projects, Team and Settings. Projects is the current page.">
-  <div className="h-60 overflow-hidden rounded-lg border border-line">
-    <Sidebar aria-label="Sidebar example" className="border-r-0">
-      <SidebarItem href="#sidebar"><HomeIcon aria-hidden="true" /><SidebarLabel>Home</SidebarLabel></SidebarItem>
-      <SidebarItem href="#sidebar" active><FolderIcon aria-hidden="true" /><SidebarLabel>Projects</SidebarLabel></SidebarItem>
-      <SidebarItem href="#sidebar"><UsersIcon aria-hidden="true" /><SidebarLabel>Team</SidebarLabel></SidebarItem>
-      <SidebarItem href="#sidebar"><SettingsIcon aria-hidden="true" /><SidebarLabel>Settings</SidebarLabel></SidebarItem>
-    </Sidebar>
-  </div>
-</Preview>
+<LivePreview label="An app sidebar with Home, Projects, Team and Settings. Projects is the current page.">
+  <LiveDemo>
+    <div className="h-60 overflow-hidden rounded-lg border border-line">
+      <Sidebar aria-label="Sidebar example" className="border-r-0">
+        <SidebarItem href="#sidebar"><HomeIcon aria-hidden="true" /><SidebarLabel>Home</SidebarLabel></SidebarItem>
+        <SidebarItem href="#sidebar" active><FolderIcon aria-hidden="true" /><SidebarLabel>Projects</SidebarLabel></SidebarItem>
+        <SidebarItem href="#sidebar"><UsersIcon aria-hidden="true" /><SidebarLabel>Team</SidebarLabel></SidebarItem>
+        <SidebarItem href="#sidebar"><SettingsIcon aria-hidden="true" /><SidebarLabel>Settings</SidebarLabel></SidebarItem>
+      </Sidebar>
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Sidebar, SidebarItem, SidebarLabel } from "@/components/ui/sidebar";
+
+<Sidebar aria-label="Main" collapsed={collapsed}>
+  <SidebarItem href="/projects" active>
+    <FolderStrokeIcon aria-hidden="true" />
+    <SidebarLabel>Projects</SidebarLabel>
+  </SidebarItem>
+</Sidebar>
+```
+
+</LivePreview>
+
+<InstallBox add="sidebar" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -40,27 +56,20 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Name items with one or two words; keep the icon and label pairs consistent across the app.
 - Group long lists with small section labels.
 
-## Accessibility
+<PromptSection />
 
-- It is a `nav` with an `aria-label`; the current page has `aria-current="page"`.
-- When collapsed, labels are hidden visually but still read, and a Tooltip can show them.
-- Icons are decorative.
-
-## Code
-
-```tsx
-import { Sidebar, SidebarItem, SidebarLabel } from "@/components/ui/sidebar";
-
-<Sidebar aria-label="Main" collapsed={collapsed}>
-  <SidebarItem href="/projects" active>
-    <FolderStrokeIcon aria-hidden="true" />
-    <SidebarLabel>Projects</SidebarLabel>
-  </SidebarItem>
-</Sidebar>
-```
+## Props
 
 | Prop             | Type      | Default |
 | ---------------- | --------- | ------- |
 | collapsed        | `boolean` | `false` |
 | active (item)    | `boolean` | `false` |
 | asChild (item)   | `boolean` | `false` |
+
+## Keyboard and accessibility
+
+- It is a `nav` with an `aria-label`; the current page has `aria-current="page"`.
+- When collapsed, labels are hidden visually but still read, and a Tooltip can show them.
+- Icons are decorative.
+
+<MoreComponents />

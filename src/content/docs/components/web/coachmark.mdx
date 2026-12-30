@@ -1,8 +1,26 @@
-<Preview label="A tour of three steps." className="p-4 sm:px-6 sm:py-10">
-  <CoachmarkDemo />
-</Preview>
+<LivePreview label="A tour of three steps.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <CoachmarkDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Coachmark } from "@/components/ui/coachmark";
+
+<Coachmark
+  open={open}
+  onOpenChange={setOpen}
+  steps={[
+    { target: "#search", title: "Find anything", description: "Search looks through projects and files." },
+    { target: "#new", title: "Start here", description: "A project holds your files.", side: "left" },
+  ]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="coachmark" />
+
+<WhenToUse />
 
 ## States
 
@@ -21,26 +39,9 @@
 - The title says what people can do: “Find anything”.
 - The text is one or two short sentences. Show it the first time people see the page, not each time.
 
-## Accessibility
+<PromptSection />
 
-- The focus goes to Next and stays in the card. When the tour ends, it goes back to where it was.
-- Screen readers hear the title and the text of each step.
-- People can always leave. A press next to the card does not end the tour by accident.
-
-## Code
-
-```tsx
-import { Coachmark } from "@/components/ui/coachmark";
-
-<Coachmark
-  open={open}
-  onOpenChange={setOpen}
-  steps={[
-    { target: "#search", title: "Find anything", description: "Search looks through projects and files." },
-    { target: "#new", title: "Start here", description: "A project holds your files.", side: "left" },
-  ]}
-/>
-```
+## Props
 
 | Prop         | Type                      | Default  |
 | ------------ | ------------------------- | -------- |
@@ -51,3 +52,11 @@ import { Coachmark } from "@/components/ui/coachmark";
 | onStepChange | `(step: number) => void`  | —        |
 | onComplete   | `() => void`              | —        |
 | labels       | `Partial<Labels>`         | English  |
+
+## Keyboard and accessibility
+
+- The focus goes to Next and stays in the card. When the tour ends, it goes back to where it was.
+- Screen readers hear the title and the text of each step.
+- People can always leave. A press next to the card does not end the tour by accident.
+
+<MoreComponents />

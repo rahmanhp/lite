@@ -1,13 +1,13 @@
 import type { MDXComponents } from "mdx/types";
 import { LinkStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
-import { type ComponentProps, Fragment, type ReactNode } from "react";
+import { type ComponentProps, type ReactNode } from "react";
 import { BlockPreview } from "@/components/docs/block-preview";
 import { Callout } from "@/components/docs/callout";
 import { FigmaKits, LogoStats, ReleaseNotes } from "@/components/docs/resources";
 import { CardGrid, DocCard } from "@/components/docs/cards";
-import { Categories, NativePreview, Sample } from "@/components/docs/catalog";
-import { DocCode, frameworksOf } from "@/components/docs/code";
+import { Categories, Sample } from "@/components/docs/catalog";
+import { DocCode } from "@/components/docs/code";
 import { Do, DoDont, Dont, Preview } from "@/components/docs/demo";
 import {
   Duration,
@@ -135,11 +135,11 @@ import {
   TiltCardDemo,
   TypewriterDemo,
 } from "@/components/docs/live-effects";
+import { LiveDemo } from "@/components/docs/live-preview";
 import { ButtonPreview } from "@/components/docs/samples/button";
 import { Check, CheckList, InstallBox, Instead, MorePages, StackTable, Tick, UseCard, UseCards } from "@/components/docs/sections";
 import { DOC_ICONS, UI_COMPONENTS } from "@/components/docs/mdx-ui";
 import { ElevationCard, Swatch, Swatches, TypeSample } from "@/components/docs/tokens";
-import { FRAMEWORK_IDS, FRAMEWORKS } from "@/lib/frameworks";
 import { SiteLogo } from "@/components/site-logo";
 import { ContrastChecker } from "@/components/tools/contrast-checker";
 import { PaletteGenerator } from "@/components/tools/palette-generator";
@@ -189,16 +189,6 @@ export function InlineCode({ className, children, currentHref, ...props }: Compo
     </code>
   );
   return href ? <A href={href}>{code}</A> : code;
-}
-
-/** The package of each framework that has the component, in the line under the first example of its page. */
-export function WebPackages({ page }: { page?: string }) {
-  return (page ? frameworksOf(page) : FRAMEWORK_IDS).map((id, i) => (
-    <Fragment key={id}>
-      {i > 0 && " · "}
-      {FRAMEWORKS[id].name}: <InlineCode>{FRAMEWORKS[id].package}</InlineCode>
-    </Fragment>
-  ));
 }
 
 /** Inline code text with a line-break chance (`<wbr>`) before each dot and after each slash. */
@@ -262,12 +252,12 @@ const components: MDXComponents = {
   DocCard,
   Categories,
   BlockPreview,
-  WebPackages,
   FigmaKits,
   LogoStats,
   ReleaseNotes,
   // Component and block pages (src/components/docs/sections.tsx)
   ButtonPreview,
+  LiveDemo,
   InstallBox,
   UseCards,
   UseCard,
@@ -311,7 +301,6 @@ const components: MDXComponents = {
   MenuDemo,
   ToastDemo,
   CalendarDemo,
-  NativePreview,
   Sample,
   DataTableDemo,
   FileUploadDemo,

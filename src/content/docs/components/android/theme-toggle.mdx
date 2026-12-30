@@ -1,6 +1,22 @@
-<NativePreview of="android/theme-toggle" label="A drawing of the theme toggle from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the theme toggle from the Lite Android UI Kit.">
+
+```kotlin
+var theme by rememberSaveable { mutableStateOf(LiteThemeChoice.System) }
+
+LiteMaterialTheme(dark = theme.isDark()) {
+  LiteThemePicker(value = theme, onValueChange = { theme = it }, showLabels = true)
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +46,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Make people guess."><Sample kind="text">{"Night mode: maybe"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The name of the button says what it does: “Switch to dark”.
@@ -46,14 +64,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Icon | `colors.fg` |
 | Chosen theme | `colors.primary` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var theme by rememberSaveable { mutableStateOf(LiteThemeChoice.System) }
-
-LiteMaterialTheme(dark = theme.isDark()) {
-  LiteThemePicker(value = theme, onValueChange = { theme = it }, showLabels = true)
-}
-```
+<MoreComponents />

@@ -1,12 +1,25 @@
-<Preview label="A 16:9 box that keeps its shape at any width.">
-  <div className="w-full max-w-80">
-    <AspectRatio ratio={16 / 9}>
-      <div className="flex size-full items-center justify-center rounded-md bg-primary-subtle text-caption font-semibold text-link">16:9</div>
-    </AspectRatio>
-  </div>
-</Preview>
+<LivePreview label="A 16:9 box that keeps its shape at any width.">
+  <LiveDemo>
+    <div className="w-full max-w-80">
+      <AspectRatio ratio={16 / 9}>
+        <div className="flex size-full items-center justify-center rounded-md bg-primary-subtle text-caption font-semibold text-link">16:9</div>
+      </AspectRatio>
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+
+<AspectRatio ratio={16 / 9}>
+  <img src="/cover.jpg" alt="The team at work" className="size-full rounded-md object-cover" />
+</AspectRatio>
+```
+
+</LivePreview>
+
+<InstallBox add="aspect-ratio" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -37,20 +50,16 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 - Crop images to the same ratio as their box, or use `object-cover`, so nothing stretches.
 
-## Accessibility
+<PromptSection />
 
-- Aspect Ratio only sizes its child; the image inside still needs its `alt`.
-
-## Code
-
-```tsx
-import { AspectRatio } from "@/components/ui/aspect-ratio";
-
-<AspectRatio ratio={16 / 9}>
-  <img src="/cover.jpg" alt="The team at work" className="size-full rounded-md object-cover" />
-</AspectRatio>
-```
+## Props
 
 | Prop  | Type     | Default |
 | ----- | -------- | ------- |
 | ratio | `number` | `1`     |
+
+## Keyboard and accessibility
+
+- Aspect Ratio only sizes its child; the image inside still needs its `alt`.
+
+<MoreComponents />

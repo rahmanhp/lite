@@ -1,6 +1,28 @@
-<NativePreview of="android/rich-text-editor" label="A drawing of the rich text editor from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the rich text editor from the Lite Android UI Kit.">
+
+```kotlin
+var note by remember { mutableStateOf(LiteRichText.fromHtml(saved)) }
+
+LiteRichTextEditor(
+  value = note,
+  onValueChange = {
+    note = it
+    store.save(it.toHtml())
+  },
+  label = "Notes",
+  placeholder = "Write a note",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use it for one line."><Sample kind="text">{"First name"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every tool has a name and says if it is on.
@@ -51,20 +75,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Code | `colors.muted` |
 | Border | `colors.lineStrong` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var note by remember { mutableStateOf(LiteRichText.fromHtml(saved)) }
-
-LiteRichTextEditor(
-  value = note,
-  onValueChange = {
-    note = it
-    store.save(it.toHtml())
-  },
-  label = "Notes",
-  placeholder = "Write a note",
-)
-```
+<MoreComponents />

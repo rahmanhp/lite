@@ -1,6 +1,24 @@
-<NativePreview of="ios/list-row" label="A drawing of the list row from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the list row from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteSection {
+  NavigationLink {
+    NotificationSettings()
+  } label: {
+    LiteListRow("Notifications", value: "On", systemImage: "bell")
+  }
+}
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +50,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write instructions in the row."><Sample kind="text">{"Tap to see notifications settings"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the title, the value and the trait, such as "button".
@@ -50,16 +70,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Separator | `LiteTokens.Color.line` |
 | Min height | `LiteTokens.Platform.sizeTarget` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteSection {
-  NavigationLink {
-    NotificationSettings()
-  } label: {
-    LiteListRow("Notifications", value: "On", systemImage: "bell")
-  }
-}
-```
+<MoreComponents />

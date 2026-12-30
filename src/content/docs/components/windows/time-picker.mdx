@@ -1,6 +1,20 @@
-<NativePreview of="windows/time-picker" label="A drawing of the time picker from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the time picker from the Lite Windows UI Kit.">
+
+```xml
+<TimePicker Header="Starts at"
+            MinuteIncrement="15"
+            SelectedTime="{x:Bind Event.Start, Mode=TwoWay}" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Let people type a time as text."><Sample kind="field">{"HH:MM"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the label and the chosen time.
@@ -48,12 +64,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Selected part | `{ThemeResource LitePrimaryBrush}` |
 | Error | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<TimePicker Header="Starts at"
-            MinuteIncrement="15"
-            SelectedTime="{x:Bind Event.Start, Mode=TwoWay}" />
-```
+<MoreComponents />

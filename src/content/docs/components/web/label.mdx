@@ -1,11 +1,23 @@
-<Preview label="A label above an input.">
-  <div className="flex w-full max-w-60 flex-col gap-1.5">
-    <Label htmlFor="label-name">Full name</Label>
-    <Input id="label-name" />
-  </div>
-</Preview>
+<LivePreview label="A label above an input.">
+  <LiveDemo>
+    <div className="flex w-full max-w-60 flex-col gap-1.5">
+      <Label htmlFor="label-name">Full name</Label>
+      <Input id="label-name" />
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Label } from "@/components/ui/label";
+
+<Label htmlFor="email" required>Email</Label>
+<Label htmlFor="company" hint="Optional">Company</Label>
+```
+
+</LivePreview>
+
+<InstallBox add="label" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -21,7 +33,7 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 | Required | Forms where most fields are optional; mark the few required. |
 | Optional | Forms where most fields are required; mark the few optional. |
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Put the label above the field, aligned to its left edge.">
@@ -33,11 +45,6 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   <Dont caption="Put the label inside the field as placeholder text.">
     <Input aria-label="City" placeholder="City" />
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Use a short noun, in sentence case, with no colon.">
     <Label>Phone number</Label>
   </Do>
@@ -46,23 +53,20 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Link the label to its control with `htmlFor`, or nest the control in it; clicking the label then focuses the control.
-- The required mark is hidden from screen readers; set `required` or `aria-required` on the control too.
-- Field links label, control and message for you.
-
-## Code
-
-```tsx
-import { Label } from "@/components/ui/label";
-
-<Label htmlFor="email" required>Email</Label>
-<Label htmlFor="company" hint="Optional">Company</Label>
-```
+## Props
 
 | Prop     | Type        | Default |
 | -------- | ----------- | ------- |
 | htmlFor  | `string`    | —       |
 | required | `boolean`   | `false` |
 | hint     | `ReactNode` | —       |
+
+## Keyboard and accessibility
+
+- Link the label to its control with `htmlFor`, or nest the control in it; clicking the label then focuses the control.
+- The required mark is hidden from screen readers; set `required` or `aria-required` on the control too.
+- Field links label, control and message for you.
+
+<MoreComponents />

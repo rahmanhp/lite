@@ -1,22 +1,7 @@
-<Preview label="Products of a shop. Try a stock below 0.">
-  <EditableGridDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## Content
-
-- Use it when people change many values one after the other. For one value, use inline edit.
-- Give each column the right type, so a price is always a number.
-- Say in `validate` how to fix a value: “Stock can’t be below 0”.
-
-## Accessibility
-
-- The grid is one Tab stop. The arrow keys go from cell to cell, Enter or typing changes one, and Escape puts it back.
-- Copy, paste and undo work with the usual keys, also from a spreadsheet.
-- A wrong cell is marked for screen readers and says what is wrong.
-
-## Code
+<LivePreview label="Products of a shop. Try a stock below 0.">
+  <LiveDemo>
+    <EditableGridDemo />
+  </LiveDemo>
 
 ```tsx
 import { EditableGrid } from "@/components/ui/editable-grid";
@@ -32,6 +17,22 @@ import { EditableGrid } from "@/components/ui/editable-grid";
 />
 ```
 
+</LivePreview>
+
+<InstallBox add="editable-grid" />
+
+<WhenToUse />
+
+## Content
+
+- Use it when people change many values one after the other. For one value, use inline edit.
+- Give each column the right type, so a price is always a number.
+- Say in `validate` how to fix a value: “Stock can’t be below 0”.
+
+<PromptSection />
+
+## Props
+
 | Prop         | Type                                                                                                                                                                                                                         | Default  |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | aria-label   | `string`                                                                                                                                                                                                                     | required |
@@ -41,3 +42,11 @@ import { EditableGrid } from "@/components/ui/editable-grid";
 | onRowsChange | `(rows: GridRow[]) => void`                                                                                                                                                                                                  | —        |
 | onAddRow     | `() => GridRow`                                                                                                                                                                                                              | —        |
 | labels       | `Partial<Labels>`                                                                                                                                                                                                            | English  |
+
+## Keyboard and accessibility
+
+- The grid is one Tab stop. The arrow keys go from cell to cell, Enter or typing changes one, and Escape puts it back.
+- Copy, paste and undo work with the usual keys, also from a spreadsheet.
+- A wrong cell is marked for screen readers and says what is wrong.
+
+<MoreComponents />

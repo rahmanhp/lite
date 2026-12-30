@@ -1,8 +1,21 @@
-<Preview label="Two quotes with stars." className="p-4 sm:px-6 sm:py-8">
-  <TestimonialCardDemo />
-</Preview>
+<LivePreview label="Two quotes with stars.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-8">
+    <TestimonialCardDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { TestimonialCard } from "@/components/ui/testimonial-card";
+
+<TestimonialCard name="Ayu Pratama" role="Designer, Studio Kita" rating={5} avatar={<Avatar>…</Avatar>}>
+  We changed one color and every page followed.
+</TestimonialCard>
+```
+
+</LivePreview>
+
+<InstallBox add="testimonial-card" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -25,20 +38,9 @@
 - One to three sentences about one thing that got better.
 - Write the full name and the job. “Ayu P.” is hard to believe.
 
-## Accessibility
+<PromptSection />
 
-- It is a `figure` with a `blockquote`, and the name is its caption.
-- Screen readers hear the stars as “4 of 5 stars”.
-
-## Code
-
-```tsx
-import { TestimonialCard } from "@/components/ui/testimonial-card";
-
-<TestimonialCard name="Ayu Pratama" role="Designer, Studio Kita" rating={5} avatar={<Avatar>…</Avatar>}>
-  We changed one color and every page followed.
-</TestimonialCard>
-```
+## Props
 
 | Prop     | Type              | Default  |
 | -------- | ----------------- | -------- |
@@ -50,3 +52,10 @@ import { TestimonialCard } from "@/components/ui/testimonial-card";
 | rating   | `1` to `5`        | —        |
 | size     | `"md"` / `"lg"`   | `"md"`   |
 | labels   | `Partial<Labels>` | English  |
+
+## Keyboard and accessibility
+
+- It is a `figure` with a `blockquote`, and the name is its caption.
+- Screen readers hear the stars as “4 of 5 stars”.
+
+<MoreComponents />

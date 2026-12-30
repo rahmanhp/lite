@@ -1,13 +1,28 @@
-<Preview label="A checkout stepper: Account done, Shipping current, Payment and Review upcoming.">
-  <Stepper aria-label="Checkout steps">
-    <StepperStep index={1} status="done" statusLabel="completed">Account</StepperStep>
-    <StepperStep index={2} status="current">Shipping</StepperStep>
-    <StepperStep index={3} status="upcoming">Payment</StepperStep>
-    <StepperStep index={4} status="upcoming">Review</StepperStep>
-  </Stepper>
-</Preview>
+<LivePreview label="A checkout stepper: Account done, Shipping current, Payment and Review upcoming.">
+  <LiveDemo>
+    <Stepper aria-label="Checkout steps">
+      <StepperStep index={1} status="done" statusLabel="completed">Account</StepperStep>
+      <StepperStep index={2} status="current">Shipping</StepperStep>
+      <StepperStep index={3} status="upcoming">Payment</StepperStep>
+      <StepperStep index={4} status="upcoming">Review</StepperStep>
+    </Stepper>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Step, Stepper } from "@/components/ui/stepper";
+
+<Stepper aria-label="Checkout steps">
+  <Step index={1} status="done" statusLabel="completed">Account</Step>
+  <Step index={2} status="current">Shipping</Step>
+  <Step index={3} status="upcoming">Payment</Step>
+</Stepper>
+```
+
+</LivePreview>
+
+<InstallBox add="stepper" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -29,7 +44,10 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 Done steps fill with `color/primary` and a check, the current step has a `color/link` ring, and upcoming steps are muted.
 
-## Layout
+## Do and don't
+
+- Name each step with a noun or a short verb phrase: "Shipping", "Review order".
+- Keep the names the same as the headings of the steps.
 
 <DoDont>
   <Do caption="Keep three to five steps, and show the stepper above the step's content.">
@@ -51,28 +69,9 @@ Done steps fill with `color/primary` and a check, the current step has a `color/
   </Dont>
 </DoDont>
 
-## Content
+<PromptSection />
 
-- Name each step with a noun or a short verb phrase: "Shipping", "Review order".
-- Keep the names the same as the headings of the steps.
-
-## Accessibility
-
-- It is an ordered list; the current step has `aria-current="step"`.
-- Done steps add a hidden "(completed)" with `statusLabel`, since the check alone is visual.
-- Give the list an `aria-label`, such as "Checkout steps".
-
-## Code
-
-```tsx
-import { Step, Stepper } from "@/components/ui/stepper";
-
-<Stepper aria-label="Checkout steps">
-  <Step index={1} status="done" statusLabel="completed">Account</Step>
-  <Step index={2} status="current">Shipping</Step>
-  <Step index={3} status="upcoming">Payment</Step>
-</Stepper>
-```
+## Props
 
 | Prop                 | Type                                  | Default        |
 | -------------------- | ------------------------------------- | -------------- |
@@ -80,3 +79,11 @@ import { Step, Stepper } from "@/components/ui/stepper";
 | status (step)        | `"done" \| "current" \| "upcoming"`   | required       |
 | index (step)         | `number`                              | required       |
 | statusLabel (step)   | `string`                              | —              |
+
+## Keyboard and accessibility
+
+- It is an ordered list; the current step has `aria-current="step"`.
+- Done steps add a hidden "(completed)" with `statusLabel`, since the check alone is visual.
+- Give the list an `aria-label`, such as "Checkout steps".
+
+<MoreComponents />

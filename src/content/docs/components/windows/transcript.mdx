@@ -1,6 +1,31 @@
-<NativePreview of="windows/transcript" label="A drawing of the transcript from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the transcript from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteTranscript x:Name="Transcript"
+                     Time="{x:Bind Player.Seconds, Mode=OneWay}"
+                     CanSeek="True"
+                     SeekRequested="OnSeek" />
+```
+
+```csharp
+Transcript.Segments =
+[
+    new("Maya", 0, 4, "Shall we look at the plan?"),
+    new("Tom", 5, 9, "Yes, I have it open."),
+];
+
+private void OnSeek(object? sender, double seconds) => player.SeekTo(seconds);
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +56,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Number the voices when you know them."><Sample kind="text">{"Speaker 1"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Each line is a button when people can play from it, with the person, the words and the time in its name.
@@ -49,23 +76,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Line that plays | `{ThemeResource LiteSurfaceBrush}` |
 | Back to now | `{ThemeResource LiteBgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteTranscript x:Name="Transcript"
-                     Time="{x:Bind Player.Seconds, Mode=OneWay}"
-                     CanSeek="True"
-                     SeekRequested="OnSeek" />
-```
-
-```csharp
-Transcript.Segments =
-[
-    new("Maya", 0, 4, "Shall we look at the plan?"),
-    new("Tom", 5, 9, "Yes, I have it open."),
-];
-
-private void OnSeek(object? sender, double seconds) => player.SeekTo(seconds);
-```
+<MoreComponents />

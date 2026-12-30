@@ -19,7 +19,8 @@ import type { PageTags } from "@/components/docs/catalog";
 import { GeneratedBody } from "@/components/docs/generated";
 import { PlatformTabs } from "@/components/docs/platform-tabs";
 import { PageActions } from "@/components/docs/page-actions";
-import { PromptSection } from "@/components/docs/sections";
+import { LivePreview } from "@/components/docs/live-preview";
+import { MoreInCategory, PromptSection, WhenToUse } from "@/components/docs/sections";
 import { PlatformLink } from "@/components/site/platform-link";
 import { DOC_CONTENT } from "@/content/docs";
 import { en as copy } from "@/content/en";
@@ -30,7 +31,7 @@ import { PLATFORM_LABELS } from "@/lib/platforms";
 import { getPageActions } from "@/lib/page-actions";
 import { pageSocial } from "@/lib/seo";
 import { SITE } from "@/lib/site";
-import { InlineCode, useMDXComponents as getMDXComponents, WebPackages } from "@/mdx-components";
+import { InlineCode, useMDXComponents as getMDXComponents } from "@/mdx-components";
 
 type Params = { section: string; slug?: string[] };
 
@@ -147,8 +148,10 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
               components={{
                 code: (props: ComponentProps<"code">) => <InlineCode {...props} currentHref={entry.href} />,
                 pre: (props: ComponentProps<"pre">) => <DocCode {...props} page={entry.key} />,
+                LivePreview: (props: Omit<ComponentProps<typeof LivePreview>, "entry">) => <LivePreview {...props} entry={entry} />,
+                WhenToUse: () => <WhenToUse entry={entry} h2={tags.h2} />,
                 PromptSection: () => <PromptSection entry={entry} h2={tags.h2} />,
-                WebPackages: () => <WebPackages page={entry.key} />,
+                MoreComponents: () => <MoreInCategory entry={entry} title={copy.docs.use.more} tags={tags} />,
               }}
             />
           ) : (

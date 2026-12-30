@@ -1,6 +1,25 @@
-<NativePreview of="windows/stack-trace" label="A drawing of the stack trace from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the stack trace from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteStackTrace x:Name="Trace" CanOpen="True" OpenClick="OnOpen" />
+```
+
+```csharp
+Trace.Stack = exception.ToString();
+Trace.Excerpt = new(source, Start: 11, Line: 12);
+
+private void OnOpen(object? sender, LiteStackFrame frame) => editor.Open(frame.File, frame.Line);
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Add drama."><Sample kind="text">{"Oops! Something exploded"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The row with library calls says if it is open.
@@ -50,17 +71,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Your files | `{ThemeResource LiteLinkBrush}` |
 | Library calls | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteStackTrace x:Name="Trace" CanOpen="True" OpenClick="OnOpen" />
-```
-
-```csharp
-Trace.Stack = exception.ToString();
-Trace.Excerpt = new(source, Start: 11, Line: 12);
-
-private void OnOpen(object? sender, LiteStackFrame frame) => editor.Open(frame.File, frame.Line);
-```
+<MoreComponents />

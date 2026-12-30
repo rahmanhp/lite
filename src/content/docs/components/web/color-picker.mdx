@@ -1,11 +1,22 @@
-<Preview label="A brand color with presets.">
-  <div className="flex w-full max-w-60 flex-col gap-1.5">
-    <Label htmlFor="color-brand">Brand color</Label>
-    <ColorPicker id="color-brand" defaultValue="#1955ff" presets={["#1955ff", "#00843b", "#e2840d", "#ce0015", "#7a3fe0", "#141414"]} />
-  </div>
-</Preview>
+<LivePreview label="A brand color with presets.">
+  <LiveDemo>
+    <div className="flex w-full max-w-60 flex-col gap-1.5">
+      <Label htmlFor="color-brand">Brand color</Label>
+      <ColorPicker id="color-brand" defaultValue="#1955ff" presets={["#1955ff", "#00843b", "#e2840d", "#ce0015", "#7a3fe0", "#141414"]} />
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { ColorPicker } from "@/components/ui/color-picker";
+
+<ColorPicker aria-label="Brand color" value={color} onValueChange={setColor} presets={["#1955ff", "#00843b"]} />
+```
+
+</LivePreview>
+
+<InstallBox add="color-picker" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -17,7 +28,10 @@
 - ColorPanel: the panel alone, for a sidebar or an editor.
 - The eyedropper shows only in browsers that have one.
 
-## Content
+## Do and don't
+
+- Check the contrast when the color goes under or over text.
+- Give presets an order people can follow, such as light to dark.
 
 <DoDont>
   <Do caption="Offer presets when the color has to fit a brand.">
@@ -28,22 +42,9 @@
   </Dont>
 </DoDont>
 
-- Check the contrast when the color goes under or over text.
-- Give presets an order people can follow, such as light to dark.
+<PromptSection />
 
-## Accessibility
-
-- The area and the hue are sliders. The arrow keys move one step, and Shift with an arrow key moves ten in the area.
-- The hex field takes a typed or pasted code, so nobody has to use the area.
-- The chosen preset has a check mark.
-
-## Code
-
-```tsx
-import { ColorPicker } from "@/components/ui/color-picker";
-
-<ColorPicker aria-label="Brand color" value={color} onValueChange={setColor} presets={["#1955ff", "#00843b"]} />
-```
+## Props
 
 | Prop               | Type                     | Default |
 | ------------------ | ------------------------ | ------- |
@@ -54,3 +55,11 @@ import { ColorPicker } from "@/components/ui/color-picker";
 | name               | `string`                 | —       |
 | size (ColorPicker) | `"sm"` / `"md"` / `"lg"` | `"md"`  |
 | labels             | `Partial<Labels>`        | English |
+
+## Keyboard and accessibility
+
+- The area and the hue are sliders. The arrow keys move one step, and Shift with an arrow key moves ten in the area.
+- The hex field takes a typed or pasted code, so nobody has to use the area.
+- The chosen preset has a check mark.
+
+<MoreComponents />

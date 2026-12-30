@@ -1,6 +1,27 @@
-<NativePreview of="windows/sortable-list" label="A drawing of the sortable list from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the sortable list from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteSortableList x:Name="Tasks" Label="Tasks for today" ItemsChanged="OnSorted" />
+```
+
+```csharp
+Tasks.Items =
+[
+    new("brief", "Read the brief", "10 minutes"),
+    new("sketch", "Sketch three ideas"),
+    new("send", "Send the notes", IsFixed: true),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Explain the gesture."><Sample kind="title">{"Drag and drop to sort"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - With an item in focus, Alt and Shift with an arrow key moves it, as in every list of Windows.
@@ -48,19 +71,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Handle | `{ThemeResource LiteFgMutedBrush}` |
 | Details | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteSortableList x:Name="Tasks" Label="Tasks for today" ItemsChanged="OnSorted" />
-```
-
-```csharp
-Tasks.Items =
-[
-    new("brief", "Read the brief", "10 minutes"),
-    new("sketch", "Sketch three ideas"),
-    new("send", "Send the notes", IsFixed: true),
-];
-```
+<MoreComponents />

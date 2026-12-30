@@ -1,6 +1,28 @@
-<NativePreview of="windows/swipe-row" label="A drawing of the swipe row from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the swipe row from the Lite Windows UI Kit.">
+
+```xml
+<SwipeControl>
+  <SwipeControl.RightItems>
+    <SwipeItems Mode="Reveal">
+      <SwipeItem Text="Delete"
+                 Background="{ThemeResource LiteDangerSolidBrush}"
+                 Foreground="{ThemeResource LitePrimaryFgBrush}"
+                 Invoked="OnDelete" />
+    </SwipeItems>
+  </SwipeControl.RightItems>
+  <TextBlock Margin="12" Text="Ayu Pratama" />
+</SwipeControl>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +53,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write a sentence."><Sample kind="button">{"Move to archive folder"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Swiping needs a touch screen. Put the same actions in a `MenuFlyout` for the mouse and the keyboard.
@@ -48,20 +72,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Read | `{ThemeResource LitePrimaryBrush}` |
 | Delete | `{ThemeResource LiteDangerSolidBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<SwipeControl>
-  <SwipeControl.RightItems>
-    <SwipeItems Mode="Reveal">
-      <SwipeItem Text="Delete"
-                 Background="{ThemeResource LiteDangerSolidBrush}"
-                 Foreground="{ThemeResource LitePrimaryFgBrush}"
-                 Invoked="OnDelete" />
-    </SwipeItems>
-  </SwipeControl.RightItems>
-  <TextBlock Margin="12" Text="Ayu Pratama" />
-</SwipeControl>
-```
+<MoreComponents />

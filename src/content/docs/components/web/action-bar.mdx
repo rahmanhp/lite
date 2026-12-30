@@ -1,8 +1,23 @@
-<Preview label="Two invoices are selected." className="p-4 sm:px-6 sm:py-10">
-  <ActionBarDemo />
-</Preview>
+<LivePreview label="Two invoices are selected.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <ActionBarDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { ActionBar } from "@/components/ui/action-bar";
+
+<ActionBar count={selected.length} onClear={() => setSelected([])}>
+  <Button variant="ghost" size="sm" onClick={archive}>
+    Archive
+  </Button>
+</ActionBar>
+```
+
+</LivePreview>
+
+<InstallBox add="action-bar" />
+
+<WhenToUse />
 
 ## States
 
@@ -21,23 +36,9 @@
 - Use one verb for each action: Archive, Download, Move.
 - Put Delete last, and ask first if it can't be undone.
 
-## Accessibility
+<PromptSection />
 
-- Screen readers hear how many are selected each time it changes.
-- Escape in the bar clears the selection.
-- Put it right after the list in the page, so Tab goes from the list to the bar.
-
-## Code
-
-```tsx
-import { ActionBar } from "@/components/ui/action-bar";
-
-<ActionBar count={selected.length} onClear={() => setSelected([])}>
-  <Button variant="ghost" size="sm" onClick={archive}>
-    Archive
-  </Button>
-</ActionBar>
-```
+## Props
 
 | Prop     | Type                                  | Default   |
 | -------- | ------------------------------------- | --------- |
@@ -46,3 +47,11 @@ import { ActionBar } from "@/components/ui/action-bar";
 | children | `ReactNode`                           | required  |
 | position | `"fixed"` / `"absolute"` / `"static"` | `"fixed"` |
 | labels   | `Partial<Labels>`                     | English   |
+
+## Keyboard and accessibility
+
+- Screen readers hear how many are selected each time it changes.
+- Escape in the bar clears the selection.
+- Put it right after the list in the page, so Tab goes from the list to the bar.
+
+<MoreComponents />

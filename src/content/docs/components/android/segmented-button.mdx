@@ -1,6 +1,22 @@
-<NativePreview of="android/segmented-button" label="A drawing of the segmented button from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the segmented button from the Lite Android UI Kit.">
+
+```kotlin
+LiteSegmentedButtons(
+  options = listOf("Day", "Week", "Month"),
+  selectedIndex = selected,
+  onSelect = { selected = it },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Mix actions with options."><Sample kind="text">{"Save · Week · Share"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads each segment with its position and selection.
@@ -49,14 +67,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Selected label | `colors.link` |
 | Shape | `LiteRadius.Full` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSegmentedButtons(
-  options = listOf("Day", "Week", "Month"),
-  selectedIndex = selected,
-  onSelect = { selected = it },
-)
-```
+<MoreComponents />

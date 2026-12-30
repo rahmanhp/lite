@@ -1,17 +1,35 @@
-<Preview label="Tabs for Overview, Activity and Settings, with Overview open.">
-  <Tabs defaultValue="overview" className="w-full max-w-120">
-    <TabsList aria-label="Project">
-      <TabsTrigger value="overview">Overview</TabsTrigger>
-      <TabsTrigger value="activity">Activity</TabsTrigger>
-      <TabsTrigger value="settings">Settings</TabsTrigger>
-    </TabsList>
-    <TabsContent value="overview" className="text-small text-fg-muted">A summary of the project: owner, status and recent pages.</TabsContent>
-    <TabsContent value="activity" className="text-small text-fg-muted">Everything that changed this week, newest first.</TabsContent>
-    <TabsContent value="settings" className="text-small text-fg-muted">Name, members and who can see the project.</TabsContent>
-  </Tabs>
-</Preview>
+<LivePreview label="Tabs for Overview, Activity and Settings, with Overview open.">
+  <LiveDemo>
+    <Tabs defaultValue="overview" className="w-full max-w-120">
+      <TabsList aria-label="Project">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="activity">Activity</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview" className="text-small text-fg-muted">A summary of the project: owner, status and recent pages.</TabsContent>
+      <TabsContent value="activity" className="text-small text-fg-muted">Everything that changed this week, newest first.</TabsContent>
+      <TabsContent value="settings" className="text-small text-fg-muted">Name, members and who can see the project.</TabsContent>
+    </Tabs>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+<Tabs defaultValue="overview">
+  <TabsList aria-label="Project">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="activity">Activity</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">…</TabsContent>
+  <TabsContent value="activity">…</TabsContent>
+</Tabs>
+```
+
+</LivePreview>
+
+<InstallBox add="tabs" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -53,12 +71,10 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Tabs>
 </Preview>
 
-## Layout
+## Do and don't
 
 - Use tabs for views of the same thing that people don't need to compare side by side.
 - Keep to two to six tabs. On narrow screens, line tabs scroll sideways inside their row.
-
-## Content
 
 <DoDont>
   <Do caption="Use one or two words that name the content.">
@@ -83,26 +99,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- The list has `role="tablist"`; Tab moves into it and the arrow keys move between tabs.
-- Each panel is linked to its tab and reached with Tab from the active tab.
-- Give the list an `aria-label`, such as "Project".
-
-## Code
-
-```tsx
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
-<Tabs defaultValue="overview">
-  <TabsList aria-label="Project">
-    <TabsTrigger value="overview">Overview</TabsTrigger>
-    <TabsTrigger value="activity">Activity</TabsTrigger>
-  </TabsList>
-  <TabsContent value="overview">…</TabsContent>
-  <TabsContent value="activity">…</TabsContent>
-</Tabs>
-```
+## Props
 
 | Prop            | Type                      | Default  |
 | --------------- | ------------------------- | -------- |
@@ -110,3 +109,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 | defaultValue    | `string`                  | —        |
 | onValueChange   | `(value: string) => void` | —        |
 | variant (list)  | `"line" \| "pill"`        | `"line"` |
+
+## Keyboard and accessibility
+
+- The list has `role="tablist"`; Tab moves into it and the arrow keys move between tabs.
+- Each panel is linked to its tab and reached with Tab from the active tab.
+- Give the list an `aria-label`, such as "Project".
+
+<MoreComponents />

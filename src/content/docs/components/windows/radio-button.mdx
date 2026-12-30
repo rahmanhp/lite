@@ -1,6 +1,22 @@
-<NativePreview of="windows/radio-button" label="A drawing of the radio button from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the radio button from the Lite Windows UI Kit.">
+
+```xml
+<RadioButtons Header="Theme" SelectedIndex="2">
+  <x:String>Light</x:String>
+  <x:String>Dark</x:String>
+  <x:String>Use system setting</x:String>
+</RadioButtons>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +46,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use radio buttons for on and off; use a toggle switch."><Sample kind="text">{"◉ On  ○ Off"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each option with its position in the group.
@@ -46,14 +64,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Border | `{ThemeResource LiteFgMutedBrush}` |
 | Label | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<RadioButtons Header="Theme" SelectedIndex="2">
-  <x:String>Light</x:String>
-  <x:String>Dark</x:String>
-  <x:String>Use system setting</x:String>
-</RadioButtons>
-```
+<MoreComponents />

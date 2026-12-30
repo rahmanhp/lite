@@ -1,6 +1,27 @@
-<NativePreview of="windows/treemap" label="A drawing of the treemap from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the treemap from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteTreemap x:Name="Spending" Title="Spending" Description="This year, by category" />
+```
+
+```csharp
+Spending.Format = LiteChartFormat.Currency("USD", 0);
+Spending.Data =
+[
+    new("Salaries", 48000), new("Hosting", 21000), new("Marketing", 17500),
+    new("Office", 12000), new("Travel", 7400), new("Tools", 6100),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +51,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Use long names that do not fit."><Sample kind="title">{"Hosting and server costs"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -47,19 +70,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Name and share | `{ThemeResource LitePrimaryFgBrush}` |
 | Space between tiles | `{ThemeResource LiteBgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteTreemap x:Name="Spending" Title="Spending" Description="This year, by category" />
-```
-
-```csharp
-Spending.Format = LiteChartFormat.Currency("USD", 0);
-Spending.Data =
-[
-    new("Salaries", 48000), new("Hosting", 21000), new("Marketing", 17500),
-    new("Office", 12000), new("Travel", 7400), new("Tools", 6100),
-];
-```
+<MoreComponents />

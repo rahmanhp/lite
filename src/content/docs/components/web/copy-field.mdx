@@ -1,11 +1,22 @@
-<Preview label="A link to share.">
-  <div className="flex w-full max-w-100 flex-col gap-1.5">
-    <Label htmlFor="copy-link">Share link</Label>
-    <CopyField id="copy-link" value="https://example.com/s/9f2k7" />
-  </div>
-</Preview>
+<LivePreview label="A link to share.">
+  <LiveDemo>
+    <div className="flex w-full max-w-100 flex-col gap-1.5">
+      <Label htmlFor="copy-link">Share link</Label>
+      <CopyField id="copy-link" value="https://example.com/s/9f2k7" />
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { CopyField } from "@/components/ui/copy-field";
+
+<CopyField aria-label="API key" value={key} secret />
+```
+
+</LivePreview>
+
+<InstallBox add="copy-field" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -29,19 +40,9 @@
 - Say in the label what the text is, not “Copy this”.
 - If a key is shown only once, say so next to it.
 
-## Accessibility
+<PromptSection />
 
-- The button says “Copied” for two seconds, and screen readers hear it.
-- The focus selects the whole text, so the usual copy keys work too.
-- People can't change the text, but they can reach and read it.
-
-## Code
-
-```tsx
-import { CopyField } from "@/components/ui/copy-field";
-
-<CopyField aria-label="API key" value={key} secret />
-```
+## Props
 
 | Prop     | Type                     | Default  |
 | -------- | ------------------------ | -------- |
@@ -50,3 +51,11 @@ import { CopyField } from "@/components/ui/copy-field";
 | onCopied | `() => void`             | —        |
 | size     | `"sm"` / `"md"` / `"lg"` | `"md"`   |
 | labels   | `Partial<Labels>`        | English  |
+
+## Keyboard and accessibility
+
+- The button says “Copied” for two seconds, and screen readers hear it.
+- The focus selects the whole text, so the usual copy keys work too.
+- People can't change the text, but they can reach and read it.
+
+<MoreComponents />

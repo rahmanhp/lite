@@ -1,6 +1,22 @@
-<NativePreview of="macos/disclosure-group" label="A drawing of the disclosure group from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the disclosure group from the Lite macOS UI Kit.">
+
+```swift
+DisclosureGroup("Advanced options", isExpanded: $showAdvanced) {
+  Toggle("Use hardware acceleration", isOn: $hardware)
+    .toggleStyle(.liteCheckbox)
+}
+.disclosureGroupStyle(.lite)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use a vague label."><Sample kind="text">{"▸ More"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the label and "collapsed" or "expanded".
@@ -47,14 +65,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Label | `LiteTokens.Color.fg` |
 | Indent | `LiteTokens.Space.s4` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-DisclosureGroup("Advanced options", isExpanded: $showAdvanced) {
-  Toggle("Use hardware acceleration", isOn: $hardware)
-    .toggleStyle(.liteCheckbox)
-}
-.disclosureGroupStyle(.lite)
-```
+<MoreComponents />

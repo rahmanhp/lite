@@ -1,22 +1,41 @@
-<Preview label="A command menu with a search field and suggestions.">
-  <Command label="Command menu" className="w-full max-w-120">
-    <CommandInput aria-label="Search commands" placeholder="Type a command or search…" />
-    <CommandList label="Results">
-      <CommandEmpty>No results found.</CommandEmpty>
-      <CommandGroup heading="Suggestions">
-        <CommandItem><FolderIcon />New project<CommandShortcut>⌘N</CommandShortcut></CommandItem>
-        <CommandItem><CalendarIcon />Open calendar</CommandItem>
-      </CommandGroup>
-      <CommandSeparator />
-      <CommandGroup heading="Settings">
-        <CommandItem><PersonIcon />Profile<CommandShortcut>⌘P</CommandShortcut></CommandItem>
-        <CommandItem><SettingsIcon />Theme</CommandItem>
-      </CommandGroup>
-    </CommandList>
-  </Command>
-</Preview>
+<LivePreview label="A command menu with a search field and suggestions.">
+  <LiveDemo>
+    <Command label="Command menu" className="w-full max-w-120">
+      <CommandInput aria-label="Search commands" placeholder="Type a command or search…" />
+      <CommandList label="Results">
+        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandGroup heading="Suggestions">
+          <CommandItem><FolderIcon />New project<CommandShortcut>⌘N</CommandShortcut></CommandItem>
+          <CommandItem><CalendarIcon />Open calendar</CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup heading="Settings">
+          <CommandItem><PersonIcon />Profile<CommandShortcut>⌘P</CommandShortcut></CommandItem>
+          <CommandItem><SettingsIcon />Theme</CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+
+<Command label="Command menu">
+  <CommandInput aria-label="Search commands" placeholder="Type a command or search…" />
+  <CommandList label="Results">
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem onSelect={newProject}>New project</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+</LivePreview>
+
+<InstallBox add="command" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -26,12 +45,10 @@ Show the command menu inline, as above, or open it in a Dialog with a shortcut s
 
 Type in the field to filter the list. When nothing matches, the empty text shows. Items can be disabled.
 
-## Layout
+## Do and don't
 
 - Group results by kind, such as Pages, Actions and Settings, with the most likely group first.
 - Show recent or suggested items before people type.
-
-## Content
 
 <DoDont>
   <Do caption="Write items as actions or places: Open calendar, New project.">
@@ -48,27 +65,9 @@ Type in the field to filter the list. When nothing matches, the empty text shows
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- The field is a combobox that controls the list; the arrow keys move the active item and Enter runs it.
-- Group headings are read as people move into a group.
-- Give the menu, the field and the list a name with `label` and `aria-label`.
-
-## Code
-
-```tsx
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-
-<Command label="Command menu">
-  <CommandInput aria-label="Search commands" placeholder="Type a command or search…" />
-  <CommandList label="Results">
-    <CommandEmpty>No results found.</CommandEmpty>
-    <CommandGroup heading="Suggestions">
-      <CommandItem onSelect={newProject}>New project</CommandItem>
-    </CommandGroup>
-  </CommandList>
-</Command>
-```
+## Props
 
 | Prop                 | Type                      | Default |
 | -------------------- | ------------------------- | ------- |
@@ -76,3 +75,11 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 | onSelect (item)      | `(value: string) => void` | —       |
 | disabled (item)      | `boolean`                 | `false` |
 | heading (group)      | `ReactNode`               | —       |
+
+## Keyboard and accessibility
+
+- The field is a combobox that controls the list; the arrow keys move the active item and Enter runs it.
+- Group headings are read as people move into a group.
+- Give the menu, the field and the list a name with `label` and `aria-label`.
+
+<MoreComponents />

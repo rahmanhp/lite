@@ -1,11 +1,22 @@
-<Preview label="A country, with likely ones first.">
-  <div className="flex w-full max-w-72 flex-col gap-1.5">
-    <Label htmlFor="country-home">Country</Label>
-    <CountryPicker id="country-home" suggested={["ID", "SG", "MY"]} />
-  </div>
-</Preview>
+<LivePreview label="A country, with likely ones first.">
+  <LiveDemo>
+    <div className="flex w-full max-w-72 flex-col gap-1.5">
+      <Label htmlFor="country-home">Country</Label>
+      <CountryPicker id="country-home" suggested={["ID", "SG", "MY"]} />
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { CountryPicker } from "@/components/ui/country-picker";
+
+<CountryPicker aria-label="Country" value={country} onValueChange={setCountry} suggested={["ID", "SG"]} />
+```
+
+</LivePreview>
+
+<InstallBox add="country-picker" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -30,19 +41,9 @@
 - Call it “Country or region”, because the list has both.
 - Fill in the country from the address or the language when you can, and let people change it.
 
-## Accessibility
+<PromptSection />
 
-- The button reads the label and the chosen country.
-- The search finds names without accents: “turkiye” finds “Türkiye”.
-- Flags are decoration. Windows shows two letters instead of a flag.
-
-## Code
-
-```tsx
-import { CountryPicker } from "@/components/ui/country-picker";
-
-<CountryPicker aria-label="Country" value={country} onValueChange={setCountry} suggested={["ID", "SG"]} />
-```
+## Props
 
 | Prop          | Type                     | Default |
 | ------------- | ------------------------ | ------- |
@@ -55,3 +56,11 @@ import { CountryPicker } from "@/components/ui/country-picker";
 | locale        | `string`                 | `"en"`  |
 | size          | `"sm"` / `"md"` / `"lg"` | `"md"`  |
 | labels        | `Partial<Labels>`        | English |
+
+## Keyboard and accessibility
+
+- The button reads the label and the chosen country.
+- The search finds names without accents: “turkiye” finds “Türkiye”.
+- Flags are decoration. Windows shows two letters instead of a flag.
+
+<MoreComponents />

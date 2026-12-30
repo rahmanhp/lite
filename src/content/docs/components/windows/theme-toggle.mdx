@@ -1,6 +1,24 @@
-<NativePreview of="windows/theme-toggle" label="A drawing of the theme toggle from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the theme toggle from the Lite Windows UI Kit.">
+
+```xml
+<Grid x:Name="Root">
+  <lite:LiteThemePicker x:Name="Theme" ThemeChanged="OnThemeChanged" />
+</Grid>
+```
+
+```csharp
+private void OnThemeChanged(object? sender, EventArgs e) => Root.RequestedTheme = Theme.Theme;
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Make people guess."><Sample kind="text">{"Night mode: maybe"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The name of the button says what it does: “Switch to dark”.
@@ -46,16 +66,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Icon | `{ThemeResource LiteFgBrush}` |
 | Chosen theme | `{ThemeResource LitePrimaryBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<Grid x:Name="Root">
-  <lite:LiteThemePicker x:Name="Theme" ThemeChanged="OnThemeChanged" />
-</Grid>
-```
-
-```csharp
-private void OnThemeChanged(object? sender, EventArgs e) => Root.RequestedTheme = Theme.Theme;
-```
+<MoreComponents />

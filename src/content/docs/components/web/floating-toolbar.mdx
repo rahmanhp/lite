@@ -1,8 +1,24 @@
-<Preview label="Select a few words to see the tools." className="p-4 sm:px-6 sm:py-10">
-  <FloatingToolbarDemo />
-</Preview>
+<LivePreview label="Select a few words to see the tools.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <FloatingToolbarDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { FloatingToolbar, FloatingToolbarButton } from "@/components/ui/floating-toolbar";
+
+<FloatingToolbar
+  onSelectionChange={setText}
+  toolbar={<FloatingToolbarButton onClick={() => comment(text)}>Comment</FloatingToolbarButton>}
+>
+  <article>…</article>
+</FloatingToolbar>
+```
+
+</LivePreview>
+
+<InstallBox add="floating-toolbar" />
+
+<WhenToUse />
 
 ## States
 
@@ -16,25 +32,9 @@
 - Use icons for the tools everyone knows, and add a word to the rest.
 - The bar never leaves the width of the text.
 
-## Accessibility
+<PromptSection />
 
-- Text selected with Shift and the arrow keys shows the bar too.
-- Alt + F10 moves to the tools, the arrow keys go from one to the next, and Escape puts the bar away.
-- A tool never takes the selection away from the text.
-- Offer the same tools in another place as well, because not everyone finds the bar.
-
-## Code
-
-```tsx
-import { FloatingToolbar, FloatingToolbarButton } from "@/components/ui/floating-toolbar";
-
-<FloatingToolbar
-  onSelectionChange={setText}
-  toolbar={<FloatingToolbarButton onClick={() => comment(text)}>Comment</FloatingToolbarButton>}
->
-  <article>…</article>
-</FloatingToolbar>
-```
+## Props
 
 | Prop              | Type                     | Default  |
 | ----------------- | ------------------------ | -------- |
@@ -42,3 +42,12 @@ import { FloatingToolbar, FloatingToolbarButton } from "@/components/ui/floating
 | children          | `ReactNode`              | required |
 | onSelectionChange | `(text: string) => void` | —        |
 | labels            | `Partial<Labels>`        | English  |
+
+## Keyboard and accessibility
+
+- Text selected with Shift and the arrow keys shows the bar too.
+- Alt + F10 moves to the tools, the arrow keys go from one to the next, and Escape puts the bar away.
+- A tool never takes the selection away from the text.
+- Offer the same tools in another place as well, because not everyone finds the bar.
+
+<MoreComponents />

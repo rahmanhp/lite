@@ -1,8 +1,19 @@
-<Preview label="Sign with a finger or a mouse.">
-  <SignaturePad className="max-w-120" />
-</Preview>
+<LivePreview label="Sign with a finger or a mouse.">
+  <LiveDemo>
+    <SignaturePad className="max-w-120" />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { SignaturePad } from "@/components/ui/signature-pad";
+
+<SignaturePad onValueChange={(svg) => setSignature(svg)} />
+```
+
+</LivePreview>
+
+<InstallBox add="signature-pad" />
+
+<WhenToUse />
 
 ## States
 
@@ -18,18 +29,9 @@
 - Say what people agree to right above the pad.
 - Check first if you need a signature. Often a checkbox is enough.
 
-## Accessibility
+<PromptSection />
 
-- Drawing needs a pointer, so Type is always there for people who use a keyboard or a screen reader.
-- The buttons are named, and the pad says when it is signed.
-
-## Code
-
-```tsx
-import { SignaturePad } from "@/components/ui/signature-pad";
-
-<SignaturePad onValueChange={(svg) => setSignature(svg)} />
-```
+## Props
 
 The value is an SVG as text, black on nothing, sharp at any size. It is `null` while the pad is empty.
 
@@ -38,3 +40,10 @@ The value is an SVG as text, black on nothing, sharp at any size. It is `null` w
 | onValueChange | `(svg: string \| null) => void` | —       |
 | disabled      | `boolean`                       | `false` |
 | labels        | `Partial<Labels>`               | English |
+
+## Keyboard and accessibility
+
+- Drawing needs a pointer, so Type is always there for people who use a keyboard or a screen reader.
+- The buttons are named, and the pad says when it is signed.
+
+<MoreComponents />

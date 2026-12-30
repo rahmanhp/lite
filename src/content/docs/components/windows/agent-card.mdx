@@ -1,6 +1,31 @@
-<NativePreview of="windows/agent-card" label="A drawing of the agent card from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the agent card from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteAgentCard x:Name="Researcher"
+                    AgentName="Researcher"
+                    Role="Finds and compares sources"
+                    Status="Running"
+                    Activity="Reading 4 pages about Kyoto">
+  <lite:LiteAgentCard.Actions>
+    <Button Content="Stop" Click="OnStop" />
+  </lite:LiteAgentCard.Actions>
+</lite:LiteAgentCard>
+```
+
+```csharp
+Researcher.Tools = ["Search", "Browser"];
+Researcher.Facts = [new("Time", "1m 12s")];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +58,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the settings."><Sample kind="text">{"temperature 0.7"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The state is written in words and announced when it changes.
@@ -52,23 +79,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Needs you | `{ThemeResource LiteWarningSubtleBrush}` |
 | Failed | `{ThemeResource LiteDangerSubtleBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteAgentCard x:Name="Researcher"
-                    AgentName="Researcher"
-                    Role="Finds and compares sources"
-                    Status="Running"
-                    Activity="Reading 4 pages about Kyoto">
-  <lite:LiteAgentCard.Actions>
-    <Button Content="Stop" Click="OnStop" />
-  </lite:LiteAgentCard.Actions>
-</lite:LiteAgentCard>
-```
-
-```csharp
-Researcher.Tools = ["Search", "Browser"];
-Researcher.Facts = [new("Time", "1m 12s")];
-```
+<MoreComponents />

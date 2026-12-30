@@ -1,6 +1,23 @@
-<NativePreview of="windows/area-chart" label="A drawing of the area chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the area chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteAreaChart x:Name="Visitors" Title="Visitors" Description="January to March" />
+```
+
+```csharp
+Visitors.Series = ["This year", "Last year"];
+Visitors.Data = [new("Jan", 4200, 3100), new("Feb", 5100, 3600), new("Mar", 4800, 3900)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +48,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Give a title that says nothing."><Sample kind="title">{"Statistics"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -51,15 +70,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Numbers and names | `{ThemeResource LiteFgMutedBrush}` |
 | Active point | `{ThemeResource LiteLineStrongBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteAreaChart x:Name="Visitors" Title="Visitors" Description="January to March" />
-```
-
-```csharp
-Visitors.Series = ["This year", "Last year"];
-Visitors.Data = [new("Jan", 4200, 3100), new("Feb", 5100, 3600), new("Mar", 4800, 3900)];
-```
+<MoreComponents />

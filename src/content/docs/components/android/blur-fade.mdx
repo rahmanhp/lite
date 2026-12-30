@@ -1,6 +1,22 @@
-<NativePreview of="android/blur-fade" label="A drawing of the blur fade from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the blur fade from the Lite Android UI Kit.">
+
+```kotlin
+photos.forEachIndexed { index, photo ->
+  LiteBlurFade(delayMillis = index * 80) {
+    PhotoCard(photo)
+  }
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Hold back what people came for."><Sample kind="text">{"Pay now"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The content is there for TalkBack from the start.
@@ -46,14 +64,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | --- | --- |
 | Movement | `LitePlatform.MotionSlowest` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-photos.forEachIndexed { index, photo ->
-  LiteBlurFade(delayMillis = index * 80) {
-    PhotoCard(photo)
-  }
-}
-```
+<MoreComponents />

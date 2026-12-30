@@ -1,6 +1,22 @@
-<NativePreview of="android/orbiting-circles" label="A drawing of the orbiting circles from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the orbiting circles from the Lite Android UI Kit.">
+
+```kotlin
+LiteOrbitingCircles(center = { Logo() }) {
+  Ring(radius = 0.42f) {
+    apps.forEach { AppIcon(it) }
+  }
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use it as a menu."><Sample kind="text">{"Buttons that move away"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Things stay upright, so they are easy to recognise.
@@ -45,14 +63,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | --- | --- |
 | Orbit | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteOrbitingCircles(center = { Logo() }) {
-  Ring(radius = 0.42f) {
-    apps.forEach { AppIcon(it) }
-  }
-}
-```
+<MoreComponents />

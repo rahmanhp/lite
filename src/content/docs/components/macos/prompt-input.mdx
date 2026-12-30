@@ -1,6 +1,27 @@
-<NativePreview of="macos/prompt-input" label="A drawing of the prompt input from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the prompt input from the Lite macOS UI Kit.">
+
+```swift
+@State private var text = ""
+
+LitePromptInput(
+  text: $text,
+  isWriting: chat.isWriting,
+  onSend: { chat.send(text); text = "" },
+  onStop: chat.stop,
+  onAdd: { isPickingFiles = true },
+  tools: { LiteModelPicker(models, selection: $model) }
+)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Write rules in the field."><Sample kind="field">{"Min. 10 characters, no files over 5 MB"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the field as “Message”. The hint is not its label.
@@ -50,19 +73,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Send | `LiteTokens.Color.primary` |
 | Hint | `LiteTokens.Color.fgMuted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-@State private var text = ""
-
-LitePromptInput(
-  text: $text,
-  isWriting: chat.isWriting,
-  onSend: { chat.send(text); text = "" },
-  onStop: chat.stop,
-  onAdd: { isPickingFiles = true },
-  tools: { LiteModelPicker(models, selection: $model) }
-)
-```
+<MoreComponents />

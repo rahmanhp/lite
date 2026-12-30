@@ -1,6 +1,22 @@
-<NativePreview of="windows/carousel" label="A drawing of the carousel from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the carousel from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteCarousel Label="Places to stay" SlideWidth="260">
+  <Image Source="Assets/ubud.jpg" />
+  <Image Source="Assets/bandung.jpg" />
+  <Image Source="Assets/bromo.jpg" />
+</lite:LiteCarousel>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +46,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say what the control is."><Sample kind="title">{"Carousel"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator says the name of the carousel and the place of the slide, such as “Slide 2 of 5”.
@@ -46,14 +64,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Other dots | `{ThemeResource LiteLineStrongBrush}` |
 | Arrows | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteCarousel Label="Places to stay" SlideWidth="260">
-  <Image Source="Assets/ubud.jpg" />
-  <Image Source="Assets/bandung.jpg" />
-  <Image Source="Assets/bromo.jpg" />
-</lite:LiteCarousel>
-```
+<MoreComponents />

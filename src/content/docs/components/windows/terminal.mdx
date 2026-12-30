@@ -1,6 +1,26 @@
-<NativePreview of="windows/terminal" label="A drawing of the terminal from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the terminal from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteTerminal x:Name="Terminal" Title="C:\shop" />
+```
+
+```csharp
+Terminal.Entries =
+[
+    new("dotnet test", "19 passed", ExitCode: 0),
+    new("dotnet build", log),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use the name of the machine."><Sample kind="text">{"ip-10-0-4-17"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Only the start and the end of a command are announced, not every line.
@@ -50,18 +72,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Finished | `{ThemeResource LiteSuccessBrush}` |
 | Failed | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteTerminal x:Name="Terminal" Title="C:\shop" />
-```
-
-```csharp
-Terminal.Entries =
-[
-    new("dotnet test", "19 passed", ExitCode: 0),
-    new("dotnet build", log),
-];
-```
+<MoreComponents />

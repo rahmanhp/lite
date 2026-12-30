@@ -1,8 +1,27 @@
-<Preview label="A run with one failed test. Run failed tests again fixes it." className="p-4 sm:px-6 sm:py-10">
-  <TestResultsDemo />
-</Preview>
+<LivePreview label="A run with one failed test. Run failed tests again fixes it.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <TestResultsDemo />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { TestResults } from "@/components/ui/test-results";
+
+<TestResults
+  suites={[
+    {
+      name: "src/header.test.tsx",
+      tests: [{ id: "1", name: "changes the theme", status: "failed", time: 240, error }],
+    },
+  ]}
+  onRerun={rerun}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="test-results" />
+
+<WhenToUse />
 
 ## States
 
@@ -21,28 +40,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Group tests by file, in the order they ran.
 - Keep the error short: what was expected, what came out, and where.
 
-## Accessibility
+<PromptSection />
 
-- The headline is announced when a run starts and ends.
-- Every mark has its result in words.
-- The filters are toggle buttons that say which one is on.
-- The bar is hidden from screen readers, because the headline has the numbers.
-
-## Code
-
-```tsx
-import { TestResults } from "@/components/ui/test-results";
-
-<TestResults
-  suites={[
-    {
-      name: "src/header.test.tsx",
-      tests: [{ id: "1", name: "changes the theme", status: "failed", time: 240, error }],
-    },
-  ]}
-  onRerun={rerun}
-/>
-```
+## Props
 
 | Prop    | Type              | Default  |
 | ------- | ----------------- | -------- |
@@ -51,3 +51,12 @@ import { TestResults } from "@/components/ui/test-results";
 | labels  | `Partial<Labels>` | English  |
 
 The `status` of a test is `"passed"`, `"failed"`, `"skipped"` or `"running"`.
+
+## Keyboard and accessibility
+
+- The headline is announced when a run starts and ends.
+- Every mark has its result in words.
+- The filters are toggle buttons that say which one is on.
+- The bar is hidden from screen readers, because the headline has the numbers.
+
+<MoreComponents />

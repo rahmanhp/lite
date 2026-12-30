@@ -1,6 +1,22 @@
-<NativePreview of="android/checkbox" label="A drawing of the checkbox from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the checkbox from the Lite Android UI Kit.">
+
+```kotlin
+LiteCheckbox(
+  checked = updates,
+  onCheckedChange = { updates = it },
+  label = "Email me updates",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write a negative label."><Sample kind="text">{"☑ Don't email me"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the label and "checked" or "not checked".
@@ -47,14 +65,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Check | `colors.primaryFg` |
 | Outline | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteCheckbox(
-  checked = updates,
-  onCheckedChange = { updates = it },
-  label = "Email me updates",
-)
-```
+<MoreComponents />

@@ -1,6 +1,25 @@
-<NativePreview of="windows/image-compare" label="A drawing of the image compare from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the image compare from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteImageCompare Height="320">
+  <lite:LiteImageCompare.Before>
+    <Image Source="Assets/before.jpg" Stretch="UniformToFill" />
+  </lite:LiteImageCompare.Before>
+  <lite:LiteImageCompare.After>
+    <Image Source="Assets/after.jpg" Stretch="UniformToFill" />
+  </lite:LiteImageCompare.After>
+</lite:LiteImageCompare>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Explain how it works."><Sample kind="text">{"Drag the slider left and right"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The line is a slider for Narrator, with a value in percent.
@@ -46,17 +67,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Line and handle | `{ThemeResource LiteBgBrush}` |
 | Tags | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteImageCompare Height="320">
-  <lite:LiteImageCompare.Before>
-    <Image Source="Assets/before.jpg" Stretch="UniformToFill" />
-  </lite:LiteImageCompare.Before>
-  <lite:LiteImageCompare.After>
-    <Image Source="Assets/after.jpg" Stretch="UniformToFill" />
-  </lite:LiteImageCompare.After>
-</lite:LiteImageCompare>
-```
+<MoreComponents />

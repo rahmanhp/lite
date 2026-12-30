@@ -1,6 +1,21 @@
-<NativePreview of="android/dot-pattern" label="A drawing of the dot pattern from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the dot pattern from the Lite Android UI Kit.">
+
+```kotlin
+Box {
+  LiteDotPattern(Modifier.matchParentSize(), shines = true)
+  Hero()
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +46,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Put it behind a long text."><Sample kind="text">{"Terms of use"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack skips it, and taps go through it.
@@ -46,13 +63,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Dots | `colors.lineStrong` |
 | Light | `colors.link` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-Box {
-  LiteDotPattern(Modifier.matchParentSize(), shines = true)
-  Hero()
-}
-```
+<MoreComponents />

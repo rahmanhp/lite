@@ -1,21 +1,37 @@
-<Preview label="An FAQ accordion with three questions; the first is open.">
-  <Accordion type="single" collapsible defaultValue="free" className="w-full max-w-120">
-    <AccordionItem value="free">
-      <AccordionTrigger>Can I use Lite for free?</AccordionTrigger>
-      <AccordionContent>Yes. Lite is free for personal and commercial work.</AccordionContent>
-    </AccordionItem>
-    <AccordionItem value="framework">
-      <AccordionTrigger>Does it work with my framework?</AccordionTrigger>
-      <AccordionContent>The tokens work anywhere CSS does. The components are for React, Vue, Svelte, Astro and Angular.</AccordionContent>
-    </AccordionItem>
-    <AccordionItem value="update">
-      <AccordionTrigger>How do I update?</AccordionTrigger>
-      <AccordionContent>Copy the new version of a component, or update the npm packages.</AccordionContent>
-    </AccordionItem>
-  </Accordion>
-</Preview>
+<LivePreview label="An FAQ accordion with three questions; the first is open.">
+  <LiveDemo>
+    <Accordion type="single" collapsible defaultValue="free" className="w-full max-w-120">
+      <AccordionItem value="free">
+        <AccordionTrigger>Can I use Lite for free?</AccordionTrigger>
+        <AccordionContent>Yes. Lite is free for personal and commercial work.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="framework">
+        <AccordionTrigger>Does it work with my framework?</AccordionTrigger>
+        <AccordionContent>The tokens work anywhere CSS does. The components are for React, Vue, Svelte, Astro and Angular.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="update">
+        <AccordionTrigger>How do I update?</AccordionTrigger>
+        <AccordionContent>Copy the new version of a component, or update the npm packages.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
+<Accordion type="single" collapsible>
+  <AccordionItem value="free">
+    <AccordionTrigger>Can I use Lite for free?</AccordionTrigger>
+    <AccordionContent>Yes.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+</LivePreview>
+
+<InstallBox add="accordion" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -37,12 +53,10 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 | single   | FAQs, where one answer at a time keeps it short.    |
 | multiple | Sections people may want to compare or keep open.   |
 
-## Layout
+## Do and don't
 
 - Use an accordion to shorten long pages of related sections, not to hide what everyone needs.
 - Keep the first section open when most people need it.
-
-## Content
 
 <DoDont>
   <Do caption="Write headings people can scan, such as the questions they ask.">
@@ -53,24 +67,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Each heading is a button inside a heading, with `aria-expanded` and `aria-controls`.
-- Enter and Space open and close a section; Tab moves between headings.
-- Content in closed sections is hidden from everyone, including search on the page.
-
-## Code
-
-```tsx
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-
-<Accordion type="single" collapsible>
-  <AccordionItem value="free">
-    <AccordionTrigger>Can I use Lite for free?</AccordionTrigger>
-    <AccordionContent>Yes.</AccordionContent>
-  </AccordionItem>
-</Accordion>
-```
+## Props
 
 | Prop          | Type                     | Default |
 | ------------- | ------------------------ | ------- |
@@ -78,3 +77,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 | collapsible   | `boolean` (single)       | `false` |
 | value         | `string \| string[]`     | —       |
 | defaultValue  | `string \| string[]`     | —       |
+
+## Keyboard and accessibility
+
+- Each heading is a button inside a heading, with `aria-expanded` and `aria-controls`.
+- Enter and Space open and close a section; Tab moves between headings.
+- Content in closed sections is hidden from everyone, including search on the page.
+
+<MoreComponents />

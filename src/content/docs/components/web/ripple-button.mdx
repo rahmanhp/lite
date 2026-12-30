@@ -1,9 +1,20 @@
-<Preview label="Press the button.">
-  <RippleButton>Order now</RippleButton>
-  <RippleButton variant="secondary">Learn more</RippleButton>
-</Preview>
+<LivePreview label="Press the button.">
+  <LiveDemo>
+    <RippleButton>Order now</RippleButton>
+    <RippleButton variant="secondary">Learn more</RippleButton>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { RippleButton } from "@/components/ui/ripple-button";
+
+<RippleButton onClick={order}>Order now</RippleButton>
+```
+
+</LivePreview>
+
+<InstallBox add="ripple-button" />
+
+<WhenToUse />
 
 ## States
 
@@ -19,18 +30,16 @@
   <RippleButton size="lg">Order now</RippleButton>
 </Preview>
 
-## Accessibility
+<PromptSection />
+
+## Props
+
+It takes every prop of [Button](/components/web/actions/button) except `asChild`.
+
+## Keyboard and accessibility
 
 - The wave is under the words, so they stay easy to read.
 - It only says that the press arrived. Show what happens next as well.
 - With reduced motion there is no wave.
 
-## Code
-
-```tsx
-import { RippleButton } from "@/components/ui/ripple-button";
-
-<RippleButton onClick={order}>Order now</RippleButton>
-```
-
-It takes every prop of [Button](/components/web/actions/button) except `asChild`.
+<MoreComponents />

@@ -1,6 +1,27 @@
-<NativePreview of="macos/sidebar" label="A drawing of the sidebar from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the sidebar from the Lite macOS UI Kit.">
+
+```swift
+NavigationSplitView {
+  List(selection: $folder) {
+    Section("Favorites") {
+      Label("Inbox", systemImage: "tray").tag(Folder.inbox)
+    }
+  }
+  .liteList(.sidebar)
+} detail: {
+  FolderView(folder)
+}
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Put commands in the sidebar."><Sample kind="text">{"Delete · Export"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads rows with their counts; section headers are headings.
@@ -47,19 +70,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Selected row | `LiteTokens.Color.muted` |
 | Symbol | `LiteTokens.Color.link` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-NavigationSplitView {
-  List(selection: $folder) {
-    Section("Favorites") {
-      Label("Inbox", systemImage: "tray").tag(Folder.inbox)
-    }
-  }
-  .liteList(.sidebar)
-} detail: {
-  FolderView(folder)
-}
-```
+<MoreComponents />

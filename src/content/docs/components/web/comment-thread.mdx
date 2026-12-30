@@ -1,28 +1,7 @@
-<Preview label="Reply, react, edit your own comment or resolve it.">
-  <CommentThreadDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## Variants
-
-<Preview label="Resolved.">
-  <CommentThreadDemo settled />
-</Preview>
-
-## Content
-
-- Quote the part the comment is about, so it makes sense on its own.
-- Keep resolved threads: people look for the reason later.
-- Write the time as people say it: “2 hours ago”.
-
-## Accessibility
-
-- The comments are a list, and each one starts with who wrote it and when.
-- Ctrl or Cmd with Enter sends a reply. The focus stays in the field.
-- Only your own comments have a menu, and its name says so.
-
-## Code
+<LivePreview label="Reply, react, edit your own comment or resolve it.">
+  <LiveDemo>
+    <CommentThreadDemo />
+  </LiveDemo>
 
 ```tsx
 import { CommentThread } from "@/components/ui/comment-thread";
@@ -36,6 +15,28 @@ import { CommentThread } from "@/components/ui/comment-thread";
   onResolvedChange={setResolved}
 />
 ```
+
+</LivePreview>
+
+<InstallBox add="comment-thread" />
+
+<WhenToUse />
+
+## Variants
+
+<Preview label="Resolved.">
+  <CommentThreadDemo settled />
+</Preview>
+
+## Content
+
+- Quote the part the comment is about, so it makes sense on its own.
+- Keep resolved threads: people look for the reason later.
+- Write the time as people say it: “2 hours ago”.
+
+<PromptSection />
+
+## Props
 
 | Prop             | Type                                                                                                                                        | Default  |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
@@ -51,3 +52,11 @@ import { CommentThread } from "@/components/ui/comment-thread";
 | onReact          | `(id: string, reactions: Reaction[]) => void`                                                                                               | —        |
 | onResolvedChange | `(resolved: boolean) => void`                                                                                                               | —        |
 | labels           | `Partial<Labels>`                                                                                                                           | English  |
+
+## Keyboard and accessibility
+
+- The comments are a list, and each one starts with who wrote it and when.
+- Ctrl or Cmd with Enter sends a reply. The focus stays in the field.
+- Only your own comments have a menu, and its name says so.
+
+<MoreComponents />

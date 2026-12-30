@@ -1,6 +1,29 @@
-<NativePreview of="android/comparison-table" label="A drawing of the comparison table from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the comparison table from the Lite Android UI Kit.">
+
+```kotlin
+LiteComparisonTable(
+  columns = listOf(LiteComparisonColumn("Free", "$0"), LiteComparisonColumn("Team", "$12 a month", featured = true)),
+  groups = listOf(
+    LiteComparisonGroup(
+      listOf(
+        LiteComparisonRow("Projects", listOf("3", "No limit")),
+        LiteComparisonRow("Guests", listOf("no", "yes")),
+      ),
+    ),
+  ),
+  label = "Compare the plans",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +54,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Praise it."><Sample kind="text">{"Lots of space"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the name of the column with each value, so nobody has to remember the order.
@@ -49,21 +74,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Lines | `colors.line` |
 | Details | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteComparisonTable(
-  columns = listOf(LiteComparisonColumn("Free", "$0"), LiteComparisonColumn("Team", "$12 a month", featured = true)),
-  groups = listOf(
-    LiteComparisonGroup(
-      listOf(
-        LiteComparisonRow("Projects", listOf("3", "No limit")),
-        LiteComparisonRow("Guests", listOf("no", "yes")),
-      ),
-    ),
-  ),
-  label = "Compare the plans",
-)
-```
+<MoreComponents />

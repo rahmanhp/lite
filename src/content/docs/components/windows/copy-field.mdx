@@ -1,6 +1,23 @@
-<NativePreview of="windows/copy-field" label="A drawing of the copy field from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the copy field from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteCopyField Header="Invite link" Value="https://example.com/i/8f2k" />
+
+<lite:LiteCopyField Header="API key"
+                    Value="{x:Bind Key}"
+                    IsSecret="True"
+                    Description="You see this key only once." />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say what to do."><Sample kind="text">{"Copy this"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The button says “Copied” for a moment, and Narrator reads it.
@@ -47,15 +66,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Text | `{ThemeResource LiteFgBrush}` |
 | Copied | `{ThemeResource LiteSuccessBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteCopyField Header="Invite link" Value="https://example.com/i/8f2k" />
-
-<lite:LiteCopyField Header="API key"
-                    Value="{x:Bind Key}"
-                    IsSecret="True"
-                    Description="You see this key only once." />
-```
+<MoreComponents />

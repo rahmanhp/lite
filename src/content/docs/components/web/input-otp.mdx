@@ -1,20 +1,36 @@
-<Preview label="A six digit verification code with three digits typed.">
-  <InputOTP maxLength={6} defaultValue="482" aria-label="Verification code">
-    <InputOTPGroup>
-      <InputOTPSlot index={0} />
-      <InputOTPSlot index={1} />
-      <InputOTPSlot index={2} />
-    </InputOTPGroup>
-    <InputOTPSeparator />
-    <InputOTPGroup>
-      <InputOTPSlot index={3} />
-      <InputOTPSlot index={4} />
-      <InputOTPSlot index={5} />
-    </InputOTPGroup>
-  </InputOTP>
-</Preview>
+<LivePreview label="A six digit verification code with three digits typed.">
+  <LiveDemo>
+    <InputOTP maxLength={6} defaultValue="482" aria-label="Verification code">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+      </InputOTPGroup>
+      <InputOTPSeparator />
+      <InputOTPGroup>
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+
+<InputOTP maxLength={6} aria-label="Verification code">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    {/* … slots 1 to 5 */}
+  </InputOTPGroup>
+</InputOTP>
+```
+
+</LivePreview>
+
+<InstallBox add="input-otp" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -67,24 +83,9 @@ Split six digits into two groups of three; keep four digits in one group.
 - Say where the code went: "Enter the 6-digit code we sent to a•••@example.com."
 - On an error, say what to do next: "That code didn't work. Check it, or send a new one."
 
-## Accessibility
+<PromptSection />
 
-- It is one real input under the boxes, so paste, autofill from SMS (`autocomplete="one-time-code"`) and screen readers work.
-- Give it a label with `aria-label` or a Label.
-- Errors set `aria-invalid` and are explained in text near the field.
-
-## Code
-
-```tsx
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
-
-<InputOTP maxLength={6} aria-label="Verification code">
-  <InputOTPGroup>
-    <InputOTPSlot index={0} />
-    {/* … slots 1 to 5 */}
-  </InputOTPGroup>
-</InputOTP>
-```
+## Props
 
 | Prop       | Type                      | Default  |
 | ---------- | ------------------------- | -------- |
@@ -93,3 +94,11 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp
 | onChange   | `(value: string) => void` | —        |
 | onComplete | `(value: string) => void` | —        |
 | disabled   | `boolean`                 | `false`  |
+
+## Keyboard and accessibility
+
+- It is one real input under the boxes, so paste, autofill from SMS (`autocomplete="one-time-code"`) and screen readers work.
+- Give it a label with `aria-label` or a Label.
+- Errors set `aria-invalid` and are explained in text near the field.
+
+<MoreComponents />

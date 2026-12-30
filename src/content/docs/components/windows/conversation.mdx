@@ -1,6 +1,29 @@
-<NativePreview of="windows/conversation" label="A drawing of the conversation from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the conversation from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteConversation x:Name="Conversation" ReachedStart="OnReachedStart">
+  <lite:LiteConversation.ItemTemplate>
+    <DataTemplate x:DataType="local:ChatMessage">
+      <lite:LiteMessage Sender="{x:Bind Sender}" Text="{x:Bind Text, Mode=OneWay}" />
+    </DataTemplate>
+  </lite:LiteConversation.ItemTemplate>
+</lite:LiteConversation>
+```
+
+```csharp
+// An ObservableCollection, so new messages show up by themselves
+Conversation.ItemsSource = chat.Messages;
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +54,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave the page empty without a hint."><Sample kind="text">{"No messages"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator does not read every word while a reply is written.
@@ -47,21 +72,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Button | `{ThemeResource LiteBgBrush}` |
 | Button border | `{ThemeResource LiteLineBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteConversation x:Name="Conversation" ReachedStart="OnReachedStart">
-  <lite:LiteConversation.ItemTemplate>
-    <DataTemplate x:DataType="local:ChatMessage">
-      <lite:LiteMessage Sender="{x:Bind Sender}" Text="{x:Bind Text, Mode=OneWay}" />
-    </DataTemplate>
-  </lite:LiteConversation.ItemTemplate>
-</lite:LiteConversation>
-```
-
-```csharp
-// An ObservableCollection, so new messages show up by themselves
-Conversation.ItemsSource = chat.Messages;
-```
+<MoreComponents />

@@ -1,33 +1,49 @@
-<Preview label="A data table of invoices with search, sorting, row selection and pages.">
-  <DataTableDemo
-    className="w-full max-w-150"
-    idKey="invoice"
-    pageSize={3}
-    columns={[
-      { key: "invoice", header: "Invoice", sortable: true },
-      { key: "status", header: "Status", badges: { Paid: "success", Pending: "secondary", Overdue: "danger" } },
-      { key: "amount", header: "Amount", align: "end", sortable: true, money: true },
-    ]}
-    rows={[
-      { invoice: "INV-1024", status: "Paid", amount: 250 },
-      { invoice: "INV-1025", status: "Pending", amount: 150 },
-      { invoice: "INV-1026", status: "Overdue", amount: 350 },
-      { invoice: "INV-1027", status: "Paid", amount: 450 },
-      { invoice: "INV-1028", status: "Pending", amount: 550 },
-    ]}
-    labels={{
-      search: "Search invoices",
-      selectAll: "Select all invoices",
-      selectRow: "Select",
-      selected: "{count} of {total} selected",
-      previous: "Previous",
-      next: "Next",
-      empty: "No invoices found.",
-    }}
-  />
-</Preview>
+<LivePreview label="A data table of invoices with search, sorting, row selection and pages.">
+  <LiveDemo>
+    <DataTableDemo
+      className="w-full max-w-150"
+      idKey="invoice"
+      pageSize={3}
+      columns={[
+        { key: "invoice", header: "Invoice", sortable: true },
+        { key: "status", header: "Status", badges: { Paid: "success", Pending: "secondary", Overdue: "danger" } },
+        { key: "amount", header: "Amount", align: "end", sortable: true, money: true },
+      ]}
+      rows={[
+        { invoice: "INV-1024", status: "Paid", amount: 250 },
+        { invoice: "INV-1025", status: "Pending", amount: 150 },
+        { invoice: "INV-1026", status: "Overdue", amount: 350 },
+        { invoice: "INV-1027", status: "Paid", amount: 450 },
+        { invoice: "INV-1028", status: "Pending", amount: 550 },
+      ]}
+      labels={{
+        search: "Search invoices",
+        selectAll: "Select all invoices",
+        selectRow: "Select",
+        selected: "{count} of {total} selected",
+        previous: "Previous",
+        next: "Next",
+        empty: "No invoices found.",
+      }}
+    />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+
+const columns: DataTableColumn<Invoice>[] = [
+  { key: "id", header: "Invoice", cell: (row) => row.id, sortValue: (row) => row.id },
+  { key: "amount", header: "Amount", cell: (row) => money.format(row.amount), align: "end" },
+];
+
+<DataTable columns={columns} rows={invoices} getRowId={(row) => row.id} pageSize={10} labels={labels} />
+```
+
+</LivePreview>
+
+<InstallBox add="data-table" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -50,24 +66,9 @@ Turn on only what people need: search for long lists, sorting on columns people 
 - Say what the search covers in its placeholder: "Search invoices".
 - Keep the empty text helpful: "No invoices found. Try another search."
 
-## Accessibility
+<PromptSection />
 
-- Sort buttons sit in the column headings and set `aria-sort` on the column.
-- Each row checkbox has a name with the row, such as "Select INV-1024".
-- The search field has a label, and the selected count is announced politely.
-
-## Code
-
-```tsx
-import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
-
-const columns: DataTableColumn<Invoice>[] = [
-  { key: "id", header: "Invoice", cell: (row) => row.id, sortValue: (row) => row.id },
-  { key: "amount", header: "Amount", cell: (row) => money.format(row.amount), align: "end" },
-];
-
-<DataTable columns={columns} rows={invoices} getRowId={(row) => row.id} pageSize={10} labels={labels} />
-```
+## Props
 
 | Prop        | Type                         | Default |
 | ----------- | ---------------------------- | ------- |
@@ -78,3 +79,11 @@ const columns: DataTableColumn<Invoice>[] = [
 | searchText  | `(row: Row) => string`       | —       |
 | pageSize    | `number`                     | —       |
 | toolbar     | `ReactNode`                  | —       |
+
+## Keyboard and accessibility
+
+- Sort buttons sit in the column headings and set `aria-sort` on the column.
+- Each row checkbox has a name with the row, such as "Select INV-1024".
+- The search field has a label, and the selected count is announced politely.
+
+<MoreComponents />

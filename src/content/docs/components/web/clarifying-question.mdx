@@ -1,10 +1,26 @@
-<Preview label="A question with three ready answers.">
-  <div className="w-full max-w-120">
-    <ClarifyingQuestionDemo />
-  </div>
-</Preview>
+<LivePreview label="A question with three ready answers.">
+  <LiveDemo>
+    <div className="w-full max-w-120">
+      <ClarifyingQuestionDemo />
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { ClarifyingQuestion } from "@/components/ui/clarifying-question";
+
+<ClarifyingQuestion
+  question="Which format do you want?"
+  answers={["Document", "Slides", "Spreadsheet"]}
+  onSend={(answers) => reply(answers)}
+  onSkip={skip}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="clarifying-question" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -27,7 +43,11 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 After Send, only the question and the answer stay in the conversation.
 
-## Content
+## Do and don't
+
+- Ask one question at a time, and only when the answer changes the result.
+- Put the answer you recommend first.
+- Let people type their own answer in Prompt Input at any time.
 
 <DoDont>
   <Do caption="Write two to four answers that differ clearly.">
@@ -38,29 +58,9 @@ After Send, only the question and the answer stay in the conversation.
   </Dont>
 </DoDont>
 
-- Ask one question at a time, and only when the answer changes the result.
-- Put the answer you recommend first.
-- Let people type their own answer in Prompt Input at any time.
+<PromptSection />
 
-## Accessibility
-
-- The question names the group. The answers are real radio buttons or checkboxes.
-- The number keys pick an answer while the group has focus, and Enter sends it.
-- A check mark shows the choice next to the color.
-- After Send, the focus stays on the card.
-
-## Code
-
-```tsx
-import { ClarifyingQuestion } from "@/components/ui/clarifying-question";
-
-<ClarifyingQuestion
-  question="Which format do you want?"
-  answers={["Document", "Slides", "Spreadsheet"]}
-  onSend={(answers) => reply(answers)}
-  onSkip={skip}
-/>
-```
+## Props
 
 | Prop     | Type                          | Default  |
 | -------- | ----------------------------- | -------- |
@@ -71,3 +71,12 @@ import { ClarifyingQuestion } from "@/components/ui/clarifying-question";
 | onSend   | `(answers: string[]) => void` | —        |
 | onSkip   | `() => void`                  | —        |
 | labels   | `Partial<Labels>`             | English  |
+
+## Keyboard and accessibility
+
+- The question names the group. The answers are real radio buttons or checkboxes.
+- The number keys pick an answer while the group has focus, and Enter sends it.
+- A check mark shows the choice next to the color.
+- After Send, the focus stays on the card.
+
+<MoreComponents />

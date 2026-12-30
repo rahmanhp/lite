@@ -1,18 +1,33 @@
-<Preview label="Two panels side by side with a handle between them. Drag it to resize.">
-  <div className="h-45 w-full max-w-120 overflow-hidden rounded-md border border-line">
-    <ResizablePanelGroup orientation="horizontal">
-      <ResizablePanel defaultSize="40" minSize="20">
-        <div className="flex size-full items-center justify-center text-small text-fg-muted">Files</div>
-      </ResizablePanel>
-      <ResizableHandle aria-label="Resize files panel" />
-      <ResizablePanel defaultSize="60" minSize="20">
-        <div className="flex size-full items-center justify-center text-small text-fg-muted">Editor</div>
-      </ResizablePanel>
-    </ResizablePanelGroup>
-  </div>
-</Preview>
+<LivePreview label="Two panels side by side with a handle between them. Drag it to resize.">
+  <LiveDemo>
+    <div className="h-45 w-full max-w-120 overflow-hidden rounded-md border border-line">
+      <ResizablePanelGroup orientation="horizontal">
+        <ResizablePanel defaultSize="40" minSize="20">
+          <div className="flex size-full items-center justify-center text-small text-fg-muted">Files</div>
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize files panel" />
+        <ResizablePanel defaultSize="60" minSize="20">
+          <div className="flex size-full items-center justify-center text-small text-fg-muted">Editor</div>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
+
+<ResizablePanelGroup orientation="horizontal">
+  <ResizablePanel defaultSize="40" minSize="20">…</ResizablePanel>
+  <ResizableHandle aria-label="Resize files panel" />
+  <ResizablePanel defaultSize="60" minSize="20">…</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+</LivePreview>
+
+<InstallBox add="resizable" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -40,25 +55,19 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 - Name each panel in its header, so people know what they are resizing.
 
-## Accessibility
+<PromptSection />
 
-- The handle is a focusable separator; the arrow keys resize the panels and Home and End jump to the limits.
-- Give each handle an `aria-label`, such as "Resize files panel".
-
-## Code
-
-```tsx
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-
-<ResizablePanelGroup orientation="horizontal">
-  <ResizablePanel defaultSize="40" minSize="20">…</ResizablePanel>
-  <ResizableHandle aria-label="Resize files panel" />
-  <ResizablePanel defaultSize="60" minSize="20">…</ResizablePanel>
-</ResizablePanelGroup>
-```
+## Props
 
 | Prop                    | Type                         | Default        |
 | ----------------------- | ---------------------------- | -------------- |
 | orientation (group)     | `"horizontal" \| "vertical"` | `"horizontal"` |
 | defaultSize (panel)     | `string` (percent)           | —              |
 | minSize / maxSize       | `string` (percent)           | —              |
+
+## Keyboard and accessibility
+
+- The handle is a focusable separator; the arrow keys resize the panels and Home and End jump to the limits.
+- Give each handle an `aria-label`, such as "Resize files panel".
+
+<MoreComponents />

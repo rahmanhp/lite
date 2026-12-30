@@ -1,6 +1,24 @@
-<NativePreview of="android/terminal" label="A drawing of the terminal from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the terminal from the Lite Android UI Kit.">
+
+```kotlin
+LiteTerminal(
+  entries = listOf(
+    LiteTerminalEntry("test", "./gradlew test", "19 passed", exitCode = 0),
+    LiteTerminalEntry("build", "./gradlew build", log),
+  ),
+  title = "~/shop",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use the name of the machine."><Sample kind="text">{"ip-10-0-4-17"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Only the start and the end of a command are announced, not every line.
@@ -50,16 +70,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Finished | `colors.success` |
 | Failed | `colors.danger` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteTerminal(
-  entries = listOf(
-    LiteTerminalEntry("test", "./gradlew test", "19 passed", exitCode = 0),
-    LiteTerminalEntry("build", "./gradlew build", log),
-  ),
-  title = "~/shop",
-)
-```
+<MoreComponents />

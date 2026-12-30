@@ -1,6 +1,25 @@
-<NativePreview of="ios/swipe-row" label="A drawing of the swipe row from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the swipe row from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteSwipeRow(
+  trailing: [
+    LiteAction("Archive", systemImage: "archivebox") { archive(message) },
+    LiteAction("Delete", systemImage: "trash", tone: .red) { delete(message) },
+  ]
+) {
+  MessageRow(message)
+}
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Write a sentence."><Sample kind="button">{"Move to archive folder"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver has the actions in its own menu for the row.
@@ -48,17 +69,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Read | `LiteTokens.Color.primary` |
 | Delete | `LiteTokens.Color.dangerSolid` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteSwipeRow(
-  trailing: [
-    LiteAction("Archive", systemImage: "archivebox") { archive(message) },
-    LiteAction("Delete", systemImage: "trash", tone: .red) { delete(message) },
-  ]
-) {
-  MessageRow(message)
-}
-```
+<MoreComponents />

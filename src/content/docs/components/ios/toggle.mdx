@@ -1,6 +1,19 @@
-<NativePreview of="ios/toggle" label="A drawing of the toggle from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the toggle from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+Toggle("Notifications", isOn: $notifications)
+  .toggleStyle(.lite)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +44,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write a question or On and Off."><Sample kind="text">{"Turn notifications off?"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the label, the state ("on" or "off") and "switch button".
@@ -47,11 +62,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Off track | `LiteTokens.Color.muted` |
 | Thumb | `LiteTokens.Color.bg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-Toggle("Notifications", isOn: $notifications)
-  .toggleStyle(.lite)
-```
+<MoreComponents />

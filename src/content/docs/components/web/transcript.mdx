@@ -1,8 +1,23 @@
-<Preview label="A recording of a meeting. Press a line to play from there." className="p-4 sm:px-6 sm:py-10">
-  <TranscriptDemo />
-</Preview>
+<LivePreview label="A recording of a meeting. Press a line to play from there.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <TranscriptDemo />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Transcript } from "@/components/ui/transcript";
+
+<Transcript
+  segments={[{ id: "1", speaker: "Maya", start: 0, end: 4, text: "Thanks for joining." }]}
+  time={time}
+  onSeek={(next) => (audio.current.currentTime = next)}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="transcript" />
+
+<WhenToUse />
 
 ## States
 
@@ -20,24 +35,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Give it a height with `className`, or let it grow up to 360px.
 - Set `time` from the `timeupdate` event of the audio.
 
-## Accessibility
+<PromptSection />
 
-- With `onSeek`, every line is a button, and the one that plays is marked as current.
-- A live transcript is a log, so new lines are read out.
-- The colors of the people only support their names.
-- With reduced motion, the list jumps instead of scrolling.
-
-## Code
-
-```tsx
-import { Transcript } from "@/components/ui/transcript";
-
-<Transcript
-  segments={[{ id: "1", speaker: "Maya", start: 0, end: 4, text: "Thanks for joining." }]}
-  time={time}
-  onSeek={(next) => (audio.current.currentTime = next)}
-/>
-```
+## Props
 
 | Prop     | Type                     | Default  |
 | -------- | ------------------------ | -------- |
@@ -45,3 +45,12 @@ import { Transcript } from "@/components/ui/transcript";
 | time     | `number` (seconds)       | live     |
 | onSeek   | `(time: number) => void` | —        |
 | labels   | `Partial<Labels>`        | English  |
+
+## Keyboard and accessibility
+
+- With `onSeek`, every line is a button, and the one that plays is marked as current.
+- A live transcript is a log, so new lines are read out.
+- The colors of the people only support their names.
+- With reduced motion, the list jumps instead of scrolling.
+
+<MoreComponents />

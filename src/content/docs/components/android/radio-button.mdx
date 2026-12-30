@@ -1,6 +1,22 @@
-<NativePreview of="android/radio-button" label="A drawing of the radio button from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the radio button from the Lite Android UI Kit.">
+
+```kotlin
+LiteRadioGroup(
+  options = options,
+  selectedIndex = selected,
+  onSelect = { selected = it },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +46,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use radio buttons for on and off; use a switch."><Sample kind="text">{"◉ On  ○ Off"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Wrap the group in `Modifier.selectableGroup()` so TalkBack reads the position.
@@ -46,14 +64,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Unselected | `colors.fgMuted` |
 | Label | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteRadioGroup(
-  options = options,
-  selectedIndex = selected,
-  onSelect = { selected = it },
-)
-```
+<MoreComponents />

@@ -1,6 +1,24 @@
-<NativePreview of="android/page-header" label="A drawing of the page header from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the page header from the Lite Android UI Kit.">
+
+```kotlin
+LitePageHeader(
+  title = "Website redesign",
+  description = "New pages for the launch in March.",
+  meta = listOf(AppIcons.Calendar to "Due 14 March", AppIcons.People to "5 people"),
+  status = { LiteStatusIndicator("On track", tone = LiteDataTone.Green) },
+  actions = { LiteButton(onClick = ::addTask) { Text("New task") } },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the kind of page."><Sample kind="text">{"Project details page"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The title is a heading, so people can jump to it.
@@ -48,16 +68,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Description and facts | `colors.fgMuted` |
 | Line below | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LitePageHeader(
-  title = "Website redesign",
-  description = "New pages for the launch in March.",
-  meta = listOf(AppIcons.Calendar to "Due 14 March", AppIcons.People to "5 people"),
-  status = { LiteStatusIndicator("On track", tone = LiteDataTone.Green) },
-  actions = { LiteButton(onClick = ::addTask) { Text("New task") } },
-)
-```
+<MoreComponents />

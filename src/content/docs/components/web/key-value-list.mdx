@@ -1,8 +1,24 @@
-<Preview label="The facts about an order.">
-  <KeyValueListDemo />
-</Preview>
+<LivePreview label="The facts about an order.">
+  <LiveDemo>
+    <KeyValueListDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { KeyValueList } from "@/components/ui/key-value-list";
+
+<KeyValueList
+  items={[
+    { label: "Order number", value: "10482", copy: "10482" },
+    { label: "Total", value: "$148.00" },
+  ]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="key-value-list" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -21,26 +37,19 @@
 - Leave the value out when it is not known. The row then says “Not set”.
 - Use a table when there is more than one thing to compare.
 
-## Accessibility
+<PromptSection />
 
-- It is a description list, so screen readers read each name with its value.
-- The copy button says what it copies, and says when it is done.
-
-## Code
-
-```tsx
-import { KeyValueList } from "@/components/ui/key-value-list";
-
-<KeyValueList
-  items={[
-    { label: "Order number", value: "10482", copy: "10482" },
-    { label: "Total", value: "$148.00" },
-  ]}
-/>
-```
+## Props
 
 | Prop   | Type                                                                      | Default  |
 | ------ | ------------------------------------------------------------------------- | -------- |
 | items  | `{ label: string; value?: ReactNode; icon?: ReactNode; copy?: string }[]` | required |
 | layout | `"rows" \| "stacked" \| "grid"`                                           | `"rows"` |
 | labels | `Partial<Labels>`                                                         | English  |
+
+## Keyboard and accessibility
+
+- It is a description list, so screen readers read each name with its value.
+- The copy button says what it copies, and says when it is done.
+
+<MoreComponents />

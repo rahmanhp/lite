@@ -1,6 +1,23 @@
-<NativePreview of="macos/radio-button" label="A drawing of the radio button from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the radio button from the Lite macOS UI Kit.">
+
+```swift
+Picker("Appearance", selection: $appearance) {
+  Text("Automatic").tag(Appearance.auto)
+  Text("Light").tag(Appearance.light)
+  Text("Dark").tag(Appearance.dark)
+}
+.litePicker(.radioGroup)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +48,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use radio buttons for on and off; use a checkbox."><Sample kind="text">{"◉ On  ○ Off"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads each option with its position, such as "Light, radio button, 2 of 3".
@@ -47,15 +66,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Border | `LiteTokens.Color.lineStrong` |
 | Label | `LiteTokens.Color.fg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-Picker("Appearance", selection: $appearance) {
-  Text("Automatic").tag(Appearance.auto)
-  Text("Light").tag(Appearance.light)
-  Text("Dark").tag(Appearance.dark)
-}
-.litePicker(.radioGroup)
-```
+<MoreComponents />

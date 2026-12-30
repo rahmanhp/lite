@@ -1,6 +1,23 @@
-<NativePreview of="windows/scatter-chart" label="A drawing of the scatter chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the scatter chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteScatterChart x:Name="Ratings" Title="Price and rating" XLabel="Price" YLabel="Rating" />
+```
+
+```csharp
+Ratings.XFormat = LiteChartFormat.Currency("USD", 0);
+Ratings.Series = [new("Headphones", [new(39, 3.4), new(119, 4), new(199, 4.6, "Studio One")])];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +48,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Use a word people may not know."><Sample kind="title">{"Correlation"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -50,15 +69,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Lines behind the plot | `{ThemeResource LiteLineBrush}` |
 | Numbers and names | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteScatterChart x:Name="Ratings" Title="Price and rating" XLabel="Price" YLabel="Rating" />
-```
-
-```csharp
-Ratings.XFormat = LiteChartFormat.Currency("USD", 0);
-Ratings.Series = [new("Headphones", [new(39, 3.4), new(119, 4), new(199, 4.6, "Studio One")])];
-```
+<MoreComponents />

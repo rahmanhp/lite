@@ -19,6 +19,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { en as copy } from "@/content/en";
 import type { PreviewDevice, PreviewPart } from "@/content/previews";
 import { cn } from "@/lib/cn";
+import type { PlatformId } from "@/lib/platforms";
 import { currentTheme, withoutTransitions } from "@/lib/theme";
 
 const t = copy.docs.frame;
@@ -46,6 +47,8 @@ type PreviewFrameProps = {
   code: ReactNode;
   /** A drawing: nothing in it can be used, so screen readers get only the label. */
   picture?: boolean;
+  /** A picture of the web version gets the corners and the sizes of this platform (`globals.css`). */
+  platform?: PlatformId;
   children: ReactNode;
 };
 
@@ -54,7 +57,7 @@ type PreviewFrameProps = {
  * theme button changes this box only, and pointing at a part tells what it is. On a touch screen a legend under the
  * example does that.
  */
-export function PreviewFrame({ label, devices, parts, hint, note, code, picture, children }: PreviewFrameProps) {
+export function PreviewFrame({ label, devices, parts, hint, note, code, picture, platform, children }: PreviewFrameProps) {
   const router = useRouter();
   const stage = useRef<HTMLDivElement>(null);
   const [view, setView] = useState("preview");
@@ -96,7 +99,7 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
     const watch = new ResizeObserver(() => {
       const { paddingLeft, paddingRight } = getComputedStyle(own);
       setRoom(own.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight));
-      element.current ??= own.querySelector(parts[0].match);
+      element.current ??= parts[0] ? own.querySelector(parts[0].match) : null;
       measure();
     });
     watch.observe(own);
@@ -110,8 +113,25 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
     setActive(index);
     measure();
   };
+  /** The smallest part under the pointer in a picture, where nothing gets events of its own. */
+  const partAt = ({ clientX: x, clientY: y }: Partial<globalThis.MouseEvent>) => {
+    if (x === undefined || y === undefined) return null;
+    let found: { index: number; node: Element; size: number } | null = null;
+    const taken = new Set<Element>();
+    parts.forEach(({ match }, index) => {
+      for (const node of stage.current!.querySelectorAll(match)) {
+        if (taken.has(node)) continue;
+        taken.add(node);
+        const { left, right, top, bottom, width, height } = node.getBoundingClientRect();
+        if (x < left || x > right || y < top || y > bottom) continue;
+        if (!found || width * height <= found.size) found = { index, node, size: width * height };
+      }
+    });
+    return found as { index: number; node: Element } | null;
+  };
   /** The innermost part under the pointer or the focus. */
   const partOf = (event: SyntheticEvent) => {
+    if (picture) return partAt(event.nativeEvent);
     for (let node = event.target as Element | null; node && node !== stage.current; node = node.parentElement) {
       const index = parts.findIndex(({ match }) => node!.matches(match));
       if (index >= 0) return { index, node };
@@ -123,8 +143,9 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
     if (found) pick(found.index, found.node);
     setPointed(found !== null);
   };
-  /** On a block, a part opens the page of its component. A tap only picks it: the legend has the link. */
+  /** In the picture of a block, a part opens the page of its component; on the web the block itself works. A tap only picks it: the legend has the link. */
   const onClick = (event: MouseEvent) => {
+    if (!picture) return;
     const found = partOf(event);
     const href = found && parts[found.index].href;
     if (!href) return;
@@ -200,7 +221,8 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
             ref={stage}
             role="group"
             aria-label={label}
-            onPointerOver={onPoint}
+            onPointerOver={picture ? undefined : onPoint}
+            onPointerMove={picture ? onPoint : undefined}
             onPointerLeave={() => setPointed(false)}
             onFocus={onPoint}
             onBlur={() => setPointed(false)}
@@ -209,13 +231,15 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
           >
             <div
               aria-hidden={picture || undefined}
+              inert={picture}
+              data-platform={platform}
               data-device={device.id}
               style={width ? ({ width, maxWidth: zoom < 1 ? undefined : "100%", zoom } as CSSProperties) : undefined}
-              className={cn("@container min-w-0 shrink-0", !width && "w-full", picked && "transition-[width,max-width,zoom] duration-slow ease-out", framed && "rounded-xl border border-line-strong bg-bg p-3")}
+              className={cn("@container min-w-0 shrink-0", !width && "w-full", picked && "transition-[width,max-width,zoom] duration-slow ease-out", framed && "rounded-xl border border-line-strong bg-bg p-3", picture && "flex min-h-64 flex-col justify-center")}
             >
               <div className="flex justify-center">{children}</div>
             </div>
-            {box && (
+            {box && now && (
               <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", !pointed && "wide:pointer-fine:hidden")}>
                 <span
                   data-slot="preview-ring"
@@ -237,6 +261,8 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
               </div>
             )}
           </div>
+          {now && (
+          <>
           <p className="hidden items-center gap-2 border-t border-line bg-bg px-4 py-3 text-small text-fg-muted wide:pointer-fine:flex">
             <InformationStrokeIcon aria-hidden="true" className="size-4 shrink-0" />
             {hint}
@@ -273,6 +299,8 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
               )}
             </p>
           </div>
+          </>
+          )}
           {note && (
             <p className="flex items-start gap-2 border-t border-line bg-bg px-4 py-3 text-small text-fg-muted">
               <InformationStrokeIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />

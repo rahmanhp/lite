@@ -1,6 +1,25 @@
-<NativePreview of="android/action-bar" label="A drawing of the action bar from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the action bar from the Lite Android UI Kit.">
+
+```kotlin
+LiteActionBar(
+  count = selected.size,
+  onClear = { selected = emptySet() },
+  actions = listOf(
+    LiteAction("Archive", AppIcons.Archive) { archive(selected) },
+    LiteAction("Delete", AppIcons.Trash, tone = LiteDataTone.Red) { delete(selected) },
+  ),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave people guessing."><Sample kind="text">{"Selection mode"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack hears the count when it changes.
@@ -48,17 +69,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Action | `colors.fg` |
 | Delete | `colors.dangerSolid` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteActionBar(
-  count = selected.size,
-  onClear = { selected = emptySet() },
-  actions = listOf(
-    LiteAction("Archive", AppIcons.Archive) { archive(selected) },
-    LiteAction("Delete", AppIcons.Trash, tone = LiteDataTone.Red) { delete(selected) },
-  ),
-)
-```
+<MoreComponents />

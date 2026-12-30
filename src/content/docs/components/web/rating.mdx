@@ -1,13 +1,25 @@
-<Preview label="Rate a meal.">
-  <div className="flex flex-col items-center gap-2">
-    <span id="rating-meal" className="text-small font-medium text-fg">
-      {"How was your meal?"}
-    </span>
-    <Rating aria-labelledby="rating-meal" size="lg" defaultValue={4} />
-  </div>
-</Preview>
+<LivePreview label="Rate a meal.">
+  <LiveDemo>
+    <div className="flex flex-col items-center gap-2">
+      <span id="rating-meal" className="text-small font-medium text-fg">
+        {"How was your meal?"}
+      </span>
+      <Rating aria-labelledby="rating-meal" size="lg" defaultValue={4} />
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Rating } from "@/components/ui/rating";
+
+<Rating aria-label="How was your meal?" value={score} onValueChange={setScore} />
+<Rating readOnly value={4.3} size="sm" />
+```
+
+</LivePreview>
+
+<InstallBox add="rating" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -30,7 +42,10 @@
   <Rating size="lg" aria-label="Large" defaultValue={3} />
 </Preview>
 
-## Content
+## Do and don't
+
+- Ask about one thing at a time: the food, or the service.
+- Say how many people rated next to an average.
 
 <DoDont>
   <Do caption="Write the number next to an average.">
@@ -44,22 +59,9 @@
   </Dont>
 </DoDont>
 
-- Ask about one thing at a time: the food, or the service.
-- Say how many people rated next to an average.
+<PromptSection />
 
-## Accessibility
-
-- To give a rating it is a group of radio buttons, named “3 of 5”. The arrow keys move.
-- `readOnly` is one picture with a name, such as “4.3 out of 5”.
-
-## Code
-
-```tsx
-import { Rating } from "@/components/ui/rating";
-
-<Rating aria-label="How was your meal?" value={score} onValueChange={setScore} />
-<Rating readOnly value={4.3} size="sm" />
-```
+## Props
 
 | Prop          | Type                      | Default  |
 | ------------- | ------------------------- | -------- |
@@ -72,3 +74,10 @@ import { Rating } from "@/components/ui/rating";
 | size          | `"sm"` / `"md"` / `"lg"`  | `"md"`   |
 | name          | `string`                  | —        |
 | labels        | `Partial<Labels>`         | English  |
+
+## Keyboard and accessibility
+
+- To give a rating it is a group of radio buttons, named “3 of 5”. The arrow keys move.
+- `readOnly` is one picture with a name, such as “4.3 out of 5”.
+
+<MoreComponents />

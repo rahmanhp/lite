@@ -1,6 +1,21 @@
-<NativePreview of="ios/picker" label="A drawing of the picker from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the picker from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+Picker("Language", selection: $language) {
+  ForEach(Language.allCases) { Text($0.name).tag($0) }
+}
+.litePicker(.menu)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Hide the current value."><Sample kind="text">{"Choose ›"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the label and the current value, then "pop-up button".
@@ -48,13 +65,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Label | `LiteTokens.Color.fg` |
 | Row | `LiteTokens.Color.bg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-Picker("Language", selection: $language) {
-  ForEach(Language.allCases) { Text($0.name).tag($0) }
-}
-.litePicker(.menu)
-```
+<MoreComponents />

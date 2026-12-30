@@ -1,6 +1,32 @@
-<NativePreview of="windows/subagent-tree" label="A drawing of the subagent tree from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the subagent tree from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteSubagentTree x:Name="Tree" CanSelect="True" SelectedIdChanged="OnAgentPicked" />
+```
+
+```csharp
+Tree.Agents =
+[
+    new("lead", "Lead", LiteWorkStatus.Running, "Plans the trip")
+    {
+        Children =
+        [
+            new("research", "Research", LiteWorkStatus.Done, "Found 12 places", "48s"),
+            new("write", "Writer", Task: "Waits for the others"),
+        ],
+    },
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +57,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave people guessing."><Sample kind="text">{"Subagent 3"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads a row as one line: “Research, Done, Found 12 places, 48s”.
@@ -49,24 +77,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Task and time | `{ThemeResource LiteFgMutedBrush}` |
 | Failed | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteSubagentTree x:Name="Tree" CanSelect="True" SelectedIdChanged="OnAgentPicked" />
-```
-
-```csharp
-Tree.Agents =
-[
-    new("lead", "Lead", LiteWorkStatus.Running, "Plans the trip")
-    {
-        Children =
-        [
-            new("research", "Research", LiteWorkStatus.Done, "Found 12 places", "48s"),
-            new("write", "Writer", Task: "Waits for the others"),
-        ],
-    },
-];
-```
+<MoreComponents />

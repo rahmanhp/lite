@@ -1,8 +1,22 @@
-<Preview label="The words come up one by one.">
-  <TextRevealDemo />
-</Preview>
+<LivePreview label="The words come up one by one.">
+  <LiveDemo>
+    <TextRevealDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { TextReveal } from "@/components/ui/text-reveal";
+
+<TextReveal as="h1" className="text-display">
+  Good design is quiet.
+</TextReveal>
+<TextReveal by="scroll">Every page starts empty. Then come the words…</TextReveal>
+```
+
+</LivePreview>
+
+<InstallBox add="text-reveal" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -18,21 +32,9 @@
 - A heading of up to 12 words, or a paragraph of up to 50.
 - Keep it to one or two places on a page. When everything moves, nothing stands out.
 
-## Accessibility
+<PromptSection />
 
-- Screen readers get the whole text at once, and `as` keeps the right heading level.
-- With reduced motion and without JavaScript the text is simply there.
-
-## Code
-
-```tsx
-import { TextReveal } from "@/components/ui/text-reveal";
-
-<TextReveal as="h1" className="text-display">
-  Good design is quiet.
-</TextReveal>
-<TextReveal by="scroll">Every page starts empty. Then come the words…</TextReveal>
-```
+## Props
 
 | Prop     | Type                                        | Default  |
 | -------- | ------------------------------------------- | -------- |
@@ -41,3 +43,10 @@ import { TextReveal } from "@/components/ui/text-reveal";
 | by       | `"view"` / `"scroll"`                       | `"view"` |
 | stagger  | `number` (ms)                               | `50`     |
 | target   | `RefObject<HTMLElement>`                    | the page |
+
+## Keyboard and accessibility
+
+- Screen readers get the whole text at once, and `as` keeps the right heading level.
+- With reduced motion and without JavaScript the text is simply there.
+
+<MoreComponents />

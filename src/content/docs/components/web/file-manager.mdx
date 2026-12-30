@@ -1,22 +1,7 @@
-<Preview label="Files of a small team.">
-  <FileManagerDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## Content
-
-- Ask before you delete for good, or offer to undo it.
-- Write the date as people say it: “Yesterday”, “12 Dec”.
-- Leave out the actions people may not use: without `onDelete` there is no Delete.
-
-## Accessibility
-
-- Folders and files are buttons, and each row has a named menu with all its actions.
-- The headers say how the list is sorted.
-- Rename selects the name without its ending. Enter saves it and Escape puts it back.
-
-## Code
+<LivePreview label="Files of a small team.">
+  <LiveDemo>
+    <FileManagerDemo />
+  </LiveDemo>
 
 ```tsx
 import { FileManager } from "@/components/ui/file-manager";
@@ -33,6 +18,22 @@ import { FileManager } from "@/components/ui/file-manager";
 />
 ```
 
+</LivePreview>
+
+<InstallBox add="file-manager" />
+
+<WhenToUse />
+
+## Content
+
+- Ask before you delete for good, or offer to undo it.
+- Write the date as people say it: “Yesterday”, “12 Dec”.
+- Leave out the actions people may not use: without `onDelete` there is no Delete.
+
+<PromptSection />
+
+## Props
+
 | Prop                  | Type                                                                                                                                            | Default  |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | files                 | `{ id: string; name: string; kind: FileKind; parent?: string; size?: number; modified?: string; modifiedAt?: string; thumbnail?: ReactNode }[]` | required |
@@ -45,3 +46,11 @@ import { FileManager } from "@/components/ui/file-manager";
 | onDelete              | `(ids: string[]) => void`                                                                                                                       | —        |
 | onNewFolder           | `(folder: string \| null) => void`                                                                                                              | —        |
 | labels                | `Partial<Labels>`                                                                                                                               | English  |
+
+## Keyboard and accessibility
+
+- Folders and files are buttons, and each row has a named menu with all its actions.
+- The headers say how the list is sorted.
+- Rename selects the name without its ending. Enter saves it and Escape puts it back.
+
+<MoreComponents />

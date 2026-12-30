@@ -1,6 +1,25 @@
-<NativePreview of="ios/copy-field" label="A drawing of the copy field from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the copy field from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteCopyField("Invite link", value: "https://example.com/i/8f2k")
+
+LiteCopyField(
+  "API key",
+  value: key,
+  isSecret: true,
+  supportingText: "You see this key only once."
+)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say what to do."><Sample kind="text">{"Copy this"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The button says “Copied” for a moment, and VoiceOver reads it.
@@ -47,17 +68,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Text | `LiteTokens.Color.fg` |
 | Copied | `LiteTokens.Color.success` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteCopyField("Invite link", value: "https://example.com/i/8f2k")
-
-LiteCopyField(
-  "API key",
-  value: key,
-  isSecret: true,
-  supportingText: "You see this key only once."
-)
-```
+<MoreComponents />

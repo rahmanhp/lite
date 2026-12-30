@@ -1,6 +1,25 @@
-<NativePreview of="ios/slider" label="A drawing of the slider from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the slider from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+Slider(value: $volume, in: 0...1) {
+  Text("Volume")
+} minimumValueLabel: {
+  Image(systemName: "speaker")
+} maximumValueLabel: {
+  Image(systemName: "speaker.wave.3")
+}
+.liteSlider()
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use a slider for a precise number."><Sample kind="text">{"Year: ───●───"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the value as a percent, and people swipe up or down to adjust it.
@@ -47,17 +68,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Track | `LiteTokens.Color.muted` |
 | Thumb | `LiteTokens.Color.bg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-Slider(value: $volume, in: 0...1) {
-  Text("Volume")
-} minimumValueLabel: {
-  Image(systemName: "speaker")
-} maximumValueLabel: {
-  Image(systemName: "speaker.wave.3")
-}
-.liteSlider()
-```
+<MoreComponents />

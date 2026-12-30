@@ -1,6 +1,19 @@
-<NativePreview of="ios/activity-indicator" label="A drawing of the activity indicator from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the activity indicator from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+ProgressView("Loading messages")
+  .progressViewStyle(.lite)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +44,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Show many spinners at once."><Sample kind="text">{"⟳ ⟳ ⟳"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads "in progress"; give it a label that says what is loading.
@@ -45,11 +60,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | --- | --- |
 | Indicator | `LiteTokens.Color.fgMuted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-ProgressView("Loading messages")
-  .progressViewStyle(.lite)
-```
+<MoreComponents />

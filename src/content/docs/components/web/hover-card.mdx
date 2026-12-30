@@ -1,29 +1,43 @@
-<Preview label="A link to a person that shows a hover card with their profile.">
-  <HoverCard>
-    <HoverCardTrigger asChild><Link href="#hover-card">@ayu</Link></HoverCardTrigger>
-    <HoverCardContent>
-      <div className="flex items-center gap-3">
-        <Avatar size={40}><AvatarFallback>AP</AvatarFallback></Avatar>
-        <div className="flex flex-col">
-          <p className="text-small font-semibold">Ayu Pratama</p>
-          <p className="text-caption text-fg-muted">@ayu</p>
+<LivePreview label="A link to a person that shows a hover card with their profile.">
+  <LiveDemo>
+    <HoverCard>
+      <HoverCardTrigger asChild><Link href="#hover-card">@ayu</Link></HoverCardTrigger>
+      <HoverCardContent>
+        <div className="flex items-center gap-3">
+          <Avatar size={40}><AvatarFallback>AP</AvatarFallback></Avatar>
+          <div className="flex flex-col">
+            <p className="text-small font-semibold">Ayu Pratama</p>
+            <p className="text-caption text-fg-muted">@ayu</p>
+          </div>
         </div>
-      </div>
-      <p className="text-small">Product designer. Makes calm tools for busy teams.</p>
-      <p className="text-caption text-fg-muted">Joined March 2026</p>
-    </HoverCardContent>
-  </HoverCard>
-</Preview>
+        <p className="text-small">Product designer. Makes calm tools for busy teams.</p>
+        <p className="text-caption text-fg-muted">Joined March 2026</p>
+      </HoverCardContent>
+    </HoverCard>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 
-## Layout
+<HoverCard>
+  <HoverCardTrigger asChild>
+    <Link href="/people/ayu">@ayu</Link>
+  </HoverCardTrigger>
+  <HoverCardContent>…</HoverCardContent>
+</HoverCard>
+```
+
+</LivePreview>
+
+<InstallBox add="hover-card" />
+
+<WhenToUse />
+
+## Do and don't
 
 - Use a hover card to preview, never to act: it only opens for pointers.
 - The trigger is a link that goes to the full page, so touch and keyboard users get the same information.
 - Keep the card small: a name, a line or two and one fact.
-
-## Content
 
 <DoDont>
   <Do caption="Show a short summary of what the link leads to.">
@@ -40,27 +54,20 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- The card opens on hover and on keyboard focus of the link, after a short delay.
-- It is extra: screen readers follow the link to the full page instead.
-- It never holds anything people need to complete a task.
-
-## Code
-
-```tsx
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
-
-<HoverCard>
-  <HoverCardTrigger asChild>
-    <Link href="/people/ayu">@ayu</Link>
-  </HoverCardTrigger>
-  <HoverCardContent>…</HoverCardContent>
-</HoverCard>
-```
+## Props
 
 | Prop                  | Type                                  | Default |
 | --------------------- | ------------------------------------- | ------- |
 | openDelay             | `number` (ms)                         | `700`   |
 | closeDelay            | `number` (ms)                         | `300`   |
 | open / onOpenChange   | `boolean` / `(open: boolean) => void` | —       |
+
+## Keyboard and accessibility
+
+- The card opens on hover and on keyboard focus of the link, after a short delay.
+- It is extra: screen readers follow the link to the full page instead.
+- It never holds anything people need to complete a task.
+
+<MoreComponents />

@@ -1,8 +1,28 @@
-<Preview label="Four images to choose from. Run again shows how they are made." className="p-4 sm:px-6 sm:py-10">
-  <ImageGenerationDemo />
-</Preview>
+<LivePreview label="Four images to choose from. Run again shows how they are made.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <ImageGenerationDemo />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { ImageGeneration } from "@/components/ui/image-generation";
+
+<ImageGeneration
+  prompt="Quiet hills at dawn"
+  images={[
+    { id: "1", status: "creating", progress: 45, src: rough, alt: "Hills at dawn" },
+    { id: "2", status: "waiting", alt: "Hills at noon" },
+  ]}
+  value={chosen}
+  onValueChange={setChosen}
+  onRetry={retry}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="image-generation" />
+
+<WhenToUse />
 
 ## States
 
@@ -24,29 +44,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - One image takes the full width. Two to four go in two columns.
 - Set `ratio` to what people asked for.
 
-## Accessibility
+<PromptSection />
 
-- Write `alt` for every image. The prompt is a good start, but say what is really on it.
-- The end is announced once: "4 images are ready".
-- Choosing is a toggle button that says which image is on.
-- With reduced motion, the dots stand still.
-
-## Code
-
-```tsx
-import { ImageGeneration } from "@/components/ui/image-generation";
-
-<ImageGeneration
-  prompt="Quiet hills at dawn"
-  images={[
-    { id: "1", status: "creating", progress: 45, src: rough, alt: "Hills at dawn" },
-    { id: "2", status: "waiting", alt: "Hills at noon" },
-  ]}
-  value={chosen}
-  onValueChange={setChosen}
-  onRetry={retry}
-/>
-```
+## Props
 
 | Prop          | Type                                              | Default  |
 | ------------- | ------------------------------------------------- | -------- |
@@ -58,3 +58,12 @@ import { ImageGeneration } from "@/components/ui/image-generation";
 | onDownload    | `(image: GeneratedImage) => void`                 | —        |
 | onRetry       | `(image: GeneratedImage) => void`                 | —        |
 | labels        | `Partial<Labels>`                                 | English  |
+
+## Keyboard and accessibility
+
+- Write `alt` for every image. The prompt is a good start, but say what is really on it.
+- The end is announced once: "4 images are ready".
+- Choosing is a toggle button that says which image is on.
+- With reduced motion, the dots stand still.
+
+<MoreComponents />

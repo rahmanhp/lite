@@ -1,6 +1,21 @@
-<NativePreview of="android/swipe-to-confirm" label="A drawing of the swipe to confirm from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the swipe to confirm from the Lite Android UI Kit.">
+
+```kotlin
+LiteSwipeToConfirm(
+  label = "Swipe to pay $24.00",
+  onConfirm = { pay() },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say only how."><Sample kind="text">{"Swipe right"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - With TalkBack or a keyboard it is a normal button: nobody has to drag.
@@ -49,13 +66,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Text | `colors.fg` |
 | Done | `colors.success` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSwipeToConfirm(
-  label = "Swipe to pay $24.00",
-  onConfirm = { pay() },
-)
-```
+<MoreComponents />

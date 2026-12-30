@@ -1,6 +1,25 @@
-<NativePreview of="android/message-actions" label="A drawing of the message actions from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the message actions from the Lite Android UI Kit.">
+
+```kotlin
+var rating by remember { mutableStateOf<LiteMessageRating?>(null) }
+
+LiteMessageActions(
+  text = reply.text,
+  rating = rating,
+  onRatingChange = { rating = it },
+  onRetry = ::retry,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name an action in a sentence."><Sample kind="text">{"Click here to get another answer"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every icon has a name: Copy, Good reply, Bad reply and Try again.
@@ -47,17 +68,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Chosen | `colors.link` |
 | Copied | `colors.success` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var rating by remember { mutableStateOf<LiteMessageRating?>(null) }
-
-LiteMessageActions(
-  text = reply.text,
-  rating = rating,
-  onRatingChange = { rating = it },
-  onRetry = ::retry,
-)
-```
+<MoreComponents />

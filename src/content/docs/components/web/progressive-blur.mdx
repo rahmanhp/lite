@@ -1,8 +1,22 @@
-<Preview label="Words on a picture.">
-  <ProgressiveBlurDemo />
-</Preview>
+<LivePreview label="Words on a picture.">
+  <LiveDemo>
+    <ProgressiveBlurDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { ProgressiveBlur } from "@/components/ui/progressive-blur";
+
+<div className="relative overflow-hidden rounded-xl">
+  <img src={src} alt="Hills at night" />
+  <ProgressiveBlur size="50%" strength={20} />
+</div>
+```
+
+</LivePreview>
+
+<InstallBox add="progressive-blur" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -20,24 +34,19 @@
 - Leave space at the end of a list, so the last row can scroll out of the blur.
 - Use it on a picture or a list, not on bars, dialogs or menus. Those are solid in Lite.
 
-## Accessibility
+<PromptSection />
 
-- Blur alone gives no contrast. Put a dark or light gradient under words on a picture.
-- It is hidden from screen readers and never takes a click.
-
-## Code
-
-```tsx
-import { ProgressiveBlur } from "@/components/ui/progressive-blur";
-
-<div className="relative overflow-hidden rounded-xl">
-  <img src={src} alt="Hills at night" />
-  <ProgressiveBlur size="50%" strength={20} />
-</div>
-```
+## Props
 
 | Prop     | Type                                        | Default    |
 | -------- | ------------------------------------------- | ---------- |
 | side     | `"top"` / `"right"` / `"bottom"` / `"left"` | `"bottom"` |
 | size     | `string`                                    | `"6rem"`   |
 | strength | `number` (px)                               | `16`       |
+
+## Keyboard and accessibility
+
+- Blur alone gives no contrast. Put a dark or light gradient under words on a picture.
+- It is hidden from screen readers and never takes a click.
+
+<MoreComponents />

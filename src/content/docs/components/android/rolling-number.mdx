@@ -1,6 +1,18 @@
-<NativePreview of="android/rolling-number" label="A drawing of the rolling number from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the rolling number from the Lite Android UI Kit.">
+
+```kotlin
+LiteRollingNumber(currency.format(sales))
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +42,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the raw value."><Sample kind="title">{"1284.0000"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the whole number once, not each digit.
@@ -44,10 +58,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | --- | --- |
 | Text | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteRollingNumber(currency.format(sales))
-```
+<MoreComponents />

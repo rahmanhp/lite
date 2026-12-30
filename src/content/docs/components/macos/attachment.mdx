@@ -1,6 +1,23 @@
-<NativePreview of="macos/attachment" label="A drawing of the attachment from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the attachment from the Lite macOS UI Kit.">
+
+```swift
+LiteAttachment(
+  "brief.pdf",
+  size: 120_000,
+  status: .uploading(0.4),
+  onRemove: { remove(file) }
+)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the full path of a file."><Sample kind="text">{"/Users/ana/Documents/2026/brief.pdf"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The button is named after the file: “Remove brief.pdf”.
@@ -48,15 +67,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Icon tile | `LiteTokens.Color.muted` |
 | Error | `LiteTokens.Color.danger` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-LiteAttachment(
-  "brief.pdf",
-  size: 120_000,
-  status: .uploading(0.4),
-  onRemove: { remove(file) }
-)
-```
+<MoreComponents />

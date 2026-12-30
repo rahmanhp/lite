@@ -1,27 +1,7 @@
-<Preview label="Five people. Win points to move up.">
-  <LeaderboardDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## Variants
-
-<Preview label="With bars and without a change.">
-  <LeaderboardDemo bars />
-</Preview>
-
-## Content
-
-- Say what the score counts and for how long: “Points this week”.
-- Always show the person who looks, also when they are 24th. Set `rank` for that.
-- Think twice before you rank people at work. A goal for the team is often better.
-
-## Accessibility
-
-- It is an ordered list, and each row starts with the place.
-- “Up 2” and “Down 1” are read out, so the color of the arrow is not needed.
-
-## Code
+<LivePreview label="Five people. Win points to move up.">
+  <LiveDemo>
+    <LeaderboardDemo />
+  </LiveDemo>
 
 ```tsx
 import { Leaderboard } from "@/components/ui/leaderboard";
@@ -35,6 +15,28 @@ import { Leaderboard } from "@/components/ui/leaderboard";
 />
 ```
 
+</LivePreview>
+
+<InstallBox add="leaderboard" />
+
+<WhenToUse />
+
+## Variants
+
+<Preview label="With bars and without a change.">
+  <LeaderboardDemo bars />
+</Preview>
+
+## Content
+
+- Say what the score counts and for how long: “Points this week”.
+- Always show the person who looks, also when they are 24th. Set `rank` for that.
+- Think twice before you rank people at work. A goal for the team is often better.
+
+<PromptSection />
+
+## Props
+
 | Prop      | Type                                                                                                                          | Default  |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------- | -------- |
 | entries   | `{ id: string; name: string; detail?: string; src?: string; score: number; change?: number; you?: boolean; rank?: number }[]` | required |
@@ -42,3 +44,10 @@ import { Leaderboard } from "@/components/ui/leaderboard";
 | bars      | `boolean`                                                                                                                     | `false`  |
 | renderEnd | `(entry: LeaderboardEntry) => ReactNode`                                                                                      | —        |
 | labels    | `Partial<Labels>`                                                                                                             | English  |
+
+## Keyboard and accessibility
+
+- It is an ordered list, and each row starts with the place.
+- “Up 2” and “Down 1” are read out, so the color of the arrow is not needed.
+
+<MoreComponents />

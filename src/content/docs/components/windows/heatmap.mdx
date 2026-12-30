@@ -1,6 +1,23 @@
-<NativePreview of="windows/heatmap" label="A drawing of the heatmap from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the heatmap from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteHeatmap x:Name="Hours" Title="Busy hours" Description="Visits per hour" />
+```
+
+```csharp
+Hours.Columns = ["9", "10", "11", "12"];
+Hours.Rows = [new("Mon", 12, 24, 38, 46), new("Tue", 14, 28, 42, 52), new("Wed", 10, 22, 35, null)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +47,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Heatmap"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -49,15 +68,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Numbers in other cells | `{ThemeResource LiteFgBrush}` |
 | Active cell | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteHeatmap x:Name="Hours" Title="Busy hours" Description="Visits per hour" />
-```
-
-```csharp
-Hours.Columns = ["9", "10", "11", "12"];
-Hours.Rows = [new("Mon", 12, 24, 38, 46), new("Tue", 14, 28, 42, 52), new("Wed", 10, 22, 35, null)];
-```
+<MoreComponents />

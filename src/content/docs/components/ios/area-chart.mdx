@@ -1,6 +1,27 @@
-<NativePreview of="ios/area-chart" label="A drawing of the area chart from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the area chart from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteAreaChart(
+  "Visitors",
+  description: "January to March",
+  series: ["This year", "Last year"],
+  data: [
+    LiteChartValues("Jan", 4200, 3100),
+    LiteChartValues("Feb", 5100, 3600),
+    LiteChartValues("Mar", 4800, 3900),
+  ]
+)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Give a title that says nothing."><Sample kind="title">{"Statistics"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver finds every point as its own item and reads its name and its values.
@@ -51,19 +74,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Numbers and names | `LiteTokens.Color.fgMuted` |
 | Active point | `LiteTokens.Color.lineStrong` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteAreaChart(
-  "Visitors",
-  description: "January to March",
-  series: ["This year", "Last year"],
-  data: [
-    LiteChartValues("Jan", 4200, 3100),
-    LiteChartValues("Feb", 5100, 3600),
-    LiteChartValues("Mar", 4800, 3900),
-  ]
-)
-```
+<MoreComponents />

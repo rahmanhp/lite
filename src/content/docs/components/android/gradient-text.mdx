@@ -1,6 +1,22 @@
-<NativePreview of="android/gradient-text" label="A drawing of the gradient text from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the gradient text from the Lite Android UI Kit.">
+
+```kotlin
+LiteGradientText(
+  text = "Build it once",
+  tone = LiteGradientTone.Brand,
+  style = MaterialTheme.typography.displaySmall,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Color running text."><Sample kind="text">{"Read the terms before you sign"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads it as plain text.
@@ -51,14 +69,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Warm | `colors.danger` |
 | Warm, second color | `colors.warning` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteGradientText(
-  text = "Build it once",
-  tone = LiteGradientTone.Brand,
-  style = MaterialTheme.typography.displaySmall,
-)
-```
+<MoreComponents />

@@ -1,6 +1,26 @@
-<NativePreview of="windows/keypad" label="A drawing of the keypad from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the keypad from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteKeypad x:Name="Pin" Length="4" Completed="OnPin" />
+```
+
+```csharp
+private void OnPin(object? sender, string code)
+{
+    Pin.IsInvalid = !vault.Open(code);
+    if (Pin.IsInvalid) Pin.Value = "";
+}
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say only that it failed."><Sample kind="text">{"Error"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator hears how many digits are in, never which ones.
@@ -51,18 +73,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Empty dot | `{ThemeResource LiteLineStrongBrush}` |
 | Wrong code | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteKeypad x:Name="Pin" Length="4" Completed="OnPin" />
-```
-
-```csharp
-private void OnPin(object? sender, string code)
-{
-    Pin.IsInvalid = !vault.Open(code);
-    if (Pin.IsInvalid) Pin.Value = "";
-}
-```
+<MoreComponents />

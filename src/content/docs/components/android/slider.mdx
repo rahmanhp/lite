@@ -1,6 +1,22 @@
-<NativePreview of="android/slider" label="A drawing of the slider from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the slider from the Lite Android UI Kit.">
+
+```kotlin
+LiteSlider(
+  value = brightness,
+  onValueChange = { brightness = it },
+  modifier = Modifier.semantics { contentDescription = "Brightness" },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +48,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use a slider for an exact number."><Sample kind="text">{"Age ───●───"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the value; people swipe up or down to change it.
@@ -48,14 +66,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Inactive track | `colors.muted` |
 | Thumb | `colors.primary` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSlider(
-  value = brightness,
-  onValueChange = { brightness = it },
-  modifier = Modifier.semantics { contentDescription = "Brightness" },
-)
-```
+<MoreComponents />

@@ -1,8 +1,29 @@
-<Preview label="A workflow with a branch. Run again plays it, and the steps can be dragged." className="p-4 sm:px-6 sm:py-10">
-  <WorkflowCanvasDemo />
-</Preview>
+<LivePreview label="A workflow with a branch. Run again plays it, and the steps can be dragged.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <WorkflowCanvasDemo />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { WorkflowCanvas } from "@/components/ui/workflow-canvas";
+
+<div className="h-90">
+  <WorkflowCanvas
+    steps={[
+      { id: "form", title: "New request", status: "done" },
+      { id: "sort", title: "Sort it", status: "running" },
+    ]}
+    links={[{ from: "form", to: "sort" }]}
+    value={step}
+    onValueChange={setStep}
+  />
+</div>
+```
+
+</LivePreview>
+
+<InstallBox add="workflow-canvas" />
+
+<WhenToUse />
 
 ## States
 
@@ -23,30 +44,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - It fills the height of its parent. Give it at least 360px.
 - The page still scrolls over the canvas. Zoom with a pinch, with Ctrl or ⌘ and the wheel, or with the buttons.
 
-## Accessibility
+<PromptSection />
 
-- Tab goes from step to step in the order of `steps`. Enter chooses one, and the arrow keys then move it.
-- A step is read with its state and where it leads: "Sort it, Lite Fast, Working, leads to Write an answer and Make a ticket".
-- The zoom buttons have names and work with a keyboard.
-- With reduced motion, the lines stand still and zooming is instant.
-
-## Code
-
-```tsx
-import { WorkflowCanvas } from "@/components/ui/workflow-canvas";
-
-<div className="h-90">
-  <WorkflowCanvas
-    steps={[
-      { id: "form", title: "New request", status: "done" },
-      { id: "sort", title: "Sort it", status: "running" },
-    ]}
-    links={[{ from: "form", to: "sort" }]}
-    value={step}
-    onValueChange={setStep}
-  />
-</div>
-```
+## Props
 
 | Prop          | Type                             | Default   |
 | ------------- | -------------------------------- | --------- |
@@ -59,3 +59,12 @@ import { WorkflowCanvas } from "@/components/ui/workflow-canvas";
 | labels        | `Partial<Labels>`                | English   |
 
 Workflow Canvas is built on [React Flow](https://reactflow.dev). `@liteds/cli add workflow-canvas` installs it for you.
+
+## Keyboard and accessibility
+
+- Tab goes from step to step in the order of `steps`. Enter chooses one, and the arrow keys then move it.
+- A step is read with its state and where it leads: "Sort it, Lite Fast, Working, leads to Write an answer and Make a ticket".
+- The zoom buttons have names and work with a keyboard.
+- With reduced motion, the lines stand still and zooming is instant.
+
+<MoreComponents />

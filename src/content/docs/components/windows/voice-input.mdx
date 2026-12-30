@@ -1,6 +1,30 @@
-<NativePreview of="windows/voice-input" label="A drawing of the voice input from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the voice input from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteVoiceInput x:Name="Voice"
+                     Level="{x:Bind Recorder.Level, Mode=OneWay}"
+                     StartClick="OnStart"
+                     CancelClick="OnCancel"
+                     FinishClick="OnFinish" />
+```
+
+```csharp
+private async void OnStart(object? sender, EventArgs e)
+{
+    var allowed = await recorder.StartAsync();
+    Voice.Status = allowed ? LiteVoiceInputStatus.Listening : LiteVoiceInputStatus.Error;
+}
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +56,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Only say that it failed."><Sample kind="text">{"Microphone error"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The states are announced: “Listening”, then “Writing down what you said”.
@@ -51,22 +77,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Time | `{ThemeResource LiteFgMutedBrush}` |
 | Error | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteVoiceInput x:Name="Voice"
-                     Level="{x:Bind Recorder.Level, Mode=OneWay}"
-                     StartClick="OnStart"
-                     CancelClick="OnCancel"
-                     FinishClick="OnFinish" />
-```
-
-```csharp
-private async void OnStart(object? sender, EventArgs e)
-{
-    var allowed = await recorder.StartAsync();
-    Voice.Status = allowed ? LiteVoiceInputStatus.Listening : LiteVoiceInputStatus.Error;
-}
-```
+<MoreComponents />

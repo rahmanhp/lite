@@ -1,6 +1,27 @@
-<NativePreview of="macos/diff-viewer" label="A drawing of the diff viewer from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the diff viewer from the Lite macOS UI Kit.">
+
+```swift
+LiteDiffViewer(
+  "Sources/Shop/Cart.swift",
+  before: file.before,
+  after: file.after,
+  view: view,
+  onViewChange: { view = $0 },
+  status: change.status,
+  onAccept: change.accept,
+  onReject: change.reject
+)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show only a number."><Sample kind="text">{"File 3 of 8"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Added and removed lines have a sign and a word, not only a color.
@@ -51,19 +74,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Line | `LiteTokens.Color.fg` |
 | Border | `LiteTokens.Color.line` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-LiteDiffViewer(
-  "Sources/Shop/Cart.swift",
-  before: file.before,
-  after: file.after,
-  view: view,
-  onViewChange: { view = $0 },
-  status: change.status,
-  onAccept: change.accept,
-  onReject: change.reject
-)
-```
+<MoreComponents />

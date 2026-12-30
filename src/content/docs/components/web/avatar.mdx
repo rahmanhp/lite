@@ -1,10 +1,35 @@
-<Preview label="Avatars with initials, a photo and an icon.">
-  <Avatar size={40}><AvatarFallback>AP</AvatarFallback></Avatar>
-  <Avatar size={40}><AvatarImage src="/icon-maskable-512.png" alt="Lite" /><AvatarFallback>LD</AvatarFallback></Avatar>
-  <Avatar size={40}><AvatarFallback><PersonIcon aria-hidden="true" /></AvatarFallback></Avatar>
-</Preview>
+<LivePreview label="Three people with a picture, initials and an icon.">
+  <LiveDemo>
+    <Card className="w-full max-w-80 gap-4 p-4">
+      <div className="flex items-center gap-3">
+        <Avatar size={40}><AvatarImage src="/icon-maskable-512.png" alt="" /><AvatarFallback>LD</AvatarFallback></Avatar>
+        <span className="text-small text-fg">Lite Design</span>
+      </div>
+      <div className="flex items-center gap-3">
+        <Avatar size={40}><AvatarFallback>AP</AvatarFallback></Avatar>
+        <span className="text-small text-fg">Ayu Pratama</span>
+      </div>
+      <div className="flex items-center gap-3">
+        <Avatar size={40}><AvatarFallback><PersonIcon aria-hidden="true" /></AvatarFallback></Avatar>
+        <span className="text-small text-fg">Guest</span>
+      </div>
+    </Card>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+
+<Avatar size={40}>
+  <AvatarImage src={user.photo} alt={user.name} />
+  <AvatarFallback>AP</AvatarFallback>
+</Avatar>
+```
+
+</LivePreview>
+
+<InstallBox add="avatar" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -40,25 +65,20 @@ Use 24 in dense lists, 32 by default, 40 in headers and 56 on profile pages.
 - Use two initials, from the first and last name.
 - When there is no photo or name, show the person icon.
 
-## Accessibility
+<PromptSection />
 
-- A photo needs `alt` with the person's name, or an empty `alt` when the name is next to it.
-- Initials are read as letters; if the name is next to the avatar, hide the avatar from screen readers.
-- The count in a group needs an `aria-label`, such as "3 more people".
-
-## Code
-
-```tsx
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-
-<Avatar size={40}>
-  <AvatarImage src={user.photo} alt={user.name} />
-  <AvatarFallback>AP</AvatarFallback>
-</Avatar>
-```
+## Props
 
 | Prop        | Type                   | Default |
 | ----------- | ---------------------- | ------- |
 | size        | `24 \| 32 \| 40 \| 56` | `32`    |
 | src (image) | `string`               | —       |
 | alt (image) | `string`               | —       |
+
+## Keyboard and accessibility
+
+- A photo needs `alt` with the person's name, or an empty `alt` when the name is next to it.
+- Initials are read as letters; if the name is next to the avatar, hide the avatar from screen readers.
+- The count in a group needs an `aria-label`, such as "3 more people".
+
+<MoreComponents />

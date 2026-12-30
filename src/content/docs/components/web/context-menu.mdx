@@ -1,17 +1,34 @@
-<Preview label="An area that opens a context menu with a right-click or a long press.">
-  <ContextMenu>
-    <ContextMenuTrigger className="flex h-36 w-full max-w-90 items-center justify-center rounded-lg border border-dashed border-line-strong text-small text-fg-muted">Right-click here</ContextMenuTrigger>
-    <ContextMenuContent>
-      <ContextMenuItem>Back<ContextMenuShortcut>⌘[</ContextMenuShortcut></ContextMenuItem>
-      <ContextMenuItem>Reload<ContextMenuShortcut>⌘R</ContextMenuShortcut></ContextMenuItem>
-      <ContextMenuItem>Copy link</ContextMenuItem>
-      <ContextMenuSeparator />
-      <ContextMenuItem tone="danger">Delete</ContextMenuItem>
-    </ContextMenuContent>
-  </ContextMenu>
-</Preview>
+<LivePreview label="An area that opens a context menu with a right-click or a long press.">
+  <LiveDemo>
+    <ContextMenu>
+      <ContextMenuTrigger className="flex h-36 w-full max-w-90 items-center justify-center rounded-lg border border-dashed border-line-strong text-small text-fg-muted">Right-click here</ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>Back<ContextMenuShortcut>⌘[</ContextMenuShortcut></ContextMenuItem>
+        <ContextMenuItem>Reload<ContextMenuShortcut>⌘R</ContextMenuShortcut></ContextMenuItem>
+        <ContextMenuItem>Copy link</ContextMenuItem>
+        <ContextMenuSeparator />
+        <ContextMenuItem tone="danger">Delete</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu";
+
+<ContextMenu>
+  <ContextMenuTrigger>…</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem onSelect={rename}>Rename</ContextMenuItem>
+    <ContextMenuItem tone="danger" onSelect={remove}>Delete</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+</LivePreview>
+
+<InstallBox add="context-menu" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -37,28 +54,20 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 - Start items with a verb, keep them short, and put Delete last.
 
-## Accessibility
+<PromptSection />
 
-- It opens with a right-click, a long press, or Shift + F10 and the Menu key on a focused trigger.
-- The arrow keys move between items and Escape closes it.
-- Since keyboard and touch users may not find it, every action also lives somewhere visible.
-
-## Code
-
-```tsx
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/ui/context-menu";
-
-<ContextMenu>
-  <ContextMenuTrigger>…</ContextMenuTrigger>
-  <ContextMenuContent>
-    <ContextMenuItem onSelect={rename}>Rename</ContextMenuItem>
-    <ContextMenuItem tone="danger" onSelect={remove}>Delete</ContextMenuItem>
-  </ContextMenuContent>
-</ContextMenu>
-```
+## Props
 
 | Prop            | Type                    | Default     |
 | --------------- | ----------------------- | ----------- |
 | tone (item)     | `"default" \| "danger"` | `"default"` |
 | onSelect (item) | `(event) => void`       | —           |
 | disabled (item) | `boolean`               | `false`     |
+
+## Keyboard and accessibility
+
+- It opens with a right-click, a long press, or Shift + F10 and the Menu key on a focused trigger.
+- The arrow keys move between items and Escape closes it.
+- Since keyboard and touch users may not find it, every action also lives somewhere visible.
+
+<MoreComponents />

@@ -1,24 +1,49 @@
-<Preview label="A button that opens a Rename project dialog.">
-  <Dialog>
-    <DialogTrigger asChild><Button variant="secondary">Rename project</Button></DialogTrigger>
-    <DialogContent closeLabel="Close">
-      <DialogHeader>
-        <DialogTitle>Rename project</DialogTitle>
-        <DialogDescription>Pick a short name your team will recognize.</DialogDescription>
-      </DialogHeader>
-      <Field>
-        <FieldLabel>Project name</FieldLabel>
-        <FieldControl><Input size="sm" defaultValue="Website redesign" /></FieldControl>
-      </Field>
-      <DialogFooter>
-        <DialogClose asChild><Button variant="secondary" size="sm">Cancel</Button></DialogClose>
-        <DialogClose asChild><Button size="sm">Save</Button></DialogClose>
-      </DialogFooter>
-    </DialogContent>
-  </Dialog>
-</Preview>
+<LivePreview label="A button that opens a Rename project dialog.">
+  <LiveDemo>
+    <Dialog>
+      <DialogTrigger asChild><Button variant="secondary">Rename project</Button></DialogTrigger>
+      <DialogContent closeLabel="Close">
+        <DialogHeader>
+          <DialogTitle>Rename project</DialogTitle>
+          <DialogDescription>Pick a short name your team will recognize.</DialogDescription>
+        </DialogHeader>
+        <Field>
+          <FieldLabel>Project name</FieldLabel>
+          <FieldControl><Input size="sm" defaultValue="Website redesign" /></FieldControl>
+        </Field>
+        <DialogFooter>
+          <DialogClose asChild><Button variant="secondary" size="sm">Cancel</Button></DialogClose>
+          <DialogClose asChild><Button size="sm">Save</Button></DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+
+<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="secondary">Rename project</Button>
+  </DialogTrigger>
+  <DialogContent closeLabel="Close">
+    <DialogHeader>
+      <DialogTitle>Rename project</DialogTitle>
+      <DialogDescription>Pick a short name.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose asChild><Button variant="secondary">Cancel</Button></DialogClose>
+      <Button>Save</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+</LivePreview>
+
+<InstallBox add="dialog" />
+
+<WhenToUse />
 
 ## Sizes
 
@@ -52,7 +77,11 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dialog>
 </Preview>
 
-## Layout
+## Do and don't
+
+- The title names the task with a verb: "Rename project", not "Project".
+- Buttons say what they do: "Save" and "Cancel", not "OK".
+- Keep the description to one or two sentences.
 
 <DoDont>
   <Do caption="Keep one clear task, with the primary action last in the footer.">
@@ -73,43 +102,21 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Content
+<PromptSection />
 
-- The title names the task with a verb: "Rename project", not "Project".
-- Buttons say what they do: "Save" and "Cancel", not "OK".
-- Keep the description to one or two sentences.
-
-## Accessibility
-
-- Opening the dialog moves focus into it, and focus stays inside until it closes.
-- Escape, the close button and Cancel all close it, and focus returns to the button that opened it.
-- The title and description name and describe the dialog for screen readers.
-- The page behind is inert while the dialog is open.
-
-## Code
-
-```tsx
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-
-<Dialog>
-  <DialogTrigger asChild>
-    <Button variant="secondary">Rename project</Button>
-  </DialogTrigger>
-  <DialogContent closeLabel="Close">
-    <DialogHeader>
-      <DialogTitle>Rename project</DialogTitle>
-      <DialogDescription>Pick a short name.</DialogDescription>
-    </DialogHeader>
-    <DialogFooter>
-      <DialogClose asChild><Button variant="secondary">Cancel</Button></DialogClose>
-      <Button>Save</Button>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>
-```
+## Props
 
 | Prop                  | Type                                  | Default |
 | --------------------- | ------------------------------------- | ------- |
 | open / onOpenChange   | `boolean` / `(open: boolean) => void` | —       |
 | size (content)        | `"sm" \| "md" \| "lg"`                | `"sm"`  |
 | closeLabel (content)  | `string`                              | —       |
+
+## Keyboard and accessibility
+
+- Opening the dialog moves focus into it, and focus stays inside until it closes.
+- Escape, the close button and Cancel all close it, and focus returns to the button that opened it.
+- The title and description name and describe the dialog for screen readers.
+- The page behind is inert while the dialog is open.
+
+<MoreComponents />

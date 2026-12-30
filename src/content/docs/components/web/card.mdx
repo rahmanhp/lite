@@ -1,15 +1,35 @@
-<Preview label="A pricing card for the Starter plan with a Choose plan button.">
-  <Card className="w-full max-w-80">
-    <CardHeader>
-      <CardTitle>Starter</CardTitle>
-      <CardDescription>For small teams getting started.</CardDescription>
-    </CardHeader>
-    <CardContent><p className="text-h3">$12 / month</p></CardContent>
-    <CardFooter><Button size="sm">Choose plan</Button></CardFooter>
-  </Card>
-</Preview>
+<LivePreview label="A pricing card for the Starter plan with a Choose plan button.">
+  <LiveDemo>
+    <Card className="w-full max-w-80">
+      <CardHeader>
+        <CardTitle>Starter</CardTitle>
+        <CardDescription>For small teams getting started.</CardDescription>
+      </CardHeader>
+      <CardContent><p className="text-h3">$12 / month</p></CardContent>
+      <CardFooter><Button size="sm">Choose plan</Button></CardFooter>
+    </Card>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+
+<Card>
+  <CardHeader>
+    <CardTitle>Starter</CardTitle>
+    <CardDescription>For small teams getting started.</CardDescription>
+  </CardHeader>
+  <CardContent>…</CardContent>
+  <CardFooter>
+    <Button size="sm">Choose plan</Button>
+  </CardFooter>
+</Card>
+```
+
+</LivePreview>
+
+<InstallBox add="card" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -33,7 +53,10 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 | Outlined | Most cards, side by side in a grid (default).   |
 | Elevated | A single card that should stand out.            |
 
-## Layout
+## Do and don't
+
+- Lead with the title, then the details, then one or two actions at the bottom.
+- If the whole card is a link, make the title the link and keep other actions out of it.
 
 <DoDont>
   <Do caption="Keep cards in a grid the same height and structure.">
@@ -49,34 +72,18 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Content
+<PromptSection />
 
-- Lead with the title, then the details, then one or two actions at the bottom.
-- If the whole card is a link, make the title the link and keep other actions out of it.
+## Props
 
-## Accessibility
+| Prop    | Type                        | Default      |
+| ------- | --------------------------- | ------------ |
+| variant | `"outlined" \| "elevated"`  | `"outlined"` |
+
+## Keyboard and accessibility
 
 - A card is a plain container; the title is a heading when cards start sections.
 - For a clickable card, use one link (stretched over the card if you like), not a click handler on the box.
 - Borders use `color/line`, so cards stay visible in both themes.
 
-## Code
-
-```tsx
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-
-<Card>
-  <CardHeader>
-    <CardTitle>Starter</CardTitle>
-    <CardDescription>For small teams getting started.</CardDescription>
-  </CardHeader>
-  <CardContent>…</CardContent>
-  <CardFooter>
-    <Button size="sm">Choose plan</Button>
-  </CardFooter>
-</Card>
-```
-
-| Prop    | Type                        | Default      |
-| ------- | --------------------------- | ------------ |
-| variant | `"outlined" \| "elevated"`  | `"outlined"` |
+<MoreComponents />

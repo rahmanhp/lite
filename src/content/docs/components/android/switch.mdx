@@ -1,6 +1,22 @@
-<NativePreview of="android/switch" label="A drawing of the switch from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the switch from the Lite Android UI Kit.">
+
+```kotlin
+LiteSwitch(
+  checked = wifi,
+  onCheckedChange = { wifi = it },
+  label = "Wi‑Fi",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write the action in the label."><Sample kind="text">{"Turn Wi‑Fi on or off"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the label and "on" or "off".
@@ -48,14 +66,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Thumb (on) | `colors.primaryFg` |
 | Thumb and outline (off) | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSwitch(
-  checked = wifi,
-  onCheckedChange = { wifi = it },
-  label = "Wi‑Fi",
-)
-```
+<MoreComponents />

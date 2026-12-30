@@ -1,9 +1,21 @@
-<Preview label="A context meter as a ring and as a bar." className="gap-8">
-  <ContextMeter used={64000} total={200000} />
-  <ContextMeter variant="bar" used={64000} total={200000} />
-</Preview>
+<LivePreview label="A context meter as a ring and as a bar.">
+  <LiveDemo className="gap-8">
+    <ContextMeter used={64000} total={200000} />
+    <ContextMeter variant="bar" used={64000} total={200000} />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { ContextMeter } from "@/components/ui/context-meter";
+
+<ContextMeter used={170_000} total={200_000} />
+<ContextMeter variant="bar" used={64_000} total={200_000} />
+```
+
+</LivePreview>
+
+<InstallBox add="context-meter" />
+
+<WhenToUse />
 
 ## States
 
@@ -16,13 +28,11 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - High: warning, from 80%.
 - Full: danger. Offer to shorten the conversation or to start a new one.
 
-## Layout
+## Do and don't
 
 - Ring: the toolbar of Prompt Input. Show it from about 50%, so it does not worry people early on.
 - Bar: a popover or a settings page, where there is room for the amount.
 - For the progress of a task, use Progress.
-
-## Content
 
 <DoDont>
   <Do caption="Pair the color with a number.">
@@ -33,20 +43,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- It is a meter with a value in words: "Context, 85 percent used".
-- It is announced once when it gets to 80%, and once when it is full. Not on every message.
-- The number carries the meaning. The color only supports it.
-
-## Code
-
-```tsx
-import { ContextMeter } from "@/components/ui/context-meter";
-
-<ContextMeter used={170_000} total={200_000} />
-<ContextMeter variant="bar" used={64_000} total={200_000} />
-```
+## Props
 
 | Prop    | Type               | Default  |
 | ------- | ------------------ | -------- |
@@ -54,3 +53,11 @@ import { ContextMeter } from "@/components/ui/context-meter";
 | total   | `number`           | required |
 | variant | `"ring"` / `"bar"` | `"ring"` |
 | labels  | `Partial<Labels>`  | English  |
+
+## Keyboard and accessibility
+
+- It is a meter with a value in words: "Context, 85 percent used".
+- It is announced once when it gets to 80%, and once when it is full. Not on every message.
+- The number carries the meaning. The color only supports it.
+
+<MoreComponents />

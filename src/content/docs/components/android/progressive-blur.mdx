@@ -1,6 +1,22 @@
-<NativePreview of="android/progressive-blur" label="A drawing of the progressive blur from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the progressive blur from the Lite Android UI Kit.">
+
+```kotlin
+LazyColumn(
+  Modifier.liteProgressiveBlur(LiteBlurSide.Bottom, size = 96.dp),
+) {
+  items(steps) { Step(it) }
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Blur what people are reading."><Sample kind="text">{"The last line of a text"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack skips it, and taps go through it.
@@ -45,14 +63,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | --- | --- |
 | Color at the edge | `colors.bg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LazyColumn(
-  Modifier.liteProgressiveBlur(LiteBlurSide.Bottom, size = 96.dp),
-) {
-  items(steps) { Step(it) }
-}
-```
+<MoreComponents />

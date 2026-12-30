@@ -1,9 +1,23 @@
-<Preview label="A sentence with an inline link, and a link with an arrow.">
-  <p className="text-body text-fg">Read the <Link href="#accessibility">accessibility notes</Link> before you start.</p>
-  <Link href="#code">See the code<ArrowRightIcon /></Link>
-</Preview>
+<LivePreview label="A sentence with an inline link, and a link with an arrow.">
+  <LiveDemo>
+    <p className="text-body text-fg">Read the <Link href="#keyboard-and-accessibility">accessibility notes</Link> before you start.</p>
+    <Link href="#props">See the code<ArrowRightIcon /></Link>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import NextLink from "next/link";
+import { Link } from "@/components/ui/link";
+
+<Link asChild>
+  <NextLink href="/pricing">Pricing guide</NextLink>
+</Link>
+```
+
+</LivePreview>
+
+<InstallBox add="link" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -26,48 +40,38 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 A default link shows an underline on hover; a muted link turns `color/fg`. Focus shows the ring.
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Use a link to go somewhere.">
-    <Link href="#layout">View all projects<ArrowRightIcon /></Link>
+    <Link href="#do-and-dont">View all projects<ArrowRightIcon /></Link>
   </Do>
   <Dont caption="Use a link for an action that changes data. Use a Button.">
-    <Link href="#layout">Delete project</Link>
+    <Link href="#do-and-dont">Delete project</Link>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Say where the link goes.">
-    <p className="text-small text-fg">Read the <Link href="#content">pricing guide</Link>.</p>
+    <p className="text-small text-fg">Read the <Link href="#do-and-dont">pricing guide</Link>.</p>
   </Do>
   <Dont caption="Write Click here or Read more on its own.">
-    <p className="text-small text-fg">For pricing, <Link href="#content">click here</Link>.</p>
+    <p className="text-small text-fg">For pricing, <Link href="#do-and-dont">click here</Link>.</p>
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- A link is a real `<a>` with an `href`; Enter opens it.
-- The text alone says where it goes, because screen readers can list links out of context.
-- A link that opens a new tab says so to screen readers.
-- Inside text, links are told apart by color and underline on hover, and `color/link` passes contrast in both themes.
-
-## Code
-
-```tsx
-import NextLink from "next/link";
-import { Link } from "@/components/ui/link";
-
-<Link asChild>
-  <NextLink href="/pricing">Pricing guide</NextLink>
-</Link>
-```
+## Props
 
 | Prop    | Type                    | Default     |
 | ------- | ----------------------- | ----------- |
 | tone    | `"default" \| "muted"`  | `"default"` |
 | href    | `string`                | —           |
 | asChild | `boolean`               | `false`     |
+
+## Keyboard and accessibility
+
+- A link is a real `<a>` with an `href`; Enter opens it.
+- The text alone says where it goes, because screen readers can list links out of context.
+- A link that opens a new tab says so to screen readers.
+- Inside text, links are told apart by color and underline on hover, and `color/link` passes contrast in both themes.
+
+<MoreComponents />

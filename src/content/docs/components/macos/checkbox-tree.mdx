@@ -1,6 +1,33 @@
-<NativePreview of="macos/checkbox-tree" label="A drawing of the checkbox tree from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the checkbox tree from the Lite macOS UI Kit.">
+
+```swift
+@State private var checked: Set<String> = ["news"]
+
+LiteCheckboxTree(
+  [
+    LiteTreeItem(
+      id: "email",
+      label: "Email",
+      children: [
+        LiteTreeItem(id: "news", label: "News", details: "Once a week"),
+        LiteTreeItem(id: "offers", label: "Offers"),
+      ]
+    ),
+  ],
+  checked: $checked,
+  initiallyOpen: ["email"]
+)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +58,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Go too deep."><Sample kind="text">{"Settings, Other, More, Extra"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver says whether a row is checked, not checked or mixed.
@@ -48,25 +77,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Label | `LiteTokens.Color.fg` |
 | Details | `LiteTokens.Color.fgMuted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-@State private var checked: Set<String> = ["news"]
-
-LiteCheckboxTree(
-  [
-    LiteTreeItem(
-      id: "email",
-      label: "Email",
-      children: [
-        LiteTreeItem(id: "news", label: "News", details: "Once a week"),
-        LiteTreeItem(id: "offers", label: "Offers"),
-      ]
-    ),
-  ],
-  checked: $checked,
-  initiallyOpen: ["email"]
-)
-```
+<MoreComponents />

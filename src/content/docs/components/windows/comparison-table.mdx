@@ -1,6 +1,30 @@
-<NativePreview of="windows/comparison-table" label="A drawing of the comparison table from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the comparison table from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteComparisonTable x:Name="Plans" Label="Compare the plans" />
+```
+
+```csharp
+Plans.Columns = [new("Free", "$0"), new("Team", "$12 a month", IsFeatured: true)];
+Plans.Groups =
+[
+    new(null,
+    [
+        new("Projects", ["3", "No limit"]),
+        new("Guests", [false, true]),
+    ]),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +55,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Praise it."><Sample kind="text">{"Lots of space"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the name of the column with each value, so nobody has to remember the order.
@@ -49,22 +75,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Lines | `{ThemeResource LiteLineBrush}` |
 | Details | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteComparisonTable x:Name="Plans" Label="Compare the plans" />
-```
-
-```csharp
-Plans.Columns = [new("Free", "$0"), new("Team", "$12 a month", IsFeatured: true)];
-Plans.Groups =
-[
-    new(null,
-    [
-        new("Projects", ["3", "No limit"]),
-        new("Guests", [false, true]),
-    ]),
-];
-```
+<MoreComponents />

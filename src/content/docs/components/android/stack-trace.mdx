@@ -1,6 +1,22 @@
-<NativePreview of="android/stack-trace" label="A drawing of the stack trace from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the stack trace from the Lite Android UI Kit.">
+
+```kotlin
+LiteStackTrace(
+  stack = error.stackTraceToString(),
+  excerpt = LiteStackExcerpt(source, start = 11, line = 12),
+  onOpen = { frame -> editor.open(frame.file, frame.line) },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Add drama."><Sample kind="text">{"Oops! Something exploded"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The row with library calls says if it is open.
@@ -50,14 +68,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Your files | `colors.link` |
 | Library calls | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteStackTrace(
-  stack = error.stackTraceToString(),
-  excerpt = LiteStackExcerpt(source, start = 11, line = 12),
-  onOpen = { frame -> editor.open(frame.file, frame.line) },
-)
-```
+<MoreComponents />

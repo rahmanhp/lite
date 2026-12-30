@@ -1,6 +1,22 @@
-<NativePreview of="windows/search-input" label="A drawing of the search input from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the search input from the Lite Windows UI Kit.">
+
+```xml
+<AutoSuggestBox PlaceholderText="Search orders"
+                QueryIcon="Find"
+                AutomationProperties.Name="Search orders"
+                TextChanged="OnSearchChanged"
+                QuerySubmitted="OnSearch" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +46,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Leave people guessing."><Sample kind="field">{"Type here…"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the field with its name, and the clear button has a name too.
@@ -47,14 +65,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Icon and placeholder | `{ThemeResource LiteFgMutedBrush}` |
 | Focus | `{ThemeResource LiteRingBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<AutoSuggestBox PlaceholderText="Search orders"
-                QueryIcon="Find"
-                AutomationProperties.Name="Search orders"
-                TextChanged="OnSearchChanged"
-                QuerySubmitted="OnSearch" />
-```
+<MoreComponents />

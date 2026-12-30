@@ -1,6 +1,31 @@
-<NativePreview of="windows/workflow-canvas" label="A drawing of the workflow canvas from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the workflow canvas from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteWorkflowCanvas x:Name="Workflow"
+                         Height="480"
+                         CanSelect="True"
+                         SelectedIdChanged="OnStepPicked" />
+```
+
+```csharp
+Workflow.Steps =
+[
+    new("order", "New order", "Trigger", LiteWorkStatus.Done),
+    new("stock", "Check the stock", Status: LiteWorkStatus.Running),
+    new("email", "Write the email"),
+];
+Workflow.Links = [new("order", "stock"), new("stock", "email", "In stock")];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +58,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the type of the step."><Sample kind="text">{"Node 4"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads a step with its state and where it leads: “Check the stock, Done, leads to Ask the manager and Write the email”.
@@ -55,23 +82,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Failed | `{ThemeResource LiteDangerBrush}` |
 | Chosen | `{ThemeResource LiteRingBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteWorkflowCanvas x:Name="Workflow"
-                         Height="480"
-                         CanSelect="True"
-                         SelectedIdChanged="OnStepPicked" />
-```
-
-```csharp
-Workflow.Steps =
-[
-    new("order", "New order", "Trigger", LiteWorkStatus.Done),
-    new("stock", "Check the stock", Status: LiteWorkStatus.Running),
-    new("email", "Write the email"),
-];
-Workflow.Links = [new("order", "stock"), new("stock", "email", "In stock")];
-```
+<MoreComponents />

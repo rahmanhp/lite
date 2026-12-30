@@ -1,6 +1,20 @@
-<NativePreview of="macos/suggestions" label="A drawing of the suggestions from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the suggestions from the Lite macOS UI Kit.">
+
+```swift
+LiteSuggestions(["Plan a trip", "Write an email"], layout: .list) { text in
+  chat.send(text)
+}
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +44,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use vague words."><Sample kind="text">{"Something fun"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every suggestion is a button, and its name is the prompt.
@@ -46,12 +62,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Border | `LiteTokens.Color.line` |
 | Text | `LiteTokens.Color.fg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-LiteSuggestions(["Plan a trip", "Write an email"], layout: .list) { text in
-  chat.send(text)
-}
-```
+<MoreComponents />

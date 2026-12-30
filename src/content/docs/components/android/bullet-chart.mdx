@@ -1,6 +1,24 @@
-<NativePreview of="android/bullet-chart" label="A drawing of the bullet chart from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the bullet chart from the Lite Android UI Kit.">
+
+```kotlin
+LiteBulletChart(
+  title = "Goals this quarter",
+  data = listOf(
+    LiteBulletItem("New customers", 270.0, target = 250.0, max = 300.0, ranges = listOf(150.0, 225.0)),
+    LiteBulletItem("Demos booked", 84.0, target = 110.0, max = 130.0, ranges = listOf(60.0, 95.0)),
+  ),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +49,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Bullets"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack finds every point as its own item and reads its name and its values.
@@ -48,16 +68,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Target | `colors.fg` |
 | Ranges, from low to high | `colors.lineStrong`, `colors.line`, `colors.muted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteBulletChart(
-  title = "Goals this quarter",
-  data = listOf(
-    LiteBulletItem("New customers", 270.0, target = 250.0, max = 300.0, ranges = listOf(150.0, 225.0)),
-    LiteBulletItem("Demos booked", 84.0, target = 110.0, max = 130.0, ranges = listOf(60.0, 95.0)),
-  ),
-)
-```
+<MoreComponents />

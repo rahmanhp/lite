@@ -1,18 +1,35 @@
-<Preview label="Pagination with Previous, pages 1 to 3, an ellipsis, page 10 and Next. Page 2 is current.">
-  <Pagination aria-label="Pagination example">
-    <PaginationContent>
-      <PaginationItem><PaginationPrevious href="#pagination">Previous</PaginationPrevious></PaginationItem>
-      <PaginationItem><PaginationLink href="#pagination">1</PaginationLink></PaginationItem>
-      <PaginationItem><PaginationLink href="#pagination" isActive>2</PaginationLink></PaginationItem>
-      <PaginationItem><PaginationLink href="#pagination">3</PaginationLink></PaginationItem>
-      <PaginationItem><PaginationEllipsis /></PaginationItem>
-      <PaginationItem><PaginationLink href="#pagination">10</PaginationLink></PaginationItem>
-      <PaginationItem><PaginationNext href="#pagination">Next</PaginationNext></PaginationItem>
-    </PaginationContent>
-  </Pagination>
-</Preview>
+<LivePreview label="Pagination with Previous, pages 1 to 3, an ellipsis, page 10 and Next. Page 2 is current.">
+  <LiveDemo>
+    <Pagination aria-label="Pagination example">
+      <PaginationContent>
+        <PaginationItem><PaginationPrevious href="#pagination">Previous</PaginationPrevious></PaginationItem>
+        <PaginationItem><PaginationLink href="#pagination">1</PaginationLink></PaginationItem>
+        <PaginationItem><PaginationLink href="#pagination" isActive>2</PaginationLink></PaginationItem>
+        <PaginationItem><PaginationLink href="#pagination">3</PaginationLink></PaginationItem>
+        <PaginationItem><PaginationEllipsis /></PaginationItem>
+        <PaginationItem><PaginationLink href="#pagination">10</PaginationLink></PaginationItem>
+        <PaginationItem><PaginationNext href="#pagination">Next</PaginationNext></PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
+
+<Pagination aria-label="Pagination">
+  <PaginationContent>
+    <PaginationItem><PaginationPrevious href="?page=1">Previous</PaginationPrevious></PaginationItem>
+    <PaginationItem><PaginationLink href="?page=2" isActive>2</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationNext href="?page=3">Next</PaginationNext></PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+</LivePreview>
+
+<InstallBox add="pagination" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -36,28 +53,20 @@ Use the full version under long lists and tables, and the simple one in cards an
 - Use numbers for pages and "Previous" and "Next" for the arrows.
 - Show the total when it helps: "Page 2 of 10" or "21–40 of 200".
 
-## Accessibility
+<PromptSection />
+
+## Props
+
+| Prop              | Type      | Default |
+| ----------------- | --------- | ------- |
+| isActive (link)   | `boolean` | `false` |
+| href (link)       | `string`  | —       |
+
+## Keyboard and accessibility
 
 - It is a `nav` with an `aria-label`, such as "Pagination".
 - The current page has `aria-current="page"`.
 - Previous and Next have text or an `aria-label`, so they make sense out of context.
 - After a page change, move focus to the top of the list or announce the new page.
 
-## Code
-
-```tsx
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
-
-<Pagination aria-label="Pagination">
-  <PaginationContent>
-    <PaginationItem><PaginationPrevious href="?page=1">Previous</PaginationPrevious></PaginationItem>
-    <PaginationItem><PaginationLink href="?page=2" isActive>2</PaginationLink></PaginationItem>
-    <PaginationItem><PaginationNext href="?page=3">Next</PaginationNext></PaginationItem>
-  </PaginationContent>
-</Pagination>
-```
-
-| Prop              | Type      | Default |
-| ----------------- | --------- | ------- |
-| isActive (link)   | `boolean` | `false` |
-| href (link)       | `string`  | —       |
+<MoreComponents />

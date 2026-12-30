@@ -1,6 +1,25 @@
-<NativePreview of="windows/grid-pattern" label="A drawing of the grid pattern from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the grid pattern from the Lite Windows UI Kit.">
+
+```xml
+<Grid>
+  <lite:LiteGridPattern x:Name="Lines" Pulses="True" />
+  <local:Hero />
+</Grid>
+```
+
+```csharp
+Lines.Squares = [new(3, 1)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Put it behind a table."><Sample kind="text">{"Rows, columns and more lines"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator skips it, and clicks go through it.
@@ -47,17 +68,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Lines | `{ThemeResource LiteLineBrush}` |
 | Filled squares | `{ThemeResource LiteLinkBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<Grid>
-  <lite:LiteGridPattern x:Name="Lines" Pulses="True" />
-  <local:Hero />
-</Grid>
-```
-
-```csharp
-Lines.Squares = [new(3, 1)];
-```
+<MoreComponents />

@@ -1,32 +1,7 @@
-<Preview label="Four things a product does." className="p-4 sm:px-6 sm:py-8">
-  <BentoGridDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## Layout
-
-- One column on a phone, two from 640px, three from 768px. It looks at its own width, not at the window.
-- `columns` and `rows` make a card larger. Mix sizes, but keep every row full.
-- Small cards that come later fill the holes, so check that the order still makes sense.
-
-## States
-
-- With `href` the whole card is one link and gets a shadow on hover.
-- Without it the card stays flat, so nobody tries to press it.
-
-## Content
-
-- One idea for each card: a picture or a tiny demo, a title of two to five words, and one sentence.
-- Put the most important card first and make it the largest.
-
-## Accessibility
-
-- Each title is an `h3`, so put an `h2` above the grid.
-- The link is named by the title alone, not by everything in the card.
-- Pictures that only decorate get an empty `alt`.
-
-## Code
+<LivePreview label="Four things a product does.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-8">
+    <BentoGridDemo />
+  </LiveDemo>
 
 ```tsx
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
@@ -39,6 +14,32 @@ import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 </BentoGrid>
 ```
 
+</LivePreview>
+
+<InstallBox add="bento-grid" />
+
+<WhenToUse />
+
+## States
+
+- With `href` the whole card is one link and gets a shadow on hover.
+- Without it the card stays flat, so nobody tries to press it.
+
+## Layout
+
+- One column on a phone, two from 640px, three from 768px. It looks at its own width, not at the window.
+- `columns` and `rows` make a card larger. Mix sizes, but keep every row full.
+- Small cards that come later fill the holes, so check that the order still makes sense.
+
+## Content
+
+- One idea for each card: a picture or a tiny demo, a title of two to five words, and one sentence.
+- Put the most important card first and make it the largest.
+
+<PromptSection />
+
+## Props
+
 `BentoCard`:
 
 | Prop        | Type            | Default  |
@@ -50,3 +51,11 @@ import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 | rows        | `1` / `2`       | `1`      |
 | href        | `string`        | —        |
 | children    | `ReactNode`     | —        |
+
+## Keyboard and accessibility
+
+- Each title is an `h3`, so put an `h2` above the grid.
+- The link is named by the title alone, not by everything in the card.
+- Pictures that only decorate get an empty `alt`.
+
+<MoreComponents />

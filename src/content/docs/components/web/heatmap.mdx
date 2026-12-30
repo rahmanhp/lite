@@ -1,10 +1,25 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="Visits per hour, Monday to Friday.">
-  <Heatmap {...demo.heatmap} />
-</Preview>
+<LivePreview label="Visits per hour, Monday to Friday.">
+  <LiveDemo>
+    <Heatmap {...demo.heatmap} />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Heatmap } from "@/components/ui/heatmap";
+
+<Heatmap
+  title="Busy hours"
+  columns={["9", "10", "11"]}
+  rows={[{ label: "Mon", values: [12, 24, 38] }, { label: "Tue", values: [14, 28, 42] }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="heatmap" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -21,23 +36,9 @@ import { chartsDemo as demo } from "@/content/charts-demo";
 - Keep rows and columns in their natural order, such as days and hours.
 - Use `null` for a value that does not exist yet, not 0.
 
-## Accessibility
+<PromptSection />
 
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-- The up and down arrow keys move one row.
-
-## Code
-
-```tsx
-import { Heatmap } from "@/components/ui/heatmap";
-
-<Heatmap
-  title="Busy hours"
-  columns={["9", "10", "11"]}
-  rows={[{ label: "Mon", values: [12, 24, 38] }, { label: "Tue", values: [14, 28, 42] }]}
-/>
-```
+## Props
 
 | Prop        | Type                                                     | Default   |
 | ----------- | -------------------------------------------------------- | --------- |
@@ -50,3 +51,11 @@ import { Heatmap } from "@/components/ui/heatmap";
 | locale      | `string`                                                 | `"en-US"` |
 | showTable   | `boolean`                                                | `false`   |
 | labels      | `Partial<Labels>`                                        | English   |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+- The up and down arrow keys move one row.
+
+<MoreComponents />

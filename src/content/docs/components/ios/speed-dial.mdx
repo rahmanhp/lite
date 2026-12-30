@@ -1,6 +1,24 @@
-<NativePreview of="ios/speed-dial" label="A drawing of the speed dial from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the speed dial from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteSpeedDial(
+  "Create",
+  actions: [
+    LiteAction("New note", systemImage: "square.and.pencil") { addNote() },
+    LiteAction("Upload a photo", systemImage: "photo") { pickPhoto() },
+  ]
+)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Hide other places in it."><Sample kind="text">{"Settings, Help, Log out"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The button says if the actions are open.
@@ -49,16 +69,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Actions | `LiteTokens.Color.bg` |
 | Border | `LiteTokens.Color.line` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteSpeedDial(
-  "Create",
-  actions: [
-    LiteAction("New note", systemImage: "square.and.pencil") { addNote() },
-    LiteAction("Upload a photo", systemImage: "photo") { pickPhoto() },
-  ]
-)
-```
+<MoreComponents />

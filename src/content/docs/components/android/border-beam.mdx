@@ -1,6 +1,21 @@
-<NativePreview of="android/border-beam" label="A drawing of the border beam from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the border beam from the Lite Android UI Kit.">
+
+```kotlin
+PlanCard(
+  plan,
+  Modifier.liteBorderBeam(cornerRadius = LiteRadius.Lg),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +46,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Put it on every card."><Sample kind="text">{"Free, Team and Company"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack skips it, and taps go through it.
@@ -45,13 +62,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | --- | --- |
 | Light | `colors.link` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-PlanCard(
-  plan,
-  Modifier.liteBorderBeam(cornerRadius = LiteRadius.Lg),
-)
-```
+<MoreComponents />

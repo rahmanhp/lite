@@ -1,6 +1,22 @@
-<NativePreview of="windows/donut-chart" label="A drawing of the donut chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the donut chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteDonutChart x:Name="Sources" Title="Traffic sources" CenterLabel="Visits" Description="Last 30 days" />
+```
+
+```csharp
+Sources.Data = [new("Search", 4820), new("Direct", 2640), new("Social", 1580), new("Email", 960)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +46,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Pie chart"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -49,14 +67,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Later parts | `{StaticResource LiteNeutral400}` |
 | Total | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteDonutChart x:Name="Sources" Title="Traffic sources" CenterLabel="Visits" Description="Last 30 days" />
-```
-
-```csharp
-Sources.Data = [new("Search", 4820), new("Direct", 2640), new("Social", 1580), new("Email", 960)];
-```
+<MoreComponents />

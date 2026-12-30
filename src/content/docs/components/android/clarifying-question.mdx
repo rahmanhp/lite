@@ -1,6 +1,23 @@
-<NativePreview of="android/clarifying-question" label="A drawing of the clarifying question from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the clarifying question from the Lite Android UI Kit.">
+
+```kotlin
+LiteClarifyingQuestion(
+  question = "How do you want to travel?",
+  answers = listOf("By train", "By car"),
+  onSend = { chat.answer(it) },
+  onSkip = chat::skip,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Offer answers that mean the same."><Sample kind="text">{"Fast · Quick"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - One answer works as radio buttons and several as check boxes, so TalkBack says how the choice works.
@@ -47,15 +66,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Border | `colors.line` |
 | Chosen answer | `colors.primary` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteClarifyingQuestion(
-  question = "How do you want to travel?",
-  answers = listOf("By train", "By car"),
-  onSend = { chat.answer(it) },
-  onSkip = chat::skip,
-)
-```
+<MoreComponents />

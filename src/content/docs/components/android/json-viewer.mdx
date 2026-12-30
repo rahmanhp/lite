@@ -1,6 +1,18 @@
-<NativePreview of="android/json-viewer" label="A drawing of the JSON viewer from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the JSON viewer from the Lite Android UI Kit.">
+
+```kotlin
+LiteJsonViewer(response, title = "order.json", openLevels = 2)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +44,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the format."><Sample kind="title">{"JSON data"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every object and list is a button. TalkBack says whether it is open and how many items it has.
@@ -51,10 +65,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Signs | `colors.fgMuted` |
 | Background | `colors.surface` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteJsonViewer(response, title = "order.json", openLevels = 2)
-```
+<MoreComponents />

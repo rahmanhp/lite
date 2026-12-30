@@ -1,6 +1,25 @@
-<NativePreview of="ios/gantt" label="A drawing of the Gantt chart from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the Gantt chart from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteGantt(
+  [
+    LiteGanttTask(id: "brief", name: "Write the brief", start: monday, end: tuesday, progress: 1),
+    LiteGanttTask(id: "design", name: "Design the pages", start: wednesday, end: nextFriday, progress: 0.4, after: ["brief"]),
+    LiteGanttTask(id: "launch", name: "Launch", start: launchDay, end: launchDay, after: ["design"], isMilestone: true),
+  ],
+  onChange: { plan.save($0) }
+)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the phase."><Sample kind="text">{"Phase 2.1"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads each task with its days, its progress and what it waits for.
@@ -49,17 +70,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Lines | `LiteTokens.Color.lineStrong` |
 | Days | `LiteTokens.Color.fgMuted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteGantt(
-  [
-    LiteGanttTask(id: "brief", name: "Write the brief", start: monday, end: tuesday, progress: 1),
-    LiteGanttTask(id: "design", name: "Design the pages", start: wednesday, end: nextFriday, progress: 0.4, after: ["brief"]),
-    LiteGanttTask(id: "launch", name: "Launch", start: launchDay, end: launchDay, after: ["design"], isMilestone: true),
-  ],
-  onChange: { plan.save($0) }
-)
-```
+<MoreComponents />

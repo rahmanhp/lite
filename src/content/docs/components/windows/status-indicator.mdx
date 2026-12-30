@@ -1,6 +1,20 @@
-<NativePreview of="windows/status-indicator" label="A drawing of the status indicator from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the status indicator from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteStatusIndicator Text="Online" Tone="Green" Pulses="True" />
+<lite:LiteStatusIndicator Text="Slow" Tone="Amber" />
+<lite:LiteStatusIndicator Text="Away" IsSmall="True" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the color."><Sample kind="text">{"Green"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the word, also when only the dot shows.
@@ -50,12 +66,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Bad | `{ThemeResource LiteDangerBrush}` |
 | Text | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteStatusIndicator Text="Online" Tone="Green" Pulses="True" />
-<lite:LiteStatusIndicator Text="Slow" Tone="Amber" />
-<lite:LiteStatusIndicator Text="Away" IsSmall="True" />
-```
+<MoreComponents />

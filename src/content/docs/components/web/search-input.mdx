@@ -1,8 +1,19 @@
-<Preview label="A search field. Press S to go to it.">
-  <SearchInput aria-label="Search orders" placeholder="Search orders" shortcut="S" className="max-w-80" />
-</Preview>
+<LivePreview label="A search field. Press S to go to it.">
+  <LiveDemo>
+    <SearchInput aria-label="Search orders" placeholder="Search orders" shortcut="S" className="max-w-80" />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { SearchInput } from "@/components/ui/search-input";
+
+<SearchInput aria-label="Search orders" placeholder="Search orders" shortcut="/" onSearch={(text) => search(text)} />
+```
+
+</LivePreview>
+
+<InstallBox add="search-input" />
+
+<WhenToUse />
 
 ## Sizes
 
@@ -28,19 +39,9 @@
 - Say what can be searched: “Search orders”, not only “Search”.
 - Show results while people type when that is fast. If not, wait for Enter with `onSearch`.
 
-## Accessibility
+<PromptSection />
 
-- The field has the `searchbox` role. Give it a label with `aria-label` or a visible Label.
-- Escape empties the field and keeps the focus in it.
-- The shortcut does nothing while people type in another field.
-
-## Code
-
-```tsx
-import { SearchInput } from "@/components/ui/search-input";
-
-<SearchInput aria-label="Search orders" placeholder="Search orders" shortcut="/" onSearch={(text) => search(text)} />
-```
+## Props
 
 | Prop          | Type                      | Default |
 | ------------- | ------------------------- | ------- |
@@ -51,3 +52,11 @@ import { SearchInput } from "@/components/ui/search-input";
 | shortcut      | `string`                  | —       |
 | size          | `"sm"` / `"md"` / `"lg"`  | `"md"`  |
 | labels        | `Partial<Labels>`         | English |
+
+## Keyboard and accessibility
+
+- The field has the `searchbox` role. Give it a label with `aria-label` or a visible Label.
+- Escape empties the field and keeps the focus in it.
+- The shortcut does nothing while people type in another field.
+
+<MoreComponents />

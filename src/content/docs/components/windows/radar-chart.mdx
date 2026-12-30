@@ -1,6 +1,23 @@
-<NativePreview of="windows/radar-chart" label="A drawing of the radar chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the radar chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteRadarChart x:Name="Phones" Title="Phone comparison" Maximum="10" />
+```
+
+```csharp
+Phones.Series = ["Phone A", "Phone B"];
+Phones.Data = [new("Camera", 9, 7), new("Battery", 6, 9), new("Screen", 8, 8), new("Speed", 9, 6), new("Price", 4, 8)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +48,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Use long names around the chart."><Sample kind="title">{"How long the battery lasts"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -50,15 +69,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Rings and spokes | `{ThemeResource LiteLineBrush}` |
 | Names | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteRadarChart x:Name="Phones" Title="Phone comparison" Maximum="10" />
-```
-
-```csharp
-Phones.Series = ["Phone A", "Phone B"];
-Phones.Data = [new("Camera", 9, 7), new("Battery", 6, 9), new("Screen", 8, 8), new("Speed", 9, 6), new("Price", 4, 8)];
-```
+<MoreComponents />

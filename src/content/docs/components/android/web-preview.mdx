@@ -1,6 +1,28 @@
-<NativePreview of="android/web-preview" label="A drawing of the web preview from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the web preview from the Lite Android UI Kit.">
+
+```kotlin
+var device by remember { mutableStateOf(LiteWebDevice.Desktop) }
+
+LiteWebPreview(
+  title = "Shop",
+  modifier = Modifier.height(480.dp),
+  url = "http://10.0.2.2:3000",
+  address = "localhost:3000",
+  device = device,
+  onDeviceChange = { device = it },
+  onOpen = { openInBrowser() },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +54,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use the address as the title."><Sample kind="title">{"localhost:3000"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the title before the page.
@@ -50,20 +74,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Loading line | `colors.primary` |
 | Size that is on | `colors.primarySubtle` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var device by remember { mutableStateOf(LiteWebDevice.Desktop) }
-
-LiteWebPreview(
-  title = "Shop",
-  modifier = Modifier.height(480.dp),
-  url = "http://10.0.2.2:3000",
-  address = "localhost:3000",
-  device = device,
-  onDeviceChange = { device = it },
-  onOpen = { openInBrowser() },
-)
-```
+<MoreComponents />

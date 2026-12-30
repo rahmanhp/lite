@@ -1,6 +1,21 @@
-<NativePreview of="android/typewriter" label="A drawing of the typewriter from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the typewriter from the Lite Android UI Kit.">
+
+```kotlin
+Row {
+  Text("Made for ")
+  LiteTypewriter(words = listOf("designers", "writers", "teams"))
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +46,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Type what people have to read."><Sample kind="text">{"To cancel, open Settings"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads all words once, as a list.
@@ -46,13 +63,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Text | `colors.fg` |
 | Cursor | `colors.link` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-Row {
-  Text("Made for ")
-  LiteTypewriter(words = listOf("designers", "writers", "teams"))
-}
-```
+<MoreComponents />

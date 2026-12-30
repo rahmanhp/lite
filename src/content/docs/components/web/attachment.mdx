@@ -1,9 +1,20 @@
-<Preview label="A file and an image, each with a remove button.">
-  <AttachmentDemo />
-  <AttachmentDemo file="photo" />
-</Preview>
+<LivePreview label="A file and an image, each with a remove button.">
+  <LiveDemo>
+    <AttachmentDemo />
+    <AttachmentDemo file="photo" />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Attachment } from "@/components/ui/attachment";
+
+<Attachment name="brief.pdf" size={1_200_000} status="uploading" progress={60} onRemove={remove} />
+```
+
+</LivePreview>
+
+<InstallBox add="attachment" />
+
+<WhenToUse />
 
 ## States
 
@@ -16,14 +27,14 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Uploading: a spinner in place of the preview, and the progress in words.
 - Error: what went wrong, with Try again next to Remove.
 
-## Layout
+## Do and don't
 
 - Show files above the text in Prompt Input, in the order they were added.
 - Leave `onRemove` out once the message is sent.
 - Set `src` to show an image as its own thumbnail.
 - To pick files, use the plus button of Prompt Input or File Upload.
 
-## Content
+A long name is cut in the middle, so the extension stays visible.
 
 <DoDont>
   <Do caption="Show the name of the file and its size.">
@@ -34,21 +45,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-A long name is cut in the middle, so the extension stays visible.
+<PromptSection />
 
-## Accessibility
-
-- The name, the type and the size are read as one item: "brief.pdf, PDF, 1.2 MB".
-- The buttons are named after the file, such as "Remove brief.pdf".
-- The end of an upload is announced, both when it worked and when it failed.
-
-## Code
-
-```tsx
-import { Attachment } from "@/components/ui/attachment";
-
-<Attachment name="brief.pdf" size={1_200_000} status="uploading" progress={60} onRemove={remove} />
-```
+## Props
 
 | Prop     | Type                                  | Default            |
 | -------- | ------------------------------------- | ------------------ |
@@ -61,3 +60,11 @@ import { Attachment } from "@/components/ui/attachment";
 | onRemove | `() => void`                          | —                  |
 | onRetry  | `() => void`                          | —                  |
 | labels   | `Partial<Labels>`                     | English            |
+
+## Keyboard and accessibility
+
+- The name, the type and the size are read as one item: "brief.pdf, PDF, 1.2 MB".
+- The buttons are named after the file, such as "Remove brief.pdf".
+- The end of an upload is announced, both when it worked and when it failed.
+
+<MoreComponents />

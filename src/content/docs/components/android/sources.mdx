@@ -1,6 +1,23 @@
-<NativePreview of="android/sources" label="A drawing of the sources from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the sources from the Lite Android UI Kit.">
+
+```kotlin
+val sources = listOf(
+  LiteSource("Kyoto travel guide", url = "https://example.com/kyoto"),
+  LiteSource("brief.pdf", address = "brief.pdf, page 4"),
+)
+
+LiteSources(sources)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Add a label that says nothing."><Sample kind="text">{"Learn more"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - A mark is named after its source, such as “Source 1, Kyoto travel guide”.
@@ -48,15 +67,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Mark | `colors.muted` |
 | Address | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-val sources = listOf(
-  LiteSource("Kyoto travel guide", url = "https://example.com/kyoto"),
-  LiteSource("brief.pdf", address = "brief.pdf, page 4"),
-)
-
-LiteSources(sources)
-```
+<MoreComponents />

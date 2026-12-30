@@ -1,8 +1,25 @@
-<Preview label="Offices around the world. Drag it to turn it." className="p-4 sm:px-6 sm:py-8">
-  <GlobeDemo />
-</Preview>
+<LivePreview label="Offices around the world. Drag it to turn it.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-8">
+    <GlobeDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons · Library: cobe
+```tsx
+import { Globe } from "@/components/ui/globe";
+
+<Globe
+  aria-label="Offices in Jakarta and Berlin"
+  markers={[{ location: [-6.2, 106.8], size: 0.07 }, { location: [52.5, 13.4] }]}
+  arcs={[{ from: [-6.2, 106.8], to: [52.5, 13.4] }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="globe" />
+
+It brings one library along: cobe.
+
+<WhenToUse />
 
 ## Variants
 
@@ -20,23 +37,9 @@
 - It is as wide as its box, up to 480px, and always square.
 - At most ten places. For more, use a real map.
 
-## Accessibility
+<PromptSection />
 
-- Name the places in `aria-label`, and write them on the page too.
-- With reduced motion it only moves when people drag it.
-- A finger can still scroll the page up and down over it. Without WebGL a plain round shape is left.
-
-## Code
-
-```tsx
-import { Globe } from "@/components/ui/globe";
-
-<Globe
-  aria-label="Offices in Jakarta and Berlin"
-  markers={[{ location: [-6.2, 106.8], size: 0.07 }, { location: [52.5, 13.4] }]}
-  arcs={[{ from: [-6.2, 106.8], to: [52.5, 13.4] }]}
-/>
-```
+## Props
 
 | Prop       | Type            | Default  |
 | ---------- | --------------- | -------- |
@@ -47,3 +50,11 @@ import { Globe } from "@/components/ui/globe";
 | longitude  | `number`        | `105`    |
 
 Keep the lists outside of your component, or in `useMemo`: a new list makes a new globe.
+
+## Keyboard and accessibility
+
+- Name the places in `aria-label`, and write them on the page too.
+- With reduced motion it only moves when people drag it.
+- A finger can still scroll the page up and down over it. Without WebGL a plain round shape is left.
+
+<MoreComponents />

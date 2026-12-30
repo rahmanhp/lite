@@ -1,6 +1,22 @@
-<NativePreview of="android/suggestions" label="A drawing of the suggestions from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the suggestions from the Lite Android UI Kit.">
+
+```kotlin
+LiteSuggestions(
+  suggestions = listOf("Plan a trip", "Write an email"),
+  onSelect = chat::send,
+  layout = LiteSuggestionsLayout.List,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +46,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use vague words."><Sample kind="text">{"Something fun"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every suggestion is a button, and its name is the prompt.
@@ -46,14 +64,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Border | `colors.line` |
 | Text | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSuggestions(
-  suggestions = listOf("Plan a trip", "Write an email"),
-  onSelect = chat::send,
-  layout = LiteSuggestionsLayout.List,
-)
-```
+<MoreComponents />

@@ -1,6 +1,22 @@
-<NativePreview of="windows/funnel-chart" label="A drawing of the funnel chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the funnel chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteFunnelChart x:Name="Checkout" Title="Checkout" Description="Last 30 days" />
+```
+
+```csharp
+Checkout.Data = [new("Cart", 4200), new("Address", 2940), new("Payment", 2310), new("Order", 1890)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +46,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Number the steps."><Sample kind="title">{"Step 3"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -47,14 +65,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Number | `{ThemeResource LiteFgBrush}` |
 | Name and share | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteFunnelChart x:Name="Checkout" Title="Checkout" Description="Last 30 days" />
-```
-
-```csharp
-Checkout.Data = [new("Cart", 4200), new("Address", 2940), new("Payment", 2310), new("Order", 1890)];
-```
+<MoreComponents />

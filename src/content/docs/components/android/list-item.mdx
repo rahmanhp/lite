@@ -1,6 +1,23 @@
-<NativePreview of="android/list-item" label="A drawing of the list item from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the list item from the Lite Android UI Kit.">
+
+```kotlin
+LiteListItem(
+  headline = { Text("Wi‑Fi") },
+  supporting = { Text("Connected to Home") },
+  leading = { Icon(Icons.Outlined.Wifi, contentDescription = null) },
+  onClick = { openWifi() },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +49,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write instructions in the row."><Sample kind="text">{"Tap here to see Wi‑Fi settings"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Merge the row into one TalkBack item with `Modifier.clickable`.
@@ -49,15 +68,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Supporting text | `colors.fgMuted` |
 | Min height | `LitePlatform.SizeTarget` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteListItem(
-  headline = { Text("Wi‑Fi") },
-  supporting = { Text("Connected to Home") },
-  leading = { Icon(Icons.Outlined.Wifi, contentDescription = null) },
-  onClick = { openWifi() },
-)
-```
+<MoreComponents />

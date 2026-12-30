@@ -1,6 +1,20 @@
-<NativePreview of="windows/hold-to-confirm" label="A drawing of the hold to confirm from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the hold to confirm from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteHoldToConfirm Text="Hold to delete"
+                        Glyph="&#xE74D;"
+                        Confirmed="OnDeleteProject" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Look like a normal button."><Sample kind="button">{"Delete"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - With the keyboard and Narrator, a second press confirms: nobody has to hold.
@@ -48,12 +64,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Part that is full | `{ThemeResource LiteDangerSolidBrush}` |
 | Text on it | `{ThemeResource LitePrimaryFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteHoldToConfirm Text="Hold to delete"
-                        Glyph="&#xE74D;"
-                        Confirmed="OnDeleteProject" />
-```
+<MoreComponents />

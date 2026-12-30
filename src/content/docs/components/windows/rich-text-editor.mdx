@@ -1,6 +1,27 @@
-<NativePreview of="windows/rich-text-editor" label="A drawing of the rich text editor from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the rich text editor from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteRichTextEditor x:Name="Notes"
+                         Header="Notes"
+                         PlaceholderText="Write a note"
+                         HtmlChanged="OnNotesChanged" />
+```
+
+```csharp
+Notes.Html = saved;
+
+private void OnNotesChanged(object? sender, EventArgs e) => store.Save(Notes.Html);
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use it for one line."><Sample kind="text">{"First name"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every tool has a name and says if it is on.
@@ -51,19 +74,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Code | `{ThemeResource LiteMutedBrush}` |
 | Border | `{ThemeResource LiteLineStrongBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteRichTextEditor x:Name="Notes"
-                         Header="Notes"
-                         PlaceholderText="Write a note"
-                         HtmlChanged="OnNotesChanged" />
-```
-
-```csharp
-Notes.Html = saved;
-
-private void OnNotesChanged(object? sender, EventArgs e) => store.Save(Notes.Html);
-```
+<MoreComponents />

@@ -1,6 +1,22 @@
-<NativePreview of="ios/page-control" label="A drawing of the page control from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the page control from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+TabView {
+  WelcomePage()
+  SyncPage()
+}
+.litePages()
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use it for long lists."><Sample kind="text">{"● ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads "page 1 of 3"; people swipe up or down to change pages.
@@ -46,14 +64,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Current dot | `LiteTokens.Color.fg` |
 | Other dots | `LiteTokens.Color.lineStrong` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-TabView {
-  WelcomePage()
-  SyncPage()
-}
-.litePages()
-```
+<MoreComponents />

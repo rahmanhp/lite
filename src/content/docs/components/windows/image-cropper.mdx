@@ -1,6 +1,29 @@
-<NativePreview of="windows/image-cropper" label="A drawing of the image cropper from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the image cropper from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteImageCropper x:Name="Photo" Aspect="1" IsRound="True" />
+<Button Content="Use as photo" Click="OnUsePhoto" />
+```
+
+```csharp
+Photo.Source = new BitmapImage(new Uri(file.Path));
+
+private async void OnUsePhoto(object sender, RoutedEventArgs e)
+{
+    using var stream = await file.OpenReadAsync();
+    Save(await Photo.CropAsync(stream));
+}
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +54,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the tool."><Sample kind="button">{"Crop image"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The arrow keys move the picture, and the slider zooms.
@@ -47,21 +72,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Frame | `{ThemeResource LiteWhiteBrush}` |
 | Slider | `{ThemeResource LitePrimaryBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteImageCropper x:Name="Photo" Aspect="1" IsRound="True" />
-<Button Content="Use as photo" Click="OnUsePhoto" />
-```
-
-```csharp
-Photo.Source = new BitmapImage(new Uri(file.Path));
-
-private async void OnUsePhoto(object sender, RoutedEventArgs e)
-{
-    using var stream = await file.OpenReadAsync();
-    Save(await Photo.CropAsync(stream));
-}
-```
+<MoreComponents />

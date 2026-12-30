@@ -1,6 +1,28 @@
-<NativePreview of="windows/animated-beam" label="A drawing of the animated beam from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the animated beam from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteAnimatedBeam x:Name="Flow">
+  <StackPanel Orientation="Horizontal" Spacing="80">
+    <local:FilesIcon lite:LiteAnimatedBeam.End="files" />
+    <local:AppIcon lite:LiteAnimatedBeam.End="app" />
+    <local:TeamIcon lite:LiteAnimatedBeam.End="team" />
+  </StackPanel>
+</lite:LiteAnimatedBeam>
+```
+
+```csharp
+Flow.Beams = [new("files", "app", 40), new("app", "team")];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +54,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Join things that have nothing to do with each other."><Sample kind="text">{"Price → Weather"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator skips the lines, so describe the picture as a whole.
@@ -47,20 +71,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Line | `{ThemeResource LiteLineBrush}` |
 | Light | `{ThemeResource LiteLinkBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteAnimatedBeam x:Name="Flow">
-  <StackPanel Orientation="Horizontal" Spacing="80">
-    <local:FilesIcon lite:LiteAnimatedBeam.End="files" />
-    <local:AppIcon lite:LiteAnimatedBeam.End="app" />
-    <local:TeamIcon lite:LiteAnimatedBeam.End="team" />
-  </StackPanel>
-</lite:LiteAnimatedBeam>
-```
-
-```csharp
-Flow.Beams = [new("files", "app", 40), new("app", "team")];
-```
+<MoreComponents />

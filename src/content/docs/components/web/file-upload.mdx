@@ -1,18 +1,31 @@
-<Preview label="A file upload area with one uploaded file and one in progress.">
-  <FileUploadDemo
-    id="file-upload-preview"
-    label="Attachments"
-    title="Drop files here or browse"
-    hint="PNG, JPG or PDF, up to 10 MB each"
-    remove="Remove"
-    files={[
-      { name: "report.pdf", detail: "1.2 MB" },
-      { name: "photo.png", detail: "3.4 MB", progress: 64 },
-    ]}
-  />
-</Preview>
+<LivePreview label="A file upload area with one uploaded file and one in progress.">
+  <LiveDemo>
+    <FileUploadDemo
+      id="file-upload-preview"
+      label="Attachments"
+      title="Drop files here or browse"
+      hint="PNG, JPG or PDF, up to 10 MB each"
+      remove="Remove"
+      files={[
+        { name: "report.pdf", detail: "1.2 MB" },
+        { name: "photo.png", detail: "3.4 MB", progress: 64 },
+      ]}
+    />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { FileUpload, FileUploadItem } from "@/components/ui/file-upload";
+
+<FileUpload id="files" multiple title="Drop files here or browse" onFiles={(files) => upload(files)}>
+  <FileUploadItem name="report.pdf" detail="1.2 MB" removeLabel="Remove report.pdf" onRemove={remove} />
+</FileUpload>
+```
+
+</LivePreview>
+
+<InstallBox add="file-upload" />
+
+<WhenToUse />
 
 ## States
 
@@ -23,13 +36,11 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 Each file shows its name and size; while it uploads, a Progress bar shows how far it is.
 
-## Layout
+## Do and don't
 
 - Put the list of files under the drop area, newest last.
 - Let people remove any file, and say clearly when one failed and why.
 - On phones there is no drag and drop: the whole area opens the file picker.
-
-## Content
 
 <DoDont>
   <Do caption="Say which files are allowed and how big they can be.">
@@ -40,21 +51,9 @@ Each file shows its name and size; while it uploads, a Progress bar shows how fa
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- The area is a real file input with a visible label, reachable with Tab and opened with Enter or Space.
-- Each remove button has a name that includes the file, such as "Remove report.pdf".
-- Upload progress uses Progress, so it is announced; errors are shown in text.
-
-## Code
-
-```tsx
-import { FileUpload, FileUploadItem } from "@/components/ui/file-upload";
-
-<FileUpload id="files" multiple title="Drop files here or browse" onFiles={(files) => upload(files)}>
-  <FileUploadItem name="report.pdf" detail="1.2 MB" removeLabel="Remove report.pdf" onRemove={remove} />
-</FileUpload>
-```
+## Props
 
 | Prop (FileUpload)     | Type                       | Default |
 | --------------------- | -------------------------- | ------- |
@@ -65,3 +64,11 @@ import { FileUpload, FileUploadItem } from "@/components/ui/file-upload";
 | disabled              | `boolean`                  | `false` |
 | progress (item)       | `number`                   | —       |
 | removeLabel (item)    | `string`                   | —       |
+
+## Keyboard and accessibility
+
+- The area is a real file input with a visible label, reachable with Tab and opened with Enter or Space.
+- Each remove button has a name that includes the file, such as "Remove report.pdf".
+- Upload progress uses Progress, so it is announced; errors are shown in text.
+
+<MoreComponents />

@@ -1,8 +1,25 @@
-<Preview label="Four tasks, two of them done. Run again plays the whole list." className="p-4 sm:px-6 sm:py-10">
-  <TaskListDemo />
-</Preview>
+<LivePreview label="Four tasks, two of them done. Run again plays the whole list.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <TaskListDemo />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { TaskList } from "@/components/ui/task-list";
+
+<TaskList
+  tasks={[
+    { id: "read", title: "Read the color tokens", status: "done" },
+    { id: "dark", title: "Add the dark values", status: "running", details: "tokens/color.json" },
+    { id: "test", title: "Run the tests" },
+  ]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="task-list" />
+
+<WhenToUse />
 
 ## States
 
@@ -17,13 +34,11 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Failed and Skipped: a cross with the reason, and a dash.
 - Closed: one line with the count and the task that runs now.
 
-## Layout
+## Do and don't
 
 - Keep it above Prompt Input or at the top of the reply, so it stays in view.
 - Do not change the order while it runs. Add new tasks at the end.
 - For what will happen before a yes, use Plan. For steps people do themselves, use Stepper.
-
-## Content
 
 <DoDont>
   <Do caption="Start with a verb.">
@@ -34,25 +49,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Every mark has its state in words: "Done", "Working", "Failed".
-- A change is announced as a count: "2 of 4 tasks done".
-- The header is a button that says if the list is open or closed.
-
-## Code
-
-```tsx
-import { TaskList } from "@/components/ui/task-list";
-
-<TaskList
-  tasks={[
-    { id: "read", title: "Read the color tokens", status: "done" },
-    { id: "dark", title: "Add the dark values", status: "running", details: "tokens/color.json" },
-    { id: "test", title: "Run the tests" },
-  ]}
-/>
-```
+## Props
 
 | Prop               | Type                      | Default   |
 | ------------------ | ------------------------- | --------- |
@@ -63,3 +62,11 @@ import { TaskList } from "@/components/ui/task-list";
 | labels             | `Partial<Labels>`         | English   |
 
 The `status` of a task is `"pending"`, `"running"`, `"waiting"`, `"done"`, `"error"` or `"skipped"`.
+
+## Keyboard and accessibility
+
+- Every mark has its state in words: "Done", "Working", "Failed".
+- A change is announced as a count: "2 of 4 tasks done".
+- The header is a button that says if the list is open or closed.
+
+<MoreComponents />

@@ -1,8 +1,22 @@
-<Preview label="Move the mouse over the card.">
-  <TiltCardDemo />
-</Preview>
+<LivePreview label="Move the mouse over the card.">
+  <LiveDemo>
+    <TiltCardDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { TiltCard } from "@/components/ui/tilt-card";
+
+<TiltCard className="w-64">
+  <img src={src} alt="Hills at dawn" />
+  <div className="p-4">…</div>
+</TiltCard>
+```
+
+</LivePreview>
+
+<InstallBox add="tilt-card" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -18,23 +32,18 @@
 - For one thing people look at: a photo, a ticket, a membership card.
 - Not for a form or a long text. Both are hard to use when they move.
 
-## Accessibility
+<PromptSection />
 
-- It only leans for a mouse. On touch screens and with reduced motion the card lies flat.
-- If the card leads somewhere, put a real link in it.
-
-## Code
-
-```tsx
-import { TiltCard } from "@/components/ui/tilt-card";
-
-<TiltCard className="w-64">
-  <img src={src} alt="Hills at dawn" />
-  <div className="p-4">…</div>
-</TiltCard>
-```
+## Props
 
 | Prop  | Type               | Default |
 | ----- | ------------------ | ------- |
 | max   | `number` (degrees) | `8`     |
 | glare | `boolean`          | `true`  |
+
+## Keyboard and accessibility
+
+- It only leans for a mouse. On touch screens and with reduced motion the card lies flat.
+- If the card leads somewhere, put a real link in it.
+
+<MoreComponents />

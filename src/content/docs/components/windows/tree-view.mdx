@@ -1,6 +1,27 @@
-<NativePreview of="windows/tree-view" label="A drawing of the tree view from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the tree view from the Lite Windows UI Kit.">
+
+```xml
+<TreeView CanDragItems="False" ItemInvoked="OnOpenFile">
+  <TreeView.RootNodes>
+    <TreeViewNode Content="src" IsExpanded="True">
+      <TreeViewNode.Children>
+        <TreeViewNode Content="button.tsx" />
+      </TreeViewNode.Children>
+    </TreeViewNode>
+    <TreeViewNode Content="README.md" />
+  </TreeView.RootNodes>
+</TreeView>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Show how it is stored."><Sample kind="text">{"tbl_invoices › fy26"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the level of a row, and whether it is open.
@@ -48,19 +71,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Name | `{ThemeResource LiteFgBrush}` |
 | Icon | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<TreeView CanDragItems="False" ItemInvoked="OnOpenFile">
-  <TreeView.RootNodes>
-    <TreeViewNode Content="src" IsExpanded="True">
-      <TreeViewNode.Children>
-        <TreeViewNode Content="button.tsx" />
-      </TreeViewNode.Children>
-    </TreeViewNode>
-    <TreeViewNode Content="README.md" />
-  </TreeView.RootNodes>
-</TreeView>
-```
+<MoreComponents />

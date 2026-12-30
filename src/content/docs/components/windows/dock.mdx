@@ -1,6 +1,27 @@
-<NativePreview of="windows/dock" label="A drawing of the dock from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the dock from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteDock x:Name="Tools" HorizontalAlignment="Center" />
+```
+
+```csharp
+Tools.Items =
+[
+    new("Home", "\uE80F", () => Open("home"), IsActive: true),
+    new("Messages", "\uE8BD", () => Open("messages"), Badge: 3),
+    new("Trash", "\uE74D", () => Open("trash"), IsSeparated: true),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Fill it with everything."><Sample kind="text">{"14 icons in one row"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the name of an icon, whether it is open and how much is new.
@@ -50,19 +73,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Dot of the open one | `{ThemeResource LitePrimaryBrush}` |
 | Badge | `{ThemeResource LiteDangerSolidBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteDock x:Name="Tools" HorizontalAlignment="Center" />
-```
-
-```csharp
-Tools.Items =
-[
-    new("Home", "\uE80F", () => Open("home"), IsActive: true),
-    new("Messages", "\uE8BD", () => Open("messages"), Badge: 3),
-    new("Trash", "\uE74D", () => Open("trash"), IsSeparated: true),
-];
-```
+<MoreComponents />

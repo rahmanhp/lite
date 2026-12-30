@@ -1,6 +1,24 @@
-<NativePreview of="android/bento-grid" label="A drawing of the bento grid from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the bento grid from the Lite Android UI Kit.">
+
+```kotlin
+LiteBentoGrid {
+  LiteBentoCard("Plans that adapt", description = "Change one date and the rest follows.", columns = 2) {
+    CalendarPicture()
+  }
+  LiteBentoCard("Works offline", icon = Icons.Outlined.WifiOff)
+  LiteBentoCard("Private", onClick = onOpenPrivacy)
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use a word that says nothing."><Sample kind="text">{"Powerful"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Titles are headings, so people can jump from card to card.
@@ -51,16 +71,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Title | `colors.fg` |
 | Text | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteBentoGrid {
-  LiteBentoCard("Plans that adapt", description = "Change one date and the rest follows.", columns = 2) {
-    CalendarPicture()
-  }
-  LiteBentoCard("Works offline", icon = Icons.Outlined.WifiOff)
-  LiteBentoCard("Private", onClick = onOpenPrivacy)
-}
-```
+<MoreComponents />

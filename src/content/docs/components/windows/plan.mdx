@@ -1,6 +1,38 @@
-<NativePreview of="windows/plan" label="A drawing of the plan from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the plan from the Lite Windows UI Kit.">
+
+```xml
+<lite:LitePlan x:Name="Plan"
+               Title="Move the shop to a new server"
+               Note="About an hour"
+               CanEdit="True"
+               StartClick="OnStart"
+               EditClick="OnEdit" />
+```
+
+```csharp
+Plan.Steps =
+[
+    new("Copy the data", "About 2 GB, the shop stays open"),
+    new("Test every page"),
+    new("Switch the address"),
+];
+
+private void OnStart(object? sender, EventArgs e)
+{
+    Plan.Status = LitePlanStatus.Approved;
+    agent.Start();
+}
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +63,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Describe the work in general."><Sample kind="text">{"Implementation"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the number of a step with its text.
@@ -50,30 +84,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Details | `{ThemeResource LiteFgMutedBrush}` |
 | Start | `{ThemeResource LitePrimaryBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LitePlan x:Name="Plan"
-               Title="Move the shop to a new server"
-               Note="About an hour"
-               CanEdit="True"
-               StartClick="OnStart"
-               EditClick="OnEdit" />
-```
-
-```csharp
-Plan.Steps =
-[
-    new("Copy the data", "About 2 GB, the shop stays open"),
-    new("Test every page"),
-    new("Switch the address"),
-];
-
-private void OnStart(object? sender, EventArgs e)
-{
-    Plan.Status = LitePlanStatus.Approved;
-    agent.Start();
-}
-```
+<MoreComponents />

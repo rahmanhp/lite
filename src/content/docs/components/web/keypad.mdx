@@ -1,8 +1,19 @@
-<Preview label="A PIN of four digits.">
-  <KeypadDemo />
-</Preview>
+<LivePreview label="A PIN of four digits.">
+  <LiveDemo>
+    <KeypadDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Keypad } from "@/components/ui/keypad";
+
+<Keypad aria-label="PIN" length={4} value={pin} onValueChange={setPin} onComplete={check} invalid={wrong} />
+```
+
+</LivePreview>
+
+<InstallBox add="keypad" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -19,19 +30,9 @@
 - Say which code you ask for: “Enter your 4-digit PIN”.
 - After a wrong code, say how many tries are left.
 
-## Accessibility
+<PromptSection />
 
-- The number keys and Backspace of a real keyboard work while the focus is on the keypad.
-- Screen readers hear how many digits are in, never which ones.
-- A wrong code shakes and turns red. Say it in words too.
-
-## Code
-
-```tsx
-import { Keypad } from "@/components/ui/keypad";
-
-<Keypad aria-label="PIN" length={4} value={pin} onValueChange={setPin} onComplete={check} invalid={wrong} />
-```
+## Props
 
 | Prop          | Type                      | Default |
 | ------------- | ------------------------- | ------- |
@@ -44,3 +45,11 @@ import { Keypad } from "@/components/ui/keypad";
 | extraKey      | `ReactNode`               | —       |
 | disabled      | `boolean`                 | `false` |
 | labels        | `Partial<Labels>`         | English |
+
+## Keyboard and accessibility
+
+- The number keys and Backspace of a real keyboard work while the focus is on the keypad.
+- Screen readers hear how many digits are in, never which ones.
+- A wrong code shakes and turns red. Say it in words too.
+
+<MoreComponents />

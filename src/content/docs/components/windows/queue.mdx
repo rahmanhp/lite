@@ -1,6 +1,28 @@
-<NativePreview of="windows/queue" label="A drawing of the queue from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the queue from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteQueue x:Name="Waiting"
+                CanSendNow="True"
+                CanEdit="True"
+                SendNowClick="OnSendNow"
+                EditClick="OnEdit" />
+```
+
+```csharp
+Waiting.Items = [.. Waiting.Items, new(Guid.NewGuid().ToString(), Prompt.Text)];
+
+private void OnSendNow(object? sender, LiteQueueItem item) => chat.Send(item.Text);
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Rewrite the message for them."><Sample kind="text">{"User wants a mobile test"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The order can be changed without dragging, with Move up and Move down.
@@ -49,20 +73,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Handle and count | `{ThemeResource LiteFgMutedBrush}` |
 | Border | `{ThemeResource LiteLineBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteQueue x:Name="Waiting"
-                CanSendNow="True"
-                CanEdit="True"
-                SendNowClick="OnSendNow"
-                EditClick="OnEdit" />
-```
-
-```csharp
-Waiting.Items = [.. Waiting.Items, new(Guid.NewGuid().ToString(), Prompt.Text)];
-
-private void OnSendNow(object? sender, LiteQueueItem item) => chat.Send(item.Text);
-```
+<MoreComponents />

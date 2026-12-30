@@ -93,22 +93,6 @@ export function CategoryBody({ entry, tags: { h2: H2, p: P } }: { entry: DocEntr
 }
 
 /**
- * The lead preview of a native component page: the component's tile drawing, drawn larger on the docs `Preview`
- * stage. It is a picture (the native control can't run on the web), so the drawing is hidden and `label` names it.
- */
-export function NativePreview({ of, label }: { of: string; label: string }) {
-  return (
-    <figure className="mt-5" aria-label={label}>
-      <div className="flex min-h-56 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface px-6 py-10">
-        <div aria-hidden="true" inert className="flex scale-150 items-center justify-center">
-          {PREVIEWS[of]}
-        </div>
-      </div>
-    </figure>
-  );
-}
-
-/**
  * Example text inside a native Do or Don't: a label drawn as the control would show it (`button`, `field`, `title`) or
  * as plain text. Only the words matter, so the drawing stays simple.
  */

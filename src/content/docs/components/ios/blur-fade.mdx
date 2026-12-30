@@ -1,6 +1,22 @@
-<NativePreview of="ios/blur-fade" label="A drawing of the blur fade from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the blur fade from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
+  LiteBlurFade(delay: Double(index) * 0.08) {
+    PhotoCard(photo)
+  }
+}
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Hold back what people came for."><Sample kind="text">{"Pay now"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The content is there for VoiceOver from the start.
@@ -46,14 +64,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | --- | --- |
 | Movement | `LiteTokens.Spring.gentle` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
-  LiteBlurFade(delay: Double(index) * 0.08) {
-    PhotoCard(photo)
-  }
-}
-```
+<MoreComponents />

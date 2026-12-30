@@ -1,6 +1,26 @@
-<NativePreview of="windows/org-chart" label="A drawing of the org chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the org chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteOrgChart x:Name="Team" CanSelect="True" PersonClick="OnPerson" />
+```
+
+```csharp
+Team.Root = new(new("ratna", "Ratna Dewanti", "Chief executive"),
+[
+    new(new("budi", "Budi Santoso", "Head of engineering")),
+    new(new("citra", "Citra Lestari", "Head of product")),
+]);
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Give the grade."><Sample kind="text">{"L7"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the name, the role and the number of people in the team.
@@ -49,18 +71,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Lines | `{ThemeResource LiteLineStrongBrush}` |
 | Role | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteOrgChart x:Name="Team" CanSelect="True" PersonClick="OnPerson" />
-```
-
-```csharp
-Team.Root = new(new("ratna", "Ratna Dewanti", "Chief executive"),
-[
-    new(new("budi", "Budi Santoso", "Head of engineering")),
-    new(new("citra", "Citra Lestari", "Head of product")),
-]);
-```
+<MoreComponents />

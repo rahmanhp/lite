@@ -1,6 +1,26 @@
-<NativePreview of="android/search-input" label="A drawing of the search input from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the search input from the Lite Android UI Kit.">
+
+```kotlin
+var query by remember { mutableStateOf("") }
+
+LiteSearchInput(
+  value = query,
+  onValueChange = { query = it },
+  placeholder = "Search orders",
+  onSearch = { orders.search(it) },
+  loading = orders.isLoading,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave people guessing."><Sample kind="field">{"Type here…"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the field with its name, and the clear button has a name too.
@@ -48,18 +70,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Icon and placeholder | `colors.fgMuted` |
 | Focus | `colors.ring` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var query by remember { mutableStateOf("") }
-
-LiteSearchInput(
-  value = query,
-  onValueChange = { query = it },
-  placeholder = "Search orders",
-  onSearch = { orders.search(it) },
-  loading = orders.isLoading,
-)
-```
+<MoreComponents />

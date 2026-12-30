@@ -1,10 +1,25 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="Visitors from January to June.">
-  <AreaChart {...demo.area} />
-</Preview>
+<LivePreview label="Visitors from January to June.">
+  <LiveDemo>
+    <AreaChart {...demo.area} />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { AreaChart } from "@/components/ui/area-chart";
+
+<AreaChart
+  title="Visitors"
+  series={["This year", "Last year"]}
+  data={[{ label: "Jan", values: [4200, 3100] }, { label: "Feb", values: [5100, 3600] }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="area-chart" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -30,22 +45,9 @@ Series take their color from their place, always in the same order. The order wa
 - Put time on the horizontal axis, oldest first.
 - Start at zero. The chart always does, so a small change does not look large.
 
-## Accessibility
+<PromptSection />
 
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-
-## Code
-
-```tsx
-import { AreaChart } from "@/components/ui/area-chart";
-
-<AreaChart
-  title="Visitors"
-  series={["This year", "Last year"]}
-  data={[{ label: "Jan", values: [4200, 3100] }, { label: "Feb", values: [5100, 3600] }]}
-/>
-```
+## Props
 
 | Prop        | Type                                                     | Default   |
 | ----------- | -------------------------------------------------------- | --------- |
@@ -59,3 +61,10 @@ import { AreaChart } from "@/components/ui/area-chart";
 | locale      | `string`                                                 | `"en-US"` |
 | showTable   | `boolean`                                                | `false`   |
 | labels      | `Partial<Labels>`                                        | English   |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+<MoreComponents />

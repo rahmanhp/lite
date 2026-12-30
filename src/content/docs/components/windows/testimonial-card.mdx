@@ -1,6 +1,22 @@
-<NativePreview of="windows/testimonial-card" label="A drawing of the testimonial card from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the testimonial card from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteTestimonialCard x:Name="Quote" Quote="We plan in one hour now, not five." Rating="5" />
+```
+
+```csharp
+Quote.Person = new("ayu", "Ayu Pratama", "Head of design, Northwind");
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Quote praise that says nothing."><Sample kind="text">{"Great product!"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the quote first, then the person in one go.
@@ -49,14 +67,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Quote | `{ThemeResource LiteFgBrush}` |
 | Job and company | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteTestimonialCard x:Name="Quote" Quote="We plan in one hour now, not five." Rating="5" />
-```
-
-```csharp
-Quote.Person = new("ayu", "Ayu Pratama", "Head of design, Northwind");
-```
+<MoreComponents />

@@ -1,6 +1,19 @@
-<NativePreview of="ios/progress-view" label="A drawing of the progress view from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the progress view from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+ProgressView("Uploading 3 photos", value: progress)
+  .progressViewStyle(.lite)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +44,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use vague text."><Sample kind="text">{"Please wait…"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the label and the percent done.
@@ -46,11 +61,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Bar | `LiteTokens.Color.primary` |
 | Track | `LiteTokens.Color.muted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-ProgressView("Uploading 3 photos", value: progress)
-  .progressViewStyle(.lite)
-```
+<MoreComponents />

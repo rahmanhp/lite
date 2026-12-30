@@ -1,10 +1,24 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="Test scores of two phones.">
-  <RadarChart {...demo.radar} />
-</Preview>
+<LivePreview label="Test scores of two phones.">
+  <LiveDemo>
+    <RadarChart {...demo.radar} />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { RadarChart } from "@/components/ui/radar-chart";
+
+<RadarChart
+  title="Phone comparison"
+  max={10}
+  series={["Phone A", "Phone B"]}
+  data={[{ label: "Camera", values: [9, 7] }, { label: "Battery", values: [6, 9] }, { label: "Screen", values: [8, 8] }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="radar-chart" />
 
 ## When to use
 
@@ -21,23 +35,9 @@ Series take their color from their place, always in the same order. The order wa
 - Keep the names of the measures to one word.
 - Turn measures around so that further out is always better.
 
-## Accessibility
+<PromptSection />
 
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-
-## Code
-
-```tsx
-import { RadarChart } from "@/components/ui/radar-chart";
-
-<RadarChart
-  title="Phone comparison"
-  max={10}
-  series={["Phone A", "Phone B"]}
-  data={[{ label: "Camera", values: [9, 7] }, { label: "Battery", values: [6, 9] }, { label: "Screen", values: [8, 8] }]}
-/>
-```
+## Props
 
 | Prop        | Type                                                     | Default        |
 | ----------- | -------------------------------------------------------- | -------------- |
@@ -50,3 +50,10 @@ import { RadarChart } from "@/components/ui/radar-chart";
 | locale      | `string`                                                 | `"en-US"`      |
 | showTable   | `boolean`                                                | `false`        |
 | labels      | `Partial<Labels>`                                        | English        |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+<MoreComponents />

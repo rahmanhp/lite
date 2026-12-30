@@ -1,10 +1,27 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="Orders from new and returning customers, side by side.">
-  <BarChart {...demo.bar} />
-</Preview>
+<LivePreview label="Orders from new and returning customers, side by side.">
+  <LiveDemo>
+    <BarChart {...demo.bar} />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { BarChart } from "@/components/ui/bar-chart";
+
+<BarChart
+  layout="stacked"
+  title="Revenue by plan"
+  format={{ style: "currency", currency: "USD" }}
+  series={["Starter", "Team"]}
+  data={[{ label: "Jan", values: [2400, 4100] }, { label: "Feb", values: [2600, 4600] }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="bar-chart" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -26,24 +43,9 @@ Series take their color from their place, always in the same order. The order wa
 - Use up to four series side by side; more bars get too thin to compare.
 - Put the most important series first. In a stack it sits on the baseline, where it is easiest to compare.
 
-## Accessibility
+<PromptSection />
 
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-
-## Code
-
-```tsx
-import { BarChart } from "@/components/ui/bar-chart";
-
-<BarChart
-  layout="stacked"
-  title="Revenue by plan"
-  format={{ style: "currency", currency: "USD" }}
-  series={["Starter", "Team"]}
-  data={[{ label: "Jan", values: [2400, 4100] }, { label: "Feb", values: [2600, 4600] }]}
-/>
-```
+## Props
 
 | Prop        | Type                                                     | Default     |
 | ----------- | -------------------------------------------------------- | ----------- |
@@ -57,3 +59,10 @@ import { BarChart } from "@/components/ui/bar-chart";
 | locale      | `string`                                                 | `"en-US"`   |
 | showTable   | `boolean`                                                | `false`     |
 | labels      | `Partial<Labels>`                                        | English     |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+<MoreComponents />

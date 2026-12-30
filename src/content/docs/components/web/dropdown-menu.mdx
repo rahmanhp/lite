@@ -1,18 +1,37 @@
-<Preview label="A More actions button that opens a menu with Edit, Duplicate, Share, Archive and Delete.">
-  <DropdownMenu>
-    <DropdownMenuTrigger asChild><IconButton variant="secondary" aria-label="More actions"><MoreIcon /></IconButton></DropdownMenuTrigger>
-    <DropdownMenuContent>
-      <DropdownMenuItem><EditIcon />Edit<DropdownMenuShortcut>⌘E</DropdownMenuShortcut></DropdownMenuItem>
-      <DropdownMenuItem><CopyIcon />Duplicate<DropdownMenuShortcut>⌘D</DropdownMenuShortcut></DropdownMenuItem>
-      <DropdownMenuItem><ShareIcon />Share</DropdownMenuItem>
-      <DropdownMenuItem disabled><ArchiveIcon />Archive</DropdownMenuItem>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem tone="danger"><TrashIcon />Delete</DropdownMenuItem>
-    </DropdownMenuContent>
-  </DropdownMenu>
-</Preview>
+<LivePreview label="A More actions button that opens a menu with Edit, Duplicate, Share, Archive and Delete.">
+  <LiveDemo>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild><IconButton variant="secondary" aria-label="More actions"><MoreIcon /></IconButton></DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem><EditIcon />Edit<DropdownMenuShortcut>⌘E</DropdownMenuShortcut></DropdownMenuItem>
+        <DropdownMenuItem><CopyIcon />Duplicate<DropdownMenuShortcut>⌘D</DropdownMenuShortcut></DropdownMenuItem>
+        <DropdownMenuItem><ShareIcon />Share</DropdownMenuItem>
+        <DropdownMenuItem disabled><ArchiveIcon />Archive</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem tone="danger"><TrashIcon />Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <IconButton aria-label="More actions"><DotsThreeHorizontalStrokeIcon /></IconButton>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem onSelect={edit}>Edit</DropdownMenuItem>
+    <DropdownMenuItem tone="danger" onSelect={remove}>Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+</LivePreview>
+
+<InstallBox add="dropdown-menu" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -33,12 +52,10 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 Items highlight on hover and keyboard focus. Disabled items stay in place, so the menu keeps its shape. Danger items use `color/danger` for actions that delete.
 
-## Layout
+## Do and don't
 
 - Group related items and split groups with a separator; put destructive items last.
 - Keep menus to about seven items; for more, add labels or use a Command.
-
-## Content
 
 <DoDont>
   <Do caption="Start each item with a verb, in sentence case.">
@@ -55,27 +72,9 @@ Items highlight on hover and keyboard focus. Disabled items stay in place, so th
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- The trigger has `aria-haspopup` and `aria-expanded`; Enter, Space or Arrow Down opens the menu.
-- The arrow keys move between items, typing jumps to an item, Escape closes and returns focus.
-- Shortcuts are shown for reference; wire them up separately.
-
-## Code
-
-```tsx
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-
-<DropdownMenu>
-  <DropdownMenuTrigger asChild>
-    <IconButton aria-label="More actions"><DotsThreeHorizontalStrokeIcon /></IconButton>
-  </DropdownMenuTrigger>
-  <DropdownMenuContent>
-    <DropdownMenuItem onSelect={edit}>Edit</DropdownMenuItem>
-    <DropdownMenuItem tone="danger" onSelect={remove}>Delete</DropdownMenuItem>
-  </DropdownMenuContent>
-</DropdownMenu>
-```
+## Props
 
 | Prop                 | Type                             | Default     |
 | -------------------- | -------------------------------- | ----------- |
@@ -83,3 +82,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 | tone (item)          | `"default" \| "danger"`          | `"default"` |
 | onSelect (item)      | `(event) => void`                | —           |
 | disabled (item)      | `boolean`                        | `false`     |
+
+## Keyboard and accessibility
+
+- The trigger has `aria-haspopup` and `aria-expanded`; Enter, Space or Arrow Down opens the menu.
+- The arrow keys move between items, typing jumps to an item, Escape closes and returns focus.
+- Shortcuts are shown for reference; wire them up separately.
+
+<MoreComponents />

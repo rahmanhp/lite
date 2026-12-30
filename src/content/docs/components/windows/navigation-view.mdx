@@ -1,6 +1,24 @@
-<NativePreview of="windows/navigation-view" label="A drawing of the navigation view from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the navigation view from the Lite Windows UI Kit.">
+
+```xml
+<NavigationView PaneDisplayMode="Left" IsSettingsVisible="True">
+  <NavigationView.MenuItems>
+    <NavigationViewItem Content="Home" Icon="Home" />
+    <NavigationViewItem Content="Documents" Icon="Document" />
+  </NavigationView.MenuItems>
+  <Frame x:Name="ContentFrame" />
+</NavigationView>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +48,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Put actions with destinations."><Sample kind="text">{"Home · Sign out"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each item with its selection; the pane button has a name.
@@ -47,16 +67,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Selected item | `{ThemeResource LiteMutedBrush}` |
 | Icon size | `LitePlatformIconNav` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<NavigationView PaneDisplayMode="Left" IsSettingsVisible="True">
-  <NavigationView.MenuItems>
-    <NavigationViewItem Content="Home" Icon="Home" />
-    <NavigationViewItem Content="Documents" Icon="Document" />
-  </NavigationView.MenuItems>
-  <Frame x:Name="ContentFrame" />
-</NavigationView>
-```
+<MoreComponents />

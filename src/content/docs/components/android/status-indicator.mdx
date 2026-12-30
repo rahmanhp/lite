@@ -1,6 +1,20 @@
-<NativePreview of="android/status-indicator" label="A drawing of the status indicator from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the status indicator from the Lite Android UI Kit.">
+
+```kotlin
+LiteStatusIndicator("Online", tone = LiteDataTone.Green, pulse = true)
+LiteStatusIndicator("Slow", tone = LiteDataTone.Amber)
+LiteStatusIndicator("Away", small = true)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the color."><Sample kind="text">{"Green"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the word, also when only the dot shows.
@@ -50,12 +66,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Bad | `colors.danger` |
 | Text | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteStatusIndicator("Online", tone = LiteDataTone.Green, pulse = true)
-LiteStatusIndicator("Slow", tone = LiteDataTone.Amber)
-LiteStatusIndicator("Away", small = true)
-```
+<MoreComponents />

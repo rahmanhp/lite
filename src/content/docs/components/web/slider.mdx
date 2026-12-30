@@ -1,8 +1,28 @@
-<Preview label="A volume slider set to 60.">
-  <Slider className="w-64" defaultValue={[60]} thumbLabels={["Volume"]} />
-</Preview>
+<LivePreview label="A volume and a price range slider.">
+  <LiveDemo>
+    <div className="flex w-full max-w-80 flex-col gap-8">
+      <div className="flex flex-col gap-3">
+        <span className="text-small font-medium text-fg">Volume</span>
+        <Slider defaultValue={[60]} thumbLabels={["Volume"]} />
+      </div>
+      <div className="flex flex-col gap-3">
+        <span className="text-small font-medium text-fg">Price range</span>
+        <Slider defaultValue={[20, 75]} thumbLabels={["Lowest price", "Highest price"]} />
+      </div>
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Slider } from "@/components/ui/slider";
+
+<Slider defaultValue={[20, 80]} thumbLabels={["Minimum price", "Maximum price"]} />
+```
+
+</LivePreview>
+
+<InstallBox add="slider" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -23,7 +43,10 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   <Slider className="w-56" defaultValue={[50]} thumbLabels={["Opacity, disabled"]} disabled />
 </Preview>
 
-## Layout
+## Do and don't
+
+- Label the slider and, if it helps, its ends, such as "Quiet" and "Loud".
+- Pick a step that matches what people need: 1 for percent, 5 or 10 for coarse settings.
 
 <DoDont>
   <Do caption="Show the value next to the slider when the exact number matters.">
@@ -37,24 +60,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Content
+<PromptSection />
 
-- Label the slider and, if it helps, its ends, such as "Quiet" and "Loud".
-- Pick a step that matches what people need: 1 for percent, 5 or 10 for coarse settings.
-
-## Accessibility
-
-- Every thumb needs a name: pass one string per thumb in `thumbLabels`.
-- The arrow keys move by one step, Page Up and Page Down by more, Home and End to the ends.
-- The current value is announced as people move it.
-
-## Code
-
-```tsx
-import { Slider } from "@/components/ui/slider";
-
-<Slider defaultValue={[20, 80]} thumbLabels={["Minimum price", "Maximum price"]} />
-```
+## Props
 
 | Prop          | Type                         | Default |
 | ------------- | ---------------------------- | ------- |
@@ -65,3 +73,11 @@ import { Slider } from "@/components/ui/slider";
 | min / max     | `number`                     | `0` / `100` |
 | step          | `number`                     | `1`     |
 | disabled      | `boolean`                    | `false` |
+
+## Keyboard and accessibility
+
+- Every thumb needs a name: pass one string per thumb in `thumbLabels`.
+- The arrow keys move by one step, Page Up and Page Down by more, Home and End to the ends.
+- The current value is announced as people move it.
+
+<MoreComponents />

@@ -1,6 +1,31 @@
-<NativePreview of="windows/transfer-list" label="A drawing of the transfer list from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the transfer list from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteTransferList x:Name="Columns"
+                       AvailableTitle="Hidden"
+                       ChosenTitle="Shown"
+                       ChosenIdsChanged="OnColumnsChanged" />
+```
+
+```csharp
+Columns.Items =
+[
+    new("name", "Name", IsEnabled: false),
+    new("size", "Size"),
+    new("owner", "Owner", "Who made it"),
+];
+Columns.ChosenIds = ["name", "size"];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +56,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave them general."><Sample kind="text">{"List 1, List 2"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The buttons say what they do: “Move selected to Shown”.
@@ -49,23 +76,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Selected row | `{ThemeResource LitePrimarySubtleBrush}` |
 | Count | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteTransferList x:Name="Columns"
-                       AvailableTitle="Hidden"
-                       ChosenTitle="Shown"
-                       ChosenIdsChanged="OnColumnsChanged" />
-```
-
-```csharp
-Columns.Items =
-[
-    new("name", "Name", IsEnabled: false),
-    new("size", "Size"),
-    new("owner", "Owner", "Who made it"),
-];
-Columns.ChosenIds = ["name", "size"];
-```
+<MoreComponents />

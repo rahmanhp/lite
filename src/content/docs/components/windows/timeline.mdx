@@ -1,6 +1,27 @@
-<NativePreview of="windows/timeline" label="A drawing of the timeline from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the timeline from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteTimeline x:Name="Order" />
+```
+
+```csharp
+Order.Items =
+[
+    new("Order placed", "Mon 9:12", "We sent the receipt by email."),
+    new("On its way", "Tue 8:05", State: LiteTimelineState.Current),
+    new("Delivered", State: LiteTimelineState.Upcoming),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the name of a status."><Sample kind="text">{"STATUS_IN_TRANSIT"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each item in one go: its title, its state, the time and the details.
@@ -49,19 +72,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Line | `{ThemeResource LiteLineStrongBrush}` |
 | Time and details | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteTimeline x:Name="Order" />
-```
-
-```csharp
-Order.Items =
-[
-    new("Order placed", "Mon 9:12", "We sent the receipt by email."),
-    new("On its way", "Tue 8:05", State: LiteTimelineState.Current),
-    new("Delivered", State: LiteTimelineState.Upcoming),
-];
-```
+<MoreComponents />

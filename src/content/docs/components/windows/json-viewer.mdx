@@ -1,6 +1,18 @@
-<NativePreview of="windows/json-viewer" label="A drawing of the JSON viewer from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the JSON viewer from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteJsonViewer Title="order.json" Json="{x:Bind Response, Mode=OneWay}" OpenLevels="2" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +44,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the format."><Sample kind="title">{"JSON data"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every object and list is a button. Narrator says whether it is open and how many items it has.
@@ -51,10 +65,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Signs | `{ThemeResource LiteFgMutedBrush}` |
 | Background | `{ThemeResource LiteSurfaceBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteJsonViewer Title="order.json" Json="{x:Bind Response, Mode=OneWay}" OpenLevels="2" />
-```
+<MoreComponents />

@@ -1,6 +1,20 @@
-<NativePreview of="ios/sheet" label="A drawing of the sheet from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the sheet from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+.liteSheet(isPresented: $composing, detents: [.medium, .large]) {
+  NewNoteView()
+}
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Leave people without a clear way to finish."><Sample kind="text">{"Close"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Focus moves into the sheet, and the escape gesture (two-finger Z) closes it.
@@ -47,12 +63,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Corner | `LiteTokens.Platform.radiusSheet` |
 | Scrim | `LiteTokens.Color.materialScrim` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-.liteSheet(isPresented: $composing, detents: [.medium, .large]) {
-  NewNoteView()
-}
-```
+<MoreComponents />

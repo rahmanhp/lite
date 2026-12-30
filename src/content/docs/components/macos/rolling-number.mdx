@@ -1,6 +1,19 @@
-<NativePreview of="macos/rolling-number" label="A drawing of the rolling number from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the rolling number from the Lite macOS UI Kit.">
+
+```swift
+LiteRollingNumber(sales.formatted(.currency(code: "USD").precision(.fractionLength(0))))
+  .font(LiteTokens.TextStyle.h1.font)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +43,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the raw value."><Sample kind="title">{"1284.0000"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the whole number once, not each digit.
@@ -44,11 +59,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | --- | --- |
 | Text | `LiteTokens.Color.fg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-LiteRollingNumber(sales.formatted(.currency(code: "USD").precision(.fractionLength(0))))
-  .font(LiteTokens.TextStyle.h1.font)
-```
+<MoreComponents />

@@ -1,11 +1,22 @@
-<Preview label="An amount in US dollars.">
-  <div className="flex w-full max-w-60 flex-col gap-1.5">
-    <Label htmlFor="currency-price">Price</Label>
-    <CurrencyInput id="currency-price" currency="USD" defaultValue={1250} />
-  </div>
-</Preview>
+<LivePreview label="An amount in US dollars.">
+  <LiveDemo>
+    <div className="flex w-full max-w-60 flex-col gap-1.5">
+      <Label htmlFor="currency-price">Price</Label>
+      <CurrencyInput id="currency-price" currency="USD" defaultValue={1250} />
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { CurrencyInput } from "@/components/ui/currency-input";
+
+<CurrencyInput aria-label="Price" currency="IDR" locale="id-ID" decimals={0} value={price} onValueChange={setPrice} />
+```
+
+</LivePreview>
+
+<InstallBox add="currency-input" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -31,19 +42,9 @@
 - Name the currency in the label when a page has more than one: “Price in USD”.
 - Say the lowest and highest amount next to the field.
 
-## Accessibility
+<PromptSection />
 
-- Phones show the number keyboard.
-- The symbol is decoration, so name the currency in the label or the help text.
-- The caret stays in place while the thousands group themselves.
-
-## Code
-
-```tsx
-import { CurrencyInput } from "@/components/ui/currency-input";
-
-<CurrencyInput aria-label="Price" currency="IDR" locale="id-ID" decimals={0} value={price} onValueChange={setPrice} />
-```
+## Props
 
 | Prop          | Type                              | Default         |
 | ------------- | --------------------------------- | --------------- |
@@ -55,3 +56,11 @@ import { CurrencyInput } from "@/components/ui/currency-input";
 | min           | `number`                          | `0`             |
 | max           | `number`                          | —               |
 | size          | `"sm"` / `"md"` / `"lg"`          | `"md"`          |
+
+## Keyboard and accessibility
+
+- Phones show the number keyboard.
+- The symbol is decoration, so name the currency in the label or the help text.
+- The caret stays in place while the thousands group themselves.
+
+<MoreComponents />

@@ -1,6 +1,30 @@
-<NativePreview of="android/artifact-panel" label="A drawing of the artifact panel from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the artifact panel from the Lite Android UI Kit.">
+
+```kotlin
+LiteArtifactPanel(
+  title = "Landing page",
+  details = "Web page",
+  code = page.html,
+  writing = page.isWriting,
+  version = version,
+  versions = page.versions.size,
+  onVersionChange = { version = it },
+  onDownload = ::save,
+  onClose = { open = false },
+) {
+  LiteWebPreview("Landing page", html = page.html)
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +56,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the file format."><Sample kind="title">{"output.html"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the title as the name of the panel.
@@ -50,22 +76,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Details | `colors.fgMuted` |
 | Code | `colors.surface` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteArtifactPanel(
-  title = "Landing page",
-  details = "Web page",
-  code = page.html,
-  writing = page.isWriting,
-  version = version,
-  versions = page.versions.size,
-  onVersionChange = { version = it },
-  onDownload = ::save,
-  onClose = { open = false },
-) {
-  LiteWebPreview("Landing page", html = page.html)
-}
-```
+<MoreComponents />

@@ -1,6 +1,24 @@
-<NativePreview of="android/tool-call" label="A drawing of the tool call from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the tool call from the Lite Android UI Kit.">
+
+```kotlin
+LiteToolCall(
+  name = "Search files",
+  status = LiteToolCallStatus.Done,
+  details = "3 files",
+  input = call.input,
+  output = call.output,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the name of the function."><Sample kind="text">{"fs_search_v2()"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The result is announced once, such as “Search files, 3 files”.
@@ -50,16 +70,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Input and output | `colors.surface` |
 | Error | `colors.danger` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteToolCall(
-  name = "Search files",
-  status = LiteToolCallStatus.Done,
-  details = "3 files",
-  input = call.input,
-  output = call.output,
-)
-```
+<MoreComponents />

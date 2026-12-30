@@ -1,22 +1,7 @@
-<Preview label="Three numbers that change together.">
-  <RollingNumberDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## Content
-
-- Use it for a number that changes while people watch: a total, a score, visitors now.
-- Leave it still in long text and in tables, where movement is in the way.
-- Its size and color come from the text around it.
-
-## Accessibility
-
-- Screen readers get the number as plain text, without the digits that roll.
-- It does not announce a change. Add `role="status"` around it when people need to hear it.
-- With reduced motion the new number is there at once.
-
-## Code
+<LivePreview label="Three numbers that change together.">
+  <LiveDemo>
+    <RollingNumberDemo />
+  </LiveDemo>
 
 ```tsx
 import { RollingNumber } from "@/components/ui/rolling-number";
@@ -24,9 +9,33 @@ import { RollingNumber } from "@/components/ui/rolling-number";
 <RollingNumber value={total} format={{ style: "currency", currency: "USD" }} />
 ```
 
+</LivePreview>
+
+<InstallBox add="rolling-number" />
+
+<WhenToUse />
+
+## Content
+
+- Use it for a number that changes while people watch: a total, a score, visitors now.
+- Leave it still in long text and in tables, where movement is in the way.
+- Its size and color come from the text around it.
+
+<PromptSection />
+
+## Props
+
 | Prop           | Type                       | Default   |
 | -------------- | -------------------------- | --------- |
 | value          | `number`                   | required  |
 | format         | `Intl.NumberFormatOptions` | —         |
 | locale         | `string`                   | `"en-US"` |
 | prefix, suffix | `string`                   | —         |
+
+## Keyboard and accessibility
+
+- Screen readers get the number as plain text, without the digits that roll.
+- It does not announce a change. Add `role="status"` around it when people need to hear it.
+- With reduced motion the new number is there at once.
+
+<MoreComponents />

@@ -1,6 +1,22 @@
-<NativePreview of="macos/segmented-control" label="A drawing of the segmented control from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the segmented control from the Lite macOS UI Kit.">
+
+```swift
+Picker("View", selection: $view) {
+  Label("List", systemImage: "list.bullet").tag(Layout.list)
+  Label("Grid", systemImage: "square.grid.2x2").tag(Layout.grid)
+}
+.litePicker(.segmented)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Mix actions with views."><Sample kind="text">{"Save · Open · Grid"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads each segment with its position and state.
@@ -49,14 +67,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Label | `LiteTokens.Color.fg` |
 | Corner | `LiteTokens.Platform.radiusControl` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-Picker("View", selection: $view) {
-  Label("List", systemImage: "list.bullet").tag(Layout.list)
-  Label("Grid", systemImage: "square.grid.2x2").tag(Layout.grid)
-}
-.litePicker(.segmented)
-```
+<MoreComponents />

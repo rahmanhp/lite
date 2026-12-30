@@ -1,6 +1,25 @@
-<NativePreview of="windows/signature-pad" label="A drawing of the signature pad from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the signature pad from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteSignaturePad x:Name="Signature" SvgChanged="OnSigned" />
+```
+
+```csharp
+private void OnSigned(object? sender, EventArgs e)
+{
+    Accept.IsEnabled = Signature.Svg is not null;
+}
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Ask for a signature alone."><Sample kind="text">{"Signature required"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Type is always there for people who can’t draw.
@@ -48,17 +69,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Line to sign on | `{ThemeResource LiteLineStrongBrush}` |
 | Ink | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteSignaturePad x:Name="Signature" SvgChanged="OnSigned" />
-```
-
-```csharp
-private void OnSigned(object? sender, EventArgs e)
-{
-    Accept.IsEnabled = Signature.Svg is not null;
-}
-```
+<MoreComponents />

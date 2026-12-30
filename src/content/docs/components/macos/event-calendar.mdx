@@ -1,6 +1,25 @@
-<NativePreview of="macos/event-calendar" label="A drawing of the event calendar from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the event calendar from the Lite macOS UI Kit.">
+
+```swift
+LiteEventCalendar(
+  [
+    LiteCalendarEvent(id: "review", title: "Design review", start: tenOClock, end: noon, tone: .green, place: "Room 2"),
+    LiteCalendarEvent(id: "holiday", title: "Holiday", start: christmasEve, end: sunday, isAllDay: true),
+  ],
+  mode: .week,
+  onOpen: { opened = $0 }
+)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name only the kind."><Sample kind="text">{"Meeting"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads each day with its full date and its number of events.
@@ -49,17 +70,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Lines | `LiteTokens.Color.line` |
 | Hours | `LiteTokens.Color.fgMuted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-LiteEventCalendar(
-  [
-    LiteCalendarEvent(id: "review", title: "Design review", start: tenOClock, end: noon, tone: .green, place: "Room 2"),
-    LiteCalendarEvent(id: "holiday", title: "Holiday", start: christmasEve, end: sunday, isAllDay: true),
-  ],
-  mode: .week,
-  onOpen: { opened = $0 }
-)
-```
+<MoreComponents />

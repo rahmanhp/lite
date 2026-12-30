@@ -1,8 +1,26 @@
-<Preview label="A button that opens the picker.">
-  <EmojiPickerDemo />
-</Preview>
+<LivePreview label="A button that opens the picker.">
+  <LiveDemo>
+    <EmojiPickerDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { EmojiPicker } from "@/components/ui/emoji-picker";
+
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="secondary">Add an emoji</Button>
+  </PopoverTrigger>
+  <PopoverContent className="w-auto p-0">
+    <EmojiPicker onSelect={(emoji) => react(emoji)} />
+  </PopoverContent>
+</Popover>
+```
+
+</LivePreview>
+
+<InstallBox add="emoji-picker" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -19,29 +37,20 @@
 - Use emoji to add feeling, not to replace words.
 - Emoji look different on every system. Don't count on small details.
 
-## Accessibility
+<PromptSection />
 
-- The focus stays in the search field. The arrow keys move over the grid and Enter picks.
-- Every emoji has a name, which also shows at the bottom.
-- The groups are buttons that go to their part of the list.
-
-## Code
-
-```tsx
-import { EmojiPicker } from "@/components/ui/emoji-picker";
-
-<Popover>
-  <PopoverTrigger asChild>
-    <Button variant="secondary">Add an emoji</Button>
-  </PopoverTrigger>
-  <PopoverContent className="w-auto p-0">
-    <EmojiPicker onSelect={(emoji) => react(emoji)} />
-  </PopoverContent>
-</Popover>
-```
+## Props
 
 | Prop     | Type                      | Default   |
 | -------- | ------------------------- | --------- |
 | onSelect | `(emoji: string) => void` | required  |
 | groups   | `EmojiGroup[]`            | 576 emoji |
 | labels   | `Partial<Labels>`         | English   |
+
+## Keyboard and accessibility
+
+- The focus stays in the search field. The arrow keys move over the grid and Enter picks.
+- Every emoji has a name, which also shows at the bottom.
+- The groups are buttons that go to their part of the list.
+
+<MoreComponents />

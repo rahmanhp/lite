@@ -1,6 +1,26 @@
-<NativePreview of="windows/bullet-chart" label="A drawing of the bullet chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the bullet chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteBulletChart x:Name="Goals" Title="Goals this quarter" />
+```
+
+```csharp
+Goals.Data =
+[
+    new("New customers", 270, Target: 250, Max: 300, Ranges: [150, 225]),
+    new("Demos booked", 84, Target: 110, Max: 130, Ranges: [60, 95]),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Bullets"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -48,18 +70,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Target | `{ThemeResource LiteFgBrush}` |
 | Ranges, from low to high | `{ThemeResource LiteLineStrongBrush}`, `{ThemeResource LiteLineBrush}`, `{ThemeResource LiteMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteBulletChart x:Name="Goals" Title="Goals this quarter" />
-```
-
-```csharp
-Goals.Data =
-[
-    new("New customers", 270, Target: 250, Max: 300, Ranges: [150, 225]),
-    new("Demos booked", 84, Target: 110, Max: 130, Ranges: [60, 95]),
-];
-```
+<MoreComponents />

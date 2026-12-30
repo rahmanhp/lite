@@ -1,6 +1,21 @@
-<NativePreview of="android/text-reveal" label="A drawing of the text reveal from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the text reveal from the Lite Android UI Kit.">
+
+```kotlin
+LiteTextReveal(
+  text = "Plan the week in ten minutes",
+  style = MaterialTheme.typography.headlineLarge,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Reveal a text people wait for."><Sample kind="text">{"Payment failed"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the whole text once, not letter by letter.
@@ -44,13 +61,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | --- | --- |
 | Text | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteTextReveal(
-  text = "Plan the week in ten minutes",
-  style = MaterialTheme.typography.headlineLarge,
-)
-```
+<MoreComponents />

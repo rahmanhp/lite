@@ -1,15 +1,29 @@
-<Preview label="A collapsible list of starred files, open.">
-  <Collapsible defaultOpen className="w-full max-w-90">
-    <CollapsibleTrigger>3 starred files</CollapsibleTrigger>
-    <CollapsibleContent className="flex flex-col gap-1 rounded-md bg-surface p-3 text-small text-fg-muted">
-      <p>report.pdf</p>
-      <p>photo.png</p>
-      <p>notes.md</p>
-    </CollapsibleContent>
-  </Collapsible>
-</Preview>
+<LivePreview label="A collapsible list of starred files, open.">
+  <LiveDemo>
+    <Collapsible defaultOpen className="w-full max-w-90">
+      <CollapsibleTrigger>3 starred files</CollapsibleTrigger>
+      <CollapsibleContent className="flex flex-col gap-1 rounded-md bg-surface p-3 text-small text-fg-muted">
+        <p>report.pdf</p>
+        <p>photo.png</p>
+        <p>notes.md</p>
+      </CollapsibleContent>
+    </Collapsible>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+
+<Collapsible>
+  <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
+  <CollapsibleContent>…</CollapsibleContent>
+</Collapsible>
+```
+
+</LivePreview>
+
+<InstallBox add="collapsible" />
+
+<WhenToUse />
 
 ## States
 
@@ -36,24 +50,19 @@ A collapsible shows and hides one block. For a list of sections, use an Accordio
 
 - Say what is inside and how much: "3 starred files", "Advanced settings".
 
-## Accessibility
+<PromptSection />
 
-- The trigger is a button with `aria-expanded` and `aria-controls`.
-- Enter and Space toggle it; hidden content is removed from the page for everyone.
-
-## Code
-
-```tsx
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-
-<Collapsible>
-  <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
-  <CollapsibleContent>…</CollapsibleContent>
-</Collapsible>
-```
+## Props
 
 | Prop                 | Type                                  | Default |
 | -------------------- | ------------------------------------- | ------- |
 | open / onOpenChange  | `boolean` / `(open: boolean) => void` | —       |
 | defaultOpen          | `boolean`                             | `false` |
 | disabled             | `boolean`                             | `false` |
+
+## Keyboard and accessibility
+
+- The trigger is a button with `aria-expanded` and `aria-controls`.
+- Enter and Space toggle it; hidden content is removed from the page for everyone.
+
+<MoreComponents />

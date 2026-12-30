@@ -1,8 +1,19 @@
-<Preview label="The name of a project. Press it to edit.">
-  <InlineEditDemo className="w-full max-w-80 text-h4" />
-</Preview>
+<LivePreview label="The name of a project. Press it to edit.">
+  <LiveDemo>
+    <InlineEditDemo className="w-full max-w-80 text-h4" />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { InlineEdit } from "@/components/ui/inline-edit";
+
+<InlineEdit label="Project name" value={name} onSave={(next) => rename(next)} className="text-h4" />
+```
+
+</LivePreview>
+
+<InstallBox add="inline-edit" />
+
+<WhenToUse />
 
 ## States
 
@@ -14,7 +25,10 @@
 - When it fails, the field stays open with the new text and an error.
 - With `required`, an empty text brings the old one back.
 
-## Content
+## Do and don't
+
+- Give the empty state a hint, such as “Add a name”.
+- Keep the text on one line. For longer text, open a Dialog.
 
 <DoDont>
   <Do caption="Use it for one short text that people read more than they change.">
@@ -29,22 +43,9 @@
   </Dont>
 </DoDont>
 
-- Give the empty state a hint, such as “Add a name”.
-- Keep the text on one line. For longer text, open a Dialog.
+<PromptSection />
 
-## Accessibility
-
-- The text is a button named “Edit” with the name of the field.
-- Enter saves, Escape cancels, and the focus goes back to the text.
-- The pencil shows on hover, on focus, and always on a touch screen.
-
-## Code
-
-```tsx
-import { InlineEdit } from "@/components/ui/inline-edit";
-
-<InlineEdit label="Project name" value={name} onSave={(next) => rename(next)} className="text-h4" />
-```
+## Props
 
 | Prop         | Type                                          | Default  |
 | ------------ | --------------------------------------------- | -------- |
@@ -56,3 +57,11 @@ import { InlineEdit } from "@/components/ui/inline-edit";
 | required     | `boolean`                                     | `false`  |
 | disabled     | `boolean`                                     | `false`  |
 | labels       | `Partial<Labels>`                             | English  |
+
+## Keyboard and accessibility
+
+- The text is a button named “Edit” with the name of the field.
+- Enter saves, Escape cancels, and the focus goes back to the text.
+- The pencil shows on hover, on focus, and always on a touch screen.
+
+<MoreComponents />

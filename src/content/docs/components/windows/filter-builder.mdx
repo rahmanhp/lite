@@ -1,6 +1,28 @@
-<NativePreview of="windows/filter-builder" label="A drawing of the filter builder from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the filter builder from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteFilterBuilder x:Name="Filter" FilterChanged="OnFilterChanged" />
+```
+
+```csharp
+Filter.Fields =
+[
+    new("name", "Name"),
+    new("status", "Status", LiteFilterFieldType.Select) { Options = [("open", "Open"), ("done", "Done")] },
+    new("due", "Due date", LiteFilterFieldType.Date),
+];
+Filter.Filter = new("root") { Items = [new LiteFilterRule("1", "status", LiteFilterOperator.Is, "open")] };
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +54,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use names from the database."><Sample kind="text">{"due_at < 2027-01-31"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every part has a name: Field, Rule and Value.
@@ -49,20 +73,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Border | `{ThemeResource LiteLineBrush}` |
 | Add | `{ThemeResource LiteLinkBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteFilterBuilder x:Name="Filter" FilterChanged="OnFilterChanged" />
-```
-
-```csharp
-Filter.Fields =
-[
-    new("name", "Name"),
-    new("status", "Status", LiteFilterFieldType.Select) { Options = [("open", "Open"), ("done", "Done")] },
-    new("due", "Due date", LiteFilterFieldType.Date),
-];
-Filter.Filter = new("root") { Items = [new LiteFilterRule("1", "status", LiteFilterOperator.Is, "open")] };
-```
+<MoreComponents />

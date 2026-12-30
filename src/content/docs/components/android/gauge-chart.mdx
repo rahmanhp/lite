@@ -1,6 +1,27 @@
-<NativePreview of="android/gauge-chart" label="A drawing of the gauge chart from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the gauge chart from the Lite Android UI Kit.">
+
+```kotlin
+LiteGaugeChart(
+  title = "Page speed",
+  description = "Score out of 100",
+  value = 84.0,
+  zones = listOf(
+    LiteGaugeZone(50.0, LiteChartTone.Danger, "Slow"),
+    LiteGaugeZone(80.0, LiteChartTone.Warning, "Fair"),
+    LiteGaugeZone(100.0, LiteChartTone.Success, "Good"),
+  ),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -29,6 +50,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Number the zones."><Sample kind="title">{"Zone 3"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the title, the value and the label of the zone in one go.
@@ -47,19 +70,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Without zones | `colors.primary` |
 | Rest of the arc | `colors.muted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteGaugeChart(
-  title = "Page speed",
-  description = "Score out of 100",
-  value = 84.0,
-  zones = listOf(
-    LiteGaugeZone(50.0, LiteChartTone.Danger, "Slow"),
-    LiteGaugeZone(80.0, LiteChartTone.Warning, "Fair"),
-    LiteGaugeZone(100.0, LiteChartTone.Success, "Good"),
-  ),
-)
-```
+<MoreComponents />

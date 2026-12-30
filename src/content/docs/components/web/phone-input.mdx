@@ -1,11 +1,22 @@
-<Preview label="A phone number in Indonesia.">
-  <div className="flex w-full max-w-80 flex-col gap-1.5">
-    <Label htmlFor="phone-number">Phone number</Label>
-    <PhoneInput id="phone-number" defaultCountry="ID" suggested={["ID", "SG", "MY"]} />
-  </div>
-</Preview>
+<LivePreview label="A phone number in Indonesia.">
+  <LiveDemo>
+    <div className="flex w-full max-w-80 flex-col gap-1.5">
+      <Label htmlFor="phone-number">Phone number</Label>
+      <PhoneInput id="phone-number" defaultCountry="ID" suggested={["ID", "SG", "MY"]} />
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { PhoneInput } from "@/components/ui/phone-input";
+
+<PhoneInput id="phone" defaultCountry="ID" value={phone} onValueChange={setPhone} />
+```
+
+</LivePreview>
+
+<InstallBox add="phone-input" />
+
+<WhenToUse />
 
 ## States
 
@@ -24,19 +35,9 @@
 - Put a few likely countries first with `suggested`.
 - Say why you ask for the number, such as “For delivery updates”.
 
-## Accessibility
+<PromptSection />
 
-- The country button is named with the country and its code.
-- In the list, people search by name or by code. The arrow keys move and Enter chooses.
-- After a country is chosen, the focus goes to the number.
-
-## Code
-
-```tsx
-import { PhoneInput } from "@/components/ui/phone-input";
-
-<PhoneInput id="phone" defaultCountry="ID" value={phone} onValueChange={setPhone} />
-```
+## Props
 
 The value looks like `+628123456789`. Lite groups the digits but does not know if a number exists: check it on the server.
 
@@ -51,3 +52,11 @@ The value looks like `+628123456789`. Lite groups the digits but does not know i
 | locale         | `string`                  | `"en"`  |
 | size           | `"sm"` / `"md"` / `"lg"`  | `"md"`  |
 | labels         | `Partial<Labels>`         | English |
+
+## Keyboard and accessibility
+
+- The country button is named with the country and its code.
+- In the list, people search by name or by code. The arrow keys move and Enter chooses.
+- After a country is chosen, the focus goes to the number.
+
+<MoreComponents />

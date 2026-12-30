@@ -1,6 +1,21 @@
-<NativePreview of="android/divider" label="A drawing of the divider from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the divider from the Lite Android UI Kit.">
+
+```kotlin
+LiteHorizontalDivider()
+
+// Lined up with the text of a list
+LiteHorizontalDivider(inset = LiteSpace.S4)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +46,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Add lines everywhere."><Sample kind="text">{"─ Item ─ Item ─ Item ─"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Dividers are decorative and are not read by TalkBack.
@@ -46,13 +63,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Line | `colors.line` |
 | Thickness | `LiteBorder.Default` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteHorizontalDivider()
-
-// Lined up with the text of a list
-LiteHorizontalDivider(inset = LiteSpace.S4)
-```
+<MoreComponents />

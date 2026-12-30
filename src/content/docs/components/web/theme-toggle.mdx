@@ -1,8 +1,21 @@
-<Preview label="This one switches the theme of this site.">
-  <ThemeToggleDemo />
-</Preview>
+<LivePreview label="This one switches the theme of this site.">
+  <LiveDemo>
+    <ThemeToggleDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { ThemeToggle, useTheme } from "@/components/ui/theme-toggle";
+
+const [theme, setTheme] = useTheme();
+
+<ThemeToggle value={theme} onValueChange={setTheme} />
+```
+
+</LivePreview>
+
+<InstallBox add="theme-toggle" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -20,21 +33,9 @@
 - Put the button at the end of the header, with the other icon buttons.
 - Load the saved theme before the first paint, so the page never flashes. A small script in the `head` does that.
 
-## Accessibility
+<PromptSection />
 
-- The name of the button says what a press does: “Switch to dark”.
-- The three choices are one group of radio buttons, so the arrow keys move between them.
-- Colors change at once. Only the icon turns, and not with reduced motion.
-
-## Code
-
-```tsx
-import { ThemeToggle, useTheme } from "@/components/ui/theme-toggle";
-
-const [theme, setTheme] = useTheme();
-
-<ThemeToggle value={theme} onValueChange={setTheme} />
-```
+## Props
 
 | Prop          | Type                              | Default    |
 | ------------- | --------------------------------- | ---------- |
@@ -46,3 +47,11 @@ const [theme, setTheme] = useTheme();
 | labels        | `Partial<Labels>`                 | English    |
 
 `useTheme(storageKey)` saves the choice in the browser and writes it to `data-theme` on the page, which the Lite tokens read.
+
+## Keyboard and accessibility
+
+- The name of the button says what a press does: “Switch to dark”.
+- The three choices are one group of radio buttons, so the arrow keys move between them.
+- Colors change at once. Only the icon turns, and not with reduced motion.
+
+<MoreComponents />

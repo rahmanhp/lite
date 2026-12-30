@@ -1,6 +1,19 @@
-<NativePreview of="windows/text-reveal" label="A drawing of the text reveal from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the text reveal from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteTextReveal FontSize="40" FontWeight="SemiBold"
+                     Text="Plan the week in ten minutes" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +43,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Reveal a text people wait for."><Sample kind="text">{"Payment failed"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the whole text once, not letter by letter.
@@ -44,11 +59,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | --- | --- |
 | Text | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteTextReveal FontSize="40" FontWeight="SemiBold"
-                     Text="Plan the week in ten minutes" />
-```
+<MoreComponents />

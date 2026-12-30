@@ -1,6 +1,24 @@
-<NativePreview of="android/color-picker" label="A drawing of the color picker from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the color picker from the Lite Android UI Kit.">
+
+```kotlin
+var color by remember { mutableStateOf(Color(0xFF1A4DFF)) }
+
+LiteColorPicker(
+  color = color,
+  onColorChange = { color = it },
+  presets = listOf(Color(0xFFDC2626), Color(0xFF16A34A), Color(0xFF1A4DFF)),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use a color as the only sign."><Sample kind="text">{"Red means late"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The area and the hue can be changed without dragging.
@@ -49,16 +69,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Ring of a chosen preset | `colors.ring` |
 | Labels | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var color by remember { mutableStateOf(Color(0xFF1A4DFF)) }
-
-LiteColorPicker(
-  color = color,
-  onColorChange = { color = it },
-  presets = listOf(Color(0xFFDC2626), Color(0xFF16A34A), Color(0xFF1A4DFF)),
-)
-```
+<MoreComponents />

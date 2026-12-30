@@ -1,8 +1,19 @@
-<Preview label="Press the pictures for the names.">
-  <PresenceBarDemo />
-</Preview>
+<LivePreview label="Press the pictures for the names.">
+  <LiveDemo>
+    <PresenceBarDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { PresenceBar } from "@/components/ui/presence-bar";
+
+<PresenceBar people={people} following={following} onFollow={setFollowing} />
+```
+
+</LivePreview>
+
+<InstallBox add="presence-bar" />
+
+<WhenToUse />
 
 ## Content
 
@@ -10,18 +21,9 @@
 - Say where people are in a few words: “Page 4”.
 - Give each person the same color here and on their cursor.
 
-## Accessibility
+<PromptSection />
 
-- The bar is one button that says how many people are here. The list behind it has their names.
-- “Away” is written in the list, because a paler picture is not enough.
-
-## Code
-
-```tsx
-import { PresenceBar } from "@/components/ui/presence-bar";
-
-<PresenceBar people={people} following={following} onFollow={setFollowing} />
-```
+## Props
 
 | Prop      | Type                                                                                                                            | Default  |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------- |
@@ -30,3 +32,10 @@ import { PresenceBar } from "@/components/ui/presence-bar";
 | following | `string \| null`                                                                                                                | `null`   |
 | onFollow  | `(id: string \| null) => void`                                                                                                  | —        |
 | labels    | `Partial<Labels>`                                                                                                               | English  |
+
+## Keyboard and accessibility
+
+- The bar is one button that says how many people are here. The list behind it has their names.
+- “Away” is written in the list, because a paler picture is not enough.
+
+<MoreComponents />

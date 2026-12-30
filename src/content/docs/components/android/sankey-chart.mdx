@@ -1,6 +1,26 @@
-<NativePreview of="android/sankey-chart" label="A drawing of the Sankey chart from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the Sankey chart from the Lite Android UI Kit.">
+
+```kotlin
+LiteSankeyChart(
+  title = "From visit to result",
+  flows = listOf(
+    LiteChartFlow("Search", "Home", 420.0),
+    LiteChartFlow("Social", "Home", 310.0),
+    LiteChartFlow("Home", "Sign-up", 240.0),
+    LiteChartFlow("Home", "Left", 490.0),
+  ),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +50,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Use a title without the ends."><Sample kind="title">{"Flow data"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack finds every point as its own item and reads its name and its values.
@@ -47,18 +69,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Blocks and flows | `colors.primary` |
 | Names | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSankeyChart(
-  title = "From visit to result",
-  flows = listOf(
-    LiteChartFlow("Search", "Home", 420.0),
-    LiteChartFlow("Social", "Home", 310.0),
-    LiteChartFlow("Home", "Sign-up", 240.0),
-    LiteChartFlow("Home", "Left", 490.0),
-  ),
-)
-```
+<MoreComponents />

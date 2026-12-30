@@ -1,6 +1,33 @@
-<NativePreview of="windows/image-generation" label="A drawing of the image generation from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the image generation from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteImageGeneration x:Name="Images"
+                          Prompt="A quiet street in Kyoto at sunrise"
+                          Ratio="1.33"
+                          CanChoose="True"
+                          CanDownload="True"
+                          CanRetry="True"
+                          DownloadClick="OnDownload"
+                          RetryClick="OnRetry" />
+```
+
+```csharp
+Images.Images =
+[
+    new("1", "A street with lanterns", new BitmapImage(firstUri)),
+    new("2", "A street in the rain", Status: LiteImageStatus.Creating, Progress: 0.4),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +59,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Repeat a file name."><Sample kind="text">{"img_0042.png"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Give every image a description. Say what is really on it.
@@ -52,25 +81,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Prompt | `{ThemeResource LiteFgMutedBrush}` |
 | Error | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteImageGeneration x:Name="Images"
-                          Prompt="A quiet street in Kyoto at sunrise"
-                          Ratio="1.33"
-                          CanChoose="True"
-                          CanDownload="True"
-                          CanRetry="True"
-                          DownloadClick="OnDownload"
-                          RetryClick="OnRetry" />
-```
-
-```csharp
-Images.Images =
-[
-    new("1", "A street with lanterns", new BitmapImage(firstUri)),
-    new("2", "A street in the rain", Status: LiteImageStatus.Creating, Progress: 0.4),
-];
-```
+<MoreComponents />

@@ -1,8 +1,19 @@
-<Preview label="A voice orb with a made-up voice. Pick a state to see how it moves." className="p-4 sm:px-6 sm:py-10">
-  <VoiceOrbDemo />
-</Preview>
+<LivePreview label="A voice orb with a made-up voice. Pick a state to see how it moves.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <VoiceOrbDemo />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { VoiceOrb } from "@/components/ui/voice-orb";
+
+<VoiceOrb status="listening" stream={microphone} size="lg" showLabel />
+```
+
+</LivePreview>
+
+<InstallBox add="voice-orb" />
+
+<WhenToUse />
 
 ## States
 
@@ -18,19 +29,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Pass the microphone as `stream` while it listens, and the sound of the assistant while it speaks.
 - Show the words too, with Transcript.
 
-## Accessibility
+<PromptSection />
 
-- The state is always there in words for screen readers. `showLabel` shows it to everyone.
-- With reduced motion, the orb stands still and only the words change. Turn on `showLabel` then.
-- The orb itself is not a button. Put Mute and End next to it.
-
-## Code
-
-```tsx
-import { VoiceOrb } from "@/components/ui/voice-orb";
-
-<VoiceOrb status="listening" stream={microphone} size="lg" showLabel />
-```
+## Props
 
 | Prop      | Type                                                   | Default  |
 | --------- | ------------------------------------------------------ | -------- |
@@ -42,3 +43,11 @@ import { VoiceOrb } from "@/components/ui/voice-orb";
 | labels    | `Partial<Labels>`                                      | English  |
 
 Voice Orb uses [Motion](https://motion.dev) for its springs. `@liteds/cli add voice-orb` installs it for you.
+
+## Keyboard and accessibility
+
+- The state is always there in words for screen readers. `showLabel` shows it to everyone.
+- With reduced motion, the orb stands still and only the words change. Turn on `showLabel` then.
+- The orb itself is not a button. Put Mute and End next to it.
+
+<MoreComponents />

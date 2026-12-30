@@ -1,8 +1,25 @@
-<Preview label="A dock with five apps and the trash.">
-  <DockDemo />
-</Preview>
+<LivePreview label="A dock with five apps and the trash.">
+  <LiveDemo>
+    <DockDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Dock, DockItem } from "@/components/ui/dock";
+
+<Dock aria-label="Apps" className="fixed bottom-4 left-1/2 -translate-x-1/2">
+  <DockItem asChild label="Home" active>
+    <Link href="/">
+      <HomeStrokeIcon aria-hidden="true" />
+    </Link>
+  </DockItem>
+</Dock>
+```
+
+</LivePreview>
+
+<InstallBox add="dock" />
+
+<WhenToUse />
 
 ## States
 
@@ -20,25 +37,9 @@
 - Keep it to seven icons. On a phone, use a [Bottom tab bar](/components/web/navigation/bottom-tab-bar).
 - `DockSeparator` puts a line between two groups, such as apps and tools.
 
-## Accessibility
+<PromptSection />
 
-- Each icon has its label as its name, and the label also shows when the icon has the focus.
-- The icons grow only for a mouse. On touch screens and with reduced motion they stay as they are.
-- The open one is marked with `aria-current`.
-
-## Code
-
-```tsx
-import { Dock, DockItem } from "@/components/ui/dock";
-
-<Dock aria-label="Apps" className="fixed bottom-4 left-1/2 -translate-x-1/2">
-  <DockItem asChild label="Home" active>
-    <Link href="/">
-      <HomeStrokeIcon aria-hidden="true" />
-    </Link>
-  </DockItem>
-</Dock>
-```
+## Props
 
 `Dock`:
 
@@ -55,3 +56,11 @@ import { Dock, DockItem } from "@/components/ui/dock";
 | active  | `boolean`   | `false`  |
 | badge   | `ReactNode` | —        |
 | asChild | `boolean`   | `false`  |
+
+## Keyboard and accessibility
+
+- Each icon has its label as its name, and the label also shows when the icon has the focus.
+- The icons grow only for a mouse. On touch screens and with reduced motion they stay as they are.
+- The open one is marked with `aria-current`.
+
+<MoreComponents />

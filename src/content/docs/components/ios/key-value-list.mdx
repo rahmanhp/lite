@@ -1,6 +1,22 @@
-<NativePreview of="ios/key-value-list" label="A drawing of the key value list from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the key value list from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteKeyValueList([
+  LiteKeyValue("Order number", value: "10482", copy: "10482"),
+  LiteKeyValue("Placed", value: "24 December 2026"),
+  LiteKeyValue("Note for the driver"),
+])
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use the name of the field."><Sample kind="text">{"payment_method_id"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the name and the value together.
@@ -47,14 +65,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Value | `LiteTokens.Color.fg` |
 | Lines | `LiteTokens.Color.line` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteKeyValueList([
-  LiteKeyValue("Order number", value: "10482", copy: "10482"),
-  LiteKeyValue("Placed", value: "24 December 2026"),
-  LiteKeyValue("Note for the driver"),
-])
-```
+<MoreComponents />

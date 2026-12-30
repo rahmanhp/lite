@@ -1,29 +1,9 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="From traffic source to page to result.">
-  <SankeyChart {...demo.sankey} />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## When to use
-
-- Flows between two to four stages, with up to six blocks in each.
-- When every step follows the one before, use a [Funnel chart](/components/web/charts/funnel-chart).
-
-## Content
-
-- Give every chart a title that says what it measures.
-- Keep names short; they are written inside the plot.
-- Combine small flows into “Other”.
-
-## Accessibility
-
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-- Point at a block to light up all its flows.
-
-## Code
+<LivePreview label="From traffic source to page to result.">
+  <LiveDemo>
+    <SankeyChart {...demo.sankey} />
+  </LiveDemo>
 
 ```tsx
 import { SankeyChart } from "@/components/ui/sankey-chart";
@@ -38,6 +18,25 @@ import { SankeyChart } from "@/components/ui/sankey-chart";
 />
 ```
 
+</LivePreview>
+
+<InstallBox add="sankey-chart" />
+
+## When to use
+
+- Flows between two to four stages, with up to six blocks in each.
+- When every step follows the one before, use a [Funnel chart](/components/web/charts/funnel-chart).
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Keep names short; they are written inside the plot.
+- Combine small flows into “Other”.
+
+<PromptSection />
+
+## Props
+
 | Prop        | Type                                                     | Default   |
 | ----------- | -------------------------------------------------------- | --------- |
 | title       | `string`                                                 | required  |
@@ -48,3 +47,11 @@ import { SankeyChart } from "@/components/ui/sankey-chart";
 | locale      | `string`                                                 | `"en-US"` |
 | showTable   | `boolean`                                                | `false`   |
 | labels      | `Partial<Labels>`                                        | English   |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+- Point at a block to light up all its flows.
+
+<MoreComponents />

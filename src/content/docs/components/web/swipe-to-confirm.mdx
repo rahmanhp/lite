@@ -1,8 +1,19 @@
-<Preview label="Pull the handle to the end.">
-  <SwipeToConfirmDemo />
-</Preview>
+<LivePreview label="Pull the handle to the end.">
+  <LiveDemo>
+    <SwipeToConfirmDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { SwipeToConfirm } from "@/components/ui/swipe-to-confirm";
+
+<SwipeToConfirm label="Swipe to pay $24.00" onConfirm={() => pay(order)} />
+```
+
+</LivePreview>
+
+<InstallBox add="swipe-to-confirm" />
+
+<WhenToUse />
 
 ## States
 
@@ -24,19 +35,9 @@
 
 - Say what happens and how much it costs: “Swipe to pay $24.00”.
 
-## Accessibility
+<PromptSection />
 
-- The handle is a button. Enter, Space and screen readers confirm with one press.
-- A light press with a finger or a mouse only shakes the handle, so nothing happens by accident.
-- Screen readers hear when it works and when it is done.
-
-## Code
-
-```tsx
-import { SwipeToConfirm } from "@/components/ui/swipe-to-confirm";
-
-<SwipeToConfirm label="Swipe to pay $24.00" onConfirm={() => pay(order)} />
-```
+## Props
 
 | Prop      | Type                             | Default  |
 | --------- | -------------------------------- | -------- |
@@ -45,3 +46,11 @@ import { SwipeToConfirm } from "@/components/ui/swipe-to-confirm";
 | icon      | `ReactNode`                      | an arrow |
 | disabled  | `boolean`                        | `false`  |
 | labels    | `Partial<Labels>`                | English  |
+
+## Keyboard and accessibility
+
+- The handle is a button. Enter, Space and screen readers confirm with one press.
+- A light press with a finger or a mouse only shakes the handle, so nothing happens by accident.
+- Screen readers hear when it works and when it is done.
+
+<MoreComponents />

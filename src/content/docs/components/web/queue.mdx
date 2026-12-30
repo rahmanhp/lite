@@ -1,8 +1,21 @@
-<Preview label="Three waiting messages. Drag one by its handle to change the order." className="p-4 sm:px-6 sm:py-10">
-  <QueueDemo />
-</Preview>
+<LivePreview label="Three waiting messages. Drag one by its handle to change the order.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <QueueDemo />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Queue } from "@/components/ui/queue";
+
+const [items, setItems] = useState([{ id: "1", text: "Check it on a small phone too" }]);
+
+<Queue items={items} onItemsChange={setItems} onSendNow={send} onEdit={edit} />
+```
+
+</LivePreview>
+
+<InstallBox add="queue" />
+
+<WhenToUse />
 
 ## States
 
@@ -17,23 +30,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Long messages are cut after two lines. The whole text shows on hover.
 - Edit puts the text back in Prompt Input and takes the row away.
 
-## Accessibility
+<PromptSection />
 
-- The order can be changed without dragging: focus a handle and press the up or down arrow key.
-- The new place is announced: "Moved to 2 of 3". The focus stays on the handle.
-- After Remove, the focus goes to the next message.
-- Every button has the message in its name.
-- With reduced motion, rows change places at once.
-
-## Code
-
-```tsx
-import { Queue } from "@/components/ui/queue";
-
-const [items, setItems] = useState([{ id: "1", text: "Check it on a small phone too" }]);
-
-<Queue items={items} onItemsChange={setItems} onSendNow={send} onEdit={edit} />
-```
+## Props
 
 | Prop          | Type                           | Default     |
 | ------------- | ------------------------------ | ----------- |
@@ -45,3 +44,13 @@ const [items, setItems] = useState([{ id: "1", text: "Check it on a small phone 
 | labels        | `Partial<Labels>`              | English     |
 
 Queue uses [Motion](https://motion.dev) for dragging. `@liteds/cli add queue` installs it for you.
+
+## Keyboard and accessibility
+
+- The order can be changed without dragging: focus a handle and press the up or down arrow key.
+- The new place is announced: "Moved to 2 of 3". The focus stays on the handle.
+- After Remove, the focus goes to the next message.
+- Every button has the message in its name.
+- With reduced motion, rows change places at once.
+
+<MoreComponents />

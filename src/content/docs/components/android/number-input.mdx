@@ -1,6 +1,27 @@
-<NativePreview of="android/number-input" label="A drawing of the number input from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the number input from the Lite Android UI Kit.">
+
+```kotlin
+var guests by remember { mutableStateOf<Double?>(2.0) }
+
+LiteNumberInput(
+  value = guests,
+  onValueChange = { guests = it },
+  label = "Guests",
+  min = 1.0,
+  max = 8.0,
+  supportingText = "Up to 8 people",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use it for numbers that are names."><Sample kind="text">{"Postal code: 40115"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the label, the number and the unit as one control that can go up and down.
@@ -50,19 +73,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Unit | `colors.fgMuted` |
 | Error | `colors.danger` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var guests by remember { mutableStateOf<Double?>(2.0) }
-
-LiteNumberInput(
-  value = guests,
-  onValueChange = { guests = it },
-  label = "Guests",
-  min = 1.0,
-  max = 8.0,
-  supportingText = "Up to 8 people",
-)
-```
+<MoreComponents />

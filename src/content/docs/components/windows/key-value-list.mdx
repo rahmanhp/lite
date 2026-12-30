@@ -1,6 +1,27 @@
-<NativePreview of="windows/key-value-list" label="A drawing of the key value list from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the key value list from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteKeyValueList x:Name="Facts" />
+```
+
+```csharp
+Facts.Items =
+[
+    new("Order number", "10482", "10482"),
+    new("Placed", "24 December 2026"),
+    new("Note for the driver"),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use the name of the field."><Sample kind="text">{"payment_method_id"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the name and the value together.
@@ -47,19 +70,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Value | `{ThemeResource LiteFgBrush}` |
 | Lines | `{ThemeResource LiteLineBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteKeyValueList x:Name="Facts" />
-```
-
-```csharp
-Facts.Items =
-[
-    new("Order number", "10482", "10482"),
-    new("Placed", "24 December 2026"),
-    new("Note for the driver"),
-];
-```
+<MoreComponents />

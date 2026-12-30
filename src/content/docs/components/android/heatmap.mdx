@@ -1,6 +1,27 @@
-<NativePreview of="android/heatmap" label="A drawing of the heatmap from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the heatmap from the Lite Android UI Kit.">
+
+```kotlin
+LiteHeatmap(
+  title = "Busy hours",
+  description = "Visits per hour",
+  columns = listOf("9", "10", "11", "12"),
+  rows = listOf(
+    LiteHeatmapRow("Mon", 12, 24, 38, 46),
+    LiteHeatmapRow("Tue", 14, 28, 42, 52),
+    LiteHeatmapRow("Wed", 10, 22, 35, null),
+  ),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +51,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Heatmap"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack finds every point as its own item and reads its name and its values.
@@ -49,19 +72,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Numbers in other cells | `colors.fg` |
 | Active cell | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteHeatmap(
-  title = "Busy hours",
-  description = "Visits per hour",
-  columns = listOf("9", "10", "11", "12"),
-  rows = listOf(
-    LiteHeatmapRow("Mon", 12, 24, 38, 46),
-    LiteHeatmapRow("Tue", 14, 28, 42, 52),
-    LiteHeatmapRow("Wed", 10, 22, 35, null),
-  ),
-)
-```
+<MoreComponents />

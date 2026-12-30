@@ -1,6 +1,25 @@
-<NativePreview of="macos/image-cropper" label="A drawing of the image cropper from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the image cropper from the Lite macOS UI Kit.">
+
+```swift
+@StateObject private var photo = LiteImageCropperState(picked, aspect: 1)
+
+LiteImageCropper(photo, isRound: true)
+
+Button("Use as photo") {
+  save(photo.crop())
+}
+.buttonStyle(.lite(.filled))
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the tool."><Sample kind="button">{"Crop image"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver has actions to move the picture, and the slider zooms.
@@ -47,17 +68,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Frame | `LiteTokens.Color.white` |
 | Slider | `LiteTokens.Color.primary` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-@StateObject private var photo = LiteImageCropperState(picked, aspect: 1)
-
-LiteImageCropper(photo, isRound: true)
-
-Button("Use as photo") {
-  save(photo.crop())
-}
-.buttonStyle(.lite(.filled))
-```
+<MoreComponents />

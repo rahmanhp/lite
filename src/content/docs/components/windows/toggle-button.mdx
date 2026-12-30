@@ -1,6 +1,21 @@
-<NativePreview of="windows/toggle-button" label="A drawing of the toggle button from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the toggle button from the Lite Windows UI Kit.">
+
+```xml
+<ToggleButton AutomationProperties.Name="Bold"
+              IsChecked="{x:Bind ViewModel.IsBold, Mode=TwoWay}">
+  <FontIcon Glyph="&#xE8DD;" />
+</ToggleButton>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +45,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use it for settings; use a toggle switch."><Sample kind="text">{"Wi‑Fi (toggle button)"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the name and "on" or "off".
@@ -46,13 +63,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Checked text | `{ThemeResource LitePrimaryFgBrush}` |
 | Corner | `LitePlatformRadiusControl` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<ToggleButton AutomationProperties.Name="Bold"
-              IsChecked="{x:Bind ViewModel.IsBold, Mode=TwoWay}">
-  <FontIcon Glyph="&#xE8DD;" />
-</ToggleButton>
-```
+<MoreComponents />

@@ -1,6 +1,32 @@
-<NativePreview of="windows/message" label="A drawing of the message from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the message from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteMessage Sender="User" Text="Can you plan three days in Kyoto?" />
+
+<lite:LiteMessage x:Name="Reply" Status="Writing">
+  <lite:LiteMessage.Actions>
+    <lite:LiteMessageActions CanRate="True" CanRetry="True" />
+  </lite:LiteMessage.Actions>
+</lite:LiteMessage>
+```
+
+```csharp
+// While the reply comes in
+Reply.Text += part;
+
+// At the end
+Reply.Status = LiteMessageStatus.Done;
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +58,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show an error code."><Sample kind="text">{"ERR_STREAM_0x4F"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator says who is speaking: “You” or “Assistant”.
@@ -49,24 +77,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Mark | `{ThemeResource LitePrimarySubtleBrush}` |
 | Error | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteMessage Sender="User" Text="Can you plan three days in Kyoto?" />
-
-<lite:LiteMessage x:Name="Reply" Status="Writing">
-  <lite:LiteMessage.Actions>
-    <lite:LiteMessageActions CanRate="True" CanRetry="True" />
-  </lite:LiteMessage.Actions>
-</lite:LiteMessage>
-```
-
-```csharp
-// While the reply comes in
-Reply.Text += part;
-
-// At the end
-Reply.Status = LiteMessageStatus.Done;
-```
+<MoreComponents />

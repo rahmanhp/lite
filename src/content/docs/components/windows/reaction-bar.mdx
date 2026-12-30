@@ -1,6 +1,22 @@
-<NativePreview of="windows/reaction-bar" label="A drawing of the reaction bar from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the reaction bar from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteReactionBar x:Name="Reactions" ReactionsChanged="OnReactions" />
+```
+
+```csharp
+Reactions.Reactions = [new("👍", 4, IsMine: true), new("🎉", 2)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Choose emoji people read in different ways."><Sample kind="title">{"🙃 😬 🫠"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the emoji and the number of people.
@@ -48,14 +66,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Other | `{ThemeResource LiteSurfaceBrush}` |
 | Outline | `{ThemeResource LiteLineBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteReactionBar x:Name="Reactions" ReactionsChanged="OnReactions" />
-```
-
-```csharp
-Reactions.Reactions = [new("👍", 4, IsMine: true), new("🎉", 2)];
-```
+<MoreComponents />

@@ -1,6 +1,27 @@
-<NativePreview of="windows/notification-center" label="A drawing of the notification center from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the notification center from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteNotificationCenter x:Name="Bell"
+                             Selected="OnOpenMessage"
+                             AllRead="OnAllRead" />
+```
+
+```csharp
+Bell.Items =
+[
+    new("1", "Ayu Pratama left a comment", "5 min ago", IsUnread: true, Person: new LitePerson("ayu", "Ayu Pratama")),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say that something happened."><Sample kind="text">{"You have a new activity"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The name of the bell says how many are new, not only the badge.
@@ -50,19 +73,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Time | `{ThemeResource LiteFgMutedBrush}` |
 | Line | `{ThemeResource LiteLineBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteNotificationCenter x:Name="Bell"
-                             Selected="OnOpenMessage"
-                             AllRead="OnAllRead" />
-```
-
-```csharp
-Bell.Items =
-[
-    new("1", "Ayu Pratama left a comment", "5 min ago", IsUnread: true, Person: new LitePerson("ayu", "Ayu Pratama")),
-];
-```
+<MoreComponents />

@@ -1,6 +1,30 @@
-<NativePreview of="android/filter-builder" label="A drawing of the filter builder from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the filter builder from the Lite Android UI Kit.">
+
+```kotlin
+var filter by remember {
+  mutableStateOf(LiteFilterGroup("root", items = listOf(LiteFilterRule("1", "status", LiteFilterOperator.Is, "open"))))
+}
+
+LiteFilterBuilder(
+  fields = listOf(
+    LiteFilterField("name", "Name"),
+    LiteFilterField("status", "Status", LiteFilterFieldType.Select, listOf("open" to "Open", "done" to "Done")),
+    LiteFilterField("due", "Due date", LiteFilterFieldType.Date),
+  ),
+  value = filter,
+  onValueChange = { filter = it },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +56,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use names from the database."><Sample kind="text">{"due_at < 2027-01-31"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every part has a name: Field, Rule and Value.
@@ -49,22 +75,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Border | `colors.line` |
 | Add | `colors.link` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var filter by remember {
-  mutableStateOf(LiteFilterGroup("root", items = listOf(LiteFilterRule("1", "status", LiteFilterOperator.Is, "open"))))
-}
-
-LiteFilterBuilder(
-  fields = listOf(
-    LiteFilterField("name", "Name"),
-    LiteFilterField("status", "Status", LiteFilterFieldType.Select, listOf("open" to "Open", "done" to "Done")),
-    LiteFilterField("due", "Due date", LiteFilterFieldType.Date),
-  ),
-  value = filter,
-  onValueChange = { filter = it },
-)
-```
+<MoreComponents />

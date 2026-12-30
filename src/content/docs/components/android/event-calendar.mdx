@@ -1,6 +1,26 @@
-<NativePreview of="android/event-calendar" label="A drawing of the event calendar from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the event calendar from the Lite Android UI Kit.">
+
+```kotlin
+LiteEventCalendar(
+  events = listOf(
+    // Times are in minutes from midnight.
+    LiteCalendarEvent("review", "Design review", LiteDay(2026, 12, 16), start = 600, end = 690, place = "Room 2"),
+    LiteCalendarEvent("holiday", "Holiday", LiteDay(2026, 12, 24), lastDay = LiteDay(2026, 12, 27)),
+  ),
+  initialView = LiteCalendarView.Week,
+  onOpen = { opened = it },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name only the kind."><Sample kind="text">{"Meeting"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads each day with its full date and its number of events.
@@ -49,18 +71,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Lines | `colors.line` |
 | Hours | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteEventCalendar(
-  events = listOf(
-    // Times are in minutes from midnight.
-    LiteCalendarEvent("review", "Design review", LiteDay(2026, 12, 16), start = 600, end = 690, place = "Room 2"),
-    LiteCalendarEvent("holiday", "Holiday", LiteDay(2026, 12, 24), lastDay = LiteDay(2026, 12, 27)),
-  ),
-  initialView = LiteCalendarView.Week,
-  onOpen = { opened = it },
-)
-```
+<MoreComponents />

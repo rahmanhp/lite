@@ -6,8 +6,9 @@ import { isValidElement } from "react";
 import type { PageNavItem } from "@/components/ui/page-nav";
 import { DOC_CONTENT } from "@/content/docs";
 import { en as copy } from "@/content/en";
+import { usedIn } from "./block-code";
+import { pageOf } from "./component-pages";
 import { type DocEntry, inCategory } from "./docs-nav";
-import { blockPages } from "@/content/previews";
 import { PLATFORMS } from "./platforms";
 import { onPlatform } from "./switch-platform";
 
@@ -27,12 +28,11 @@ export function headingId(text: string) {
 /** Whether a page has an MDX file. The others are made from the code (`src/components/docs/generated.tsx`). */
 export const isWritten = (entry: DocEntry) => entry.key in DOC_CONTENT;
 
-/**
- * Whether a page has the new layout: a live preview on top, the install box, then the sections. Button and Sign in are
- * the first; once every component and block page has it, this check can go.
- */
-export const hasNewLayout = ({ kind, slug, platform }: DocEntry) =>
-  (kind === "component" && slug === "button") || (kind === "block" && platform === "web" && slug in blockPages);
+/** Whether a page has a live preview on top, the buttons under the title and the prompt: every component and block. */
+export const hasNewLayout = ({ kind }: DocEntry) => kind === "component" || kind === "block";
+
+/** The headings that a part of a page brings along. */
+const BOXES = { InstallBox: copy.docs.install.title, PromptSection: copy.docs.prompt.title, WhenToUse: copy.docs.use.title, MoreComponents: copy.docs.use.more };
 
 /** The headings of a page without a file, in the order its template shows them. */
 function generatedHeadings(entry: DocEntry) {
@@ -43,14 +43,10 @@ function generatedHeadings(entry: DocEntry) {
     case "block-category":
       return [c.headings[entry.section.slug as "components" | "blocks"], ...(otherPlatforms(entry).length > 0 ? [c.elsewhere(entry.label)] : [])];
     case "component":
-      return hasNewLayout(entry) ? [t.install, copy.docs.prompt.title, t.props] : [t.install, t.example, t.props];
+      return [t.install, ...(pageOf(entry)?.use ? [copy.docs.use.title] : []), copy.docs.prompt.title, t.props, copy.docs.use.more];
     default: {
-      if (hasNewLayout(entry)) {
-        const b = copy.docs.blockPage;
-        return [copy.docs.install.title, b.used, b.good, copy.docs.prompt.title, b.more];
-      }
-      const more = inCategory(entry).length > 1 ? [t.more(entry.parents.at(-1)!.label)] : [];
-      return entry.platform === "web" ? [t.preview, t.install, ...more] : [...(entry.platform === "react-native" ? [t.install] : []), t.code, ...more];
+      const b = copy.docs.blockPage;
+      return [copy.docs.install.title, ...(usedIn(entry).length > 0 ? [b.used] : []), b.good, copy.docs.prompt.title, ...(inCategory(entry).length > 1 ? [b.more] : [])];
     }
   }
 }
@@ -72,8 +68,8 @@ export function getHeadings(entry: DocEntry): PageNavItem[] {
   const key = entry.key;
   const source = fs.readFileSync(path.join(process.cwd(), "src/content/docs", `${key}.mdx`), "utf-8");
   const withoutCode = source.replace(/```[\s\S]*?```/g, "");
-  return [...withoutCode.matchAll(/^## (.+)$|^<(InstallBox|PromptSection)\b/gm)].map(([, heading, box]) => {
-    const raw = heading ?? (box === "InstallBox" ? copy.docs.install.title : copy.docs.prompt.title);
+  return [...withoutCode.matchAll(/^## (.+)$|^<(InstallBox|PromptSection|WhenToUse|MoreComponents)\b/gm)].map(([, heading, box]) => {
+    const raw = heading ?? (BOXES[box as keyof typeof BOXES]);
     const label = raw
       .replace(/`([^`]*)`/g, "$1")
       .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")

@@ -1,0 +1,92 @@
+import type { ComponentPage } from "./component-pages";
+import type { PlatformId } from "@/lib/platforms";
+
+/**
+ * "When to use" of the components that are a control of the platform itself, by name. `ios/alert` is for one platform
+ * alone. In `not`, a name from the web leads to what the platform has in its place (`SAME_AS`).
+ */
+export const nativePages: Record<string, ComponentPage> = {
+  button: { use: ["Start an action: save, send, open or delete.", "Finish a form or a dialog."], not: [["An action in little room, with a clear icon", "icon-button"], ["A few actions that belong together", "dropdown-menu"]] },
+  "icon-button": { use: ["Offer an action that its icon alone makes clear, such as Close or More.", "Save room in bars, rows and cards."], not: [["An action people may not recognize", "button"]] },
+  badge: { use: ["Show the status of something, or how much is new."], not: [["Something people can press", "button"]] },
+  slider: { use: ["Set a value where close is good enough, such as volume."], not: [["An exact number", "number-input"], ["A choice out of a few", "toggle-group"]] },
+  stepper: { use: ["Change a small number by one, up or down."], not: [["A rough value", "slider"], ["A number people type", "input"]] },
+  "date-picker": { use: ["Pick a day or a time in the near past or future."], not: [["A choice from a list", "select"], ["A birthday, which is faster to type", "input"]] },
+  "text-field": { use: ["Ask for one short line of text, such as a name or an email."], not: [["A choice from a known list", "select"], ["Finding something in a list", "search-input"]] },
+  "search-field": { use: ["Find something in a list by typing."], not: [["Any other text", "input"]] },
+  "segmented-control": { use: ["Switch between two to five views of the same content."], not: [["More than five choices", "select"], ["The main pages of the app", "bottom-tab-bar"], ["The main pages of the app", "sidebar"]] },
+  checkbox: { use: ["Agree to one thing, or pick any number out of a list."], not: [["A setting that works at once", "switch"], ["One choice out of a few", "radio-group"]] },
+  "radio-button": { use: ["Pick one out of two to six choices that people compare."], not: [["More than six choices", "select"], ["More than one choice", "checkbox"]] },
+  switch: { use: ["Turn a setting on or off. It works at once, without Save."], not: [["Something that is saved with a form", "checkbox"]] },
+  menu: { use: ["Put the less used actions behind one button or a click."], not: [["One main action", "button"], ["Extra controls next to a button", "popover"]] },
+  "navigation-bar": { use: ["Show the title of a screen, the way back and one or two actions."], not: [["The main pages of the app", "tab-bar"]] },
+  sheet: { use: ["Show a short task or details over the screen people are on."], not: [["A short question", "alert"], ["A few extra options", "popover"]] },
+  "context-menu": { use: ["Offer actions on one item, with a long press."], not: [["A question about a delete action", "action-sheet"], ["Actions that are nowhere else", "button"]] },
+  "list-item": { use: ["Show one of many things in a list, with its main facts."], not: [["One thing with a lot of content", "card"], ["Pages of the app", "navigation-view"]] },
+  // iOS and iPadOS
+  "ios/toggle": { use: ["Turn a setting on or off. It works at once, without Save."], not: [["Two views of the same content", "segmented-control"], ["An action that runs once", "button"]] },
+  picker: { use: ["Pick one out of a list that people know."], not: [["Two to five choices with room for them", "segmented-control"], ["A day or a time", "date-picker"]] },
+  "progress-view": { use: ["Show how far a task is when you know its end."], not: [["A wait without a known end", "activity-indicator"]] },
+  "activity-indicator": { use: ["Show that something loads, for a second or a few."], not: [["A task with a known end", "progress-view"]] },
+  "page-control": { use: ["Show which of a few pages people are on, such as in a welcome tour."], not: [["The main pages of the app", "tab-bar"], ["Steps with names", "segmented-control"]] },
+  "ios/alert": { use: ["Tell people something they must know or decide right now."], not: [["More than two choices", "action-sheet"], ["A longer task", "sheet"]] },
+  "action-sheet": { use: ["Ask what to do next, with two or more choices.", "Confirm that something gets deleted."], not: [["Actions on one item in a list", "context-menu"], ["A single choice, yes or no", "alert"]] },
+  "tab-bar": { use: ["Hold the two to five main pages of an app."], not: [["Views of the same content", "segmented-control"], ["The title and the way back", "navigation-bar"]] },
+  "list-row": { use: ["Show one setting or one item in a list."], not: [["A group of settings", "inset-grouped-list"]] },
+  "inset-grouped-list": { use: ["Group settings or details that belong together."], not: [["A single row", "list-row"]] },
+  // macOS
+  "pop-up-button": { use: ["Pick one out of a list. The button shows the choice."], not: [["A list of actions", "pull-down-button"], ["Two to five choices with room for them", "segmented-control"]] },
+  "pull-down-button": { use: ["Offer a few actions that belong together behind one button."], not: [["Picking a value", "pop-up-button"], ["One main action", "button"]] },
+  "macos/progress-indicator": { use: ["Show that something loads, or how far it is when you know the end."], not: [["A value that people set", "slider"]] },
+  "macos/alert": { use: ["Ask before something that can't be undone, or tell people what went wrong."], not: [["A task with fields", "sheet"], ["A few extra options", "popover"]] },
+  "macos/sheet": { use: ["Do one task that belongs to this window, such as saving a file."], not: [["A short question", "alert"], ["A few extra options", "popover"]] },
+  popover: { use: ["Show a few controls next to the button they belong to."], not: [["A list of actions", "menu"], ["A longer task", "sheet"]] },
+  toolbar: { use: ["Keep the most used actions of a window at its top."], not: [["The main pages of the app", "sidebar"], ["Actions people rarely need", "menu"]] },
+  sidebar: { use: ["Hold the main pages or folders of an app."], not: [["Sections inside a settings window", "tab-view"], ["Views of the same content", "segmented-control"]] },
+  "tab-view": { use: ["Split a settings window into a few sections."], not: [["The main pages of the app", "sidebar"], ["Views of the same content", "segmented-control"]] },
+  table: { use: ["Show rows with more than one fact, which people sort and select."], not: [["Pages or folders", "sidebar"]] },
+  "disclosure-group": { use: ["Hide details that few people need."], not: [["Sections people switch between", "tab-view"]] },
+  // Android
+  fab: { use: ["Offer the one main action of a screen, such as writing a message."], not: [["Actions in a form or a dialog", "button"], ["Actions in the top bar", "icon-button"]] },
+  "segmented-button": { use: ["Pick one or more out of two to five choices, side by side."], not: [["More than five choices", "menu"], ["Filters that come and go", "chip"]] },
+  chip: { use: ["Filter a list, or show something people picked and can remove."], not: [["Views of the same content", "segmented-button"], ["A main action", "button"]] },
+  snackbar: { use: ["Say that something worked, with at most one action, such as Undo."], not: [["Something people must decide", "dialog"]] },
+  "android/progress-indicator": { use: ["Show that something loads, or how far it is when you know the end."], not: [["A value that people set", "slider"]] },
+  dialog: { use: ["Ask something people must decide before they go on."], not: [["A message that can wait", "snackbar"], ["More options or a longer task", "bottom-sheet"]] },
+  "bottom-sheet": { use: ["Show more options or details from the bottom of the screen."], not: [["A short question", "dialog"], ["A few actions next to a button", "menu"]] },
+  "top-app-bar": { use: ["Show the title of a screen, the way back and one or two actions."], not: [["The main pages of the app", "navigation-bar"]] },
+  "android/navigation-bar": { use: ["Hold the three to five main pages of an app on a phone."], not: [["More than five pages", "navigation-drawer"], ["Sections of one page", "tabs"]] },
+  "navigation-drawer": { use: ["Hold more than five main pages, or show them all on a tablet."], not: [["Three to five main pages", "navigation-bar"]] },
+  tabs: { use: ["Switch between sections of one screen that people can swipe."], not: [["The main pages of the app", "navigation-bar"], ["Views of the same content", "segmented-button"]] },
+  card: { use: ["Group what belongs to one thing: a photo, a product, a person."], not: [["Rows in a long list", "list-item"]] },
+  divider: { use: ["Set groups apart where space alone is not enough."], not: [["A group with a frame of its own", "card"]] },
+  // Windows
+  "toggle-button": { use: ["Turn one thing on or off right where people work, such as Bold."], not: [["A setting on a settings page", "toggle-switch"], ["An action that runs once", "button"]] },
+  "split-button": { use: ["Offer one common action with a few close variants."], not: [["Actions that have nothing in common", "menu-flyout"], ["One action without variants", "button"]] },
+  "text-box": { use: ["Ask for one short line of text, such as a name or an email."], not: [["A choice from a known list", "combo-box"], ["A number people step through", "number-box"]] },
+  "combo-box": { use: ["Pick one out of a list, in little room."], not: [["Two to six choices with room for them", "radio-button"], ["A list of actions", "menu-flyout"]] },
+  "check-box": { use: ["Agree to one thing, or pick any number out of a list."], not: [["A setting that works at once", "toggle-switch"], ["One choice out of a few", "radio-button"]] },
+  "toggle-switch": { use: ["Turn a setting on or off. It works at once, without Save."], not: [["Something that is saved with a form", "check-box"], ["A tool in a toolbar", "toggle-button"]] },
+  "number-box": { use: ["Ask for an exact number, typed or stepped."], not: [["A rough value", "slider"], ["A code or a phone number", "text-box"]] },
+  "info-bar": { use: ["Tell people something about this page that stays until they close it."], not: [["Something people must decide", "content-dialog"]] },
+  "progress-bar": { use: ["Show how far a task is, or that a whole page loads."], not: [["A wait in one small place", "progress-ring"]] },
+  "progress-ring": { use: ["Show that one part of a page loads."], not: [["A task with a known end", "progress-bar"]] },
+  "content-dialog": { use: ["Ask something people must decide before they go on."], not: [["A message that can wait", "info-bar"], ["A few extra options", "flyout"]] },
+  flyout: { use: ["Show a few controls next to the button they belong to."], not: [["A list of actions", "menu-flyout"], ["Something people must decide", "content-dialog"]] },
+  "menu-flyout": { use: ["Put the less used actions behind a button or a right click."], not: [["Picking a value", "combo-box"], ["Other controls", "flyout"]] },
+  tooltip: { use: ["Name an icon button, or show its shortcut."], not: [["Something people need to do the task", "info-bar"], ["Controls people can use", "flyout"]] },
+  "navigation-view": { use: ["Hold the main pages of an app at its side or its top."], not: [["Views of one page", "selector-bar"], ["The way back up", "breadcrumb-bar"]] },
+  "title-bar": { use: ["Show the name of the app and keep the window easy to move."], not: [["The main pages of the app", "navigation-view"]] },
+  "breadcrumb-bar": { use: ["Show where a page sits, and the way back up."], not: [["The main pages of the app", "navigation-view"]] },
+  "selector-bar": { use: ["Switch between a few views of one page."], not: [["The main pages of the app", "navigation-view"], ["One choice in a form", "radio-button"]] },
+  expander: { use: ["Hide settings or details that few people need."], not: [["Views people switch between", "selector-bar"]] },
+  "person-picture": { use: ["Show who someone is, with a photo or initials."], not: [["The name of someone in a list", "list-item"]] },
+};
+
+/** What each platform has in place of a component of the web. */
+export const SAME_AS: Partial<Record<PlatformId, Record<string, string>>> = {
+  ios: { input: "text-field", select: "picker", switch: "toggle", "radio-group": "picker", "toggle-group": "segmented-control", tabs: "segmented-control", "number-input": "stepper", "search-input": "search-field", dialog: "sheet", "alert-dialog": "alert", popover: "context-menu", "dropdown-menu": "context-menu", progress: "progress-view", spinner: "activity-indicator", "bottom-tab-bar": "tab-bar", sidebar: "tab-bar", table: "list-row", "navigation-menu": "navigation-bar" },
+  macos: { input: "text-field", select: "pop-up-button", "radio-group": "radio-button", "toggle-group": "segmented-control", toggle: "switch", tabs: "tab-view", "number-input": "stepper", "search-input": "search-field", dialog: "sheet", "alert-dialog": "alert", "dropdown-menu": "pull-down-button", "context-menu": "menu", "split-button": "pull-down-button", progress: "progress-indicator", spinner: "progress-indicator", collapsible: "disclosure-group", accordion: "disclosure-group", "navigation-menu": "sidebar" },
+  android: { input: "text-field", select: "menu", "radio-group": "radio-button", toggle: "switch", "toggle-group": "segmented-button", "alert-dialog": "dialog", sheet: "bottom-sheet", popover: "bottom-sheet", "dropdown-menu": "menu", "context-menu": "menu", toast: "snackbar", progress: "progress-indicator", spinner: "progress-indicator", "bottom-tab-bar": "navigation-bar", sidebar: "navigation-drawer", separator: "divider", table: "list-item", "navigation-menu": "navigation-drawer" },
+  windows: { input: "text-box", select: "combo-box", checkbox: "check-box", "radio-group": "radio-button", switch: "toggle-switch", toggle: "toggle-button", "toggle-group": "selector-bar", tabs: "selector-bar", "number-input": "number-box", dialog: "content-dialog", "alert-dialog": "content-dialog", alert: "info-bar", popover: "flyout", "dropdown-menu": "menu-flyout", "context-menu": "menu-flyout", progress: "progress-bar", spinner: "progress-ring", collapsible: "expander", accordion: "expander", sidebar: "navigation-view", "navigation-menu": "navigation-view", breadcrumb: "breadcrumb-bar", avatar: "person-picture", table: "list-item" },
+};

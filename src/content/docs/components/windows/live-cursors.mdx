@@ -1,6 +1,28 @@
-<NativePreview of="windows/live-cursors" label="A drawing of the live cursors from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the live cursors from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteLiveCursors x:Name="Cursors">
+  <local:Whiteboard />
+</lite:LiteLiveCursors>
+```
+
+```csharp
+Cursors.Cursors =
+[
+    new("ayu", "Ayu", 0.2, 0.3),
+    new("budi", "Budi", 0.6, 0.5, "Can we make this bigger?"),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use the account."><Sample kind="text">{"ayu.pratama@company"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator skips the cursors. Use a presence bar to say who is here.
@@ -45,20 +69,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Edge of the arrow | `{ThemeResource LiteBgBrush}` |
 | Text | `{ThemeResource LiteBgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteLiveCursors x:Name="Cursors">
-  <local:Whiteboard />
-</lite:LiteLiveCursors>
-```
-
-```csharp
-Cursors.Cursors =
-[
-    new("ayu", "Ayu", 0.2, 0.3),
-    new("budi", "Budi", 0.6, 0.5, "Can we make this bigger?"),
-];
-```
+<MoreComponents />

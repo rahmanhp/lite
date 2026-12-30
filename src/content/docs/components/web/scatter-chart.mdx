@@ -1,10 +1,24 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="Price and rating of headphones and speakers.">
-  <ScatterChart {...demo.scatter} />
-</Preview>
+<LivePreview label="Price and rating of headphones and speakers.">
+  <LiveDemo>
+    <ScatterChart {...demo.scatter} />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { ScatterChart } from "@/components/ui/scatter-chart";
+
+<ScatterChart
+  title="Price and rating"
+  xLabel="Price"
+  yLabel="Rating"
+  series={[{ name: "Headphones", points: [{ x: 39, y: 3.4 }, { x: 89, y: 4.1 }] }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="scatter-chart" />
 
 ## When to use
 
@@ -21,23 +35,9 @@ Series take their color from their place, always in the same order. The order wa
 - Name both axes; `xLabel` and `yLabel` are required.
 - Give a point a `label` when people know it by name; the tooltip shows it.
 
-## Accessibility
+<PromptSection />
 
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-
-## Code
-
-```tsx
-import { ScatterChart } from "@/components/ui/scatter-chart";
-
-<ScatterChart
-  title="Price and rating"
-  xLabel="Price"
-  yLabel="Rating"
-  series={[{ name: "Headphones", points: [{ x: 39, y: 3.4 }, { x: 89, y: 4.1 }] }]}
-/>
-```
+## Props
 
 | Prop        | Type                                                                     | Default   |
 | ----------- | ------------------------------------------------------------------------ | --------- |
@@ -52,3 +52,10 @@ import { ScatterChart } from "@/components/ui/scatter-chart";
 | locale      | `string`                                                                 | `"en-US"` |
 | showTable   | `boolean`                                                                | `false`   |
 | labels      | `Partial<Labels>`                                                        | English   |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+<MoreComponents />

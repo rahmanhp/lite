@@ -1,12 +1,36 @@
-<Preview label="Three icon buttons in a toolbar: Bold, Italic and More.">
-  <TooltipProvider>
-    <IconButton aria-label="Bold"><BoldIcon /></IconButton>
-    <IconButton aria-label="Italic"><ItalicIcon /></IconButton>
-    <IconButton variant="secondary" aria-label="More actions"><MoreIcon /></IconButton>
-  </TooltipProvider>
-</Preview>
+<LivePreview label="A file with icon buttons of every variant.">
+  <LiveDemo>
+    <TooltipProvider>
+      <Card className="w-full max-w-100 gap-4 p-4">
+        <div className="flex items-center gap-3">
+          <FileIcon aria-hidden="true" className="size-5 text-fg-muted" />
+          <span className="min-w-0 flex-1 truncate text-small font-medium text-fg">Launch plan</span>
+          <IconButton data-part="ghost" aria-label="Copy link"><LinkIcon /></IconButton>
+          <IconButton data-part="ghost" aria-label="Delete file"><TrashIcon /></IconButton>
+          <IconButton data-part="secondary" variant="secondary" aria-label="More actions"><MoreIcon /></IconButton>
+        </div>
+        <Separator />
+        <div className="flex items-center gap-3">
+          <span className="flex-1 text-small text-fg-muted">Add people to this file</span>
+          <IconButton data-part="primary" variant="primary" aria-label="Add people"><PlusIcon /></IconButton>
+        </div>
+      </Card>
+    </TooltipProvider>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { IconButton } from "@/components/ui/icon-button";
+
+<IconButton variant="secondary" aria-label="Delete file">
+  <TrashStrokeIcon />
+</IconButton>
+```
+
+</LivePreview>
+
+<InstallBox add="icon-button" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -39,7 +63,7 @@ sm is 32px, md 36px and lg 44px. Use lg on touch screens and for the main action
   <IconButton variant="secondary" aria-label="Share" disabled><ShareIcon /></IconButton>
 </Preview>
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Group icon buttons in a toolbar and keep them the same size.">
@@ -52,11 +76,6 @@ sm is 32px, md 36px and lg 44px. Use lg on touch screens and for the main action
     <IconButton size="sm" aria-label="Italic"><ItalicIcon /></IconButton>
     <IconButton variant="secondary" aria-label="Align left"><AlignLeftIcon /></IconButton>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Use an icon people already know, such as Trash for Delete.">
     <IconButton variant="secondary" aria-label="Delete"><TrashIcon /></IconButton>
   </Do>
@@ -65,22 +84,9 @@ sm is 32px, md 36px and lg 44px. Use lg on touch screens and for the main action
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Every icon button needs an `aria-label` that names the action, such as "Delete file".
-- Add a Tooltip with the same text, so sighted people can read the name too.
-- The icon is decorative; it stays hidden from screen readers.
-- Touch targets are at least 44px on touch screens: use lg, or add space around sm and md.
-
-## Code
-
-```tsx
-import { IconButton } from "@/components/ui/icon-button";
-
-<IconButton variant="secondary" aria-label="Delete file">
-  <TrashStrokeIcon />
-</IconButton>
-```
+## Props
 
 | Prop       | Type                                    | Default   |
 | ---------- | --------------------------------------- | --------- |
@@ -89,3 +95,12 @@ import { IconButton } from "@/components/ui/icon-button";
 | size       | `"sm" \| "md" \| "lg"`                  | `"md"`    |
 | asChild    | `boolean`                               | `false`   |
 | disabled   | `boolean`                               | `false`   |
+
+## Keyboard and accessibility
+
+- Every icon button needs an `aria-label` that names the action, such as "Delete file".
+- Add a Tooltip with the same text, so sighted people can read the name too.
+- The icon is decorative; it stays hidden from screen readers.
+- Touch targets are at least 44px on touch screens: use lg, or add space around sm and md.
+
+<MoreComponents />

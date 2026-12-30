@@ -1,6 +1,20 @@
-<NativePreview of="windows/person-picture" label="A drawing of the person picture from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the person picture from the Lite Windows UI Kit.">
+
+```xml
+<PersonPicture DisplayName="Alex Morgan"
+               ProfilePicture="{x:Bind Photo}"
+               Width="40" Height="40" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Leave it empty."><Sample kind="text">{"A blank circle"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the display name; set `AutomationProperties.Name` when the picture is decorative.
@@ -47,12 +63,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Initials | `{ThemeResource LiteFgBrush}` |
 | Shape | `LiteRadiusFull` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<PersonPicture DisplayName="Alex Morgan"
-               ProfilePicture="{x:Bind Photo}"
-               Width="40" Height="40" />
-```
+<MoreComponents />

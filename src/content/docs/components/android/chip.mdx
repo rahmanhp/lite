@@ -1,6 +1,22 @@
-<NativePreview of="android/chip" label="A drawing of the chip from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the chip from the Lite Android UI Kit.">
+
+```kotlin
+LiteFilterChip(
+  selected = open,
+  onClick = { open = !open },
+  label = { Text("Open") },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +48,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write sentences in chips."><Sample kind="text">{"Show only the items that are open"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the label and "selected" or "not selected".
@@ -50,14 +68,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Label | `colors.fg` |
 | Shape | `LiteRadius.Md` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteFilterChip(
-  selected = open,
-  onClick = { open = !open },
-  label = { Text("Open") },
-)
-```
+<MoreComponents />

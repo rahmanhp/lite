@@ -1,6 +1,28 @@
-<NativePreview of="android/plan" label="A drawing of the plan from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the plan from the Lite Android UI Kit.">
+
+```kotlin
+LitePlan(
+  title = "Move the shop to a new server",
+  steps = listOf(
+    LitePlanStep("data", "Copy the data", "About 2 GB, the shop stays open"),
+    LitePlanStep("test", "Test every page"),
+    LitePlanStep("address", "Switch the address"),
+  ),
+  note = "About an hour",
+  onStart = agent::start,
+  onEdit = { editing = true },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Describe the work in general."><Sample kind="text">{"Implementation"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the number of a step with its text.
@@ -50,20 +74,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Details | `colors.fgMuted` |
 | Start | `colors.primary` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LitePlan(
-  title = "Move the shop to a new server",
-  steps = listOf(
-    LitePlanStep("data", "Copy the data", "About 2 GB, the shop stays open"),
-    LitePlanStep("test", "Test every page"),
-    LitePlanStep("address", "Switch the address"),
-  ),
-  note = "About an hour",
-  onStart = agent::start,
-  onEdit = { editing = true },
-)
-```
+<MoreComponents />

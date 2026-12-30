@@ -1,10 +1,29 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="A page speed score in the good zone.">
-  <GaugeChart {...demo.gauge} />
-</Preview>
+<LivePreview label="A page speed score in the good zone.">
+  <LiveDemo>
+    <GaugeChart {...demo.gauge} />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { GaugeChart } from "@/components/ui/gauge-chart";
+
+<GaugeChart
+  title="Page speed"
+  value={84}
+  zones={[
+    { to: 50, tone: "danger", label: "Slow" },
+    { to: 80, tone: "warning", label: "Fair" },
+    { to: 100, tone: "success", label: "Good" },
+  ]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="gauge-chart" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -21,25 +40,9 @@ import { chartsDemo as demo } from "@/content/charts-demo";
 - Give every zone a short label. The color alone does not say what it means.
 - For several scores, use a [Bullet chart](/components/web/charts/bullet-chart); it takes less room.
 
-## Accessibility
+<PromptSection />
 
-- It is a meter: screen readers read the title, the value and the zone.
-
-## Code
-
-```tsx
-import { GaugeChart } from "@/components/ui/gauge-chart";
-
-<GaugeChart
-  title="Page speed"
-  value={84}
-  zones={[
-    { to: 50, tone: "danger", label: "Slow" },
-    { to: 80, tone: "warning", label: "Fair" },
-    { to: 100, tone: "success", label: "Good" },
-  ]}
-/>
-```
+## Props
 
 | Prop        | Type                                                                        | Default   |
 | ----------- | --------------------------------------------------------------------------- | --------- |
@@ -51,3 +54,9 @@ import { GaugeChart } from "@/components/ui/gauge-chart";
 | zones       | `{ to: number; tone: "success" \| "warning" \| "danger"; label: string }[]` | —         |
 | format      | `Intl.NumberFormatOptions` / `(value: number) => string`                    | `{}`      |
 | locale      | `string`                                                                    | `"en-US"` |
+
+## Keyboard and accessibility
+
+- It is a meter: screen readers read the title, the value and the zone.
+
+<MoreComponents />

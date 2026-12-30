@@ -8,7 +8,7 @@ export type PreviewPart = {
   match: string;
   name: string;
   text: string;
-  /** The key of the component's docs page, on a block page. */
+  /** The component that a part of a block is. */
   page?: string;
 };
 
@@ -113,33 +113,40 @@ export const buttonPreview = {
   },
 } as const;
 
-type BlockPage = { parts: PreviewPart[]; good: string[]; /** The end of the prompt: what to connect it to, then the rules to keep. */ prompt: { place: string; rules: string } };
-
-/** The blocks whose page has the new layout, with what their preview and "Good to know" say. */
-export const blockPages: Record<string, BlockPage> = {
-  "sign-in": {
-    parts: [
-      { match: '[data-slot="button"][type="submit"]', name: "Button", text: "Primary and full width. The one main action.", page: "components/web/button" },
-      { match: '[data-slot="button"]', name: "Button", text: "Secondary, for the other way to sign in.", page: "components/web/button" },
-      { match: '[data-slot="input"]', name: "Input", text: "The browser can fill it in: it has the right autocomplete.", page: "components/web/input" },
-      { match: '[data-slot="checkbox"]', name: "Checkbox", text: "On by default, so people stay signed in.", page: "components/web/checkbox" },
-      { match: '[data-slot="label"]', name: "Label", text: "Always visible, above or next to its control.", page: "components/web/label" },
-      { match: '[data-slot="link"]', name: "Link", text: "Goes to another page, so it is not a button.", page: "components/web/link" },
-      { match: '[data-slot="separator-label"]', name: "Separator", text: "Sets the two ways to sign in apart.", page: "components/web/separator" },
-      { match: '[data-slot="card"]', name: "Card", text: "Holds the form and sets its width.", page: "components/web/card" },
-    ],
-    good: [
-      "The main action, Sign in, comes last in the form and takes the full width.",
-      "Errors sit next to the field they belong to.",
-      "The block holds the look. You connect it to your own sign-in.",
-    ],
-    prompt: { place: "Put it on the page I name next and connect it to my auth.", rules: "Keep one primary button. Show errors next to their field." },
-  },
+/** Parts of a block that say more than what the component is. The others come from its code. `page` is the component's name. */
+export const blockParts: Record<string, PreviewPart[]> = {
+  "sign-in": [
+    { match: '[data-slot="button"][type="submit"]', name: "Button", text: "Primary and full width. The one main action.", page: "button" },
+    { match: '[data-slot="button"]', name: "Button", text: "Secondary, for the other way to sign in.", page: "button" },
+    { match: '[data-slot="input"]', name: "Input", text: "Saved emails and passwords can fill it in.", page: "input" },
+    { match: '[data-slot="checkbox"]', name: "Checkbox", text: "On by default, so people stay signed in.", page: "checkbox" },
+    { match: '[data-slot="label"]', name: "Label", text: "Always visible, above or next to its control.", page: "label" },
+    { match: '[data-slot="link"]', name: "Link", text: "Goes to another page, so it is not a button.", page: "link" },
+    { match: '[data-slot="separator-label"]', name: "Separator", text: "Sets the two ways to sign in apart.", page: "separator" },
+    { match: '[data-slot="card"]', name: "Card", text: "Holds the form and sets its width.", page: "card" },
+  ],
 };
 
-export const blockHint = "Hover a part to see which component it is. Click it to open its page.";
+/** Under the preview of the other components. */
+export const partHint = "Hover a part to see what it is and what it does.";
 
-/** The rules at the end of the prompt of a component page, by component and platform. */
+const picture = (kit: string) => ({
+  same: `This is a picture, not a running app. The ${kit} draws it with native code, so small details can differ.`,
+  drawn: `This is a simple drawing, not a running app. The ${kit} has the real control.`,
+});
+const PICTURES = { web: picture("package"), ios: picture("Swift package"), macos: picture("Swift package"), android: picture("Gradle package"), windows: picture("NuGet package"), "react-native": picture("React Native package") };
+/** Under a picture: `same` shows the component of the web, `drawn` the drawing of the tile. */
+export const pictureNote = {
+  same: Object.fromEntries(Object.entries(PICTURES).map(([id, { same }]) => [id, same])) as Record<PlatformId, string>,
+  drawn: Object.fromEntries(Object.entries(PICTURES).map(([id, { drawn }]) => [id, drawn])) as Record<PlatformId, string>,
+};
+
+export const blockHint = {
+  web: "Hover a part to see which component it is. The block works: try it.",
+  picture: "Hover a part to see which component it is. Click it to open its page.",
+};
+
+/** The rules at the end of the prompt of a component page, by component and platform. The others are the "Do and don't" of the page. */
 export const promptRules: Record<string, Record<PlatformId, string>> = {
   button: {
     web: "Variants: primary, secondary, ghost, danger. Sizes: sm, md, lg.\nUse one primary button per view.",
@@ -157,7 +164,7 @@ const PLACE = "Put it where I describe next and connect it to real logic.";
  * What someone pastes into an AI agent to add a component or a block. `{framework}` becomes the picked framework.
  * `code` is an example, for the platforms that take Lite as a package.
  */
-export function promptFor({ name, slug, platform, block, rules, setup, docs, code }: { name: string; slug: string; platform: PlatformId; block?: { place: string }; rules: string; setup: string; docs: string; code: string }) {
+export function promptFor({ name, slug, platform, block, rules, setup, docs, code }: { name: string; slug: string; platform: PlatformId; block?: string; rules?: string; setup: string; docs: string; code: string }) {
   const cli = platform === "web" || platform === "react-native";
   const project = { web: "{framework} project", "react-native": "React Native app", ios: "iOS app (SwiftUI)", macos: "macOS app (SwiftUI)", android: "Android app (Jetpack Compose)", windows: "Windows app (WinUI 3)" }[platform];
   const pack = {
@@ -166,18 +173,25 @@ export function promptFor({ name, slug, platform, block, rules, setup, docs, cod
     android: "the Gradle dependency io.github.rahmanhp:liteds-components",
     windows: "the NuGet package LiteDS.Components",
   };
+  const blockPack = {
+    ios: "the Swift package https://github.com/rahmanhp/lite with its product LiteDSBlocks",
+    macos: "the Swift package https://github.com/rahmanhp/lite with its product LiteDSBlocks",
+    android: "the Gradle dependency io.github.rahmanhp:liteds-blocks",
+    windows: "the NuGet package LiteDS.Blocks",
+  };
+  const place = block ? "Put it on the page I name next." : PLACE;
   const steps = cli
     ? [
         `From the project root, run: npx @liteds/cli add ${block ? "block-" : ""}${slug}\n   If Lite is not set up yet, run npx @liteds/cli init first.`,
         `Import it from @/components/${block ? "blocks" : "ui"}/${slug}.`,
-        block?.place ?? PLACE,
+        place,
       ]
-    : [`Add ${pack[platform as keyof typeof pack]}, if it is not there yet.\n   How to set it up: ${setup}`, "Write it as in the example below.", block?.place ?? PLACE];
+    : [`Add ${(block ? blockPack : pack)[platform as keyof typeof pack]}, if it is not there yet.\n   How to set it up: ${setup}`, block ? `Use its ${block}. The docs below show its code.` : "Write it as in the example below.", place];
   return [
     `Add the Lite ${name}${block ? " block" : ""} to my ${project}.`,
     steps.map((step, i) => `${i + 1}. ${step}`).join("\n"),
-    rules,
-    ...(cli ? [] : [`Example:\n${code}`]),
+    ...(rules ? [rules] : []),
+    ...(cli || block ? [] : [`Example:\n${code}`]),
     `Docs: ${docs}`,
   ].join("\n\n");
 }

@@ -1,6 +1,24 @@
-<NativePreview of="windows/suggestions" label="A drawing of the suggestions from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the suggestions from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteSuggestions x:Name="Suggestions" Layout="List" SuggestionClick="OnSuggestion" />
+```
+
+```csharp
+Suggestions.Suggestions = ["Plan a trip", "Write an email"];
+
+private void OnSuggestion(object? sender, string text) => chat.Send(text);
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use vague words."><Sample kind="text">{"Something fun"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every suggestion is a button, and its name is the prompt.
@@ -46,16 +66,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Border | `{ThemeResource LiteLineBrush}` |
 | Text | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteSuggestions x:Name="Suggestions" Layout="List" SuggestionClick="OnSuggestion" />
-```
-
-```csharp
-Suggestions.Suggestions = ["Plan a trip", "Write an email"];
-
-private void OnSuggestion(object? sender, string text) => chat.Send(text);
-```
+<MoreComponents />

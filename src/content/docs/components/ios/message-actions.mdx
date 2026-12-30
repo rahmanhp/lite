@@ -1,6 +1,20 @@
-<NativePreview of="ios/message-actions" label="A drawing of the message actions from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the message actions from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+@State private var rating: LiteMessageRating?
+
+LiteMessageActions(reply.text, rating: $rating, onRetry: retry)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name an action in a sentence."><Sample kind="text">{"Click here to get another answer"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every icon has a name: Copy, Good reply, Bad reply and Try again.
@@ -47,12 +63,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Chosen | `LiteTokens.Color.link` |
 | Copied | `LiteTokens.Color.success` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-@State private var rating: LiteMessageRating?
-
-LiteMessageActions(reply.text, rating: $rating, onRetry: retry)
-```
+<MoreComponents />

@@ -1,6 +1,29 @@
-<NativePreview of="macos/mention-input" label="A drawing of the mention input from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the mention input from the Lite macOS UI Kit.">
+
+```swift
+@State private var comment = ""
+
+LiteMentionInput(
+  "Comment",
+  text: $comment,
+  people: [
+    LitePerson(id: "maya", name: "Maya Putri", details: "Design"),
+    LitePerson(id: "tom", name: "Tom Baker", details: "Engineering"),
+  ],
+  placeholder: "Write a comment",
+  onMentions: { ids in mentioned = ids }
+)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +54,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show an id people don’t know."><Sample kind="text">{"@user_4821"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The focus stays in the text while the list is open.
@@ -49,21 +74,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Chosen person | `LiteTokens.Color.muted` |
 | Focus | `LiteTokens.Color.ring` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-@State private var comment = ""
-
-LiteMentionInput(
-  "Comment",
-  text: $comment,
-  people: [
-    LitePerson(id: "maya", name: "Maya Putri", details: "Design"),
-    LitePerson(id: "tom", name: "Tom Baker", details: "Engineering"),
-  ],
-  placeholder: "Write a comment",
-  onMentions: { ids in mentioned = ids }
-)
-```
+<MoreComponents />

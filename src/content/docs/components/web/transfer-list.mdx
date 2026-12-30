@@ -1,19 +1,30 @@
-<Preview label="Columns to show in a table.">
-  <TransferList
-    className="max-w-140 text-left"
-    defaultValue={["name", "email"]}
-    items={[
-      { id: "name", label: "Name" },
-      { id: "email", label: "Email" },
-      { id: "plan", label: "Plan" },
-      { id: "joined", label: "Joined" },
-      { id: "country", label: "Country" },
-      { id: "spent", label: "Amount spent" },
-    ]}
-  />
-</Preview>
+<LivePreview label="Columns to show in a table.">
+  <LiveDemo>
+    <TransferList
+      className="max-w-140 text-left"
+      defaultValue={["name", "email"]}
+      items={[
+        { id: "name", label: "Name" },
+        { id: "email", label: "Email" },
+        { id: "plan", label: "Plan" },
+        { id: "joined", label: "Joined" },
+        { id: "country", label: "Country" },
+        { id: "spent", label: "Amount spent" },
+      ]}
+    />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { TransferList } from "@/components/ui/transfer-list";
+
+<TransferList items={columns} value={shown} onValueChange={setShown} />
+```
+
+</LivePreview>
+
+<InstallBox add="transfer-list" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -34,7 +45,10 @@
 - Where it is narrow, the lists go one above the other.
 - `searchable={false}` leaves out the search, for short lists.
 
-## Content
+## Do and don't
+
+- Name both lists after what is in them: “Everyone” and “Team”.
+- Keep the order of the second list, because people may expect it.
 
 <DoDont>
   <Do caption="Use it when people choose many items and want to see both sides.">
@@ -49,22 +63,9 @@
   </Dont>
 </DoDont>
 
-- Name both lists after what is in them: “Everyone” and “Team”.
-- Keep the order of the second list, because people may expect it.
+<PromptSection />
 
-## Accessibility
-
-- Each list is one Tab stop. The arrow keys move, Space selects, and Ctrl or Cmd with A selects all.
-- Enter moves the selected items, and so do the named buttons in the middle.
-- Screen readers hear how many items moved and where to.
-
-## Code
-
-```tsx
-import { TransferList } from "@/components/ui/transfer-list";
-
-<TransferList items={columns} value={shown} onValueChange={setShown} />
-```
+## Props
 
 | Prop          | Type                                                                   | Default  |
 | ------------- | ---------------------------------------------------------------------- | -------- |
@@ -74,3 +75,11 @@ import { TransferList } from "@/components/ui/transfer-list";
 | onValueChange | `(ids: string[]) => void`                                              | —        |
 | searchable    | `boolean`                                                              | `true`   |
 | labels        | `Partial<Labels>`                                                      | English  |
+
+## Keyboard and accessibility
+
+- Each list is one Tab stop. The arrow keys move, Space selects, and Ctrl or Cmd with A selects all.
+- Enter moves the selected items, and so do the named buttons in the middle.
+- Screen readers hear how many items moved and where to.
+
+<MoreComponents />

@@ -1,6 +1,34 @@
-<NativePreview of="android/checkbox-tree" label="A drawing of the checkbox tree from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the checkbox tree from the Lite Android UI Kit.">
+
+```kotlin
+var checked by remember { mutableStateOf(setOf("news")) }
+
+LiteCheckboxTree(
+  items = listOf(
+    LiteTreeItem(
+      id = "email",
+      label = "Email",
+      children = listOf(
+        LiteTreeItem("news", "News", "Once a week"),
+        LiteTreeItem("offers", "Offers"),
+      ),
+    ),
+  ),
+  checked = checked,
+  onCheckedChange = { checked = it },
+  initiallyOpen = setOf("email"),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +59,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Go too deep."><Sample kind="text">{"Settings, Other, More, Extra"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack says whether a row is checked, not checked or mixed.
@@ -48,26 +78,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Label | `colors.fg` |
 | Details | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var checked by remember { mutableStateOf(setOf("news")) }
-
-LiteCheckboxTree(
-  items = listOf(
-    LiteTreeItem(
-      id = "email",
-      label = "Email",
-      children = listOf(
-        LiteTreeItem("news", "News", "Once a week"),
-        LiteTreeItem("offers", "Offers"),
-      ),
-    ),
-  ),
-  checked = checked,
-  onCheckedChange = { checked = it },
-  initiallyOpen = setOf("email"),
-)
-```
+<MoreComponents />

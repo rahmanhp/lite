@@ -1,13 +1,29 @@
-<Preview label="An empty state for a project list with a Create project button.">
-  <EmptyState className="max-w-90">
-    <EmptyStateIcon><FolderIcon /></EmptyStateIcon>
-    <EmptyStateTitle>No projects yet</EmptyStateTitle>
-    <EmptyStateDescription>Create a project to start adding pages and inviting your team.</EmptyStateDescription>
-    <Button size="sm"><PlusIcon />Create project</Button>
-  </EmptyState>
-</Preview>
+<LivePreview label="An empty state for a project list with a Create project button.">
+  <LiveDemo>
+    <EmptyState className="max-w-90">
+      <EmptyStateIcon><FolderIcon /></EmptyStateIcon>
+      <EmptyStateTitle>No projects yet</EmptyStateTitle>
+      <EmptyStateDescription>Create a project to start adding pages and inviting your team.</EmptyStateDescription>
+      <Button size="sm"><PlusIcon />Create project</Button>
+    </EmptyState>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state";
+
+<EmptyState>
+  <EmptyStateIcon><FolderStrokeIcon /></EmptyStateIcon>
+  <EmptyStateTitle>No projects yet</EmptyStateTitle>
+  <EmptyStateDescription>Create a project to start.</EmptyStateDescription>
+  <Button size="sm">Create project</Button>
+</EmptyState>
+```
+
+</LivePreview>
+
+<InstallBox add="empty-state" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -26,7 +42,7 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 | No results | A search or filter found nothing; help them widen it. |
 | Cleared    | Everything is done, such as an empty inbox.       |
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Center the empty state where the content would be.">
@@ -39,11 +55,6 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   <Dont caption="Leave a blank area, or show an empty table with only its headers.">
     <div className="w-full rounded-md border border-line p-3 text-caption text-fg-muted">Name · Size · Modified</div>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Say what will be here and give one clear next step.">
     <EmptyState className="w-full">
       <EmptyStateTitle>No invoices yet</EmptyStateTitle>
@@ -57,24 +68,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- The title is an `h3`, so it fits under a page section; keep the heading order of your page.
-- The icon is decorative and hidden from screen readers.
-- After a search, announce "No results" with a status region so screen reader users know.
-
-## Code
-
-```tsx
-import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state";
-
-<EmptyState>
-  <EmptyStateIcon><FolderStrokeIcon /></EmptyStateIcon>
-  <EmptyStateTitle>No projects yet</EmptyStateTitle>
-  <EmptyStateDescription>Create a project to start.</EmptyStateDescription>
-  <Button size="sm">Create project</Button>
-</EmptyState>
-```
+## Props
 
 | Part                  | Element                 |
 | --------------------- | ----------------------- |
@@ -82,3 +78,11 @@ import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } fr
 | EmptyStateIcon        | 48px circle in `muted`  |
 | EmptyStateTitle       | `h3`, `text-h5`         |
 | EmptyStateDescription | `p`, `text-small` muted |
+
+## Keyboard and accessibility
+
+- The title is an `h3`, so it fits under a page section; keep the heading order of your page.
+- The icon is decorative and hidden from screen readers.
+- After a search, announce "No results" with a status region so screen reader users know.
+
+<MoreComponents />

@@ -1,6 +1,25 @@
-<NativePreview of="android/grid-pattern" label="A drawing of the grid pattern from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the grid pattern from the Lite Android UI Kit.">
+
+```kotlin
+Box {
+  LiteGridPattern(
+    Modifier.matchParentSize(),
+    squares = listOf(LiteGridSquare(column = 3, row = 1)),
+    pulses = true,
+  )
+  Hero()
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Put it behind a table."><Sample kind="text">{"Rows, columns and more lines"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack skips it, and taps go through it.
@@ -47,17 +68,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Lines | `colors.line` |
 | Filled squares | `colors.link` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-Box {
-  LiteGridPattern(
-    Modifier.matchParentSize(),
-    squares = listOf(LiteGridSquare(column = 3, row = 1)),
-    pulses = true,
-  )
-  Hero()
-}
-```
+<MoreComponents />

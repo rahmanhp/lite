@@ -1,12 +1,26 @@
-<Preview label="A view switcher with List, Board and Calendar, with List selected.">
-  <ToggleGroup type="single" defaultValue="list" aria-label="View">
-    <ToggleGroupItem value="list">List</ToggleGroupItem>
-    <ToggleGroupItem value="board">Board</ToggleGroupItem>
-    <ToggleGroupItem value="calendar">Calendar</ToggleGroupItem>
-  </ToggleGroup>
-</Preview>
+<LivePreview label="A view switcher with List, Board and Calendar, with List selected.">
+  <LiveDemo>
+    <ToggleGroup type="single" defaultValue="list" aria-label="View">
+      <ToggleGroupItem value="list">List</ToggleGroupItem>
+      <ToggleGroupItem value="board">Board</ToggleGroupItem>
+      <ToggleGroupItem value="calendar">Calendar</ToggleGroupItem>
+    </ToggleGroup>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+
+<ToggleGroup type="single" defaultValue="list" aria-label="View">
+  <ToggleGroupItem value="list">List</ToggleGroupItem>
+  <ToggleGroupItem value="board">Board</ToggleGroupItem>
+</ToggleGroup>
+```
+
+</LivePreview>
+
+<InstallBox add="toggle-group" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -54,7 +68,7 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </ToggleGroup>
 </Preview>
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Keep two to five short options in one group.">
@@ -73,11 +87,6 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
       <ToggleGroupItem value="jun">Jun</ToggleGroupItem>
     </ToggleGroup>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Use labels of the same kind and length.">
     <ToggleGroup type="single" defaultValue="day" aria-label="Range, same kind">
       <ToggleGroupItem value="day">Day</ToggleGroupItem>
@@ -93,23 +102,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Give the group an `aria-label` that names the choice, such as "View".
-- Tab moves into the group, and the arrow keys move between options.
-- Icon-only items need their own `aria-label`.
-- Single groups behave like radio buttons; multiple groups like a set of toggles.
-
-## Code
-
-```tsx
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-
-<ToggleGroup type="single" defaultValue="list" aria-label="View">
-  <ToggleGroupItem value="list">List</ToggleGroupItem>
-  <ToggleGroupItem value="board">Board</ToggleGroupItem>
-</ToggleGroup>
-```
+## Props
 
 | Prop          | Type                                   | Default |
 | ------------- | -------------------------------------- | ------- |
@@ -119,3 +114,12 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 | onValueChange | `(value) => void`                      | —       |
 | size          | `"sm" \| "md" \| "lg"`                 | `"md"`  |
 | disabled      | `boolean`                              | `false` |
+
+## Keyboard and accessibility
+
+- Give the group an `aria-label` that names the choice, such as "View".
+- Tab moves into the group, and the arrow keys move between options.
+- Icon-only items need their own `aria-label`.
+- Single groups behave like radio buttons; multiple groups like a set of toggles.
+
+<MoreComponents />

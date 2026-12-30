@@ -1,6 +1,25 @@
-<NativePreview of="android/swipe-row" label="A drawing of the swipe row from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the swipe row from the Lite Android UI Kit.">
+
+```kotlin
+LiteSwipeRow(
+  trailing = listOf(
+    LiteAction("Archive", AppIcons.Archive) { archive(mail) },
+    LiteAction("Delete", AppIcons.Trash, tone = LiteDataTone.Red) { delete(mail) },
+  ),
+) {
+  MessageRow(mail)
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Write a sentence."><Sample kind="button">{"Move to archive folder"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack has the actions in its own menu for the row.
@@ -48,17 +69,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Read | `colors.primary` |
 | Delete | `colors.dangerSolid` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSwipeRow(
-  trailing = listOf(
-    LiteAction("Archive", AppIcons.Archive) { archive(mail) },
-    LiteAction("Delete", AppIcons.Trash, tone = LiteDataTone.Red) { delete(mail) },
-  ),
-) {
-  MessageRow(mail)
-}
-```
+<MoreComponents />

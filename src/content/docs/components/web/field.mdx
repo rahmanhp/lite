@@ -1,12 +1,30 @@
-<Preview label="An email field with a label, input and help text.">
-  <Field className="w-full max-w-70">
-    <FieldLabel>Email</FieldLabel>
-    <FieldControl><Input type="email" placeholder="you@example.com" /></FieldControl>
-    <FieldMessage>We only use it to sign you in.</FieldMessage>
-  </Field>
-</Preview>
+<LivePreview label="An email field with a label, input and help text.">
+  <LiveDemo>
+    <Field className="w-full max-w-70">
+      <FieldLabel>Email</FieldLabel>
+      <FieldControl><Input type="email" placeholder="you@example.com" /></FieldControl>
+      <FieldMessage>We only use it to sign you in.</FieldMessage>
+    </Field>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Field, FieldControl, FieldLabel, FieldMessage } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+<Field invalid={!!error}>
+  <FieldLabel>Email</FieldLabel>
+  <FieldControl>
+    <Input type="email" />
+  </FieldControl>
+  <FieldMessage>{error ?? "We only use it to sign you in."}</FieldMessage>
+</Field>
+```
+
+</LivePreview>
+
+<InstallBox add="field" />
+
+<WhenToUse />
 
 ## States
 
@@ -25,7 +43,7 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 Field works with any control: Input, Textarea, Select, Combobox and more.
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Stack fields in one column, with the same gap between them.">
@@ -49,11 +67,6 @@ Field works with any control: Input, Textarea, Select, Combobox and more.
       <p className="text-caption text-fg-muted">Use 12 or more characters.</p>
     </div>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Say what went wrong and how to fix it.">
     <Field invalid className="w-full">
       <FieldLabel>Password</FieldLabel>
@@ -70,28 +83,19 @@ Field works with any control: Input, Textarea, Select, Combobox and more.
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Field links the label to the control and the message with `aria-describedby`, so the help or error is read with the field.
-- `invalid` sets `aria-invalid` on the control and shows the message in `color/danger` with an icon, not color alone.
-- Check fields when people leave them or submit, not on every key press.
-
-## Code
-
-```tsx
-import { Field, FieldControl, FieldLabel, FieldMessage } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-
-<Field invalid={!!error}>
-  <FieldLabel>Email</FieldLabel>
-  <FieldControl>
-    <Input type="email" />
-  </FieldControl>
-  <FieldMessage>{error ?? "We only use it to sign you in."}</FieldMessage>
-</Field>
-```
+## Props
 
 | Prop     | Type      | Default |
 | -------- | --------- | ------- |
 | invalid  | `boolean` | `false` |
 | disabled | `boolean` | `false` |
+
+## Keyboard and accessibility
+
+- Field links the label to the control and the message with `aria-describedby`, so the help or error is read with the field.
+- `invalid` sets `aria-invalid` on the control and shows the message in `color/danger` with an icon, not color alone.
+- Check fields when people leave them or submit, not on every key press.
+
+<MoreComponents />

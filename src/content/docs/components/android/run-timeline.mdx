@@ -1,6 +1,26 @@
-<NativePreview of="android/run-timeline" label="A drawing of the run timeline from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the run timeline from the Lite Android UI Kit.">
+
+```kotlin
+LiteRunTimeline(
+  spans = listOf(
+    LiteRunSpan("plan", "Plan the work", 0, 1800, LiteRunKind.Model),
+    LiteRunSpan("research", "Research", 1800, 7200, LiteRunKind.Agent),
+    LiteRunSpan("search", "Search the web", 2100, 4600, depth = 1, details = "12 results"),
+    LiteRunSpan("answer", "Write the answer", 7200, kind = LiteRunKind.Model),
+  ),
+  now = run.milliseconds,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the function."><Sample kind="text">{"tool_call_17"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads each step with its kind, its state and its time.
@@ -52,18 +74,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Lines | `colors.line` |
 | Times | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteRunTimeline(
-  spans = listOf(
-    LiteRunSpan("plan", "Plan the work", 0, 1800, LiteRunKind.Model),
-    LiteRunSpan("research", "Research", 1800, 7200, LiteRunKind.Agent),
-    LiteRunSpan("search", "Search the web", 2100, 4600, depth = 1, details = "12 results"),
-    LiteRunSpan("answer", "Write the answer", 7200, kind = LiteRunKind.Model),
-  ),
-  now = run.milliseconds,
-)
-```
+<MoreComponents />

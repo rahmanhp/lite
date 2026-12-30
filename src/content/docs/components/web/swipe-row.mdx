@@ -1,28 +1,7 @@
-<Preview label="Swipe a message to either side." className="p-4 sm:px-6 sm:py-10">
-  <SwipeRowDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## States
-
-- Swiped a little: the actions show and stay. A press on the row closes them.
-- Swiped all the way: the outer action fills the row and runs when people let go.
-- Pulled to a side without actions: the row gives a little and goes back.
-
-## Layout
-
-- At most two actions on a side. The outer one is the most common.
-- Put the safe action, such as Mark as read, on the left, and Delete on the right.
-- Turn `fullSwipe` off when the outer action can't be undone.
-
-## Accessibility
-
-- The actions are real buttons. Tab goes to them and opens the row by itself, and Escape closes it.
-- A swipe up or down scrolls the page as always.
-- Swipes are hidden, so offer the same actions in a menu or on the page of the item too.
-
-## Code
+<LivePreview label="Swipe a message to either side.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <SwipeRowDemo />
+  </LiveDemo>
 
 ```tsx
 import { SwipeRow } from "@/components/ui/swipe-row";
@@ -37,6 +16,28 @@ import { SwipeRow } from "@/components/ui/swipe-row";
 </SwipeRow>
 ```
 
+</LivePreview>
+
+<InstallBox add="swipe-row" />
+
+<WhenToUse />
+
+## States
+
+- Swiped a little: the actions show and stay. A press on the row closes them.
+- Swiped all the way: the outer action fills the row and runs when people let go.
+- Pulled to a side without actions: the row gives a little and goes back.
+
+## Layout
+
+- At most two actions on a side. The outer one is the most common.
+- Put the safe action, such as Mark as read, on the left, and Delete on the right.
+- Turn `fullSwipe` off when the outer action can't be undone.
+
+<PromptSection />
+
+## Props
+
 | Prop      | Type               | Default  |
 | --------- | ------------------ | -------- |
 | children  | `ReactNode`        | required |
@@ -45,3 +46,11 @@ import { SwipeRow } from "@/components/ui/swipe-row";
 | fullSwipe | `boolean`          | `true`   |
 
 An action has a `label`, an `icon`, `onSelect` and a `tone`: `neutral`, `primary`, `success`, `warning` or `danger`.
+
+## Keyboard and accessibility
+
+- The actions are real buttons. Tab goes to them and opens the row by itself, and Escape closes it.
+- A swipe up or down scrolls the page as always.
+- Swipes are hidden, so offer the same actions in a menu or on the page of the item too.
+
+<MoreComponents />

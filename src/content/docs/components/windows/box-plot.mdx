@@ -1,6 +1,23 @@
-<NativePreview of="windows/box-plot" label="A drawing of the box plot from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the box plot from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteBoxPlot x:Name="Delivery" Title="Delivery time" Description="Days from order to door" />
+```
+
+```csharp
+// Lowest, lower quarter, median, upper quarter, highest, then the outliers.
+Delivery.Data = [new("North", 1, 2, 3, 4, 6, 9), new("East", 2, 3, 5, 6, 8)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +47,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Use a word people may not know."><Sample kind="title">{"Distribution"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -48,15 +67,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Lines behind the plot | `{ThemeResource LiteLineBrush}` |
 | Numbers and names | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteBoxPlot x:Name="Delivery" Title="Delivery time" Description="Days from order to door" />
-```
-
-```csharp
-// Lowest, lower quarter, median, upper quarter, highest, then the outliers.
-Delivery.Data = [new("North", 1, 2, 3, 4, 6, 9), new("East", 2, 3, 5, 6, 8)];
-```
+<MoreComponents />

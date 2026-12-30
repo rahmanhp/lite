@@ -1,6 +1,27 @@
-<NativePreview of="windows/waterfall-chart" label="A drawing of the waterfall chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the waterfall chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteWaterfallChart x:Name="Cash" Title="Cash this quarter" />
+```
+
+```csharp
+Cash.Format = LiteChartFormat.Currency("USD", 0);
+Cash.Data =
+[
+    new("Start", 24000, IsTotal: true), new("Sales", 18500), new("Pay", -11200),
+    new("Ads", -4300), new("End", IsTotal: true),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +51,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Waterfall"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -51,19 +74,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Lines behind the plot | `{ThemeResource LiteLineBrush}` |
 | Numbers and names | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteWaterfallChart x:Name="Cash" Title="Cash this quarter" />
-```
-
-```csharp
-Cash.Format = LiteChartFormat.Currency("USD", 0);
-Cash.Data =
-[
-    new("Start", 24000, IsTotal: true), new("Sales", 18500), new("Pay", -11200),
-    new("Ads", -4300), new("End", IsTotal: true),
-];
-```
+<MoreComponents />

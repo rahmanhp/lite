@@ -1,6 +1,26 @@
-<NativePreview of="android/editable-grid" label="A drawing of the editable grid from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the editable grid from the Lite Android UI Kit.">
+
+```kotlin
+LiteEditableGrid(
+  columns = listOf(
+    LiteGridColumn("product", "Product", 160.dp),
+    LiteGridColumn("stock", "In stock", kind = LiteGridKind.Number) { if (it.toIntOrNull() == null) "Use a whole number" else null },
+  ),
+  rows = rows,
+  label = "Products",
+  onChange = { row, column, value -> store.change(row, column, value) },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say only that it is wrong."><Sample kind="text">{"Invalid input"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the name of the column and the row with each cell.
@@ -51,18 +73,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Cell in focus | `colors.ring` |
 | Wrong value | `colors.danger` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteEditableGrid(
-  columns = listOf(
-    LiteGridColumn("product", "Product", 160.dp),
-    LiteGridColumn("stock", "In stock", kind = LiteGridKind.Number) { if (it.toIntOrNull() == null) "Use a whole number" else null },
-  ),
-  rows = rows,
-  label = "Products",
-  onChange = { row, column, value -> store.change(row, column, value) },
-)
-```
+<MoreComponents />

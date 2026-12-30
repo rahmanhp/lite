@@ -1,8 +1,19 @@
-<Preview label="A song with a bar.">
-  <AudioPlayerDemo />
-</Preview>
+<LivePreview label="A song with a bar.">
+  <LiveDemo>
+    <AudioPlayerDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { AudioPlayer } from "@/components/ui/audio-player";
+
+<AudioPlayer src="/episode-4.mp3" title="Episode 4" artist="Lite sessions" />
+```
+
+</LivePreview>
+
+<InstallBox add="audio-player" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -20,19 +31,9 @@
 - Offer the words of an episode or a message as text next to it.
 - Work out `peaks` once, when the file is saved, and store them with it.
 
-## Accessibility
+<PromptSection />
 
-- The position is a slider. The arrow keys move it by 5 seconds, Page up and Page down by 30.
-- All buttons have names, and the position is read as a time: “1:05 of 3:20”.
-- Starting one player stops the others on the page.
-
-## Code
-
-```tsx
-import { AudioPlayer } from "@/components/ui/audio-player";
-
-<AudioPlayer src="/episode-4.mp3" title="Episode 4" artist="Lite sessions" />
-```
+## Props
 
 | Prop       | Type                             | Default      |
 | ---------- | -------------------------------- | ------------ |
@@ -43,3 +44,11 @@ import { AudioPlayer } from "@/components/ui/audio-player";
 | size       | `"default" \| "compact"`         | `"default"`  |
 | preload    | `"none" \| "metadata" \| "auto"` | `"metadata"` |
 | labels     | `Partial<Labels>`                | English      |
+
+## Keyboard and accessibility
+
+- The position is a slider. The arrow keys move it by 5 seconds, Page up and Page down by 30.
+- All buttons have names, and the position is read as a time: “1:05 of 3:20”.
+- Starting one player stops the others on the page.
+
+<MoreComponents />

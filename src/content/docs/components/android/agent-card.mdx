@@ -1,6 +1,26 @@
-<NativePreview of="android/agent-card" label="A drawing of the agent card from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the agent card from the Lite Android UI Kit.">
+
+```kotlin
+LiteAgentCard(
+  name = "Researcher",
+  role = "Finds and compares sources",
+  status = LiteWorkStatus.Running,
+  activity = "Reading 4 pages about Kyoto",
+  tools = listOf("Search", "Browser"),
+  facts = listOf(LiteAgentFact("Time", "1m 12s")),
+  actions = { LiteButton(onClick = agent::stop, variant = LiteButtonVariant.Outlined) { Text("Stop") } },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the settings."><Sample kind="text">{"temperature 0.7"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The state is written in words and announced when it changes.
@@ -52,18 +74,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Needs you | `colors.warningSubtle` |
 | Failed | `colors.dangerSubtle` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteAgentCard(
-  name = "Researcher",
-  role = "Finds and compares sources",
-  status = LiteWorkStatus.Running,
-  activity = "Reading 4 pages about Kyoto",
-  tools = listOf("Search", "Browser"),
-  facts = listOf(LiteAgentFact("Time", "1m 12s")),
-  actions = { LiteButton(onClick = agent::stop, variant = LiteButtonVariant.Outlined) { Text("Stop") } },
-)
-```
+<MoreComponents />

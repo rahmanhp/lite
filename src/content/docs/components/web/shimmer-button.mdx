@@ -1,8 +1,19 @@
-<Preview label="A light passes over the main button.">
-  <ShimmerButton size="lg">Start for free</ShimmerButton>
-</Preview>
+<LivePreview label="A light passes over the main button.">
+  <LiveDemo>
+    <ShimmerButton size="lg">Start for free</ShimmerButton>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { ShimmerButton } from "@/components/ui/shimmer-button";
+
+<ShimmerButton size="lg">Start for free</ShimmerButton>
+```
+
+</LivePreview>
+
+<InstallBox add="shimmer-button" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -17,21 +28,19 @@
 - Use it once on a page, for the one action that matters most.
 - Put a plain secondary button next to it, not a second one with light.
 
-## Accessibility
+<PromptSection />
 
-- The light is under the words and weak, so the contrast stays.
-- With reduced motion there is no light, and it is a normal button.
-
-## Code
-
-```tsx
-import { ShimmerButton } from "@/components/ui/shimmer-button";
-
-<ShimmerButton size="lg">Start for free</ShimmerButton>
-```
+## Props
 
 Every prop of [Button](/components/web/actions/button) except `asChild`, and:
 
 | Prop     | Type               | Default |
 | -------- | ------------------ | ------- |
 | duration | `number` (seconds) | `4`     |
+
+## Keyboard and accessibility
+
+- The light is under the words and weak, so the contrast stays.
+- With reduced motion there is no light, and it is a normal button.
+
+<MoreComponents />

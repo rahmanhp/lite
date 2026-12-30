@@ -1,6 +1,23 @@
-<NativePreview of="ios/countdown" label="A drawing of the countdown from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the countdown from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteCountdown(
+  to: launch,
+  units: [.days, .hours, .minutes],
+  endedText: "We are live",
+  onEnd: { showLaunch() }
+)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Only push people."><Sample kind="text">{"Hurry! 09:59"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the time left when people ask for it, not every second.
@@ -49,15 +68,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Name of the unit | `LiteTokens.Color.fgMuted` |
 | Border | `LiteTokens.Color.line` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteCountdown(
-  to: launch,
-  units: [.days, .hours, .minutes],
-  endedText: "We are live",
-  onEnd: { showLaunch() }
-)
-```
+<MoreComponents />

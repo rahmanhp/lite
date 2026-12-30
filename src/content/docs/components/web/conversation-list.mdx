@@ -1,8 +1,26 @@
-<Preview label="Earlier conversations grouped by date, with a button for a new chat.">
-  <ConversationListDemo />
-</Preview>
+<LivePreview label="Earlier conversations grouped by date, with a button for a new chat.">
+  <LiveDemo>
+    <ConversationListDemo />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { ConversationList } from "@/components/ui/conversation-list";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+
+<ConversationList
+  items={conversations}
+  value={openId}
+  onValueChange={open}
+  onNew={startNew}
+  menu={(item) => <DropdownMenuItem onSelect={() => rename(item.id)}>Rename</DropdownMenuItem>}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="conversation-list" />
+
+<WhenToUse />
 
 ## States
 
@@ -12,14 +30,14 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 The open conversation has a muted background. With no conversations, one line says what will appear here.
 
-## Layout
+## Do and don't
 
 - Put it in the sidebar of an assistant, or in a Sheet on phones. It is 260px wide.
 - Conversations are sorted and grouped on their own: Today, Yesterday, Last 7 days, then by month.
 - The menu of a row shows on hover, on focus and on the open row. On touch screens it is always visible.
 - Add search from about 20 conversations.
 
-## Content
+Give a conversation a title after the first reply, and let people change it.
 
 <DoDont>
   <Do caption="Use titles that say what it was about.">
@@ -38,29 +56,9 @@ The open conversation has a muted background. With no conversations, one line sa
   </Dont>
 </DoDont>
 
-Give a conversation a title after the first reply, and let people change it.
+<PromptSection />
 
-## Accessibility
-
-- It is a navigation region with one list per date.
-- The open conversation is marked as current, not only by its background.
-- The arrow keys, Home and End move between rows, and Tab reaches the menu.
-- Ask before a delete, or offer Undo in a Toast.
-
-## Code
-
-```tsx
-import { ConversationList } from "@/components/ui/conversation-list";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
-
-<ConversationList
-  items={conversations}
-  value={openId}
-  onValueChange={open}
-  onNew={startNew}
-  menu={(item) => <DropdownMenuItem onSelect={() => rename(item.id)}>Rename</DropdownMenuItem>}
-/>
-```
+## Props
 
 | Prop          | Type                    | Default          |
 | ------------- | ----------------------- | ---------------- |
@@ -72,3 +70,12 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 | now           | `Date`                  | the current time |
 | locale        | `string`                | `"en-US"`        |
 | labels        | `Partial<Labels>`       | English          |
+
+## Keyboard and accessibility
+
+- It is a navigation region with one list per date.
+- The open conversation is marked as current, not only by its background.
+- The arrow keys, Home and End move between rows, and Tab reaches the menu.
+- Ask before a delete, or offer Undo in a Toast.
+
+<MoreComponents />

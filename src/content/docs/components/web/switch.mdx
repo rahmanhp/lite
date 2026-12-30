@@ -1,11 +1,34 @@
-<Preview label="A switch for email notifications, turned on.">
-  <div className="flex items-center gap-3">
-    <Switch id="switch-email" defaultChecked />
-    <Label htmlFor="switch-email" className="font-regular">Email notifications</Label>
-  </div>
-</Preview>
+<LivePreview label="Three notification settings: on, off, and one that can’t change.">
+  <LiveDemo>
+    <Card className="w-full max-w-100 gap-0 divide-y divide-line p-0">
+      <div className="flex items-center justify-between gap-3 px-4 py-3">
+        <Label htmlFor="switch-email" className="font-regular">Email notifications</Label>
+        <Switch id="switch-email" defaultChecked />
+      </div>
+      <div className="flex items-center justify-between gap-3 px-4 py-3">
+        <Label htmlFor="switch-push" className="font-regular">Push notifications</Label>
+        <Switch id="switch-push" />
+      </div>
+      <div className="flex items-center justify-between gap-3 px-4 py-3">
+        <Label htmlFor="switch-security" className="font-regular">Security alerts</Label>
+        <Switch id="switch-security" checked disabled />
+      </div>
+    </Card>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+
+<Switch id="autosave" defaultChecked />
+<Label htmlFor="autosave">Autosave</Label>
+```
+
+</LivePreview>
+
+<InstallBox add="switch" />
+
+<WhenToUse />
 
 ## Sizes
 
@@ -37,7 +60,7 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </div>
 </Preview>
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="In settings lists, put the label first and the switch at the end of the row.">
@@ -55,11 +78,6 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
       <Button size="sm">Save</Button>
     </div>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Name the setting; the switch shows whether it is on.">
     <div className="flex items-center gap-2">
       <Switch id="switch-content-do" defaultChecked />
@@ -74,22 +92,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- A switch has `role="switch"` and `aria-checked`, announced as "on" or "off".
-- Space turns it on and off.
-- Link it to a Label with `htmlFor`, or give it an `aria-label`.
-- The change takes effect right away; if it can fail, say so with a Toast.
-
-## Code
-
-```tsx
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
-
-<Switch id="autosave" defaultChecked />
-<Label htmlFor="autosave">Autosave</Label>
-```
+## Props
 
 | Prop            | Type                         | Default |
 | --------------- | ---------------------------- | ------- |
@@ -98,3 +103,12 @@ import { Switch } from "@/components/ui/switch";
 | onCheckedChange | `(checked: boolean) => void` | —       |
 | size            | `"sm" \| "md"`               | `"md"`  |
 | disabled        | `boolean`                    | `false` |
+
+## Keyboard and accessibility
+
+- A switch has `role="switch"` and `aria-checked`, announced as "on" or "off".
+- Space turns it on and off.
+- Link it to a Label with `htmlFor`, or give it an `aria-label`.
+- The change takes effect right away; if it can fail, say so with a Toast.
+
+<MoreComponents />

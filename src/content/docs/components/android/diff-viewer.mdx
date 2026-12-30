@@ -1,6 +1,27 @@
-<NativePreview of="android/diff-viewer" label="A drawing of the diff viewer from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the diff viewer from the Lite Android UI Kit.">
+
+```kotlin
+LiteDiffViewer(
+  name = "src/shop/Cart.kt",
+  before = file.before,
+  after = file.after,
+  view = view,
+  onViewChange = { view = it },
+  status = change.status,
+  onAccept = change::accept,
+  onReject = change::reject,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show only a number."><Sample kind="text">{"File 3 of 8"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Added and removed lines have a sign and a word, not only a color.
@@ -51,19 +74,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Line | `colors.fg` |
 | Border | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteDiffViewer(
-  name = "src/shop/Cart.kt",
-  before = file.before,
-  after = file.after,
-  view = view,
-  onViewChange = { view = it },
-  status = change.status,
-  onAccept = change::accept,
-  onReject = change::reject,
-)
-```
+<MoreComponents />

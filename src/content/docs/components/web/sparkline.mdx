@@ -1,23 +1,34 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="Two stats with their trend.">
-  <div className="flex w-full max-w-100 flex-col gap-3">
-    {demo.stats.map((stat, i) => (
-      <div key={stat.label} className="flex items-center justify-between gap-4 rounded-lg border border-line bg-bg p-4">
-        <span className="flex flex-col">
-          <span className="text-caption text-fg-muted">{stat.label}</span>
-          <span className="text-h4 text-fg">{stat.value}</span>
-        </span>
-        <span className="flex flex-col items-end gap-1 text-caption text-fg">
-          <Sparkline data={i === 0 ? demo.sparkline : demo.sparklineDown} tone={stat.tone} />
-          {stat.change}
-        </span>
-      </div>
-    ))}
-  </div>
-</Preview>
+<LivePreview label="Two stats with their trend.">
+  <LiveDemo>
+    <div className="flex w-full max-w-100 flex-col gap-3">
+      {demo.stats.map((stat, i) => (
+        <div key={stat.label} className="flex items-center justify-between gap-4 rounded-lg border border-line bg-bg p-4">
+          <span className="flex flex-col">
+            <span className="text-caption text-fg-muted">{stat.label}</span>
+            <span className="text-h4 text-fg">{stat.value}</span>
+          </span>
+          <span className="flex flex-col items-end gap-1 text-caption text-fg">
+            <Sparkline data={i === 0 ? demo.sparkline : demo.sparklineDown} tone={stat.tone} />
+            {stat.change}
+          </span>
+        </div>
+      ))}
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Sparkline } from "@/components/ui/sparkline";
+
+<Sparkline data={[12, 15, 13, 18, 22]} aria-label="Visitors, up 17% in 7 days" />
+```
+
+</LivePreview>
+
+<InstallBox add="sparkline" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -38,18 +49,9 @@ import { chartsDemo as demo } from "@/content/charts-demo";
 - Always write the current number next to it.
 - Use 7 to 30 points. For exact values, use an [Area chart](/components/web/charts/area-chart).
 
-## Accessibility
+<PromptSection />
 
-- With `aria-label` it is one picture with that name. Say the trend, not only the topic.
-- Without it, it is hidden: use that when the text beside it already says the trend.
-
-## Code
-
-```tsx
-import { Sparkline } from "@/components/ui/sparkline";
-
-<Sparkline data={[12, 15, 13, 18, 22]} aria-label="Visitors, up 17% in 7 days" />
-```
+## Props
 
 | Prop       | Type                                                             | Default     |
 | ---------- | ---------------------------------------------------------------- | ----------- |
@@ -57,3 +59,10 @@ import { Sparkline } from "@/components/ui/sparkline";
 | type       | `"line"` / `"area"` / `"bar"`                                    | `"line"`    |
 | tone       | `"primary"` / `"muted"` / `"success"` / `"warning"` / `"danger"` | `"primary"` |
 | aria-label | `string`                                                         | —           |
+
+## Keyboard and accessibility
+
+- With `aria-label` it is one picture with that name. Say the trend, not only the topic.
+- Without it, it is hidden: use that when the text beside it already says the trend.
+
+<MoreComponents />

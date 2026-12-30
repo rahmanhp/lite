@@ -1,6 +1,26 @@
-<NativePreview of="android/conversation-list" label="A drawing of the conversation list from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the conversation list from the Lite Android UI Kit.">
+
+```kotlin
+LiteConversationList(
+  conversations = chats.map { LiteConversationItem(it.id, it.title, it.lastUsed) },
+  selectedId = selected,
+  onSelect = { selected = it },
+  onNew = ::startChat,
+  menu = { chat, close ->
+    DropdownMenuItem(text = { Text("Rename") }, onClick = { close(); rename(chat.id) })
+  },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave every title the same."><Sample kind="text">{"New chat (12)"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack says which conversation is open.
@@ -47,18 +69,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Title | `colors.fg` |
 | Date | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteConversationList(
-  conversations = chats.map { LiteConversationItem(it.id, it.title, it.lastUsed) },
-  selectedId = selected,
-  onSelect = { selected = it },
-  onNew = ::startChat,
-  menu = { chat, close ->
-    DropdownMenuItem(text = { Text("Rename") }, onClick = { close(); rename(chat.id) })
-  },
-)
-```
+<MoreComponents />

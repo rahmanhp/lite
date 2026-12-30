@@ -1,13 +1,26 @@
-<Preview label="Two sections of text divided by a horizontal separator.">
-  <div className="flex w-full max-w-80 flex-col gap-3 text-small">
-    <p className="font-semibold text-fg">Lite Design System</p>
-    <p className="text-fg-muted">Tokens, components and blocks.</p>
-    <Separator />
-    <p className="text-fg-muted">Free to use with credit.</p>
-  </div>
-</Preview>
+<LivePreview label="Two sections of text divided by a horizontal separator.">
+  <LiveDemo>
+    <div className="flex w-full max-w-80 flex-col gap-3 text-small">
+      <p className="font-semibold text-fg">Lite Design System</p>
+      <p className="text-fg-muted">Tokens, components and blocks.</p>
+      <Separator />
+      <p className="text-fg-muted">Free to use with credit.</p>
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Separator, SeparatorLabel } from "@/components/ui/separator";
+
+<Separator />
+<Separator orientation="vertical" />
+<SeparatorLabel>or</SeparatorLabel>
+```
+
+</LivePreview>
+
+<InstallBox add="separator" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -28,7 +41,7 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 | Vertical   | Between items in a row, such as links.             |
 | Label      | Between two choices, such as "or" in a sign-in form. |
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Use space first, and a separator only where groups need a clear break.">
@@ -52,22 +65,18 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Separators are decorative by default and hidden from screen readers.
-- Set `decorative={false}` when the break means something, so it is read as a separator.
-
-## Code
-
-```tsx
-import { Separator, SeparatorLabel } from "@/components/ui/separator";
-
-<Separator />
-<Separator orientation="vertical" />
-<SeparatorLabel>or</SeparatorLabel>
-```
+## Props
 
 | Prop        | Type                         | Default        |
 | ----------- | ---------------------------- | -------------- |
 | orientation | `"horizontal" \| "vertical"` | `"horizontal"` |
 | decorative  | `boolean`                    | `true`         |
+
+## Keyboard and accessibility
+
+- Separators are decorative by default and hidden from screen readers.
+- Set `decorative={false}` when the break means something, so it is read as a separator.
+
+<MoreComponents />

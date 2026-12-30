@@ -1,23 +1,7 @@
-<Preview label="Drag a card, or use its menu.">
-  <KanbanDemo />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## Content
-
-- Name the columns after the state of the work: “In review”, not “Budi”.
-- Use three to five columns.
-- Set a limit on the column where work piles up. The number turns red above it.
-- Show on a card only what helps to choose the next one.
-
-## Accessibility
-
-- Space picks a card up, the arrow keys move it, Space drops it and Escape puts it back.
-- Every card has a menu that moves it to another column, for people who can’t drag.
-- On a touch screen, hold a card for a moment to move it. A quick swipe scrolls the board.
-
-## Code
+<LivePreview label="Drag a card, or use its menu.">
+  <LiveDemo>
+    <KanbanDemo />
+  </LiveDemo>
 
 ```tsx
 import { Kanban } from "@/components/ui/kanban";
@@ -32,6 +16,23 @@ import { Kanban } from "@/components/ui/kanban";
 />
 ```
 
+</LivePreview>
+
+<InstallBox add="kanban" />
+
+<WhenToUse />
+
+## Content
+
+- Name the columns after the state of the work: “In review”, not “Budi”.
+- Use three to five columns.
+- Set a limit on the column where work piles up. The number turns red above it.
+- Show on a card only what helps to choose the next one.
+
+<PromptSection />
+
+## Props
+
 | Prop          | Type                                                                | Default  |
 | ------------- | ------------------------------------------------------------------- | -------- |
 | columns       | `{ id: string; title: string; tone?: DataTone; limit?: number }[]`  | required |
@@ -42,3 +43,11 @@ import { Kanban } from "@/components/ui/kanban";
 | onCardSelect  | `(card: Card) => void`                                              | —        |
 | onAdd         | `(column: string) => void`                                          | —        |
 | labels        | `Partial<Labels>`                                                   | English  |
+
+## Keyboard and accessibility
+
+- Space picks a card up, the arrow keys move it, Space drops it and Escape puts it back.
+- Every card has a menu that moves it to another column, for people who can’t drag.
+- On a touch screen, hold a card for a moment to move it. A quick swipe scrolls the board.
+
+<MoreComponents />

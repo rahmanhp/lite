@@ -148,13 +148,13 @@ function ShareMenu() {
 }
 
 /** The prompt and the code in the picked framework. */
-function usePicked({ prompt, code, block, web }: PageActionsData) {
+function usePicked({ prompt, code, remote, web }: PageActionsData) {
   const pick = framework.useValue();
-  const on: Framework = web && (block ? pick !== "react-native" : pick in code) ? pick : "react";
+  const on: Framework = web && (pick in code || (remote && pick in remote)) ? pick : "react";
   return {
     prompt: prompt.replace("{framework}", FRAMEWORK_NAMES[on]),
-    // Only the React code of a block is in the page.
-    code: () => code[on] ?? load(`/code/${on}/${block}.json`).then((loaded) => loaded.code),
+    // Of a block, only the React code for the web is in the page.
+    code: () => code[on] ?? load(remote![on]!).then((loaded) => loaded.code),
   };
 }
 

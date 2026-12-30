@@ -1,6 +1,18 @@
-<NativePreview of="ios/voice-orb" label="A drawing of the voice orb from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the voice orb from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteVoiceOrb(call.status, level: call.level, size: .large, showsLabel: true)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Make it a button without a name."><Sample kind="text">{"Tap the ball"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver always reads the state in words. Turn the label on to show it to everyone.
@@ -49,10 +63,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Ring that follows the voice | `LiteTokens.Color.primary` |
 | Label | `LiteTokens.Color.fgMuted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteVoiceOrb(call.status, level: call.level, size: .large, showsLabel: true)
-```
+<MoreComponents />

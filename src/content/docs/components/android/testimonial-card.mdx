@@ -1,6 +1,22 @@
-<NativePreview of="android/testimonial-card" label="A drawing of the testimonial card from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the testimonial card from the Lite Android UI Kit.">
+
+```kotlin
+LiteTestimonialCard(
+  quote = "We plan in one hour now, not five.",
+  person = LitePerson(id = "ayu", name = "Ayu Pratama", details = "Head of design, Northwind"),
+  rating = 5,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Quote praise that says nothing."><Sample kind="text">{"Great product!"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the quote first, then the person in one go.
@@ -49,14 +67,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Quote | `colors.fg` |
 | Job and company | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteTestimonialCard(
-  quote = "We plan in one hour now, not five.",
-  person = LitePerson(id = "ayu", name = "Ayu Pratama", details = "Head of design, Northwind"),
-  rating = 5,
-)
-```
+<MoreComponents />

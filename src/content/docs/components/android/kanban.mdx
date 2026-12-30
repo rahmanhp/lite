@@ -1,6 +1,26 @@
-<NativePreview of="android/kanban" label="A drawing of the Kanban board from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the Kanban board from the Lite Android UI Kit.">
+
+```kotlin
+LiteKanban(
+  columns = listOf(
+    LiteKanbanColumn("todo", "To do", listOf(LiteKanbanCard("1", "Write the FAQ", note = "18 Dec"))),
+    LiteKanbanColumn("doing", "In progress", emptyList(), LiteDataTone.Blue, limit = 3),
+    LiteKanbanColumn("done", "Done", emptyList(), LiteDataTone.Green),
+  ),
+  onMove = { card, column, index -> board.move(card, column, index) },
+  onAdd = { column -> board.add(column) },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the person."><Sample kind="title">{"Budi"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every card has a menu that moves it to another column, up or down, for people who can’t drag.
@@ -49,18 +71,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Place of the card | `colors.link` |
 | Over the limit | `colors.danger` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteKanban(
-  columns = listOf(
-    LiteKanbanColumn("todo", "To do", listOf(LiteKanbanCard("1", "Write the FAQ", note = "18 Dec"))),
-    LiteKanbanColumn("doing", "In progress", emptyList(), LiteDataTone.Blue, limit = 3),
-    LiteKanbanColumn("done", "Done", emptyList(), LiteDataTone.Green),
-  ),
-  onMove = { card, column, index -> board.move(card, column, index) },
-  onAdd = { column -> board.add(column) },
-)
-```
+<MoreComponents />

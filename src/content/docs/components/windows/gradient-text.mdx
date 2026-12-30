@@ -1,6 +1,18 @@
-<NativePreview of="windows/gradient-text" label="A drawing of the gradient text from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the gradient text from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteGradientText FontSize="40" FontWeight="Bold" Text="Build it once" Tone="Brand" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Color running text."><Sample kind="text">{"Read the terms before you sign"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads it as plain text.
@@ -51,10 +65,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Warm | `{ThemeResource LiteDangerBrush}` |
 | Warm, second color | `{ThemeResource LiteWarningBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteGradientText FontSize="40" FontWeight="Bold" Text="Build it once" Tone="Brand" />
-```
+<MoreComponents />

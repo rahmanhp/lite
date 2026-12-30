@@ -1,6 +1,20 @@
-<NativePreview of="android/reaction-bar" label="A drawing of the reaction bar from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the reaction bar from the Lite Android UI Kit.">
+
+```kotlin
+var reactions by remember { mutableStateOf(listOf(LiteReaction("👍", 4, mine = true), LiteReaction("🎉", 2))) }
+
+LiteReactionBar(reactions, onReactionsChange = { reactions = it })
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Choose emoji people read in different ways."><Sample kind="title">{"🙃 😬 🫠"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the emoji and the number of people.
@@ -48,12 +64,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Other | `colors.surface` |
 | Outline | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var reactions by remember { mutableStateOf(listOf(LiteReaction("👍", 4, mine = true), LiteReaction("🎉", 2))) }
-
-LiteReactionBar(reactions, onReactionsChange = { reactions = it })
-```
+<MoreComponents />

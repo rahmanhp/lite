@@ -100,13 +100,9 @@ export const en = {
       preview: "Preview",
       example: "Example",
       install: "Install",
-      installBlock: "The command adds the block and the components it uses to your project.",
       installComponent: "The command adds the component to your project, so you can change it.",
       props: "Props",
       code: "Code",
-      /** For a native platform, whose blocks come with the package and as code to copy. */
-      nativeCode: { ios: "The block is in the Swift package. Copy its code when you want to change it.", macos: "The block is in the Swift package. Copy its code when you want to change it.", android: "The block is in the Gradle dependency. Copy its code when you want to change it.", windows: "The block is in the NuGet package. Copy its code when you want to change it.", "react-native": "The command adds the block to your project. This is the code you get." },
-      more: (category: string) => `More in ${category}`,
       setUp: "Set up React Native first",
       drawing: (component: string) => `A drawing of the ${component} component.`,
     },
@@ -160,6 +156,7 @@ export const en = {
       component: (name: string) => `Paste it into your AI agent. It adds ${name} and puts it in place.`,
       block: "Paste it into your AI agent. It installs the block and puts it in place.",
     },
+    use: { title: "When to use", pick: "Use it to", other: "Pick something else for", instead: "Use", more: "More components" },
     /** The install box under the preview. `package` is the line under the command, before the package name. */
     install: { title: "Install", package: "Also in the package", manager: "Package manager" },
     /** Column names of the tables on a component page. */
@@ -172,8 +169,12 @@ export const en = {
     /** Sections of a block page. */
     blockPage: {
       install: "It copies the block and its components into your project, so you can change them.",
+      /** Before the name of the package of a native platform. */
+      native: (name: string) => `The block is in ${name}. Copy its code from the Code tab when you want to change it.`,
+      packages: { ios: "the product LiteDSBlocks of the Swift package", macos: "the product LiteDSBlocks of the Swift package", android: "the Gradle dependency io.github.rahmanhp:liteds-blocks", windows: "the NuGet package LiteDS.Blocks" },
       used: "Components used",
       usedText: "They install with the block.",
+      usedNative: "What you see in the block. Each one has its own page.",
       good: "Good to know",
       more: "More blocks",
       moreText: (category: string) => `Also in ${category}.`,

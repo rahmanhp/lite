@@ -1,6 +1,25 @@
-<NativePreview of="windows/action-bar" label="A drawing of the action bar from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the action bar from the Lite Windows UI Kit.">
+
+```xml
+<ListView x:Name="Files" SelectionMode="Extended" SelectionChanged="OnFilesChanged" />
+<lite:LiteActionBar x:Name="Bar" VerticalAlignment="Bottom" Cleared="OnCleared" />
+```
+
+```csharp
+Bar.Actions = [new("Archive", "\uE7B8", Archive), new("Delete", "\uE74D", Delete, LiteDataTone.Red)];
+
+private void OnFilesChanged(object sender, SelectionChangedEventArgs e) => Bar.Count = Files.SelectedItems.Count;
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave people guessing."><Sample kind="text">{"Selection mode"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator hears the count when it changes.
@@ -48,17 +69,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Action | `{ThemeResource LiteFgBrush}` |
 | Delete | `{ThemeResource LiteDangerSolidBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<ListView x:Name="Files" SelectionMode="Extended" SelectionChanged="OnFilesChanged" />
-<lite:LiteActionBar x:Name="Bar" VerticalAlignment="Bottom" Cleared="OnCleared" />
-```
-
-```csharp
-Bar.Actions = [new("Archive", "\uE7B8", Archive), new("Delete", "\uE74D", Delete, LiteDataTone.Red)];
-
-private void OnFilesChanged(object sender, SelectionChangedEventArgs e) => Bar.Count = Files.SelectedItems.Count;
-```
+<MoreComponents />

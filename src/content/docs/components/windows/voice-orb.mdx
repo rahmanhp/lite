@@ -1,6 +1,21 @@
-<NativePreview of="windows/voice-orb" label="A drawing of the voice orb from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the voice orb from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteVoiceOrb Status="{x:Bind Call.Status, Mode=OneWay}"
+                   Level="{x:Bind Call.Level, Mode=OneWay}"
+                   Size="Large"
+                   ShowsLabel="True" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -33,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Make it a button without a name."><Sample kind="text">{"Tap the ball"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator always reads the state in words. Turn the label on to show it to everyone.
@@ -49,13 +66,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Ring that follows the voice | `{ThemeResource LitePrimaryBrush}` |
 | Label | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteVoiceOrb Status="{x:Bind Call.Status, Mode=OneWay}"
-                   Level="{x:Bind Call.Level, Mode=OneWay}"
-                   Size="Large"
-                   ShowsLabel="True" />
-```
+<MoreComponents />

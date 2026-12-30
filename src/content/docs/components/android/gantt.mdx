@@ -1,6 +1,25 @@
-<NativePreview of="android/gantt" label="A drawing of the Gantt chart from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the Gantt chart from the Lite Android UI Kit.">
+
+```kotlin
+LiteGantt(
+  tasks = listOf(
+    LiteGanttTask("brief", "Write the brief", LiteDay(2026, 12, 14), LiteDay(2026, 12, 15), progress = 1f),
+    LiteGanttTask("design", "Design the pages", LiteDay(2026, 12, 16), LiteDay(2026, 12, 24), 0.4f, after = listOf("brief")),
+    LiteGanttTask("launch", "Launch", LiteDay(2027, 1, 18), LiteDay(2027, 1, 18), after = listOf("design"), isMilestone = true),
+  ),
+  onTaskChange = { plan.save(it) },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the phase."><Sample kind="text">{"Phase 2.1"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads each task with its days, its progress and what it waits for.
@@ -49,17 +70,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Lines | `colors.lineStrong` |
 | Days | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteGantt(
-  tasks = listOf(
-    LiteGanttTask("brief", "Write the brief", LiteDay(2026, 12, 14), LiteDay(2026, 12, 15), progress = 1f),
-    LiteGanttTask("design", "Design the pages", LiteDay(2026, 12, 16), LiteDay(2026, 12, 24), 0.4f, after = listOf("brief")),
-    LiteGanttTask("launch", "Launch", LiteDay(2027, 1, 18), LiteDay(2027, 1, 18), after = listOf("design"), isMilestone = true),
-  ),
-  onTaskChange = { plan.save(it) },
-)
-```
+<MoreComponents />

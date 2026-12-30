@@ -1,6 +1,27 @@
-<NativePreview of="android/phone-input" label="A drawing of the phone input from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the phone input from the Lite Android UI Kit.">
+
+```kotlin
+var phone by remember { mutableStateOf("") }
+
+LitePhoneInput(
+  value = phone,
+  onValueChange = { phone = it },
+  label = "Phone number",
+  defaultCountry = "ID",
+  suggested = listOf("ID", "SG"),
+  supportingText = "For delivery updates",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Ask for a format."><Sample kind="text">{"Format: +XX-XXX-XXXX"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The country button is named with the country and its code.
@@ -51,19 +74,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Focus | `colors.ring` |
 | Error | `colors.danger` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var phone by remember { mutableStateOf("") }
-
-LitePhoneInput(
-  value = phone,
-  onValueChange = { phone = it },
-  label = "Phone number",
-  defaultCountry = "ID",
-  suggested = listOf("ID", "SG"),
-  supportingText = "For delivery updates",
-)
-```
+<MoreComponents />

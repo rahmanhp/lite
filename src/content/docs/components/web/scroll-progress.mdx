@@ -1,8 +1,21 @@
-<Preview label="Scroll the text to see the line and the button." className="p-4 sm:px-6 sm:py-10">
-  <ScrollProgressDemo />
-</Preview>
+<LivePreview label="Scroll the text to see the line and the button.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <ScrollProgressDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { ScrollProgress, ScrollToTop } from "@/components/ui/scroll-progress";
+
+<ScrollProgress />
+<article>…</article>
+<ScrollToTop className="fixed right-4 bottom-4" />
+```
+
+</LivePreview>
+
+<InstallBox add="scroll-progress" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -16,21 +29,9 @@
 - Put the button in the bottom right corner, away from a [Speed dial](/components/web/actions/speed-dial).
 - Use them on long reading pages. On a short page they only distract.
 
-## Accessibility
+<PromptSection />
 
-- The line has the role `progressbar` and a name.
-- The button can't be reached while it is hidden.
-- With reduced motion the page jumps to the top instead of gliding.
-
-## Code
-
-```tsx
-import { ScrollProgress, ScrollToTop } from "@/components/ui/scroll-progress";
-
-<ScrollProgress />
-<article>…</article>
-<ScrollToTop className="fixed right-4 bottom-4" />
-```
+## Props
 
 | Prop      | Type                     | Default  |
 | --------- | ------------------------ | -------- |
@@ -39,3 +40,11 @@ import { ScrollProgress, ScrollToTop } from "@/components/ui/scroll-progress";
 | labels    | `Partial<Labels>`        | English  |
 
 `showAfter` is for `ScrollToTop` only.
+
+## Keyboard and accessibility
+
+- The line has the role `progressbar` and a name.
+- The button can't be reached while it is hidden.
+- With reduced motion the page jumps to the top instead of gliding.
+
+<MoreComponents />

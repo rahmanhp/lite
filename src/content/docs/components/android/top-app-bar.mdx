@@ -1,6 +1,23 @@
-<NativePreview of="android/top-app-bar" label="A drawing of the top app bar from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the top app bar from the Lite Android UI Kit.">
+
+```kotlin
+LiteTopAppBar(
+  title = { Text("Inbox") },
+  navigationIcon = {
+    LiteIconButton(onClick = back) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back") }
+  },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +49,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write a sentence as the title."><Sample kind="title">{"Here is your inbox"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The title is a heading for TalkBack.
@@ -48,15 +67,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Scrolled container | `colors.surface` |
 | Title | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteTopAppBar(
-  title = { Text("Inbox") },
-  navigationIcon = {
-    LiteIconButton(onClick = back) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back") }
-  },
-)
-```
+<MoreComponents />

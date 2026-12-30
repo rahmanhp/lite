@@ -1,8 +1,22 @@
-<Preview label="A grid with squares that come and go." className="p-4 sm:px-6 sm:py-8">
-  <GridPatternDemo />
-</Preview>
+<LivePreview label="A grid with squares that come and go.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-8">
+    <GridPatternDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { GridPattern } from "@/components/ui/grid-pattern";
+
+<section className="relative overflow-hidden">
+  <GridPattern squares={[[2, 1], [6, 3]]} pulse />
+  <div className="relative">…</div>
+</section>
+```
+
+</LivePreview>
+
+<InstallBox add="grid-pattern" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -19,21 +33,9 @@
 - The box around it needs `relative`, and the content on top needs `relative` too.
 - Keep filled squares away from the words.
 
-## Accessibility
+<PromptSection />
 
-- It is hidden from screen readers and never takes a click.
-- With reduced motion the squares stay filled.
-
-## Code
-
-```tsx
-import { GridPattern } from "@/components/ui/grid-pattern";
-
-<section className="relative overflow-hidden">
-  <GridPattern squares={[[2, 1], [6, 3]]} pulse />
-  <div className="relative">…</div>
-</section>
-```
+## Props
 
 | Prop    | Type                                                               | Default   |
 | ------- | ------------------------------------------------------------------ | --------- |
@@ -42,3 +44,10 @@ import { GridPattern } from "@/components/ui/grid-pattern";
 | squares | `[column, row][]`                                                  | `[]`      |
 | pulse   | `boolean`                                                          | `false`   |
 | fade    | `"edges"` / `"top"` / `"right"` / `"bottom"` / `"left"` / `"none"` | `"edges"` |
+
+## Keyboard and accessibility
+
+- It is hidden from screen readers and never takes a click.
+- With reduced motion the squares stay filled.
+
+<MoreComponents />

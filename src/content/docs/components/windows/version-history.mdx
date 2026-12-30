@@ -1,6 +1,26 @@
-<NativePreview of="windows/version-history" label="A drawing of the version history from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the version history from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteVersionHistory x:Name="History" CanRestore="True" RestoreClick="OnRestore" />
+```
+
+```csharp
+History.Versions =
+[
+    new("3", "9:41 AM", [ayu, budi], "Today", Summary: "Changed the launch date"),
+    new("2", "5:30 PM", [citra], "Yesterday", "Sent to the client"),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say that something changed."><Sample kind="text">{"Document updated"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the name or the time of a version, then what changed and by whom.
@@ -49,18 +71,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Time and names | `{ThemeResource LiteFgMutedBrush}` |
 | Lines | `{ThemeResource LiteLineBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteVersionHistory x:Name="History" CanRestore="True" RestoreClick="OnRestore" />
-```
-
-```csharp
-History.Versions =
-[
-    new("3", "9:41 AM", [ayu, budi], "Today", Summary: "Changed the launch date"),
-    new("2", "5:30 PM", [citra], "Yesterday", "Sent to the client"),
-];
-```
+<MoreComponents />

@@ -1,6 +1,27 @@
-<NativePreview of="android/lightbox" label="A drawing of the lightbox from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the lightbox from the Lite Android UI Kit.">
+
+```kotlin
+var picture by remember { mutableStateOf<Int?>(null) }
+
+LiteLightbox(
+  pictures = listOf(
+    LiteLightboxPicture(painterResource(R.drawable.dawn), "Hills at dawn", caption = "Dieng, Central Java"),
+    LiteLightboxPicture(painterResource(R.drawable.noon), "Hills at noon"),
+  ),
+  index = picture,
+  onIndexChange = { picture = it },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Repeat the file name."><Sample kind="text">{"IMG_4021.jpg"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the description and “1 of 4”.
@@ -47,19 +70,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Text on the picture | `colors.white` |
 | Focus | `colors.ring` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var picture by remember { mutableStateOf<Int?>(null) }
-
-LiteLightbox(
-  pictures = listOf(
-    LiteLightboxPicture(painterResource(R.drawable.dawn), "Hills at dawn", caption = "Dieng, Central Java"),
-    LiteLightboxPicture(painterResource(R.drawable.noon), "Hills at noon"),
-  ),
-  index = picture,
-  onIndexChange = { picture = it },
-)
-```
+<MoreComponents />

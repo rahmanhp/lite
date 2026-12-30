@@ -1,6 +1,18 @@
-<NativePreview of="windows/video-player" label="A drawing of the video player from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the video player from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteVideoPlayer Title="How to fold the box" Poster="Assets/box.jpg" Source="https://example.com/box.mp4" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +42,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say that it is a video."><Sample kind="title">{"Watch video"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the title and “Play” on the poster.
@@ -46,10 +60,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Play button | `{ThemeResource LiteBgBrush}` |
 | Symbol | `{ThemeResource LiteFgBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteVideoPlayer Title="How to fold the box" Poster="Assets/box.jpg" Source="https://example.com/box.mp4" />
-```
+<MoreComponents />

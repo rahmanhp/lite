@@ -1,6 +1,20 @@
-<NativePreview of="windows/info-bar" label="A drawing of the info bar from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the info bar from the Lite Windows UI Kit.">
+
+```xml
+<InfoBar IsOpen="True" Severity="Warning"
+         Title="No connection"
+         Message="Changes will sync when you’re back online." />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +46,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Show raw error codes alone."><Sample kind="text">{"Error 0x80070005"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator announces the info bar when it opens.
@@ -49,12 +65,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Warning | `{ThemeResource LiteWarningSubtleBrush}` |
 | Error | `{ThemeResource LiteDangerSubtleBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<InfoBar IsOpen="True" Severity="Warning"
-         Title="No connection"
-         Message="Changes will sync when you’re back online." />
-```
+<MoreComponents />

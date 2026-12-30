@@ -1,6 +1,26 @@
-<NativePreview of="windows/event-calendar" label="A drawing of the event calendar from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the event calendar from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteEventCalendar x:Name="Calendar" CanOpen="True" EventClick="OnEvent" View="Week" />
+```
+
+```csharp
+Calendar.Events =
+[
+    new("review", "Design review", new DateTime(2026, 12, 16, 10, 0, 0), new DateTime(2026, 12, 16, 11, 30, 0), Place: "Room 2"),
+    new("holiday", "Holiday", new DateTime(2026, 12, 24), new DateTime(2026, 12, 27), IsAllDay: true),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name only the kind."><Sample kind="text">{"Meeting"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each day with its full date and its number of events.
@@ -49,18 +71,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Lines | `{ThemeResource LiteLineBrush}` |
 | Hours | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteEventCalendar x:Name="Calendar" CanOpen="True" EventClick="OnEvent" View="Week" />
-```
-
-```csharp
-Calendar.Events =
-[
-    new("review", "Design review", new DateTime(2026, 12, 16, 10, 0, 0), new DateTime(2026, 12, 16, 11, 30, 0), Place: "Room 2"),
-    new("holiday", "Holiday", new DateTime(2026, 12, 24), new DateTime(2026, 12, 27), IsAllDay: true),
-];
-```
+<MoreComponents />

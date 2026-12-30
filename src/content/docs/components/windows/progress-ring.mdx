@@ -1,6 +1,19 @@
-<NativePreview of="windows/progress-ring" label="A drawing of the progress ring from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the progress ring from the Lite Windows UI Kit.">
+
+```xml
+<ProgressRing IsActive="True"
+              AutomationProperties.Name="Loading messages" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +43,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Show many rings at once."><Sample kind="text">{"⟳ ⟳ ⟳"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads it as "busy"; give it a name.
@@ -45,11 +60,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Ring | `{ThemeResource LitePrimaryBrush}` |
 | Track | `{ThemeResource LiteMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<ProgressRing IsActive="True"
-              AutomationProperties.Name="Loading messages" />
-```
+<MoreComponents />

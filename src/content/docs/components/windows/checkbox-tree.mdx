@@ -1,6 +1,30 @@
-<NativePreview of="windows/checkbox-tree" label="A drawing of the checkbox tree from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the checkbox tree from the Lite Windows UI Kit.">
+
+```xml
+<TreeView x:Name="Messages"
+          SelectionMode="Multiple"
+          CanDragItems="False"
+          CanReorderItems="False"
+          SelectionChanged="OnMessagesChanged" />
+```
+
+```csharp
+var email = new TreeViewNode { Content = "Email", IsExpanded = true };
+email.Children.Add(new TreeViewNode { Content = "News" });
+email.Children.Add(new TreeViewNode { Content = "Offers" });
+Messages.RootNodes.Add(email);
+Messages.SelectedNodes.Add(email.Children[0]);
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +55,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Go too deep."><Sample kind="text">{"Settings, Other, More, Extra"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator says whether a row is checked, not checked or mixed.
@@ -48,22 +74,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Label | `{ThemeResource LiteFgBrush}` |
 | Details | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<TreeView x:Name="Messages"
-          SelectionMode="Multiple"
-          CanDragItems="False"
-          CanReorderItems="False"
-          SelectionChanged="OnMessagesChanged" />
-```
-
-```csharp
-var email = new TreeViewNode { Content = "Email", IsExpanded = true };
-email.Children.Add(new TreeViewNode { Content = "News" });
-email.Children.Add(new TreeViewNode { Content = "Offers" });
-Messages.RootNodes.Add(email);
-Messages.SelectedNodes.Add(email.Children[0]);
-```
+<MoreComponents />

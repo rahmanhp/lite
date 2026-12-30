@@ -1,6 +1,23 @@
-<NativePreview of="macos/text-field" label="A drawing of the text field from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the text field from the Lite macOS UI Kit.">
+
+```swift
+VStack {
+  TextField("Name", text: $name)
+    .liteTextField()
+  SecureField("Password", text: $password)
+    .liteTextField(isInvalid: !isValid)
+}
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI and AppKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +49,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Put the only instructions in the prompt."><Sample kind="field">{"Type your full legal name here"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the label from the `Form` row, the value and "text field".
@@ -51,15 +70,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Focus ring | `LiteTokens.Color.ring` |
 | Corner | `LiteTokens.Platform.radiusControl` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-VStack {
-  TextField("Name", text: $name)
-    .liteTextField()
-  SecureField("Password", text: $password)
-    .liteTextField(isInvalid: !isValid)
-}
-```
+<MoreComponents />

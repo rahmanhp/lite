@@ -1,11 +1,35 @@
-<Preview label="An email field with a label and placeholder.">
-  <div className="flex w-full max-w-70 flex-col gap-1.5">
-    <Label htmlFor="input-email">Email</Label>
-    <Input id="input-email" type="email" placeholder="you@example.com" />
-  </div>
-</Preview>
+<LivePreview label="A field, a search field and a field with an error.">
+  <LiveDemo>
+    <div className="flex w-full max-w-80 flex-col gap-5">
+      <Field>
+        <FieldLabel>Name</FieldLabel>
+        <FieldControl><Input defaultValue="Maya Adams" autoComplete="off" /></FieldControl>
+      </Field>
+      <Field>
+        <FieldLabel>Company</FieldLabel>
+        <FieldControl><Input placeholder="Optional" autoComplete="off" /></FieldControl>
+      </Field>
+      <Field invalid>
+        <FieldLabel>Email</FieldLabel>
+        <FieldControl><Input type="email" defaultValue="maya.example.com" autoComplete="off" /></FieldControl>
+        <FieldMessage>The email needs an @ sign.</FieldMessage>
+      </Field>
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" autoComplete="email" />
+```
+
+</LivePreview>
+
+<InstallBox add="input" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -34,7 +58,7 @@ Use md by default, sm in tables and toolbars, and lg on touch screens and in sig
   <Input aria-label="Disabled input" placeholder="Disabled" disabled className="w-48" />
 </Preview>
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Match the width to the answer you expect.">
@@ -49,11 +73,6 @@ Use md by default, sm in tables and toolbars, and lg on touch screens and in sig
       <Input id="input-zip-wide" defaultValue="10110" />
     </div>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Keep a visible label above the field, and use the placeholder for an example.">
     <div className="flex w-full max-w-60 flex-col gap-1.5">
       <Label htmlFor="input-name-do">Full name</Label>
@@ -65,22 +84,9 @@ Use md by default, sm in tables and toolbars, and lg on touch screens and in sig
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- Every input has a label: a visible Label linked with `htmlFor`, or a Field that links them for you.
-- Errors set `aria-invalid` and point to the message with `aria-describedby`; Field does this.
-- Use the right `type` and `autocomplete`, such as `email`, so phones show the right keyboard and autofill works.
-- Placeholder text uses `color/fg-subtle`; never put needed information only there.
-
-## Code
-
-```tsx
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-
-<Label htmlFor="email">Email</Label>
-<Input id="email" type="email" autoComplete="email" />
-```
+## Props
 
 | Prop        | Type                   | Default |
 | ----------- | ---------------------- | ------- |
@@ -89,3 +95,12 @@ import { Label } from "@/components/ui/label";
 | type        | `string`               | `"text"` |
 | disabled    | `boolean`              | `false` |
 | aria-invalid | `boolean`             | —       |
+
+## Keyboard and accessibility
+
+- Every input has a label: a visible Label linked with `htmlFor`, or a Field that links them for you.
+- Errors set `aria-invalid` and point to the message with `aria-describedby`; Field does this.
+- Use the right `type` and `autocomplete`, such as `email`, so phones show the right keyboard and autofill works.
+- Placeholder text uses `color/fg-subtle`; never put needed information only there.
+
+<MoreComponents />

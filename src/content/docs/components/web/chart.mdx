@@ -1,20 +1,36 @@
-<Preview label="A bar chart of visitors from January to June.">
-  <Chart
-    type="bar"
-    title="Visitors"
-    series="This year"
-    data={[
-      { label: "Jan", value: 42 },
-      { label: "Feb", value: 58 },
-      { label: "Mar", value: 51 },
-      { label: "Apr", value: 74 },
-      { label: "May", value: 66 },
-      { label: "Jun", value: 88 },
-    ]}
-  />
-</Preview>
+<LivePreview label="A bar chart of visitors from January to June.">
+  <LiveDemo>
+    <Chart
+      type="bar"
+      title="Visitors"
+      series="This year"
+      data={[
+        { label: "Jan", value: 42 },
+        { label: "Feb", value: 58 },
+        { label: "Mar", value: 51 },
+        { label: "Apr", value: 74 },
+        { label: "May", value: 66 },
+        { label: "Jun", value: 88 },
+      ]}
+    />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Chart } from "@/components/ui/chart";
+
+<Chart
+  type="bar"
+  title="Visitors"
+  series="This year"
+  data={[{ label: "Jan", value: 42 }, { label: "Feb", value: 58 }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="chart" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -49,24 +65,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Use short labels on the axis, such as month names.
 - Round numbers to what people need; a trend rarely needs decimals.
 
-## Accessibility
+<PromptSection />
 
-- The drawing is hidden from screen readers; a data table with every label and value is read instead.
-- The title is the figure's caption.
-- Don't rely on color alone when there is more than one series; label each one.
-
-## Code
-
-```tsx
-import { Chart } from "@/components/ui/chart";
-
-<Chart
-  type="bar"
-  title="Visitors"
-  series="This year"
-  data={[{ label: "Jan", value: 42 }, { label: "Feb", value: 58 }]}
-/>
-```
+## Props
 
 | Prop   | Type                                  | Default  |
 | ------ | ------------------------------------- | -------- |
@@ -75,3 +76,11 @@ import { Chart } from "@/components/ui/chart";
 | series | `string`                              | required |
 | data   | `{ label: string; value: number }[]`  | required |
 | format | `(value: number) => string`           | `String` |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a data table with every label and value is read instead.
+- The title is the figure's caption.
+- Don't rely on color alone when there is more than one series; label each one.
+
+<MoreComponents />

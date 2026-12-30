@@ -1,8 +1,22 @@
-<Preview label="Press the button to celebrate.">
-  <ConfettiDemo />
-</Preview>
+<LivePreview label="Press the button to celebrate.">
+  <LiveDemo>
+    <ConfettiDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { ConfettiButton, fireConfetti } from "@/components/ui/confetti";
+
+<ConfettiButton onClick={finish}>Finish the project</ConfettiButton>
+
+await pay(order);
+fireConfetti({ count: 120, spread: 90 });
+```
+
+</LivePreview>
+
+<InstallBox add="confetti" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -18,22 +32,9 @@
 - For something people worked for: a goal, a first sale, a finished course.
 - Not for every save. A party every minute is no party.
 
-## Accessibility
+<PromptSection />
 
-- It is hidden from screen readers and never takes a click. Always say in words what went well.
-- With reduced motion nothing is thrown.
-- It ends by itself after less than 3 seconds.
-
-## Code
-
-```tsx
-import { ConfettiButton, fireConfetti } from "@/components/ui/confetti";
-
-<ConfettiButton onClick={finish}>Finish the project</ConfettiButton>
-
-await pay(order);
-fireConfetti({ count: 120, spread: 90 });
-```
+## Props
 
 `fireConfetti(options)`, and `options` on the button:
 
@@ -43,3 +44,11 @@ fireConfetti({ count: 120, spread: 90 });
 | count  | `number`                    | `90`                        |
 | spread | `number` (degrees)          | `70`                        |
 | colors | `string[]`                  | five Lite colors            |
+
+## Keyboard and accessibility
+
+- It is hidden from screen readers and never takes a click. Always say in words what went well.
+- With reduced motion nothing is thrown.
+- It ends by itself after less than 3 seconds.
+
+<MoreComponents />

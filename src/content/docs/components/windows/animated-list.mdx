@@ -1,6 +1,22 @@
-<NativePreview of="windows/animated-list" label="A drawing of the animated list from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the animated list from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteAnimatedList x:Name="Orders" />
+```
+
+```csharp
+Orders.Items.Add(new OrderRow(order));
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Move a long list people search in."><Sample kind="text">{"All 240 customers"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the items as a normal list.
@@ -45,14 +63,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | --- | --- |
 | Movement | `{StaticResource LitePlatformMotionSlowerMs}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteAnimatedList x:Name="Orders" />
-```
-
-```csharp
-Orders.Items.Add(new OrderRow(order));
-```
+<MoreComponents />

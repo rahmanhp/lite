@@ -1,6 +1,28 @@
-<NativePreview of="android/image-generation" label="A drawing of the image generation from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the image generation from the Lite Android UI Kit.">
+
+```kotlin
+LiteImageGeneration(
+  images = images.map {
+    LiteGeneratedImage(it.id, it.text, it.painter, it.status, it.progress)
+  },
+  prompt = "A quiet street in Kyoto at sunrise",
+  ratio = 4f / 3,
+  selectedId = chosen,
+  onSelect = { chosen = it },
+  onDownload = ::save,
+  onRetry = ::retry,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +54,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Repeat a file name."><Sample kind="text">{"img_0042.png"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Give every image a description. Say what is really on it.
@@ -52,20 +76,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Prompt | `colors.fgMuted` |
 | Error | `colors.danger` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteImageGeneration(
-  images = images.map {
-    LiteGeneratedImage(it.id, it.text, it.painter, it.status, it.progress)
-  },
-  prompt = "A quiet street in Kyoto at sunrise",
-  ratio = 4f / 3,
-  selectedId = chosen,
-  onSelect = { chosen = it },
-  onDownload = ::save,
-  onRetry = ::retry,
-)
-```
+<MoreComponents />

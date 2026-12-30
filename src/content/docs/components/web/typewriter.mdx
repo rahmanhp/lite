@@ -1,8 +1,21 @@
-<Preview label="A line with a word that changes.">
-  <TypewriterDemo />
-</Preview>
+<LivePreview label="A line with a word that changes.">
+  <LiveDemo>
+    <TypewriterDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Typewriter } from "@/components/ui/typewriter";
+
+<h1>
+  Lite is made for <Typewriter words={["websites.", "web apps.", "dashboards."]} />
+</h1>
+```
+
+</LivePreview>
+
+<InstallBox add="typewriter" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -23,20 +36,9 @@
 - Three to five short words that all fit the sentence.
 - The page has to make sense with the first word alone.
 
-## Accessibility
+<PromptSection />
 
-- Screen readers hear all words once, as a list, and never single letters.
-- With reduced motion the first word stands still, without typing.
-
-## Code
-
-```tsx
-import { Typewriter } from "@/components/ui/typewriter";
-
-<h1>
-  Lite is made for <Typewriter words={["websites.", "web apps.", "dashboards."]} />
-</h1>
-```
+## Props
 
 | Prop       | Type                   | Default  |
 | ---------- | ---------------------- | -------- |
@@ -45,3 +47,10 @@ import { Typewriter } from "@/components/ui/typewriter";
 | pause      | `number` (ms)          | `1800`   |
 | loop       | `boolean`              | `true`   |
 | hideCursor | `boolean`              | `false`  |
+
+## Keyboard and accessibility
+
+- Screen readers hear all words once, as a list, and never single letters.
+- With reduced motion the first word stands still, without typing.
+
+<MoreComponents />

@@ -1,6 +1,27 @@
-<NativePreview of="ios/heatmap" label="A drawing of the heatmap from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the heatmap from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteHeatmap(
+  "Busy hours",
+  description: "Visits per hour",
+  columns: ["9", "10", "11", "12"],
+  rows: [
+    LiteHeatmapRow("Mon", [12, 24, 38, 46]),
+    LiteHeatmapRow("Tue", [14, 28, 42, 52]),
+    LiteHeatmapRow("Wed", [10, 22, 35, nil]),
+  ]
+)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +51,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Heatmap"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver finds every point as its own item and reads its name and its values.
@@ -48,19 +71,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Numbers in other cells | `LiteTokens.Color.fg` |
 | Active cell | `LiteTokens.Color.fg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteHeatmap(
-  "Busy hours",
-  description: "Visits per hour",
-  columns: ["9", "10", "11", "12"],
-  rows: [
-    LiteHeatmapRow("Mon", [12, 24, 38, 46]),
-    LiteHeatmapRow("Tue", [14, 28, 42, 52]),
-    LiteHeatmapRow("Wed", [10, 22, 35, nil]),
-  ]
-)
-```
+<MoreComponents />

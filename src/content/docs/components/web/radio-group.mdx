@@ -1,17 +1,32 @@
-<Preview label="A billing radio group with Monthly and Yearly, Monthly chosen.">
-  <RadioGroup defaultValue="monthly" aria-label="Billing" className="flex flex-col gap-3">
-    <div className="flex items-center gap-2">
-      <RadioGroupItem id="radio-monthly" value="monthly" />
-      <Label htmlFor="radio-monthly" className="font-regular">Monthly</Label>
-    </div>
-    <div className="flex items-center gap-2">
-      <RadioGroupItem id="radio-yearly" value="yearly" />
-      <Label htmlFor="radio-yearly" className="font-regular">Yearly, save 20%</Label>
-    </div>
-  </RadioGroup>
-</Preview>
+<LivePreview label="A billing radio group with Monthly and Yearly, Monthly chosen.">
+  <LiveDemo>
+    <RadioGroup defaultValue="monthly" aria-label="Billing" className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="radio-monthly" value="monthly" />
+        <Label htmlFor="radio-monthly" className="font-regular">Monthly</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <RadioGroupItem id="radio-yearly" value="yearly" />
+        <Label htmlFor="radio-yearly" className="font-regular">Yearly, save 20%</Label>
+      </div>
+    </RadioGroup>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+
+<RadioGroup defaultValue="monthly" aria-label="Billing">
+  <RadioGroupItem id="monthly" value="monthly" />
+  <Label htmlFor="monthly">Monthly</Label>
+</RadioGroup>
+```
+
+</LivePreview>
+
+<InstallBox add="radio-group" />
+
+<WhenToUse />
 
 ## Sizes
 
@@ -47,7 +62,11 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </RadioGroup>
 </Preview>
 
-## Layout
+## Do and don't
+
+- Keep options short and parallel, and make them cover every case, adding "Other" if needed.
+- Put the most common option first, and pick it by default when that is safe.
+- Two to six options read well; more than that belong in a Select.
 
 <DoDont>
   <Do caption="Stack options in a column and choose a sensible default.">
@@ -72,29 +91,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-## Content
+<PromptSection />
 
-- Keep options short and parallel, and make them cover every case, adding "Other" if needed.
-- Put the most common option first, and pick it by default when that is safe.
-- Two to six options read well; more than that belong in a Select.
-
-## Accessibility
-
-- Give the group a name with `aria-label`, or wrap it in a `fieldset` with a `legend`.
-- Tab moves to the group, and the arrow keys move and choose between options.
-- Link each item to its Label with `htmlFor`.
-
-## Code
-
-```tsx
-import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-
-<RadioGroup defaultValue="monthly" aria-label="Billing">
-  <RadioGroupItem id="monthly" value="monthly" />
-  <Label htmlFor="monthly">Monthly</Label>
-</RadioGroup>
-```
+## Props
 
 | Prop                 | Type                      | Default |
 | -------------------- | ------------------------- | ------- |
@@ -103,3 +102,11 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 | onValueChange        | `(value: string) => void` | —       |
 | size (item)          | `"sm" \| "md" \| "lg"`    | `"md"`  |
 | disabled             | `boolean`                 | `false` |
+
+## Keyboard and accessibility
+
+- Give the group a name with `aria-label`, or wrap it in a `fieldset` with a `legend`.
+- Tab moves to the group, and the arrow keys move and choose between options.
+- Link each item to its Label with `htmlFor`.
+
+<MoreComponents />

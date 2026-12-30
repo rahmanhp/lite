@@ -1,6 +1,26 @@
-<NativePreview of="android/candlestick-chart" label="A drawing of the candlestick chart from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the candlestick chart from the Lite Android UI Kit.">
+
+```kotlin
+LiteCandlestickChart(
+  title = "Share price",
+  data = listOf(
+    LiteCandle("2 Jun", open = 42.1, high = 43.4, low = 41.6, close = 43.0),
+    LiteCandle("3 Jun", open = 43.0, high = 44.2, low = 42.7, close = 43.9),
+    LiteCandle("4 Jun", open = 43.8, high = 44.0, low = 42.2, close = 42.6),
+  ),
+  format = LiteChartFormat.currency("USD"),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +50,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Candles"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack finds every point as its own item and reads its name and its values.
@@ -49,18 +71,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Lines behind the plot | `colors.line` |
 | Numbers and names | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteCandlestickChart(
-  title = "Share price",
-  data = listOf(
-    LiteCandle("2 Jun", open = 42.1, high = 43.4, low = 41.6, close = 43.0),
-    LiteCandle("3 Jun", open = 43.0, high = 44.2, low = 42.7, close = 43.9),
-    LiteCandle("4 Jun", open = 43.8, high = 44.0, low = 42.2, close = 42.6),
-  ),
-  format = LiteChartFormat.currency("USD"),
-)
-```
+<MoreComponents />

@@ -1,12 +1,26 @@
-<Preview label="A button group with Day, Week and Month, with Week pressed.">
-  <ButtonGroup aria-label="Range">
-    <ButtonGroupItem aria-pressed="false">Day</ButtonGroupItem>
-    <ButtonGroupItem aria-pressed="true">Week</ButtonGroupItem>
-    <ButtonGroupItem aria-pressed="false">Month</ButtonGroupItem>
-  </ButtonGroup>
-</Preview>
+<LivePreview label="A button group with Day, Week and Month, with Week pressed.">
+  <LiveDemo>
+    <ButtonGroup aria-label="Range">
+      <ButtonGroupItem aria-pressed="false">Day</ButtonGroupItem>
+      <ButtonGroupItem aria-pressed="true">Week</ButtonGroupItem>
+      <ButtonGroupItem aria-pressed="false">Month</ButtonGroupItem>
+    </ButtonGroup>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
+
+<ButtonGroup aria-label="Range">
+  <ButtonGroupItem aria-pressed="false">Day</ButtonGroupItem>
+  <ButtonGroupItem aria-pressed="true">Week</ButtonGroupItem>
+</ButtonGroup>
+```
+
+</LivePreview>
+
+<InstallBox add="button-group" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -49,7 +63,7 @@ Use a button group for related actions, or with `aria-pressed` for a set where o
   </ButtonGroup>
 </Preview>
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Group actions that belong together, such as the steps of a zoom.">
@@ -64,11 +78,6 @@ Use a button group for related actions, or with `aria-pressed` for a set where o
       <ButtonGroupItem>Delete</ButtonGroupItem>
     </ButtonGroup>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Keep labels short, one or two words each.">
     <ButtonGroup aria-label="Range, short">
       <ButtonGroupItem>Day</ButtonGroupItem>
@@ -83,24 +92,19 @@ Use a button group for related actions, or with `aria-pressed` for a set where o
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- The group has `role="group"`; give it an `aria-label` such as "Zoom".
-- Each item is a real button that Tab reaches on its own.
-- Mark the current item with `aria-pressed="true"` when the group shows a state.
-
-## Code
-
-```tsx
-import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group";
-
-<ButtonGroup aria-label="Range">
-  <ButtonGroupItem aria-pressed="false">Day</ButtonGroupItem>
-  <ButtonGroupItem aria-pressed="true">Week</ButtonGroupItem>
-</ButtonGroup>
-```
+## Props
 
 | Prop       | Type                   | Default |
 | ---------- | ---------------------- | ------- |
 | size       | `"sm" \| "md" \| "lg"` | `"md"`  |
 | aria-label | `string`               | —       |
+
+## Keyboard and accessibility
+
+- The group has `role="group"`; give it an `aria-label` such as "Zoom".
+- Each item is a real button that Tab reaches on its own.
+- Mark the current item with `aria-pressed="true"` when the group shows a state.
+
+<MoreComponents />

@@ -1,6 +1,24 @@
-<NativePreview of="android/presence-bar" label="A drawing of the presence bar from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the presence bar from the Lite Android UI Kit.">
+
+```kotlin
+var followed by remember { mutableStateOf<String?>(null) }
+
+LitePresenceBar(
+  people = listOf(LitePresence(ayu), LitePresence(budi), LitePresence(citra, isAway = true)),
+  followed = followed,
+  onFollow = { followed = it },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Count the connections."><Sample kind="text">{"7 active sessions"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the number of people. The names are in the list that opens.
@@ -48,16 +68,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | More people | `colors.muted` |
 | Followed | `colors.link` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var followed by remember { mutableStateOf<String?>(null) }
-
-LitePresenceBar(
-  people = listOf(LitePresence(ayu), LitePresence(budi), LitePresence(citra, isAway = true)),
-  followed = followed,
-  onFollow = { followed = it },
-)
-```
+<MoreComponents />

@@ -1,6 +1,30 @@
-<NativePreview of="windows/floating-toolbar" label="A drawing of the floating toolbar from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the floating toolbar from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteFloatingToolbar x:Name="Tools">
+  <lite:LiteFloatingToolbar.Body>
+    <TextBlock IsTextSelectionEnabled="True" Text="{x:Bind Note.Text}" TextWrapping="Wrap" />
+  </lite:LiteFloatingToolbar.Body>
+</lite:LiteFloatingToolbar>
+```
+
+```csharp
+Tools.Tools =
+[
+    new("Highlight", "\uE7E6", Highlight, IsOn: false),
+    new("Comment", "\uE90A", AddComment, IsSeparated: true),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +55,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the whole editor."><Sample kind="text">{"Font, size, color, margins…"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The focus stays in the text when the toolbar shows.
@@ -48,22 +74,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Tool | `{ThemeResource LiteFgBrush}` |
 | Tool that is on | `{ThemeResource LitePrimarySubtleBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteFloatingToolbar x:Name="Tools">
-  <lite:LiteFloatingToolbar.Body>
-    <TextBlock IsTextSelectionEnabled="True" Text="{x:Bind Note.Text}" TextWrapping="Wrap" />
-  </lite:LiteFloatingToolbar.Body>
-</lite:LiteFloatingToolbar>
-```
-
-```csharp
-Tools.Tools =
-[
-    new("Highlight", "\uE7E6", Highlight, IsOn: false),
-    new("Comment", "\uE90A", AddComment, IsSeparated: true),
-];
-```
+<MoreComponents />

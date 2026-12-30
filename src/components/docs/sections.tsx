@@ -4,10 +4,11 @@ import type { ComponentType, ReactNode } from "react";
 import { Kbd } from "@/components/ui/kbd";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
+import { componentOn, pageOf } from "@/lib/component-pages";
 import { headingId } from "@/lib/docs";
-import { type DocEntry, getDoc } from "@/lib/docs-nav";
+import { type DocEntry, getDoc, inCategory } from "@/lib/docs-nav";
 import { getPageActions } from "@/lib/page-actions";
-import { EntryTiles } from "./catalog";
+import { EntryTiles, type PageTags } from "./catalog";
 import { commandVariants } from "./code";
 import { InstallTabs } from "./install-tabs";
 import { PromptBox } from "./page-actions";
@@ -35,6 +36,60 @@ export async function PromptSection({ entry, h2: H2 }: { entry: DocEntry; h2: Co
       <H2>{t.title}</H2>
       <p className="mt-2 text-body text-fg-muted">{entry.kind === "block" ? t.block : t.component(entry.label)}</p>
       <PromptBox {...await getPageActions(entry)} />
+    </>
+  );
+}
+
+/** "When to use" of a component page, from `src/content/component-pages.ts`. What to pick instead is left out where the platform doesn't have it. */
+export function WhenToUse({ entry, h2: H2 }: { entry: DocEntry; h2: ComponentType<{ children?: ReactNode }> }) {
+  const page = pageOf(entry);
+  if (!page?.use) return null;
+  const t = copy.docs.use;
+  const instead = (page.not ?? []).flatMap(([when, slug]) => {
+    const to = componentOn(entry.platform, slug);
+    return to && to !== entry ? [{ when, to }] : [];
+  });
+  return (
+    <>
+      <H2>{t.title}</H2>
+      <UseCards>
+        <UseCard title={t.pick}>
+          {page.use.map((text) => (
+            <Check key={text}>{text}</Check>
+          ))}
+        </UseCard>
+        {instead.length > 0 && (
+          <UseCard title={t.other}>
+            {instead.map(({ when, to }) => (
+              <Instead key={when}>
+                {when}. {t.instead}{" "}
+                <NextLink href={to.href} prefetch={false} className="rounded-sm text-link underline decoration-link/40 underline-offset-4 hover:decoration-current">
+                  {to.label}
+                </NextLink>
+                .
+              </Instead>
+            ))}
+          </UseCard>
+        )}
+      </UseCards>
+    </>
+  );
+}
+
+/** How many other pages of the category a page shows; the category page has them all. */
+export const MORE = 3;
+
+/** The next pages of the category, so that every page leads to others. */
+export function MoreInCategory({ entry, title, tags: { h2: H2, p: P } }: { entry: DocEntry; title: string; tags: PageTags }) {
+  const all = inCategory(entry);
+  const at = all.indexOf(entry);
+  const next = [...all.slice(at + 1), ...all.slice(0, at)].slice(0, MORE);
+  if (next.length === 0) return null;
+  return (
+    <>
+      <H2>{title}</H2>
+      <P className="mt-2">{copy.docs.blockPage.moreText(entry.parents.at(-1)!.label)}</P>
+      <EntryTiles entries={next} className="mt-5" />
     </>
   );
 }

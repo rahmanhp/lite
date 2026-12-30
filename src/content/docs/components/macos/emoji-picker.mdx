@@ -1,6 +1,28 @@
-<NativePreview of="macos/emoji-picker" label="A drawing of the emoji picker from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the emoji picker from the Lite macOS UI Kit.">
+
+```swift
+@State private var isPicking = false
+
+Button("Add a reaction") { isPicking = true }
+  .buttonStyle(.lite(.bordered))
+  .popover(isPresented: $isPicking) {
+    LiteEmojiPicker { emoji in
+      message.react(with: emoji)
+      isPicking = false
+    }
+    .frame(width: 320, height: 360)
+  }
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Replace the words."><Sample kind="text">{"👉 📅 ❓"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every emoji has a name that VoiceOver reads.
@@ -48,20 +72,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Headings | `LiteTokens.Color.fgMuted` |
 | Chosen group | `LiteTokens.Color.link` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-@State private var isPicking = false
-
-Button("Add a reaction") { isPicking = true }
-  .buttonStyle(.lite(.bordered))
-  .popover(isPresented: $isPicking) {
-    LiteEmojiPicker { emoji in
-      message.react(with: emoji)
-      isPicking = false
-    }
-    .frame(width: 320, height: 360)
-  }
-```
+<MoreComponents />

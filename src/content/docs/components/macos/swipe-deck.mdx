@@ -1,6 +1,24 @@
-<NativePreview of="macos/swipe-deck" label="A drawing of the swipe deck from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the swipe deck from the Lite macOS UI Kit.">
+
+```swift
+LiteSwipeDeck(
+  recipes, left: "Skip", right: "Save",
+  onChoose: { recipe, isRight in if isRight { saved.append(recipe) } },
+  onUndo: { recipe in saved.removeAll { $0.id == recipe.id } }
+) { recipe in
+  RecipeCard(recipe)
+}
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the directions."><Sample kind="button">{"Swipe right"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads only the card on top. The buttons do the same as a drag.
@@ -50,16 +70,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Right | `LiteTokens.Color.success` |
 | Left | `LiteTokens.Color.danger` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-LiteSwipeDeck(
-  recipes, left: "Skip", right: "Save",
-  onChoose: { recipe, isRight in if isRight { saved.append(recipe) } },
-  onUndo: { recipe in saved.removeAll { $0.id == recipe.id } }
-) { recipe in
-  RecipeCard(recipe)
-}
-```
+<MoreComponents />

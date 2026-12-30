@@ -1,6 +1,29 @@
-<NativePreview of="macos/keypad" label="A drawing of the keypad from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the keypad from the Lite macOS UI Kit.">
+
+```swift
+@State private var pin = ""
+@State private var isWrong = false
+
+LiteKeypad(
+  value: $pin,
+  length: 4,
+  isInvalid: isWrong,
+  onComplete: { code in
+    isWrong = !vault.open(with: code)
+    if isWrong { pin = "" }
+  }
+)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +55,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say only that it failed."><Sample kind="text">{"Error"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver hears how many digits are in, never which ones.
@@ -51,21 +76,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Empty dot | `LiteTokens.Color.lineStrong` |
 | Wrong code | `LiteTokens.Color.danger` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-@State private var pin = ""
-@State private var isWrong = false
-
-LiteKeypad(
-  value: $pin,
-  length: 4,
-  isInvalid: isWrong,
-  onComplete: { code in
-    isWrong = !vault.open(with: code)
-    if isWrong { pin = "" }
-  }
-)
-```
+<MoreComponents />

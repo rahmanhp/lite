@@ -1,6 +1,22 @@
-<NativePreview of="android/image-cropper" label="A drawing of the image cropper from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the image cropper from the Lite Android UI Kit.">
+
+```kotlin
+val photo = rememberLiteImageCropperState(picked, aspect = 1f)
+
+LiteImageCropper(photo, round = true)
+
+LiteButton(onClick = { savePhoto(photo.crop()) }) { Text("Use as photo") }
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the tool."><Sample kind="button">{"Crop image"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack has actions to move the picture, and the slider zooms.
@@ -47,14 +65,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Frame | `colors.white` |
 | Slider | `colors.primary` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-val photo = rememberLiteImageCropperState(picked, aspect = 1f)
-
-LiteImageCropper(photo, round = true)
-
-LiteButton(onClick = { savePhoto(photo.crop()) }) { Text("Use as photo") }
-```
+<MoreComponents />

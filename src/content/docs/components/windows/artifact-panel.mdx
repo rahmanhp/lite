@@ -1,6 +1,29 @@
-<NativePreview of="windows/artifact-panel" label="A drawing of the artifact panel from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the artifact panel from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteArtifactPanel x:Name="Artifact"
+                        Title="Landing page"
+                        Details="Web page"
+                        Code="{x:Bind Page.Html, Mode=OneWay}"
+                        Versions="3"
+                        CanDownload="True"
+                        CanClose="True"
+                        VersionChanged="OnVersionChanged"
+                        DownloadClick="OnDownload"
+                        CloseClick="OnClose">
+  <lite:LiteWebPreview Title="Landing page" Html="{x:Bind Page.Html, Mode=OneWay}" />
+</lite:LiteArtifactPanel>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +55,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the file format."><Sample kind="title">{"output.html"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the title as the name of the panel.
@@ -50,21 +75,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Details | `{ThemeResource LiteFgMutedBrush}` |
 | Code | `{ThemeResource LiteSurfaceBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteArtifactPanel x:Name="Artifact"
-                        Title="Landing page"
-                        Details="Web page"
-                        Code="{x:Bind Page.Html, Mode=OneWay}"
-                        Versions="3"
-                        CanDownload="True"
-                        CanClose="True"
-                        VersionChanged="OnVersionChanged"
-                        DownloadClick="OnDownload"
-                        CloseClick="OnClose">
-  <lite:LiteWebPreview Title="Landing page" Html="{x:Bind Page.Html, Mode=OneWay}" />
-</lite:LiteArtifactPanel>
-```
+<MoreComponents />

@@ -1,6 +1,23 @@
-<NativePreview of="android/inline-edit" label="A drawing of the inline edit from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the inline edit from the Lite Android UI Kit.">
+
+```kotlin
+LiteInlineEdit(
+  value = trip.title,
+  onSave = { title -> store.rename(trip, title) }, // false keeps the field open
+  label = "Title",
+  required = true,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use it for a whole form."><Sample kind="text">{"Name ✎  Street ✎  City ✎"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The text is a button named “Edit” with the name of the field.
@@ -51,15 +70,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Focus | `colors.ring` |
 | Error | `colors.danger` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteInlineEdit(
-  value = trip.title,
-  onSave = { title -> store.rename(trip, title) }, // false keeps the field open
-  label = "Title",
-  required = true,
-)
-```
+<MoreComponents />

@@ -1,6 +1,28 @@
-<NativePreview of="android/donut-chart" label="A drawing of the donut chart from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the donut chart from the Lite Android UI Kit.">
+
+```kotlin
+LiteDonutChart(
+  title = "Traffic sources",
+  description = "Last 30 days",
+  data = listOf(
+    LiteChartItem("Search", 4820.0),
+    LiteChartItem("Direct", 2640.0),
+    LiteChartItem("Social", 1580.0),
+    LiteChartItem("Email", 960.0),
+  ),
+  centerLabel = "Visits",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +52,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Pie chart"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack finds every point as its own item and reads its name and its values.
@@ -49,20 +73,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Later parts | `LitePrimitives.Neutral400` |
 | Total | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteDonutChart(
-  title = "Traffic sources",
-  description = "Last 30 days",
-  data = listOf(
-    LiteChartItem("Search", 4820.0),
-    LiteChartItem("Direct", 2640.0),
-    LiteChartItem("Social", 1580.0),
-    LiteChartItem("Email", 960.0),
-  ),
-  centerLabel = "Visits",
-)
-```
+<MoreComponents />

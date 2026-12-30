@@ -1,6 +1,27 @@
-<NativePreview of="windows/clarifying-question" label="A drawing of the clarifying question from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the clarifying question from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteClarifyingQuestion x:Name="Travel"
+                             Question="How do you want to travel?"
+                             CanSkip="True"
+                             Answered="OnAnswered" />
+```
+
+```csharp
+Travel.Answers = ["By train", "By car"];
+
+private void OnAnswered(object? sender, IReadOnlyList<string> answers) => chat.Answer(answers);
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Offer answers that mean the same."><Sample kind="text">{"Fast · Quick"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - One answer works as radio buttons and several as check boxes, so Narrator says how the choice works.
@@ -47,19 +70,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Border | `{ThemeResource LiteLineBrush}` |
 | Chosen answer | `{ThemeResource LitePrimaryBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteClarifyingQuestion x:Name="Travel"
-                             Question="How do you want to travel?"
-                             CanSkip="True"
-                             Answered="OnAnswered" />
-```
-
-```csharp
-Travel.Answers = ["By train", "By car"];
-
-private void OnAnswered(object? sender, IReadOnlyList<string> answers) => chat.Answer(answers);
-```
+<MoreComponents />

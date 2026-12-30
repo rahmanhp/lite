@@ -1,6 +1,27 @@
-<NativePreview of="ios/subagent-tree" label="A drawing of the subagent tree from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the subagent tree from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteSubagentTree(
+  [
+    LiteAgentNode(id: "lead", name: "Lead", status: .running, task: "Plans the trip", children: [
+      LiteAgentNode(id: "research", name: "Research", status: .done, task: "Found 12 places", time: "48s"),
+      LiteAgentNode(id: "write", name: "Writer", task: "Waits for the others"),
+    ])
+  ],
+  selection: selected,
+  onSelect: { selected = $0 }
+)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave people guessing."><Sample kind="text">{"Subagent 3"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads a row as one line: “Research, Done, Found 12 places, 48s”.
@@ -49,19 +72,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Task and time | `LiteTokens.Color.fgMuted` |
 | Failed | `LiteTokens.Color.danger` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteSubagentTree(
-  [
-    LiteAgentNode(id: "lead", name: "Lead", status: .running, task: "Plans the trip", children: [
-      LiteAgentNode(id: "research", name: "Research", status: .done, task: "Found 12 places", time: "48s"),
-      LiteAgentNode(id: "write", name: "Writer", task: "Waits for the others"),
-    ])
-  ],
-  selection: selected,
-  onSelect: { selected = $0 }
-)
-```
+<MoreComponents />

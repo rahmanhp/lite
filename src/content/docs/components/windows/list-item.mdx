@@ -1,6 +1,24 @@
-<NativePreview of="windows/list-item" label="A drawing of the list item from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the list item from the Lite Windows UI Kit.">
+
+```xml
+<ListView ItemsSource="{x:Bind Devices}">
+  <ListView.ItemTemplate>
+    <DataTemplate x:DataType="local:Device">
+      <TextBlock Text="{x:Bind Name}" />
+    </DataTemplate>
+  </ListView.ItemTemplate>
+</ListView>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +49,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write instructions in the row."><Sample kind="text">{"Click to see Bluetooth"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Set `AutomationProperties.Name` on the item, or Narrator reads the type name.
@@ -48,16 +68,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Title | `{ThemeResource LiteFgBrush}` |
 | Description | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<ListView ItemsSource="{x:Bind Devices}">
-  <ListView.ItemTemplate>
-    <DataTemplate x:DataType="local:Device">
-      <TextBlock Text="{x:Bind Name}" />
-    </DataTemplate>
-  </ListView.ItemTemplate>
-</ListView>
-```
+<MoreComponents />

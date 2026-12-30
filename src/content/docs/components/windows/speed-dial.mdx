@@ -1,6 +1,25 @@
-<NativePreview of="windows/speed-dial" label="A drawing of the speed dial from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the speed dial from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteSpeedDial x:Name="Create"
+                    Label="Create"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom" />
+```
+
+```csharp
+Create.Actions = [new("New note", "\uE70B", AddNote), new("Upload a photo", "\uE91B", PickPhoto)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Hide other places in it."><Sample kind="text">{"Settings, Help, Log out"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The button says if the actions are open.
@@ -49,17 +70,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Actions | `{ThemeResource LiteBgBrush}` |
 | Border | `{ThemeResource LiteLineBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteSpeedDial x:Name="Create"
-                    Label="Create"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Bottom" />
-```
-
-```csharp
-Create.Actions = [new("New note", "\uE70B", AddNote), new("Upload a photo", "\uE91B", PickPhoto)];
-```
+<MoreComponents />

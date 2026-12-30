@@ -1,6 +1,26 @@
-<NativePreview of="windows/activity-feed" label="A drawing of the activity feed from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the activity feed from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteActivityFeed x:Name="Feed" CanOpen="True" ItemClick="OnItem" />
+```
+
+```csharp
+Feed.Items =
+[
+    new("1", ayu, "commented on", "9:41 AM", Subject: "Launch plan", Day: "Today", IsNew: true),
+    new("2", budi, "finished", "9:05 AM", Subject: "Price page", Day: "Today"),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Write a log line."><Sample kind="text">{"task.status: done (user 118)"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each item as one sentence, with the note and the time after it.
@@ -49,18 +71,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | New | `{ThemeResource LiteLinkBrush}` |
 | Note | `{ThemeResource LiteSurfaceBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteActivityFeed x:Name="Feed" CanOpen="True" ItemClick="OnItem" />
-```
-
-```csharp
-Feed.Items =
-[
-    new("1", ayu, "commented on", "9:41 AM", Subject: "Launch plan", Day: "Today", IsNew: true),
-    new("2", budi, "finished", "9:05 AM", Subject: "Price page", Day: "Today"),
-];
-```
+<MoreComponents />

@@ -1,6 +1,22 @@
-<NativePreview of="ios/date-picker" label="A drawing of the date picker from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the date picker from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+DatePicker("Starts", selection: $start, in: Date.now...)
+  .liteDatePicker()
+
+DatePicker("Due", selection: $due, displayedComponents: .date)
+  .liteDatePicker(.graphical)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +48,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Show raw date strings."><Sample kind="text">{"Starts   2026-12-08T09:41"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the label and the full date; people swipe up or down to change wheel values.
@@ -49,14 +67,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Field | `LiteTokens.Color.muted` |
 | Corner | `LiteTokens.Platform.radiusControl` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-DatePicker("Starts", selection: $start, in: Date.now...)
-  .liteDatePicker()
-
-DatePicker("Due", selection: $due, displayedComponents: .date)
-  .liteDatePicker(.graphical)
-```
+<MoreComponents />

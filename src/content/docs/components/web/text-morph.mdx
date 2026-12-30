@@ -1,8 +1,23 @@
-<Preview label="One text turns into the next.">
-  <TextMorphDemo />
-</Preview>
+<LivePreview label="One text turns into the next.">
+  <LiveDemo>
+    <TextMorphDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons · Library: Motion
+```tsx
+import { TextMorph } from "@/components/ui/text-morph";
+
+<Button onClick={save} className="min-w-24">
+  <TextMorph>{saving ? "Saving" : saved ? "Saved" : "Save"}</TextMorph>
+</Button>
+```
+
+</LivePreview>
+
+<InstallBox add="text-morph" />
+
+It brings one library along: Motion.
+
+<WhenToUse />
 
 ## Variants
 
@@ -18,22 +33,18 @@
 - Give the box around it a fixed or a smallest width, so a button doesn't jump.
 - One line only. It does not break.
 
-## Accessibility
+<PromptSection />
 
-- Screen readers get the text as a whole. Put it in a `status` region if they should hear each change.
-- With reduced motion the letters stay in place and only fade.
-
-## Code
-
-```tsx
-import { TextMorph } from "@/components/ui/text-morph";
-
-<Button onClick={save} className="min-w-24">
-  <TextMorph>{saving ? "Saving" : saved ? "Saved" : "Save"}</TextMorph>
-</Button>
-```
+## Props
 
 | Prop     | Type                                        | Default  |
 | -------- | ------------------------------------------- | -------- |
 | children | `string`                                    | required |
 | as       | `"span"` / `"p"` / `"h1"` / `"h2"` / `"h3"` | `"span"` |
+
+## Keyboard and accessibility
+
+- Screen readers get the text as a whole. Put it in a `status` region if they should hear each change.
+- With reduced motion the letters stay in place and only fade.
+
+<MoreComponents />

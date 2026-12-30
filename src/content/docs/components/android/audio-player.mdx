@@ -1,6 +1,20 @@
-<NativePreview of="android/audio-player" label="A drawing of the audio player from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the audio player from the Lite Android UI Kit.">
+
+```kotlin
+val episode = rememberLiteMediaState(episodeUri, duration = 204f)
+
+LiteAudioPlayer(episode, title = "A slow morning", details = "Lite sessions, part 4", peaks = peaks)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show the name of the file."><Sample kind="title">{"ep04_final_v2.mp3"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Play, pause and the speed are buttons with names. TalkBack says the name of the track first.
@@ -48,12 +64,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Rest | `colors.lineStrong` |
 | Times and details | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-val episode = rememberLiteMediaState(episodeUri, duration = 204f)
-
-LiteAudioPlayer(episode, title = "A slow morning", details = "Lite sessions, part 4", peaks = peaks)
-```
+<MoreComponents />

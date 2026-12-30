@@ -1,6 +1,27 @@
-<NativePreview of="android/org-chart" label="A drawing of the org chart from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the org chart from the Lite Android UI Kit.">
+
+```kotlin
+LiteOrgChart(
+  root = LiteOrgPerson(
+    LitePerson("ratna", "Ratna Dewanti", "Chief executive"),
+    listOf(
+      LiteOrgPerson(LitePerson("budi", "Budi Santoso", "Head of engineering")),
+      LiteOrgPerson(LitePerson("citra", "Citra Lestari", "Head of product")),
+    ),
+  ),
+  onSelect = { profile = it },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Give the grade."><Sample kind="text">{"L7"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the name, the role and the number of people in the team.
@@ -49,19 +72,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Lines | `colors.lineStrong` |
 | Role | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteOrgChart(
-  root = LiteOrgPerson(
-    LitePerson("ratna", "Ratna Dewanti", "Chief executive"),
-    listOf(
-      LiteOrgPerson(LitePerson("budi", "Budi Santoso", "Head of engineering")),
-      LiteOrgPerson(LitePerson("citra", "Citra Lestari", "Head of product")),
-    ),
-  ),
-  onSelect = { profile = it },
-)
-```
+<MoreComponents />

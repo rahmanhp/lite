@@ -1,6 +1,28 @@
-<NativePreview of="macos/bar-chart" label="A drawing of the bar chart from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the bar chart from the Lite macOS UI Kit.">
+
+```swift
+LiteBarChart(
+  "Revenue by plan",
+  series: ["Starter", "Team"],
+  data: [
+    LiteChartValues("Jan", 2400, 4100),
+    LiteChartValues("Feb", 2600, 4600),
+    LiteChartValues("Mar", 2900, 4800),
+  ],
+  isStacked: true,
+  format: .currency("USD", fractionDigits: 0)
+)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +53,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Number the charts."><Sample kind="title">{"Chart 1"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver finds every point as its own item and reads its name and its values.
@@ -51,20 +75,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Numbers and names | `LiteTokens.Color.fgMuted` |
 | Behind the active place | `LiteTokens.Color.muted` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-LiteBarChart(
-  "Revenue by plan",
-  series: ["Starter", "Team"],
-  data: [
-    LiteChartValues("Jan", 2400, 4100),
-    LiteChartValues("Feb", 2600, 4600),
-    LiteChartValues("Mar", 2900, 4800),
-  ],
-  isStacked: true,
-  format: .currency("USD", fractionDigits: 0)
-)
-```
+<MoreComponents />

@@ -1,6 +1,27 @@
-<NativePreview of="windows/poll" label="A drawing of the poll from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the poll from the Lite Windows UI Kit.">
+
+```xml
+<lite:LitePoll x:Name="Trip"
+               Question="Where shall we go?"
+               Note="2 days left"
+               Voted="OnVoted" />
+```
+
+```csharp
+Trip.Options = [new("kyoto", "Kyoto", 12), new("osaka", "Osaka", 5)];
+
+private void OnVoted(object? sender, EventArgs e) => poll.Send(Trip.VotedIds);
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Ask two things at once."><Sample kind="text">{"Where shall we go, and when?"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Nothing is sent before Vote.
@@ -51,19 +74,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Votes | `{ThemeResource LiteFgMutedBrush}` |
 | Vote | `{ThemeResource LitePrimaryBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LitePoll x:Name="Trip"
-               Question="Where shall we go?"
-               Note="2 days left"
-               Voted="OnVoted" />
-```
-
-```csharp
-Trip.Options = [new("kyoto", "Kyoto", 12), new("osaka", "Osaka", 5)];
-
-private void OnVoted(object? sender, EventArgs e) => poll.Send(Trip.VotedIds);
-```
+<MoreComponents />

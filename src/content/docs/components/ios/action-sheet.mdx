@@ -1,6 +1,21 @@
-<NativePreview of="ios/action-sheet" label="A drawing of the action sheet from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the action sheet from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+.liteActionSheet("Share note", isPresented: $show) {
+  Button("Copy link") { copy() }
+  Button("Delete", role: .destructive) { delete() }
+}
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +46,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Put Delete first."><Sample kind="text">{"Delete · Copy link · Duplicate"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the title and each action as a button.
@@ -47,13 +64,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Action | `LiteTokens.Color.link` |
 | Destructive | `LiteTokens.Color.danger` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-.liteActionSheet("Share note", isPresented: $show) {
-  Button("Copy link") { copy() }
-  Button("Delete", role: .destructive) { delete() }
-}
-```
+<MoreComponents />

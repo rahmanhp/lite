@@ -1,6 +1,27 @@
-<NativePreview of="macos/page-header" label="A drawing of the page header from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the page header from the Lite macOS UI Kit.">
+
+```swift
+LitePageHeader(
+  "Website redesign",
+  description: "New pages for the launch in March.",
+  meta: [("calendar", "Due 14 March"), ("person.2", "5 people")],
+  status: { LiteStatusIndicator("On track", tone: .green) },
+  actions: {
+    Button("New task") { addTask() }
+      .buttonStyle(.lite(.filled))
+  }
+)
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the kind of page."><Sample kind="text">{"Project details page"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The title is a heading, so people can jump to it.
@@ -48,19 +71,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Description and facts | `LiteTokens.Color.fgMuted` |
 | Line below | `LiteTokens.Color.line` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-LitePageHeader(
-  "Website redesign",
-  description: "New pages for the launch in March.",
-  meta: [("calendar", "Due 14 March"), ("person.2", "5 people")],
-  status: { LiteStatusIndicator("On track", tone: .green) },
-  actions: {
-    Button("New task") { addTask() }
-      .buttonStyle(.lite(.filled))
-  }
-)
-```
+<MoreComponents />

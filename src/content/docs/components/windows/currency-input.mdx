@@ -1,6 +1,21 @@
-<NativePreview of="windows/currency-input" label="A drawing of the currency input from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the currency input from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteCurrencyInput Header="Price"
+                        Currency="EUR"
+                        Value="{x:Bind Product.Price, Mode=TwoWay}"
+                        Maximum="5000" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +46,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave it open."><Sample kind="text">{"Amount"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Arrow keys and the clipboard work as in every field.
@@ -49,13 +66,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Focus | `{ThemeResource LiteRingBrush}` |
 | Error | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteCurrencyInput Header="Price"
-                        Currency="EUR"
-                        Value="{x:Bind Product.Price, Mode=TwoWay}"
-                        Maximum="5000" />
-```
+<MoreComponents />

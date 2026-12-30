@@ -1,6 +1,25 @@
-<NativePreview of="android/copy-field" label="A drawing of the copy field from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the copy field from the Lite Android UI Kit.">
+
+```kotlin
+LiteCopyField(value = "https://example.com/i/8f2k", label = "Invite link")
+
+LiteCopyField(
+  value = key,
+  label = "API key",
+  secret = true,
+  supportingText = "You see this key only once.",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say what to do."><Sample kind="text">{"Copy this"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The button says “Copied” for a moment, and TalkBack reads it.
@@ -47,17 +68,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Text | `colors.fg` |
 | Copied | `colors.success` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteCopyField(value = "https://example.com/i/8f2k", label = "Invite link")
-
-LiteCopyField(
-  value = key,
-  label = "API key",
-  secret = true,
-  supportingText = "You see this key only once.",
-)
-```
+<MoreComponents />

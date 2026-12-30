@@ -1,6 +1,26 @@
-<NativePreview of="android/split-button" label="A drawing of the split button from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the split button from the Lite Android UI Kit.">
+
+```kotlin
+LiteSplitButton(
+  onClick = ::save,
+  menu = { close ->
+    LiteDropdownMenuItem(text = { Text("Save as a copy") }, onClick = { saveCopy(); close() })
+    LiteDropdownMenuItem(text = { Text("Save as a template") }, onClick = { saveTemplate(); close() })
+  },
+) {
+  Text("Save")
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Hide unrelated actions."><Sample kind="button">{"Save ▾ Sign out"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - There are two buttons: the action, and one with its own name that opens the menu.
@@ -46,18 +68,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Text | `colors.primaryFg` |
 | Menu | `colors.bg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSplitButton(
-  onClick = ::save,
-  menu = { close ->
-    LiteDropdownMenuItem(text = { Text("Save as a copy") }, onClick = { saveCopy(); close() })
-    LiteDropdownMenuItem(text = { Text("Save as a template") }, onClick = { saveTemplate(); close() })
-  },
-) {
-  Text("Save")
-}
-```
+<MoreComponents />

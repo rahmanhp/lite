@@ -1,10 +1,22 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="From cart to order.">
-  <FunnelChart {...demo.funnel} />
-</Preview>
+<LivePreview label="From cart to order.">
+  <LiveDemo>
+    <FunnelChart {...demo.funnel} />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { FunnelChart } from "@/components/ui/funnel-chart";
+
+<FunnelChart
+  title="Checkout"
+  data={[{ label: "Cart", value: 4200 }, { label: "Payment", value: 2310 }, { label: "Order", value: 1890 }]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="funnel-chart" />
 
 ## When to use
 
@@ -17,21 +29,9 @@ import { chartsDemo as demo } from "@/content/charts-demo";
 - Use three to six steps.
 - Name steps by what people do or see: “Payment”, not “Step 3”.
 
-## Accessibility
+<PromptSection />
 
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-
-## Code
-
-```tsx
-import { FunnelChart } from "@/components/ui/funnel-chart";
-
-<FunnelChart
-  title="Checkout"
-  data={[{ label: "Cart", value: 4200 }, { label: "Payment", value: 2310 }, { label: "Order", value: 1890 }]}
-/>
-```
+## Props
 
 | Prop        | Type                                                     | Default   |
 | ----------- | -------------------------------------------------------- | --------- |
@@ -42,3 +42,10 @@ import { FunnelChart } from "@/components/ui/funnel-chart";
 | locale      | `string`                                                 | `"en-US"` |
 | showTable   | `boolean`                                                | `false`   |
 | labels      | `Partial<Labels>`                                        | English   |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+
+<MoreComponents />

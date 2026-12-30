@@ -1,6 +1,26 @@
-<NativePreview of="android/tag-input" label="A drawing of the tag input from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the tag input from the Lite Android UI Kit.">
+
+```kotlin
+var topics by remember { mutableStateOf(listOf("Design", "Travel")) }
+
+LiteTagInput(
+  tags = topics,
+  onTagsChange = { topics = it },
+  label = "Topics",
+  placeholder = "Add a topic",
+  max = 5,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use it for a fixed list."><Sample kind="text">{"Days: Monday, Tuesday"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - In the empty field, Backspace removes the last tag.
@@ -50,18 +72,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Border | `colors.lineStrong` |
 | Focus | `colors.ring` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var topics by remember { mutableStateOf(listOf("Design", "Travel")) }
-
-LiteTagInput(
-  tags = topics,
-  onTagsChange = { topics = it },
-  label = "Topics",
-  placeholder = "Add a topic",
-  max = 5,
-)
-```
+<MoreComponents />

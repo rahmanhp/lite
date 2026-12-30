@@ -1,6 +1,22 @@
-<NativePreview of="android/image-compare" label="A drawing of the image compare from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the image compare from the Lite Android UI Kit.">
+
+```kotlin
+LiteImageCompare(
+  before = { Image(painterResource(R.drawable.before), "The street before", Modifier.fillMaxSize(), contentScale = ContentScale.Crop) },
+  after = { Image(painterResource(R.drawable.after), "The street after", Modifier.fillMaxSize(), contentScale = ContentScale.Crop) },
+  modifier = Modifier.aspectRatio(16f / 9f),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +46,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Explain how it works."><Sample kind="text">{"Drag the slider left and right"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The line is a slider for TalkBack, with a value in percent.
@@ -46,14 +64,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Line and handle | `colors.bg` |
 | Tags | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteImageCompare(
-  before = { Image(painterResource(R.drawable.before), "The street before", Modifier.fillMaxSize(), contentScale = ContentScale.Crop) },
-  after = { Image(painterResource(R.drawable.after), "The street after", Modifier.fillMaxSize(), contentScale = ContentScale.Crop) },
-  modifier = Modifier.aspectRatio(16f / 9f),
-)
-```
+<MoreComponents />

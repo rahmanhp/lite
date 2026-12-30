@@ -1,6 +1,28 @@
-<NativePreview of="android/version-history" label="A drawing of the version history from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the version history from the Lite Android UI Kit.">
+
+```kotlin
+var chosen by remember { mutableStateOf<String?>(null) }
+
+LiteVersionHistory(
+  versions = listOf(
+    LiteVersion("3", "9:41 AM", listOf(ayu, budi), day = "Today", summary = "Changed the launch date"),
+    LiteVersion("2", "5:30 PM", listOf(citra), day = "Yesterday", name = "Sent to the client"),
+  ),
+  selected = chosen,
+  onSelect = { chosen = it },
+  onRestore = { store.restore(it.id) },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +54,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say that something changed."><Sample kind="text">{"Document updated"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the name or the time of a version, then what changed and by whom.
@@ -49,20 +73,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Time and names | `colors.fgMuted` |
 | Lines | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var chosen by remember { mutableStateOf<String?>(null) }
-
-LiteVersionHistory(
-  versions = listOf(
-    LiteVersion("3", "9:41 AM", listOf(ayu, budi), day = "Today", summary = "Changed the launch date"),
-    LiteVersion("2", "5:30 PM", listOf(citra), day = "Yesterday", name = "Sent to the client"),
-  ),
-  selected = chosen,
-  onSelect = { chosen = it },
-  onRestore = { store.restore(it.id) },
-)
-```
+<MoreComponents />

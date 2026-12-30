@@ -1,6 +1,25 @@
-<NativePreview of="windows/split-button" label="A drawing of the split button from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the split button from the Lite Windows UI Kit.">
+
+```xml
+<SplitButton Content="Font color" Click="OnApplyColor">
+  <SplitButton.Flyout>
+    <MenuFlyout>
+      <MenuFlyoutItem Text="Red" />
+      <MenuFlyoutItem Text="Blue" />
+    </MenuFlyout>
+  </SplitButton.Flyout>
+</SplitButton>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +49,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Hide unrelated or destructive actions."><Sample kind="text">{"Save ▾  Delete"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the main part as a button and the arrow as a menu.
@@ -47,17 +68,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Menu | `{ThemeResource LiteBgBrush}` |
 | Corner | `LitePlatformRadiusControl` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<SplitButton Content="Font color" Click="OnApplyColor">
-  <SplitButton.Flyout>
-    <MenuFlyout>
-      <MenuFlyoutItem Text="Red" />
-      <MenuFlyoutItem Text="Blue" />
-    </MenuFlyout>
-  </SplitButton.Flyout>
-</SplitButton>
-```
+<MoreComponents />

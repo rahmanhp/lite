@@ -1,6 +1,27 @@
-<NativePreview of="android/radial-chart" label="A drawing of the radial chart from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the radial chart from the Lite Android UI Kit.">
+
+```kotlin
+LiteRadialChart(
+  title = "Storage in use",
+  data = listOf(
+    LiteChartItem("Photos", 0.82),
+    LiteChartItem("Files", 0.56),
+    LiteChartItem("Mail", 0.31),
+  ),
+  max = 1.0,
+  format = LiteChartFormat.Percent,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +51,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the shape."><Sample kind="title">{"Rings"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack finds every point as its own item and reads its name and its values.
@@ -48,19 +71,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Second to fourth ring | `LitePrimitives.Amber400`, `LitePrimitives.Cyan600`, `LitePrimitives.Green400` |
 | Values | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteRadialChart(
-  title = "Storage in use",
-  data = listOf(
-    LiteChartItem("Photos", 0.82),
-    LiteChartItem("Files", 0.56),
-    LiteChartItem("Mail", 0.31),
-  ),
-  max = 1.0,
-  format = LiteChartFormat.Percent,
-)
-```
+<MoreComponents />

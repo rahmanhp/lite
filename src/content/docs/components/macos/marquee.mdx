@@ -1,6 +1,22 @@
-<NativePreview of="macos/marquee" label="A drawing of the marquee from the Lite macOS UI Kit." />
+<LivePreview label="A drawing of the marquee from the Lite macOS UI Kit.">
+
+```swift
+LiteMarquee(duration: 30) {
+  ForEach(companies) { company in
+    Text(company.name).font(.headline)
+  }
+}
+```
+
+</LivePreview>
 
 Figma: Lite macOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Move something people have to read."><Sample kind="text">{"Your plan ends tomorrow"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - A button stops the row and starts it again. It shows under the pointer, and the row stops there too.
@@ -49,14 +67,4 @@ Colors switch between Light and Dark on their own. Platform values are the macOS
 | Its border | `LiteTokens.Color.line` |
 | Its icon | `LiteTokens.Color.fg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/macos#set-up) for the whole app.
-
-```swift
-LiteMarquee(duration: 30) {
-  ForEach(companies) { company in
-    Text(company.name).font(.headline)
-  }
-}
-```
+<MoreComponents />

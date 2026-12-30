@@ -1,6 +1,18 @@
-<NativePreview of="android/text-shimmer" label="A drawing of the text shimmer from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the text shimmer from the Lite Android UI Kit.">
+
+```kotlin
+LiteTextShimmer(text = "Reading 24 files")
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -29,6 +41,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave people guessing."><Sample kind="text">{"Please wait"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads the whole text once, not letter by letter.
@@ -44,10 +58,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Text | `colors.fgMuted` |
 | Light | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteTextShimmer(text = "Reading 24 files")
-```
+<MoreComponents />

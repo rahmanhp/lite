@@ -1,6 +1,26 @@
-<NativePreview of="ios/tab-bar" label="A drawing of the tab bar from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the tab bar from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+TabView {
+  HomeView()
+    .liteTabBarBackground()
+    .tabItem { Label("Home", systemImage: "house") }
+  SearchView()
+    .liteTabBarBackground()
+    .tabItem { Label("Search", systemImage: "magnifyingglass") }
+}
+.liteTabView()
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Put actions in the tab bar."><Sample kind="text">{"Home · New post · Log out"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads each tab with its position and selection, such as "Search, tab, 2 of 3".
@@ -48,18 +70,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Unselected | `LiteTokens.Color.fgMuted` |
 | Icon size | `LiteTokens.Platform.iconNav` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-TabView {
-  HomeView()
-    .liteTabBarBackground()
-    .tabItem { Label("Home", systemImage: "house") }
-  SearchView()
-    .liteTabBarBackground()
-    .tabItem { Label("Search", systemImage: "magnifyingglass") }
-}
-.liteTabView()
-```
+<MoreComponents />

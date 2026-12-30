@@ -1,6 +1,28 @@
-<NativePreview of="windows/run-timeline" label="A drawing of the run timeline from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the run timeline from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteRunTimeline x:Name="Timeline" Now="{x:Bind Run.Seconds, Mode=OneWay}" />
+```
+
+```csharp
+Timeline.Spans =
+[
+    new("plan", "Plan the work", 0, 1.8, LiteRunKind.Model),
+    new("research", "Research", 1.8, 7.2, LiteRunKind.Agent),
+    new("search", "Search the web", 2.1, 4.6, Depth: 1, Details: "12 results"),
+    new("answer", "Write the answer", 7.2, Kind: LiteRunKind.Model),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +54,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the function."><Sample kind="text">{"tool_call_17"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each step with its kind, its state and its time.
@@ -52,20 +76,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Lines | `{ThemeResource LiteLineBrush}` |
 | Times | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteRunTimeline x:Name="Timeline" Now="{x:Bind Run.Seconds, Mode=OneWay}" />
-```
-
-```csharp
-Timeline.Spans =
-[
-    new("plan", "Plan the work", 0, 1.8, LiteRunKind.Model),
-    new("research", "Research", 1.8, 7.2, LiteRunKind.Agent),
-    new("search", "Search the web", 2.1, 4.6, Depth: 1, Details: "12 results"),
-    new("answer", "Write the answer", 7.2, Kind: LiteRunKind.Model),
-];
-```
+<MoreComponents />

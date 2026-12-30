@@ -1,6 +1,19 @@
-<NativePreview of="windows/number-box" label="A drawing of the number box from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the number box from the Lite Windows UI Kit.">
+
+```xml
+<NumberBox Header="Quantity" Value="2" Minimum="1" Maximum="99"
+           SpinButtonPlacementMode="Inline" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +43,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Use it for numbers that aren't amounts."><Sample kind="text">{"Phone number: [⇅]"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the header and value; arrow keys step the value.
@@ -47,11 +62,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Focus underline | `{ThemeResource LiteRingBrush}` |
 | Corner | `LitePlatformRadiusControl` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<NumberBox Header="Quantity" Value="2" Minimum="1" Maximum="99"
-           SpinButtonPlacementMode="Inline" />
-```
+<MoreComponents />

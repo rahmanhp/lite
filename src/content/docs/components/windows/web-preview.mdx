@@ -1,6 +1,24 @@
-<NativePreview of="windows/web-preview" label="A drawing of the web preview from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the web preview from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteWebPreview Title="Shop"
+                     Height="480"
+                     Source="http://localhost:3000"
+                     Address="localhost:3000"
+                     CanSwitchDevice="True"
+                     CanOpen="True"
+                     OpenClick="OnOpen" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use the address as the title."><Sample kind="title">{"localhost:3000"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the title before the page.
@@ -50,16 +70,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Loading line | `{ThemeResource LitePrimaryBrush}` |
 | Size that is on | `{ThemeResource LitePrimarySubtleBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteWebPreview Title="Shop"
-                     Height="480"
-                     Source="http://localhost:3000"
-                     Address="localhost:3000"
-                     CanSwitchDevice="True"
-                     CanOpen="True"
-                     OpenClick="OnOpen" />
-```
+<MoreComponents />

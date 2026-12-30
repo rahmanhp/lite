@@ -1,6 +1,26 @@
-<NativePreview of="android/transcript" label="A drawing of the transcript from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the transcript from the Lite Android UI Kit.">
+
+```kotlin
+LiteTranscript(
+  segments = listOf(
+    LiteTranscriptSegment("1", "Maya", start = 0f, end = 4f, text = "Shall we look at the plan?"),
+    LiteTranscriptSegment("2", "Tom", start = 5f, end = 9f, text = "Yes, I have it open."),
+  ),
+  modifier = Modifier.heightIn(max = 360.dp),
+  time = player.seconds,
+  onSeek = { seconds -> player.seekTo(seconds) },
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +51,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Number the voices when you know them."><Sample kind="text">{"Speaker 1"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Each line is a button when people can play from it, with the person, the words and the time in its name.
@@ -49,18 +71,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Line that plays | `colors.surface` |
 | Back to now | `colors.bg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteTranscript(
-  segments = listOf(
-    LiteTranscriptSegment("1", "Maya", start = 0f, end = 4f, text = "Shall we look at the plan?"),
-    LiteTranscriptSegment("2", "Tom", start = 5f, end = 9f, text = "Yes, I have it open."),
-  ),
-  modifier = Modifier.heightIn(max = 360.dp),
-  time = player.seconds,
-  onSeek = { seconds -> player.seekTo(seconds) },
-)
-```
+<MoreComponents />

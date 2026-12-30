@@ -1,8 +1,24 @@
-<Preview label="The header of a project, with tabs." className="p-4 sm:px-6 sm:py-10">
-  <PageHeaderDemo />
-</Preview>
+<LivePreview label="The header of a project, with tabs.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <PageHeaderDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { PageHeader, PageHeaderBack } from "@/components/ui/page-header";
+
+<PageHeader
+  nav={<PageHeaderBack href="/invoices">All invoices</PageHeaderBack>}
+  title="Invoice 1042"
+  status={<Badge variant="success">Paid</Badge>}
+  actions={<Button>Download</Button>}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="page-header" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -25,23 +41,9 @@
 - The title is the name of the thing: “Website redesign”, not “Project details”.
 - The description is one or two sentences. Leave it out when the title says enough.
 
-## Accessibility
+<PromptSection />
 
-- The title is the `h1` of the page. Change it with `as` when the page has another one.
-- The reading order is the way back, the title, the facts, then the actions, at every width.
-
-## Code
-
-```tsx
-import { PageHeader, PageHeaderBack } from "@/components/ui/page-header";
-
-<PageHeader
-  nav={<PageHeaderBack href="/invoices">All invoices</PageHeaderBack>}
-  title="Invoice 1042"
-  status={<Badge variant="success">Paid</Badge>}
-  actions={<Button>Download</Button>}
-/>
-```
+## Props
 
 | Prop        | Type                     | Default  |
 | ----------- | ------------------------ | -------- |
@@ -54,3 +56,10 @@ import { PageHeader, PageHeaderBack } from "@/components/ui/page-header";
 | actions     | `ReactNode`              | —        |
 | as          | `"h1"` / `"h2"` / `"h3"` | `"h1"`   |
 | children    | `ReactNode`              | —        |
+
+## Keyboard and accessibility
+
+- The title is the `h1` of the page. Change it with `as` when the page has another one.
+- The reading order is the way back, the title, the facts, then the actions, at every width.
+
+<MoreComponents />

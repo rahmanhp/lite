@@ -1,6 +1,20 @@
-<NativePreview of="android/icon-button" label="A drawing of the icon button from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the icon button from the Lite Android UI Kit.">
+
+```kotlin
+LiteIconButton(onClick = { share() }) {
+  Icon(Icons.Outlined.Share, contentDescription = "Share")
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +46,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Make people guess."><Sample kind="text">{"A custom glyph with no label"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Set a `contentDescription`, which TalkBack reads as the name.
@@ -49,12 +65,4 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Icon size | `LitePlatform.IconControl` |
 | Touch target | `LitePlatform.SizeTarget` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteIconButton(onClick = { share() }) {
-  Icon(Icons.Outlined.Share, contentDescription = "Share")
-}
-```
+<MoreComponents />

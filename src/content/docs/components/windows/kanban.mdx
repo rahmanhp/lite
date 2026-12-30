@@ -1,6 +1,27 @@
-<NativePreview of="windows/kanban" label="A drawing of the Kanban board from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the Kanban board from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteKanban x:Name="Board" CanAdd="True" CanOpen="True" CardMoved="OnMoved" />
+```
+
+```csharp
+Board.Columns =
+[
+    new("todo", "To do", [new("1", "Write the FAQ", Note: "18 Dec")]),
+    new("doing", "In progress", [], LiteDataTone.Blue, Limit: 3),
+    new("done", "Done", [], LiteDataTone.Green),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the person."><Sample kind="title">{"Budi"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every card has a menu that moves it to another column, up or down, for people who can’t drag.
@@ -49,19 +72,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Place of the card | `{ThemeResource LiteLinkBrush}` |
 | Over the limit | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteKanban x:Name="Board" CanAdd="True" CanOpen="True" CardMoved="OnMoved" />
-```
-
-```csharp
-Board.Columns =
-[
-    new("todo", "To do", [new("1", "Write the FAQ", Note: "18 Dec")]),
-    new("doing", "In progress", [], LiteDataTone.Blue, Limit: 3),
-    new("done", "Done", [], LiteDataTone.Green),
-];
-```
+<MoreComponents />

@@ -1,6 +1,22 @@
-<NativePreview of="windows/swipe-to-confirm" label="A drawing of the swipe to confirm from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the swipe to confirm from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteSwipeToConfirm x:Name="Pay" Text="Swipe to pay $24.00" />
+```
+
+```csharp
+Pay.Confirm = async () => await PayAsync();
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +48,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say only how."><Sample kind="text">{"Swipe right"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - With the keyboard and Narrator it is a normal button: nobody has to drag.
@@ -49,14 +67,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Text | `{ThemeResource LiteFgBrush}` |
 | Done | `{ThemeResource LiteSuccessBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteSwipeToConfirm x:Name="Pay" Text="Swipe to pay $24.00" />
-```
-
-```csharp
-Pay.Confirm = async () => await PayAsync();
-```
+<MoreComponents />

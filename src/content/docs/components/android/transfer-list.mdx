@@ -1,6 +1,30 @@
-<NativePreview of="android/transfer-list" label="A drawing of the transfer list from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the transfer list from the Lite Android UI Kit.">
+
+```kotlin
+var shown by remember { mutableStateOf(listOf("name", "size")) }
+
+LiteTransferList(
+  items = listOf(
+    LiteTransferItem("name", "Name", enabled = false),
+    LiteTransferItem("size", "Size"),
+    LiteTransferItem("owner", "Owner", "Who made it"),
+  ),
+  chosen = shown,
+  onChosenChange = { shown = it },
+  availableTitle = "Hidden",
+  chosenTitle = "Shown",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +55,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Leave them general."><Sample kind="text">{"List 1, List 2"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The buttons say what they do: “Move selected to Shown”.
@@ -49,22 +75,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Selected row | `colors.primarySubtle` |
 | Count | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-var shown by remember { mutableStateOf(listOf("name", "size")) }
-
-LiteTransferList(
-  items = listOf(
-    LiteTransferItem("name", "Name", enabled = false),
-    LiteTransferItem("size", "Size"),
-    LiteTransferItem("owner", "Owner", "Who made it"),
-  ),
-  chosen = shown,
-  onChosenChange = { shown = it },
-  availableTitle = "Hidden",
-  chosenTitle = "Shown",
-)
-```
+<MoreComponents />

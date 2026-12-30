@@ -1,8 +1,28 @@
-<Preview label="A microphone button. Press it to see a recording with a made-up voice." className="p-4 sm:px-6 sm:py-10">
-  <VoiceInputDemo />
-</Preview>
+<LivePreview label="A microphone button. Press it to see a recording with a made-up voice.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <VoiceInputDemo />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { VoiceInput } from "@/components/ui/voice-input";
+
+async function start() {
+  try {
+    setStream(await navigator.mediaDevices.getUserMedia({ audio: true }));
+    setStatus("listening");
+  } catch {
+    setStatus("error");
+  }
+}
+
+<VoiceInput status={status} stream={stream} onStart={start} onCancel={cancel} onFinish={finish} />
+```
+
+</LivePreview>
+
+<InstallBox add="voice-input" />
+
+<WhenToUse />
 
 ## States
 
@@ -25,29 +45,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Put the words in Prompt Input, so people can change them before they send.
 - Ask for the microphone on the first press, never when the page opens.
 
-## Accessibility
+<PromptSection />
 
-- Finish has the focus while it listens, so Enter ends the recording. Escape cancels it.
-- The states are announced: "Listening", then "Writing down what you said".
-- The bars are decoration and hidden from screen readers.
-- Always keep a way to type.
-
-## Code
-
-```tsx
-import { VoiceInput } from "@/components/ui/voice-input";
-
-async function start() {
-  try {
-    setStream(await navigator.mediaDevices.getUserMedia({ audio: true }));
-    setStatus("listening");
-  } catch {
-    setStatus("error");
-  }
-}
-
-<VoiceInput status={status} stream={stream} onStart={start} onCancel={cancel} onFinish={finish} />
-```
+## Props
 
 | Prop                          | Type                                                  | Default           |
 | ----------------------------- | ----------------------------------------------------- | ----------------- |
@@ -60,3 +60,12 @@ async function start() {
 | labels                        | `Partial<Labels>`                                     | English           |
 
 Stop the tracks of the stream yourself after Cancel and Finish, so the browser turns its microphone sign off.
+
+## Keyboard and accessibility
+
+- Finish has the focus while it listens, so Enter ends the recording. Escape cancels it.
+- The states are announced: "Listening", then "Writing down what you said".
+- The bars are decoration and hidden from screen readers.
+- Always keep a way to type.
+
+<MoreComponents />

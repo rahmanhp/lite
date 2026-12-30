@@ -1,14 +1,29 @@
-<Preview label="Reasoning that can be opened to read the steps.">
-  <div className="w-full max-w-120">
-    <Reasoning seconds={8}>
-      <p>The team has three people and one shared budget.</p>
-      <p>The Basic plan has no shared projects, so it does not fit.</p>
-      <p>The Team plan covers both, so I compare its price first.</p>
-    </Reasoning>
-  </div>
-</Preview>
+<LivePreview label="Reasoning that can be opened to read the steps.">
+  <LiveDemo>
+    <div className="w-full max-w-120">
+      <Reasoning seconds={8}>
+        <p>The team has three people and one shared budget.</p>
+        <p>The Basic plan has no shared projects, so it does not fit.</p>
+        <p>The Team plan covers both, so I compare its price first.</p>
+      </Reasoning>
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Reasoning } from "@/components/ui/reasoning";
+
+<Reasoning status={isThinking ? "thinking" : "done"} seconds={8}>
+  {steps.map((step) => (
+    <p key={step.id}>{step.text}</p>
+  ))}
+</Reasoning>
+```
+
+</LivePreview>
+
+<InstallBox add="reasoning" />
+
+<WhenToUse />
 
 ## States
 
@@ -25,13 +40,13 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Done: the time it took. The steps are closed.
 - With `defaultOpen` the steps show while it thinks and close by themselves, unless the person used the header.
 
-## Layout
+## Do and don't
 
 - Put it above the reply it belongs to.
 - Keep it closed by default, so the reply comes first.
 - Give each step its own element.
 
-## Content
+Show a clear summary of the thinking, not the raw notes of the model.
 
 <DoDont>
   <Do caption="Say how long it took.">
@@ -42,25 +57,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-Show a clear summary of the thinking, not the raw notes of the model.
+<PromptSection />
 
-## Accessibility
-
-- The header is a button that says if the steps are open or closed.
-- "Thinking" is announced once at the start. The steps are not read out loud while they are written.
-- With reduced motion, the steps open and close at once.
-
-## Code
-
-```tsx
-import { Reasoning } from "@/components/ui/reasoning";
-
-<Reasoning status={isThinking ? "thinking" : "done"} seconds={8}>
-  {steps.map((step) => (
-    <p key={step.id}>{step.text}</p>
-  ))}
-</Reasoning>
-```
+## Props
 
 | Prop         | Type                      | Default  |
 | ------------ | ------------------------- | -------- |
@@ -70,3 +69,11 @@ import { Reasoning } from "@/components/ui/reasoning";
 | open         | `boolean`                 | —        |
 | onOpenChange | `(open: boolean) => void` | —        |
 | labels       | `Partial<Labels>`         | English  |
+
+## Keyboard and accessibility
+
+- The header is a button that says if the steps are open or closed.
+- "Thinking" is announced once at the start. The steps are not read out loud while they are written.
+- With reduced motion, the steps open and close at once.
+
+<MoreComponents />

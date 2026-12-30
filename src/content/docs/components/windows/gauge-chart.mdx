@@ -1,6 +1,27 @@
-<NativePreview of="windows/gauge-chart" label="A drawing of the gauge chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the gauge chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteGaugeChart x:Name="Speed" Title="Page speed" Description="Score out of 100" Value="84" />
+```
+
+```csharp
+Speed.Zones =
+[
+    new(50, LiteChartTone.Danger, "Slow"),
+    new(80, LiteChartTone.Warning, "Fair"),
+    new(100, LiteChartTone.Success, "Good"),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -29,6 +50,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Number the zones."><Sample kind="title">{"Zone 3"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the title, the value and the label of the zone in one go.
@@ -47,19 +70,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Without zones | `{ThemeResource LitePrimaryBrush}` |
 | Rest of the arc | `{ThemeResource LiteMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteGaugeChart x:Name="Speed" Title="Page speed" Description="Score out of 100" Value="84" />
-```
-
-```csharp
-Speed.Zones =
-[
-    new(50, LiteChartTone.Danger, "Slow"),
-    new(80, LiteChartTone.Warning, "Fair"),
-    new(100, LiteChartTone.Success, "Good"),
-];
-```
+<MoreComponents />

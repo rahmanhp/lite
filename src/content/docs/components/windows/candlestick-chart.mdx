@@ -1,6 +1,28 @@
-<NativePreview of="windows/candlestick-chart" label="A drawing of the candlestick chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the candlestick chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteCandlestickChart x:Name="Shares" Title="Share price" />
+```
+
+```csharp
+Shares.Format = LiteChartFormat.Currency("USD");
+Shares.Data =
+[
+    new("2 Jun", Open: 42.1, High: 43.4, Low: 41.6, Close: 43),
+    new("3 Jun", Open: 43, High: 44.2, Low: 42.7, Close: 43.9),
+    new("4 Jun", Open: 43.8, High: 44, Low: 42.2, Close: 42.6),
+];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +52,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Name the kind of chart."><Sample kind="title">{"Candles"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -49,20 +73,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Lines behind the plot | `{ThemeResource LiteLineBrush}` |
 | Numbers and names | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteCandlestickChart x:Name="Shares" Title="Share price" />
-```
-
-```csharp
-Shares.Format = LiteChartFormat.Currency("USD");
-Shares.Data =
-[
-    new("2 Jun", Open: 42.1, High: 43.4, Low: 41.6, Close: 43),
-    new("3 Jun", Open: 43, High: 44.2, Low: 42.7, Close: 43.9),
-    new("4 Jun", Open: 43.8, High: 44, Low: 42.2, Close: 42.6),
-];
-```
+<MoreComponents />

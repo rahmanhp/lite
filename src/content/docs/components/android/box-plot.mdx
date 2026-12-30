@@ -1,6 +1,25 @@
-<NativePreview of="android/box-plot" label="A drawing of the box plot from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the box plot from the Lite Android UI Kit.">
+
+```kotlin
+LiteBoxPlot(
+  title = "Delivery time",
+  description = "Days from order to door",
+  data = listOf(
+    LiteBoxItem("North", lowest = 1.0, lowerQuarter = 2.0, median = 3.0, upperQuarter = 4.0, highest = 6.0, outliers = listOf(9.0)),
+    LiteBoxItem("East", lowest = 2.0, lowerQuarter = 3.0, median = 5.0, upperQuarter = 6.0, highest = 8.0),
+  ),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +49,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Use a word people may not know."><Sample kind="title">{"Distribution"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack finds every point as its own item and reads its name and its values.
@@ -48,17 +69,4 @@ The system has no control for this, so Lite draws it with system parts and no ch
 | Lines behind the plot | `colors.line` |
 | Numbers and names | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteBoxPlot(
-  title = "Delivery time",
-  description = "Days from order to door",
-  data = listOf(
-    LiteBoxItem("North", lowest = 1.0, lowerQuarter = 2.0, median = 3.0, upperQuarter = 4.0, highest = 6.0, outliers = listOf(9.0)),
-    LiteBoxItem("East", lowest = 2.0, lowerQuarter = 3.0, median = 5.0, upperQuarter = 6.0, highest = 8.0),
-  ),
-)
-```
+<MoreComponents />

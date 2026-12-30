@@ -1,8 +1,28 @@
-<Preview label="A web page the assistant made, with a preview, its code and three versions." className="p-4 sm:px-6 sm:py-10">
-  <ArtifactPanelDemo />
-</Preview>
+<LivePreview label="A web page the assistant made, with a preview, its code and three versions.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <ArtifactPanelDemo />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { ArtifactPanel } from "@/components/ui/artifact-panel";
+
+<ArtifactPanel
+  title="Welcome page"
+  type="Web page"
+  preview={<Page />}
+  code={source}
+  version={version}
+  versions={3}
+  onVersionChange={setVersion}
+  onClose={close}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="artifact-panel" />
+
+<WhenToUse />
 
 ## States
 
@@ -23,29 +43,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - It fills the height of its parent, and only the work scrolls.
 - Use it for work people keep or change. A short answer stays in the message.
 
-## Accessibility
+<PromptSection />
 
-- The panel is a section with the title of the work.
-- Preview and Code are tabs: the arrow keys switch between them.
-- Every icon button has a name, and Copy says when it is done.
-- The code can be reached with Tab and scrolled with the arrow keys.
-
-## Code
-
-```tsx
-import { ArtifactPanel } from "@/components/ui/artifact-panel";
-
-<ArtifactPanel
-  title="Welcome page"
-  type="Web page"
-  preview={<Page />}
-  code={source}
-  version={version}
-  versions={3}
-  onVersionChange={setVersion}
-  onClose={close}
-/>
-```
+## Props
 
 | Prop               | Type                          | Default      |
 | ------------------ | ----------------------------- | ------------ |
@@ -63,3 +63,12 @@ import { ArtifactPanel } from "@/components/ui/artifact-panel";
 | onExpandedChange   | `(expanded: boolean) => void` | —            |
 | onClose            | `() => void`                  | —            |
 | labels             | `Partial<Labels>`             | English      |
+
+## Keyboard and accessibility
+
+- The panel is a section with the title of the work.
+- Preview and Code are tabs: the arrow keys switch between them.
+- Every icon button has a name, and Copy says when it is done.
+- The code can be reached with Tab and scrolled with the arrow keys.
+
+<MoreComponents />

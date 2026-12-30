@@ -1,6 +1,19 @@
-<NativePreview of="windows/check-box" label="A drawing of the check box from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the check box from the Lite Windows UI Kit.">
+
+```xml
+<CheckBox Content="Remember me"
+          IsChecked="{x:Bind ViewModel.Remember, Mode=TwoWay}" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +43,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write a negative label."><Sample kind="text">{"☑ Don't remember me"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the content and "checked", "unchecked" or "indeterminate".
@@ -47,11 +62,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Border | `{ThemeResource LiteFgMutedBrush}` |
 | Corner | `LiteRadiusSm` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<CheckBox Content="Remember me"
-          IsChecked="{x:Bind ViewModel.Remember, Mode=TwoWay}" />
-```
+<MoreComponents />

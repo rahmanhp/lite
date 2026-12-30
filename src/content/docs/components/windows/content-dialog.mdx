@@ -1,6 +1,26 @@
-<NativePreview of="windows/content-dialog" label="A drawing of the content dialog from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the content dialog from the Lite Windows UI Kit.">
+
+```csharp
+var dialog = new ContentDialog {
+  Title = "Delete this file?",
+  Content = "You can’t undo this action.",
+  PrimaryButtonText = "Delete",
+  CloseButtonText = "Cancel",
+  DefaultButton = ContentDialogButton.Close,
+  XamlRoot = Content.XamlRoot,
+};
+await dialog.ShowAsync();
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +50,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Write a vague title."><Sample kind="title">{"Warning"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the title and content; focus moves into the dialog.
@@ -48,18 +70,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Primary button | `{ThemeResource LitePrimaryBrush}` |
 | Corner | `LitePlatformRadiusSheet` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```csharp
-var dialog = new ContentDialog {
-  Title = "Delete this file?",
-  Content = "You can’t undo this action.",
-  PrimaryButtonText = "Delete",
-  CloseButtonText = "Cancel",
-  DefaultButton = ContentDialogButton.Close,
-  XamlRoot = Content.XamlRoot,
-};
-await dialog.ShowAsync();
-```
+<MoreComponents />

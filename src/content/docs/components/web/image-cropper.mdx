@@ -1,8 +1,22 @@
-<Preview label="A round photo for a profile." className="p-4 sm:px-6 sm:py-10">
-  <ImageCropperDemo />
-</Preview>
+<LivePreview label="A round photo for a profile.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <ImageCropperDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { cropImage, ImageCropper } from "@/components/ui/image-cropper";
+
+const [area, setArea] = useState<CropArea>();
+
+<ImageCropper src={src} round onCropChange={setArea} />
+<Button onClick={async () => upload(await cropImage(src, area, 512))}>Use this photo</Button>
+```
+
+</LivePreview>
+
+<InstallBox add="image-cropper" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -18,22 +32,9 @@
 - Moving: lines in thirds help to line things up.
 - The picture always fills the frame, so there are never empty edges.
 
-## Accessibility
+<PromptSection />
 
-- The arrow keys move the picture, and with Shift they move it further. Plus and minus zoom.
-- The zoom is also a slider with a name.
-- On a touch screen, one finger moves and two fingers zoom.
-
-## Code
-
-```tsx
-import { cropImage, ImageCropper } from "@/components/ui/image-cropper";
-
-const [area, setArea] = useState<CropArea>();
-
-<ImageCropper src={src} round onCropChange={setArea} />
-<Button onClick={async () => upload(await cropImage(src, area, 512))}>Use this photo</Button>
-```
+## Props
 
 | Prop         | Type                       | Default  |
 | ------------ | -------------------------- | -------- |
@@ -45,3 +46,11 @@ const [area, setArea] = useState<CropArea>();
 | labels       | `Partial<Labels>`          | English  |
 
 `cropImage(src, area, width, type)` gives the cropped picture as a `Blob`. A picture from another site needs CORS.
+
+## Keyboard and accessibility
+
+- The arrow keys move the picture, and with Shift they move it further. Plus and minus zoom.
+- The zoom is also a slider with a name.
+- On a touch screen, one finger moves and two fingers zoom.
+
+<MoreComponents />

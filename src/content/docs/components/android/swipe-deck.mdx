@@ -1,6 +1,27 @@
-<NativePreview of="android/swipe-deck" label="A drawing of the swipe deck from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the swipe deck from the Lite Android UI Kit.">
+
+```kotlin
+LiteSwipeDeck(
+  cards = recipes,
+  key = { it.id },
+  left = "Skip",
+  right = "Save",
+  onChoose = { recipe, right -> if (right) saved.add(recipe) },
+  onUndo = { recipe -> saved.remove(recipe) },
+) { recipe ->
+  RecipeCard(recipe)
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +53,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the directions."><Sample kind="button">{"Swipe right"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads only the card on top. The buttons do the same as a drag.
@@ -50,19 +73,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Right | `colors.success` |
 | Left | `colors.danger` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSwipeDeck(
-  cards = recipes,
-  key = { it.id },
-  left = "Skip",
-  right = "Save",
-  onChoose = { recipe, right -> if (right) saved.add(recipe) },
-  onUndo = { recipe -> saved.remove(recipe) },
-) { recipe ->
-  RecipeCard(recipe)
-}
-```
+<MoreComponents />

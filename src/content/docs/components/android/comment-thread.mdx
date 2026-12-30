@@ -1,6 +1,29 @@
-<NativePreview of="android/comment-thread" label="A drawing of the comment thread from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the comment thread from the Lite Android UI Kit.">
+
+```kotlin
+LiteCommentThread(
+  comments = comments,
+  actions = LiteCommentActions(
+    onReply = { text -> store.reply(text) },
+    onEdit = { id, text -> store.edit(id, text) },
+    onDelete = { id -> store.delete(id) },
+    onResolvedChange = { resolved = it },
+  ),
+  me = me,
+  quote = "We will launch on 18 January.",
+  resolved = resolved,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +55,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use a word without a meaning."><Sample kind="button">{"OK"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack reads who wrote a comment and when, before the text.
@@ -49,21 +74,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Resolved | `colors.success` |
 | Time | `colors.fgMuted` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteCommentThread(
-  comments = comments,
-  actions = LiteCommentActions(
-    onReply = { text -> store.reply(text) },
-    onEdit = { id, text -> store.edit(id, text) },
-    onDelete = { id -> store.delete(id) },
-    onResolvedChange = { resolved = it },
-  ),
-  me = me,
-  quote = "We will launch on 18 January.",
-  resolved = resolved,
-)
-```
+<MoreComponents />

@@ -1,6 +1,24 @@
-<NativePreview of="windows/bar-chart" label="A drawing of the bar chart from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the bar chart from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteBarChart x:Name="Revenue" Title="Revenue by plan" IsStacked="True" />
+```
+
+```csharp
+Revenue.Format = LiteChartFormat.Currency("USD", 0);
+Revenue.Series = ["Starter", "Team"];
+Revenue.Data = [new("Jan", 2400, 4100), new("Feb", 2600, 4600), new("Mar", 2900, 4800)];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +49,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Number the charts."><Sample kind="title">{"Chart 1"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads each point as the arrow keys reach it, and has all of them in the full description of the chart.
@@ -51,16 +71,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Numbers and names | `{ThemeResource LiteFgMutedBrush}` |
 | Behind the active place | `{ThemeResource LiteMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteBarChart x:Name="Revenue" Title="Revenue by plan" IsStacked="True" />
-```
-
-```csharp
-Revenue.Format = LiteChartFormat.Currency("USD", 0);
-Revenue.Series = ["Starter", "Team"];
-Revenue.Data = [new("Jan", 2400, 4100), new("Feb", 2600, 4600), new("Mar", 2900, 4800)];
-```
+<MoreComponents />

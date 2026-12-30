@@ -1,43 +1,7 @@
-<Preview label="A plan with three steps. Start approves it." className="p-4 sm:px-6 sm:py-10">
-  <PlanDemo />
-</Preview>
-
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
-
-## States
-
-<Preview label="A plan that is being written. Run shows the steps coming in." className="p-4 sm:px-6 sm:py-10">
-  <PlanDemo writing />
-</Preview>
-
-- Writing: steps come in one by one. There is nothing to press yet.
-- Ready: Start and Edit plan at the end.
-- Approved: the buttons go away and the plan stays in the conversation as a record.
-
-## Layout
-
-- Show a plan before work that takes long or changes many things. For one small change, just do it.
-- Three to seven steps. Put the smaller parts of a step in `details`.
-- After Start, show the progress with Task List.
-
-## Content
-
-<DoDont>
-  <Do caption="Say what will happen, in words people know.">
-    <Plan title="Add a dark theme" steps={[{ id: "1", title: "Add dark values to the colors" }]} />
-  </Do>
-  <Dont caption="Describe the work in general.">
-    <Plan title="Theme" steps={[{ id: "1", title: "Implementation" }]} />
-  </Dont>
-</DoDont>
-
-## Accessibility
-
-- The steps are an ordered list inside a section with the name of the plan.
-- The end of the writing is announced once, not every step.
-- After Start, the focus stays on the plan instead of getting lost.
-
-## Code
+<LivePreview label="A plan with three steps. Start approves it.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <PlanDemo />
+  </LiveDemo>
 
 ```tsx
 import { Plan } from "@/components/ui/plan";
@@ -50,6 +14,41 @@ import { Plan } from "@/components/ui/plan";
 />
 ```
 
+</LivePreview>
+
+<InstallBox add="plan" />
+
+<WhenToUse />
+
+## States
+
+<Preview label="A plan that is being written. Run shows the steps coming in." className="p-4 sm:px-6 sm:py-10">
+  <PlanDemo writing />
+</Preview>
+
+- Writing: steps come in one by one. There is nothing to press yet.
+- Ready: Start and Edit plan at the end.
+- Approved: the buttons go away and the plan stays in the conversation as a record.
+
+## Do and don't
+
+- Show a plan before work that takes long or changes many things. For one small change, just do it.
+- Three to seven steps. Put the smaller parts of a step in `details`.
+- After Start, show the progress with Task List.
+
+<DoDont>
+  <Do caption="Say what will happen, in words people know.">
+    <Plan title="Add a dark theme" steps={[{ id: "1", title: "Add dark values to the colors" }]} />
+  </Do>
+  <Dont caption="Describe the work in general.">
+    <Plan title="Theme" steps={[{ id: "1", title: "Implementation" }]} />
+  </Dont>
+</DoDont>
+
+<PromptSection />
+
+## Props
+
 | Prop    | Type                                   | Default   |
 | ------- | -------------------------------------- | --------- |
 | title   | `string`                               | required  |
@@ -60,3 +59,11 @@ import { Plan } from "@/components/ui/plan";
 | onStart | `() => void`                           | —         |
 | onEdit  | `() => void`                           | —         |
 | labels  | `Partial<Labels>`                      | English   |
+
+## Keyboard and accessibility
+
+- The steps are an ordered list inside a section with the name of the plan.
+- The end of the writing is announced once, not every step.
+- After Start, the focus stays on the plan instead of getting lost.
+
+<MoreComponents />

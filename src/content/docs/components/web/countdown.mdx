@@ -1,8 +1,20 @@
-<Preview label="Days, hours, minutes and seconds until a launch." className="p-4 sm:px-6 sm:py-10">
-  <CountdownDemo />
-</Preview>
+<LivePreview label="Days, hours, minutes and seconds until a launch.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <CountdownDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Countdown } from "@/components/ui/countdown";
+
+<Countdown to="2027-03-14T09:00:00+07:00" onEnd={refresh} />
+<Countdown to={expiresAt} variant="inline" units={["minutes", "seconds"]} />
+```
+
+</LivePreview>
+
+<InstallBox add="countdown" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -24,20 +36,9 @@
 - Only count down to a real moment. A fake one costs trust.
 - Write the date next to it as well, for people who plan ahead.
 
-## Accessibility
+<PromptSection />
 
-- It is a `timer`, so screen readers can read it at any time but don't hear every second.
-- The numbers have the same width, so nothing moves around.
-- If something runs out, give people a way to get more time.
-
-## Code
-
-```tsx
-import { Countdown } from "@/components/ui/countdown";
-
-<Countdown to="2027-03-14T09:00:00+07:00" onEnd={refresh} />
-<Countdown to={expiresAt} variant="inline" units={["minutes", "seconds"]} />
-```
+## Props
 
 | Prop    | Type                       | Default   |
 | ------- | -------------------------- | --------- |
@@ -46,3 +47,11 @@ import { Countdown } from "@/components/ui/countdown";
 | variant | `"boxes"` / `"inline"`     | `"boxes"` |
 | onEnd   | `() => void`               | —         |
 | labels  | `Partial<Labels>`          | English   |
+
+## Keyboard and accessibility
+
+- It is a `timer`, so screen readers can read it at any time but don't hear every second.
+- The numbers have the same width, so nothing moves around.
+- If something runs out, give people a way to get more time.
+
+<MoreComponents />

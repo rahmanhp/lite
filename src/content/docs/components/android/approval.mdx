@@ -1,6 +1,25 @@
-<NativePreview of="android/approval" label="A drawing of the approval from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the approval from the Lite Android UI Kit.">
+
+```kotlin
+LiteApproval(
+  title = "Send this email?",
+  details = "To 3 people. This can’t be undone.",
+  status = status,
+  result = result,
+  onAllow = { scope -> allow(scope) },
+  onDeny = ::deny,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Ask a question without details."><Sample kind="title">{"Continue?"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The question is announced when it appears, and focus stays where people are typing.
@@ -48,17 +69,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Waiting | `colors.warning` |
 | Approved | `colors.success` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteApproval(
-  title = "Send this email?",
-  details = "To 3 people. This can’t be undone.",
-  status = status,
-  result = result,
-  onAllow = { scope -> allow(scope) },
-  onDeny = ::deny,
-)
-```
+<MoreComponents />

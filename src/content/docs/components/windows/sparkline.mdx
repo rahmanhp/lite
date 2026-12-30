@@ -1,6 +1,22 @@
-<NativePreview of="windows/sparkline" label="A drawing of the sparkline from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the sparkline from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteSparkline x:Name="Trend" Kind="Area" Label="Visitors, up 12% in 7 days" Tone="Success" />
+```
+
+```csharp
+Trend.Data = [12, 15, 13, 18, 17, 22, 21, 26];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +48,8 @@ The system has no control for this, so Lite draws it with system parts and no ch
   <Dont caption="Let people guess the value."><Sample kind="title">{"Visitors"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - With `Label` it is one picture that Narrator reads. Say the trend, not only the topic.
@@ -49,14 +67,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Bad trend | `{ThemeResource LiteDangerBrush}` |
 | Quiet trend | `{ThemeResource LiteFgSubtleBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteSparkline x:Name="Trend" Kind="Area" Label="Visitors, up 12% in 7 days" Tone="Success" />
-```
-
-```csharp
-Trend.Data = [12, 15, 13, 18, 17, 22, 21, 26];
-```
+<MoreComponents />

@@ -1,6 +1,19 @@
-<NativePreview of="ios/text-morph" label="A drawing of the text morph from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the text morph from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+LiteTextMorph(isSaved ? "Saved" : "Saving")
+  .font(.headline)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -29,6 +42,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Turn one sentence into another."><Sample kind="text">{"We could not find it · Try again later"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads the whole text once, not letter by letter.
@@ -43,11 +58,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | --- | --- |
 | Text | `LiteTokens.Color.fg` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-LiteTextMorph(isSaved ? "Saved" : "Saving")
-  .font(.headline)
-```
+<MoreComponents />

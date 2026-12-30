@@ -1,9 +1,28 @@
-<Preview label="A Favorite toggle that is off, and a Bold toggle that is on.">
-  <Toggle><HeartIcon />Favorite</Toggle>
-  <Toggle defaultPressed aria-label="Bold"><BoldIcon /></Toggle>
-</Preview>
+<LivePreview label="A text toolbar with Bold on, and a Favorite toggle.">
+  <LiveDemo>
+    <div className="flex flex-col items-center gap-6">
+      <div className="flex items-center gap-1 rounded-lg border border-line bg-bg p-1">
+        <Toggle defaultPressed aria-label="Bold"><BoldIcon /></Toggle>
+        <Toggle aria-label="Italic"><ItalicIcon /></Toggle>
+        <Toggle aria-label="Link"><LinkIcon /></Toggle>
+      </div>
+      <Toggle><HeartIcon />Favorite</Toggle>
+    </div>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Toggle } from "@/components/ui/toggle";
+
+<Toggle aria-label="Bold" defaultPressed>
+  <TextBoldStrokeIcon />
+</Toggle>
+```
+
+</LivePreview>
+
+<InstallBox add="toggle" />
+
+<WhenToUse />
 
 ## Sizes
 
@@ -25,7 +44,7 @@ Use md by default, sm in dense toolbars and lg on touch screens.
 
 When it is on, a toggle fills with `color/muted` and can swap to the solid icon.
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Use a toggle for a state that stays, such as Bold or Favorite.">
@@ -34,11 +53,6 @@ When it is on, a toggle fills with `color/muted` and can swap to the solid icon.
   <Dont caption="Use a toggle for a one-time action. Use a Button.">
     <Toggle><ShareIcon />Share</Toggle>
   </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
   <Do caption="Keep the same label when it is on or off; the look shows the state.">
     <Toggle defaultPressed><HeartSolidIcon />Favorite</Toggle>
   </Do>
@@ -47,22 +61,9 @@ When it is on, a toggle fills with `color/muted` and can swap to the solid icon.
   </Dont>
 </DoDont>
 
-## Accessibility
+<PromptSection />
 
-- A toggle is a button with `aria-pressed`, so screen readers say "pressed" or "not pressed".
-- Space and Enter switch it.
-- An icon-only toggle needs an `aria-label`, and the label stays the same in both states.
-- Don't use color alone to show the state; the filled background and the icon change too.
-
-## Code
-
-```tsx
-import { Toggle } from "@/components/ui/toggle";
-
-<Toggle aria-label="Bold" defaultPressed>
-  <TextBoldStrokeIcon />
-</Toggle>
-```
+## Props
 
 | Prop            | Type                        | Default |
 | --------------- | --------------------------- | ------- |
@@ -71,3 +72,12 @@ import { Toggle } from "@/components/ui/toggle";
 | defaultPressed  | `boolean`                   | `false` |
 | onPressedChange | `(pressed: boolean) => void` | —       |
 | disabled        | `boolean`                   | `false` |
+
+## Keyboard and accessibility
+
+- A toggle is a button with `aria-pressed`, so screen readers say "pressed" or "not pressed".
+- Space and Enter switch it.
+- An icon-only toggle needs an `aria-label`, and the label stays the same in both states.
+- Don't use color alone to show the state; the filled background and the icon change too.
+
+<MoreComponents />

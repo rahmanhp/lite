@@ -1,6 +1,26 @@
-<NativePreview of="android/filter-chips" label="A drawing of the filter chips from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the filter chips from the Lite Android UI Kit.">
+
+```kotlin
+LiteFilterChips(onClear = ::clear) {
+  LiteFilterChip(selected = open, onClick = { open = !open }, label = { Text("Open now") })
+  LiteFilterChipMenu(
+    label = "Kind",
+    options = listOf("Temple", "Garden", "Museum"),
+    selected = kinds,
+    onSelectedChange = { kinds = it },
+  )
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +52,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Write a sentence."><Sample kind="button">{"Only show places that are open"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - TalkBack says if a filter is on. A check mark shows it next to the color.
@@ -49,18 +71,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Text of a chip that is on | `colors.link` |
 | Border | `colors.lineStrong` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteFilterChips(onClear = ::clear) {
-  LiteFilterChip(selected = open, onClick = { open = !open }, label = { Text("Open now") })
-  LiteFilterChipMenu(
-    label = "Kind",
-    options = listOf("Temple", "Garden", "Museum"),
-    selected = kinds,
-    onSelectedChange = { kinds = it },
-  )
-}
-```
+<MoreComponents />

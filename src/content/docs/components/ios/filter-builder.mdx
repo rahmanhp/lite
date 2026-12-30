@@ -1,6 +1,30 @@
-<NativePreview of="ios/filter-builder" label="A drawing of the filter builder from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the filter builder from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+@State private var filter = LiteFilterGroup(
+  id: "root",
+  items: [.rule(LiteFilterRule(id: "1", field: "status", comparison: .is, value: "open"))]
+)
+
+LiteFilterBuilder(
+  fields: [
+    LiteFilterField(id: "name", label: "Name"),
+    LiteFilterField(id: "status", label: "Status", type: .select, options: [("open", "Open"), ("done", "Done")]),
+    LiteFilterField(id: "due", label: "Due date", type: .date),
+  ],
+  filter: $filter
+)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +56,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use names from the database."><Sample kind="text">{"due_at < 2027-01-31"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every part has a name: Field, Rule and Value.
@@ -49,22 +75,4 @@ Colors switch between Light and Dark on their own. Platform values are the iOS a
 | Border | `LiteTokens.Color.line` |
 | Add | `LiteTokens.Color.link` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-@State private var filter = LiteFilterGroup(
-  id: "root",
-  items: [.rule(LiteFilterRule(id: "1", field: "status", comparison: .is, value: "open"))]
-)
-
-LiteFilterBuilder(
-  fields: [
-    LiteFilterField(id: "name", label: "Name"),
-    LiteFilterField(id: "status", label: "Status", type: .select, options: [("open", "Open"), ("done", "Done")]),
-    LiteFilterField(id: "due", label: "Due date", type: .date),
-  ],
-  filter: $filter
-)
-```
+<MoreComponents />

@@ -1,15 +1,29 @@
-<Preview label="A question from a person and the reply of the assistant with its actions.">
-  <div className="w-full max-w-120">
-    <div className="flex flex-col gap-5">
-      <Message from="user">What should I do first?</Message>
-      <Message actions={<MessageActionsDemo />}>
-        Start with the guest list. The place, the food and the budget all depend on how many people will come.
-      </Message>
+<LivePreview label="A question from a person and the reply of the assistant with its actions.">
+  <LiveDemo>
+    <div className="w-full max-w-120">
+      <div className="flex flex-col gap-5">
+        <Message from="user">What should I do first?</Message>
+        <Message actions={<MessageActionsDemo />}>
+          Start with the guest list. The place, the food and the budget all depend on how many people will come.
+        </Message>
+      </div>
     </div>
-  </div>
-</Preview>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Message } from "@/components/ui/message";
+
+<Message from="user">What should I do first?</Message>
+<Message status={isWriting ? "writing" : "done"} actions={<MessageActions text={reply} />}>
+  {reply}
+</Message>
+```
+
+</LivePreview>
+
+<InstallBox add="message" />
+
+<WhenToUse />
 
 ## States
 
@@ -25,13 +39,13 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 - Writing: a round cursor follows the text, and the actions wait until the reply is complete.
 - Error: say what went wrong and offer Try again with `onRetry`. The text that did arrive stays.
 
-## Layout
+## Do and don't
 
 - People get a bubble at the end side, 80% wide at most. It grows with the text and keeps line breaks.
 - The assistant gets the full width, because replies are long and can hold lists, tables and code.
 - Put rich content in as elements, such as paragraphs, lists and Code Block.
 
-## Content
+Do not animate every word. New messages move in once, and text that arrives later just appears.
 
 <DoDont>
   <Do caption="Give long replies the full width.">
@@ -42,25 +56,9 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
   </Dont>
 </DoDont>
 
-Do not animate every word. New messages move in once, and text that arrives later just appears.
+<PromptSection />
 
-## Accessibility
-
-- Screen readers hear who is speaking before the text: "You" or "Assistant".
-- A reply that is being written is marked as busy, so it is read once it is complete and not word by word.
-- The error is announced, and Try again is a real button.
-- With reduced motion, new messages appear at once.
-
-## Code
-
-```tsx
-import { Message } from "@/components/ui/message";
-
-<Message from="user">What should I do first?</Message>
-<Message status={isWriting ? "writing" : "done"} actions={<MessageActions text={reply} />}>
-  {reply}
-</Message>
-```
+## Props
 
 | Prop    | Type                               | Default            |
 | ------- | ---------------------------------- | ------------------ |
@@ -71,3 +69,12 @@ import { Message } from "@/components/ui/message";
 | onRetry | `() => void`                       | —                  |
 | mark    | `ReactNode`                        | the assistant mark |
 | labels  | `Partial<Labels>`                  | English            |
+
+## Keyboard and accessibility
+
+- Screen readers hear who is speaking before the text: "You" or "Assistant".
+- A reply that is being written is marked as busy, so it is read once it is complete and not word by word.
+- The error is announced, and Try again is a real button.
+- With reduced motion, new messages appear at once.
+
+<MoreComponents />

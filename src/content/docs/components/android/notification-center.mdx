@@ -1,6 +1,30 @@
-<NativePreview of="android/notification-center" label="A drawing of the notification center from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the notification center from the Lite Android UI Kit.">
+
+```kotlin
+LiteNotificationCenter(
+  items = listOf(
+    LiteNotification(
+      id = "1",
+      title = "Ayu Pratama left a comment",
+      time = "5 min ago",
+      unread = true,
+      person = LitePerson(id = "ayu", name = "Ayu Pratama"),
+    ),
+  ),
+  onSelect = { go(it.id) },
+  onMarkAllRead = ::markAllRead,
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +56,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Say that something happened."><Sample kind="text">{"You have a new activity"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The name of the bell says how many are new, not only the badge.
@@ -50,22 +76,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Time | `colors.fgMuted` |
 | Line | `colors.line` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteNotificationCenter(
-  items = listOf(
-    LiteNotification(
-      id = "1",
-      title = "Ayu Pratama left a comment",
-      time = "5 min ago",
-      unread = true,
-      person = LitePerson(id = "ayu", name = "Ayu Pratama"),
-    ),
-  ),
-  onSelect = { go(it.id) },
-  onMarkAllRead = ::markAllRead,
-)
-```
+<MoreComponents />

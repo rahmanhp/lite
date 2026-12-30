@@ -1,8 +1,26 @@
-<Preview label="Three ways to start, above the button.">
-  <SpeedDialDemo />
-</Preview>
+<LivePreview label="Three ways to start, above the button.">
+  <LiveDemo>
+    <SpeedDialDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { SpeedDial } from "@/components/ui/speed-dial";
+
+<SpeedDial
+  aria-label="Create"
+  className="fixed right-4 bottom-4"
+  actions={[
+    { label: "New note", icon: <NoteTextStrokeIcon />, onSelect: createNote },
+    { label: "Upload a photo", icon: <CameraStrokeIcon />, onSelect: upload },
+  ]}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="speed-dial" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -19,26 +37,9 @@
 - Two to five actions. The one people use most is the closest to the button.
 - One on a page, and only for making something new.
 
-## Accessibility
+<PromptSection />
 
-- It is a menu: Enter or Space opens it, the arrow keys move, and Escape closes it.
-- The focus goes back to the button when it closes.
-- The button is 56px and the actions are 44px, so both are easy to hit.
-
-## Code
-
-```tsx
-import { SpeedDial } from "@/components/ui/speed-dial";
-
-<SpeedDial
-  aria-label="Create"
-  className="fixed right-4 bottom-4"
-  actions={[
-    { label: "New note", icon: <NoteTextStrokeIcon />, onSelect: createNote },
-    { label: "Upload a photo", icon: <CameraStrokeIcon />, onSelect: upload },
-  ]}
-/>
-```
+## Props
 
 | Prop         | Type                                        | Default  |
 | ------------ | ------------------------------------------- | -------- |
@@ -48,3 +49,11 @@ import { SpeedDial } from "@/components/ui/speed-dial";
 | side         | `"top"` / `"bottom"` / `"left"` / `"right"` | `"top"`  |
 | open         | `boolean`                                   | —        |
 | onOpenChange | `(open: boolean) => void`                   | —        |
+
+## Keyboard and accessibility
+
+- It is a menu: Enter or Space opens it, the arrow keys move, and Escape closes it.
+- The focus goes back to the button when it closes.
+- The button is 56px and the actions are 44px, so both are easy to hit.
+
+<MoreComponents />

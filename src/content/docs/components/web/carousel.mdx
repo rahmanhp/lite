@@ -1,8 +1,23 @@
-<Preview label="Three next to each other where there is room.">
-  <CarouselDemo />
-</Preview>
+<LivePreview label="Three next to each other where there is room.">
+  <LiveDemo>
+    <CarouselDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Carousel } from "@/components/ui/carousel";
+
+<Carousel aria-label="Photos of the room" perView={3}>
+  {photos.map((photo) => (
+    <img key={photo.src} {...photo} />
+  ))}
+</Carousel>
+```
+
+</LivePreview>
+
+<InstallBox add="carousel" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -16,23 +31,9 @@
 - Never hide something people need behind the first slide.
 - Leave out numbers in the text: the dots already say how many there are.
 
-## Accessibility
+<PromptSection />
 
-- It never moves by itself, so nobody loses the slide they read.
-- The row takes the focus, and the arrow keys scroll it. The buttons and the dots have names.
-- Each slide says its place: “2 of 5”.
-
-## Code
-
-```tsx
-import { Carousel } from "@/components/ui/carousel";
-
-<Carousel aria-label="Photos of the room" perView={3}>
-  {photos.map((photo) => (
-    <img key={photo.src} {...photo} />
-  ))}
-</Carousel>
-```
+## Props
 
 | Prop          | Type                      | Default  |
 | ------------- | ------------------------- | -------- |
@@ -41,3 +42,11 @@ import { Carousel } from "@/components/ui/carousel";
 | dots          | `boolean`                 | `true`   |
 | onSlideChange | `(index: number) => void` | —        |
 | labels        | `Partial<Labels>`         | English  |
+
+## Keyboard and accessibility
+
+- It never moves by itself, so nobody loses the slide they read.
+- The row takes the focus, and the arrow keys scroll it. The buttons and the dots have names.
+- Each slide says its place: “2 of 5”.
+
+<MoreComponents />

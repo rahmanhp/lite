@@ -1,6 +1,20 @@
-<NativePreview of="android/signature-pad" label="A drawing of the signature pad from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the signature pad from the Lite Android UI Kit.">
+
+```kotlin
+LiteSignaturePad(
+  onSignatureChange = { svg -> contract.signature = svg }, // null while the pad is empty
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Ask for a signature alone."><Sample kind="text">{"Signature required"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Type is always there for people who can’t draw.
@@ -48,12 +64,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Line to sign on | `colors.lineStrong` |
 | Ink | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteSignaturePad(
-  onSignatureChange = { svg -> contract.signature = svg }, // null while the pad is empty
-)
-```
+<MoreComponents />

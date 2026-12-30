@@ -1,6 +1,20 @@
-<NativePreview of="android/marquee" label="A drawing of the marquee from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the marquee from the Lite Android UI Kit.">
+
+```kotlin
+LiteMarquee(durationMillis = 30_000) {
+  companies.forEach { company -> Text(company.name) }
+}
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +45,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Move something people have to read."><Sample kind="text">{"Your plan ends tomorrow"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - A button stops the row and starts it again.
@@ -49,12 +65,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Its border | `colors.line` |
 | Its icon | `colors.fg` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteMarquee(durationMillis = 30_000) {
-  companies.forEach { company -> Text(company.name) }
-}
-```
+<MoreComponents />

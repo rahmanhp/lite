@@ -1,17 +1,32 @@
-<Preview label="A question for the team.">
-  <Poll
-    className="max-w-100 text-left"
-    question="Where should we have lunch?"
-    note="2 days left"
-    options={[
-      { id: "noodles", label: "Noodle bar", votes: 12 },
-      { id: "pizza", label: "Pizza place", votes: 8 },
-      { id: "garden", label: "Picnic in the garden", votes: 4 },
-    ]}
-  />
-</Preview>
+<LivePreview label="A question for the team.">
+  <LiveDemo>
+    <Poll
+      className="max-w-100 text-left"
+      question="Where should we have lunch?"
+      note="2 days left"
+      options={[
+        { id: "noodles", label: "Noodle bar", votes: 12 },
+        { id: "pizza", label: "Pizza place", votes: 8 },
+        { id: "garden", label: "Picnic in the garden", votes: 4 },
+      ]}
+    />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Poll } from "@/components/ui/poll";
+
+<Poll
+  question="Where should we have lunch?"
+  options={[{ id: "pizza", label: "Pizza place", votes: 8 }]}
+  onVote={(ids) => vote(ids)}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="poll" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -55,23 +70,9 @@ One answer by default, or several with `multiple`.
 - Ask one short question with two to five answers.
 - Keep the answers about the same length.
 
-## Accessibility
+<PromptSection />
 
-- The answers are real radio buttons or checkboxes, and nothing is sent before Vote.
-- The results are a list with numbers, not only bars.
-- After Vote, the focus stays on the poll.
-
-## Code
-
-```tsx
-import { Poll } from "@/components/ui/poll";
-
-<Poll
-  question="Where should we have lunch?"
-  options={[{ id: "pizza", label: "Pizza place", votes: 8 }]}
-  onVote={(ids) => vote(ids)}
-/>
-```
+## Props
 
 Give `votes` without the vote of the person who looks at it: the poll adds that one.
 
@@ -85,3 +86,11 @@ Give `votes` without the vote of the person who looks at it: the poll adds that 
 | closed   | `boolean`                                        | `false`  |
 | note     | `string`                                         | —        |
 | labels   | `Partial<Labels>`                                | English  |
+
+## Keyboard and accessibility
+
+- The answers are real radio buttons or checkboxes, and nothing is sent before Vote.
+- The results are a list with numbers, not only bars.
+- After Vote, the focus stays on the poll.
+
+<MoreComponents />

@@ -1,6 +1,30 @@
-<NativePreview of="android/mention-input" label="A drawing of the mention input from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the mention input from the Lite Android UI Kit.">
+
+```kotlin
+LiteMentionInput(
+  value = comment,
+  onValueChange = { text, ids ->
+    comment = text
+    mentioned = ids
+  },
+  people = listOf(
+    LitePerson("maya", "Maya Putri", "Design"),
+    LitePerson("tom", "Tom Baker", "Engineering"),
+  ),
+  label = "Comment",
+  placeholder = "Write a comment",
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +55,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Show an id people don’t know."><Sample kind="text">{"@user_4821"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The focus stays in the text while the list is open.
@@ -49,22 +75,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Chosen person | `colors.muted` |
 | Focus | `colors.ring` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteMentionInput(
-  value = comment,
-  onValueChange = { text, ids ->
-    comment = text
-    mentioned = ids
-  },
-  people = listOf(
-    LitePerson("maya", "Maya Putri", "Design"),
-    LitePerson("tom", "Tom Baker", "Engineering"),
-  ),
-  label = "Comment",
-  placeholder = "Write a comment",
-)
-```
+<MoreComponents />

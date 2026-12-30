@@ -1,6 +1,22 @@
-<NativePreview of="ios/segmented-control" label="A drawing of the segmented control from the Lite iOS and iPadOS UI Kit." />
+<LivePreview label="A drawing of the segmented control from the Lite iOS and iPadOS UI Kit.">
+
+```swift
+Picker("Range", selection: $range) {
+  Text("Day").tag(Range.day)
+  Text("Week").tag(Range.week)
+}
+.litePicker(.segmented)
+```
+
+</LivePreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +47,8 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
   <Dont caption="Mix views and unrelated places."><Sample kind="text">{"Today · This week · Settings"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - VoiceOver reads each segment with its position, such as "Week, 2 of 3, selected".
@@ -48,14 +66,4 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Label | `LiteTokens.Color.fg` |
 | Corner | `LiteTokens.Platform.radiusControl` |
 
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/setup/ios#set-up) for the whole app.
-
-```swift
-Picker("Range", selection: $range) {
-  Text("Day").tag(Range.day)
-  Text("Week").tag(Range.week)
-}
-.litePicker(.segmented)
-```
+<MoreComponents />

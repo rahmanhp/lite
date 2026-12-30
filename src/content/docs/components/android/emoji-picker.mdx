@@ -1,6 +1,24 @@
-<NativePreview of="android/emoji-picker" label="A drawing of the emoji picker from the Lite Android UI Kit." />
+<LivePreview label="A drawing of the emoji picker from the Lite Android UI Kit.">
+
+```kotlin
+LiteEmojiPicker(
+  onSelect = { emoji ->
+    message.react(emoji)
+    picking = false
+  },
+  modifier = Modifier.height(360.dp),
+)
+```
+
+</LivePreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +49,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Replace the words."><Sample kind="text">{"👉 📅 ❓"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Every emoji has a name that TalkBack reads.
@@ -48,16 +68,4 @@ The system has no control for this, so Lite builds one from system parts. It kee
 | Headings | `colors.fgMuted` |
 | Chosen group | `colors.link` |
 
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/setup/android#set-up) for the whole app.
-
-```kotlin
-LiteEmojiPicker(
-  onSelect = { emoji ->
-    message.react(emoji)
-    picking = false
-  },
-  modifier = Modifier.height(360.dp),
-)
-```
+<MoreComponents />

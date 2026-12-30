@@ -1,8 +1,21 @@
-<Preview label="A row of company names." className="p-4 sm:px-6 sm:py-8">
-  <MarqueeDemo />
-</Preview>
+<LivePreview label="A row of company names.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-8">
+    <MarqueeDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { Marquee } from "@/components/ui/marquee";
+
+<Marquee aria-label="Companies that use it" role="group" duration={30} gap="3rem">
+  {logos.map((logo) => <Logo key={logo.name} {...logo} />)}
+</Marquee>
+```
+
+</LivePreview>
+
+<InstallBox add="marquee" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -24,21 +37,9 @@
 - Use it for things people don't have to read, such as logos. What matters belongs in a list that stands still.
 - One moving row on a page is enough.
 
-## Accessibility
+<PromptSection />
 
-- It stops under the mouse, while something in it has the focus, and with the pause button, which shows on hover, focus and touch.
-- The second copy of the items is hidden from screen readers and the keyboard.
-- With reduced motion it stands still, and people scroll it by hand.
-
-## Code
-
-```tsx
-import { Marquee } from "@/components/ui/marquee";
-
-<Marquee aria-label="Companies that use it" role="group" duration={30} gap="3rem">
-  {logos.map((logo) => <Logo key={logo.name} {...logo} />)}
-</Marquee>
-```
+## Props
 
 | Prop         | Type               | Default  |
 | ------------ | ------------------ | -------- |
@@ -49,3 +50,11 @@ import { Marquee } from "@/components/ui/marquee";
 | fade         | `boolean`          | `true`   |
 | pauseOnHover | `boolean`          | `true`   |
 | labels       | `Partial<Labels>`  | English  |
+
+## Keyboard and accessibility
+
+- It stops under the mouse, while something in it has the focus, and with the pause button, which shows on hover, focus and touch.
+- The second copy of the items is hidden from screen readers and the keyboard.
+- With reduced motion it stands still, and people scroll it by hand.
+
+<MoreComponents />

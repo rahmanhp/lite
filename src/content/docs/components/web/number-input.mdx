@@ -1,11 +1,22 @@
-<Preview label="A number of guests with buttons to change it.">
-  <div className="flex w-40 flex-col gap-1.5">
-    <Label htmlFor="number-guests">Guests</Label>
-    <NumberInput id="number-guests" defaultValue={2} min={1} max={12} />
-  </div>
-</Preview>
+<LivePreview label="A number of guests with buttons to change it.">
+  <LiveDemo>
+    <div className="flex w-40 flex-col gap-1.5">
+      <Label htmlFor="number-guests">Guests</Label>
+      <NumberInput id="number-guests" defaultValue={2} min={1} max={12} />
+    </div>
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { NumberInput } from "@/components/ui/number-input";
+
+<NumberInput aria-label="Guests" value={guests} onValueChange={setGuests} min={1} max={12} />
+```
+
+</LivePreview>
+
+<InstallBox add="number-input" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -34,7 +45,10 @@
 - A button turns off at the end of the range.
 - A number outside the range goes to the nearest end when the field loses focus.
 
-## Content
+## Do and don't
+
+- Start with the number most people choose, not with an empty field.
+- Say the range next to the field when it is not obvious.
 
 <DoDont>
   <Do caption="Use it for amounts people change step by step.">
@@ -45,22 +59,9 @@
   </Dont>
 </DoDont>
 
-- Start with the number most people choose, not with an empty field.
-- Say the range next to the field when it is not obvious.
+<PromptSection />
 
-## Accessibility
-
-- The field is a `spinbutton` with its number, lowest and highest value.
-- The up and down arrows add or take one step, Page Up and Page Down ten, and Home and End go to the ends.
-- The buttons repeat while they are held. They are not Tab stops, because the arrow keys do the same.
-
-## Code
-
-```tsx
-import { NumberInput } from "@/components/ui/number-input";
-
-<NumberInput aria-label="Guests" value={guests} onValueChange={setGuests} min={1} max={12} />
-```
+## Props
 
 | Prop          | Type                              | Default |
 | ------------- | --------------------------------- | ------- |
@@ -72,3 +73,11 @@ import { NumberInput } from "@/components/ui/number-input";
 | suffix        | `string`                          | —       |
 | size          | `"sm"` / `"md"` / `"lg"`          | `"md"`  |
 | labels        | `Partial<Labels>`                 | English |
+
+## Keyboard and accessibility
+
+- The field is a `spinbutton` with its number, lowest and highest value.
+- The up and down arrows add or take one step, Page Up and Page Down ten, and Home and End go to the ends.
+- The buttons repeat while they are held. They are not Tab stops, because the arrow keys do the same.
+
+<MoreComponents />

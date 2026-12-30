@@ -1,8 +1,28 @@
-<Preview label="Open invoices over 500, from a studio or due soon." className="p-4 sm:px-6 sm:py-10">
-  <FilterBuilderDemo />
-</Preview>
+<LivePreview label="Open invoices over 500, from a studio or due soon.">
+  <LiveDemo className="p-4 sm:px-6 sm:py-10">
+    <FilterBuilderDemo />
+  </LiveDemo>
 
-<WebPackages /> · Icons: Lite Icons
+```tsx
+import { FilterBuilder, type FilterGroup } from "@/components/ui/filter-builder";
+
+const [filters, setFilters] = useState<FilterGroup>({ id: "root", match: "all", rules: [] });
+
+<FilterBuilder
+  fields={[
+    { id: "name", label: "Name", type: "text" },
+    { id: "status", label: "Status", type: "select", options: [{ value: "open", label: "Open" }] },
+  ]}
+  value={filters}
+  onValueChange={setFilters}
+/>
+```
+
+</LivePreview>
+
+<InstallBox add="filter-builder" />
+
+<WhenToUse />
 
 ## States
 
@@ -20,28 +40,9 @@
 - `maxDepth`: 1 for a flat list, 2 for groups in it. More is hard to read.
 - For two or three fixed filters, use [Filter chips](/components/web/inputs/filter-chips).
 
-## Accessibility
+<PromptSection />
 
-- Every condition is a group with a number, so people know which one they are in.
-- Every field has a name, also where no label is visible.
-- “All of these” and “any of these” are words, not symbols.
-
-## Code
-
-```tsx
-import { FilterBuilder, type FilterGroup } from "@/components/ui/filter-builder";
-
-const [filters, setFilters] = useState<FilterGroup>({ id: "root", match: "all", rules: [] });
-
-<FilterBuilder
-  fields={[
-    { id: "name", label: "Name", type: "text" },
-    { id: "status", label: "Status", type: "select", options: [{ value: "open", label: "Open" }] },
-  ]}
-  value={filters}
-  onValueChange={setFilters}
-/>
-```
+## Props
 
 | Prop          | Type                           | Default  |
 | ------------- | ------------------------------ | -------- |
@@ -52,3 +53,11 @@ const [filters, setFilters] = useState<FilterGroup>({ id: "root", match: "all", 
 | labels        | `Partial<Labels>`              | English  |
 
 A field has the `type` `text`, `number`, `date` or `select`. The value is plain data, so you can save it or send it to a server.
+
+## Keyboard and accessibility
+
+- Every condition is a group with a number, so people know which one they are in.
+- Every field has a name, also where no label is visible.
+- “All of these” and “any of these” are words, not symbols.
+
+<MoreComponents />

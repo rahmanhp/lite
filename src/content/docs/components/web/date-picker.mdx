@@ -1,8 +1,20 @@
-<Preview label="A date picker with a chosen day.">
-  <DatePicker className="w-60" aria-label="Due date" placeholder="Pick a date" defaultValue={new Date(2026, 2, 12)} />
-</Preview>
+<LivePreview label="A date picker with a chosen day.">
+  <LiveDemo>
+    <DatePicker className="w-60" aria-label="Due date" placeholder="Pick a date" defaultValue={new Date(2026, 2, 12)} />
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { DatePicker } from "@/components/ui/date-picker";
+
+<DatePicker aria-label="Due date" placeholder="Pick a date" />
+<DatePicker mode="range" aria-label="Trip dates" placeholder="Pick dates" />
+```
+
+</LivePreview>
+
+<InstallBox add="date-picker" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -24,7 +36,10 @@ The calendar inside the picker is also a component on its own:
   <DatePicker className="w-60" aria-label="Birthday, disabled" placeholder="Pick a date" disabled />
 </Preview>
 
-## Layout
+## Do and don't
+
+- Show dates in a format people read easily, such as "Mar 12, 2026", not "12/03/26".
+- Say what the date is for in the label, such as "Due date" or "Check-in".
 
 <DoDont>
   <Do caption="Use a date picker for dates near today, such as bookings and due dates.">
@@ -35,25 +50,9 @@ The calendar inside the picker is also a component on its own:
   </Dont>
 </DoDont>
 
-## Content
+<PromptSection />
 
-- Show dates in a format people read easily, such as "Mar 12, 2026", not "12/03/26".
-- Say what the date is for in the label, such as "Due date" or "Check-in".
-
-## Accessibility
-
-- The trigger is a button with a label; the chosen date is part of its name.
-- In the calendar, the arrow keys move by day and week, Page Up and Page Down by month, and Enter picks a day.
-- Escape closes the calendar and returns focus to the trigger.
-
-## Code
-
-```tsx
-import { DatePicker } from "@/components/ui/date-picker";
-
-<DatePicker aria-label="Due date" placeholder="Pick a date" />
-<DatePicker mode="range" aria-label="Trip dates" placeholder="Pick dates" />
-```
+## Props
 
 | Prop          | Type                                  | Default    |
 | ------------- | ------------------------------------- | ---------- |
@@ -63,3 +62,11 @@ import { DatePicker } from "@/components/ui/date-picker";
 | onValueChange | `(value) => void`                     | —          |
 | placeholder   | `string`                              | —          |
 | disabled      | `boolean`                             | `false`    |
+
+## Keyboard and accessibility
+
+- The trigger is a button with a label; the chosen date is part of its name.
+- In the calendar, the arrow keys move by day and week, Page Up and Page Down by month, and Enter picks a day.
+- Escape closes the calendar and returns focus to the trigger.
+
+<MoreComponents />

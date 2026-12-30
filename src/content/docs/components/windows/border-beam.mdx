@@ -1,6 +1,21 @@
-<NativePreview of="windows/border-beam" label="A drawing of the border beam from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the border beam from the Lite Windows UI Kit.">
+
+```xml
+<Grid>
+  <local:PlanCard />
+  <lite:LiteBorderBeam CornerRadius="8" />
+</Grid>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -31,6 +46,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Put it on every card."><Sample kind="text">{"Free, Team and Company"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator skips it, and clicks go through it.
@@ -45,13 +62,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | --- | --- |
 | Light | `{ThemeResource LiteLinkBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<Grid>
-  <local:PlanCard />
-  <lite:LiteBorderBeam CornerRadius="8" />
-</Grid>
-```
+<MoreComponents />

@@ -1,27 +1,9 @@
 import { chartsDemo as demo } from "@/content/charts-demo";
 
-<Preview label="Ten days of a share price.">
-  <CandlestickChart {...demo.candlestick} />
-</Preview>
-
-<WebPackages /> · Icons: Lite Icons
-
-## When to use
-
-- Prices for people who trade. For everyone else, an [Area chart](/components/web/charts/area-chart) of the closing price is easier to read.
-
-## Content
-
-- Give every chart a title that says what it measures.
-- Show 10 to 40 candles; on a phone, up to 20.
-
-## Accessibility
-
-- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
-- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
-- Days up are hollow and days down are filled, so color is not the only sign.
-
-## Code
+<LivePreview label="Ten days of a share price.">
+  <LiveDemo>
+    <CandlestickChart {...demo.candlestick} />
+  </LiveDemo>
 
 ```tsx
 import { CandlestickChart } from "@/components/ui/candlestick-chart";
@@ -33,6 +15,23 @@ import { CandlestickChart } from "@/components/ui/candlestick-chart";
 />
 ```
 
+</LivePreview>
+
+<InstallBox add="candlestick-chart" />
+
+## When to use
+
+- Prices for people who trade. For everyone else, an [Area chart](/components/web/charts/area-chart) of the closing price is easier to read.
+
+## Content
+
+- Give every chart a title that says what it measures.
+- Show 10 to 40 candles; on a phone, up to 20.
+
+<PromptSection />
+
+## Props
+
 | Prop        | Type                                                                          | Default   |
 | ----------- | ----------------------------------------------------------------------------- | --------- |
 | title       | `string`                                                                      | required  |
@@ -43,3 +42,11 @@ import { CandlestickChart } from "@/components/ui/candlestick-chart";
 | locale      | `string`                                                                      | `"en-US"` |
 | showTable   | `boolean`                                                                     | `false`   |
 | labels      | `Partial<Labels>`                                                             | English   |
+
+## Keyboard and accessibility
+
+- The drawing is hidden from screen readers; a table with every number is read instead. `showTable` shows it to everyone.
+- The plot takes focus. The arrow keys, Home and End move through the values, and each one is read out.
+- Days up are hollow and days down are filled, so color is not the only sign.
+
+<MoreComponents />

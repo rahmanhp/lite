@@ -1,6 +1,24 @@
-<NativePreview of="windows/bento-grid" label="A drawing of the bento grid from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the bento grid from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteBentoGrid>
+  <lite:LiteBentoCard Title="Plans that adapt" Description="Change one date and the rest follows." Columns="2">
+    <Image Source="Assets/Calendar.png" Stretch="UniformToFill" />
+  </lite:LiteBentoCard>
+  <lite:LiteBentoCard Title="Works offline" Glyph="&#xEB5E;" />
+  <lite:LiteBentoCard Title="Private" Glyph="&#xE72E;" Click="OnPrivacy" />
+</lite:LiteBentoGrid>
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +50,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use a word that says nothing."><Sample kind="text">{"Powerful"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Titles are headings, so people can jump from card to card.
@@ -51,16 +71,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Title | `{ThemeResource LiteFgBrush}` |
 | Text | `{ThemeResource LiteFgMutedBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteBentoGrid>
-  <lite:LiteBentoCard Title="Plans that adapt" Description="Change one date and the rest follows." Columns="2">
-    <Image Source="Assets/Calendar.png" Stretch="UniformToFill" />
-  </lite:LiteBentoCard>
-  <lite:LiteBentoCard Title="Works offline" Glyph="&#xEB5E;" />
-  <lite:LiteBentoCard Title="Private" Glyph="&#xE72E;" Click="OnPrivacy" />
-</lite:LiteBentoGrid>
-```
+<MoreComponents />

@@ -1,6 +1,19 @@
-<NativePreview of="windows/context-meter" label="A drawing of the context meter from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the context meter from the Lite Windows UI Kit.">
+
+```xml
+<lite:LiteContextMeter Used="64000" Total="200000" />
+<lite:LiteContextMeter Used="64000" Total="200000" Variant="Bar" />
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -30,6 +43,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Use a word people can’t measure."><Sample kind="text">{"Quite full"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - Narrator reads the value next to the name “Context”.
@@ -46,11 +61,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | High | `{ThemeResource LiteWarningBrush}` |
 | Full | `{ThemeResource LiteDangerBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LiteContextMeter Used="64000" Total="200000" />
-<lite:LiteContextMeter Used="64000" Total="200000" Variant="Bar" />
-```
+<MoreComponents />

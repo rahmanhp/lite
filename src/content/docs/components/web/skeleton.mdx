@@ -1,14 +1,29 @@
-<Preview label="A skeleton of a profile row: a circle and two lines.">
-  <div className="flex w-full max-w-70 items-center gap-3">
-    <Skeleton className="size-10 rounded-full" />
-    <div className="flex flex-1 flex-col gap-2">
-      <Skeleton className="h-3 w-40" />
-      <Skeleton className="h-3 w-25" />
-    </div>
-  </div>
-</Preview>
+<LivePreview label="The shape of a card while it loads.">
+  <LiveDemo>
+    <Card className="w-full max-w-80 gap-4 p-4">
+      <Skeleton className="h-36 w-full rounded-md" />
+      <div className="flex items-center gap-3">
+        <Skeleton className="size-10 rounded-full" />
+        <div className="flex flex-1 flex-col gap-2">
+          <Skeleton className="h-3 w-40" />
+          <Skeleton className="h-3 w-25" />
+        </div>
+      </div>
+    </Card>
+  </LiveDemo>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Skeleton } from "@/components/ui/skeleton";
+
+<Skeleton className="size-10 rounded-full" />
+<Skeleton className="h-3 w-40" />
+```
+
+</LivePreview>
+
+<InstallBox add="skeleton" />
+
+<WhenToUse />
 
 ## Variants
 
@@ -27,7 +42,10 @@ Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
 
 Build the skeleton from the same shapes as the content, with the same sizes, so nothing moves when it loads.
 
-## Layout
+## Do and don't
+
+- Use skeletons for content that takes longer than about a second; under that, show nothing.
+- Keep the real headings and buttons visible when you already know them; skeleton only what loads.
 
 <DoDont>
   <Do caption="Match the layout of the content that will replace it.">
@@ -41,26 +59,18 @@ Build the skeleton from the same shapes as the content, with the same sizes, so 
   </Dont>
 </DoDont>
 
-## Content
+<PromptSection />
 
-- Use skeletons for content that takes longer than about a second; under that, show nothing.
-- Keep the real headings and buttons visible when you already know them; skeleton only what loads.
+## Props
 
-## Accessibility
+| Prop      | Type     | Default |
+| --------- | -------- | ------- |
+| className | `string` | —       |
+
+## Keyboard and accessibility
 
 - Skeletons are decorative and hidden from screen readers.
 - Mark the loading area with `aria-busy="true"` and announce when the content is ready, if it matters.
 - The pulse stops when people ask for reduced motion.
 
-## Code
-
-```tsx
-import { Skeleton } from "@/components/ui/skeleton";
-
-<Skeleton className="size-10 rounded-full" />
-<Skeleton className="h-3 w-40" />
-```
-
-| Prop      | Type     | Default |
-| --------- | -------- | ------- |
-| className | `string` | —       |
+<MoreComponents />

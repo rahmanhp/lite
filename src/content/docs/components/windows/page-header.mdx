@@ -1,6 +1,31 @@
-<NativePreview of="windows/page-header" label="A drawing of the page header from the Lite Windows UI Kit." />
+<LivePreview label="A drawing of the page header from the Lite Windows UI Kit.">
+
+```xml
+<lite:LitePageHeader x:Name="Header"
+                     Title="Website redesign"
+                     Description="New pages for the launch in March.">
+  <lite:LitePageHeader.Status>
+    <lite:LiteStatusIndicator Text="On track" Tone="Green" />
+  </lite:LitePageHeader.Status>
+  <lite:LitePageHeader.Actions>
+    <Button Content="New task" Style="{StaticResource AccentButtonStyle}" />
+  </lite:LitePageHeader.Actions>
+</lite:LitePageHeader>
+```
+
+```csharp
+Header.Facts = [new("\uE787", "Due 14 March"), new("\uE716", "5 people")];
+```
+
+</LivePreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
+
+<WhenToUse />
 
 ## Native control
 
@@ -32,6 +57,8 @@ The system has no control for this, so Lite builds one from system parts. It kee
   <Dont caption="Name the kind of page."><Sample kind="text">{"Project details page"}</Sample></Dont>
 </DoDont>
 
+<PromptSection />
+
 ## Accessibility
 
 - The title is a heading, so people can jump to it.
@@ -48,23 +75,4 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Description and facts | `{ThemeResource LiteFgMutedBrush}` |
 | Line below | `{ThemeResource LiteLineBrush}` |
 
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/setup/windows#set-up) for the whole app.
-
-```xml
-<lite:LitePageHeader x:Name="Header"
-                     Title="Website redesign"
-                     Description="New pages for the launch in March.">
-  <lite:LitePageHeader.Status>
-    <lite:LiteStatusIndicator Text="On track" Tone="Green" />
-  </lite:LitePageHeader.Status>
-  <lite:LitePageHeader.Actions>
-    <Button Content="New task" Style="{StaticResource AccentButtonStyle}" />
-  </lite:LitePageHeader.Actions>
-</lite:LitePageHeader>
-```
-
-```csharp
-Header.Facts = [new("\uE787", "Due 14 March"), new("\uE716", "5 people")];
-```
+<MoreComponents />
