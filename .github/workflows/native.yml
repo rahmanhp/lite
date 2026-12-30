@@ -14,6 +14,12 @@ on:
       - "scripts/build-windows-components.js"
       - ".github/workflows/native.yml"
   workflow_dispatch:
+    inputs:
+      mac:
+        description: Which Mac image, for when one has no room
+        type: choice
+        options: [macos-26, macos-15-intel]
+        default: macos-26
   workflow_call:
 
 permissions:
@@ -22,9 +28,9 @@ permissions:
 jobs:
   apple:
     name: Swift (macOS and iOS)
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac || 'macos-26' }}
     # The pictures take most of it: about 10 seconds for each page in each theme.
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
       - run: swift test
