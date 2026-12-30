@@ -14,6 +14,7 @@ import {
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { type CSSProperties, type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useRef, useState } from "react";
+import { SlidingMark } from "@/components/site/motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { en as copy } from "@/content/en";
 import type { PreviewDevice, PreviewPart } from "@/content/previews";
@@ -137,6 +138,7 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
   };
 
   const now = parts[active];
+  // "iPhone Landscape": with four of those, one row has no room for the icons.
   const long = devices.some((one) => one.label.length > 12);
   const half = box ? Math.min(TIP, box.stage / 2) : 0;
   const above = box !== null && box.top > 80;
@@ -144,30 +146,35 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
     <section aria-label={label} className="overflow-hidden rounded-xl border border-line">
       <Tabs value={view} onValueChange={setView}>
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line p-2">
-          <TabsList variant="pill" aria-label={t.views}>
-            <TabsTrigger value="preview">{t.preview}</TabsTrigger>
-            <TabsTrigger value="code">{t.code}</TabsTrigger>
+          <TabsList variant="pill" aria-label={t.views} data-slide>
+            {(["preview", "code"] as const).map((one) => (
+              <TabsTrigger key={one} value={one} className="relative isolate data-[state=active]:bg-transparent data-[state=active]:shadow-none">
+                {view === one && <SlidingMark className="bg-bg shadow-sm" />}
+                {t[one]}
+              </TabsTrigger>
+            ))}
           </TabsList>
-          <div role="group" aria-label={t.devices} className={cn("order-last flex w-full gap-0.5 rounded-md bg-muted p-1", !long && "sm:order-none sm:ml-auto sm:w-auto")}>
+          {/* The code is the same on every device. */}
+          {view === "preview" && (
+          <div role="group" aria-label={t.devices} data-slide className="order-last flex w-full gap-0.5 rounded-md bg-muted p-1 sm:order-none sm:ml-auto sm:w-auto">
             {devices.map(({ id, label: name, icon }) => {
               const Icon = ICONS[icon];
               return (
                 <button
                   key={id}
                   type="button"
-                  aria-pressed={view === "preview" && id === device.id}
-                  onClick={() => {
-                    setPicked(id);
-                    setView("preview");
-                  }}
-                  className="flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm px-2 py-1.5 text-center text-caption font-medium text-fg-muted transition-colors hover:text-fg aria-pressed:bg-bg aria-pressed:text-fg aria-pressed:shadow-sm sm:h-8 sm:flex-row sm:gap-1.5 sm:py-0 sm:whitespace-nowrap"
+                  aria-pressed={id === device.id}
+                  onClick={() => setPicked(id)}
+                  className={cn("relative isolate flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm px-2 py-1.5 text-center text-caption font-medium text-fg-muted transition-colors hover:text-fg aria-pressed:text-fg sm:h-8 sm:flex-row sm:gap-1.5 sm:py-0 sm:whitespace-nowrap", long && "sm:flex-auto sm:px-1.5")}
                 >
-                  <Icon aria-hidden="true" className="size-4 shrink-0" />
+                  {id === device.id && <SlidingMark className="bg-bg shadow-sm" />}
+                  <Icon aria-hidden="true" className={cn("size-4 shrink-0", long && "sm:hidden")} />
                   {name}
                 </button>
               );
             })}
           </div>
+          )}
           <button
             type="button"
             onClick={switchTheme}
@@ -204,7 +211,7 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
               aria-hidden={picture || undefined}
               data-device={device.id}
               style={width ? ({ width, maxWidth: zoom < 1 ? undefined : "100%", zoom } as CSSProperties) : undefined}
-              className={cn("@container min-w-0 shrink-0", !width && "w-full", framed && "rounded-xl border border-line-strong bg-bg p-3")}
+              className={cn("@container min-w-0 shrink-0", !width && "w-full", picked && "transition-[width,max-width,zoom] duration-slow ease-out", framed && "rounded-xl border border-line-strong bg-bg p-3")}
             >
               <div className="flex justify-center">{children}</div>
             </div>
@@ -212,7 +219,7 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
               <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", !pointed && "wide:pointer-fine:hidden")}>
                 <span
                   data-slot="preview-ring"
-                  className="absolute outline-2 outline-offset-2 outline-ring"
+                  className="absolute outline-2 outline-offset-2 outline-ring transition-[left,top,width,height,border-radius] duration-fast ease-out"
                   style={{ left: box.left, top: box.top, width: box.width, height: box.height, borderRadius: box.radius }}
                 />
                 <span

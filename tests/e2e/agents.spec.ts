@@ -4,7 +4,7 @@ import { openPage } from "./helpers";
 
 test("a queued message can be dragged to another place", async ({ page, isMobile }) => {
   test.skip(isMobile, "dragging is checked with a mouse; the arrow keys have a unit test");
-  await openPage(page, "/web/components/ai-agents-and-media/queue");
+  await openPage(page, "/components/web/ai-agents-and-media/queue");
   const demo = page.getByRole("figure", { name: /Three waiting messages/ });
   const handles = demo.getByRole("button", { name: /^Move/ });
   await expect(handles).toHaveCount(3);
@@ -19,7 +19,7 @@ test("a queued message can be dragged to another place", async ({ page, isMobile
 });
 
 test("steps of a workflow are laid out and can be chosen with the keyboard", { tag: "@smoke" }, async ({ page }) => {
-  await openPage(page, "/web/components/ai-agents-and-media/workflow-canvas");
+  await openPage(page, "/components/web/ai-agents-and-media/workflow-canvas");
   const demo = page.getByRole("figure", { name: /A workflow with a branch/ });
   const steps = demo.locator(".react-flow__node");
   await expect(steps).toHaveCount(5);
@@ -36,7 +36,7 @@ test("steps of a workflow are laid out and can be chosen with the keyboard", { t
 });
 
 test("a voice recording starts, and Escape cancels it", async ({ page }) => {
-  await openPage(page, "/web/components/ai-agents-and-media/voice-input");
+  await openPage(page, "/components/web/ai-agents-and-media/voice-input");
   const demo = page.getByRole("figure", { name: /A microphone button/ });
   await demo.getByRole("button", { name: "Start talking" }).click();
   await expect(demo.getByRole("button", { name: "Finish recording" })).toBeFocused();

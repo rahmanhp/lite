@@ -34,11 +34,11 @@ const SMOKE_ROUTES: readonly string[] = [
   "/get-started",
   "/foundations/color",
   "/tools/theme-editor",
-  "/web/components",
-  "/web/components/actions",
-  "/web/components/actions/button",
-  "/web/blocks/authentication/sign-in",
-  "/ios/blocks/authentication/sign-in",
+  "/components/web",
+  "/components/web/actions",
+  "/components/web/actions/button",
+  "/blocks/web/authentication/sign-in",
+  "/blocks/ios/authentication/sign-in",
 ];
 
 /** Tags a per-route test as `@smoke` when its route is in the smoke set. */

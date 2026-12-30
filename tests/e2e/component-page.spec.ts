@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const BUTTON = "/web/components/actions/button";
-const SIGN_IN = "/web/blocks/authentication/sign-in";
+const BUTTON = "/components/web/actions/button";
+const SIGN_IN = "/blocks/web/authentication/sign-in";
 
 test.describe("Component and block pages", () => {
   test("the preview says what a part is, on hover and with the keyboard @smoke", async ({ page }) => {
@@ -31,7 +31,8 @@ test.describe("Component and block pages", () => {
     const content = preview.locator("[data-device]");
     await preview.getByRole("button", { name: "Mobile" }).click();
     await expect(content).toHaveAttribute("data-device", "mobile");
-    expect((await content.boundingBox())!.width).toBeCloseTo(375, 0);
+    // It gets there softly.
+    await expect.poll(async () => Math.round((await content.boundingBox())!.width)).toBe(375);
   });
 
   test("a box can be Light on a Dark site", async ({ page }) => {
@@ -51,7 +52,7 @@ test.describe("Component and block pages", () => {
     await preview.getByRole("button", { name: "Danger", exact: true }).click();
     await expect(preview.getByText("Deletes something or can't be undone.").last()).toBeVisible();
     await preview.getByRole("button", { name: "Desktop" }).click();
-    expect((await preview.locator("[data-device]").boundingBox())!.width).toBeLessThanOrEqual(343);
+    await expect.poll(async () => (await preview.locator("[data-device]").boundingBox())!.width).toBeLessThanOrEqual(343);
   });
 
   test("a part of a block opens the page of its component", async ({ page, isMobile }) => {
@@ -71,5 +72,37 @@ test.describe("Component and block pages", () => {
     await box.getByRole("button", { name: "Package manager: npm" }).click();
     await page.getByRole("menuitem", { name: "pnpm" }).click();
     await expect(box.getByRole("tabpanel")).toContainText("pnpm dlx @liteds/cli add button");
+  });
+
+  test("the devices sit beside the theme button on every platform, and leave with the Code tab", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    for (const platform of ["web", "ios", "macos", "android", "windows", "react-native"]) {
+      await page.goto(`/components/${platform}/actions/button`);
+      const devices = page.getByRole("group", { name: "Device" });
+      const [own, theme] = [(await devices.boundingBox())!, (await page.getByRole("button", { name: /^Show this preview in/ }).boundingBox())!];
+      expect(theme.y, platform).toBeCloseTo(own.y, 0);
+      expect(theme.x - own.x - own.width, platform).toBeCloseTo(8, 0);
+      await page.getByRole("tab", { name: "Code", exact: true }).first().click();
+      await expect(devices).toBeHidden();
+    }
+  });
+
+  test("the prompt, the code and the page can be copied and opened in an app @smoke", async ({ page, context, browserName }) => {
+    test.skip(browserName !== "chromium", "Only Chromium lets a test read the clipboard.");
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    const copied = () => page.evaluate(() => navigator.clipboard.readText());
+    await page.goto(BUTTON);
+    const actions = page.getByRole("group", { name: "Page actions" });
+    await actions.getByRole("button", { name: "Copy prompt" }).click();
+    await expect.poll(copied).toContain("npx @liteds/cli add button");
+    await actions.getByRole("button", { name: "Copy code" }).click();
+    await expect.poll(copied).toContain("import");
+    await actions.getByRole("button", { name: "Copy page" }).click();
+    await expect.poll(copied).toMatch(/^# Button\n/);
+    expect(await copied()).toContain("## Props");
+    await expect(actions.getByRole("link", { name: /ChatGPT/ })).toHaveAttribute("href", /^https:\/\/chatgpt\.com\/\?q=Add%20the%20Lite%20Button/);
+    await actions.getByRole("button", { name: "Share" }).click();
+    await page.getByRole("menuitem", { name: "Copy link" }).click();
+    await expect.poll(copied).toMatch(new RegExp(`${BUTTON}$`));
   });
 });

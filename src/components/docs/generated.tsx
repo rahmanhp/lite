@@ -14,6 +14,7 @@ import { DocInstallCommand } from "./code";
 import { NativeProps } from "./native-props";
 import { ButtonPreview } from "./samples/button";
 import { WebBlockBody } from "./samples/block";
+import { PromptSection } from "./sections";
 import { RemoteCode } from "./remote-code";
 
 const t = copy.docs.generated;
@@ -60,6 +61,7 @@ async function NativeComponentBody({ entry, tags }: BodyProps) {
           {example}
         </>
       )}
+      {preview && <PromptSection entry={entry} h2={H2} />}
       <H2>{t.props}</H2>
       <NativeProps of={entry.slug} tags={tags} />
     </>
@@ -109,7 +111,7 @@ function BlockBody({ entry, tags: { h2: H2, p: P } }: BodyProps) {
 function SetUpNote() {
   return (
     <p className="mt-3 text-small text-fg-muted">
-      <NextLink href="/react-native/get-started" className="rounded-sm text-link underline decoration-link/40 underline-offset-4 hover:decoration-current">
+      <NextLink href="/setup/react-native" className="rounded-sm text-link underline decoration-link/40 underline-offset-4 hover:decoration-current">
         {t.setUp}
       </NextLink>
     </p>

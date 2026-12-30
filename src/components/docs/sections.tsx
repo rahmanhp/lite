@@ -1,14 +1,16 @@
 import { ArrowRightStrokeIcon, CheckCircleStrokeIcon, CheckStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { Kbd } from "@/components/ui/kbd";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import { headingId } from "@/lib/docs";
-import { getDoc } from "@/lib/docs-nav";
+import { type DocEntry, getDoc } from "@/lib/docs-nav";
+import { getPageActions } from "@/lib/page-actions";
 import { EntryTiles } from "./catalog";
 import { commandVariants } from "./code";
 import { InstallTabs } from "./install-tabs";
+import { PromptBox } from "./page-actions";
 
 /** The sections that component and block pages share, in the order of the Figma `Component page`. */
 
@@ -22,6 +24,18 @@ export async function InstallBox({ add, note }: { add: string; note?: string }) 
       </h2>
       <InstallTabs variants={await commandVariants(`npx @liteds/cli add ${add}`)} note={note} />
     </section>
+  );
+}
+
+/** What to paste into an AI agent, as a section of its own. */
+export async function PromptSection({ entry, h2: H2 }: { entry: DocEntry; h2: ComponentType<{ children?: ReactNode }> }) {
+  const t = copy.docs.prompt;
+  return (
+    <>
+      <H2>{t.title}</H2>
+      <p className="mt-2 text-body text-fg-muted">{entry.kind === "block" ? t.block : t.component(entry.label)}</p>
+      <PromptBox {...await getPageActions(entry)} />
+    </>
   );
 }
 

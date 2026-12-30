@@ -96,7 +96,7 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
 - The site is a static export (`out/`): no middleware, server actions, `redirects()` in `next.config.ts` or `next start`.
   Redirects go in `vercel.json`. After a change to `src/content/docs/nav.ts` run `npm run nav`. Never pass a list of all
   pages as a prop to a client component. The why, and the steps for Fonts, Icons and Logos: docs/VERCEL-LIMITS.md.
-- Component and block pages: `/<platform>/components|blocks/<category>/<name>`. The file of a component stays at
+- Component and block pages: `/components|blocks/<platform>/<category>/<name>`, and `/setup/<platform>`. The file of a component stays at
   `src/content/docs/components/<platform>/<name>.mdx`; pages without a file are made from the code
   (`src/components/docs/generated.tsx`). The new page layout (live preview, install box, `src/components/docs/sections.tsx`) is on
   Button and Sign in first: `hasNewLayout()` in `src/lib/docs.ts`; preview texts live in `src/content/previews.ts`.

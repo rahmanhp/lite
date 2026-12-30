@@ -16,8 +16,8 @@ import {
   TextAaStrokeIcon,
   WarningStrokeIcon,
 } from "@liteds/icons-react";
-import NextLink from "next/link";
 import type { ReactNode } from "react";
+import { PlatformLink } from "@/components/site/platform-link";
 import { Badge } from "@/components/ui/badge";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
@@ -106,10 +106,10 @@ export function DocCard({
       <h3 className="text-body font-semibold text-fg">{title}</h3>
       <div className="text-small text-fg-muted [&_code]:text-caption [&>p]:mt-0 [&>p]:text-small">{children}</div>
       {link && internal && (
-        <NextLink href={internal} className={linkClass}>
+        <PlatformLink href={internal} className={linkClass}>
           {link}
           <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
-        </NextLink>
+        </PlatformLink>
       )}
       {link && !internal && outside && (
         <a href={outside} target="_blank" rel="noopener" className={linkClass}>

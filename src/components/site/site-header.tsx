@@ -5,6 +5,7 @@ import { DOCS } from "@/content/docs/nav";
 import { en as copy } from "@/content/en";
 import { docHref, sectionHref } from "@/lib/docs-nav";
 import { getCurrentRelease } from "@/lib/release";
+import { PlatformLink } from "./platform-link";
 import { SiteMenu } from "./site-menu";
 import { SiteSearch } from "./site-search";
 import { ThemeToggle } from "./theme-toggle";
@@ -41,9 +42,9 @@ export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
             <ul className="flex items-center gap-7">
               {DOCS.map((group) => (
                 <li key={group.slug}>
-                  <NextLink href={sectionHref(group.slug)!} className="rounded-sm text-small font-medium text-fg-muted transition-colors hover:text-fg">
+                  <PlatformLink href={sectionHref(group.slug)!} className="rounded-sm text-small font-medium text-fg-muted transition-colors hover:text-fg">
                     {group.label}
-                  </NextLink>
+                  </PlatformLink>
                 </li>
               ))}
             </ul>

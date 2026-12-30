@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { openPage } from "./helpers";
 
 test("a sent message moves to the top and gets a written reply", { tag: "@smoke" }, async ({ page }) => {
-  await openPage(page, "/web/components/ai-chat/conversation");
+  await openPage(page, "/components/web/ai-chat/conversation");
   const demo = page.getByRole("figure", { name: /Type a message/ });
   const log = demo.getByRole("log");
   const field = demo.getByRole("textbox", { name: "Message" });
@@ -22,7 +22,7 @@ test("a sent message moves to the top and gets a written reply", { tag: "@smoke"
 });
 
 test("the conversation stays where the reader is and offers a way back", async ({ page }) => {
-  await openPage(page, "/web/components/ai-chat/conversation");
+  await openPage(page, "/components/web/ai-chat/conversation");
   const demo = page.getByRole("figure", { name: /Type a message/ });
   const log = demo.getByRole("log");
   const field = demo.getByRole("textbox", { name: "Message" });
@@ -41,7 +41,7 @@ test("the conversation stays where the reader is and offers a way back", async (
 });
 
 test("a suggestion starts an empty conversation", async ({ page }) => {
-  await openPage(page, "/web/components/ai-chat/conversation");
+  await openPage(page, "/components/web/ai-chat/conversation");
   const demo = page.getByRole("figure", { name: /An empty conversation/ });
   await demo.getByRole("button", { name: "Plan my week" }).click();
   await expect(demo.getByRole("log").locator("[data-from=user]")).toContainText("Plan my week");

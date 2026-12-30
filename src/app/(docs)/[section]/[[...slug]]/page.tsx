@@ -12,17 +12,22 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Badge } from "@/components/ui/badge";
+import { SlidingNav } from "@/components/site/motion";
 import { PageNav } from "@/components/ui/page-nav";
 import { DocCode } from "@/components/docs/code";
 import type { PageTags } from "@/components/docs/catalog";
 import { GeneratedBody } from "@/components/docs/generated";
 import { PlatformTabs } from "@/components/docs/platform-tabs";
+import { PageActions } from "@/components/docs/page-actions";
+import { PromptSection } from "@/components/docs/sections";
+import { PlatformLink } from "@/components/site/platform-link";
 import { DOC_CONTENT } from "@/content/docs";
 import { en as copy } from "@/content/en";
 import { getHeadings, hasNewLayout, isWritten } from "@/lib/docs";
 import { type DocEntry, getDocByHref, getPager, READY_DOCS } from "@/lib/docs-nav";
 import { cn } from "@/lib/cn";
 import { PLATFORM_LABELS } from "@/lib/platforms";
+import { getPageActions } from "@/lib/page-actions";
 import { pageSocial } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { InlineCode, useMDXComponents as getMDXComponents, WebPackages } from "@/mdx-components";
@@ -64,7 +69,7 @@ function PagerLink({ entry, direction, alone }: { entry: DocEntry; direction: "p
   // Figma `Pager`: the arrow sits on the outer edge and the text on the inner one (Previous reads right-aligned); on the
   // first and last page the one card fills the row.
   return (
-    <NextLink
+    <PlatformLink
       href={entry.href}
       rel={direction}
       className={`group flex items-center justify-between gap-3 rounded-lg border border-line px-5 py-4 transition-colors hover:border-line-strong hover:bg-surface ${prev ? "" : "flex-row-reverse"} ${alone ? "sm:col-span-2" : ""}`}
@@ -74,7 +79,7 @@ function PagerLink({ entry, direction, alone }: { entry: DocEntry; direction: "p
         <span className="text-caption text-fg-muted">{prev ? copy.docs.pager.prev : copy.docs.pager.next}</span>
         <span className="text-body font-medium text-link">{entry.label}</span>
       </span>
-    </NextLink>
+    </PlatformLink>
   );
 }
 
@@ -131,6 +136,7 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
           <h1 className="text-display-mobile text-balance text-fg md:text-display">{entry.title}</h1>
           {entry.description && <p className="text-body-lg text-pretty text-fg-muted">{entry.description}</p>}
           {entry.platform && <PlatformTabs href={entry.href} />}
+          {hasNewLayout(entry) && <PageActions {...await getPageActions(entry)} />}
         </header>
 
         {/* The new pages have no line above a heading, and its text sits closer to it. */}
@@ -141,6 +147,7 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
               components={{
                 code: (props: ComponentProps<"code">) => <InlineCode {...props} currentHref={entry.href} />,
                 pre: (props: ComponentProps<"pre">) => <DocCode {...props} page={entry.key} />,
+                PromptSection: () => <PromptSection entry={entry} h2={tags.h2} />,
                 WebPackages: () => <WebPackages page={entry.key} />,
               }}
             />
@@ -160,7 +167,9 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
       {headings.length > 0 && (
         <div className="contents wide:block wide:w-50 wide:shrink-0">
           <div className="wide:sticky wide:top-28 wide:flex wide:flex-col wide:gap-4">
-            <PageNav items={headings} label={copy.docs.onThisPage} />
+            <SlidingNav>
+              <PageNav items={headings} label={copy.docs.onThisPage} />
+            </SlidingNav>
             {/* Figma `Page actions`: the page's frame in the Lite file (once the file is public), then feedback and Discussions. */}
             <div className="hidden flex-col items-start gap-2 wide:flex">
               {figmaHref && (

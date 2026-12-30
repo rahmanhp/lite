@@ -9,10 +9,11 @@ import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import type { NavGroup, NavItem } from "@/lib/docs-nav";
 import { NAV_TREE } from "@/lib/nav-tree";
-import { type PlatformId, PLATFORMS } from "@/lib/platforms";
 import { SITE } from "@/lib/site";
+import { usePlatform } from "@/lib/use-platform";
+import { Collapse } from "./motion";
 import { NavIcon } from "./nav-icons";
-import { PlatformPicker, usePlatform } from "./platform-picker";
+import { PlatformPicker } from "./platform-picker";
 
 const t = copy.site.findPage;
 
@@ -23,15 +24,10 @@ const ECOSYSTEM = [
   { label: copy.home.ecosystem.fonts.title, href: SITE.ecosystem.liteFonts },
 ];
 
-const PLATFORM_SECTIONS = ["components", "blocks"];
-const PLATFORM_SHORT = Object.fromEntries(PLATFORMS.map(({ id, short }) => [id, short])) as Record<PlatformId, string>;
-
-/** The sections with what a platform has: how to set it up, its components and its blocks. */
-function groupsFor(platform: PlatformId): NavGroup[] {
-  const { setUp, components, blocks } = NAV_TREE.platforms[platform];
-  const own: Record<string, NavGroup> = { components, blocks };
-  return NAV_TREE.groups.map((group) => own[group.slug] ?? (group.slug === "get-started" ? { ...group, items: [...group.items, setUp] } : group));
-}
+/** Components and Blocks have no pages of their own here: they stand for the block of the picked platform. */
+const PLATFORM_AT = NAV_TREE.groups.findIndex((group) => group.slug === "components");
+const BEFORE = NAV_TREE.groups.slice(0, PLATFORM_AT);
+const AFTER = NAV_TREE.groups.slice(PLATFORM_AT + 2);
 
 function contains(item: NavItem, pathname: string): boolean {
   return item.href === pathname || item.items.some((child) => contains(child, pathname));
@@ -48,11 +44,11 @@ function filterItems(items: NavItem[], query: string): NavItem[] {
 
 const ROW = "flex min-h-9 items-center gap-3 rounded-md pr-3 text-small transition-colors";
 const CURRENT = "aria-[current=page]:bg-primary-subtle aria-[current=page]:text-link";
-/** Where the text of a row starts, by how deep it is. A page lines up with the names of the categories above it. */
-const INSET = ["pl-3", "pl-6", "pl-13"];
+/** Where the text of a row starts, by how deep it is. What is right under a section lines up with its name. */
+const INSET = ["pl-3", "pl-10", "pl-13"];
 const TEXT = ["font-medium text-fg", "text-fg-muted hover:text-fg", "text-fg-muted hover:text-fg"];
 
-type RowProps = { item: NavItem & { slug?: string }; pathname: string; level: number; forceOpen: boolean; badge?: string };
+type RowProps = { item: NavItem & { slug?: string }; pathname: string; level: number; forceOpen: boolean };
 
 /** Figma `Site / Sidebar Item`: 36px; Active is `primary-subtle` with `link` text. */
 function ItemLink({ item, pathname, level }: Omit<RowProps, "forceOpen">) {
@@ -62,9 +58,9 @@ function ItemLink({ item, pathname, level }: Omit<RowProps, "forceOpen">) {
         href={item.href!}
         prefetch={false}
         aria-current={item.href === pathname ? "page" : undefined}
-        // A page right under a section has no icon, so it lines up with the name of the section.
-        className={cn(ROW, "py-2 hover:bg-muted", CURRENT, level === 1 ? "pl-10" : INSET[level], TEXT[level])}
+        className={cn(ROW, "py-2 hover:bg-muted", CURRENT, INSET[level], TEXT[level])}
       >
+        {level === 0 && <NavIcon slug={item.slug!} className="size-4 shrink-0" />}
         {item.label}
       </NextLink>
     </li>
@@ -75,45 +71,50 @@ function ItemLink({ item, pathname, level }: Omit<RowProps, "forceOpen">) {
  * Figma `Site / Sidebar Group`: a section or a category with its icon. When it has a page of its own the name opens
  * that page and the arrow shows what is inside; otherwise the whole row does.
  */
-function Group({ item, pathname, level, forceOpen, badge }: RowProps) {
+function Group({ item, pathname, level, forceOpen }: RowProps) {
   const id = useId();
   const { label, href, items } = item;
-  const slug = item.slug ?? href!.split("/").at(-1)!;
   const active = href === pathname;
   const holdsCurrent = contains(item, pathname);
   const [open, setOpen] = useState(holdsCurrent);
+  const [moves, setMoves] = useState(false);
   // A new page in another section opens that section (the sidebar stays mounted between docs pages).
   const [seenPath, setSeenPath] = useState(pathname);
   if (seenPath !== pathname) {
     setSeenPath(pathname);
+    setMoves(false);
     if (holdsCurrent) setOpen(true);
   }
   const expanded = forceOpen || open;
   const Chevron = expanded ? ChevronDownStrokeIcon : ChevronRightStrokeIcon;
-  const toggle = { type: "button", "aria-expanded": expanded, "aria-controls": id, onClick: () => setOpen(!expanded) } as const;
+  const toggle = { type: "button", "aria-expanded": expanded, "aria-controls": id, onClick: () => {
+    setMoves(true);
+    setOpen(!expanded);
+  } } as const;
   const name = (
     <>
-      <NavIcon slug={slug} className="size-4 shrink-0" />
+      {/* Only the sections have an icon: a second one on every category is hard to scan. */}
+      {level === 0 && <NavIcon slug={item.slug!} className="size-4 shrink-0" />}
       <span className="flex-1">{label}</span>
-      {badge && <span className="rounded-full bg-muted px-2 py-0.5 text-caption font-normal text-fg-muted">{badge}</span>}
     </>
   );
   return (
     <li>
       {href ? (
-        <div className={cn("group/row relative flex items-center rounded-md transition-colors", active ? "bg-primary-subtle" : "hover:bg-muted")}>
+        // The 2px between the name and the arrow show that they are two buttons, each with its own hover.
+        <div className="flex items-stretch gap-0.5">
           <NextLink
             href={href}
             prefetch={false}
             aria-current={active ? "page" : undefined}
-            className={cn(ROW, "min-w-0 flex-1 py-2 pr-2", INSET[level], active ? "text-link" : TEXT[level], active && level === 0 && "font-medium")}
+            className={cn(ROW, "min-w-0 flex-1 rounded-r-none py-2 pr-2", INSET[level], active ? "bg-primary-subtle text-link" : cn("hover:bg-muted", TEXT[level]), active && level === 0 && "font-medium")}
           >
             {name}
           </NextLink>
           <button
             {...toggle}
             aria-label={copy.docs.catalog.show(label)}
-            className={cn("inline-flex size-9 shrink-0 items-center justify-center rounded-md hover:text-fg", active ? "text-link" : "text-fg-muted")}
+            className={cn("inline-flex w-9 shrink-0 cursor-pointer items-center justify-center rounded-r-md transition-colors", active ? "bg-primary-subtle text-link hover:text-fg" : "text-fg-muted hover:bg-muted hover:text-fg")}
           >
             <Chevron aria-hidden="true" className="size-4" />
           </button>
@@ -124,17 +125,18 @@ function Group({ item, pathname, level, forceOpen, badge }: RowProps) {
           <Chevron aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
         </button>
       )}
-      <ul id={id} hidden={!expanded} className="mt-0.5 flex flex-col gap-0.5">
-        {/* A closed group holds no links: the tree has over a thousand, too many to repeat in the HTML of every page. */}
-        {expanded &&
-          items.map((child) =>
+      {/* A closed group holds no links: the tree has over a thousand, too many to repeat in the HTML of every page. */}
+      <Collapse id={id} open={expanded} moves={moves && !forceOpen}>
+        <ul className="mt-0.5 flex flex-col gap-0.5">
+          {items.map((child) =>
             child.items.length > 0 ? (
               <Group key={child.href} item={child} pathname={pathname} level={level + 1} forceOpen={forceOpen} />
             ) : (
               <ItemLink key={child.href} item={child} pathname={pathname} level={level + 1} />
             ),
           )}
-      </ul>
+        </ul>
+      </Collapse>
     </li>
   );
 }
@@ -158,7 +160,8 @@ function EcosystemGroup({ links, forceOpen }: { links: { label: string; href: st
         <span className="flex-1">{copy.site.footer.columns.ecosystem}</span>
         <Chevron aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
       </button>
-      <ul id={id} hidden={!open} className="mt-0.5 flex flex-col gap-0.5">
+      <Collapse id={id} open={open} moves={!forceOpen}>
+      <ul className="mt-0.5 flex flex-col gap-0.5">
         {links.map((link) => (
           <li key={link.href}>
             <a
@@ -173,28 +176,39 @@ function EcosystemGroup({ links, forceOpen }: { links: { label: string; href: st
           </li>
         ))}
       </ul>
+      </Collapse>
     </li>
   );
 }
 
 /**
- * Figma `Site / Sidebar`: "Find a page" (focus with /) and the platform, then one collapsible group per docs
- * section, then the Lite ecosystem. Components and Blocks list what the picked platform has. The section of the current page starts open. Used inline above 1024px and inside the Nav Drawer up to 1024px.
+ * Figma `Site / Sidebar`: "Find a page" (focus with /), then one collapsible group per docs section, then the Lite
+ * ecosystem. Setup, Components and Blocks of the picked platform are one part between two lines, under the platform
+ * picker. The section of the current page starts open. Used inline above 1024px and inside the Nav Drawer up to 1024px.
  */
 export function DocsSidebar({ className }: { className?: string }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const platform = usePlatform();
-  const groups = groupsFor(platform);
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const q = query.trim().toLowerCase();
   const ecosystem = ECOSYSTEM.flatMap((link) => (link.href && (!q || link.label.toLowerCase().includes(q)) ? [{ label: link.label, href: link.href }] : []));
-  const shown = q
-    ? groups.flatMap((group) => {
-        const items = filterItems(group.items, q);
-        return items.length > 0 || group.label.toLowerCase().includes(q) ? [{ ...group, items: items.length > 0 ? items : group.items }] : [];
-      })
-    : groups;
+  const search = (groups: NavGroup[]) =>
+    q
+      ? groups.flatMap((group) => {
+          const items = filterItems(group.items, q);
+          return items.length > 0 || group.label.toLowerCase().includes(q) ? [{ ...group, items: items.length > 0 ? items : group.items }] : [];
+        })
+      : groups;
+  const { setUp, components, blocks } = NAV_TREE.platforms[platform];
+  const [before, own, after] = [BEFORE, [{ ...setUp, slug: "setup" }, components, blocks], AFTER].map(search);
+  const empty = before.length + own.length + after.length + ecosystem.length === 0;
+  const row = (group: NavGroup) =>
+    group.items.length > 0 ? (
+      <Group key={group.slug} item={group} pathname={pathname} level={0} forceOpen={q.length > 0} />
+    ) : (
+      <ItemLink key={group.slug} item={group} pathname={pathname} level={0} />
+    );
 
   // The current page can be far down a long category. Only the list scrolls, never the page.
   const list = useRef<HTMLDivElement>(null);
@@ -236,15 +250,22 @@ export function DocsSidebar({ className }: { className?: string }) {
         />
         <Shortcut keys="/" className="absolute top-1/2 right-2 -translate-y-1/2" />
       </div>
-      <PlatformPicker className="mx-5 my-3 w-auto shrink-0" />
-      <div ref={list} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-8">
-        {shown.length === 0 && ecosystem.length === 0 ? (
+      <div ref={list} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-3 pb-8">
+        {empty ? (
           <p className="px-3 py-2 text-small text-fg-muted">{t.empty}</p>
         ) : (
           <ul className="flex flex-col gap-1">
-            {shown.map((group) => (
-              <Group key={group.slug} item={group} pathname={pathname} level={0} forceOpen={q.length > 0} badge={PLATFORM_SECTIONS.includes(group.slug) ? PLATFORM_SHORT[platform] : undefined} />
-            ))}
+            {before.map(row)}
+            {/* What differs by platform is one part of its own, with the picker on top. */}
+            {(!q || own.length > 0) && (
+              <li className="my-2 border-y border-line py-4 first:mt-0 first:border-t-0 first:pt-0">
+                {!q && <PlatformPicker className="mb-2 w-full" />}
+                <ul aria-label={copy.docs.platform} className="flex flex-col gap-1">
+                  {own.map(row)}
+                </ul>
+              </li>
+            )}
+            {after.map(row)}
             {ecosystem.length > 0 ? <EcosystemGroup links={ecosystem} forceOpen={q.length > 0} /> : null}
           </ul>
         )}

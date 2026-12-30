@@ -4,11 +4,11 @@ import { openPage } from "./helpers";
 test("short and old URLs lead to the page", async ({ page }) => {
   for (const [from, to] of [
     ["/resources", "/resources/figma-kits"],
-    ["/components", "/web/components"],
-    ["/ios", "/ios/get-started"],
+    ["/components", "/components/web"],
+    ["/ios", "/setup/ios"],
     ["/get-started/overview", "/get-started"],
-    ["/components/web/button", "/web/components/actions/button"],
-    ["/blocks/authentication", "/web/blocks/authentication"],
+    ["/components/web/button", "/components/web/actions/button"],
+    ["/blocks/authentication", "/blocks/web/authentication"],
   ]) {
     await page.goto(from);
     await expect(page).toHaveURL(to);
@@ -16,7 +16,7 @@ test("short and old URLs lead to the page", async ({ page }) => {
 });
 
 test("another platform keeps the page, and the sidebar follows", { tag: "@smoke" }, async ({ page, isMobile }) => {
-  await openPage(page, "/web/components/forms/switch");
+  await openPage(page, "/components/web/forms/switch");
   if (isMobile) {
     await page.locator("main").getByRole("combobox", { name: "Platform" }).click();
     await page.getByRole("option", { name: "iOS and iPadOS" }).click();
@@ -24,7 +24,7 @@ test("another platform keeps the page, and the sidebar follows", { tag: "@smoke"
     await page.getByRole("navigation", { name: "Platforms" }).getByRole("link", { name: "iOS and iPadOS" }).click();
   }
   // A Switch is a Toggle on iOS.
-  await expect(page).toHaveURL("/ios/components/forms/toggle");
+  await expect(page).toHaveURL("/components/ios/forms/toggle");
   if (isMobile) return;
   const sidebar = page.getByRole("navigation", { name: "Docs" }).first();
   await expect(sidebar.getByRole("link", { name: "Toggle", exact: true })).toHaveAttribute("aria-current", "page");
@@ -35,21 +35,21 @@ test("another platform keeps the page, and the sidebar follows", { tag: "@smoke"
   await sidebar.getByRole("combobox", { name: "Platform" }).click();
   await page.getByRole("option", { name: "Android" }).click();
   await expect(page).toHaveURL("/foundations/color");
-  await expect(sidebar.getByRole("link", { name: /^Components/ })).toHaveAttribute("href", "/android/components");
+  await expect(sidebar.getByRole("link", { name: /^Components/ })).toHaveAttribute("href", "/components/android");
 });
 
 test("a category opens in place on the Components page", async ({ page }) => {
-  await openPage(page, "/web/components");
+  await openPage(page, "/components/web");
   const main = page.locator("main");
   await expect(main.getByRole("link", { name: "Checkbox", exact: true })).toHaveCount(0);
   await main.getByRole("button", { name: "Show Forms" }).click();
   await expect(main.getByRole("link", { name: "Checkbox", exact: true })).toBeVisible();
   await main.getByRole("link", { name: "Forms", exact: true }).click();
-  await expect(page).toHaveURL("/web/components/forms");
+  await expect(page).toHaveURL("/components/web/forms");
 });
 
 test("a native block shows its own code", async ({ page }) => {
-  await openPage(page, "/windows/blocks/authentication/sign-in");
+  await openPage(page, "/blocks/windows/authentication/sign-in");
   await expect(page.locator("main figure pre")).toContainText("LiteSignInBlock.xaml.cs");
 });
 
@@ -173,4 +173,32 @@ test("shortcut hints show only with a keyboard", async ({ page, isMobile }) => {
     await expect(html).toHaveAttribute("data-kbd", /^(mac|ctrl)$/);
     await expect(page.getByRole("button", { name: "Search the docs" }).locator("kbd")).toBeVisible();
   }
+});
+
+test("the picked platform stays on every page", { tag: "@smoke" }, async ({ page, isMobile }) => {
+  await openPage(page, "/components/ios/actions/button");
+  await expect.poll(async () => (await page.context().cookies()).find(({ name }) => name === "liteds-platform")?.value).toBe("ios");
+  // A page that all platforms share, loaded from scratch.
+  await openPage(page, "/resources/changelog");
+  if (!isMobile) {
+    const sidebar = page.getByRole("navigation", { name: "Docs" }).first();
+    await expect(sidebar.getByRole("combobox", { name: "Platform" })).toContainText("iOS and iPadOS");
+    await expect(sidebar.getByRole("link", { name: "Setup", exact: true })).toHaveAttribute("href", "/setup/ios");
+  }
+  for (const section of ["setup", "components", "blocks"]) {
+    await page.goto(`/${section}`);
+    await expect(page).toHaveURL(`/${section}/ios`);
+  }
+  // The address wins over the pick.
+  await page.goto("/components/web/actions/button");
+  await expect(page).toHaveURL("/components/web/actions/button");
+  await expect.poll(async () => (await page.context().cookies()).find(({ name }) => name === "liteds-platform")?.value).toBe("web");
+  await page.goto("/components");
+  await expect(page).toHaveURL("/components/web");
+});
+
+test("Home shows everything at once with less motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openPage(page, "/");
+  await expect(page.locator('[data-reveal="waits"]')).toHaveCount(0);
 });

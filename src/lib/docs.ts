@@ -43,11 +43,11 @@ function generatedHeadings(entry: DocEntry) {
     case "block-category":
       return [c.headings[entry.section.slug as "components" | "blocks"], ...(otherPlatforms(entry).length > 0 ? [c.elsewhere(entry.label)] : [])];
     case "component":
-      return hasNewLayout(entry) ? [t.install, t.props] : [t.install, t.example, t.props];
+      return hasNewLayout(entry) ? [t.install, copy.docs.prompt.title, t.props] : [t.install, t.example, t.props];
     default: {
       if (hasNewLayout(entry)) {
         const b = copy.docs.blockPage;
-        return [copy.docs.install.title, b.used, b.good, b.more];
+        return [copy.docs.install.title, b.used, b.good, copy.docs.prompt.title, b.more];
       }
       const more = inCategory(entry).length > 1 ? [t.more(entry.parents.at(-1)!.label)] : [];
       return entry.platform === "web" ? [t.preview, t.install, ...more] : [...(entry.platform === "react-native" ? [t.install] : []), t.code, ...more];
@@ -65,14 +65,15 @@ export function otherPlatforms(entry: DocEntry) {
 
 /**
  * Server only, at build time: the `## ` headings of a page's MDX file, for "On this page". Markdown inside a heading
- * (code, emphasis, links) is reduced to its text. The install box brings its own heading.
+ * (code, emphasis, links) is reduced to its text. The install box and the prompt bring their own heading.
  */
 export function getHeadings(entry: DocEntry): PageNavItem[] {
   if (!isWritten(entry)) return generatedHeadings(entry).map((label) => ({ id: headingId(label), label }));
   const key = entry.key;
   const source = fs.readFileSync(path.join(process.cwd(), "src/content/docs", `${key}.mdx`), "utf-8");
   const withoutCode = source.replace(/```[\s\S]*?```/g, "");
-  return [...withoutCode.matchAll(/^## (.+)$|^<InstallBox\b/gm)].map(([, raw = copy.docs.install.title]) => {
+  return [...withoutCode.matchAll(/^## (.+)$|^<(InstallBox|PromptSection)\b/gm)].map(([, heading, box]) => {
+    const raw = heading ?? (box === "InstallBox" ? copy.docs.install.title : copy.docs.prompt.title);
     const label = raw
       .replace(/`([^`]*)`/g, "$1")
       .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")

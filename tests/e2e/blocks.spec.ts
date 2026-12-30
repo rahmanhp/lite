@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("a block shows its preview, its own code and a copy button", { tag: "@smoke" }, async ({ page }) => {
-  await page.goto("/web/blocks/authentication/sign-up");
+  await page.goto("/blocks/web/authentication/sign-up");
   const frame = page.getByRole("region", { name: "Sign up", exact: true });
   await expect(frame.getByRole("heading", { name: "Create your account" })).toBeVisible();
   await expect(frame.getByRole("button", { name: "Copy Sign up code" })).toBeVisible();
@@ -13,7 +13,7 @@ test("a block shows its preview, its own code and a copy button", { tag: "@smoke
 });
 
 test("a block and every example follow the framework that was picked", async ({ page }) => {
-  await page.goto("/web/blocks/authentication/sign-up");
+  await page.goto("/blocks/web/authentication/sign-up");
   const frame = page.getByRole("region", { name: "Sign up", exact: true });
   await frame.getByRole("tab", { name: "Code" }).click();
   await frame.getByRole("tab", { name: "Astro" }).click();
@@ -24,7 +24,7 @@ test("a block and every example follow the framework that was picked", async ({ 
   await expect(frame.getByRole("tabpanel", { name: "Vue" })).toContainText('<script setup lang="ts">');
   expect(await page.evaluate(() => localStorage.getItem("liteds:framework"))).toBe("vue");
 
-  await page.goto("/web/components/actions/button");
+  await page.goto("/components/web/actions/button");
   const main = page.getByRole("main").getByRole("region", { name: /every button variant/ });
   await main.getByRole("tab", { name: "Code" }).click();
   await expect(main.getByRole("tab", { name: "Vue" })).toHaveAttribute("aria-selected", "true");
@@ -36,7 +36,7 @@ test("a block and every example follow the framework that was picked", async ({ 
 });
 
 test("the adaptive block follows the width of its canvas", async ({ page }) => {
-  await page.goto("/web/blocks/adaptive/list-detail");
+  await page.goto("/blocks/web/adaptive/list-detail");
   const frames = page.getByRole("group", { name: "Projects preview" });
   await expect(frames).toHaveCount(4);
   // Compact: list only. Medium and Expanded: list and detail side by side.

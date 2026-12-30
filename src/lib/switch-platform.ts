@@ -21,9 +21,9 @@ function pagesOf(platform: PlatformId) {
 export function onPlatform(pathname: string, platform: PlatformId): string | null {
   const from = platformOf(pathname);
   if (!from) return null;
-  const [, , section, category, slug] = pathname.split("/");
-  const root = `/${platform}/${section}`;
-  if (section === "get-started" || !category) return root;
+  const [, section, , category, slug] = pathname.split("/");
+  const root = `/${section}/${platform}`;
+  if (!category) return root;
   const urls = pagesOf(platform);
   if (slug) {
     const same = section === "components" ? SAME_CONTROL.find((names) => names[from] === slug) : undefined;

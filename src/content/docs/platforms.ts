@@ -3,10 +3,9 @@ import type { PlatformId } from "../../lib/platforms";
 type Lead = { description: (total: number) => string; figma?: string };
 
 /** The words of the pages that every platform has: how to set it up, its components and its blocks. */
-export const PLATFORM_PAGES: Record<PlatformId, { setUp: { label: string; title: string; description: string }; components: Lead; blocks: Lead }> = {
+export const PLATFORM_PAGES: Record<PlatformId, { setUp: { title: string; description: string }; components: Lead; blocks: Lead }> = {
   web: {
     setUp: {
-      label: "Set up the web",
       title: "Set up Lite for the web",
       description: "Run one command in a React, Vue, Svelte, Angular or Astro project, then add the components you need.",
     },
@@ -21,7 +20,6 @@ export const PLATFORM_PAGES: Record<PlatformId, { setUp: { label: string; title:
   },
   ios: {
     setUp: {
-      label: "Set up iOS and iPadOS",
       title: "Set up Lite for iOS and iPadOS",
       description: "Add one Swift package in Xcode and set the theme once. It needs iOS or iPadOS 16.",
     },
@@ -33,7 +31,6 @@ export const PLATFORM_PAGES: Record<PlatformId, { setUp: { label: string; title:
   },
   macos: {
     setUp: {
-      label: "Set up macOS",
       title: "Set up Lite for macOS",
       description: "Add one Swift package in Xcode and set the theme once. It needs macOS 13.",
     },
@@ -45,7 +42,6 @@ export const PLATFORM_PAGES: Record<PlatformId, { setUp: { label: string; title:
   },
   android: {
     setUp: {
-      label: "Set up Android",
       title: "Set up Lite for Android",
       description: "Add one Gradle dependency and wrap your app in the Lite theme. It needs Android 6 (API 23).",
     },
@@ -57,7 +53,6 @@ export const PLATFORM_PAGES: Record<PlatformId, { setUp: { label: string; title:
   },
   windows: {
     setUp: {
-      label: "Set up Windows",
       title: "Set up Lite for Windows",
       description: "Add one NuGet package and merge its resources in App.xaml. It needs the Windows App SDK with WinUI 3.",
     },
@@ -69,7 +64,6 @@ export const PLATFORM_PAGES: Record<PlatformId, { setUp: { label: string; title:
   },
   "react-native": {
     setUp: {
-      label: "Set up React Native",
       title: "Set up Lite for React Native and Expo",
       description: "Run one command in an Expo or React Native app, then add the components you need. It needs no Tailwind CSS.",
     },

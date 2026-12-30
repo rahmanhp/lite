@@ -37,7 +37,7 @@ export async function DocCode({ children, page }: { children?: ReactNode; page?:
 }
 
 /** The file with the example of a framework for a page, when there is one. */
-function exampleOf(id: Framework, page: string) {
+export function exampleOf(id: Framework, page: string) {
   const { examples, extension } = FRAMEWORKS[id];
   const file = examples && path.join(/*turbopackIgnore: true*/ process.cwd(), examples, `${path.basename(page)}.${extension}`);
   return file && existsSync(file) ? file : null;

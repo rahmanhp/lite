@@ -113,7 +113,7 @@ export const buttonPreview = {
   },
 } as const;
 
-type BlockPage = { parts: PreviewPart[]; good: string[] };
+type BlockPage = { parts: PreviewPart[]; good: string[]; /** The end of the prompt: what to connect it to, then the rules to keep. */ prompt: { place: string; rules: string } };
 
 /** The blocks whose page has the new layout, with what their preview and "Good to know" say. */
 export const blockPages: Record<string, BlockPage> = {
@@ -133,7 +133,51 @@ export const blockPages: Record<string, BlockPage> = {
       "Errors sit next to the field they belong to.",
       "The block holds the look. You connect it to your own sign-in.",
     ],
+    prompt: { place: "Put it on the page I name next and connect it to my auth.", rules: "Keep one primary button. Show errors next to their field." },
   },
 };
 
 export const blockHint = "Hover a part to see which component it is. Click it to open its page.";
+
+/** The rules at the end of the prompt of a component page, by component and platform. */
+export const promptRules: Record<string, Record<PlatformId, string>> = {
+  button: {
+    web: "Variants: primary, secondary, ghost, danger. Sizes: sm, md, lg.\nUse one primary button per view.",
+    "react-native": "Variants: primary, secondary, ghost, danger. Sizes: sm, md, lg.\nUse one primary button per screen.",
+    ios: "Styles: filled, tinted, bordered, plain. Set role: .destructive when it deletes something.\nUse one filled button per screen.",
+    macos: "Styles: default, bordered, plain. Set role: .destructive when it deletes something.\nUse one default button per window or dialog.",
+    android: "Variants: Filled, Tonal, Outlined, Text. Set destructive = true when it deletes something.\nUse one filled button per screen.",
+    windows: "Styles: AccentButtonStyle, the standard style, SubtleButtonStyle.\nUse one accent button per view.",
+  },
+};
+
+const PLACE = "Put it where I describe next and connect it to real logic.";
+
+/**
+ * What someone pastes into an AI agent to add a component or a block. `{framework}` becomes the picked framework.
+ * `code` is an example, for the platforms that take Lite as a package.
+ */
+export function promptFor({ name, slug, platform, block, rules, setup, docs, code }: { name: string; slug: string; platform: PlatformId; block?: { place: string }; rules: string; setup: string; docs: string; code: string }) {
+  const cli = platform === "web" || platform === "react-native";
+  const project = { web: "{framework} project", "react-native": "React Native app", ios: "iOS app (SwiftUI)", macos: "macOS app (SwiftUI)", android: "Android app (Jetpack Compose)", windows: "Windows app (WinUI 3)" }[platform];
+  const pack = {
+    ios: "the Swift package https://github.com/rahmanhp/lite with its product LiteDSComponents",
+    macos: "the Swift package https://github.com/rahmanhp/lite with its product LiteDSComponents",
+    android: "the Gradle dependency io.github.rahmanhp:liteds-components",
+    windows: "the NuGet package LiteDS.Components",
+  };
+  const steps = cli
+    ? [
+        `From the project root, run: npx @liteds/cli add ${block ? "block-" : ""}${slug}\n   If Lite is not set up yet, run npx @liteds/cli init first.`,
+        `Import it from @/components/${block ? "blocks" : "ui"}/${slug}.`,
+        block?.place ?? PLACE,
+      ]
+    : [`Add ${pack[platform as keyof typeof pack]}, if it is not there yet.\n   How to set it up: ${setup}`, "Write it as in the example below.", block?.place ?? PLACE];
+  return [
+    `Add the Lite ${name}${block ? " block" : ""} to my ${project}.`,
+    steps.map((step, i) => `${i + 1}. ${step}`).join("\n"),
+    rules,
+    ...(cli ? [] : [`Example:\n${code}`]),
+    `Docs: ${docs}`,
+  ].join("\n\n");
+}

@@ -1,8 +1,9 @@
 import { ArrowRightStrokeIcon } from "@liteds/icons-react";
-import NextLink from "next/link";
 import type { ReactNode } from "react";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
+import { Reveal } from "../motion";
+import { PlatformLink } from "../platform-link";
 
 /** Page gutters of the Home (Figma: 80px at 1440, 32px on tablets, 20px on phones), centered at 1440px. */
 export const GUTTER = "mx-auto w-full max-w-360 px-5 md:px-8 xl:px-20";
@@ -32,7 +33,7 @@ export function HomeSection({
 }) {
   return (
     <section aria-labelledby={`${id}-title`} className={cn(GUTTER, "flex flex-col gap-12 pt-24 lg:pt-32", className)}>
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex max-w-190 flex-col gap-4">
           <p className="text-small font-medium text-link">{eyebrow}</p>
           <h2 id={`${id}-title`} className={SECTION_TITLE}>
@@ -41,8 +42,8 @@ export function HomeSection({
           {lead && <p className="text-body-lg text-pretty text-fg-muted">{lead}</p>}
         </div>
         {aside}
-      </div>
-      {children}
+      </Reveal>
+      <Reveal delay={80}>{children}</Reveal>
     </section>
   );
 }
@@ -63,9 +64,9 @@ export function ArrowLink({ href, children, external, className }: { href: strin
       <span className="sr-only"> {copy.footer.newTab}</span>
     </a>
   ) : (
-    <NextLink href={href} className={classes}>
+    <PlatformLink href={href} className={classes}>
       {content}
-    </NextLink>
+    </PlatformLink>
   );
 }
 

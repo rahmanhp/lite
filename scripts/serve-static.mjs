@@ -14,8 +14,15 @@ const root = path.resolve("out");
 if (!fs.existsSync(root)) throw new Error("No out/ folder. Run `npm run build` first.");
 
 const { redirects = [], rewrites = [] } = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
-/** `:name(a|b)` in a source is one path segment out of a list, and `:name` in the destination is what it was. */
-const patterns = redirects.map((one) => ({ ...one, match: new RegExp(`^${one.source.replace(/:(\w+)\(([^)]+)\)/g, "(?<$1>$2)")}$`) }));
+/**
+ * `:name(a|b)` in a source is one path segment out of a list, `/:path*` is the rest, and `:name` in the destination is
+ * what it was. `has` asks for a cookie and names a part of it.
+ */
+const patterns = redirects.map((one) => ({
+  ...one,
+  match: new RegExp(`^${one.source.replace(/:(\w+)\(([^)]+)\)/g, "(?<$1>$2)").replace(/\/:(\w+)\*/g, "(?:/(?<$1>.*))?")}$`),
+  cookie: one.has && { key: one.has[0].key, value: new RegExp(`^${one.has[0].value}$`) },
+}));
 const rewriteTo = new Map(rewrites.map((one) => [one.source, one.destination]));
 
 const TYPES = {
@@ -46,9 +53,10 @@ http
       response.writeHead(400).end();
       return;
     }
-    const redirect = patterns.find((one) => one.match.test(pathname));
+    const cookies = Object.fromEntries((request.headers.cookie ?? "").split("; ").map((one) => one.split("=")));
+    const redirect = patterns.find((one) => one.match.test(pathname) && (!one.cookie || one.cookie.value.test(cookies[one.cookie.key] ?? "")));
     if (redirect) {
-      const parts = redirect.match.exec(pathname).groups ?? {};
+      const parts = { ...redirect.match.exec(pathname).groups, ...redirect.cookie?.value.exec(cookies[redirect.cookie.key]).groups };
       const location = redirect.destination.replace(/:(\w+)/g, (_, name) => parts[name]);
       response.writeHead(redirect.permanent ? 308 : 307, { Location: location }).end();
       return;

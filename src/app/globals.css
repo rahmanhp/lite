@@ -22,3 +22,31 @@ html {
   --liteds-code-token-inserted: var(--color-success);
   --liteds-code-token-deleted: var(--color-danger);
 }
+
+/* Site only: the headline of Home. The icons move for less than 5 seconds, so nobody has to stop them. */
+@theme {
+  --animate-hero-line: hero-line var(--duration-spring-gentle) var(--ease-out) both;
+  --animate-hero-icon: hero-icon 2.2s var(--ease-in-out) 600ms 2;
+
+  @keyframes hero-line {
+    from {
+      top: 0.25em;
+      opacity: 0;
+    }
+  }
+
+  @keyframes hero-icon {
+    25% {
+      transform: translateY(-14%) rotate(-6deg);
+    }
+
+    75% {
+      transform: translateY(14%) rotate(6deg);
+    }
+  }
+}
+
+/* Site only: the copy icon of a code box pops into its check. */
+button[aria-label="Copied"] svg {
+  animation: var(--animate-spring-in);
+}

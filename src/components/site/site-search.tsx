@@ -15,7 +15,7 @@ import type { NavItem } from "@/lib/docs-nav";
 import { NAV_TREE } from "@/lib/nav-tree";
 import { PLATFORM_LABELS, type PlatformId, PLATFORMS } from "@/lib/platforms";
 import type { PageNavItem } from "@/components/ui/page-nav";
-import { usePlatform } from "./platform-picker";
+import { usePlatform } from "@/lib/use-platform";
 import { Shortcut } from "./shortcut";
 
 const t = copy.site.search;
@@ -34,7 +34,7 @@ function allPages() {
     ...flatten(NAV_TREE.groups.filter((group) => !["components", "blocks"].includes(group.slug)), []),
     ...PLATFORMS.flatMap(({ id }) => {
       const { setUp, components, blocks } = NAV_TREE.platforms[id];
-      return [...flatten([setUp], [NAV_TREE.groups[0].label], id), ...flatten([components, blocks], [], id)];
+      return [...flatten([setUp, components, blocks], [], id)];
     }),
   ];
   return pages;
@@ -51,7 +51,7 @@ const LIMIT = 30;
 export function findPages(query: string, platform: PlatformId, sections: Record<string, PageNavItem[]> | null): Result[] {
   const all = allPages();
   const own = (page: Result) => !page.platform || page.platform === platform;
-  if (!query) return all.filter((page) => own(page) && page.trail.split(" / ").length < 2 && !(page.platform && page.trail && page.trail !== NAV_TREE.groups[0].label));
+  if (!query) return all.filter((page) => own(page) && page.trail.split(" / ").length < 2 && !(page.platform && page.trail));
   const found: { result: Result; score: number }[] = [];
   for (const page of all) {
     const near = own(page) ? 1 : 0.6;

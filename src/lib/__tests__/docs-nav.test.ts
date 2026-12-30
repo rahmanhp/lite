@@ -42,17 +42,17 @@ describe("docs registry", () => {
   });
 
   it("puts the platform first in a URL, then the path of the breadcrumb", () => {
-    expect(docHref("components/web/button")).toBe("/web/components/actions/button");
-    expect(docHref("blocks/ios/sign-in")).toBe("/ios/blocks/authentication/sign-in");
-    expect(docHref("get-started/android")).toBe("/android/get-started");
+    expect(docHref("components/web/button")).toBe("/components/web/actions/button");
+    expect(docHref("blocks/ios/sign-in")).toBe("/blocks/ios/authentication/sign-in");
+    expect(docHref("get-started/android")).toBe("/setup/android");
     expect(docHref("foundations")).toBe("/foundations");
     expect(docHref("resources/not-a-page")).toBeNull();
     expect(getDoc("components/web/button")!.parents).toEqual([
-      { label: "Components", href: "/web/components" },
-      { label: "Actions", href: "/web/components/actions" },
+      { label: "Components", href: "/components/web" },
+      { label: "Actions", href: "/components/web/actions" },
     ]);
     expect(sectionHref("tools")).toBe("/tools");
-    expect(sectionHref("components")).toBe("/web/components");
+    expect(sectionHref("components")).toBe("/components/web");
     expect(sectionHref("resources")).toBe("/resources/figma-kits");
   });
 
@@ -65,7 +65,7 @@ describe("docs registry", () => {
   it("orders Previous and Next by the sidebar and stays on the platform", () => {
     expect(getPager(READY_DOCS[0]).prev).toBeNull();
     const { prev, next } = getPager(getDoc("components/android/button")!);
-    expect(prev?.href).toBe("/android/components/actions");
+    expect(prev?.href).toBe("/components/android/actions");
     expect(next?.platform).toBe("android");
     for (const entry of READY_DOCS.filter((one) => one.platform)) {
       const { prev, next } = getPager(entry);
@@ -116,15 +116,15 @@ describe("categories", () => {
 
 describe("another platform", () => {
   it("keeps the same page, also under another name", () => {
-    expect(onPlatform("/web/components/actions/button", "ios")).toBe("/ios/components/actions/button");
-    expect(onPlatform("/web/components/forms/switch", "ios")).toBe("/ios/components/forms/toggle");
-    expect(onPlatform("/web/blocks/authentication/sign-in", "windows")).toBe("/windows/blocks/authentication/sign-in");
-    expect(onPlatform("/web/get-started", "android")).toBe("/android/get-started");
+    expect(onPlatform("/components/web/actions/button", "ios")).toBe("/components/ios/actions/button");
+    expect(onPlatform("/components/web/forms/switch", "ios")).toBe("/components/ios/forms/toggle");
+    expect(onPlatform("/blocks/web/authentication/sign-in", "windows")).toBe("/blocks/windows/authentication/sign-in");
+    expect(onPlatform("/setup/web", "android")).toBe("/setup/android");
   });
 
   it("falls back to the category and then to all of them", () => {
-    expect(onPlatform("/web/components/actions/link", "ios")).toBe("/ios/components/actions");
-    expect(onPlatform("/web/components/layout", "ios")).toBe("/ios/components");
+    expect(onPlatform("/components/web/actions/link", "ios")).toBe("/components/ios/actions");
+    expect(onPlatform("/components/web/layout", "ios")).toBe("/components/ios");
     expect(onPlatform("/foundations/color", "ios")).toBeNull();
   });
 
@@ -142,7 +142,10 @@ describe("another platform", () => {
 describe("redirects", () => {
   /** Where an address ends up, the way Vercel reads `vercel.json`. */
   const follow = (from: string) => {
-    for (const { source, destination } of docsRedirects()) {
+    for (const one of docsRedirects()) {
+      // The ones with a cookie are for people who picked a platform before.
+      if ("has" in one) continue;
+      const { source, destination } = one;
       const match = new RegExp(`^${source.replace(/:(\w+)\(([^)]+)\)/g, "(?<$1>$2)")}$`).exec(from);
       if (match) return destination.replace(/:(\w+)/g, (_, name: string) => match.groups![name]);
     }
@@ -150,10 +153,10 @@ describe("redirects", () => {
   };
 
   it("keep every address of 0.0.2 working", () => {
-    expect(follow("/components/web/button")).toBe("/web/components/actions/button");
-    expect(follow("/components/ios")).toBe("/ios/components");
-    expect(follow("/components/overview")).toBe("/web/components");
-    expect(follow("/blocks/authentication")).toBe("/web/blocks/authentication");
+    expect(follow("/components/web/button")).toBe("/components/web/actions/button");
+    expect(follow("/components/overview")).toBe("/components");
+    expect(follow("/components")).toBe("/components/web");
+    expect(follow("/blocks/authentication")).toBe("/blocks/web/authentication");
     expect(follow("/get-started/overview")).toBe("/get-started");
     for (const [platform, pages] of Object.entries(COMPONENTS)) {
       for (const { slug } of pages) expect(follow(`/components/${platform}/${slug}`)).toBe(docHref(`components/${platform}/${slug}`));
@@ -162,7 +165,13 @@ describe("redirects", () => {
 
   it("lead to pages that exist and never hide one", () => {
     for (const entry of READY_DOCS) expect(follow(entry.href), entry.href).toBeNull();
-    for (const { destination } of docsRedirects().filter((one) => !one.destination.includes(":"))) expect(getDocByHref(destination), destination).not.toBeNull();
+    for (const { destination } of docsRedirects().filter((one) => !one.destination.includes(":"))) expect(getDocByHref(follow(destination) ?? destination), destination).not.toBeNull();
+  });
+
+  it("send the addresses with the platform first to the new ones", () => {
+    expect(follow("/ios")).toBe("/setup/ios");
+    expect(follow("/ios/get-started")).toBe("/setup/ios");
+    expect(follow("/android/blocks")).toBe("/blocks/android");
   });
 });
 

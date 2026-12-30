@@ -8,7 +8,7 @@ import { PREVIEWS } from "@/components/docs/previews";
 import { categoriesOf, getDoc, READY_DOCS } from "@/lib/docs-nav";
 import { drawingOf } from "@/lib/platforms";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/macos/components", useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/components/macos", useRouter: () => ({ push: vi.fn() }) }));
 afterEach(cleanup);
 
 describe("component catalog", () => {
@@ -22,7 +22,7 @@ describe("component catalog", () => {
   it("hides the drawing from assistive tech and names the tile", () => {
     render(<EntryTiles entries={[getDoc("components/ios/toggle")!]} />);
     const link = screen.getByRole("link", { name: "Toggle" });
-    expect(link).toHaveAttribute("href", "/ios/components/forms/toggle");
+    expect(link).toHaveAttribute("href", "/components/ios/forms/toggle");
     expect(link.querySelector("[aria-hidden='true'][inert]")).not.toBeNull();
   });
 
@@ -38,11 +38,11 @@ describe("component catalog", () => {
   });
 
   it("links the same page on every platform and marks the current one", () => {
-    render(<PlatformTabs href="/macos/components/actions/button" />);
+    render(<PlatformTabs href="/components/macos/actions/button" />);
     const tabs = within(screen.getByRole("navigation", { name: "Platforms" }));
     expect(tabs.getAllByRole("link")).toHaveLength(6);
     expect(tabs.getByRole("link", { name: "macOS" })).toHaveAttribute("aria-current", "page");
-    expect(tabs.getByRole("link", { name: "Web" })).toHaveAttribute("href", "/web/components/actions/button");
+    expect(tabs.getByRole("link", { name: "Web" })).toHaveAttribute("href", "/components/web/actions/button");
     expect(tabs.getByRole("link", { name: "Web" })).not.toHaveAttribute("aria-current");
   });
 });

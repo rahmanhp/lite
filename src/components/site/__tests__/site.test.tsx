@@ -33,15 +33,15 @@ describe("DocsSidebar", () => {
   });
 
   it("lists the components of the platform of the page and remembers it", () => {
-    at.pathname = "/android/components/actions/button";
+    at.pathname = "/components/android/actions/button";
     const { unmount } = render(<DocsSidebar />);
     expect(screen.getByRole("combobox", { name: "Platform" })).toHaveTextContent("Android");
     expect(screen.getByRole("link", { name: "Button" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "Actions" })).toHaveAttribute("href", "/android/components/actions");
+    expect(screen.getByRole("link", { name: "Actions" })).toHaveAttribute("href", "/components/android/actions");
     unmount();
     at.pathname = "/foundations";
     render(<DocsSidebar />);
-    expect(screen.getByRole("link", { name: /^Components/ })).toHaveAttribute("href", "/android/components");
+    expect(screen.getByRole("link", { name: /^Components/ })).toHaveAttribute("href", "/components/android");
   });
 
   it("focuses Find a page with /", async () => {
@@ -57,15 +57,15 @@ describe("DocsSidebar", () => {
 
 describe("search", () => {
   it("puts the page of the picked platform first", () => {
-    expect(findPages("button", "web", null)[0].href).toBe("/web/components/actions/button");
-    expect(findPages("button", "ios", null)[0].href).toBe("/ios/components/actions/button");
-    expect(findPages("sign in", "macos", null)[0].href).toBe("/macos/blocks/authentication/sign-in");
+    expect(findPages("button", "web", null)[0].href).toBe("/components/web/actions/button");
+    expect(findPages("button", "ios", null)[0].href).toBe("/components/ios/actions/button");
+    expect(findPages("sign in", "macos", null)[0].href).toBe("/blocks/macos/authentication/sign-in");
     expect(findPages("color", "web", null)[0].href).toBe("/foundations/color");
   });
 
   it("finds the sections inside a page, and nothing for nonsense", () => {
-    const sections = { "/web/components/actions/button": [{ id: "loading-state", label: "Loading state" }] };
-    expect(findPages("loading state", "web", sections).map((one) => one.href)).toContain("/web/components/actions/button#loading-state");
+    const sections = { "/components/web/actions/button": [{ id: "loading-state", label: "Loading state" }] };
+    expect(findPages("loading state", "web", sections).map((one) => one.href)).toContain("/components/web/actions/button#loading-state");
     expect(findPages("zzzzqq", "web", sections)).toEqual([]);
   });
 });

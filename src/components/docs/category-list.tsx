@@ -3,8 +3,8 @@
 import { ArrowRightStrokeIcon, ChevronDownStrokeIcon, ChevronRightStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
 import { type ReactNode, useEffect, useId, useState } from "react";
-import { NavIcon } from "@/components/site/nav-icons";
 import { en as copy } from "@/content/en";
+import { Collapse } from "@/components/site/motion";
 import { BlockThumb } from "./block-thumb";
 import { Tile, TileGrid } from "./tile";
 
@@ -46,7 +46,6 @@ export function CategoryList({ kind, platform, categories, children }: ListProps
         return (
           <li key={slug}>
             <div className="flex items-center gap-3 pr-2 pl-4">
-              <NavIcon slug={slug} className="size-4 shrink-0 text-fg-muted" />
               <h3 className="min-w-0 flex-1">
                 <NextLink href={href} prefetch={false} className="group inline-flex items-center gap-2 rounded-sm py-3 text-body text-fg underline-offset-4 hover:underline">
                   {label}
@@ -65,9 +64,7 @@ export function CategoryList({ kind, platform, categories, children }: ListProps
                 <Chevron aria-hidden="true" className="size-4" />
               </button>
             </div>
-            <div id={`${id}-${slug}`} hidden={!shown} className="px-4 pb-4">
-              {shown && (
-                <>
+            <Collapse id={`${id}-${slug}`} open={shown} moves className="px-4 pb-4">
                   {i === 0 ? (
                     children
                   ) : (
@@ -85,9 +82,7 @@ export function CategoryList({ kind, platform, categories, children }: ListProps
                       <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
                     </NextLink>
                   )}
-                </>
-              )}
-            </div>
+            </Collapse>
           </li>
         );
       })}

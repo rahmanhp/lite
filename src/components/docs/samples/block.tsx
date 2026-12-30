@@ -10,7 +10,7 @@ import { highlight } from "@/lib/highlight";
 import { BlockCode, BlockCopyButton } from "../block-code";
 import { EntryTiles, type PageTags } from "../catalog";
 import { PreviewFrame } from "../preview-frame";
-import { Check, CheckList, InstallBox, UsedChips } from "../sections";
+import { Check, CheckList, InstallBox, PromptSection, UsedChips } from "../sections";
 
 /** How many other blocks of the category the page shows; the category page has them all. */
 const MORE = 3;
@@ -59,6 +59,7 @@ export async function WebBlockBody({ entry, tags: { h2: H2, p: P } }: { entry: D
           <Check key={line}>{line}</Check>
         ))}
       </CheckList>
+      <PromptSection entry={entry} h2={H2} />
       <H2>{t.more}</H2>
       <P>{t.moreText(entry.parents.at(-1)!.label)}</P>
       <EntryTiles entries={inCategory(entry).filter((one) => one !== entry).slice(0, MORE)} className="mt-5" />

@@ -1,6 +1,6 @@
 /**
- * The platforms of the Components and Blocks pages, in the order of the picker. `id` is the first part of their URLs
- * (`/android/components/actions/button`) and the folder of their MDX files; `short` is for a badge. Client components import this file, so keep
+ * The platforms of the Components and Blocks pages, in the order of the picker. `id` is in their URLs after the section
+ * (`/components/android/actions/button`) and the folder of their MDX files; `short` is for a badge. Client components import this file, so keep
  * it small.
  */
 export const PLATFORMS = [
@@ -19,14 +19,17 @@ export const PLATFORM_LABELS = Object.fromEntries(PLATFORMS.map(({ id, label }) 
 
 export const isPlatform = (value: string | undefined): value is PlatformId => PLATFORM_IDS.includes(value as PlatformId);
 
+/** The parts of the site that differ by platform. Alone, such as `/components`, they open the last platform someone looked at. */
+export const PLATFORM_SECTIONS = ["setup", "components", "blocks"];
+
 /** The platform of a URL, or null on a page that is the same for all of them. */
 export function platformOf(pathname: string | null): PlatformId | null {
-  const first = pathname?.split("/")[1];
-  return isPlatform(first) ? first : null;
+  const [, section, platform] = pathname?.split("/") ?? [];
+  return PLATFORM_SECTIONS.includes(section) && isPlatform(platform) ? platform : null;
 }
 
-/** The last platform someone looked at, for the sidebar on pages that have none. */
-export const PLATFORM_STORAGE_KEY = "liteds:platform";
+/** The last platform someone looked at, kept for a year. A cookie, because `vercel.json` reads it to open `/components`. */
+export const PLATFORM_COOKIE = "liteds-platform";
 
 /**
  * The same control under other names, for people who change the platform on its page. Without an entry here, a page leads

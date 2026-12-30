@@ -8,6 +8,7 @@ import {
   StarStrokeIcon,
 } from "@liteds/icons-react";
 import type { ReactNode } from "react";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import { docHref } from "@/lib/docs-nav";
@@ -101,8 +102,9 @@ export function Foundations() {
         {t.cards.map((card, i) => (
           <li
             key={card.id}
-            className={cn("flex min-w-0 flex-col gap-4 rounded-xl border border-line bg-surface p-3 pb-6", i < 6 ? "lg:col-span-2" : "lg:col-span-3")}
+            className={cn("flex min-w-0", i < 6 ? "lg:col-span-2" : "lg:col-span-3")}
           >
+            <SpotlightCard className="min-w-0 flex-1 rounded-xl bg-surface p-3 pb-6">
             <div aria-hidden="true" className="flex h-45 items-center justify-center overflow-hidden rounded-lg border border-line bg-bg px-4">
               {PICTURES[card.id]}
             </div>
@@ -114,6 +116,7 @@ export function Foundations() {
                 <span className="sr-only"> {card.title}</span>
               </ArrowLink>
             </div>
+            </SpotlightCard>
           </li>
         ))}
       </ul>

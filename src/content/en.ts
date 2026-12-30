@@ -139,6 +139,27 @@ export const en = {
       open: (name: string) => `Open ${name}`,
       copyBlock: (title: string) => `Copy ${title} code`,
     },
+    /** The buttons under the title and the Prompt section. */
+    actions: {
+      label: "Page actions",
+      prompt: "Copy prompt",
+      code: "Copy code",
+      page: "Copy page",
+      copied: "Copied",
+      failed: "Could not copy. Try again.",
+      openIn: "Open in",
+      openWith: (app: string) => `Open the prompt in ${app}`,
+      openedWith: (app: string) => `The prompt is copied too, in case ${app} opens empty.`,
+      apps: { claude: "Claude", chatgpt: "ChatGPT", cursor: "Cursor", v0: "v0" },
+      share: "Share",
+      link: "Copy link",
+      networks: { x: "X", linkedin: "LinkedIn", reddit: "Reddit", whatsapp: "WhatsApp", telegram: "Telegram", facebook: "Facebook" },
+    },
+    prompt: {
+      title: "Prompt",
+      component: (name: string) => `Paste it into your AI agent. It adds ${name} and puts it in place.`,
+      block: "Paste it into your AI agent. It installs the block and puts it in place.",
+    },
     /** The install box under the preview. `package` is the line under the command, before the package name. */
     install: { title: "Install", package: "Also in the package", manager: "Package manager" },
     /** Column names of the tables on a component page. */

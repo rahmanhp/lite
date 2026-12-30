@@ -5,7 +5,7 @@ import { DOCS, type DocPage, type DocSection } from "../content/docs/nav";
 import available from "../content/docs/platform-items.json";
 import { PLATFORM_PAGES } from "../content/docs/platforms";
 import { blocks } from "../content/blocks";
-import { PLATFORM_LABELS, PLATFORMS, type PlatformId } from "./platforms";
+import { PLATFORM_COOKIE, PLATFORM_LABELS, PLATFORM_SECTIONS, PLATFORMS, type PlatformId } from "./platforms";
 
 export type DocKind = "page" | "components" | "blocks" | "component-category" | "block-category" | "component" | "block";
 
@@ -17,7 +17,7 @@ export type DocEntry = {
    * code. A category has its URL without the first slash.
    */
   key: string;
-  /** `/web/components/actions/button` */
+  /** `/components/web/actions/button` */
   href: string;
   kind: DocKind;
   section: DocSection;
@@ -63,7 +63,7 @@ function componentsOf(platform: PlatformId): Omit<DocPage, "ready" | "pages">[] 
 
 function componentPages(platform: PlatformId): DocEntry[] {
   const section = sectionOf("components");
-  const root = `/${platform}/components`;
+  const root = `/components/${platform}`;
   const pages = componentsOf(platform);
   const base = { section, platform };
   const up = [{ label: section.label, href: root }];
@@ -97,7 +97,7 @@ function componentPages(platform: PlatformId): DocEntry[] {
 
 function blockPages(platform: PlatformId): DocEntry[] {
   const section = sectionOf("blocks");
-  const root = `/${platform}/blocks`;
+  const root = `/blocks/${platform}`;
   const have: string[] = available.blocks[platform];
   const base = { section, platform };
   const up = [{ label: section.label, href: root }];
@@ -140,21 +140,24 @@ export function blockLine(slug: string) {
   return header[1];
 }
 
-/** How to set Lite up on a platform: `/android/get-started`. It has no place of its own in the breadcrumb but Get Started. */
+/** Its name in the sidebar. The title of the page says for which platform it is. */
+const PLATFORM_SETUP = "Setup";
+
+/** How to set Lite up on a platform: `/setup/android`. The sidebar has it above Components and Blocks. */
 function setUpPage(platform: PlatformId): DocEntry {
   const section = sectionOf("get-started");
-  const { label, title, description } = PLATFORM_PAGES[platform].setUp;
+  const { title, description } = PLATFORM_PAGES[platform].setUp;
   return {
     key: `get-started/${platform}`,
-    href: `/${platform}/get-started`,
+    href: `/setup/${platform}`,
     kind: "page",
     section,
     slug: platform,
-    label,
+    label: PLATFORM_SETUP,
     title,
     description,
     platform,
-    parents: [{ label: section.label, href: "/get-started" }],
+    parents: [],
   };
 }
 
@@ -164,7 +167,8 @@ const AFTER = DOCS.slice(first).filter((section) => !section.platform);
 
 /** The pages in sidebar order as someone sees them who picked this platform. */
 const orderFor = (platform: PlatformId): DocEntry[] => [
-  ...BEFORE.flatMap((section) => (section.slug === "get-started" ? [...sectionPages(section), setUpPage(platform)] : sectionPages(section))),
+  ...BEFORE.flatMap(sectionPages),
+  setUpPage(platform),
   ...componentPages(platform),
   ...blockPages(platform),
   ...AFTER.flatMap(sectionPages),
@@ -248,7 +252,7 @@ export function getNavTree(): NavTree {
   const branch = (platform: PlatformId, kind: "components" | "blocks"): NavGroup => ({
     slug: kind,
     label: sectionOf(kind).label,
-    href: `/${platform}/${kind}`,
+    href: `/${kind}/${platform}`,
     items: categoriesOf(platform, kind).map(({ entry, pages }) => ({ ...leaf(entry), items: pages.map(leaf) })),
   });
   const platforms = PLATFORMS.map(({ id }) => [id, { setUp: leaf(setUpPage(id)), components: branch(id, "components"), blocks: branch(id, "blocks") }]);
@@ -261,17 +265,25 @@ export function getNavTree(): NavTree {
  */
 export function docsRedirects() {
   const go = (source: string, destination: string, permanent = false) => ({ source, destination, permanent });
+  const any = PLATFORMS.map(({ id }) => id).join("|");
   const sections = DOCS.flatMap((section) => {
-    if (section.page) return [go(`/${section.slug}/overview`, `/${section.slug}`, true)];
-    const to = sectionHref(section.slug)!;
-    return [go(`/${section.slug}`, to), ...(section.platform ? [go(`/${section.slug}/overview`, to, true)] : [])];
+    if (section.page || section.platform) return [go(`/${section.slug}/overview`, `/${section.slug}`, true)];
+    return [go(`/${section.slug}`, sectionHref(section.slug)!)];
   });
-  const platforms = PLATFORMS.map(({ id }) => go(`/${id}`, `/${id}/get-started`));
+  // /components alone opens the platform someone looked at last, else the web.
+  const last = [{ type: "cookie", key: PLATFORM_COOKIE, value: `(?<platform>${any})` }];
+  const short = PLATFORM_SECTIONS.flatMap((slug) => [{ ...go(`/${slug}`, `/${slug}/:platform`), has: last }, go(`/${slug}`, `/${slug}/web`)]);
   // Until 0.0.2: /components/web/button, /blocks/authentication.
-  const components = PLATFORMS.filter(({ id }) => id !== "react-native").flatMap(({ id }) => [
-    go(`/components/${id}`, `/${id}/components`, true),
-    ...categoriesOf(id, "components").map(({ entry, pages }) => go(`/components/${id}/:name(${pages.map((page) => page.slug).join("|")})`, `${entry.href}/:name`, true)),
-  ]);
-  const old = categoriesOf("web", "blocks").map(({ entry }) => entry.slug);
-  return [...sections, ...platforms, ...components, go(`/blocks/:category(${old.join("|")})`, "/web/blocks/:category", true)];
+  const flat = PLATFORMS.filter(({ id }) => id !== "react-native").flatMap(({ id }) =>
+    categoriesOf(id, "components").map(({ entry, pages }) => go(`/components/${id}/:name(${pages.map((page) => page.slug).join("|")})`, `${entry.href}/:name`, true)),
+  );
+  const blocks = go(`/blocks/:category(${categoriesOf("web", "blocks").map(({ entry }) => entry.slug).join("|")})`, "/blocks/web/:category", true);
+  // The platform first, on the previews of 0.0.3.
+  const first = [
+    go(`/:platform(${any})`, "/setup/:platform"),
+    go(`/:platform(${any})/get-started`, "/setup/:platform"),
+    go(`/:platform(${any})/:section(components|blocks)`, "/:section/:platform"),
+    go(`/:platform(${any})/:section(components|blocks)/:path*`, "/:section/:platform/:path*"),
+  ];
+  return [...sections, ...short, ...flat, blocks, ...first];
 }

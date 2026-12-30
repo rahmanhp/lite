@@ -3,6 +3,7 @@ import { SiteLogo } from "@/components/site-logo";
 import { en as copy } from "@/content/en";
 import { docHref, docLabel, sectionHref } from "@/lib/docs-nav";
 import { SITE } from "@/lib/site";
+import { PlatformLink } from "./platform-link";
 
 type FooterLink = { label: string; href: string | null; external?: boolean };
 
@@ -78,9 +79,9 @@ export function Footer() {
                           <span className="sr-only"> {copy.footer.newTab}</span>
                         </a>
                       ) : (
-                        <NextLink href={link.href!} prefetch={false} className={LINK}>
+                        <PlatformLink href={link.href!} className={LINK}>
                           {link.label}
-                        </NextLink>
+                        </PlatformLink>
                       )}
                     </li>
                   ))}

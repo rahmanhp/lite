@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { openPage } from "./helpers";
 
 test("a phone number takes its country from the list and keeps the focus", { tag: "@smoke" }, async ({ page }) => {
-  await openPage(page, "/web/components/inputs/phone-input");
+  await openPage(page, "/components/web/inputs/phone-input");
   const demo = page.getByRole("figure", { name: "A phone number in Indonesia." });
   await demo.getByRole("button").click();
   const search = page.getByRole("combobox", { name: "Search countries" });
@@ -18,7 +18,7 @@ test("a phone number takes its country from the list and keeps the focus", { tag
 });
 
 test("a mention goes into the text at the caret", async ({ page }) => {
-  await openPage(page, "/web/components/inputs/mention-input");
+  await openPage(page, "/components/web/inputs/mention-input");
   const field = page.getByRole("textbox", { name: "Comment" });
   await field.press("ControlOrMeta+End");
   await field.pressSequentially(" @bud");
@@ -33,7 +33,7 @@ test("a mention goes into the text at the caret", async ({ page }) => {
 });
 
 test("a signature is drawn, taken back and typed", async ({ page }) => {
-  await openPage(page, "/web/components/inputs/signature-pad");
+  await openPage(page, "/components/web/inputs/signature-pad");
   const demo = page.getByRole("figure", { name: "Sign with a finger or a mouse." });
   const pad = demo.getByRole("img", { name: "Signature" });
   await pad.scrollIntoViewIfNeeded();
@@ -52,7 +52,7 @@ test("a signature is drawn, taken back and typed", async ({ page }) => {
 });
 
 test("the rich text editor formats, links and follows Markdown", { tag: "@smoke" }, async ({ page }) => {
-  await openPage(page, "/web/components/inputs/rich-text-editor");
+  await openPage(page, "/components/web/inputs/rich-text-editor");
   const demo = page.getByRole("figure", { name: "An empty editor." });
   const text = demo.getByRole("textbox", { name: "Description" });
   await text.click();
@@ -73,7 +73,7 @@ test("the rich text editor formats, links and follows Markdown", { tag: "@smoke"
 });
 
 test("a wrong PIN is refused and emptied, the right one unlocks", async ({ page }) => {
-  await openPage(page, "/web/components/inputs/keypad");
+  await openPage(page, "/components/web/inputs/keypad");
   const demo = page.getByRole("figure", { name: "A PIN of four digits." });
   const pin = demo.getByRole("group", { name: "PIN" });
   await pin.getByRole("button", { name: "9" }).click();
