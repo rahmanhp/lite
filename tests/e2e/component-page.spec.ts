@@ -104,5 +104,24 @@ test.describe("Component and block pages", () => {
     await actions.getByRole("button", { name: "Share" }).click();
     await page.getByRole("menuitem", { name: "Copy link" }).click();
     await expect.poll(copied).toMatch(new RegExp(`${BUTTON}$`));
+    // The networks are links that open in a new tab, with the address of this page in them.
+    await context.route((url) => url.hostname !== "localhost", (route) => route.fulfill({ contentType: "text/html", body: "" }));
+    for (const [name, start] of [
+      ["X", "https://x.com/intent/post?url="],
+      ["LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url="],
+      ["Reddit", "https://www.reddit.com/submit?url="],
+      ["WhatsApp", "https://wa.me/?text="],
+      ["Telegram", "https://t.me/share/url?url="],
+      ["Facebook", "https://www.facebook.com/sharer/sharer.php?u="],
+    ]) {
+      await actions.getByRole("button", { name: "Share" }).click();
+      const item = page.getByRole("menuitem", { name: `${name} (opens` });
+      const href = (await item.getAttribute("href"))!;
+      expect(href.startsWith(start)).toBe(true);
+      expect(href).toContain(encodeURIComponent(BUTTON));
+      const [opened] = await Promise.all([context.waitForEvent("page"), item.click()]);
+      await opened.close();
+      await expect(page.getByRole("menu")).toBeHidden();
+    }
   });
 });

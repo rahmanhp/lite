@@ -115,9 +115,10 @@ const here = () => `${window.location.origin}${window.location.pathname}`;
 
 function ShareMenu() {
   const { state, run } = useCopy();
+  const [{ url, title }, setPage] = useState({ url: "", title: "" });
   return (
     <>
-      <DropdownMenu>
+      <DropdownMenu onOpenChange={(open) => open && setPage({ url: here(), title: document.title })}>
         <DropdownMenuTrigger asChild>
           <IconButton variant="secondary" aria-label={t.share}>
             {state === "copied" ? <CheckStrokeIcon key="done" aria-hidden="true" className="animate-spring-in" /> : <LinkSimpleStrokeIcon aria-hidden="true" />}
@@ -130,10 +131,13 @@ function ShareMenu() {
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           {NETWORKS.map(({ id, href }) => (
-            <DropdownMenuItem key={id} onSelect={() => window.open(href(encodeURIComponent(here()), encodeURIComponent(document.title)), "_blank", "noopener")}>
-              <BrandIcon id={id} className="size-4 text-fg-muted" />
-              {t.networks[id]}
-              <span className="sr-only"> {copy.footer.newTab}</span>
+            // Real links: a window opened by a script is stopped by some browsers and blockers.
+            <DropdownMenuItem key={id} asChild>
+              <a href={href(encodeURIComponent(url), encodeURIComponent(title))} target="_blank" rel="noopener">
+                <BrandIcon id={id} className="size-4 text-fg-muted" />
+                {t.networks[id]}
+                <span className="sr-only"> {copy.footer.newTab}</span>
+              </a>
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
