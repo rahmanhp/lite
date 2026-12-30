@@ -18,6 +18,11 @@ on:
         description: Film only these scenes, such as "toast, carousel"
         type: string
         default: ""
+      mac:
+        description: Which Mac image, for when one has no room
+        type: choice
+        options: [macos-26, macos-15]
+        default: macos-26
 
 permissions:
   contents: read
@@ -60,8 +65,14 @@ jobs:
           tools="$ANDROID_HOME/cmdline-tools/latest/bin"
           image="system-images;android-35;google_apis;x86_64"
           yes 2> /dev/null | "$tools/sdkmanager" --licenses > /dev/null || true
-          # The download fails now and then.
-          for try in 1 2 3 4; do "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null && break; [ "$try" = 4 ] && exit 1; sleep 15; done
+          # The download fails now and then, sometimes without an error and with half of the image missing.
+          folder="$ANDROID_HOME/${image//;//}"
+          for try in 1 2 3 4; do
+            "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null && [ -s "$folder/system.img" ] && break
+            ls -la "$folder" || true
+            [ "$try" = 4 ] && exit 1
+            sudo rm -rf "$folder" && sleep 15
+          done
           echo no | "$tools/avdmanager" create avd -n phone -k "$image" -d pixel_7
           echo "disk.dataPartition.size=3G" >> "$HOME/.android/avd/phone.avd/config.ini"
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
@@ -82,7 +93,7 @@ jobs:
   ios:
     name: iOS
     if: inputs.system == 'both' || inputs.system == 'ios'
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
@@ -120,7 +131,7 @@ jobs:
   snack:
     name: Snack in Expo Go
     if: inputs.system == 'snack'
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 30
     steps:
       - name: Open it and take pictures
