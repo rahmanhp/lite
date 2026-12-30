@@ -183,7 +183,7 @@ public struct LiteRichTextEditor: View {
     } else if range.isEmpty, let link {
       // With nothing selected, the address itself becomes the text.
       let words = Array(link.replacingOccurrences(of: "https://", with: "").utf16)
-      let next = String(decoding: draft.text[..<range.lowerBound] + words + draft.text[range.lowerBound...], as: UTF16.self)
+      let next = String(decoding: Array(draft.text[..<range.lowerBound]) + words + Array(draft.text[range.lowerBound...]), as: UTF16.self)
       let caret = range.lowerBound + words.count
       return change(draft.edited(next, caret: caret, typed: LiteTextStyle(link: link)), NSRange(location: caret, length: 0))
     }

@@ -353,20 +353,28 @@ public struct LiteGlobe: View {
     self.longitude = longitude
   }
 
+  private func turn(after seconds: Double) -> Double {
+    turned + (drag ?? 0) + seconds * 0.18 * speed - longitude * Double.pi / 180
+  }
+
+  private func turn(of value: DragGesture.Value, in size: CGSize) -> Double {
+    Double(value.translation.width / size.width) * Double.pi
+  }
+
   public var body: some View {
     let marks = places.map { GlobeSpot($0) }
     let lines = arcs.map { GlobeSpot.arc($0) }
     GeometryReader { room in
       Moving(isRunning: speed != 0 && drag == nil) { seconds in
-        let turn = turned + (drag ?? 0) + seconds * 0.18 * speed - longitude * .pi / 180
-        Canvas { context, size in draw(context, size, turn: turn, marks: marks, lines: lines) }
+        let now = turn(after: seconds)
+        Canvas { context, size in draw(context, size, turn: now, marks: marks, lines: lines) }
       }
       .contentShape(Circle())
       .gesture(
         // A little way first, so that a page with a globe still scrolls.
         DragGesture(minimumDistance: 10)
-          .updating($drag) { value, drag, _ in drag = value.translation.width / room.size.width * .pi }
-          .onEnded { turned += $0.translation.width / room.size.width * .pi }
+          .updating($drag) { value, drag, _ in drag = turn(of: value, in: room.size) }
+          .onEnded { turned += turn(of: $0, in: room.size) }
       )
     }
     .aspectRatio(1, contentMode: .fit)

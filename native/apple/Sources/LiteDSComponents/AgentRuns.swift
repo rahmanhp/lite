@@ -320,7 +320,7 @@ public struct LiteRunTimeline: View {
         let text = context.resolve(
           Text(at == 0 ? "0" : formatDuration(at)).font(ChatMetrics.caption).foregroundColor(LiteTokens.Color.fgMuted)
         )
-        let x = size.width * at / total
+        let x = size.width * CGFloat(at / total)
         if x + text.measure(in: size).width <= size.width { context.draw(text, at: CGPoint(x: x, y: size.height / 2), anchor: .leading) }
       }
     }
@@ -386,14 +386,15 @@ private struct SpanTrack: View {
     TimelineView(.animation(paused: span.end != nil || reduceMotion)) { time in
       Canvas { context, size in
         for at in ticks(total) {
-          let x = size.width * at / total
+          let x = size.width * CGFloat(at / total)
           context.fill(Path(CGRect(x: x, y: 0, width: LiteTokens.Border.default, height: size.height)), with: .color(LiteTokens.Color.line))
         }
-        let height = LiteTokens.Space.s3
-        let width = size.width * ((span.end ?? total) - span.start) / total
+        let height: CGFloat = LiteTokens.Space.s3
+        let width: CGFloat = size.width * CGFloat(((span.end ?? total) - span.start) / total)
+        let top: CGFloat = (size.height - height) / 2
         let bar = CGRect(
-          x: size.width * span.start / total,
-          y: (size.height - height) / 2,
+          x: size.width * CGFloat(span.start / total),
+          y: top,
           width: max(width, LiteTokens.Space.s1),
           height: height
         )

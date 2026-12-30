@@ -528,8 +528,10 @@ extension GraphicsContext {
 
   /// An arc from `start` for `share` of a full turn; 0 is the top.
   func ring(_ center: CGPoint, radius: CGFloat, start: CGFloat, share: CGFloat, width: CGFloat, _ color: Color, cap: CGLineCap = .butt) {
+    let from = Angle.degrees(Double(start) * 360 - 90)
+    let to = Angle.degrees(Double(start + share) * 360 - 90)
     let path = Path {
-      $0.addArc(center: center, radius: radius, startAngle: .degrees(start * 360 - 90), endAngle: .degrees((start + share) * 360 - 90), clockwise: false)
+      $0.addArc(center: center, radius: radius, startAngle: from, endAngle: to, clockwise: false)
     }
     stroke(path, with: .color(color), style: StrokeStyle(lineWidth: width, lineCap: cap))
   }
