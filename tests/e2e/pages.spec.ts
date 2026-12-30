@@ -36,7 +36,7 @@ test("the home page leads into the docs and the Lite ecosystem", async ({ page }
   await expect(liteIcons).toHaveAttribute("target", "_blank");
   await expect(page.getByText(/© \d{4} Lite Design System · Created by Rahman Haryanto/)).toBeVisible();
   await page.getByRole("main").getByRole("link", { name: "Get started", exact: true }).first().click();
-  await expect(page).toHaveURL("/get-started/overview");
+  await expect(page).toHaveURL("/get-started");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Get started with Lite");
 });
 

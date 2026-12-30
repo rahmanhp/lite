@@ -416,11 +416,11 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-:root[data-theme="light"] {
+[data-theme="light"] {
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
 }
 

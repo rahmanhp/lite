@@ -60,7 +60,7 @@ test("the 404 page has no new violations", async ({ page }) => {
 
 test("search, the docs drawer and the picked Dark theme have no new violations", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 900 });
-  await openPage(page, "/get-started/overview");
+  await openPage(page, "/get-started");
   await page.getByRole("button", { name: "Search the docs" }).click();
   await expect(page.getByRole("dialog", { name: "Search" })).toBeVisible();
   expect(await newViolations(page)).toEqual([]);

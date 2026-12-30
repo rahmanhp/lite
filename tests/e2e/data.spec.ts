@@ -20,21 +20,21 @@ async function drag(page: Page, from: Locator, to: Locator) {
 
 test("a card moves to another column by dragging", { tag: "@smoke" }, async ({ page, isMobile }) => {
   test.skip(isMobile, "A phone shows one column at a time and moves cards from their menu");
-  await openPage(page, "/components/web/kanban");
+  await openPage(page, "/web/components/data-and-content/kanban");
   await drag(page, page.getByText("Write the FAQ", { exact: true }), page.getByText("New header", { exact: true }));
   await expect(page.getByRole("region", { name: "In progress" }).getByText("Write the FAQ", { exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "To do" }).getByText("Write the FAQ", { exact: true })).toHaveCount(0);
 });
 
 test("a card moves to another column from its menu", async ({ page }) => {
-  await openPage(page, "/components/web/kanban");
+  await openPage(page, "/web/components/data-and-content/kanban");
   await page.getByRole("button", { name: "Move Write the FAQ to another column" }).click();
   await page.getByRole("menuitem", { name: "In review" }).click();
   await expect(page.getByRole("region", { name: "In review" }).getByText("Write the FAQ", { exact: true })).toHaveCount(1);
 });
 
 test("a row moves with the keyboard", async ({ page }) => {
-  await openPage(page, "/components/web/sortable-list");
+  await openPage(page, "/web/components/data-and-content/sortable-list");
   const list = page.getByRole("figure").first();
   const handle = list.getByRole("button", { name: /Read the brief/ }).first();
   await handle.focus();
@@ -47,7 +47,7 @@ test("a row moves with the keyboard", async ({ page }) => {
 });
 
 test("the line between two pictures follows the pointer", async ({ page }) => {
-  await openPage(page, "/components/web/image-compare");
+  await openPage(page, "/web/components/data-and-content/image-compare");
   const slider = page.getByRole("slider", { name: "Compare the images" }).first();
   const box = await slider.boundingBox();
   expect(box?.height ?? 0).toBeGreaterThan(100);
@@ -56,7 +56,7 @@ test("the line between two pictures follows the pointer", async ({ page }) => {
 });
 
 test("the video plays, and its keys work", async ({ page }) => {
-  await openPage(page, "/components/web/video-player");
+  await openPage(page, "/web/components/data-and-content/video-player");
   const player = page.locator("[data-slot=video-player]").first();
   const video = player.locator("video");
   await player.scrollIntoViewIfNeeded();
@@ -70,7 +70,7 @@ test("the video plays, and its keys work", async ({ page }) => {
 });
 
 test("a new value in the grid is typed over the old one", async ({ page }) => {
-  await openPage(page, "/components/web/editable-grid");
+  await openPage(page, "/web/components/data-and-content/editable-grid");
   const grid = page.getByRole("grid").first();
   await grid.getByRole("gridcell", { name: "Desk lamp" }).click();
   await page.keyboard.type("Tall lamp");
@@ -80,7 +80,7 @@ test("a new value in the grid is typed over the old one", async ({ page }) => {
 });
 
 test("a card is thrown off the deck", async ({ page }) => {
-  await openPage(page, "/components/web/swipe-deck");
+  await openPage(page, "/web/components/data-and-content/swipe-deck");
   const card = page.getByRole("group", { name: "Chicken soto" });
   await card.scrollIntoViewIfNeeded();
   const from = await middle(card);
@@ -96,7 +96,7 @@ test("a card is thrown off the deck", async ({ page }) => {
 test("the calendar steps through the months without a jump in the text", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await openPage(page, "/components/web/event-calendar");
+  await openPage(page, "/web/components/data-and-content/event-calendar");
   const calendar = page.getByRole("figure").first();
   await calendar.getByRole("button", { name: "Next: Month" }).click();
   await expect(calendar.getByRole("heading", { name: "January 2027" })).toBeVisible();
@@ -105,7 +105,7 @@ test("the calendar steps through the months without a jump in the text", async (
 });
 
 test("the menu of a file has no accessibility problems", async ({ page }) => {
-  await openPage(page, "/components/web/file-manager");
+  await openPage(page, "/web/components/data-and-content/file-manager");
   await page.getByRole("button", { name: /^Actions for/ }).first().click();
   await expect(page.getByRole("menuitem", { name: "Rename" })).toBeVisible();
   const { violations } = await new AxeBuilder({ page }).include("[role=menu]").analyze();

@@ -5,13 +5,7 @@ import { useEffect } from "react";
 import { iconButtonVariants } from "@/components/ui/icon-button";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
-import { THEME_KEY, withoutTransitions } from "@/lib/theme";
-
-function currentTheme() {
-  const saved = document.documentElement.dataset.theme;
-  if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
+import { currentTheme, THEME_KEY, withoutTransitions } from "@/lib/theme";
 
 /**
  * Figma `Site / Header` Theme button: a moon in Light, a sun in Dark. The icon and the name switch with CSS (the `dark`

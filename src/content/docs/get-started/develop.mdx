@@ -143,44 +143,7 @@ Icons go on an `<svg>`: `<svg [liteIcon]="trashStrokeIcon"></svg>`, with `Icon` 
 
 ## React Native and Expo
 
-179 components and 98 blocks are there for iPhone, iPad and Android, with the names of the React ones and a look, sizes and gestures made for touch. Run the same two commands in an Expo app. The CLI lets Expo pick the versions of the native packages, such as Reanimated and Gesture Handler. Then put `LiteProvider` around your app:
-
-```jsx
-import { useFonts } from "expo-font";
-import { liteSans } from "@liteds/fonts-react-native/sans";
-import { SafeAreaProvider } from "react-native-safe-area-context";
-import { Button } from "@/components/ui/button";
-import { LiteProvider } from "@/lib/theme";
-
-export default function App() {
-  const [loaded] = useFonts(liteSans);
-  if (!loaded) return null;
-  return (
-    <SafeAreaProvider>
-      <LiteProvider fonts={{ sans: "LiteSans" }}>
-        <Button onPress={save}>Save changes</Button>
-      </LiteProvider>
-    </SafeAreaProvider>
-  );
-}
-```
-
-Without Expo it works too, except the audio and video player. `init` also adds the `@/` alias and the plugin of `react-native-worklets` to `babel.config.js`, and `add` installs `@react-native-clipboard/clipboard` to copy text. Run `npx pod-install` for iOS after it, then start Metro once with `--reset-cache`.
-
-Lite Sans is optional: install it with `npx expo install @liteds/fonts-react-native expo-font`, or leave `fonts` out for the system font.
-
-Prefer a package? Install `@liteds/react-native` and import from it: `import { Button, LiteProvider } from "@liteds/react-native"`. The audio player, video player and web preview need a package of their own, so import them alone, such as `@liteds/react-native/video-player`.
-
-| In React | In React Native |
-| -------- | --------------- |
-| `className` | Layout props in steps of 4, such as `p={4}` and `gap={2}` on `Box`, or `style` |
-| `<div>`, `<p>` | `<Box>`, `<Text>` |
-| `onClick` | `onPress` |
-| `onChange` | `onValueChange` |
-| CSS variables | `colors` of `LiteProvider`, for Light and Dark |
-| Hover and right-click | A long press |
-
-Parts that need a pointer or a wide screen are not there: Breadcrumb, Command, Data Table, Device Mock, Dock, Floating Toolbar, Hover Card, Kbd, Magnetic Button, Navigation Menu, Progressive Blur, Resizable, Ripple Button, Scroll Area, Sidebar, Spotlight Card, Tilt Card, Tooltip and Workflow Canvas. The same goes for the website sections and the desktop screens among the blocks. A page without a React Native tab has no version for it.
+179 components and 98 blocks are there for iPhone, iPad and Android, on pages of their own. [Set up React Native](/react-native/get-started) has the commands, `LiteProvider` and what differs from React.
 
 ## Theming and dark mode
 
@@ -265,10 +228,10 @@ The system’s own controls in Lite colors. They come with the tokens, so add on
 
 | Platform | Package | Set up |
 | -------- | ------- | ------ |
-| iOS and iPadOS (SwiftUI) | `LiteDSComponents` | [iOS and iPadOS](/components/ios#set-up) |
-| macOS (SwiftUI) | `LiteDSComponents` | [macOS](/components/macos#set-up) |
-| Android (Jetpack Compose) | `io.github.rahmanhp:liteds-components` | [Android](/components/android#set-up) |
-| Windows (WinUI 3) | `LiteDS.Components` | [Windows](/components/windows#set-up) |
+| iOS and iPadOS (SwiftUI) | `LiteDSComponents` | [iOS and iPadOS](/ios/get-started#set-up) |
+| macOS (SwiftUI) | `LiteDSComponents` | [macOS](/macos/get-started#set-up) |
+| Android (Jetpack Compose) | `io.github.rahmanhp:liteds-components` | [Android](/android/get-started#set-up) |
+| Windows (WinUI 3) | `LiteDS.Components` | [Windows](/windows/get-started#set-up) |
 
 ### Blocks for native apps
 

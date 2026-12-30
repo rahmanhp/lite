@@ -40,6 +40,14 @@
   </SplitButton>
 </Preview>
 
+## Loading
+
+<Preview label="A split button while its action runs.">
+  <SplitButton loading menu={<DropdownMenuItem>Save as a copy</DropdownMenuItem>}>Save</SplitButton>
+</Preview>
+
+Set `loading` while the action runs. Neither part takes a click, and the button keeps its width.
+
 ## Content
 
 <DoDont>
@@ -77,4 +85,6 @@ import { SplitButton } from "@/components/ui/split-button";
 | size     | `"sm"` / `"md"` / `"lg"`                 | `"md"`      |
 | align    | `"start"` / `"center"` / `"end"`         | `"end"`     |
 | disabled | `boolean`                                | `false`     |
+| loading  | `boolean`                                | `false`     |
+| open / onOpenChange | `boolean` / `(open: boolean) => void` | —  |
 | labels   | `Partial<Labels>`                        | English     |

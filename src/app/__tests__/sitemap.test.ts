@@ -9,7 +9,7 @@ describe("sitemap", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
     expect(urls[0]).toBe("https://litedesignsystem.vercel.app");
-    expect(urls).toContain("https://litedesignsystem.vercel.app/get-started/overview");
+    expect(urls).toContain("https://litedesignsystem.vercel.app/get-started");
     for (const entry of entries) {
       expect(new Date(entry.lastModified!).toISOString()).toBe(new Date(`${isoDate}T00:00:00Z`).toISOString());
     }

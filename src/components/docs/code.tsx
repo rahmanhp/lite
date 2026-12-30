@@ -4,7 +4,7 @@ import path from "node:path";
 import { isValidElement, type ReactNode } from "react";
 import { CodeBlock } from "@/components/ui/code-block";
 import { en as copy } from "@/content/en";
-import { FRAMEWORK_IDS, FRAMEWORK_NAMES, FRAMEWORKS, type Framework } from "@/lib/frameworks";
+import { FRAMEWORK_IDS, FRAMEWORK_NAMES, FRAMEWORKS, type Framework, WEB_FRAMEWORKS } from "@/lib/frameworks";
 import { highlight, isCodeLanguage } from "@/lib/highlight";
 import { isInstallCommand, PACKAGE_MANAGERS, toPackageManager, type PackageManager } from "@/lib/package-manager";
 import { type CodeVariant, FrameworkCode, InstallCommand } from "./code-tabs";
@@ -43,13 +43,14 @@ function exampleOf(id: Framework, page: string) {
   return file && existsSync(file) ? file : null;
 }
 
-/** The frameworks that have the component of a page. */
-export const frameworksOf = (page: string) => FRAMEWORK_IDS.filter((id) => id === "react" || exampleOf(id, page));
+/** The web frameworks that have the component of a page. React Native has pages of its own. */
+export const frameworksOf = (page: string) => WEB_FRAMEWORKS.filter((id) => id === "react" || exampleOf(id, page));
 
 /** The React code of a page and the same example in every framework that has one. */
 async function frameworkVariants(react: string, page: string) {
   const variants: Partial<Record<Framework, CodeVariant>> = { react: { code: react, colored: await highlight(react, "tsx") } };
-  for (const id of FRAMEWORK_IDS) {
+  // Develop compares all of them, React Native too; the page of a Web component has only the frameworks for the web.
+  for (const id of page.startsWith("components/") ? WEB_FRAMEWORKS : FRAMEWORK_IDS) {
     const file = exampleOf(id, page);
     if (!file) continue;
     const code = (await readFile(file, "utf8")).replace(/\n$/, "");
@@ -58,15 +59,20 @@ async function frameworkVariants(react: string, page: string) {
   return variants;
 }
 
-/** An npm command shown for every package manager, each colored at build time. */
-export async function DocInstallCommand({ command, className }: { command: string; className?: string }) {
+/** An npm command for every package manager, each colored at build time. */
+export async function commandVariants(command: string) {
   const entries = await Promise.all(
     PACKAGE_MANAGERS.map(async (pm) => {
       const code = toPackageManager(command, pm);
       return [pm, { code, colored: await highlight(code, "bash") }] as const;
     }),
   );
-  const variants = Object.fromEntries(entries) as Record<PackageManager, CodeVariant>;
+  return Object.fromEntries(entries) as Record<PackageManager, CodeVariant>;
+}
+
+/** An npm command with a tab for every package manager. */
+export async function DocInstallCommand({ command, className }: { command: string; className?: string }) {
+  const variants = await commandVariants(command);
   const t = copy.docs.code;
   return (
     <InstallCommand

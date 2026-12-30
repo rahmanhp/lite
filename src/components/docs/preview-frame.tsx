@@ -1,0 +1,282 @@
+"use client";
+
+import {
+  WindowAppStrokeIcon,
+  ArrowRightStrokeIcon,
+  DesktopStrokeIcon,
+  DeviceMobileStrokeIcon,
+  DeviceTabletStrokeIcon,
+  InformationStrokeIcon,
+  LaptopStrokeIcon,
+  MoonStrokeIcon,
+  SunStrokeIcon,
+} from "@liteds/icons-react";
+import NextLink from "next/link";
+import { useRouter } from "next/navigation";
+import { type CSSProperties, type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useRef, useState } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { en as copy } from "@/content/en";
+import type { PreviewDevice, PreviewPart } from "@/content/previews";
+import { cn } from "@/lib/cn";
+import { currentTheme, withoutTransitions } from "@/lib/theme";
+
+const t = copy.docs.frame;
+const ICONS = { desktop: DesktopStrokeIcon, laptop: LaptopStrokeIcon, tablet: DeviceTabletStrokeIcon, phone: DeviceMobileStrokeIcon, window: WindowAppStrokeIcon };
+
+/** With a mouse on a wide screen a part explains itself on hover; everywhere else the legend under the preview does. */
+const HOVER = "(pointer: fine) and (width > 64rem)";
+/** A preview narrower than this starts on the phone. */
+const NARROW = 480;
+/** The narrowest a desktop gets. A preview with less room shows it smaller. */
+const DESKTOP = 560;
+/** Room for the explanation on both sides of its middle. */
+const TIP = 136;
+
+export type FramePart = Omit<PreviewPart, "page"> & { href?: string };
+type Box = { left: number; top: number; width: number; height: number; radius: string; stage: number };
+
+type PreviewFrameProps = {
+  label: string;
+  devices: PreviewDevice[];
+  parts: FramePart[];
+  hint: string;
+  /** A second line under the preview. */
+  note?: string;
+  code: ReactNode;
+  /** A drawing: nothing in it can be used, so screen readers get only the label. */
+  picture?: boolean;
+  children: ReactNode;
+};
+
+/**
+ * Figma `Component page / Preview`: a real example with every variant. The device changes the room the example has, the
+ * theme button changes this box only, and pointing at a part tells what it is. On a touch screen a legend under the
+ * example does that.
+ */
+export function PreviewFrame({ label, devices, parts, hint, note, code, picture, children }: PreviewFrameProps) {
+  const router = useRouter();
+  const stage = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState("preview");
+  const [picked, setPicked] = useState<string | null>(null);
+  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  const [active, setActive] = useState(0);
+  const [pointed, setPointed] = useState(false);
+  const [box, setBox] = useState<Box | null>(null);
+  /** How wide the content can be; 0 until the page runs. */
+  const [room, setRoom] = useState(0);
+  const element = useRef<Element | null>(null);
+
+  const start = room > 0 && room < NARROW && !devices[0].width ? devices[devices.length - 1] : devices[0];
+  const device = devices.find(({ id }) => id === picked) ?? start;
+  const width = device.width ?? (room > 0 && room < DESKTOP ? DESKTOP : undefined);
+  // A phone fits by getting narrower, as real phones do. Anything wider is shown smaller, so that its layout stays.
+  const zoom = width && width > NARROW && room > 0 ? Math.min(1, room / width) : 1;
+  const framed = picture || (width !== undefined && (room === 0 || room > width || zoom < 1));
+
+  const measure = () => {
+    const [own, target] = [stage.current, element.current];
+    if (!own || !target?.isConnected) return;
+    const [outer, inner] = [own.getBoundingClientRect(), target.getBoundingClientRect()];
+    setBox({
+      left: inner.left - outer.left,
+      top: inner.top - outer.top,
+      width: inner.width,
+      height: inner.height,
+      // Text without a corner of its own gets a small one.
+      radius: getComputedStyle(target).borderRadius.replace(/^0px$/, "var(--radius-sm)"),
+      stage: outer.width,
+    });
+  };
+
+  // The part in the legend is marked from the start, and stays marked when the example changes its size.
+  useEffect(() => {
+    const own = stage.current;
+    if (!own) return;
+    const watch = new ResizeObserver(() => {
+      const { paddingLeft, paddingRight } = getComputedStyle(own);
+      setRoom(own.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight));
+      element.current ??= own.querySelector(parts[0].match);
+      measure();
+    });
+    watch.observe(own);
+    if (own.firstElementChild) watch.observe(own.firstElementChild);
+    return () => watch.disconnect();
+  }, [parts, view]);
+  useEffect(measure, [device.id, zoom, view]);
+
+  const pick = (index: number, target: Element | null | undefined) => {
+    element.current = target ?? null;
+    setActive(index);
+    measure();
+  };
+  /** The innermost part under the pointer or the focus. */
+  const partOf = (event: SyntheticEvent) => {
+    for (let node = event.target as Element | null; node && node !== stage.current; node = node.parentElement) {
+      const index = parts.findIndex(({ match }) => node!.matches(match));
+      if (index >= 0) return { index, node };
+    }
+    return null;
+  };
+  const onPoint = (event: SyntheticEvent) => {
+    const found = partOf(event);
+    if (found) pick(found.index, found.node);
+    setPointed(found !== null);
+  };
+  /** On a block, a part opens the page of its component. A tap only picks it: the legend has the link. */
+  const onClick = (event: MouseEvent) => {
+    const found = partOf(event);
+    const href = found && parts[found.index].href;
+    if (!href) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (window.matchMedia(HOVER).matches) router.push(href);
+  };
+  const switchTheme = () => {
+    const next = (theme ?? currentTheme()) === "dark" ? "light" : "dark";
+    withoutTransitions(() => setTheme(next));
+  };
+
+  const now = parts[active];
+  const long = devices.some((one) => one.label.length > 12);
+  const half = box ? Math.min(TIP, box.stage / 2) : 0;
+  const above = box !== null && box.top > 80;
+  return (
+    <section aria-label={label} className="overflow-hidden rounded-xl border border-line">
+      <Tabs value={view} onValueChange={setView}>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line p-2">
+          <TabsList variant="pill" aria-label={t.views}>
+            <TabsTrigger value="preview">{t.preview}</TabsTrigger>
+            <TabsTrigger value="code">{t.code}</TabsTrigger>
+          </TabsList>
+          <div role="group" aria-label={t.devices} className={cn("order-last flex w-full gap-0.5 rounded-md bg-muted p-1", !long && "sm:order-none sm:ml-auto sm:w-auto")}>
+            {devices.map(({ id, label: name, icon }) => {
+              const Icon = ICONS[icon];
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={view === "preview" && id === device.id}
+                  onClick={() => {
+                    setPicked(id);
+                    setView("preview");
+                  }}
+                  className="flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm px-2 py-1.5 text-center text-caption font-medium text-fg-muted transition-colors hover:text-fg aria-pressed:bg-bg aria-pressed:text-fg aria-pressed:shadow-sm sm:h-8 sm:flex-row sm:gap-1.5 sm:py-0 sm:whitespace-nowrap"
+                >
+                  <Icon aria-hidden="true" className="size-4 shrink-0" />
+                  {name}
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={switchTheme}
+            className="flex h-10 cursor-pointer items-center gap-2 rounded-md border border-line px-3 text-caption font-medium text-fg transition-colors hover:bg-surface"
+          >
+            {/* Until someone picks a theme here, CSS follows the theme of the site. */}
+            {(["light", "dark"] as const).map((one) => {
+              const Icon = one === "light" ? SunStrokeIcon : MoonStrokeIcon;
+              const auto = one === "light" ? "dark:hidden" : "hidden dark:flex";
+              return (
+                <span key={one} className={cn("flex items-center gap-2", theme === null ? auto : theme !== one && "hidden")}>
+                  <Icon aria-hidden="true" className="size-4" />
+                  <span aria-hidden="true">{t.theme[one]}</span>
+                  <span className="sr-only">{one === "light" ? t.theme.toDark : t.theme.toLight}</span>
+                </span>
+              );
+            })}
+          </button>
+        </div>
+
+        <TabsContent value="preview" className="pt-0" data-theme={theme ?? undefined}>
+          <div
+            ref={stage}
+            role="group"
+            aria-label={label}
+            onPointerOver={onPoint}
+            onPointerLeave={() => setPointed(false)}
+            onFocus={onPoint}
+            onBlur={() => setPointed(false)}
+            onClickCapture={onClick}
+            className="relative flex min-h-100 items-center justify-center overflow-hidden bg-surface px-4 py-6 text-fg sm:p-10"
+          >
+            <div
+              aria-hidden={picture || undefined}
+              data-device={device.id}
+              style={width ? ({ width, maxWidth: zoom < 1 ? undefined : "100%", zoom } as CSSProperties) : undefined}
+              className={cn("@container min-w-0 shrink-0", !width && "w-full", framed && "rounded-xl border border-line-strong bg-bg p-3")}
+            >
+              <div className="flex justify-center">{children}</div>
+            </div>
+            {box && (
+              <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", !pointed && "wide:pointer-fine:hidden")}>
+                <span
+                  data-slot="preview-ring"
+                  className="absolute outline-2 outline-offset-2 outline-ring"
+                  style={{ left: box.left, top: box.top, width: box.width, height: box.height, borderRadius: box.radius }}
+                />
+                <span
+                  data-slot="preview-tip"
+                  className="absolute z-10 hidden w-max max-w-64 -translate-x-1/2 flex-col gap-0.5 rounded-md bg-fg px-3 py-2 text-caption text-bg shadow-md wide:pointer-fine:flex"
+                  style={{
+                    left: Math.min(Math.max(box.left + box.width / 2, half), box.stage - half),
+                    top: above ? box.top - 10 : box.top + box.height + 10,
+                    translate: above ? "-50% -100%" : "-50% 0",
+                  }}
+                >
+                  <span className="font-semibold">{now.name}</span>
+                  <span>{now.text}</span>
+                </span>
+              </div>
+            )}
+          </div>
+          <p className="hidden items-center gap-2 border-t border-line bg-bg px-4 py-3 text-small text-fg-muted wide:pointer-fine:flex">
+            <InformationStrokeIcon aria-hidden="true" className="size-4 shrink-0" />
+            {hint}
+          </p>
+          <div className="flex flex-col gap-3 border-t border-line bg-bg px-4 py-3 wide:pointer-fine:hidden">
+            <div role="group" aria-label={t.legend} className="flex flex-wrap gap-2">
+              {parts.map(({ match, name }, index) =>
+                // Two kinds of one component are one entry here.
+                parts.findIndex((one) => one.name === name) < index ? null : (
+                <button
+                  key={match}
+                  type="button"
+                  aria-pressed={name === now.name}
+                  onClick={() => {
+                    setPointed(false);
+                    pick(index, stage.current?.querySelector(match));
+                  }}
+                  className="h-8 cursor-pointer rounded-full border border-line px-3 text-caption font-medium text-fg-muted transition-colors aria-pressed:border-primary aria-pressed:bg-primary-subtle aria-pressed:text-link"
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            <p aria-live="polite" className="text-small text-fg">
+              {now.text}
+              {now.href && (
+                <>
+                  {" "}
+                  <NextLink href={now.href} prefetch={false} className="inline-flex items-center gap-1 rounded-sm font-medium text-link hover:underline">
+                    {t.open(now.name)}
+                    <ArrowRightStrokeIcon aria-hidden="true" className="size-3.5" />
+                  </NextLink>
+                </>
+              )}
+            </p>
+          </div>
+          {note && (
+            <p className="flex items-start gap-2 border-t border-line bg-bg px-4 py-3 text-small text-fg-muted">
+              <InformationStrokeIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+              {note}
+            </p>
+          )}
+        </TabsContent>
+        <TabsContent value="code" data-theme={theme ?? undefined} className="bg-surface pt-0 text-fg">
+          {code}
+        </TabsContent>
+      </Tabs>
+    </section>
+  );
+}

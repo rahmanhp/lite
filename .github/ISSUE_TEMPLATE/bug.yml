@@ -33,7 +33,7 @@ body:
     attributes:
       label: Page, package or component
       description: A link to the page, the package name, or the name of the component.
-      placeholder: "https://litedesignsystem.vercel.app/components/web/button"
+      placeholder: "https://litedesignsystem.vercel.app/web/components/actions/button"
   - type: textarea
     id: steps
     attributes:

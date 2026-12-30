@@ -5,5 +5,5 @@ import { READY_DOCS } from "@/lib/docs-nav";
 export const dynamic = "force-static";
 
 export function GET() {
-  return Response.json(Object.fromEntries(READY_DOCS.map((entry) => [entry.href, getHeadings(entry.key)])));
+  return Response.json(Object.fromEntries(READY_DOCS.map((entry) => [entry.href, getHeadings(entry)])));
 }

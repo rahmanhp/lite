@@ -1,113 +1,95 @@
-import { ArrowRightStrokeIcon, ChevronDownStrokeIcon } from "@liteds/icons-react";
+import { ArrowRightStrokeIcon } from "@liteds/icons-react";
 import NextLink from "next/link";
-import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
-import { catalog } from "@/content/catalog";
+import type { ComponentType, ReactNode } from "react";
+import { PlatformIcon } from "@/components/site/nav-icons";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
-import { docHref, getDoc } from "@/lib/docs-nav";
+import { otherPlatforms } from "@/lib/docs";
+import { categoriesOf, type DocEntry, inCategory } from "@/lib/docs-nav";
+import { drawingOf, type PlatformId } from "@/lib/platforms";
+import { BlockThumb } from "./block-thumb";
+import { CategoryList } from "./category-list";
+import type { DocTags } from "./native-props";
 import { PREVIEWS } from "./previews";
+import { Tile, TileGrid } from "./tile";
 
-/** The five platform pages, in the order of the Figma platform tabs. */
-const PLATFORMS = ["web", "ios", "macos", "android", "windows"] as const;
-type Platform = (typeof PLATFORMS)[number];
+const t = copy.docs.catalog;
 
-const o = catalog.overview;
+/** The elements of a docs page that a page without an MDX file is made of. */
+export type PageTags = DocTags & Record<"h2", ComponentType<{ children?: ReactNode }>> & Record<"p", ComponentType<{ className?: string; children?: ReactNode }>>;
 
-/** Previews on the Components overview cards, one per kit plus the total. */
-const OVERVIEW: Record<string, ReactNode> = {
-  web: <Button size="lg">{o.getStarted}</Button>,
-  ios: PREVIEWS["ios/toggle"],
-  macos: (
-    <span className="flex h-8 w-40 items-center justify-between rounded-md border border-line bg-bg pr-1.5 pl-3 text-body text-fg shadow-sm">
-      {o.automatic}
-      <ChevronDownStrokeIcon aria-hidden="true" className="size-3.5 text-fg-muted" />
-    </span>
-  ),
-  android: PREVIEWS["android/fab"],
-  windows: PREVIEWS["windows/split-button"],
-  all: <span className="rounded-full bg-muted px-4 py-1.5 text-body-lg text-fg">{o.total}</span>,
-};
+type Kind = "components" | "blocks";
+const kindOf = (entry: DocEntry) => entry.section.slug as Kind;
+export const countOf = (total: number, kind: Kind) => `${total} ${t.count[kind][total === 1 ? 0 : 1]}`;
 
-/**
- * Figma `Platform tabs` on each kit page: links to the five platform pages, styled as a segmented control, with the
- * current page selected. They are links (not tabs), so each platform keeps its own URL.
- */
-export function PlatformTabs({ current }: { current: Platform }) {
+/** How many tiles a category shows on the Components or Blocks page. The rest is on its own page. */
+const TILES = 6;
+
+/** The tiles of pages: a component shows its drawing, a block a sketch of its kind. */
+export function EntryTiles({ entries, ids, className }: { entries: DocEntry[]; ids?: boolean; className?: string }) {
   return (
-    <nav aria-label={copy.docs.platforms} className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
-      <ul className="flex w-max gap-0.5 rounded-md bg-muted p-1">
-        {PLATFORMS.map((id) => {
-          const entry = getDoc(`components/${id}`);
-          if (!entry) return null;
-          const active = id === current;
-          return (
-            <li key={id}>
-              <NextLink
-                href={entry.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex h-8 items-center rounded-sm px-3 text-small whitespace-nowrap transition-colors",
-                  active ? "bg-bg font-medium text-fg shadow-sm" : "text-fg-muted hover:text-fg",
-                )}
-              >
-                {entry.page.label}
-              </NextLink>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+    <TileGrid className={className}>
+      {entries.map((entry) => (
+        <Tile key={entry.key} id={ids ? entry.slug : undefined} name={entry.label} href={entry.href}>
+          {entry.kind === "block" ? <BlockThumb block={entry.slug} category={entry.category!} /> : PREVIEWS[`${drawingOf(entry.platform!)}/${entry.slug}`]}
+        </Tile>
+      ))}
+    </TileGrid>
   );
 }
 
-/** Figma `Components / <Platform>` group: the tiles under one H2, two columns on phones and three from 640px. */
-export function ComponentGrid({ children }: { children: ReactNode }) {
-  return <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">{children}</ul>;
-}
-
-/** The shared tile: a drawn preview on `surface` over a row with the name, and an arrow when it links somewhere. */
-function Tile({ name, href, preview, tall }: { name: string; href: string | null; preview: ReactNode; tall?: boolean }) {
-  const body = (
+/** Every category of a platform on its Components or Blocks page, the first one open. */
+export function Categories({ platform, kind }: { platform: PlatformId; kind: Kind }) {
+  const all = categoriesOf(platform, kind);
+  const total = all.reduce((sum, { pages }) => sum + pages.length, 0);
+  const item = ({ slug, label, href }: DocEntry) => ({ slug, label, href });
+  return (
     <>
-      <div
-        inert
-        aria-hidden="true"
-        className={cn("flex items-center justify-center overflow-hidden bg-surface px-3", tall ? "h-32" : "h-28")}
+      <p className="mt-2 text-body text-fg-muted">{t.categories(countOf(total, kind), all.length)}</p>
+      <CategoryList
+        kind={kind}
+        platform={drawingOf(platform)}
+        categories={all.map(({ entry, pages }) => ({ ...item(entry), total: pages.length, tiles: pages.slice(0, TILES).map(item) }))}
       >
-        {preview}
-      </div>
-      <span className="flex items-center justify-between gap-2 border-t border-line px-3 py-2.5">
-        <span className="text-small font-medium text-fg">{name}</span>
-        {href && <ArrowRightStrokeIcon aria-hidden="true" className="size-3.5 shrink-0 text-fg-muted transition-colors group-hover:text-fg" />}
-      </span>
+        <EntryTiles entries={all[0].pages.slice(0, TILES)} />
+      </CategoryList>
     </>
   );
-  const box = "block h-full overflow-hidden rounded-lg border border-line bg-bg";
+}
+
+/** A category page after its title: every component or block in it, then the category elsewhere. */
+export function CategoryBody({ entry, tags: { h2: H2, p: P } }: { entry: DocEntry; tags: PageTags }) {
+  const kind = kindOf(entry);
+  const pages = inCategory(entry);
+  const others = otherPlatforms(entry);
   return (
-    <li>
-      {href ? (
-        <NextLink href={href} prefetch={false} className={cn(box, "group transition-colors hover:border-line-strong")}>
-          {body}
-        </NextLink>
-      ) : (
-        <div className={box}>{body}</div>
+    <>
+      <H2>{t.headings[kind]}</H2>
+      <P className="mt-2">{t.total(countOf(pages.length, kind), t.platforms[entry.platform!])}</P>
+      <EntryTiles entries={pages} ids className="mt-5" />
+      {others.length > 0 && (
+        <>
+          <H2>{t.elsewhere(entry.label)}</H2>
+          <P className="mt-2">{t.elsewhereText}</P>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+            {others.map(({ id, label, href }) => (
+              <li key={id}>
+                <NextLink
+                  href={href}
+                  prefetch={false}
+                  className="flex h-full items-center gap-3 rounded-lg border border-line px-4 py-3 text-small text-fg transition-colors hover:border-line-strong hover:bg-surface"
+                >
+                  <PlatformIcon platform={id} className="size-4 shrink-0 text-fg-muted" />
+                  <span className="flex-1">{label}</span>
+                  <ArrowRightStrokeIcon aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
+                </NextLink>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
-    </li>
+    </>
   );
-}
-
-/**
- * One component: its drawing (`preview`, a key such as `ios/toggle` from `./previews`) and name. Links to the
- * component's page once it is ready (`to` is a docs key such as `components/web/button`).
- */
-export function ComponentTile({ name, preview, to }: { name: string; preview: string; to?: string }) {
-  return <Tile name={name} href={to ? docHref(to) : null} preview={PREVIEWS[preview]} />;
-}
-
-/** Figma Components overview `Platforms` cards: a kit's preview, its name and count, linked to its page. */
-export function PlatformCard({ name, preview, to }: { name: string; preview: keyof typeof OVERVIEW; to: string }) {
-  return <Tile name={name} href={docHref(to)} preview={OVERVIEW[preview]} tall />;
 }
 
 /**

@@ -1,0 +1,30 @@
+## Set up
+
+The components are the Material 3 controls of Jetpack Compose in Lite colors, in the `io.github.rahmanhp:liteds-components` package. It needs Android 6 (API 23). Add it with the latest version from [Maven Central](https://central.sonatype.com/artifact/io.github.rahmanhp/liteds-components), then wrap your app in `LiteMaterialTheme`:
+
+```kotlin
+// build.gradle.kts
+implementation("io.github.rahmanhp:liteds-components:VERSION")
+
+// In your app
+import liteds.components.*
+
+LiteMaterialTheme {
+  LiteButton(onClick = { save() }) { Text("Save draft") }
+}
+```
+
+Other Material 3 components inside it take the Lite colors, shapes and type too. In Views, use the [tokens](/get-started/develop#packages).
+
+The components for AI chat, agents, data, collaboration and charts say a few words by themselves, such as “Copied”. For another language, provide your own `LiteChatLabels`, `LiteAgentLabels`, `LiteDataLabels` and `LiteChartLabels` once, through `LocalLiteChatLabels`, `LocalLiteAgentLabels`, `LocalLiteDataLabels` and `LocalLiteChartLabels`.
+
+## Get the kit
+
+<DocCard icon="grid" title="Lite Android UI Kit" site="kit_android" link="Open in Figma">Duplicate the kit from Figma Community. Free to use with credit.</DocCard>
+
+## Next
+
+<CardGrid cols={2}>
+  <DocCard icon="cube" title="Components" to="components/android" link="See the components">Pick a component, copy its code and change it.</DocCard>
+  <DocCard icon="layout" title="Blocks" to="blocks/android" link="See the blocks">Start from a finished screen and connect your data.</DocCard>
+</CardGrid>

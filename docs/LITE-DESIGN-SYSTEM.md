@@ -170,8 +170,9 @@ Spacing & Layout, Radius & Elevation, Motion, Iconography, Logos), Components, B
 `src/content/en.ts`); designs are never duplicated per language.
 
 **Site structure.** Same groups as the Figma file; English URLs, labels from the content files: `/`,
-`/get-started/<name>`, `/language/<name>`, `/practices/<name>`, `/foundations/<name>`, `/components/<name>`,
-`/blocks/<category>`, `/tools/<name>`, `/changelog`, `/r/<name>.json`.
+`/get-started/<name>`, `/language/<name>`, `/practices/<name>`, `/foundations/<name>`,
+`/<platform>/get-started`, `/<platform>/components/<category>/<name>`, `/<platform>/blocks/<category>/<name>` (platforms: `web`, `ios`,
+`macos`, `android`, `windows`, `react-native`), `/tools/<name>`, `/changelog`, `/r/<name>.json`.
 Docs layout: left sidebar from 1024px, content about 720px wide, "Di halaman ini" on the right from 1280px; on
 mobile the full-screen menu and bottom section bar from Lite Icons. Component pages are one page of sections:
 Pratinjau, Penggunaan, Anatomi, Varian, Perilaku, Aksesibilitas, Kode, Do/Don't. Theme follows the system by default.

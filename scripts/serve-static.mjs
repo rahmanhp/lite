@@ -14,7 +14,8 @@ const root = path.resolve("out");
 if (!fs.existsSync(root)) throw new Error("No out/ folder. Run `npm run build` first.");
 
 const { redirects = [], rewrites = [] } = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
-const redirectTo = new Map(redirects.map((one) => [one.source, one]));
+/** `:name(a|b)` in a source is one path segment out of a list, and `:name` in the destination is what it was. */
+const patterns = redirects.map((one) => ({ ...one, match: new RegExp(`^${one.source.replace(/:(\w+)\(([^)]+)\)/g, "(?<$1>$2)")}$`) }));
 const rewriteTo = new Map(rewrites.map((one) => [one.source, one.destination]));
 
 const TYPES = {
@@ -45,9 +46,11 @@ http
       response.writeHead(400).end();
       return;
     }
-    const redirect = redirectTo.get(pathname);
+    const redirect = patterns.find((one) => one.match.test(pathname));
     if (redirect) {
-      response.writeHead(redirect.permanent ? 308 : 307, { Location: redirect.destination }).end();
+      const parts = redirect.match.exec(pathname).groups ?? {};
+      const location = redirect.destination.replace(/:(\w+)/g, (_, name) => parts[name]);
+      response.writeHead(redirect.permanent ? 308 : 307, { Location: location }).end();
       return;
     }
     const wanted = path.join(root, pathname === "/" ? "index" : (rewriteTo.get(pathname) ?? pathname));

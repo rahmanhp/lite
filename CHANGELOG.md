@@ -24,6 +24,11 @@ All notable changes to this project will be documented in this file. See [standa
 * Lite for Astro: `@liteds/astro` has all 198 Web components with the same names and props as React, with no integration to set up and JavaScript only where a component needs it, and `npx @liteds/cli add` copies the components and the 132 blocks into an Astro project
 * Lite for Angular: `@liteds/angular` has all 198 Web components as standalone, signal-based parts with the names and look of the React ones, and `npx @liteds/cli add` copies the components and the 132 blocks into an Angular project. Every code example in the docs has an Angular tab
 * Lite for React Native and Expo: `@liteds/react-native` has the 179 components that fit a phone or a tablet, with the names of the React ones, native gestures and animations, and Light and Dark. `npx @liteds/cli add` copies them and 98 blocks into an app with Expo or without it. The code examples in the docs have a React Native tab, and the props below them follow it
+* The docs are ordered by platform: Web, iOS and iPadOS, macOS, Android, Windows and React Native each have their own components and blocks in the same categories, at addresses such as `/web/components/actions/button`. Old links still work
+* A new sidebar with icons and a platform picker, and tabs under each title that show the same page on another platform
+* The Button and Sign in pages have a live preview: pick a device, switch the theme of that box only, and point at a part to see what it is and when to use it
+* `loading` on Button, and `loading`, `open` and `onOpenChange` on Split button, in every framework
+* `data-theme="light"` or `data-theme="dark"` works on any element, so one part of a page can have its own theme
 * Longer durations and springs in the motion tokens
 * The site, the Lite logo and the Figma plugins are set in Lite Sans and Lite Mono, the new fonts of the Lite ecosystem
 * Links to Lite Fonts in the footer, the docs sidebar and the Lite ecosystem section on Home

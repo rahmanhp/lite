@@ -47,6 +47,7 @@ const SITE_LINKS = {
   liteLogos: SITE.ecosystem.liteLogos,
   figmaCommunity: SITE.figmaCommunity,
   iconsNpm: SITE.packages.iconsReact,
+  kit_web: SITE.figmaKits.web,
   kit_ios: SITE.figmaKits.ios,
   kit_macos: SITE.figmaKits.macos,
   kit_android: SITE.figmaKits.android,
@@ -77,7 +78,7 @@ export function DocCard({
 }: {
   icon: keyof typeof ICONS;
   title: string;
-  /** Docs page key, such as `foundations/overview`. */
+  /** Docs page key, such as `foundations/color`. */
   to?: string;
   /** Outside URL; opens in a new tab. */
   href?: string | null;

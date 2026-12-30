@@ -1,0 +1,60 @@
+## Set up
+
+Run these two commands in an Expo app. The CLI lets Expo pick the versions of the native packages, such as Reanimated and Gesture Handler. Then put `LiteProvider` around your app:
+
+```bash
+npx @liteds/cli init
+npx @liteds/cli add button
+```
+
+```jsx
+import { useFonts } from "expo-font";
+import { liteSans } from "@liteds/fonts-react-native/sans";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { Button } from "@/components/ui/button";
+import { LiteProvider } from "@/lib/theme";
+
+export default function App() {
+  const [loaded] = useFonts(liteSans);
+  if (!loaded) return null;
+  return (
+    <SafeAreaProvider>
+      <LiteProvider fonts={{ sans: "LiteSans" }}>
+        <Button onPress={save}>Save changes</Button>
+      </LiteProvider>
+    </SafeAreaProvider>
+  );
+}
+```
+
+Without Expo it works too, except the audio and video player. `init` also adds the `@/` alias and the plugin of `react-native-worklets` to `babel.config.js`, and `add` installs `@react-native-clipboard/clipboard` to copy text. Run `npx pod-install` for iOS after it, then start Metro once with `--reset-cache`.
+
+Lite Sans is optional: install it with `npx expo install @liteds/fonts-react-native expo-font`, or leave `fonts` out for the system font.
+
+Prefer a package? Install `@liteds/react-native` and import from it: `import { Button, LiteProvider } from "@liteds/react-native"`. The audio player, video player and web preview need a package of their own, so import them alone, such as `@liteds/react-native/video-player`.
+
+## Coming from React
+
+| In React | In React Native |
+| -------- | --------------- |
+| `className` | Layout props in steps of 4, such as `p={4}` and `gap={2}` on `Box`, or `style` |
+| `<div>`, `<p>` | `<Box>`, `<Text>` |
+| `onClick` | `onPress` |
+| `onChange` | `onValueChange` |
+| CSS variables | `colors` of `LiteProvider`, for Light and Dark |
+| Hover and right-click | A long press |
+
+## Only on the web
+
+Parts that need a pointer or a wide screen are not there: Breadcrumb, Command, Data Table, Device Mock, Dock, Floating Toolbar, Hover Card, Kbd, Magnetic Button, Navigation Menu, Progressive Blur, Resizable, Ripple Button, Scroll Area, Sidebar, Spotlight Card, Tilt Card, Tooltip and Workflow Canvas. The same goes for the website sections and the desktop screens among the blocks.
+
+## Get the kit
+
+<DocCard icon="grid" title="Lite Web UI Kit" site="kit_web" link="Open in Figma">React Native uses the same kit as the web. Free to use with credit.</DocCard>
+
+## Next
+
+<CardGrid cols={2}>
+  <DocCard icon="cube" title="Components" to="components/react-native" link="See the components">Pick a component, copy its code and change it.</DocCard>
+  <DocCard icon="layout" title="Blocks" to="blocks/react-native" link="See the blocks">Start from a finished screen and connect your data.</DocCard>
+</CardGrid>

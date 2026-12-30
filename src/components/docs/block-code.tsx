@@ -6,12 +6,12 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { FRAMEWORK_NAMES, type Framework } from "@/lib/frameworks";
 import { CodeTabsList, framework } from "./code-tabs";
 
-type Loaded = { html: string; code: string };
+export type Loaded = { html: string; code: string };
 
 const requests = new Map<string, Promise<Loaded>>();
 
 /** Loads the code of a block once, however many parts of the page ask for it. */
-function load(path: string) {
+export function load(path: string) {
   const request =
     requests.get(path) ??
     fetch(path).then((response) => {

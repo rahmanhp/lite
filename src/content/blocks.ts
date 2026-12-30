@@ -150,5 +150,22 @@ export const blocks = {
     "bento-features": ["Bento features", "Cards that show instead of tell"],
     "app-download": ["App download", "Two stores, a score and the app"],
     "animated-hero": ["Animated hero", "Words that come up, then the product"],
+    "stats-overview": ["Stats overview", "The numbers that matter, with their change"],
+    "recent-activity": ["Recent activity", "What happened, newest first"],
+    "welcome-steps": ["Welcome steps", "A few pages to swipe through on the first start"],
+    "whats-new": ["What’s new", "The changes of a new version, once"],
+    "filtered-list": ["Filtered list", "A list with search and filters"],
+    "empty-state": ["Empty state", "Nothing here yet, and what to do first"],
+    upgrade: ["Upgrade", "Plans side by side, inside the app"],
+    help: ["Help", "Questions, answers and a way to ask"],
+    feedback: ["Feedback", "A short form for ideas and problems"],
+    tabletop: ["Tabletop", "Follows a foldable that stands half open"],
+  },
+
+  /** The description of a block's page, from its line above and the name of the platform. */
+  lead: (line: string, platform: string) => `${line}. A ready-made block for ${platform}, built from Lite components.`,
+  /** Blocks with a description of their own. */
+  leads: {
+    "sign-in": "Email and password, with links to reset the password and to create an account.",
   },
 } as const;

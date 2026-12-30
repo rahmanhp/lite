@@ -1,7 +1,7 @@
 /**
  * The frameworks Lite has components for, in tab order; React comes first and is the reference. A new framework
  * needs an entry here, its folder in `src/lib/registry.ts` and one example per component in `examples`. React Native
- * comes last. It leaves out what only fits a website or a wide screen: those pages and blocks have no tab for it.
+ * is a platform with pages of its own, so the Web pages have no tab for it.
  */
 export const FRAMEWORKS = {
   react: { name: "React", package: "@liteds/react", language: "tsx", extension: "tsx", examples: null },
@@ -14,6 +14,9 @@ export const FRAMEWORKS = {
 
 export type Framework = keyof typeof FRAMEWORKS;
 export const FRAMEWORK_IDS = Object.keys(FRAMEWORKS) as Framework[];
+
+/** The frameworks of the Web pages, in tab order. */
+export const WEB_FRAMEWORKS = FRAMEWORK_IDS.filter((id) => id !== "react-native");
 
 export const FRAMEWORK_NAMES = Object.fromEntries(FRAMEWORK_IDS.map((id) => [id, FRAMEWORKS[id].name])) as Record<Framework, string>;
 

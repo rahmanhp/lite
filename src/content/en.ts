@@ -49,6 +49,8 @@ export const en = {
       placeholder: "Search the docs…",
       label: "Search pages",
       empty: "No pages found.",
+      results: "Results",
+      pages: "Pages",
       dialog: "Search",
     },
     findPage: { placeholder: "Find a page", label: "Find a page", empty: "No pages match." },
@@ -71,11 +73,43 @@ export const en = {
     home: "Home",
     breadcrumb: "Breadcrumb",
     onThisPage: "On this page",
+    /** The title of a page that exists for every platform, in search results: "Button for Android". */
+    metaTitle: (title: string, platform: string) => `${title} for ${platform}`,
     feedback: "Give feedback",
     discussions: "Ask in Discussions",
     openInFigma: "Open in Figma",
-    /** The platform tabs on the Components kit pages. */
+    /** The picker in the sidebar, and the tabs under the title of a page that exists for every platform. */
+    platform: "Platform",
     platforms: "Platforms",
+    catalog: {
+      count: { components: ["component", "components"], blocks: ["block", "blocks"] },
+      /** "14 components for the web." */
+      total: (total: string, platform: string) => `${total} for ${platform}.`,
+      /** What `total` calls a platform. */
+      platforms: { web: "the web", ios: "iOS and iPadOS", macos: "macOS", android: "Android", windows: "Windows", "react-native": "React Native and Expo" },
+      categories: (total: string, categories: number) => `${total} in ${categories} categories.`,
+      seeAll: (total: number, category: string) => `See all ${total} in ${category}`,
+      show: (category: string) => `Show ${category}`,
+      headings: { components: "Components", blocks: "Blocks" },
+      elsewhere: (category: string) => `${category} on other platforms`,
+      elsewhereText: "Same category, built the way each platform does it.",
+      loading: "Loading…",
+    },
+    /** Pages that are made from the code: a block, and a React Native component. */
+    generated: {
+      preview: "Preview",
+      example: "Example",
+      install: "Install",
+      installBlock: "The command adds the block and the components it uses to your project.",
+      installComponent: "The command adds the component to your project, so you can change it.",
+      props: "Props",
+      code: "Code",
+      /** For a native platform, whose blocks come with the package and as code to copy. */
+      nativeCode: { ios: "The block is in the Swift package. Copy its code when you want to change it.", macos: "The block is in the Swift package. Copy its code when you want to change it.", android: "The block is in the Gradle dependency. Copy its code when you want to change it.", windows: "The block is in the NuGet package. Copy its code when you want to change it.", "react-native": "The command adds the block to your project. This is the code you get." },
+      more: (category: string) => `More in ${category}`,
+      setUp: "Set up React Native first",
+      drawing: (component: string) => `A drawing of the ${component} component.`,
+    },
     /** Accessible name of the link icon next to a section heading, followed by the heading. */
     anchor: "Link to section",
     pager: { label: "Pages", prev: "Previous", next: "Next" },
@@ -88,9 +122,40 @@ export const en = {
       languages: { bash: "Terminal", tsx: "TSX", jsx: "JSX", ts: "TypeScript", css: "CSS", json: "JSON", swift: "Swift", kotlin: "Kotlin", xml: "XAML", csharp: "C#", vue: "Vue", svelte: "Svelte", astro: "Astro", "angular-ts": "Angular" },
       /** Tabs on an example that is there for more than React; the pick is remembered for every page. */
       framework: "Framework",
+      loading: "Loading the code…",
+      failed: "The code did not load. Check your connection and open the page again.",
       /** Tabs on an install command; the pick is remembered for every page. */
       packageManager: "Package manager",
       packageManagers: { npm: "npm", pnpm: "pnpm", yarn: "yarn", bun: "bun" },
+    },
+    /** The live preview at the top of a component or block page. */
+    frame: {
+      views: "View",
+      preview: "Preview",
+      code: "Code",
+      devices: "Device",
+      theme: { light: "Light", dark: "Dark", toLight: "Show this preview in Light", toDark: "Show this preview in Dark" },
+      legend: "Parts of the preview",
+      open: (name: string) => `Open ${name}`,
+      copyBlock: (title: string) => `Copy ${title} code`,
+    },
+    /** The install box under the preview. `package` is the line under the command, before the package name. */
+    install: { title: "Install", package: "Also in the package", manager: "Package manager" },
+    /** Column names of the tables on a component page. */
+    tables: {
+      variants: ["Variant", "Use for"],
+      props: ["Prop", "Type", "Default", "Description"],
+      keys: ["Key", "What it does"],
+      default: "Default:",
+    },
+    /** Sections of a block page. */
+    blockPage: {
+      install: "It copies the block and its components into your project, so you can change them.",
+      used: "Components used",
+      usedText: "They install with the block.",
+      good: "Good to know",
+      more: "More blocks",
+      moreText: (category: string) => `Also in ${category}.`,
     },
     /** The props of the React Native version, in place of the Web ones when the visitor picks React Native. */
     nativeProps: {

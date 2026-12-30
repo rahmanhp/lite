@@ -11,7 +11,7 @@ async function expectNoIssues(page: Page, selector: string) {
 }
 
 test("a lightbox opens, turns, zooms and gives the focus back", { tag: "@smoke" }, async ({ page }) => {
-  await openPage(page, "/components/web/lightbox");
+  await openPage(page, "/web/components/overlays/lightbox");
   const opener = page.getByRole("button", { name: "Open Hills at dawn" });
   await opener.click();
   const viewer = page.getByRole("dialog", { name: "Pictures" });
@@ -27,7 +27,7 @@ test("a lightbox opens, turns, zooms and gives the focus back", { tag: "@smoke" 
 });
 
 test("a tour lights each part and ends", async ({ page }) => {
-  await openPage(page, "/components/web/coachmark");
+  await openPage(page, "/web/components/overlays/coachmark");
   const start = page.getByRole("button", { name: "Start the tour" });
   await start.click();
   const card = page.getByRole("dialog");
@@ -47,7 +47,7 @@ test("a tour lights each part and ends", async ({ page }) => {
 });
 
 test("a card morphs into a dialog and back", async ({ page }) => {
-  await openPage(page, "/components/web/morphing-dialog");
+  await openPage(page, "/web/components/overlays/morphing-dialog");
   const card = page.getByRole("button", { name: /Hills at dawn/ });
   await card.click();
   const dialog = page.getByRole("dialog", { name: "Hills at dawn" });
@@ -59,7 +59,7 @@ test("a card morphs into a dialog and back", async ({ page }) => {
 });
 
 test("selected text brings up the tools", async ({ page }) => {
-  await openPage(page, "/components/web/floating-toolbar");
+  await openPage(page, "/web/components/actions/floating-toolbar");
   const text = figure(page, "Select a few words").locator("p[role=textbox]");
   await text.scrollIntoViewIfNeeded();
   await text.dblclick({ position: { x: 60, y: 34 } });
@@ -72,7 +72,7 @@ test("selected text brings up the tools", async ({ page }) => {
 });
 
 test("a swipe shows the actions, and a full one runs the outer", { tag: "@smoke" }, async ({ page }) => {
-  await openPage(page, "/components/web/swipe-row");
+  await openPage(page, "/web/components/actions/swipe-row");
   const list = page.getByRole("list", { name: "Inbox" });
   await list.scrollIntoViewIfNeeded();
   const swipe = async (by: number) => {
@@ -91,7 +91,7 @@ test("a swipe shows the actions, and a full one runs the outer", { tag: "@smoke"
 });
 
 test("a payment needs the whole swipe", async ({ page }) => {
-  await openPage(page, "/components/web/swipe-to-confirm");
+  await openPage(page, "/web/components/actions/swipe-to-confirm");
   const demo = figure(page, "Pull the handle");
   const handle = demo.getByRole("button", { name: "Swipe to pay $24.00" });
   await handle.scrollIntoViewIfNeeded();
@@ -110,7 +110,7 @@ test("a payment needs the whole swipe", async ({ page }) => {
 });
 
 test("holding the button confirms, a short press does not", async ({ page }) => {
-  await openPage(page, "/components/web/hold-to-confirm");
+  await openPage(page, "/web/components/actions/hold-to-confirm");
   const button = figure(page, "Hold the button").getByRole("button");
   await button.click({ delay: 200 });
   await expect(page.getByText("Nothing is deleted yet.")).toBeVisible();
@@ -119,7 +119,7 @@ test("holding the button confirms, a short press does not", async ({ page }) => 
 });
 
 test("a photo is cropped into a new picture", async ({ page }) => {
-  await openPage(page, "/components/web/image-cropper");
+  await openPage(page, "/web/components/inputs/image-cropper");
   const demo = figure(page, "A round photo");
   await demo.getByRole("slider", { name: "Zoom" }).press("PageUp");
   await demo.getByRole("group", { name: /Picture to crop/ }).press("ArrowRight");
@@ -130,7 +130,7 @@ test("a photo is cropped into a new picture", async ({ page }) => {
 });
 
 test("the theme toggle switches the site", async ({ page }) => {
-  await openPage(page, "/components/web/theme-toggle");
+  await openPage(page, "/web/components/actions/theme-toggle");
   const demo = figure(page, "This one switches");
   const before = await demo.getByRole("button").getAttribute("aria-label");
   await demo.getByRole("button").click();
@@ -141,11 +141,11 @@ test("the theme toggle switches the site", async ({ page }) => {
 });
 
 test("open menus and panels have no accessibility issues", async ({ page }) => {
-  await openPage(page, "/components/web/speed-dial");
+  await openPage(page, "/web/components/actions/speed-dial");
   await page.getByRole("button", { name: "Create" }).first().click();
   await expect(page.getByRole("menuitem", { name: "New note" })).toBeVisible();
   await expectNoIssues(page, "[role=menu]");
-  await openPage(page, "/components/web/notification-center");
+  await openPage(page, "/web/components/feedback/notification-center");
   await page.getByRole("button", { name: "Notifications, 2 unread" }).click();
   await expect(page.getByRole("dialog", { name: "Notifications" })).toBeVisible();
   await expectNoIssues(page, "[data-slot=popover-content]");

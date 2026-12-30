@@ -6,7 +6,7 @@ import { BlockPreview } from "@/components/docs/block-preview";
 import { Callout } from "@/components/docs/callout";
 import { FigmaKits, LogoStats, ReleaseNotes } from "@/components/docs/resources";
 import { CardGrid, DocCard } from "@/components/docs/cards";
-import { ComponentGrid, ComponentTile, NativePreview, PlatformCard, PlatformTabs, Sample } from "@/components/docs/catalog";
+import { Categories, NativePreview, Sample } from "@/components/docs/catalog";
 import { DocCode, frameworksOf } from "@/components/docs/code";
 import { Do, DoDont, Dont, Preview } from "@/components/docs/demo";
 import {
@@ -135,6 +135,8 @@ import {
   TiltCardDemo,
   TypewriterDemo,
 } from "@/components/docs/live-effects";
+import { ButtonPreview } from "@/components/docs/samples/button";
+import { Check, CheckList, InstallBox, Instead, MorePages, StackTable, Tick, UseCard, UseCards } from "@/components/docs/sections";
 import { DOC_ICONS, UI_COMPONENTS } from "@/components/docs/mdx-ui";
 import { ElevationCard, Swatch, Swatches, TypeSample } from "@/components/docs/tokens";
 import { FRAMEWORK_IDS, FRAMEWORKS } from "@/lib/frameworks";
@@ -212,7 +214,7 @@ const components: MDXComponents = {
     const id = headingId(text);
     // The link sits beside the heading (not inside it), so the heading's accessible name stays just its text.
     return (
-      <div className="group mt-12 flex items-center gap-2 border-t border-line pt-8 first:mt-0">
+      <div data-heading="" className="group mt-12 flex items-center gap-2 border-t border-line pt-8 first:mt-0">
         <h2 id={id} className={cn("scroll-mt-24 text-h2 text-fg", className)} {...props}>
           {children}
         </h2>
@@ -258,15 +260,23 @@ const components: MDXComponents = {
   // Docs blocks (src/components/docs)
   CardGrid,
   DocCard,
-  ComponentGrid,
-  ComponentTile,
-  PlatformCard,
-  PlatformTabs,
+  Categories,
   BlockPreview,
   WebPackages,
   FigmaKits,
   LogoStats,
   ReleaseNotes,
+  // Component and block pages (src/components/docs/sections.tsx)
+  ButtonPreview,
+  InstallBox,
+  UseCards,
+  UseCard,
+  CheckList,
+  Check,
+  Tick,
+  Instead,
+  StackTable,
+  MorePages,
   // Tools (src/components/tools)
   PaletteGenerator,
   ContrastChecker,

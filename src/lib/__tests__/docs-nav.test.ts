@@ -3,9 +3,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { DOC_CONTENT } from "@/content/docs";
-import { getHeadings } from "@/lib/docs";
-import { docHref, docLabel, getNavTree, getPager, READY_DOCS, sectionHref, sectionRedirects } from "@/lib/docs-nav";
-import { NAV_TREE_FILE, navTreeJson } from "../../../scripts/build-nav";
+import { BLOCK_CATEGORIES } from "@/content/docs/blocks";
+import { COMPONENT_CATEGORIES } from "@/content/docs/categories";
+import { COMPONENTS } from "@/content/docs/components";
+import { getHeadings, isWritten } from "@/lib/docs";
+import { docHref, docLabel, docsRedirects, getDoc, getDocByHref, getPager, READY_DOCS, sectionHref } from "@/lib/docs-nav";
+import { NATIVE_IDS, nativeBlockFiles, nativeBlockNames } from "@/lib/native-blocks";
+import { PLATFORM_IDS } from "@/lib/platforms";
+import { onPlatform } from "@/lib/switch-platform";
+import { ITEMS_FILE, NAV_TREE_FILE, navTreeJson, platformItemsJson, VERCEL_FILE, vercelJson } from "../../../scripts/build-nav";
 
 const DOCS_DIR = path.join(process.cwd(), "src/content/docs");
 
@@ -17,22 +23,37 @@ function mdxFiles(dir: string, prefix = ""): string[] {
 }
 
 describe("docs registry", () => {
-  it("keeps nav.ts `ready`, DOC_CONTENT and the MDX files on disk in step", () => {
-    const ready = READY_DOCS.map((entry) => entry.key).sort();
-    expect(Object.keys(DOC_CONTENT).sort()).toEqual(ready);
-    expect(mdxFiles(DOCS_DIR).sort()).toEqual(ready);
+  it("gives every MDX file a page and lists it in DOC_CONTENT", () => {
+    const files = mdxFiles(DOCS_DIR).sort();
+    expect(Object.keys(DOC_CONTENT).sort()).toEqual(files);
+    for (const key of files) expect(getDoc(key), key).not.toBeNull();
   });
 
-  it("links only ready pages", () => {
-    expect(docHref("get-started/overview")).toBe("/get-started/overview");
-    expect(docHref("foundations/color")).toBe("/foundations/color");
-    expect(docHref("blocks/dashboard")).toBe("/blocks/dashboard");
-    expect(docHref("resources/changelog")).toBe("/resources/changelog");
+  it("makes only blocks, categories and React Native components without a file", () => {
+    for (const entry of READY_DOCS.filter((one) => !isWritten(one))) {
+      const made = entry.kind === "block" || entry.kind.endsWith("-category") || (entry.kind === "component" && entry.platform === "react-native");
+      expect(made, entry.href).toBe(true);
+    }
+  });
+
+  it("has every URL once", () => {
+    expect(new Set(READY_DOCS.map((entry) => entry.href)).size).toBe(READY_DOCS.length);
+    expect(new Set(READY_DOCS.map((entry) => entry.key)).size).toBe(READY_DOCS.length);
+  });
+
+  it("puts the platform first in a URL, then the path of the breadcrumb", () => {
+    expect(docHref("components/web/button")).toBe("/web/components/actions/button");
+    expect(docHref("blocks/ios/sign-in")).toBe("/ios/blocks/authentication/sign-in");
+    expect(docHref("get-started/android")).toBe("/android/get-started");
+    expect(docHref("foundations")).toBe("/foundations");
     expect(docHref("resources/not-a-page")).toBeNull();
-    expect(sectionHref("get-started")).toBe("/get-started/overview");
-    expect(sectionHref("tools")).toBe("/tools/overview");
+    expect(getDoc("components/web/button")!.parents).toEqual([
+      { label: "Components", href: "/web/components" },
+      { label: "Actions", href: "/web/components/actions" },
+    ]);
+    expect(sectionHref("tools")).toBe("/tools");
+    expect(sectionHref("components")).toBe("/web/components");
     expect(sectionHref("resources")).toBe("/resources/figma-kits");
-    expect(getNavTree().every((group) => group.href && group.items.length > 0)).toBe(true);
   });
 
   it("names any page of the tree, ready or not", () => {
@@ -41,19 +62,27 @@ describe("docs registry", () => {
     expect(() => docLabel("nope/page")).toThrow();
   });
 
-  it("orders Prev and Next by the sidebar", () => {
-    const { prev } = getPager(READY_DOCS[0].key);
-    expect(prev).toBeNull();
+  it("orders Previous and Next by the sidebar and stays on the platform", () => {
+    expect(getPager(READY_DOCS[0]).prev).toBeNull();
+    const { prev, next } = getPager(getDoc("components/android/button")!);
+    expect(prev?.href).toBe("/android/components/actions");
+    expect(next?.platform).toBe("android");
+    for (const entry of READY_DOCS.filter((one) => one.platform)) {
+      const { prev, next } = getPager(entry);
+      expect(prev && next, entry.href).toBeTruthy();
+    }
   });
 
-  it("never gives a heading the id of the page's main landmark", () => {
-    for (const doc of READY_DOCS) {
-      for (const heading of getHeadings(doc.key)) expect(heading.id, doc.key).not.toBe("main");
+  it("never gives a heading the id of the page's main landmark, nor two headings the same one", () => {
+    for (const entry of READY_DOCS) {
+      const ids = getHeadings(entry).map((heading) => heading.id);
+      expect(ids, entry.key).not.toContain("main");
+      expect(new Set(ids).size, entry.key).toBe(ids.length);
     }
   });
 
   it("reads the H2s of a page for On this page", () => {
-    expect(getHeadings("get-started/overview")).toEqual([
+    expect(getHeadings(getDoc("get-started")!)).toEqual([
       { id: "what-lite-is", label: "What Lite is" },
       { id: "why-lite", label: "Why Lite" },
       { id: "choose-your-path", label: "Choose your path" },
@@ -62,20 +91,86 @@ describe("docs registry", () => {
   });
 });
 
-describe("section redirects", () => {
-  it("sends each section to its first ready page", () => {
-    expect(sectionRedirects()).toContainEqual({ source: "/get-started", destination: "/get-started/overview", permanent: false });
+describe("categories", () => {
+  it("put every component in exactly one", () => {
+    const listed = COMPONENT_CATEGORIES.flatMap((category) => category.components);
+    expect(new Set(listed).size).toBe(listed.length);
+    for (const [platform, pages] of Object.entries(COMPONENTS)) {
+      for (const { slug } of pages) expect(getDoc(`components/${platform}/${slug}`)?.category, `${platform}/${slug}`).toBeTruthy();
+    }
   });
 
-  it("are all in vercel.json, because a static export has no redirects of its own", () => {
-    const { redirects } = JSON.parse(fs.readFileSync("vercel.json", "utf-8"));
-    for (const redirect of sectionRedirects()) expect(redirects).toContainEqual(redirect);
+  it("list every block of the native packages, each with its file", () => {
+    const pascal = (slug: string) => slug.replace(/(^|-)(.)/g, (_, dash, letter: string) => letter.toUpperCase());
+    const listed = BLOCK_CATEGORIES.flatMap((category) => category.blocks.map((block) => pascal(block.slug)));
+    // A part that several chat blocks share, not a block.
+    const parts = ["ChatTurn"];
+    for (const platform of NATIVE_IDS) {
+      for (const name of nativeBlockNames(platform).filter((one) => !parts.includes(one))) expect(listed, `${platform} ${name}`).toContain(name);
+      for (const entry of READY_DOCS.filter((one) => one.kind === "block" && one.platform === platform)) {
+        expect(nativeBlockFiles(platform, entry.slug).length, entry.href).toBeGreaterThan(0);
+      }
+    }
   });
 });
 
-describe("nav-tree.json", () => {
-  it("matches nav.ts (run `npm run nav`)", () => {
-    expect(fs.readFileSync(NAV_TREE_FILE, "utf-8")).toBe(navTreeJson());
+describe("another platform", () => {
+  it("keeps the same page, also under another name", () => {
+    expect(onPlatform("/web/components/actions/button", "ios")).toBe("/ios/components/actions/button");
+    expect(onPlatform("/web/components/forms/switch", "ios")).toBe("/ios/components/forms/toggle");
+    expect(onPlatform("/web/blocks/authentication/sign-in", "windows")).toBe("/windows/blocks/authentication/sign-in");
+    expect(onPlatform("/web/get-started", "android")).toBe("/android/get-started");
+  });
+
+  it("falls back to the category and then to all of them", () => {
+    expect(onPlatform("/web/components/actions/link", "ios")).toBe("/ios/components/actions");
+    expect(onPlatform("/web/components/layout", "ios")).toBe("/ios/components");
+    expect(onPlatform("/foundations/color", "ios")).toBeNull();
+  });
+
+  it("always leads to a page that exists", () => {
+    for (const entry of READY_DOCS.filter((one) => one.platform)) {
+      for (const platform of PLATFORM_IDS) {
+        const href = onPlatform(entry.href, platform)!;
+        expect(getDocByHref(href), `${entry.href} on ${platform}: ${href}`).not.toBeNull();
+        if (platform === entry.platform) expect(href).toBe(entry.href);
+      }
+    }
+  });
+});
+
+describe("redirects", () => {
+  /** Where an address ends up, the way Vercel reads `vercel.json`. */
+  const follow = (from: string) => {
+    for (const { source, destination } of docsRedirects()) {
+      const match = new RegExp(`^${source.replace(/:(\w+)\(([^)]+)\)/g, "(?<$1>$2)")}$`).exec(from);
+      if (match) return destination.replace(/:(\w+)/g, (_, name: string) => match.groups![name]);
+    }
+    return null;
+  };
+
+  it("keep every address of 0.0.2 working", () => {
+    expect(follow("/components/web/button")).toBe("/web/components/actions/button");
+    expect(follow("/components/ios")).toBe("/ios/components");
+    expect(follow("/components/overview")).toBe("/web/components");
+    expect(follow("/blocks/authentication")).toBe("/web/blocks/authentication");
+    expect(follow("/get-started/overview")).toBe("/get-started");
+    for (const [platform, pages] of Object.entries(COMPONENTS)) {
+      for (const { slug } of pages) expect(follow(`/components/${platform}/${slug}`)).toBe(docHref(`components/${platform}/${slug}`));
+    }
+  });
+
+  it("lead to pages that exist and never hide one", () => {
+    for (const entry of READY_DOCS) expect(follow(entry.href), entry.href).toBeNull();
+    for (const { destination } of docsRedirects().filter((one) => !one.destination.includes(":"))) expect(getDocByHref(destination), destination).not.toBeNull();
+  });
+});
+
+describe("the files of `npm run nav`", () => {
+  it("are up to date", async () => {
+    expect(fs.readFileSync(ITEMS_FILE, "utf-8")).toBe(platformItemsJson());
+    expect(fs.readFileSync(NAV_TREE_FILE, "utf-8")).toBe(await navTreeJson());
+    expect(fs.readFileSync(VERCEL_FILE, "utf-8")).toBe(await vercelJson());
   });
 });
 

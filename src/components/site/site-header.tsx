@@ -1,8 +1,9 @@
 import NextLink from "next/link";
 import { SiteLogo } from "@/components/site-logo";
 import { Button } from "@/components/ui/button";
+import { DOCS } from "@/content/docs/nav";
 import { en as copy } from "@/content/en";
-import { docHref, getNavTree } from "@/lib/docs-nav";
+import { docHref, sectionHref } from "@/lib/docs-nav";
 import { getCurrentRelease } from "@/lib/release";
 import { SiteMenu } from "./site-menu";
 import { SiteSearch } from "./site-search";
@@ -16,7 +17,6 @@ import { VersionBadge } from "./version-badge";
  * kit button shows from 1280px and the search field from 1328px, so the section links always fit.
  */
 export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
-  const groups = getNavTree();
   const figmaKits = docHref("resources/figma-kits");
   const release = getCurrentRelease();
 
@@ -39,9 +39,9 @@ export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
         {variant === "home" && (
           <nav aria-label={copy.site.mainNav} className="hidden wide:block">
             <ul className="flex items-center gap-7">
-              {groups.map((group) => (
+              {DOCS.map((group) => (
                 <li key={group.slug}>
-                  <NextLink href={group.href!} className="rounded-sm text-small font-medium text-fg-muted transition-colors hover:text-fg">
+                  <NextLink href={sectionHref(group.slug)!} className="rounded-sm text-small font-medium text-fg-muted transition-colors hover:text-fg">
                     {group.label}
                   </NextLink>
                 </li>

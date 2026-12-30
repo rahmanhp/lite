@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { FRAMEWORK_IDS, type Framework } from "@/lib/frameworks";
+import type { Framework } from "@/lib/frameworks";
 import { SITE } from "@/lib/site";
 
 /**
@@ -245,13 +245,4 @@ export function getRegistryIndex(framework: Framework = "react") {
     homepage: SITE.url,
     items: getRegistry(framework).map(({ name, type, registryDependencies }) => ({ name, type, registryDependencies })),
   };
-}
-
-const withItem = new Map<string, Framework[]>();
-
-/** The frameworks that have an item, in tab order: all of them, except that React Native leaves some out. */
-export function frameworksWith(name: string): Framework[] {
-  const found = withItem.get(name) ?? FRAMEWORK_IDS.filter((id) => id !== "react-native" || getRegistry(id).some((item) => item.name === name));
-  withItem.set(name, found);
-  return found;
 }

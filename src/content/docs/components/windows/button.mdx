@@ -1,6 +1,23 @@
-<NativePreview of="windows/button" label="A drawing of the button from the Lite Windows UI Kit." />
+<ButtonPreview platform="windows">
+
+```xml
+<Button Content="Change photo"
+        Style="{StaticResource SubtleButtonStyle}"
+        Click="OnChangePhoto" />
+
+<Button Content="Save changes"
+        Style="{StaticResource AccentButtonStyle}"
+        Click="OnSave" />
+<Button Content="Cancel" Click="OnCancel" />
+```
+
+</ButtonPreview>
 
 Figma: Lite Windows UI Kit · Native: WinUI 3 · Package: `LiteDS.Components`
+
+## Install
+
+Uses `LiteDS.Components`. [Set it up once](/windows/get-started#set-up) for the whole app.
 
 ## Native control
 
@@ -47,17 +64,3 @@ Brushes are `ThemeResource`s, so they switch between Light and Dark on their own
 | Background (accent) | `{ThemeResource LitePrimaryBrush}` |
 | Text (accent) | `{ThemeResource LitePrimaryFgBrush}` |
 | Corner | `LitePlatformRadiusControl` |
-
-## Code
-
-Uses `LiteDS.Components`. [Set it up once](/components/windows#set-up) for the whole app.
-
-```xml
-<Button Content="Save changes"
-        Style="{StaticResource AccentButtonStyle}"
-        Click="OnSave" />
-<Button Content="Cancel" Click="OnCancel" />
-<Button Content="Skip"
-        Style="{StaticResource SubtleButtonStyle}"
-        Click="OnSkip" />
-```

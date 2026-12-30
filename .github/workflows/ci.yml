@@ -66,7 +66,7 @@ jobs:
           if-no-files-found: ignore
 
   e2e:
-    name: End-to-end, full suite (${{ matrix.shard }}/12)
+    name: End-to-end, full suite (${{ matrix.shard }}/16)
     needs: check
     # `env` is not available here, so this repeats SMOKE_ONLY.
     if: ${{ !(github.event_name == 'push' && github.ref_name == 'dev') }}
@@ -76,7 +76,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -98,7 +98,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
-      - run: npx playwright test --shard=${{ matrix.shard }}/12 --trace retain-on-failure
+      - run: npx playwright test --shard=${{ matrix.shard }}/16 --trace retain-on-failure
       - if: failure()
         uses: actions/upload-artifact@v7
         with:

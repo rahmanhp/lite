@@ -8,9 +8,9 @@
   "ignoreCommand": "case \"$VERCEL_ENV:$VERCEL_GIT_COMMIT_REF:$VERCEL_GIT_COMMIT_MESSAGE\" in production:*|preview:staging:*|*\"[preview]\"*) exit 1;; esac",
   "redirects": [
     {
-      "source": "/get-started",
-      "destination": "/get-started/overview",
-      "permanent": false
+      "source": "/get-started/overview",
+      "destination": "/get-started",
+      "permanent": true
     },
     {
       "source": "/language",
@@ -23,29 +23,404 @@
       "permanent": false
     },
     {
-      "source": "/foundations",
-      "destination": "/foundations/overview",
-      "permanent": false
+      "source": "/foundations/overview",
+      "destination": "/foundations",
+      "permanent": true
     },
     {
       "source": "/components",
-      "destination": "/components/overview",
+      "destination": "/web/components",
       "permanent": false
+    },
+    {
+      "source": "/components/overview",
+      "destination": "/web/components",
+      "permanent": true
     },
     {
       "source": "/blocks",
-      "destination": "/blocks/overview",
+      "destination": "/web/blocks",
       "permanent": false
     },
     {
-      "source": "/tools",
-      "destination": "/tools/overview",
-      "permanent": false
+      "source": "/blocks/overview",
+      "destination": "/web/blocks",
+      "permanent": true
+    },
+    {
+      "source": "/tools/overview",
+      "destination": "/tools",
+      "permanent": true
     },
     {
       "source": "/resources",
       "destination": "/resources/figma-kits",
       "permanent": false
+    },
+    {
+      "source": "/web",
+      "destination": "/web/get-started",
+      "permanent": false
+    },
+    {
+      "source": "/ios",
+      "destination": "/ios/get-started",
+      "permanent": false
+    },
+    {
+      "source": "/macos",
+      "destination": "/macos/get-started",
+      "permanent": false
+    },
+    {
+      "source": "/android",
+      "destination": "/android/get-started",
+      "permanent": false
+    },
+    {
+      "source": "/windows",
+      "destination": "/windows/get-started",
+      "permanent": false
+    },
+    {
+      "source": "/react-native",
+      "destination": "/react-native/get-started",
+      "permanent": false
+    },
+    {
+      "source": "/components/web",
+      "destination": "/web/components",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(button|icon-button|toggle|toggle-group|button-group|split-button|link|speed-dial|action-bar|floating-toolbar|hold-to-confirm|swipe-to-confirm|swipe-row|theme-toggle)",
+      "destination": "/web/components/actions/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(input|textarea|select|combobox|checkbox|radio-group|switch|slider|date-picker|input-otp|file-upload|label|field)",
+      "destination": "/web/components/forms/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(number-input|password-input|search-input|tag-input|phone-input|currency-input|mention-input|rich-text-editor|time-picker|color-picker|emoji-picker|people-picker|country-picker|rating|inline-edit|copy-field|signature-pad|keypad|checkbox-tree|transfer-list|filter-chips|poll|filter-builder|image-cropper)",
+      "destination": "/web/components/inputs/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(alert|toast|progress|spinner|skeleton|badge|empty-state|notification-center|status-indicator|usage-meter|countdown)",
+      "destination": "/web/components/feedback/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(dialog|alert-dialog|sheet|popover|tooltip|dropdown-menu|context-menu|hover-card|command|lightbox|morphing-dialog|coachmark)",
+      "destination": "/web/components/overlays/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(tabs|breadcrumb|pagination|navigation-menu|sidebar|stepper|page-header|tree-view|bottom-tab-bar|dock|scroll-progress)",
+      "destination": "/web/components/navigation/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(card|table|data-table|avatar|accordion|collapsible|separator|kbd|code-block|timeline|carousel|sortable-list|rolling-number|image-compare|key-value-list|comparison-table|json-viewer|audio-player|video-player|event-calendar|gantt|kanban|org-chart|leaderboard|file-manager|editable-grid|swipe-deck)",
+      "destination": "/web/components/data-and-content/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(chart|area-chart|bar-chart|donut-chart|sparkline|radar-chart|radial-chart|scatter-chart|heatmap|funnel-chart|gauge-chart|treemap|waterfall-chart|sankey-chart|candlestick-chart|bullet-chart|box-plot)",
+      "destination": "/web/components/charts/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(aspect-ratio|scroll-area|resizable)",
+      "destination": "/web/components/layout/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(comment-thread|activity-feed|reaction-bar|presence-bar|live-cursors|version-history)",
+      "destination": "/web/components/collaboration/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(prompt-input|message|conversation|conversation-list|message-actions|branch-switcher|typing-indicator|suggestions|reasoning|tool-call|approval|clarifying-question|sources|attachment|model-picker|context-meter)",
+      "destination": "/web/components/ai-chat/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(plan|task-list|checkpoint|queue|agent-card|subagent-tree|run-timeline|artifact-panel|diff-viewer|terminal|stack-trace|test-results|web-preview|voice-input|voice-orb|transcript|image-generation|workflow-canvas)",
+      "destination": "/web/components/ai-agents-and-media/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/web/:name(marquee|bento-grid|text-reveal|text-shimmer|text-scramble|text-morph|typewriter|gradient-text|blur-fade|animated-list|animated-beam|border-beam|spotlight-card|tilt-card|magnetic-button|ripple-button|shimmer-button|dot-pattern|grid-pattern|particles|confetti|globe|device-mock|progressive-blur|testimonial-card|orbiting-circles)",
+      "destination": "/web/components/effects-and-landing/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios",
+      "destination": "/ios/components",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(button|icon-button|segmented-control|split-button|speed-dial|action-bar|floating-toolbar|hold-to-confirm|swipe-to-confirm|swipe-row|theme-toggle)",
+      "destination": "/ios/components/actions/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(toggle|slider|text-field|picker|date-picker)",
+      "destination": "/ios/components/forms/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(stepper|search-field|number-input|password-input|tag-input|phone-input|currency-input|mention-input|time-picker|color-picker|emoji-picker|people-picker|country-picker|rating|inline-edit|copy-field|rich-text-editor|signature-pad|keypad|checkbox-tree|transfer-list|filter-chips|poll|image-cropper|filter-builder)",
+      "destination": "/ios/components/inputs/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(progress-view|activity-indicator|badge|alert|notification-center|usage-meter|countdown|status-indicator)",
+      "destination": "/ios/components/feedback/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(action-sheet|sheet|context-menu|lightbox|coachmark|morphing-dialog)",
+      "destination": "/ios/components/overlays/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(page-control|navigation-bar|tab-bar|tree-view|dock|page-header|scroll-progress)",
+      "destination": "/ios/components/navigation/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(list-row|inset-grouped-list|timeline|carousel|sortable-list|rolling-number|image-compare|key-value-list|comparison-table|json-viewer|audio-player|video-player|event-calendar|gantt|kanban|org-chart|leaderboard|file-manager|editable-grid|swipe-deck)",
+      "destination": "/ios/components/data-and-content/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(area-chart|bar-chart|donut-chart|sparkline|radar-chart|radial-chart|scatter-chart|heatmap|funnel-chart|gauge-chart|treemap|waterfall-chart|sankey-chart|candlestick-chart|bullet-chart|box-plot)",
+      "destination": "/ios/components/charts/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(comment-thread|activity-feed|reaction-bar|presence-bar|live-cursors|version-history)",
+      "destination": "/ios/components/collaboration/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(prompt-input|message|conversation|conversation-list|message-actions|branch-switcher|typing-indicator|suggestions|reasoning|tool-call|approval|clarifying-question|sources|attachment|model-picker|context-meter)",
+      "destination": "/ios/components/ai-chat/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(plan|task-list|checkpoint|queue|agent-card|subagent-tree|run-timeline|artifact-panel|diff-viewer|terminal|stack-trace|test-results|web-preview|voice-input|voice-orb|transcript|image-generation|workflow-canvas)",
+      "destination": "/ios/components/ai-agents-and-media/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/ios/:name(marquee|bento-grid|text-reveal|text-shimmer|text-scramble|text-morph|typewriter|gradient-text|blur-fade|animated-list|animated-beam|border-beam|shimmer-button|dot-pattern|grid-pattern|particles|confetti|globe|progressive-blur|testimonial-card|orbiting-circles)",
+      "destination": "/ios/components/effects-and-landing/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos",
+      "destination": "/macos/components",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(button|icon-button|pull-down-button|segmented-control|split-button|speed-dial|action-bar|floating-toolbar|hold-to-confirm|swipe-to-confirm|swipe-row|theme-toggle)",
+      "destination": "/macos/components/actions/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(pop-up-button|text-field|checkbox|radio-button|switch|slider|date-picker)",
+      "destination": "/macos/components/forms/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(search-field|stepper|number-input|password-input|tag-input|phone-input|currency-input|mention-input|time-picker|color-picker|emoji-picker|people-picker|country-picker|rating|inline-edit|copy-field|rich-text-editor|signature-pad|keypad|checkbox-tree|transfer-list|filter-chips|poll|image-cropper|filter-builder)",
+      "destination": "/macos/components/inputs/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(progress-indicator|badge|alert|notification-center|usage-meter|countdown|status-indicator)",
+      "destination": "/macos/components/feedback/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(sheet|popover|menu|lightbox|coachmark|morphing-dialog)",
+      "destination": "/macos/components/overlays/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(toolbar|sidebar|tab-view|tree-view|dock|page-header|scroll-progress)",
+      "destination": "/macos/components/navigation/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(table|disclosure-group|timeline|carousel|sortable-list|rolling-number|image-compare|key-value-list|comparison-table|json-viewer|audio-player|video-player|event-calendar|gantt|kanban|org-chart|leaderboard|file-manager|editable-grid|swipe-deck)",
+      "destination": "/macos/components/data-and-content/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(area-chart|bar-chart|donut-chart|sparkline|radar-chart|radial-chart|scatter-chart|heatmap|funnel-chart|gauge-chart|treemap|waterfall-chart|sankey-chart|candlestick-chart|bullet-chart|box-plot)",
+      "destination": "/macos/components/charts/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(comment-thread|activity-feed|reaction-bar|presence-bar|live-cursors|version-history)",
+      "destination": "/macos/components/collaboration/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(prompt-input|message|conversation|conversation-list|message-actions|branch-switcher|typing-indicator|suggestions|reasoning|tool-call|approval|clarifying-question|sources|attachment|model-picker|context-meter)",
+      "destination": "/macos/components/ai-chat/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(plan|task-list|checkpoint|queue|agent-card|subagent-tree|run-timeline|artifact-panel|diff-viewer|terminal|stack-trace|test-results|web-preview|voice-input|voice-orb|transcript|image-generation|workflow-canvas)",
+      "destination": "/macos/components/ai-agents-and-media/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/macos/:name(marquee|bento-grid|text-reveal|text-shimmer|text-scramble|text-morph|typewriter|gradient-text|blur-fade|animated-list|animated-beam|border-beam|spotlight-card|tilt-card|magnetic-button|shimmer-button|dot-pattern|grid-pattern|particles|confetti|globe|progressive-blur|testimonial-card|orbiting-circles)",
+      "destination": "/macos/components/effects-and-landing/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android",
+      "destination": "/android/components",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(button|fab|icon-button|segmented-button|chip|split-button|speed-dial|action-bar|floating-toolbar|hold-to-confirm|swipe-to-confirm|swipe-row|theme-toggle)",
+      "destination": "/android/components/actions/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(text-field|checkbox|radio-button|switch|slider)",
+      "destination": "/android/components/forms/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(number-input|password-input|search-input|tag-input|phone-input|currency-input|mention-input|time-picker|color-picker|emoji-picker|people-picker|country-picker|rating|inline-edit|copy-field|rich-text-editor|signature-pad|keypad|checkbox-tree|transfer-list|filter-chips|poll|image-cropper|filter-builder)",
+      "destination": "/android/components/inputs/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(snackbar|progress-indicator|badge|notification-center|usage-meter|countdown|status-indicator)",
+      "destination": "/android/components/feedback/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(menu|dialog|bottom-sheet|lightbox|coachmark|morphing-dialog)",
+      "destination": "/android/components/overlays/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(top-app-bar|navigation-bar|navigation-drawer|tabs|tree-view|dock|page-header|scroll-progress)",
+      "destination": "/android/components/navigation/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(list-item|card|divider|timeline|carousel|sortable-list|rolling-number|image-compare|key-value-list|comparison-table|json-viewer|audio-player|video-player|event-calendar|gantt|kanban|org-chart|leaderboard|file-manager|editable-grid|swipe-deck)",
+      "destination": "/android/components/data-and-content/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(area-chart|bar-chart|donut-chart|sparkline|radar-chart|radial-chart|scatter-chart|heatmap|funnel-chart|gauge-chart|treemap|waterfall-chart|sankey-chart|candlestick-chart|bullet-chart|box-plot)",
+      "destination": "/android/components/charts/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(comment-thread|activity-feed|reaction-bar|presence-bar|live-cursors|version-history)",
+      "destination": "/android/components/collaboration/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(prompt-input|message|conversation|conversation-list|message-actions|branch-switcher|typing-indicator|suggestions|reasoning|tool-call|approval|clarifying-question|sources|attachment|model-picker|context-meter)",
+      "destination": "/android/components/ai-chat/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(plan|task-list|checkpoint|queue|agent-card|subagent-tree|run-timeline|artifact-panel|diff-viewer|terminal|stack-trace|test-results|web-preview|voice-input|voice-orb|transcript|image-generation|workflow-canvas)",
+      "destination": "/android/components/ai-agents-and-media/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/android/:name(marquee|bento-grid|text-reveal|text-shimmer|text-scramble|text-morph|typewriter|gradient-text|blur-fade|animated-list|animated-beam|border-beam|shimmer-button|dot-pattern|grid-pattern|particles|confetti|globe|progressive-blur|testimonial-card|orbiting-circles)",
+      "destination": "/android/components/effects-and-landing/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows",
+      "destination": "/windows/components",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(button|toggle-button|split-button|speed-dial|action-bar|floating-toolbar|hold-to-confirm|swipe-to-confirm|swipe-row|theme-toggle)",
+      "destination": "/windows/components/actions/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(text-box|combo-box|check-box|radio-button|toggle-switch|slider)",
+      "destination": "/windows/components/forms/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(number-box|password-input|search-input|tag-input|phone-input|currency-input|mention-input|time-picker|color-picker|emoji-picker|people-picker|country-picker|rating|inline-edit|copy-field|rich-text-editor|signature-pad|keypad|checkbox-tree|transfer-list|filter-chips|poll|image-cropper|filter-builder)",
+      "destination": "/windows/components/inputs/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(info-bar|progress-bar|progress-ring|notification-center|usage-meter|countdown|status-indicator)",
+      "destination": "/windows/components/feedback/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(content-dialog|flyout|menu-flyout|tooltip|lightbox|coachmark|morphing-dialog)",
+      "destination": "/windows/components/overlays/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(navigation-view|title-bar|breadcrumb-bar|selector-bar|tree-view|dock|page-header|scroll-progress)",
+      "destination": "/windows/components/navigation/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(list-item|expander|person-picture|timeline|carousel|sortable-list|rolling-number|image-compare|key-value-list|comparison-table|json-viewer|audio-player|video-player|event-calendar|gantt|kanban|org-chart|leaderboard|file-manager|editable-grid|swipe-deck)",
+      "destination": "/windows/components/data-and-content/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(area-chart|bar-chart|donut-chart|sparkline|radar-chart|radial-chart|scatter-chart|heatmap|funnel-chart|gauge-chart|treemap|waterfall-chart|sankey-chart|candlestick-chart|bullet-chart|box-plot)",
+      "destination": "/windows/components/charts/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(comment-thread|activity-feed|reaction-bar|presence-bar|live-cursors|version-history)",
+      "destination": "/windows/components/collaboration/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(prompt-input|message|conversation|conversation-list|message-actions|branch-switcher|typing-indicator|suggestions|reasoning|tool-call|approval|clarifying-question|sources|attachment|model-picker|context-meter)",
+      "destination": "/windows/components/ai-chat/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(plan|task-list|checkpoint|queue|agent-card|subagent-tree|run-timeline|artifact-panel|diff-viewer|terminal|stack-trace|test-results|web-preview|voice-input|voice-orb|transcript|image-generation|workflow-canvas)",
+      "destination": "/windows/components/ai-agents-and-media/:name",
+      "permanent": true
+    },
+    {
+      "source": "/components/windows/:name(marquee|bento-grid|text-reveal|text-shimmer|text-scramble|text-morph|typewriter|gradient-text|blur-fade|animated-list|animated-beam|border-beam|spotlight-card|tilt-card|magnetic-button|shimmer-button|dot-pattern|grid-pattern|particles|confetti|globe|testimonial-card|orbiting-circles)",
+      "destination": "/windows/components/effects-and-landing/:name",
+      "permanent": true
+    },
+    {
+      "source": "/blocks/:category(authentication|onboarding|dashboard|analytics|data-and-settings|settings|screen-states|ai-chat|ai-agents|collaboration|billing|shop|content|marketing|app-patterns|adaptive)",
+      "destination": "/web/blocks/:category",
+      "permanent": true
     }
   ],
   "rewrites": [

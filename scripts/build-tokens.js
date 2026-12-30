@@ -8,7 +8,7 @@
  *   - Semantic colors, materials, type, spacing, radius, shadows, blur, motion and breakpoints go into `@theme`, so
  *     Tailwind makes utilities only from Lite names (`bg-bg`, `text-fg-muted`, `text-h1`, `p-4`,
  *     `bg-material-bar`, `backdrop-blur-bar`…). `--*: initial` drops every default.
- *   - Light is the default; dark comes from `prefers-color-scheme` or `data-theme="dark"` on <html>.
+ *   - Light is the default; dark comes from `prefers-color-scheme` or `data-theme="dark"` on <html> or any element.
  * - iOS, iPadOS and macOS: native/apple/Sources/LiteDS/LiteTokens.swift (SwiftUI)
  * - Android: native/android/tokens/src/main/kotlin/liteds/tokens/LiteTokens.kt (Jetpack Compose)
  * - Windows: native/windows/LiteDS.Tokens/LiteTokens.xaml (WinUI resource dictionary)
@@ -171,8 +171,13 @@ function buildCss(t = load()) {
     "  }",
     "}",
     "",
-    ":root[data-theme=\"dark\"] {",
+    // On any element, so that one box of a page can have a theme of its own.
+    "[data-theme=\"dark\"] {",
     ...modes("dark"),
+    "}",
+    "",
+    "[data-theme=\"light\"] {",
+    ...modes("light"),
     "}",
     "",
   ].join("\n");

@@ -1,6 +1,27 @@
-<NativePreview of="ios/button" label="A drawing of the button from the Lite iOS and iPadOS UI Kit." />
+<ButtonPreview platform="ios">
+
+```swift
+Button("Change photo") { pickPhoto() }
+  .buttonStyle(.lite(.plain))
+
+Button("Save changes") { save() }
+  .buttonStyle(.lite(.filled, fullWidth: true))
+Button("Share profile") { share() }
+  .buttonStyle(.lite(.tinted, fullWidth: true))
+Button("Cancel") { dismiss() }
+  .buttonStyle(.lite(.bordered, fullWidth: true))
+
+Button("Delete account", role: .destructive) { confirmDelete() }
+  .buttonStyle(.lite(.filled, fullWidth: true))
+```
+
+</ButtonPreview>
 
 Figma: Lite iOS and iPadOS UI Kit · Native: SwiftUI and UIKit · Package: `LiteDSComponents`
+
+## Install
+
+Uses `LiteDSComponents`. [Set it up once](/ios/get-started#set-up) for the whole app.
 
 ## Native control
 
@@ -17,6 +38,7 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | --- | --- |
 | Filled | The main action of a screen. |
 | Tinted | Secondary actions next to a filled one. |
+| Bordered | Neutral actions, such as Cancel. |
 | Plain | Low-priority actions and actions in lists. |
 | Destructive | Actions that delete; set `role: .destructive`. |
 
@@ -51,15 +73,3 @@ Colors switch between Light and Dark on their own. Parts the system has no setti
 | Fill (destructive) | `LiteTokens.Color.dangerSolid` |
 | Corner | `LiteTokens.Platform.radiusControl` |
 | Height | `LiteTokens.Platform.sizeTarget` |
-
-## Code
-
-Uses `LiteDSComponents`. [Set it up once](/components/ios#set-up) for the whole app.
-
-```swift
-Button("Continue") { next() }
-  .buttonStyle(.lite(.filled, fullWidth: true))
-
-Button("Skip") { skip() }
-  .buttonStyle(.lite(.plain))
-```

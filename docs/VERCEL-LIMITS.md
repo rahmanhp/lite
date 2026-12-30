@@ -51,7 +51,7 @@ reads the request.
 | - | -: | -: |
 | Button page (HTML) | 918 KB | 287 KB |
 | Color page (HTML) | 838 KB | 152 KB |
-| Whole build | 1.7 GB | 475 MB |
+| Whole build | 1.7 GB | 475 MB (865 MB since every platform has its own pages, 0.0.3) |
 
 ### 3. Fewer deployments
 

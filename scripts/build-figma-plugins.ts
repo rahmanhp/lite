@@ -26,10 +26,12 @@ function tokens() {
   const css = read("src/styles/tokens.css").toString();
   const noSystem = css.replace(/@media \(prefers-color-scheme: dark\) \{[\s\S]*?\n\}\n/, "");
   if (noSystem === css) throw new Error("tokens.css: the prefers-color-scheme block moved; update build-figma-plugins");
-  if (!noSystem.includes(':root[data-theme="dark"]')) throw new Error('tokens.css: no :root[data-theme="dark"] block');
+  if (!noSystem.includes('[data-theme="dark"]')) throw new Error('tokens.css: no [data-theme="dark"] block');
   // The site's tokens.css is a Tailwind source: its @theme block holds the light values, read here as plain :root.
   return noSystem
-    .replace(':root[data-theme="dark"]', ":root.figma-dark")
+    .replace('[data-theme="dark"]', ":root.figma-dark")
+    // Light is already the default, and a plugin follows Figma's theme as a whole.
+    .replace(/\[data-theme="light"\] \{[^}]*\}\n/, "")
     .replace(/^@theme \{\n\s*--\*: initial;\n/m, ":root {\n")
     .replace(/^\/\*.*\*\/\n/, "")
     .trim();

@@ -1,0 +1,28 @@
+## Set up
+
+```bash
+npx @liteds/cli init
+```
+
+It writes `lite.json`, installs `@liteds/css` and adds the Lite theme to your CSS. The CLI reads your framework from `package.json`. Your project needs Tailwind CSS v4 and TypeScript.
+
+## Add a component
+
+```bash
+npx @liteds/cli add button
+```
+
+The code lands in your project, so you can change it. Import it from `@/components/ui/button`.
+
+What each framework does differently, the npm packages and dark mode are in [Develop](/get-started/develop).
+
+## Get the kit
+
+<DocCard icon="grid" title="Lite Web UI Kit" site="kit_web" link="Open in Figma">Duplicate the kit from Figma Community. Free to use with credit.</DocCard>
+
+## Next
+
+<CardGrid cols={2}>
+  <DocCard icon="cube" title="Components" to="components/web" link="See the components">Pick a component, copy its code and change it.</DocCard>
+  <DocCard icon="layout" title="Blocks" to="blocks/web" link="See the blocks">Start from a finished screen and connect your data.</DocCard>
+</CardGrid>

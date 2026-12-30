@@ -1,0 +1,24 @@
+## Set up
+
+`LiteDS.Components` gives the WinUI 3 controls their Lite colors, in Light and Dark, and adds controls for AI chat, agents, media, data and charts. High contrast stays as the system draws it. Run `dotnet add package LiteDS.Components`, then merge the resources in `App.xaml`, after `XamlControlsResources`:
+
+```xml
+<ResourceDictionary.MergedDictionaries>
+  <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+  <tokens:LiteTokens xmlns:tokens="using:LiteDS.Tokens" />
+  <lite:LiteComponents xmlns:lite="using:LiteDS.Components" />
+</ResourceDictionary.MergedDictionaries>
+```
+
+The controls for AI chat, agents, data, collaboration and charts say a few words by themselves, such as “Copied”. For another language, set `LiteChatLabels.Current`, `LiteAgentLabels.Current`, `LiteDataLabels.Current` and `LiteChartLabels.Current` once, before the first window opens.
+
+## Get the kit
+
+<DocCard icon="grid" title="Lite Windows UI Kit" site="kit_windows" link="Open in Figma">Duplicate the kit from Figma Community. Free to use with credit.</DocCard>
+
+## Next
+
+<CardGrid cols={2}>
+  <DocCard icon="cube" title="Components" to="components/windows" link="See the components">Pick a component, copy its code and change it.</DocCard>
+  <DocCard icon="layout" title="Blocks" to="blocks/windows" link="See the blocks">Start from a finished screen and connect your data.</DocCard>
+</CardGrid>

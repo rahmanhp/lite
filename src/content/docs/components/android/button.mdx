@@ -1,6 +1,32 @@
-<NativePreview of="android/button" label="A drawing of the button from the Lite Android UI Kit." />
+<ButtonPreview platform="android">
+
+```kotlin
+LiteButton(onClick = { pickPhoto() }, variant = LiteButtonVariant.Text) {
+  Text("Change photo")
+}
+
+LiteButton(onClick = { save() }) {
+  Text("Save changes")
+}
+LiteButton(onClick = { share() }, variant = LiteButtonVariant.Tonal) {
+  Text("Share profile")
+}
+LiteButton(onClick = { cancel() }, variant = LiteButtonVariant.Outlined) {
+  Text("Cancel")
+}
+
+LiteButton(onClick = { confirmDelete() }, variant = LiteButtonVariant.Text, destructive = true) {
+  Text("Delete account")
+}
+```
+
+</ButtonPreview>
 
 Figma: Lite Android UI Kit · Native: Jetpack Compose and Views · Package: `io.github.rahmanhp:liteds-components`
+
+## Install
+
+Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/android/get-started#set-up) for the whole app.
 
 ## Native control
 
@@ -51,17 +77,3 @@ Lite styles the system control with Lite tokens instead of replacing it, so it k
 | Label (other variants) | `colors.link` |
 | Shape | `LiteRadius.Full` |
 | Min touch target | `LitePlatform.SizeTarget` |
-
-## Code
-
-Uses `io.github.rahmanhp:liteds-components`. [Set it up once](/components/android#set-up) for the whole app.
-
-```kotlin
-LiteButton(onClick = { save() }) {
-  Text("Save draft")
-}
-
-LiteButton(onClick = { discard() }, variant = LiteButtonVariant.Text, destructive = true) {
-  Text("Discard")
-}
-```

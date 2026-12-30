@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { FRAMEWORK_IDS, FRAMEWORK_STORAGE_KEY, type Framework } from "@/lib/frameworks";
 import { PACKAGE_MANAGER_STORAGE_KEY, PACKAGE_MANAGERS, type PackageManager } from "@/lib/package-manager";
 
-const packageManager = createChoice(PACKAGE_MANAGER_STORAGE_KEY, PACKAGE_MANAGERS);
+export const packageManager = createChoice(PACKAGE_MANAGER_STORAGE_KEY, PACKAGE_MANAGERS);
 export const framework = createChoice(FRAMEWORK_STORAGE_KEY, FRAMEWORK_IDS);
 
 export type CodeVariant = { code: string; colored?: ReactNode };
@@ -90,9 +90,4 @@ export function InstallCommand(props: CodeTabsProps<PackageManager>) {
 /** The same example in every framework. The pick is remembered and every example and block follows it. */
 export function FrameworkCode(props: CodeTabsProps<Framework>) {
   return <CodeTabs slot="framework-code" picked={framework.useValue()} onPick={framework.set} {...props} />;
-}
-
-/** Shows what belongs to the picked framework, such as its props, and `children` for every other one. */
-export function ByFramework({ versions, children }: { versions: Partial<Record<Framework, ReactNode>>; children: ReactNode }) {
-  return versions[framework.useValue()] ?? children;
 }

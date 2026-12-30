@@ -1,9 +1,32 @@
-<Preview label="A secondary Cancel button next to a primary Save changes button.">
-  <Button variant="secondary">Cancel</Button>
-  <Button>Save changes</Button>
-</Preview>
+<ButtonPreview>
 
-Figma: Lite Web UI Kit · <WebPackages /> · Icons: Lite Icons
+```tsx
+import { Button } from "@/components/ui/button";
+
+<Button variant="ghost">Change photo</Button>
+
+<Button variant="secondary">Cancel</Button>
+<Button>Save changes</Button>
+
+<Button variant="danger">Delete account</Button>
+```
+
+</ButtonPreview>
+
+<InstallBox add="button" />
+
+## When to use
+
+<UseCards>
+  <UseCard title="Use a button to">
+    <Check>Start an action: save, send, open or delete.</Check>
+    <Check>Finish a form or a dialog.</Check>
+  </UseCard>
+  <UseCard title="Pick something else for">
+    <Instead>Going to another page. Use [Link](/web/components/actions/link).</Instead>
+    <Instead>Close variants of one action. Use [Split button](/web/components/actions/split-button).</Instead>
+  </UseCard>
+</UseCards>
 
 ## Variants
 
@@ -16,73 +39,88 @@ Pick the variant by importance, not by looks.
   <Button variant="danger">Danger</Button>
 </Preview>
 
-| Variant   | Use for                                         |
-| --------- | ----------------------------------------------- |
-| Primary   | The main action of a view. One per view.        |
-| Secondary | Other actions next to a primary one.            |
-| Ghost     | Low-priority actions, toolbars and dense areas. |
-| Danger    | Actions that delete or cannot be undone.        |
+<StackTable
+  kind="variants"
+  rows={[
+    ["Primary", "The main action of a view. One per view."],
+    ["Secondary", "Other actions next to a primary one."],
+    ["Ghost", "Low-priority actions, toolbars and dense areas."],
+    ["Danger", "Actions that delete or cannot be undone."],
+  ]}
+/>
 
 ## Sizes
 
-<Preview label="Small, medium and large buttons.">
-  <Button size="sm">sm · 32px</Button>
-  <Button>md · 36px</Button>
-  <Button size="lg">lg · 44px</Button>
-</Preview>
+Use md by default, sm in tables and toolbars, lg for the main action of a page.
 
-Use md by default. Use sm in tables and toolbars, lg for the main call to action on a page.
+<Preview label="Small, medium and large buttons.">
+  <Button size="sm">sm, 32px</Button>
+  <Button>md, 36px</Button>
+  <Button size="lg">lg, 44px</Button>
+</Preview>
 
 ## States
 
-<Preview label="A default button and a disabled button. Hover and focus the first one to see those states.">
+A loading button keeps its width and can't be pressed twice.
+
+<Preview label="A default, a loading and a disabled button.">
   <Button>Default</Button>
+  <Button loading>Loading</Button>
   <Button disabled>Disabled</Button>
 </Preview>
 
-## Layout
+## Do and don't
 
 <DoDont>
   <Do caption="Put the primary action last, on the right, in dialogs and forms.">
     <Button variant="secondary">Cancel</Button>
-    <Button>Save</Button>
-  </Do>
-  <Dont caption="Place two primary buttons side by side.">
-    <Button>Save</Button>
-    <Button>Publish</Button>
-  </Dont>
-</DoDont>
-
-## Content
-
-<DoDont>
-  <Do caption="Start with a verb and keep it to two or three words.">
     <Button>Save changes</Button>
   </Do>
+  <Dont caption="Place two primary buttons side by side.">
+    <Button>Save changes</Button>
+    <Button>Save draft</Button>
+  </Dont>
+  <Do caption="Start with a verb and keep it to two or three words.">
+    <Button variant="secondary"><PlusIcon />Upload file</Button>
+  </Do>
   <Dont caption="Write long labels or use Click here.">
-    <Button>Click here to save</Button>
+    <Button variant="secondary">Click here to upload your file now</Button>
   </Dont>
 </DoDont>
 
-## Accessibility
+## Props
 
-- Use a real button element; it works with Enter and Space.
-- Icon-only buttons need an accessible name.
-- Focus shows a 2px ring in `color/ring`.
-- Disabled buttons explain why nearby, or stay enabled and show an error.
+It also takes every attribute of a button element, such as `type` and `onClick`.
 
-## Code
+<StackTable
+  kind="props"
+  rows={[
+    ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "How important the action is."],
+    ["size", '"sm" | "md" | "lg"', '"md"', "32, 36 or 44px tall."],
+    ["loading", "boolean", "false", "Shows a spinner in place of the label and turns the button off."],
+    ["disabled", "boolean", "false", "Turns the button off."],
+    ["asChild", "boolean", "false", "Gives its look to the element inside, such as a link."],
+  ]}
+/>
 
-```tsx
-import { Button } from "@/components/ui/button";
+## Keyboard and accessibility
 
-<Button variant="secondary">Cancel</Button>
-<Button variant="primary">Save changes</Button>
-```
+<StackTable
+  kind="keys"
+  rows={[
+    [["Enter", "Space"], "Runs the action."],
+    [["Tab"], "Moves focus to the button and shows a 2px ring."],
+  ]}
+/>
 
-| Prop     | Type                                              | Default     |
-| -------- | ------------------------------------------------- | ----------- |
-| variant  | `"primary" \| "secondary" \| "ghost" \| "danger"` | `"primary"` |
-| size     | `"sm" \| "md" \| "lg"`                            | `"md"`      |
-| asChild  | `boolean`                                         | `false`     |
-| disabled | `boolean`                                         | `false`     |
+<CheckList>
+  <Tick>It is a real button element, so screen readers call it a button.</Tick>
+  <Tick>Buttons with an icon alone need an accessible name.</Tick>
+  <Tick>Explain nearby why a button is off, or keep it on and show an error.</Tick>
+</CheckList>
+
+## More components
+
+Often used with Button.
+
+<MorePages pages={["components/web/icon-button", "components/web/toggle", "components/web/toggle-group"]} />

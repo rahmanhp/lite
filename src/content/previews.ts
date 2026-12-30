@@ -1,0 +1,139 @@
+/**
+ * Copy of the live previews at the top of the component and block pages (`PreviewFrame`): the devices of each platform,
+ * and what each part of a preview is. `match` is the CSS selector that finds the part in the preview.
+ */
+import type { PlatformId } from "@/lib/platforms";
+
+export type PreviewPart = {
+  match: string;
+  name: string;
+  text: string;
+  /** The key of the component's docs page, on a block page. */
+  page?: string;
+};
+
+export type PreviewDevice = {
+  id: string;
+  label: string;
+  icon: "desktop" | "laptop" | "tablet" | "phone" | "window";
+  /** How wide the content is in px. Without it the content fills the preview. */
+  width?: number;
+};
+
+const PHONES_AND_TABLETS: PreviewDevice[] = [
+  { id: "phone-portrait", label: "Phone Portrait", icon: "phone", width: 375 },
+  { id: "phone-landscape", label: "Phone Landscape", icon: "phone", width: 640 },
+  { id: "tablet-portrait", label: "Tablet Portrait", icon: "tablet", width: 560 },
+  { id: "tablet-landscape", label: "Tablet Landscape", icon: "tablet", width: 680 },
+];
+
+export const DEVICES: Record<PlatformId, PreviewDevice[]> = {
+  web: [
+    { id: "desktop", label: "Desktop", icon: "desktop" },
+    { id: "laptop", label: "Laptop", icon: "laptop", width: 640 },
+    { id: "tablet", label: "Tablet", icon: "tablet", width: 544 },
+    { id: "mobile", label: "Mobile", icon: "phone", width: 375 },
+  ],
+  ios: PHONES_AND_TABLETS.map((device) => ({ ...device, label: device.label.replace("Phone", "iPhone").replace("Tablet", "iPad") })),
+  macos: [
+    { id: "wide", label: "Wide window", icon: "desktop", width: 640 },
+    { id: "small", label: "Small window", icon: "window", width: 400 },
+  ],
+  android: PHONES_AND_TABLETS,
+  windows: [
+    { id: "desktop", label: "Desktop", icon: "desktop", width: 680 },
+    { id: "laptop", label: "Laptop", icon: "laptop", width: 600 },
+    { id: "tablet", label: "Tablet", icon: "tablet", width: 480 },
+  ],
+  "react-native": PHONES_AND_TABLETS,
+};
+
+const part = (id: string, name: string, text: string): PreviewPart => ({ match: `[data-part="${id}"]`, name, text });
+
+const WEB_BUTTONS = [
+  part("primary", "Primary", "The main action. Use one per view."),
+  part("secondary", "Secondary", "Other actions next to the primary one."),
+  part("ghost", "Ghost", "Low-priority actions, toolbars and dense areas."),
+  part("danger", "Danger", "Deletes something or can't be undone."),
+];
+
+/** The Button page: a form people know that uses every variant. */
+export const buttonPreview = {
+  hint: "Hover a button to see its variant and when to use it.",
+  /** Under a preview of a platform that does not run in a browser. */
+  picture: {
+    ios: "This is a picture of how it looks, not a running app. Colors, sizes and text match the Swift package.",
+    macos: "This is a picture of how it looks, not a running app. Colors, sizes and text match the Swift package.",
+    android: "This is a picture of how it looks, not a running app. Colors, sizes and text match the Gradle package.",
+    windows: "This is a picture of how it looks, not a running app. Colors, sizes and text match the NuGet package.",
+    "react-native": "This is a picture of how it looks, not a running app. Colors, sizes and text match the React Native package.",
+  },
+  label: (platform: string) => `A profile form with every button variant, on ${platform}`,
+  parts: {
+    web: WEB_BUTTONS,
+    "react-native": WEB_BUTTONS,
+    ios: [
+      part("filled", "Filled", "The main action. Use one per screen."),
+      part("tinted", "Tinted", "Secondary actions next to a filled one."),
+      part("bordered", "Bordered", "Neutral actions, such as Cancel."),
+      part("plain", "Plain", "Low-priority actions and actions in lists."),
+      part("destructive", "Destructive", "Deletes something or can't be undone."),
+    ],
+    macos: [
+      part("default", "Default", "The main action. Return runs it."),
+      part("bordered", "Bordered", "Other actions in a window or dialog."),
+      part("borderless", "Borderless", "Actions inside toolbars and lists."),
+      part("destructive", "Destructive", "Deletes something or can't be undone."),
+    ],
+    android: [
+      part("filled", "Filled", "The main action. Use one per screen."),
+      part("tonal", "Tonal", "Secondary actions that still need weight."),
+      part("outlined", "Outlined", "Medium-emphasis actions."),
+      part("text", "Text", "Low-emphasis actions, such as in dialogs."),
+      part("destructive", "Destructive", "Any variant with destructive on: it deletes something."),
+    ],
+    windows: [
+      part("accent", "Accent", "The main action. Use one per view."),
+      part("standard", "Standard", "Other actions."),
+      part("subtle", "Subtle", "Low-emphasis actions in toolbars and lists."),
+    ],
+  } satisfies Record<PlatformId, PreviewPart[]>,
+  form: {
+    title: "Edit profile",
+    lead: "Your team sees your name and photo.",
+    initials: "MA",
+    photo: "Change photo",
+    name: ["Name", "Maya Adams"],
+    email: ["Email", "maya@example.com"],
+    cancel: "Cancel",
+    save: "Save changes",
+    share: "Share profile",
+    remove: "Delete account",
+    removeText: "This removes your data for good.",
+  },
+} as const;
+
+type BlockPage = { parts: PreviewPart[]; good: string[] };
+
+/** The blocks whose page has the new layout, with what their preview and "Good to know" say. */
+export const blockPages: Record<string, BlockPage> = {
+  "sign-in": {
+    parts: [
+      { match: '[data-slot="button"][type="submit"]', name: "Button", text: "Primary and full width. The one main action.", page: "components/web/button" },
+      { match: '[data-slot="button"]', name: "Button", text: "Secondary, for the other way to sign in.", page: "components/web/button" },
+      { match: '[data-slot="input"]', name: "Input", text: "The browser can fill it in: it has the right autocomplete.", page: "components/web/input" },
+      { match: '[data-slot="checkbox"]', name: "Checkbox", text: "On by default, so people stay signed in.", page: "components/web/checkbox" },
+      { match: '[data-slot="label"]', name: "Label", text: "Always visible, above or next to its control.", page: "components/web/label" },
+      { match: '[data-slot="link"]', name: "Link", text: "Goes to another page, so it is not a button.", page: "components/web/link" },
+      { match: '[data-slot="separator-label"]', name: "Separator", text: "Sets the two ways to sign in apart.", page: "components/web/separator" },
+      { match: '[data-slot="card"]', name: "Card", text: "Holds the form and sets its width.", page: "components/web/card" },
+    ],
+    good: [
+      "The main action, Sign in, comes last in the form and takes the full width.",
+      "Errors sit next to the field they belong to.",
+      "The block holds the look. You connect it to your own sign-in.",
+    ],
+  },
+};
+
+export const blockHint = "Hover a part to see which component it is. Click it to open its page.";

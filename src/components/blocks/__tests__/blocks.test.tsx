@@ -5,6 +5,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BLOCKS, type BlockId } from "@/components/blocks";
 import { blocks } from "@/content/blocks";
+import { BLOCK_CATEGORIES } from "@/content/docs/blocks";
 
 const ids = Object.keys(BLOCKS) as BlockId[];
 
@@ -18,7 +19,9 @@ describe("blocks", () => {
       expect(existsSync(path.join(process.cwd(), "src/components/blocks", `${id}.tsx`)), id).toBe(true);
       expect(blocks.headers[id], id).toBeDefined();
     }
-    expect(Object.keys(blocks.headers).sort()).toEqual([...ids].sort());
+    // The others are for a native platform only.
+    const native = BLOCK_CATEGORIES.flatMap((category) => category.blocks.filter((block) => block.native).map((block) => block.slug));
+    expect(Object.keys(blocks.headers).sort()).toEqual([...ids, ...native].sort());
   });
 
   it.each(ids.filter((id) => id !== "confirm-delete" && id !== "toasts"))("renders %s", async (id) => {

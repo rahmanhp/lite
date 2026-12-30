@@ -1,23 +1,70 @@
 import { expect, test } from "@playwright/test";
 import { openPage } from "./helpers";
 
-test("a section URL redirects to its first page", async ({ page }) => {
-  await page.goto("/get-started");
-  await expect(page).toHaveURL("/get-started/overview");
+test("short and old URLs lead to the page", async ({ page }) => {
+  for (const [from, to] of [
+    ["/resources", "/resources/figma-kits"],
+    ["/components", "/web/components"],
+    ["/ios", "/ios/get-started"],
+    ["/get-started/overview", "/get-started"],
+    ["/components/web/button", "/web/components/actions/button"],
+    ["/blocks/authentication", "/web/blocks/authentication"],
+  ]) {
+    await page.goto(from);
+    await expect(page).toHaveURL(to);
+  }
+});
+
+test("another platform keeps the page, and the sidebar follows", { tag: "@smoke" }, async ({ page, isMobile }) => {
+  await openPage(page, "/web/components/forms/switch");
+  if (isMobile) {
+    await page.locator("main").getByRole("combobox", { name: "Platform" }).click();
+    await page.getByRole("option", { name: "iOS and iPadOS" }).click();
+  } else {
+    await page.getByRole("navigation", { name: "Platforms" }).getByRole("link", { name: "iOS and iPadOS" }).click();
+  }
+  // A Switch is a Toggle on iOS.
+  await expect(page).toHaveURL("/ios/components/forms/toggle");
+  if (isMobile) return;
+  const sidebar = page.getByRole("navigation", { name: "Docs" }).first();
+  await expect(sidebar.getByRole("link", { name: "Toggle", exact: true })).toHaveAttribute("aria-current", "page");
+  // On a page that every platform shares, the pick only changes what the sidebar lists.
+  await sidebar.getByRole("button", { name: "Show Foundations" }).click();
+  await sidebar.getByRole("link", { name: "Color" }).click();
+  await expect(page).toHaveURL("/foundations/color");
+  await sidebar.getByRole("combobox", { name: "Platform" }).click();
+  await page.getByRole("option", { name: "Android" }).click();
+  await expect(page).toHaveURL("/foundations/color");
+  await expect(sidebar.getByRole("link", { name: /^Components/ })).toHaveAttribute("href", "/android/components");
+});
+
+test("a category opens in place on the Components page", async ({ page }) => {
+  await openPage(page, "/web/components");
+  const main = page.locator("main");
+  await expect(main.getByRole("link", { name: "Checkbox", exact: true })).toHaveCount(0);
+  await main.getByRole("button", { name: "Show Forms" }).click();
+  await expect(main.getByRole("link", { name: "Checkbox", exact: true })).toBeVisible();
+  await main.getByRole("link", { name: "Forms", exact: true }).click();
+  await expect(page).toHaveURL("/web/components/forms");
+});
+
+test("a native block shows its own code", async ({ page }) => {
+  await openPage(page, "/windows/blocks/authentication/sign-in");
+  await expect(page.locator("main figure pre")).toContainText("LiteSignInBlock.xaml.cs");
 });
 
 test("a sidebar link opens the page without loading the site again", { tag: "@smoke" }, async ({ page, isMobile }) => {
   test.skip(isMobile, "The sidebar is in the drawer; the same links are used there.");
-  await openPage(page, "/get-started/overview");
+  await openPage(page, "/get-started");
   const loads: string[] = [];
   page.on("request", (request) => request.isNavigationRequest() && loads.push(request.url()));
-  const sidebar = page.getByRole("navigation", { name: "Docs" });
+  const sidebar = page.getByRole("navigation", { name: "Docs" }).first();
   await sidebar.getByRole("link", { name: "Develop" }).click();
   await expect(page).toHaveURL("/get-started/develop");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Develop with Lite");
   // A closed group has no links until it opens.
   await expect(sidebar.getByRole("link", { name: "Color" })).toHaveCount(0);
-  await sidebar.getByRole("button", { name: "Foundations" }).click();
+  await sidebar.getByRole("button", { name: "Show Foundations" }).click();
   await sidebar.getByRole("link", { name: "Color" }).click();
   await expect(page).toHaveURL("/foundations/color");
   expect(loads).toEqual([]);
@@ -29,16 +76,17 @@ test("a docs page that does not exist yet is a 404", async ({ page }) => {
 });
 
 test("the docs page has a breadcrumb, the current page in the sidebar and On this page", { tag: "@smoke" }, async ({ page, isMobile }) => {
-  await openPage(page, "/get-started/overview");
+  await openPage(page, "/get-started");
   const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
   await expect(breadcrumb.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText("Overview");
+  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText("Get Started");
 
   if (isMobile) {
     // Up to 1024px the sidebar is in the drawer and On this page is the floating card.
     await page.getByRole("button", { name: "Open menu" }).click();
     const drawer = page.getByRole("dialog", { name: "Docs" });
-    await expect(drawer.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
+    await expect(drawer.getByRole("link", { name: "Get Started" })).toHaveAttribute("aria-current", "page");
+    await drawer.getByRole("button", { name: "Lite ecosystem" }).click();
     await expect(drawer.getByRole("link", { name: /^Lite Logos/ })).toHaveAttribute("href", "https://litelogos.vercel.app");
     await page.keyboard.press("Escape");
     await expect(drawer).toBeHidden();
@@ -46,9 +94,10 @@ test("the docs page has a breadcrumb, the current page in the sidebar and On thi
     await page.getByRole("link", { name: "Why Lite", exact: true }).click();
     await expect(page).toHaveURL(/#why-lite$/);
   } else {
-    const sidebar = page.getByRole("navigation", { name: "Docs" });
-    await expect(sidebar.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
+    const sidebar = page.getByRole("navigation", { name: "Docs" }).first();
+    await expect(sidebar.getByRole("link", { name: "Get Started" })).toHaveAttribute("aria-current", "page");
     // The sidebar ends with the rest of the Lite ecosystem, opening in a new tab.
+    await sidebar.getByRole("button", { name: "Lite ecosystem" }).click();
     for (const [name, href] of [["Lite Icons", "https://liteicons.vercel.app"], ["Lite Logos", "https://litelogos.vercel.app"], ["Lite Fonts", "https://litefonts.vercel.app"]]) {
       const link = sidebar.getByRole("link", { name: new RegExp(`^${name}`) });
       await expect(link).toHaveAttribute("href", href);
@@ -69,9 +118,9 @@ test("search opens with the keyboard and goes to a page", { tag: "@smoke" }, asy
   await page.keyboard.press("ControlOrMeta+k");
   const dialog = page.getByRole("dialog", { name: "Search" });
   await expect(dialog).toBeVisible();
-  await dialog.getByRole("combobox", { name: "Search pages" }).fill("overview");
+  await dialog.getByRole("combobox", { name: "Search pages" }).fill("get started");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL("/get-started/overview");
+  await expect(page).toHaveURL("/get-started");
   await expect(dialog).toBeHidden();
 });
 
@@ -95,7 +144,7 @@ test("section headings link to themselves and code is highlighted", async ({ pag
 });
 
 test("the search button opens the same palette", async ({ page }) => {
-  await openPage(page, "/get-started/overview");
+  await openPage(page, "/get-started");
   await page.getByRole("button", { name: "Search the docs" }).click();
   await expect(page.getByRole("dialog", { name: "Search" })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -113,7 +162,7 @@ test("the theme switch overrides the system and is remembered", { tag: "@smoke" 
 });
 
 test("shortcut hints show only with a keyboard", async ({ page, isMobile }) => {
-  await openPage(page, "/get-started/overview");
+  await openPage(page, "/get-started");
   const html = page.locator("html");
   if (isMobile) {
     // A touch-only phone: no hints until a hardware key (Tab, a modifier) is pressed.
@@ -124,13 +173,4 @@ test("shortcut hints show only with a keyboard", async ({ page, isMobile }) => {
     await expect(html).toHaveAttribute("data-kbd", /^(mac|ctrl)$/);
     await expect(page.getByRole("button", { name: "Search the docs" }).locator("kbd")).toBeVisible();
   }
-});
-
-test("the props table follows React Native, and goes back to the Web one", async ({ page }) => {
-  await openPage(page, "/components/web/slider");
-  await expect(page.getByRole("cell", { name: "thumbLabels" })).toHaveCount(1);
-  await page.getByRole("tab", { name: "React Native" }).click();
-  await expect(page.getByRole("cell", { name: "Called when the finger lets go." })).toBeVisible();
-  await page.getByRole("tab", { name: "Vue" }).click();
-  await expect(page.getByRole("cell", { name: "Called when the finger lets go." })).toHaveCount(0);
 });

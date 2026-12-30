@@ -14,36 +14,41 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { PageNav } from "@/components/ui/page-nav";
 import { DocCode } from "@/components/docs/code";
-import { type DocTags, DocTable } from "@/components/docs/native-props";
+import type { PageTags } from "@/components/docs/catalog";
+import { GeneratedBody } from "@/components/docs/generated";
+import { PlatformTabs } from "@/components/docs/platform-tabs";
 import { DOC_CONTENT } from "@/content/docs";
 import { en as copy } from "@/content/en";
-import { getHeadings } from "@/lib/docs";
-import { type DocEntry, getDoc, getPager, READY_DOCS, sectionHref } from "@/lib/docs-nav";
+import { getHeadings, hasNewLayout, isWritten } from "@/lib/docs";
+import { type DocEntry, getDocByHref, getPager, READY_DOCS } from "@/lib/docs-nav";
+import { cn } from "@/lib/cn";
+import { PLATFORM_LABELS } from "@/lib/platforms";
 import { pageSocial } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { InlineCode, useMDXComponents as getMDXComponents, WebPackages } from "@/mdx-components";
 
-type Params = { section: string; slug: string[] };
+type Params = { section: string; slug?: string[] };
 
 // Every docs page is prerendered at build time; any other path is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams(): Params[] {
   return READY_DOCS.map((entry) => {
-    const [section, ...slug] = entry.key.split("/");
+    const [section, ...slug] = entry.href.slice(1).split("/");
     return { section, slug };
   });
 }
 
-function entryFor({ section, slug }: Params) {
-  return getDoc([section, ...slug].join("/"));
+function entryFor({ section, slug = [] }: Params) {
+  return getDocByHref(`/${[section, ...slug].join("/")}`);
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const entry = entryFor(await params);
   if (!entry) return {};
-  const title = entry.page.title ?? entry.page.label;
-  const description = entry.page.description;
+  const { description, platform } = entry;
+  // The same page exists for every platform, so the title of a search result says which one it is.
+  const title = platform && !entry.title.includes(PLATFORM_LABELS[platform]) ? copy.docs.metaTitle(entry.title, PLATFORM_LABELS[platform]) : entry.title;
   return {
     title,
     description,
@@ -67,7 +72,7 @@ function PagerLink({ entry, direction, alone }: { entry: DocEntry; direction: "p
       <Icon aria-hidden="true" className="size-5 shrink-0 text-fg-subtle transition-colors group-hover:text-fg-muted" />
       <span className={`flex flex-col gap-0.5 ${prev ? "items-end text-right" : "items-start text-left"}`}>
         <span className="text-caption text-fg-muted">{prev ? copy.docs.pager.prev : copy.docs.pager.next}</span>
-        <span className="text-body font-medium text-link">{entry.page.label}</span>
+        <span className="text-body font-medium text-link">{entry.label}</span>
       </span>
     </NextLink>
   );
@@ -75,16 +80,14 @@ function PagerLink({ entry, direction, alone }: { entry: DocEntry; direction: "p
 
 export default async function DocsPage({ params }: { params: Promise<Params> }) {
   const entry = entryFor(await params);
-  const load = entry && DOC_CONTENT[entry.key];
-  if (!entry || !load) notFound();
+  if (!entry) notFound();
 
-  const { default: Content } = await load();
-  const headings = getHeadings(entry.key);
-  const { prev, next } = getPager(entry.key);
-  const figmaHref = SITE.figmaFile && entry.page.figma ? `${SITE.figmaFile}?node-id=${entry.page.figma.replace(":", "-")}` : null;
-  const sectionLink = sectionHref(entry.section.slug);
+  const Content = isWritten(entry) ? (await DOC_CONTENT[entry.key]()).default : null;
+  const headings = getHeadings(entry);
+  const { prev, next } = getPager(entry);
+  const figmaHref = SITE.figmaFile && entry.figma ? `${SITE.figmaFile}?node-id=${entry.figma.replace(":", "-")}` : null;
 
-  const mdx = getMDXComponents() as DocTags;
+  const tags = getMDXComponents() as PageTags;
   return (
     <div className="flex justify-center px-5 pt-8 pb-32 md:px-8 wide:gap-16 wide:px-16 wide:pt-12 wide:pb-24">
       <main id="main" className="w-full min-w-0 wide:max-w-190">
@@ -96,51 +99,54 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
                   <NextLink href="/">{copy.docs.home}</NextLink>
                 </BreadcrumbLink>
               </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                {sectionLink ? (
-                  <BreadcrumbLink asChild>
-                    <NextLink href={sectionLink}>{entry.section.label}</NextLink>
-                  </BreadcrumbLink>
-                ) : (
-                  entry.section.label
-                )}
-              </BreadcrumbItem>
-              {entry.parents.map((label) => (
+              {entry.parents.map(({ label, href }) => (
                 <Fragment key={label}>
                   <BreadcrumbSeparator />
-                  <BreadcrumbItem>{label}</BreadcrumbItem>
+                  <BreadcrumbItem>
+                    {href ? (
+                      <BreadcrumbLink asChild>
+                        <NextLink href={href}>{label}</NextLink>
+                      </BreadcrumbLink>
+                    ) : (
+                      label
+                    )}
+                  </BreadcrumbItem>
                 </Fragment>
               ))}
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage>{entry.page.label}</BreadcrumbPage>
+                <BreadcrumbPage>{entry.label}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
-          {entry.page.badge && (
+          {entry.badge && (
             <div className="flex flex-wrap gap-2">
-              {[entry.page.badge].flat().map((badge) => (
+              {[entry.badge].flat().map((badge) => (
                 <Badge key={badge} variant="secondary" size="md">
                   {badge}
                 </Badge>
               ))}
             </div>
           )}
-          <h1 className="text-display-mobile text-balance text-fg md:text-display">{entry.page.title ?? entry.page.label}</h1>
-          {entry.page.description && <p className="text-body-lg text-pretty text-fg-muted">{entry.page.description}</p>}
+          <h1 className="text-display-mobile text-balance text-fg md:text-display">{entry.title}</h1>
+          {entry.description && <p className="text-body-lg text-pretty text-fg-muted">{entry.description}</p>}
+          {entry.platform && <PlatformTabs href={entry.href} />}
         </header>
 
-        <div className="mt-12">
-          {/* Inline code links to its docs page, but never to the page it is on. */}
-          <Content
-            components={{
-              code: (props: ComponentProps<"code">) => <InlineCode {...props} currentHref={entry.href} />,
-              pre: (props: ComponentProps<"pre">) => <DocCode {...props} page={entry.key} />,
-              table: (props: ComponentProps<"table">) => <DocTable page={entry.key} table={<mdx.table {...props} />} tags={mdx} />,
-              WebPackages: () => <WebPackages page={entry.key} />,
-            }}
-          />
+        {/* The new pages have no line above a heading, and its text sits closer to it. */}
+        <div className={cn("mt-12", hasNewLayout(entry) && "mt-8 [&_[data-heading]]:border-t-0 [&_[data-heading]]:pt-0 [&_[data-heading]+p]:mt-2")}>
+          {Content ? (
+            // Inline code links to its docs page, but never to the page it is on.
+            <Content
+              components={{
+                code: (props: ComponentProps<"code">) => <InlineCode {...props} currentHref={entry.href} />,
+                pre: (props: ComponentProps<"pre">) => <DocCode {...props} page={entry.key} />,
+                WebPackages: () => <WebPackages page={entry.key} />,
+              }}
+            />
+          ) : (
+            <GeneratedBody entry={entry} tags={tags} />
+          )}
         </div>
 
         {(prev || next) && (
