@@ -1,9 +1,11 @@
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { DOC_CONTENT } from "@/content/docs";
 import { getHeadings } from "@/lib/docs";
 import { docHref, docLabel, getNavTree, getPager, READY_DOCS, sectionHref, sectionRedirects } from "@/lib/docs-nav";
+import { NAV_TREE_FILE, navTreeJson } from "../../../scripts/build-nav";
 
 const DOCS_DIR = path.join(process.cwd(), "src/content/docs");
 
@@ -63,5 +65,36 @@ describe("docs registry", () => {
 describe("section redirects", () => {
   it("sends each section to its first ready page", () => {
     expect(sectionRedirects()).toContainEqual({ source: "/get-started", destination: "/get-started/overview", permanent: false });
+  });
+
+  it("are all in vercel.json, because a static export has no redirects of its own", () => {
+    const { redirects } = JSON.parse(fs.readFileSync("vercel.json", "utf-8"));
+    for (const redirect of sectionRedirects()) expect(redirects).toContainEqual(redirect);
+  });
+});
+
+describe("nav-tree.json", () => {
+  it("matches nav.ts (run `npm run nav`)", () => {
+    expect(fs.readFileSync(NAV_TREE_FILE, "utf-8")).toBe(navTreeJson());
+  });
+});
+
+describe("Vercel builds", () => {
+  const { ignoreCommand } = JSON.parse(fs.readFileSync("vercel.json", "utf-8"));
+  // Vercel builds when the command exits with 1 and skips the build when it exits with 0.
+  const builds = (env: string, branch: string, message: string) =>
+    spawnSync("sh", ["-c", ignoreCommand], {
+      env: { ...process.env, VERCEL_ENV: env, VERCEL_GIT_COMMIT_REF: branch, VERCEL_GIT_COMMIT_MESSAGE: message },
+    }).status === 1;
+
+  it("always builds staging and production", () => {
+    expect(builds("production", "main", "docs: notes")).toBe(true);
+    expect(builds("preview", "staging", "docs: notes")).toBe(true);
+  });
+
+  it("builds dev only when the commit says [preview]", () => {
+    expect(builds("preview", "dev", "fix: a \"quoted\" $HOME `thing`")).toBe(false);
+    expect(builds("preview", "dev", "fix: a preview of p")).toBe(false);
+    expect(builds("preview", "dev", "fix: a thing [preview]\n\nMore words.")).toBe(true);
   });
 });

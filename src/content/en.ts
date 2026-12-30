@@ -27,7 +27,7 @@ export const en = {
     ],
   },
   logo: "Lite",
-  /** The share image (`src/app/opengraph-image.tsx`). */
+  /** The share image (`src/app/og.png/route.tsx`). */
   og: {
     badge: "Free",
     title: "Design and build light, clear products for every screen.",

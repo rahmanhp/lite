@@ -4,11 +4,10 @@ import { ImageResponse } from "next/og";
 import { en as copy } from "@/content/en";
 import { SITE } from "@/lib/site";
 
-export const alt = copy.meta.ogTitle;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const dynamic = "force-static";
+const size = { width: 1200, height: 630 };
 
-/** Share image in Lite Sans (the site's font): the Lite logo, the hero line and the address, in the Light theme. */
+/** `/og.png`, a file with an extension so a static host serves it as an image. Share image in Lite Sans (the site's font): the Lite logo, the hero line and the address, in the Light theme. */
 const font = (weight: 400 | 600) =>
   readFile(join(process.cwd(), `node_modules/@liteds/fonts/static/lite-sans-${weight}.ttf`));
 
@@ -26,7 +25,7 @@ function Mark({ size: s }: { size: number }) {
   );
 }
 
-export default async function OpengraphImage() {
+export async function GET() {
   const [regular, semibold] = await Promise.all([font(400), font(600)]);
   return new ImageResponse(
     (

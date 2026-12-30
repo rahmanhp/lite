@@ -2,8 +2,7 @@ import NextLink from "next/link";
 import { SiteLogo } from "@/components/site-logo";
 import { Button } from "@/components/ui/button";
 import { en as copy } from "@/content/en";
-import { getHeadings } from "@/lib/docs";
-import { READY_DOCS, docHref, getNavTree } from "@/lib/docs-nav";
+import { docHref, getNavTree } from "@/lib/docs-nav";
 import { getCurrentRelease } from "@/lib/release";
 import { SiteMenu } from "./site-menu";
 import { SiteSearch } from "./site-search";
@@ -18,8 +17,6 @@ import { VersionBadge } from "./version-badge";
  */
 export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
   const groups = getNavTree();
-  // Built at build time from each ready page's `## ` headings, so search also finds sections without a request.
-  const sections = Object.fromEntries(READY_DOCS.map((entry) => [entry.href, getHeadings(entry.key)]));
   const figmaKits = docHref("resources/figma-kits");
   const release = getCurrentRelease();
 
@@ -54,14 +51,14 @@ export function SiteHeader({ variant }: { variant: "home" | "docs" }) {
         )}
 
         <div className="ml-auto flex items-center gap-2">
-          <SiteSearch groups={groups} sections={sections} variant={variant} />
+          <SiteSearch variant={variant} />
           <ThemeToggle />
           {variant === "home" && figmaKits && (
             <Button asChild variant="secondary" className="hidden xl:inline-flex">
               <NextLink href={figmaKits}>{copy.site.figmaKit}</NextLink>
             </Button>
           )}
-          <SiteMenu groups={groups} />
+          <SiteMenu />
         </div>
       </div>
     </header>

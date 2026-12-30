@@ -39,8 +39,8 @@ export function serializeJsonLd(data: JsonLd) {
  * Open Graph and Twitter for a page. Next.js replaces (not merges) a parent's `openGraph`, so every page that sets its
  * own passes the shared fields again here.
  */
-/** The site OG image (`src/app/opengraph-image.tsx`); a page that sets its own openGraph must list it again. */
-const OG_IMAGE = { url: absoluteUrl("/opengraph-image"), width: 1200, height: 630, alt: SITE.name };
+/** The site OG image (`src/app/og.png/route.tsx`); a page that sets its own openGraph must list it again. */
+const OG_IMAGE = { url: absoluteUrl("/og.png"), width: 1200, height: 630, alt: SITE.name };
 
 export function pageSocial(title: string, description: string | undefined, path: string) {
   return {

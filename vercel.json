@@ -5,5 +5,47 @@
       "dependabot/**": false
     }
   },
-  "ignoreCommand": "[ \"$VERCEL_ENV\" != production ] && { git cat-file -e \"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}^{commit}\" 2>/dev/null || false; } && git diff --quiet \"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\" HEAD -- . ':(exclude)*.md' ':(exclude)docs/'"
+  "ignoreCommand": "case \"$VERCEL_ENV:$VERCEL_GIT_COMMIT_REF:$VERCEL_GIT_COMMIT_MESSAGE\" in production:*|preview:staging:*|*\"[preview]\"*) exit 1;; esac",
+  "redirects": [
+    {
+      "source": "/get-started",
+      "destination": "/get-started/overview",
+      "permanent": false
+    },
+    {
+      "source": "/language",
+      "destination": "/language/principles",
+      "permanent": false
+    },
+    {
+      "source": "/practices",
+      "destination": "/practices/accessibility",
+      "permanent": false
+    },
+    {
+      "source": "/foundations",
+      "destination": "/foundations/overview",
+      "permanent": false
+    },
+    {
+      "source": "/components",
+      "destination": "/components/overview",
+      "permanent": false
+    },
+    {
+      "source": "/blocks",
+      "destination": "/blocks/overview",
+      "permanent": false
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools/overview",
+      "permanent": false
+    },
+    {
+      "source": "/resources",
+      "destination": "/resources/figma-kits",
+      "permanent": false
+    }
+  ]
 }

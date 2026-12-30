@@ -78,7 +78,7 @@ export function Footer() {
                           <span className="sr-only"> {copy.footer.newTab}</span>
                         </a>
                       ) : (
-                        <NextLink href={link.href!} className={LINK}>
+                        <NextLink href={link.href!} prefetch={false} className={LINK}>
                           {link.label}
                         </NextLink>
                       )}

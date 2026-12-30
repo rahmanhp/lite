@@ -15,7 +15,7 @@ for (const path of ROUTES) {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /\S.{40,}/);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og\.png$/);
     expect(errors).toEqual([]);
   });
 }
@@ -65,7 +65,7 @@ test("robots, sitemap, manifest, icon and share image are served", { tag: "@smok
   for (const path of ["/icon.svg", "/favicon.ico", "/apple-icon.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"]) {
     expect((await request.get(path)).ok(), path).toBe(true);
   }
-  const og = await request.get("/opengraph-image");
+  const og = await request.get("/og.png");
   expect(og.headers()["content-type"]).toBe("image/png");
 });
 

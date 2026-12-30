@@ -87,7 +87,7 @@ function Tile({ name, href, preview, tall }: { name: string; href: string | null
   return (
     <li>
       {href ? (
-        <NextLink href={href} className={cn(box, "group transition-colors hover:border-line-strong")}>
+        <NextLink href={href} prefetch={false} className={cn(box, "group transition-colors hover:border-line-strong")}>
           {body}
         </NextLink>
       ) : (

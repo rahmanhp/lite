@@ -6,6 +6,23 @@ test("a section URL redirects to its first page", async ({ page }) => {
   await expect(page).toHaveURL("/get-started/overview");
 });
 
+test("a sidebar link opens the page without loading the site again", { tag: "@smoke" }, async ({ page, isMobile }) => {
+  test.skip(isMobile, "The sidebar is in the drawer; the same links are used there.");
+  await openPage(page, "/get-started/overview");
+  const loads: string[] = [];
+  page.on("request", (request) => request.isNavigationRequest() && loads.push(request.url()));
+  const sidebar = page.getByRole("navigation", { name: "Docs" });
+  await sidebar.getByRole("link", { name: "Develop" }).click();
+  await expect(page).toHaveURL("/get-started/develop");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Develop with Lite");
+  // A closed group has no links until it opens.
+  await expect(sidebar.getByRole("link", { name: "Color" })).toHaveCount(0);
+  await sidebar.getByRole("button", { name: "Foundations" }).click();
+  await sidebar.getByRole("link", { name: "Color" }).click();
+  await expect(page).toHaveURL("/foundations/color");
+  expect(loads).toEqual([]);
+});
+
 test("a docs page that does not exist yet is a 404", async ({ page }) => {
   const response = await page.goto("/resources/not-a-page");
   expect(response?.status()).toBe(404);

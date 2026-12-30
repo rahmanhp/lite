@@ -11,7 +11,8 @@ import { iconButtonVariants } from "@/components/ui/icon-button";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import { focusFieldWithKeyboardOnly } from "@/lib/keyboard";
-import type { NavGroup, NavItem } from "@/lib/docs-nav";
+import type { NavItem } from "@/lib/docs-nav";
+import { NAV_TREE } from "@/lib/nav-tree";
 import type { PageNavItem } from "@/components/ui/page-nav";
 import { Shortcut } from "./shortcut";
 
@@ -41,12 +42,25 @@ const FIELD_HOME =
 /**
  * Figma `Site / Header` Search: a 256px field above 1024px, an icon button up to 1024px. Opens a Command palette over
  * every docs page (also with ⌘K or Ctrl+K). Once something is typed it also lists the pages' sections (`## ` headings).
- * The page and section lists ship with the header, so searching needs no request.
+ * The list of pages is in the script; the sections (`/search.json`) load the first time the palette opens.
  */
-export function SiteSearch({ groups, sections = {}, variant = "docs" }: { groups: NavGroup[]; sections?: Record<string, PageNavItem[]>; variant?: "home" | "docs" }) {
+export function SiteSearch({ variant = "docs" }: { variant?: "home" | "docs" }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [sections, setSections] = useState<Record<string, PageNavItem[]> | null>(null);
+
+  useEffect(() => {
+    if (!open || sections) return;
+    let stale = false;
+    fetch("/search.json")
+      .then((response) => response.json())
+      // Without the sections the search still finds every page; the next opening tries again.
+      .then((loaded) => !stale && setSections(loaded), () => {});
+    return () => {
+      stale = true;
+    };
+  }, [open, sections]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -92,7 +106,7 @@ export function SiteSearch({ groups, sections = {}, variant = "docs" }: { groups
             <CommandInput placeholder={t.placeholder} aria-label={t.label} value={query} onValueChange={setQuery} />
             <CommandList className="max-h-[min(24rem,60vh)] overscroll-contain">
               <CommandEmpty>{t.empty}</CommandEmpty>
-              {groups.map((group) => (
+              {NAV_TREE.map((group) => (
                 <CommandGroup key={group.slug} heading={group.label}>
                   {flatten(group.items, []).map((result) => (
                     <Fragment key={result.href}>
@@ -104,7 +118,7 @@ export function SiteSearch({ groups, sections = {}, variant = "docs" }: { groups
                         <ArrowRightStrokeIcon aria-hidden="true" className="size-4 text-fg-subtle" />
                       </CommandItem>
                       {query.trim() &&
-                        (sections[result.href] ?? []).map((section) => (
+                        (sections?.[result.href] ?? []).map((section) => (
                           <CommandItem
                             key={section.id}
                             value={`${SECTION}${section.label} ${result.label}`}

@@ -60,6 +60,8 @@ test("the rich text editor formats, links and follows Markdown", { tag: "@smoke"
   await page.keyboard.press("Enter");
   await expect(text.getByRole("heading", { name: "Plan" })).toBeVisible();
   await demo.getByRole("button", { name: "Bold" }).click();
+  // The editor takes the focus back a frame after the click; typing sooner loses the first letter.
+  await expect(text).toBeFocused();
   await page.keyboard.type("Today");
   await expect(text.locator("strong")).toHaveText("Today");
   await expect(demo.getByRole("button", { name: "Bold" })).toHaveAttribute("aria-pressed", "true");

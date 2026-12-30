@@ -60,7 +60,7 @@ export function getPager(key: string) {
   return { prev: READY_DOCS[index - 1] ?? null, next: READY_DOCS[index + 1] ?? null };
 }
 
-/** A serializable tree of ready pages for the sidebar and search (client components). */
+/** The ready pages as a tree of labels and URLs, for the sidebar and search. `npm run nav` writes it to `nav-tree.json`. */
 export type NavItem = { label: string; href: string | null; items: NavItem[] };
 export type NavGroup = { slug: string; label: string; href: string | null; items: NavItem[] };
 
@@ -86,7 +86,7 @@ export function getNavTree(): NavGroup[] {
   })).filter((group) => group.items.length > 0);
 }
 
-/** `/section` → its first page, for next.config.ts (none on production, where the docs are not built yet). */
+/** `/section` → its first page. The same list is in vercel.json, because a static export has no redirects of its own (a unit test compares them). */
 export function sectionRedirects() {
   return DOCS.flatMap((section) => {
     const destination = sectionHref(section.slug);

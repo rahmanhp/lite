@@ -2,7 +2,6 @@ import { DocsRail } from "@/components/site/docs-rail";
 import { DocsSidebar } from "@/components/site/docs-sidebar";
 import { Footer } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { getNavTree } from "@/lib/docs-nav";
 
 /**
  * Docs frame (Figma Application docs pages): the Docs header, then the 272px sidebar on `material/bar` (sticky, so it
@@ -16,7 +15,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
         {/* The column keeps the sidebar's width and line down to the footer; the sidebar itself is fixed (DocsRail). */}
         <div className="hidden w-68 shrink-0 border-r border-line wide:block">
           <DocsRail>
-            <DocsSidebar groups={getNavTree()} />
+            <DocsSidebar />
           </DocsRail>
         </div>
         <div className="min-w-0 flex-1">{children}</div>

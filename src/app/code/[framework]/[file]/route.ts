@@ -6,6 +6,7 @@ import { getRegistry } from "@/lib/registry";
  * The code of a block for the frameworks after React, as static JSON: `/code/vue/sign-in.json`. The docs load it when
  * someone picks that framework, so a page with many blocks doesn't carry every version.
  */
+export const dynamic = "force-static";
 export const dynamicParams = false;
 
 const PREFIX = "block-";

@@ -8,6 +8,7 @@ import { Shortcut } from "./shortcut";
 import { en as copy } from "@/content/en";
 import { cn } from "@/lib/cn";
 import type { NavGroup, NavItem } from "@/lib/docs-nav";
+import { NAV_TREE } from "@/lib/nav-tree";
 import { SITE } from "@/lib/site";
 
 const t = copy.site.findPage;
@@ -38,6 +39,7 @@ function ItemLink({ item, pathname, level }: { item: NavItem; pathname: string; 
   return (
     <NextLink
       href={item.href!}
+      prefetch={false}
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex min-h-9 items-center rounded-md py-2 pr-3 text-small text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current=page]:bg-primary-subtle aria-[current=page]:text-link",
@@ -90,9 +92,8 @@ function Group({
         <Chevron aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
       </button>
       <ul id={id} hidden={!expanded} className="mt-0.5 flex flex-col gap-0.5">
-        {items.map((item) => (
-          <Item key={item.label} item={item} pathname={pathname} level={level + 1} forceOpen={forceOpen} />
-        ))}
+        {/* A closed group holds no links: the tree has over a thousand, too many to repeat in the HTML of every page. */}
+        {expanded && items.map((item) => <Item key={item.label} item={item} pathname={pathname} level={level + 1} forceOpen={forceOpen} />)}
       </ul>
     </li>
   );
@@ -149,7 +150,7 @@ function EcosystemGroup({ links }: { links: { label: string; href: string }[] })
  * Figma `Site / Sidebar`: "Find a page" (focus with /), then one collapsible group per docs section, then the Lite
  * ecosystem. The section of the current page starts open. Used inline above 1024px and inside the Nav Drawer up to 1024px.
  */
-export function DocsSidebar({ groups, className }: { groups: NavGroup[]; className?: string }) {
+export function DocsSidebar({ groups = NAV_TREE, className }: { groups?: NavGroup[]; className?: string }) {
   const pathname = usePathname();
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
