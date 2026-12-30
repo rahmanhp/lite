@@ -38,9 +38,9 @@ test("the component preview lists the components and is not indexed", async ({ p
     ...["Animated List", "Animated Beam", "Border Beam", "Spotlight Card", "Tilt Card", "Magnetic Button", "Ripple Button", "Shimmer Button", "Dot Pattern"],
     ...["Grid Pattern", "Particles", "Confetti", "Globe", "Device Mock", "Progressive Blur", "Testimonial Card", "Orbiting Circles"],
   ];
-  for (const name of components) {
-    await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
-  }
+  // All headings in one read: a search per name takes most of the 30 seconds on a page this long.
+  const headings = await page.getByRole("heading", { level: 2 }).filter({ visible: true }).allInnerTexts();
+  expect(components.filter((name) => headings.filter((heading) => heading.trim() === name).length !== 1)).toEqual([]);
   const toggle = page.getByRole("button", { name: "Favorite", exact: true }).first();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
