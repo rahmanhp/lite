@@ -16,7 +16,16 @@ export const buttonVariants = cva(
         md: "h-9 px-4 text-small [&_svg]:size-4",
         lg: "h-11 px-5 text-body [&_svg]:size-5",
       },
+      // The label keeps its place, so the button keeps its width, and a ring turns over it.
+      loading: {
+        true: "relative text-transparent! after:absolute after:size-4 after:animate-spin after:rounded-full after:border-2 *:opacity-0 disabled:opacity-100 aria-disabled:opacity-100",
+      },
     },
+    compoundVariants: [
+      { loading: true, variant: ["primary", "danger"], class: "after:border-primary-fg/30 after:border-t-primary-fg" },
+      { loading: true, variant: ["secondary", "ghost"], class: "after:border-fg/20 after:border-t-fg" },
+      { loading: true, size: "lg", class: "after:size-5" },
+    ],
     defaultVariants: { variant: "primary", size: "md" },
   },
 );

@@ -1,4 +1,4 @@
-import { booleanAttribute, Component, computed, input } from "@angular/core";
+import { booleanAttribute, Component, computed, input, model } from "@angular/core";
 import { chevronDownStrokeIcon } from "@liteds/icons-angular";
 import { Attrs, InnerAttrs } from "@/lib/attrs";
 import { cn } from "@/lib/cn";
@@ -22,19 +22,20 @@ const WIDTHS = { sm: "w-8", md: "w-9", lg: "w-11" } as const;
       liteButton
       [variant]="variant()"
       [size]="size()"
-      [attr.disabled]="disabled() ? '' : null"
+      [attr.disabled]="disabled() || loading() ? '' : null"
+      [loading]="loading()"
       class="rounded-r-none focus-visible:z-10"
       [liteAttrs]="this"
     >
       <ng-content />
     </button>
-    <ng-container liteDropdownMenu>
+    <ng-container liteDropdownMenu [(open)]="open">
       <button
         liteDropdownMenuTrigger
         liteButton
         [variant]="variant()"
         [size]="size()"
-        [attr.disabled]="disabled() ? '' : null"
+        [attr.disabled]="disabled() || loading() ? '' : null"
         [aria-label]="l().more"
         [class]="
           cn(
@@ -58,12 +59,16 @@ const WIDTHS = { sm: "w-8", md: "w-9", lg: "w-11" } as const;
 })
 export class SplitButton extends InnerAttrs {
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Shows a turning ring in place of the label and takes no clicks, while the action runs. */
+  readonly loading = input(false, { transform: booleanAttribute });
   readonly size = input<"sm" | "md" | "lg">();
   readonly variant = input<"primary" | "secondary" | "danger">("primary");
   /** The other ways to do it: Dropdown Menu items. */
   readonly menu = input<Content>();
   /** Which side of the button the menu lines up with. */
   readonly align = input<"center" | "end" | "start">("end");
+  /** Whether the menu is open: `[(open)]` follows it. */
+  readonly open = model(false);
   readonly labels = input<Partial<typeof LABELS>>();
   protected readonly l = computed(() => ({ ...LABELS, ...this.labels() }));
   readonly userClass = input("", { alias: "class" });

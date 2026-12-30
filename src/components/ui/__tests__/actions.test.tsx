@@ -1,20 +1,46 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cn } from "@/lib/cn";
 import { Button } from "../button";
 import { ButtonGroup, ButtonGroupItem } from "../button-group";
 import { IconButton } from "../icon-button";
+import { DropdownMenuItem } from "../dropdown-menu";
 import { Link } from "../link";
+import { SplitButton } from "../split-button";
 import { Toggle } from "../toggle";
 import { ToggleGroup, ToggleGroupItem } from "../toggle-group";
+
+afterEach(() => {
+  cleanup();
+  // An open menu turns the page off for the pointer; a test that ends with one gives it back.
+  document.body.style.pointerEvents = "";
+});
 
 describe("cn", () => {
   it("lets a later Lite utility win over one of the same kind", () => {
     expect(cn("text-small text-fg", "text-body")).toBe("text-fg text-body");
     expect(cn("bg-primary", "bg-danger")).toBe("bg-danger");
     expect(cn("rounded-md", "rounded-lg")).toBe("rounded-lg");
+  });
+});
+
+describe("SplitButton", () => {
+  it("opens and closes its menu from outside", async () => {
+    const onOpenChange = vi.fn();
+    const menu = <DropdownMenuItem>Save as a copy</DropdownMenuItem>;
+    const { rerender } = render(<SplitButton menu={menu} open={false} onOpenChange={onOpenChange}>Save</SplitButton>);
+    await userEvent.click(screen.getByRole("button", { name: "More options" }));
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(screen.queryByRole("menu")).toBeNull();
+    rerender(<SplitButton menu={menu} open onOpenChange={onOpenChange}>Save</SplitButton>);
+    expect(screen.getByRole("menuitem", { name: "Save as a copy" })).toBeInTheDocument();
+  });
+
+  it("stops both parts while loading", () => {
+    render(<SplitButton menu={null} loading>Save</SplitButton>);
+    for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled();
   });
 });
 
@@ -25,6 +51,25 @@ describe("Button", () => {
     expect(button).toHaveAttribute("type", "button");
     expect(button.className).toContain("bg-primary");
     expect(button.className).toContain("h-9");
+  });
+
+  it("takes no clicks while loading, and keeps its name", async () => {
+    const onClick = vi.fn();
+    render(<Button loading onClick={onClick}>Save</Button>);
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute("aria-busy", "true");
+    await userEvent.click(button, { pointerEventsCheck: 0 });
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("marks a loading link as disabled for assistive tech", () => {
+    render(
+      <Button asChild loading>
+        <a href="https://example.com/docs">Docs</a>
+      </Button>,
+    );
+    expect(screen.getByRole("link", { name: "Docs" })).toHaveAttribute("aria-disabled", "true");
   });
 
   it("renders its child with the button style when asChild", () => {

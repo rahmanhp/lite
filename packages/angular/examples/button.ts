@@ -5,8 +5,12 @@ import { Button } from "@/components/ui/button";
   selector: "app-example",
   imports: [Button],
   template: `
+    <button liteButton variant="ghost">Change photo</button>
+
     <button liteButton variant="secondary">Cancel</button>
-    <button liteButton variant="primary">Save changes</button>
+    <button liteButton>Save changes</button>
+
+    <button liteButton variant="danger">Delete account</button>
   `,
 })
 export class Example {}

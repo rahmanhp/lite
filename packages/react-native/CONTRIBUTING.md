@@ -8,7 +8,7 @@ gestures come from the native Lite components for iOS and Android. What every fr
 | --- | --- |
 | `src/ui`, `src/lib` | The components. Published as `@liteds/react-native` and copied by the CLI |
 | `src/blocks` | The blocks. Only copied by the CLI |
-| `examples` | The code of the React Native tab on the component pages, as short as the React one (not compiled) |
+| `examples` | The code on the React Native component pages, as short as the React one (not compiled) |
 | `gallery` | A private Expo app that shows everything, with its own lockfile. The type check, the tests and the build use its packages |
 | `bare` | Makes a new app without Expo with everything in it. The workflow react-native.yml builds it for iOS and Android and films the gestures |
 | `__tests__` | Jest tests, run from `gallery` for iOS and Android |
@@ -48,7 +48,7 @@ pages show it to people who picked React Native.
 ## Left out
 
 What only fits a pointer, a wide screen or a website has no version here. The list is `NOT_ON_A_PHONE` in
-`scripts/__tests__/packages.test.ts`. The docs show no React Native tab for those.
+`scripts/__tests__/packages.test.ts`. The docs have no React Native page for those.
 
 The blocks started as a draft from `scripts/port/react-native.ts` and were then finished by hand: never run it over them with
 `--overwrite`.

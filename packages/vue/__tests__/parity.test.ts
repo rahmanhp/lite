@@ -1,8 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { type Component, createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
+import { Button as ReactButton } from "../../../src/components/ui/button";
 import { LIBRARY_BLOCKS, markup } from "../../../tests/parity/markup";
 import { pascal, reactBlocks } from "../../../tests/parity/react";
 
@@ -35,6 +38,14 @@ describe("Vue components", () => {
       const value = theirs[key];
       if (typeof value === "string" || typeof value === "number" || Array.isArray(value)) expect(ours[key], key).toEqual(value);
     }
+  });
+});
+
+describe("Vue Button", () => {
+  it("loads the way the React one does", async () => {
+    const { Button } = (await vue["../src/ui/button/index.ts"]()) as { Button: Component };
+    const ours = await renderToString(createSSRApp({ render: () => h(Button, { loading: true, variant: "secondary" }, () => "Save") }));
+    expect(markup(ours)).toBe(markup(renderToStaticMarkup(createElement(ReactButton, { loading: true, variant: "secondary" }, "Save"))));
   });
 });
 

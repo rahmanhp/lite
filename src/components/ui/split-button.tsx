@@ -15,21 +15,24 @@ export type SplitButtonProps = Omit<ButtonProps, "asChild" | "variant"> & {
   menu: ReactNode;
   /** Which side of the button the menu lines up with. */
   align?: ComponentProps<typeof DropdownMenuContent>["align"];
+  /** Whether the menu is open. Leave it out and the button keeps track itself. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   labels?: Partial<typeof LABELS>;
 };
 
 /** The usual action in one press, and other ways to do it in a menu next to it. */
-export function SplitButton({ variant = "primary", size, menu, align = "end", labels, disabled, className, ...props }: SplitButtonProps) {
+export function SplitButton({ variant = "primary", size, menu, align = "end", open, onOpenChange, labels, disabled, loading, className, ...props }: SplitButtonProps) {
   const l = { ...LABELS, ...labels };
   return (
     <div data-slot="split-button" className={cn("inline-flex", className)}>
-      <Button variant={variant} size={size} disabled={disabled} className="rounded-r-none focus-visible:z-10" {...props} />
-      <DropdownMenu>
+      <Button variant={variant} size={size} disabled={disabled} loading={loading} className="rounded-r-none focus-visible:z-10" {...props} />
+      <DropdownMenu open={open} onOpenChange={onOpenChange}>
         <DropdownMenuTrigger asChild>
           <Button
             variant={variant}
             size={size}
-            disabled={disabled}
+            disabled={disabled || loading}
             aria-label={l.more}
             className={cn(
               "group/more rounded-l-none border-l px-0 focus-visible:z-10",

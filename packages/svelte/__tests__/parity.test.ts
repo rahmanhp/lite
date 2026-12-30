@@ -1,8 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { Component } from "svelte";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { type Component, createRawSnippet } from "svelte";
 import { render as renderSvelte } from "svelte/server";
+import { Button as ReactButton } from "../../../src/components/ui/button";
 import { LIBRARY_BLOCKS, markup } from "../../../tests/parity/markup";
 import { pascal, reactBlocks } from "../../../tests/parity/react";
 
@@ -44,6 +47,16 @@ const OWN_BLOCKS: Record<string, string> = {
   "two-step": "the code field: input-otp in React, the Pin Input of Bits UI here",
   "voice-assistant": "the orb: Motion moves it in React, CSS here",
 };
+
+describe("Svelte Button", () => {
+  it("loads the way the React one does", async () => {
+    const { Button } = (await svelte["../src/ui/button/index.ts"]()) as { Button: Component<Record<string, unknown>> };
+    const children = createRawSnippet(() => ({ render: () => "<span>Save</span>" }));
+    const ours = renderSvelte(Button, { props: { loading: true, variant: "secondary", children } }).body;
+    const label = createElement("span", null, "Save");
+    expect(markup(ours)).toBe(markup(renderToStaticMarkup(createElement(ReactButton, { loading: true, variant: "secondary" }, label))));
+  });
+});
 
 describe("Svelte blocks", () => {
   it.each(reactBlocks)("%s renders what the React block renders", async (name, render) => {

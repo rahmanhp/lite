@@ -14,8 +14,11 @@
     size,
     menu,
     align = "end",
+    open = $bindable(false),
+    onOpenChange,
     labels,
     disabled,
+    loading,
     class: className,
     ...rest
   }: WithRef<SplitButtonProps, "button"> = $props();
@@ -24,15 +27,15 @@
 </script>
 
 <div data-slot="split-button" class={cn("inline-flex", className)}>
-  <Button bind:ref {variant} {size} {disabled} class="rounded-r-none focus-visible:z-10" {...rest as object} />
-  <DropdownMenu>
+  <Button bind:ref {variant} {size} {disabled} {loading} class="rounded-r-none focus-visible:z-10" {...rest as object} />
+  <DropdownMenu bind:open {onOpenChange}>
     <DropdownMenuTrigger>
       {#snippet child({ props })}
         <Button
           {...props}
           {variant}
           {size}
-          {disabled}
+          disabled={disabled || loading}
           aria-label={l.more}
           class={cn(
             "group/more rounded-l-none border-l px-0 focus-visible:z-10",

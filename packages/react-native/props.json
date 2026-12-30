@@ -6667,6 +6667,15 @@
      "default": "\"end\""
     },
     {
+     "name": "open",
+     "type": "boolean",
+     "description": "Whether the menu is open. Leave it out and the button keeps track itself."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void"
+    },
+    {
      "name": "labels",
      "type": "Partial<Labels>"
     }

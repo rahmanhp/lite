@@ -13,5 +13,8 @@ export type SplitButtonProps = Omit<ButtonProps, "asChild" | "variant"> & {
   menu: RenderNode;
   /** Which side of the button the menu lines up with. */
   align?: ComponentProps<typeof DropdownMenuContent>["align"];
+  /** Whether the menu is open; `bind:open` follows it. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   labels?: Partial<typeof LABELS>;
 };

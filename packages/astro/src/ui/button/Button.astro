@@ -6,12 +6,14 @@ import Element from "@/lib/Element.astro";
 import { buttonVariants } from "./button";
 
 type Props = HTMLAttributes<"button"> &
-  VariantProps<typeof buttonVariants> & {
+  Omit<VariantProps<typeof buttonVariants>, "loading"> & {
     /** Render the child element (a link, for example) with the button's styles instead of a `<button>`. */
     asChild?: boolean;
+    /** Shows a turning ring in place of the label and takes no clicks, while the action runs. */
+    loading?: boolean;
   };
 
-const { class: className, variant, size, asChild = false, type, ...props } = Astro.props;
+const { class: className, variant, size, asChild = false, loading = false, disabled, type, ...props } = Astro.props;
 ---
 
 <Element
@@ -19,7 +21,10 @@ const { class: className, variant, size, asChild = false, type, ...props } = Ast
   asChild={asChild}
   data-slot="button"
   type={asChild ? type : (type ?? "button")}
-  class={cn(buttonVariants({ variant, size }), className)}
+  class={cn(buttonVariants({ variant, size, loading }), className)}
+  aria-busy={loading || undefined}
+  aria-disabled={(asChild && loading) || undefined}
+  disabled={(!asChild && loading) || disabled}
   {...props}
 >
   <slot />
