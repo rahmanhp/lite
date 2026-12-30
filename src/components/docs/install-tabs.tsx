@@ -44,7 +44,7 @@ export function InstallTabs({ variants, note }: { variants: Record<PackageManage
       {WEB_FRAMEWORKS.map((id) => (
         <TabsContent key={id} value={id} className="pt-0">
           <div className="flex items-center justify-between gap-2 py-3 pr-3 pl-4">
-            <pre className="min-w-0 overflow-x-auto font-mono text-code text-fg">
+            <pre tabIndex={0} className="min-w-0 overflow-x-auto font-mono text-code text-fg">
               <code>{variants[manager].colored ?? variants[manager].code}</code>
             </pre>
             <CopyButton text={variants[manager].code} label={t.copy} copiedLabel={t.copied} />
