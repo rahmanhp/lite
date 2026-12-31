@@ -206,7 +206,7 @@ export const en = {
     stats: [
       { value: "198", label: "Web components" },
       { value: "5", label: "Platforms in one system" },
-      { value: "1,253", label: "Icons from Lite Icons" },
+      { value: "1,293", label: "Icons from Lite Icons" },
       { value: "2", label: "Themes, Light and Dark" },
     ],
     stage: {
@@ -360,7 +360,7 @@ export const en = {
       eyebrow: "The Lite ecosystem",
       title: "Fonts, icons and logos that fit right in.",
       lead: "Lite Fonts, Lite Icons and Lite Logos each have their own site, built with the same Lite tokens.",
-      icons: { title: "Lite Icons", text: "1,253 icons on a 24px grid in Stroke, Solid and Twotone. Free, with a Figma plugin.", link: "Visit Lite Icons" },
+      icons: { title: "Lite Icons", text: "1,293 icons on a 24px grid in Stroke, Solid and Twotone. Free, with a Figma plugin.", link: "Visit Lite Icons" },
       logos: {
         title: "Lite Logos",
         count: "2,516",

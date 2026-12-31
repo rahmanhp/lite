@@ -88,6 +88,7 @@ plugins use the same bars (`figma-plugins/shared/ui.ts` and `ui.css`).
 
 - Lite tokens only, Light and Dark, following the device until the visitor picks one.
 - Set in Lite Sans and Lite Mono, with Lite Icons.
+- Home has a plain background: no gradient or glow behind the hero.
 - English, in plain words. Every visible text lives in `src/content/`.
 - The products are named in this order: Lite, Lite Fonts, Lite Icons, Lite Logos.
 

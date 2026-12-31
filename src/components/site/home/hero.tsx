@@ -36,76 +36,69 @@ export function Hero() {
   const kits = docHref("resources/figma-kits");
 
   return (
-    <div className="relative overflow-hidden">
-      {/* Figma `Hero glow`: soft primary light behind the top right of the hero. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-400 bg-[radial-gradient(45%_35%_at_85%_30%,var(--color-primary-subtle),transparent),radial-gradient(35%_30%_at_95%_55%,var(--color-primary-subtle),transparent)] opacity-90"
-      />
-      <div className={cn(GUTTER, "relative flex flex-col gap-10 pt-16 lg:pt-22")}>
-        {kits ? (
-          <NextLink
-            href={kits}
-            className="inline-flex items-center gap-2.5 self-start rounded-full bg-primary-subtle py-1 pr-3.5 pl-1 text-small font-medium text-link transition-colors hover:bg-primary-subtle/70"
-          >
-            <span className="rounded-full bg-primary px-2.5 py-0.5 text-caption text-primary-fg">{t.announcement.badge}</span>
-            {t.announcement.text}
-            <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
-          </NextLink>
-        ) : (
-          <p className="inline-flex items-center gap-2.5 self-start rounded-full bg-primary-subtle py-1 pr-3.5 pl-1 text-small font-medium text-link">
-            <span className="rounded-full bg-primary px-2.5 py-0.5 text-caption text-primary-fg">{t.announcement.badge}</span>
-            {t.announcement.text}
-          </p>
+    <div className={cn(GUTTER, "flex flex-col gap-10 pt-16 lg:pt-22")}>
+      {kits ? (
+        <NextLink
+          href={kits}
+          className="inline-flex items-center gap-2.5 self-start rounded-full bg-primary-subtle py-1 pr-3.5 pl-1 text-small font-medium text-link transition-colors hover:bg-primary-subtle/70"
+        >
+          <span className="rounded-full bg-primary px-2.5 py-0.5 text-caption text-primary-fg">{t.announcement.badge}</span>
+          {t.announcement.text}
+          <ArrowRightStrokeIcon aria-hidden="true" className="size-4" />
+        </NextLink>
+      ) : (
+        <p className="inline-flex items-center gap-2.5 self-start rounded-full bg-primary-subtle py-1 pr-3.5 pl-1 text-small font-medium text-link">
+          <span className="rounded-full bg-primary px-2.5 py-0.5 text-caption text-primary-fg">{t.announcement.badge}</span>
+          {t.announcement.text}
+        </p>
+      )}
+
+      <h1 className="max-w-310 text-display-hero-mobile md:text-display-hero-tablet lg:text-display-hero-laptop xl:text-display-hero">
+        <span className="sr-only">{SITE.name}: </span>
+        {design}{" "}
+        <Tile tone="primary">
+          <SparkleStrokeIcon />
+        </Tile>{" "}
+        {build} <br className="hidden xl:inline" />
+        <Tile tone="subtle">
+          <ColorPaletteStrokeIcon />
+        </Tile>{" "}
+        {clear} <br className="hidden xl:inline" />
+        {every}{" "}
+        <Tile tone="muted">
+          <GridFourStrokeIcon />
+        </Tile>{" "}
+        <span className="text-fg-muted">{screen}</span>
+      </h1>
+
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+        <p className="max-w-150 text-body-lg text-pretty text-fg-muted">{t.lead}</p>
+        {(started || components) && (
+          <div className="flex flex-wrap gap-3">
+            {started && (
+              <Button asChild size="lg">
+                <NextLink href={started}>{t.getStarted}</NextLink>
+              </Button>
+            )}
+            {components && (
+              <Button asChild size="lg" variant="secondary">
+                <PlatformLink href={components}>{t.browseComponents}</PlatformLink>
+              </Button>
+            )}
+          </div>
         )}
-
-        <h1 className="max-w-310 text-display-hero-mobile md:text-display-hero-tablet lg:text-display-hero-laptop xl:text-display-hero">
-          <span className="sr-only">{SITE.name}: </span>
-          {design}{" "}
-          <Tile tone="primary">
-            <SparkleStrokeIcon />
-          </Tile>{" "}
-          {build} <br className="hidden xl:inline" />
-          <Tile tone="subtle">
-            <ColorPaletteStrokeIcon />
-          </Tile>{" "}
-          {clear} <br className="hidden xl:inline" />
-          {every}{" "}
-          <Tile tone="muted">
-            <GridFourStrokeIcon />
-          </Tile>{" "}
-          <span className="text-fg-muted">{screen}</span>
-        </h1>
-
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-          <p className="max-w-150 text-body-lg text-pretty text-fg-muted">{t.lead}</p>
-          {(started || components) && (
-            <div className="flex flex-wrap gap-3">
-              {started && (
-                <Button asChild size="lg">
-                  <NextLink href={started}>{t.getStarted}</NextLink>
-                </Button>
-              )}
-              {components && (
-                <Button asChild size="lg" variant="secondary">
-                  <PlatformLink href={components}>{t.browseComponents}</PlatformLink>
-                </Button>
-              )}
-            </div>
-          )}
-        </div>
-
-        <dl className="grid grid-cols-2 border-t border-line md:grid-cols-4">
-          {t.stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse gap-1 border-b border-line py-6 md:border-b-0">
-              <dt className="text-small text-fg-muted">{stat.label}</dt>
-              <dd className="text-h1 text-fg">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <Stage />
       </div>
+
+      <dl className="grid grid-cols-2 border-t border-line md:grid-cols-4">
+        {t.stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col-reverse gap-1 border-b border-line py-6 md:border-b-0">
+            <dt className="text-small text-fg-muted">{stat.label}</dt>
+            <dd className="text-h1 text-fg">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <Stage />
     </div>
   );
 }
