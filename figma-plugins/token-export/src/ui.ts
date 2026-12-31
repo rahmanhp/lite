@@ -1,10 +1,13 @@
-import { $, copyText, download, esc, fmt, note, onMessage, segmented, send } from "../../shared/ui";
+import { selectMenu } from "../../shared/select";
+import { $, copyText, download, fmt, note, onMessage, segmented, send } from "../../shared/ui";
 import { duplicateName, EXTENSION, exportCollection, type ExportCollection, type Format } from "./format";
 
 let collections: ExportCollection[] = [];
 let output = "";
 const format = segmented($("format"), render);
-const select = $<HTMLSelectElement>("collection");
+const select = selectMenu($<HTMLButtonElement>("collection"), render);
+/** `Semantic · Light and Dark`; more modes get commas, so that the line stays short. */
+const labelOf = ({ name, modes }: ExportCollection) => `${name} · ${modes.map((m) => m.name).join(modes.length > 2 ? ", " : " and ")}`;
 
 function render() {
   const has = collections.length > 0;
@@ -13,7 +16,7 @@ function render() {
   if (!has) {
     output = "";
   } else {
-    const c = collections[Number(select.value) || 0];
+    const c = collections[select.value];
     const dup = duplicateName(c);
     output = exportCollection(c, format() as Format);
     $("code").textContent = output;
@@ -27,13 +30,12 @@ function render() {
   if (!has) $<HTMLButtonElement>("download").disabled = true;
 }
 
-select.addEventListener("change", render);
 $("copy").addEventListener("click", () => {
   const ok = copyText(output);
   send("notify", { text: ok ? "Copied" : "Couldn’t copy. Select the code and copy it instead.", error: !ok });
 });
 $("download").addEventListener("click", () => {
-  const c = collections[Number(select.value) || 0];
+  const c = collections[select.value];
   const name = c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "tokens";
   const f = format() as Format;
   download(`${name}${f === "tailwind" ? ".theme" : ""}.${EXTENSION[f]}`, output, f === "json" ? "application/json" : "text/css");
@@ -42,9 +44,7 @@ $("download").addEventListener("click", () => {
 onMessage<{ type: string; collections?: ExportCollection[]; message?: string }>((msg) => {
   if (msg.type === "collections") {
     collections = msg.collections ?? [];
-    select.innerHTML = collections
-      .map((c, i) => `<option value="${i}">${esc(c.name)} · ${c.modes.map((m) => esc(m.name)).join(" and ")}</option>`)
-      .join("");
+    select.set(collections.map(labelOf));
     render();
   }
   if (msg.type === "error") $("notes").innerHTML = note(msg.message ?? "Something went wrong.", "danger");

@@ -387,8 +387,7 @@ main {
 .field:focus-within {
   border-color: var(--color-ring);
 }
-.field input,
-.field select {
+.field input {
   flex: 1;
   min-width: 0;
   height: 36px;
@@ -399,9 +398,6 @@ main {
   line-height: 20px;
   outline: none;
   appearance: none;
-}
-.field select {
-  cursor: pointer;
 }
 .field svg {
   flex: none;
@@ -435,6 +431,84 @@ main {
 .field input[type="color"]::-webkit-color-swatch {
   border: 0;
   border-radius: 3px;
+}
+
+/* Select (shared/select.ts), as the Lite Select: the list is as wide as the button and 4px away from it */
+.select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-bg);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+}
+.select:hover {
+  border-color: var(--color-line-strong);
+}
+.select:focus-visible,
+.select[aria-expanded="true"] {
+  border-color: var(--color-link);
+}
+.select span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--color-fg-muted);
+}
+.menu {
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-bg);
+  box-shadow: var(--shadow-md);
+}
+.menu [role="option"] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+.menu [data-active] {
+  background: var(--color-muted);
+}
+.menu span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.menu svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.menu [aria-selected="false"] svg {
+  visibility: hidden;
 }
 
 /* Segmented switch */
@@ -726,10 +800,10 @@ footer {
           <button type="button" data-value="json" aria-pressed="false">JSON</button>
         </div>
         <p class="label" id="collection-label">Collection</p>
-        <label class="field">
-          <select id="collection" aria-labelledby="collection-label"></select>
+        <button type="button" class="select" id="collection" aria-labelledby="collection-label collection-value">
+          <span id="collection-value"></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </label>
+        </button>
         <pre class="code" id="code" tabindex="0" aria-label="Output"></pre>
         <div id="notes"></div>
       </div>
@@ -745,10 +819,140 @@ footer {
     <script>
 "use strict";
 (() => {
+  // figma-plugins/shared/select.ts
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  var GAP = 4;
+  var TYPING = 700;
+  function selectMenu(button, onChange) {
+    const text = button.querySelector("span");
+    const list = document.createElement("div");
+    let labels = [];
+    let picked = 0;
+    let active = 0;
+    let typed = "";
+    let timer;
+    list.id = `${button.id}-list`;
+    list.className = "menu";
+    list.hidden = true;
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-labelledby", (button.getAttribute("aria-labelledby") ?? "").split(" ")[0]);
+    button.setAttribute("role", "combobox");
+    button.setAttribute("aria-haspopup", "listbox");
+    button.setAttribute("aria-controls", list.id);
+    button.setAttribute("aria-expanded", "false");
+    button.after(list);
+    const options = () => [...list.children];
+    const mark = (index, scroll = true) => {
+      active = Math.min(Math.max(index, 0), labels.length - 1);
+      options().forEach((option, i) => option.toggleAttribute("data-active", i === active));
+      button.setAttribute("aria-activedescendant", `${list.id}-${active}`);
+      if (scroll) options()[active]?.scrollIntoView({ block: "nearest" });
+    };
+    const close = () => {
+      list.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      button.removeAttribute("aria-activedescendant");
+    };
+    const open = () => {
+      if (!labels.length) return;
+      const box = button.getBoundingClientRect();
+      const [below, over] = [window.innerHeight - box.bottom - 2 * GAP, box.top - 2 * GAP];
+      list.hidden = false;
+      list.style.maxHeight = "";
+      const up = list.offsetHeight > below && over > below;
+      Object.assign(list.style, {
+        left: `${box.left}px`,
+        width: `${box.width}px`,
+        maxHeight: `${up ? over : below}px`,
+        top: up ? "" : `${box.bottom + GAP}px`,
+        bottom: up ? `${window.innerHeight - box.top + GAP}px` : ""
+      });
+      button.setAttribute("aria-expanded", "true");
+      mark(picked);
+    };
+    const show = () => {
+      text.textContent = labels[picked] ?? "";
+      options().forEach((option, i) => option.setAttribute("aria-selected", String(i === picked)));
+    };
+    const pick = (index) => {
+      close();
+      if (index === picked) return;
+      picked = index;
+      show();
+      onChange(picked);
+    };
+    const search = (key) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => typed = "", TYPING);
+      typed += key.toLowerCase();
+      const same = [...typed].every((letter) => letter === typed[0]);
+      const word = same ? typed[0] : typed;
+      for (let i = same ? 1 : 0; i <= labels.length; i++) {
+        const index = (active + i) % labels.length;
+        if (labels[index].toLowerCase().startsWith(word)) return mark(index);
+      }
+    };
+    button.addEventListener("click", () => list.hidden ? open() : close());
+    button.addEventListener("blur", close);
+    button.addEventListener("keydown", (event) => {
+      const { key } = event;
+      const letter = key.length === 1 && key !== " " && !event.ctrlKey && !event.metaKey && !event.altKey;
+      if (list.hidden) {
+        if (!letter && !["ArrowDown", "ArrowUp", "Home", "End"].includes(key)) return;
+        open();
+        if (key === "Home") mark(0);
+        if (key === "End") mark(labels.length - 1);
+      } else if (key === "ArrowDown") mark(active + 1);
+      else if (key === "ArrowUp") mark(active - 1);
+      else if (key === "Home" || key === "PageUp") mark(0);
+      else if (key === "End" || key === "PageDown") mark(labels.length - 1);
+      else if (key === "Escape") close();
+      else if (key === "Tab") return pick(active);
+      else if (key === "Enter" || key === " " && !typed) pick(active);
+      else if (key === " ") search(key);
+      else if (!letter) return;
+      if (letter) search(key);
+      event.preventDefault();
+    });
+    list.addEventListener("pointerdown", (event) => event.preventDefault());
+    list.addEventListener("mousedown", (event) => event.preventDefault());
+    const indexOf = (event) => options().indexOf(event.target.closest('[role="option"]'));
+    list.addEventListener("pointermove", (event) => {
+      const index = indexOf(event);
+      if (index >= 0 && index !== active) mark(index, false);
+    });
+    list.addEventListener("click", (event) => {
+      const index = indexOf(event);
+      if (index >= 0) pick(index);
+    });
+    window.addEventListener("resize", close);
+    return {
+      get value() {
+        return picked;
+      },
+      set(next) {
+        close();
+        labels = next;
+        picked = 0;
+        list.replaceChildren(
+          ...labels.map((label, i) => {
+            const option = document.createElement("div");
+            option.id = `${list.id}-${i}`;
+            option.setAttribute("role", "option");
+            option.innerHTML = `<span></span>${CHECK}`;
+            option.firstElementChild.textContent = label;
+            return option;
+          })
+        );
+        show();
+      }
+    };
+  }
+
   // src/lib/scroll-bars.ts
   var STAY = 900;
   var BY_HAND = 1500;
-  var GAP = 2;
+  var GAP2 = 2;
   var SHORTEST = 24;
   var EDGE = 16;
   var OWN = '[data-radix-scroll-area-viewport], [class*="scrollbar-width:none"]';
@@ -779,9 +983,9 @@ footer {
       const { size, full, at } = SIDES[axis];
       const box = area.getBoundingClientRect();
       const [left, top] = area === root ? [0, 0] : [box.left + area.clientLeft, box.top + area.clientTop];
-      const track = area[size] - 2 * GAP;
+      const track = area[size] - 2 * GAP2;
       const length = Math.max(Math.min(SHORTEST, track), track * area[size] / area[full]);
-      const start = GAP + (track - length) * area[at] / (area[full] - area[size]);
+      const start = GAP2 + (track - length) * area[at] / (area[full] - area[size]);
       const thick = bar2[axis === "y" ? "offsetWidth" : "offsetHeight"];
       const [barX, barY] = axis === "y" ? [left + area.clientWidth - thick, top + start] : [left + start, top + area.clientHeight - thick];
       const [midX, midY] = axis === "y" ? [barX + thick / 2, barY + length / 2] : [barX + length / 2, barY + thick / 2];
@@ -843,7 +1047,7 @@ footer {
         event.preventDefault();
         const { size, full, at } = SIDES[axis];
         const length = bar2[axis === "y" ? "offsetHeight" : "offsetWidth"];
-        drag = { axis, from: point(event), start: shown[at], perPixel: (shown[full] - shown[size]) / Math.max(1, shown[size] - 2 * GAP - length) };
+        drag = { axis, from: point(event), start: shown[at], perPixel: (shown[full] - shown[size]) / Math.max(1, shown[size] - 2 * GAP2 - length) };
         bar2.setPointerCapture(event.pointerId);
       };
       const move = (event) => {
@@ -1030,7 +1234,8 @@ ${changed.map((v) => line(v, mode.id, "  ")).join("\n")}
   var collections = [];
   var output = "";
   var format = segmented($("format"), render);
-  var select = $("collection");
+  var select = selectMenu($("collection"), render);
+  var labelOf = ({ name, modes }) => `${name} · ${modes.map((m) => m.name).join(modes.length > 2 ? ", " : " and ")}`;
   function render() {
     const has = collections.length > 0;
     $("result").hidden = !has;
@@ -1038,7 +1243,7 @@ ${changed.map((v) => line(v, mode.id, "  ")).join("\n")}
     if (!has) {
       output = "";
     } else {
-      const c = collections[Number(select.value) || 0];
+      const c = collections[select.value];
       const dup = duplicateName(c);
       output = exportCollection(c, format());
       $("code").textContent = output;
@@ -1049,13 +1254,12 @@ ${changed.map((v) => line(v, mode.id, "  ")).join("\n")}
     $("copy").disabled = !has;
     if (!has) $("download").disabled = true;
   }
-  select.addEventListener("change", render);
   $("copy").addEventListener("click", () => {
     const ok = copyText(output);
     send("notify", { text: ok ? "Copied" : "Couldn’t copy. Select the code and copy it instead.", error: !ok });
   });
   $("download").addEventListener("click", () => {
-    const c = collections[Number(select.value) || 0];
+    const c = collections[select.value];
     const name = c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "tokens";
     const f = format();
     download(`${name}${f === "tailwind" ? ".theme" : ""}.${EXTENSION[f]}`, output, f === "json" ? "application/json" : "text/css");
@@ -1063,7 +1267,7 @@ ${changed.map((v) => line(v, mode.id, "  ")).join("\n")}
   onMessage((msg) => {
     if (msg.type === "collections") {
       collections = msg.collections ?? [];
-      select.innerHTML = collections.map((c, i) => `<option value="${i}">${esc(c.name)} · ${c.modes.map((m) => esc(m.name)).join(" and ")}</option>`).join("");
+      select.set(collections.map(labelOf));
       render();
     }
     if (msg.type === "error") $("notes").innerHTML = note(msg.message ?? "Something went wrong.", "danger");

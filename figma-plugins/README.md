@@ -17,7 +17,7 @@ window is 360 × 640, follows Figma's Light or Dark theme and has no network acc
 
 Layout of a plugin: `manifest.json`, `icon.svg`, `src/` (`code.ts` main thread, `ui.ts` + `ui.html` window, pure
 logic files), generated `code.js` and `ui.html`, and `assets/` (listing icon, cover, carousel). `shared/` holds the
-window shell and helpers. Build with `npm run plugins:build` (see DEVELOPMENT.md, "Figma plugins"); never edit the
+window shell, the helpers and the Lite select (never a native `<select>`: the system draws its list). Build with `npm run plugins:build` (see DEVELOPMENT.md, "Figma plugins"); never edit the
 generated files.
 
 To try one in Figma: Plugins → Development → Import plugin from manifest…, then pick the plugin's `manifest.json`.

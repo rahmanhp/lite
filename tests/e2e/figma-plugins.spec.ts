@@ -43,3 +43,45 @@ test("long output scrolls under floating bars that take no room", async ({ page,
   await page.mouse.wheel(0, 200);
   await expect.poll(() => code.evaluate((el) => el.scrollTop)).toBeGreaterThan(100);
 });
+
+test("Token Export has the Lite select, for the pointer and the keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto(pathToFileURL(path.join(dir, "token-export", "ui.html")).href);
+  await page.evaluate(() => {
+    document.documentElement.classList.add("figma-dark");
+    const collection = (name: string, modes: string[]) => ({
+      name,
+      modes: modes.map((mode) => ({ id: mode, name: mode })),
+      variables: [{ name: `color/${name}`, type: "color", values: Object.fromEntries(modes.map((mode) => [mode, { kind: "color", hex: "#1955FF" }])) }],
+    });
+    const collections = [collection("Primitives", ["Value"]), collection("Semantic", ["Light", "Dark"]), collection("Platform", ["Web", "iOS", "macOS", "Android", "Windows"])];
+    window.postMessage({ pluginMessage: { type: "collections", collections } }, "*");
+  });
+  const select = page.getByRole("combobox", { name: "Collection" });
+  const list = page.getByRole("listbox", { name: "Collection" });
+  await expect(select).toHaveText("Primitives · Value");
+  await select.click();
+  await expect(list.getByRole("option")).toHaveText(["Primitives · Value", "Semantic · Light and Dark", "Platform · Web, iOS, macOS, Android, Windows"]);
+  const [button, menu] = [(await select.boundingBox())!, (await list.boundingBox())!];
+  expect([menu.x, menu.width]).toEqual([button.x, button.width]);
+  // The theme of the window, not of the system.
+  expect(await list.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(await page.evaluate(() => getComputedStyle(document.body).backgroundColor));
+  expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+  await list.getByRole("option", { name: "Platform" }).click();
+  await expect(list).toBeHidden();
+  await expect(page.locator("#code")).toContainText("--color-platform");
+
+  await select.focus();
+  await page.keyboard.press("ArrowUp");
+  await expect(list).toBeVisible();
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("Enter");
+  await expect(select).toHaveText("Semantic · Light and Dark");
+  await expect(page.locator("#code")).toContainText("--color-semantic");
+  await page.keyboard.press("p");
+  await expect(list.locator("[data-active]")).toContainText("Platform");
+  await page.keyboard.press("Escape");
+  await expect(list).toBeHidden();
+  await expect(select).toHaveText("Semantic · Light and Dark");
+  await expect(select).toBeFocused();
+});
