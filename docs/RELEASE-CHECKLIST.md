@@ -27,6 +27,8 @@ Earlier releases: [`docs/history/`](history).
 ## 3. Release
 
 - [ ] `CHANGELOG.md` entry written by hand, user-facing language, dated the release day
+- [ ] `src/content/whats-new.ts` has the highlights of this version. `/get-started/whats-new` and What's new on Home show it on
+      top, with the date from `CHANGELOG.md`
 - [ ] `node deploy.js preview` shows the intended version (pass a target if not)
 - [ ] `node deploy.js release "chore: release X.X.X" [X.X.X]` — run it once; if the push fails, push the
       branch yourself instead of running `release` again (a second run bumps the version again)

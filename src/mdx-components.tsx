@@ -4,7 +4,7 @@ import NextLink from "next/link";
 import { type ComponentProps, type ReactNode } from "react";
 import { BlockPreview } from "@/components/docs/block-preview";
 import { Callout } from "@/components/docs/callout";
-import { FigmaKits, LogoStats, ReleaseNotes } from "@/components/docs/resources";
+import { FigmaKits, Highlights, LogoStats, ReleaseNotes } from "@/components/docs/resources";
 import { CardGrid, DocCard } from "@/components/docs/cards";
 import { Categories, Sample } from "@/components/docs/catalog";
 import { DocCode } from "@/components/docs/code";
@@ -254,6 +254,7 @@ const components: MDXComponents = {
   BlockPreview,
   FigmaKits,
   LogoStats,
+  Highlights,
   ReleaseNotes,
   // Component and block pages (src/components/docs/sections.tsx)
   ButtonPreview,

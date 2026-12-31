@@ -219,3 +219,28 @@ test("the picked platform stays on every page", { tag: "@smoke" }, async ({ page
   await page.goto("/components");
   await expect(page).toHaveURL("/components/web");
 });
+
+test("a touch never focuses the field of the search or the menu by itself", { tag: "@smoke" }, async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 800 } });
+  const page = await context.newPage();
+  // Some phones say that they have a mouse.
+  await page.addInitScript(() => {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (query) => real(query.includes("pointer: fine") ? "all" : query);
+  });
+  await openPage(page, "/get-started");
+  await expect(page.locator("html")).toHaveAttribute("data-kbd", /^(mac|ctrl)$/);
+  for (const [button, dialog, field] of [
+    ["Search the docs", "Search", "combobox"],
+    ["Open menu", "Docs", "searchbox"],
+  ] as const) {
+    await page.getByRole("button", { name: button }).tap();
+    const open = page.getByRole("dialog", { name: dialog });
+    await expect(open).toBeFocused();
+    await open.getByRole(field).first().tap();
+    await expect(open.getByRole(field).first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(open).toBeHidden();
+  }
+  await context.close();
+});

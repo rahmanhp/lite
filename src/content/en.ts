@@ -355,11 +355,6 @@ export const en = {
       eyebrow: "What's new",
       title: "Fresh from the changelog.",
       link: "Read the changelog",
-      items: [
-        { tag: "Figma", date: "19 Dec 2026", isoDate: "2026-12-19", title: "Five Lite UI Kits on Figma Community", text: "Web, iOS and iPadOS, macOS, Android and Windows, each with its own Foundations and components. Free to duplicate." },
-        { tag: "Release", date: "18 Dec 2026", isoDate: "2026-12-18", title: "Lite Design System 0.0.0 is out", text: "Docs, web components, 20 blocks, five tools and the @liteds packages on npm." },
-        { tag: "Icons", date: "9 Dec 2026", isoDate: "2026-12-09", title: "Icons you can swap in seconds", text: "Every icon in a component is a local component in Iconography. Swap in any of 1,253 Lite Icons." },
-      ],
     },
     ecosystem: {
       eyebrow: "The Lite ecosystem",

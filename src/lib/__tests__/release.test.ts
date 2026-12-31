@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import packageJson from "../../../package.json";
-import { getCurrentRelease, parseReleases } from "@/lib/release";
+import { HIGHLIGHTS } from "@/content/whats-new";
+import { getCurrentRelease, getReleases, parseReleases } from "@/lib/release";
 
 describe("parseReleases", () => {
   it("reads version and date from ## and ### headers", () => {
@@ -21,5 +22,11 @@ describe("getCurrentRelease", () => {
     const release = getCurrentRelease();
     expect(release.version).toBe(packageJson.version);
     expect(release.isoDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+describe("What's new", () => {
+  it("has an entry for every version in CHANGELOG.md, and for no other", () => {
+    expect(Object.keys(HIGHLIGHTS).sort()).toEqual(getReleases().map(({ version }) => version).sort());
   });
 });

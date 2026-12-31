@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { en as copy } from "@/content/en";
 import { resources } from "@/content/resources";
+import { HIGHLIGHTS } from "@/content/whats-new";
+import { formatReleaseDate, getReleases } from "@/lib/release";
 import { SITE } from "@/lib/site";
 
 const t = resources.kits;
@@ -90,6 +92,9 @@ export function LogoStats() {
   );
 }
 
+const BULLET =
+  "relative pl-4.5 text-small text-fg before:absolute before:top-[0.6em] before:left-0 before:size-1.5 before:rounded-full before:bg-primary";
+
 type Release = { version: string; isoDate: string; sections: { title: string; items: string[] }[] };
 
 /** Every release in `CHANGELOG.md` (written by hand before each release), read at build time. */
@@ -112,8 +117,6 @@ function readReleases(): Release[] {
   return releases;
 }
 
-const formatDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-
 /** Figma `Resources / Changelog`, Releases: version and date on the left, what changed on the right. */
 export function ReleaseNotes() {
   return (
@@ -123,7 +126,7 @@ export function ReleaseNotes() {
           <div className="flex flex-col items-start gap-1">
             <h3 className="text-h5 font-semibold text-fg">{release.version}</h3>
             <time dateTime={release.isoDate} className="text-caption text-fg-muted">
-              {formatDate(release.isoDate)}
+              {formatReleaseDate(release.isoDate)}
             </time>
             {i === 0 && <Badge>{resources.changelog.latest}</Badge>}
           </div>
@@ -135,7 +138,7 @@ export function ReleaseNotes() {
                   {section.items.map((item) => (
                     <li
                       key={item}
-                      className="relative pl-4.5 text-small text-fg before:absolute before:top-[0.6em] before:left-0 before:size-1.5 before:rounded-full before:bg-primary"
+                      className={BULLET}
                     >
                       {item}
                     </li>
@@ -147,5 +150,34 @@ export function ReleaseNotes() {
         </li>
       ))}
     </ol>
+  );
+}
+
+/** What's new: each version with its highlights (`src/content/whats-new.ts`), newest first. */
+export function Highlights() {
+  return (
+    <div className="mt-5 flex flex-col gap-4">
+      {getReleases().map(({ version, isoDate }, i) => {
+        const { title, text, items } = HIGHLIGHTS[version];
+        return (
+          <article key={version} className="rounded-xl border border-line bg-surface p-6">
+            <p className="flex flex-wrap items-center gap-2 text-caption text-fg-muted">
+              <span className="font-semibold text-fg">{version}</span>
+              <time dateTime={isoDate}>{formatReleaseDate(isoDate)}</time>
+              {i === 0 && <Badge>{resources.changelog.latest}</Badge>}
+            </p>
+            <h3 className="mt-3 text-h5 font-semibold text-fg">{title}</h3>
+            <p className="mt-1 text-small text-fg-muted">{text}</p>
+            <ul className="mt-4 flex flex-col gap-2">
+              {items.map((item) => (
+                <li key={item} className={BULLET}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+        );
+      })}
+    </div>
   );
 }

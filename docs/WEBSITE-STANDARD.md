@@ -34,6 +34,9 @@ In code: `src/content/docs/nav.ts`, `src/lib/platforms.ts`, `npm run nav`.
 - **Platform.** The pick is remembered on every page, in the cookie `liteds-platform`, which the privacy page names. Tabs under
   the title show the same page on another platform.
 - **Breadcrumb** without the platform; every name in it is a link, except the page itself. **Previous and Next** at the bottom of every page.
+- **No on-screen keyboard by itself.** On touch, opening the search or the menu puts the focus on the dialog, never in a text field;
+  a tap on the field does. "Find a page" in the menu is never focused by itself, on any device. With a mouse or a keyboard the
+  search is ready to type in (`src/lib/keyboard.ts`).
 - **Search** with ⌘K or Ctrl K, "Find a page" in the sidebar with `/`, and "On this page" for the sections.
 
 In code: `src/components/site/`, `src/components/docs/platform-tabs.tsx`.
