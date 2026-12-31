@@ -32,6 +32,16 @@ describe("docs registry", () => {
     expect(fs.readFileSync(path.join(DOCS_DIR, "get-started.mdx"), "utf8")).toContain(`${total("component")} accessible components`);
   });
 
+  it("has the component count of each UI Kit that Home and the Design page name", () => {
+    const design = fs.readFileSync(path.join(DOCS_DIR, "get-started/design.mdx"), "utf8");
+    for (const kit of en.home.platforms.kits) {
+      const count = READY_DOCS.filter((entry) => entry.kind === "component" && entry.platform === kit.id).length;
+      expect(kit.count, kit.id).toBe(`${count} components`);
+      expect(design.split("\n").find((line) => line.includes(`| ${kit.title} `)), kit.id).toContain(`| ${count} `);
+    }
+    expect(en.home.platforms.kits[0].text).toContain(en.home.platforms.kits[0].count);
+  });
+
   it("gives every MDX file a page and lists it in DOC_CONTENT", () => {
     const files = mdxFiles(DOCS_DIR).sort();
     expect(Object.keys(DOC_CONTENT).sort()).toEqual(files);
