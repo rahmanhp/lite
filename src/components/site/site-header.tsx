@@ -29,7 +29,7 @@ export function SiteHeader() {
       >
         {copy.site.skip}
       </a>
-      <div className="flex h-full items-center gap-10 px-4 md:px-8">
+      <div className="flex h-full items-center gap-10 px-5 md:px-8">
         <div className="flex items-center gap-2.5">
           <NextLink href="/" className="inline-flex rounded-sm">
             <SiteLogo />
