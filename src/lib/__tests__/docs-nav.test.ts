@@ -6,6 +6,7 @@ import { DOC_CONTENT } from "@/content/docs";
 import { BLOCK_CATEGORIES } from "@/content/docs/blocks";
 import { COMPONENT_CATEGORIES } from "@/content/docs/categories";
 import { COMPONENTS } from "@/content/docs/components";
+import { en } from "@/content/en";
 import { getHeadings, isWritten } from "@/lib/docs";
 import { docHref, docLabel, docsRedirects, getDoc, getDocByHref, getPager, READY_DOCS, sectionHref } from "@/lib/docs-nav";
 import { NATIVE_IDS, nativeBlockFiles, nativeBlockNames } from "@/lib/native-blocks";
@@ -23,6 +24,14 @@ function mdxFiles(dir: string, prefix = ""): string[] {
 }
 
 describe("docs registry", () => {
+  it("has the totals that Home and Get started name", () => {
+    const total = (kind: string) => READY_DOCS.filter((entry) => entry.kind === kind).length.toLocaleString("en-US");
+    const stats = Object.fromEntries(en.home.stats.map(({ label, value }) => [label, value]));
+    expect(stats).toMatchObject({ Components: total("component"), Blocks: total("block"), Platforms: String(PLATFORM_IDS.length) });
+    expect(en.home.blocksTools.blocks.text).toContain(`${total("block")} blocks`);
+    expect(fs.readFileSync(path.join(DOCS_DIR, "get-started.mdx"), "utf8")).toContain(`${total("component")} accessible components`);
+  });
+
   it("gives every MDX file a page and lists it in DOC_CONTENT", () => {
     const files = mdxFiles(DOCS_DIR).sort();
     expect(Object.keys(DOC_CONTENT).sort()).toEqual(files);

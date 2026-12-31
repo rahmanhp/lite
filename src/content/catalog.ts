@@ -292,9 +292,4 @@ export const catalog = {
     expander: { title: "Sync settings", text: "Choose what syncs between devices." },
     person: "AP",
   },
-  overview: {
-    getStarted: "Get started",
-    automatic: "Automatic",
-    total: "844 in total",
-  },
 } as const;

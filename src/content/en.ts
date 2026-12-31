@@ -200,13 +200,14 @@ export const en = {
      */
     headline: ["Design", "and build light,", "clear products for", "every", "screen."],
     lead:
-      "Lite is a free design system: tokens, accessible components, blocks and tools that match one to one in Figma and in code, for Web, iOS and iPadOS, macOS, Android and Windows.",
+      "Lite is a free design system: tokens, accessible components, blocks and tools that match one to one in Figma and in code, for Web, iOS and iPadOS, macOS, Android, Windows and React Native.",
     getStarted: "Get started",
     browseComponents: "Browse components",
+    /** Added up over all platforms; a unit test compares them with the docs. */
     stats: [
-      { value: "198", label: "Web components" },
-      { value: "5", label: "Platforms in one system" },
-      { value: "1,293", label: "Icons from Lite Icons" },
+      { value: "1,023", label: "Components" },
+      { value: "649", label: "Blocks" },
+      { value: "6", label: "Platforms" },
       { value: "2", label: "Themes, Light and Dark" },
     ],
     stage: {
@@ -330,7 +331,7 @@ export const en = {
       lead: "Ready-made sections for sign in, dashboards, settings and marketing pages, plus small browser tools for color, type and tokens.",
       blocks: {
         title: "Blocks",
-        text: "Copy a whole section into your project, then make it yours. 132 blocks in sixteen categories.",
+        text: "Copy a whole section into your project, then make it yours. 649 blocks across six platforms, in sixteen categories.",
         link: "Browse blocks",
         plans: [
           { name: "Starter", price: "$0", period: "/ month", features: ["Unlimited projects", "Community support"], action: "Get started" },
