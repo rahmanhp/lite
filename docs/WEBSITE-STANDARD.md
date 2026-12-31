@@ -21,8 +21,15 @@ In code: `src/content/docs/nav.ts`, `src/lib/platforms.ts`, `npm run nav`.
 
 ## Finding the way
 
+- **Header.** The same on every page: logo, version, the sections, search, theme and the Figma kit button. The section of the
+  page is marked. Up to 1024px the sections move into the drawer.
 - **Sidebar.** Icons on the main items, none on the categories of components and blocks. One separate section holds, in this
-  order: the platform picker, Setup (a page, no chevron), Components, Blocks.
+  order: the platform picker, Setup (a page, no chevron), Components, Blocks. After Resources come
+  Support, Legal and the Lite ecosystem.
+- **Support.** One page at `/support`: report a bug, request something, ask a question, report a security problem in private, and
+  the PayPal link. In the sidebar and the footer, not in the header.
+- **Legal.** License, terms and privacy are a section of their own, at `/legal/…`, in the sidebar and the footer, not in the header.
+- **Footer.** Four columns: Explore (the main sections and Support), Resources, Lite ecosystem, Legal.
 - **Section and category.** The name is a link and the chevron opens the list. Their hover areas have a gap of 1 to 2px.
 - **Platform.** The pick is remembered on every page, in the cookie `liteds-platform`, which the privacy page names. Tabs under
   the title show the same page on another platform.

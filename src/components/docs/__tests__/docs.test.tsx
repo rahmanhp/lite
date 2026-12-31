@@ -56,7 +56,7 @@ describe("docs blocks", () => {
     expect(screen.getByRole("tab", { name: "Vue" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Svelte" })).toBeInTheDocument();
     unmount();
-    render(await DocCode({ children: fence, page: "resources/license" }));
+    render(await DocCode({ children: fence, page: "legal/license" }));
     expect(screen.queryByRole("tablist")).toBeNull();
   });
 

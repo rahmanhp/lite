@@ -197,7 +197,7 @@ export function docHref(key: string) {
   return BY_KEY.get(key)?.href ?? null;
 }
 
-/** The sidebar label of any page or section in the tree (ready or not), e.g. `resources/license` → "License". */
+/** The sidebar label of any page or section in the tree (ready or not), e.g. `legal/license` → "License". */
 export function docLabel(key: string) {
   const entry = BY_KEY.get(key);
   if (entry) return entry.label;
@@ -281,5 +281,7 @@ export function docsRedirects() {
     go(`/:platform(${any})/:section(components|blocks)`, "/:section/:platform"),
     go(`/:platform(${any})/:section(components|blocks)/:path*`, "/:section/:platform/:path*"),
   ];
-  return [...sections, ...short, ...flat, blocks, ...first];
+  // Until 0.0.2 the legal pages were in Resources.
+  const legal = go(`/resources/:page(${sectionOf("legal").pages.map(({ slug }) => slug).join("|")})`, "/legal/:page", true);
+  return [...sections, legal, ...short, ...flat, blocks, ...first];
 }

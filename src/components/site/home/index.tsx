@@ -13,7 +13,7 @@ import { StartHere } from "./start";
 export function HomePage() {
   return (
     <>
-      <SiteHeader variant="home" />
+      <SiteHeader />
       <main id="main">
         <Hero />
         <StartHere />

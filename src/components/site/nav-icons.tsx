@@ -5,10 +5,12 @@ import {
   CubeStrokeIcon,
   DeviceMobileStrokeIcon,
   DownloadStrokeIcon,
+  FileTextStrokeIcon,
   FolderStrokeIcon,
   GlobeStrokeIcon,
   LaptopStrokeIcon,
   LayoutStrokeIcon,
+  LifebuoyStrokeIcon,
   LightbulbStrokeIcon,
   PlanetStrokeIcon,
   RobotStrokeIcon,
@@ -32,6 +34,8 @@ const NAV_ICONS: Record<string, Icon> = {
   blocks: LayoutStrokeIcon,
   tools: WrenchStrokeIcon,
   resources: FolderStrokeIcon,
+  support: LifebuoyStrokeIcon,
+  legal: FileTextStrokeIcon,
   ecosystem: PlanetStrokeIcon,
 };
 

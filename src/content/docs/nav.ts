@@ -274,7 +274,7 @@ export const DOCS: DocSection[] = [
     label: "Resources",
     page: {
       title: "Resources",
-      description: "Everything around the system: Figma kits and plugins, the rest of the Lite ecosystem, the changelog and the legal pages.",
+      description: "Everything around the system: Figma kits and plugins, the rest of the Lite ecosystem and every release.",
     },
     pages: [
       {
@@ -316,6 +316,25 @@ export const DOCS: DocSection[] = [
         description: "Every Lite release, written for designers and developers. The site and the @liteds packages share one version number.",
         ready: true,
       },
+    ],
+  },
+  {
+    slug: "support",
+    label: "Support",
+    page: {
+      title: "Support",
+      description: "Report a bug, request a component, ask a question or help Lite grow.",
+    },
+    pages: [],
+  },
+  {
+    slug: "legal",
+    label: "Legal",
+    page: {
+      title: "Legal",
+      description: "How you can use Lite, the terms of the site and what happens with your data, in plain words.",
+    },
+    pages: [
       {
         slug: "license",
         figma: "252:6521",

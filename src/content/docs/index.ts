@@ -904,7 +904,9 @@ export const DOC_CONTENT: Record<string, () => Promise<{ default: MDXContent }>>
   "resources/lite-icons": () => import("./resources/lite-icons.mdx"),
   "resources/lite-logos": () => import("./resources/lite-logos.mdx"),
   "resources/changelog": () => import("./resources/changelog.mdx"),
-  "resources/license": () => import("./resources/license.mdx"),
-  "resources/terms": () => import("./resources/terms.mdx"),
-  "resources/privacy": () => import("./resources/privacy.mdx"),
+  "support": () => import("./support.mdx"),
+  "legal": () => import("./legal.mdx"),
+  "legal/license": () => import("./legal/license.mdx"),
+  "legal/terms": () => import("./legal/terms.mdx"),
+  "legal/privacy": () => import("./legal/privacy.mdx"),
 };

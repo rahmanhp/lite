@@ -34,7 +34,6 @@ export const en = {
   },
   footer: {
     ecosystem: "Lite ecosystem",
-    soon: "coming soon",
     newTab: "(opens in a new tab)",
     credit: "Created by",
   },
@@ -63,7 +62,7 @@ export const en = {
     lastUpdated: (date: string, ago?: string | null) => (ago ? `Last updated ${date} · ${ago}` : `Last updated ${date}`),
     footer: {
       tagline: "A free design system for every screen: tokens, components, blocks and tools that match in Figma and in code.",
-      columns: { docs: "Docs", resources: "Resources", ecosystem: "Lite ecosystem", legal: "Legal" },
+      columns: { explore: "Explore", resources: "Resources", ecosystem: "Lite ecosystem", legal: "Legal" },
       figmaCommunity: "Figma Community",
       license: "Free to use, not for resale",
     },
@@ -397,7 +396,7 @@ export const en = {
   notFound: {
     eyebrow: "404",
     title: "This page could not be found",
-    text: "Lite Design System is still being prepared. For now, everything is on the home page.",
+    text: "It may have moved, or the address has a typo. Search the docs, or start from the home page.",
     back: "Go to the home page",
   },
 } as const;

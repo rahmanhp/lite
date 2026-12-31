@@ -15,9 +15,9 @@ for (const path of ROUTES) {
   }
 }
 
-test("the Home header fits between laptop and desktop widths", { tag: "@smoke" }, async ({ page }) => {
-  await openPage(page, "/");
-  for (const width of [1025, 1080, 1279, 1280, 1327, 1328]) {
+test("the header fits between laptop and desktop widths", { tag: "@smoke" }, async ({ page }) => {
+  await openPage(page, "/foundations/color");
+  for (const width of [1025, 1080, 1279, 1280, 1391, 1392]) {
     await page.setViewportSize({ width, height: 900 });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, `${width}px`).toBeLessThanOrEqual(0);

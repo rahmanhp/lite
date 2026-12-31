@@ -15,7 +15,12 @@ export const SITE = {
   feedback: {
     issues: "https://github.com/rahmanhp/lite/issues/new/choose",
     discussions: "https://github.com/rahmanhp/lite/discussions",
+    bug: "https://github.com/rahmanhp/lite/issues/new?template=bug.yml",
+    questions: "https://github.com/rahmanhp/lite/discussions/categories/q-a",
+    ideas: "https://github.com/rahmanhp/lite/discussions/categories/ideas",
   },
+  /** "Support with PayPal" (PayPal.me, so no email address is published). */
+  supportUrl: "https://paypal.me/rahmanhape",
   /** The Lite Figma file (library), for "Open in Figma" on docs pages. `null` until it is public. */
   figmaFile: null as string | null,
   /** Rahman's profile on Figma Community, where the Lite files are published. */

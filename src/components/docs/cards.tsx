@@ -43,6 +43,10 @@ const ICONS = {
 } as const;
 
 const SITE_LINKS = {
+  bug: SITE.feedback.bug,
+  ideas: SITE.feedback.ideas,
+  questions: SITE.feedback.questions,
+  tip: SITE.supportUrl,
   liteFonts: SITE.ecosystem.liteFonts,
   liteIcons: SITE.ecosystem.liteIcons,
   liteLogos: SITE.ecosystem.liteLogos,
@@ -56,9 +60,13 @@ const SITE_LINKS = {
 } as const;
 type SiteLink = keyof typeof SITE_LINKS;
 
-/** Cards in a responsive grid: one column on phones, two from 640px, `cols` (2 or 3) from 1024px in the content column. */
+/** Cards in a grid that follows the width of the page column, not of the window: one, then two from 480px, then `cols` (2 or 3) from 640px. */
 export function CardGrid({ cols = 3, children }: { cols?: 2 | 3; children: ReactNode }) {
-  return <div className={cn("mt-5 grid gap-4 sm:grid-cols-2", cols === 3 && "lg:grid-cols-3")}>{children}</div>;
+  return (
+    <div className="@container mt-5">
+      <div className={cn("grid gap-4 @min-[30rem]:grid-cols-2", cols === 3 && "@sm:grid-cols-3")}>{children}</div>
+    </div>
+  );
 }
 
 /**
@@ -86,7 +94,7 @@ export function DocCard({
   /** A site-wide link from `SITE` (`src/lib/site.ts`), so outside URLs live in one place; `null` there hides the link. */
   site?: SiteLink;
   link?: string;
-  /** A status badge on the icon row, such as "In review" (default tone) or "Planned" (`badgeTone="secondary"`). */
+  /** A status badge on the icon row, such as "Coming soon" (`badgeTone="secondary"`). */
   badge?: string;
   badgeTone?: "default" | "secondary";
   children: ReactNode;

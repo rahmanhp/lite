@@ -4,13 +4,13 @@ import { Footer } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/site-header";
 
 /**
- * Docs frame (Figma Application docs pages): the Docs header, then the 272px sidebar on `material/bar` (sticky, so it
+ * Docs frame (Figma Application docs pages): the site header, then the 272px sidebar on `material/bar` (sticky, so it
  * keeps the bar blur) beside the page above 1024px; up to 1024px the sidebar lives in the header's drawer.
  */
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <SiteHeader variant="docs" />
+      <SiteHeader />
       <div className="flex">
         {/* The column keeps the sidebar's width and line down to the footer; the sidebar itself is fixed (DocsRail). */}
         <div className="hidden w-68 shrink-0 border-r border-line wide:block">

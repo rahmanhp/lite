@@ -58,14 +58,14 @@ describe("docs registry", () => {
 
   it("gives every name in a breadcrumb a page, and every section one that leads to all of its pages", () => {
     for (const { href, parents } of READY_DOCS) for (const parent of parents) expect(getDocByHref(parent.href), `${parent.label} above ${href}`).not.toBeNull();
-    for (const slug of ["language", "practices", "resources", "foundations", "tools"]) {
+    for (const slug of ["language", "practices", "foundations", "tools", "resources", "legal"]) {
       const text = fs.readFileSync(`src/content/docs/${slug}.mdx`, "utf-8");
       for (const page of READY_DOCS.filter((one) => one.key.startsWith(`${slug}/`))) expect(text, page.key).toContain(`to="${page.key}"`);
     }
   });
 
   it("names any page of the tree, ready or not", () => {
-    expect(docLabel("resources/privacy")).toBe("Privacy & cookies");
+    expect(docLabel("legal/privacy")).toBe("Privacy & cookies");
     expect(docLabel("components")).toBe("Components");
     expect(() => docLabel("nope/page")).toThrow();
   });

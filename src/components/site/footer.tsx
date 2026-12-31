@@ -13,18 +13,18 @@ const t = copy.site.footer;
 function columns(): { title: string; links: FooterLink[] }[] {
   return [
     {
-      title: t.columns.docs,
+      title: t.columns.explore,
       links: [
         { label: docLabel("get-started"), href: sectionHref("get-started") },
         { label: docLabel("foundations"), href: sectionHref("foundations") },
         { label: docLabel("components"), href: sectionHref("components") },
         { label: docLabel("blocks"), href: sectionHref("blocks") },
+        { label: docLabel("support"), href: sectionHref("support") },
       ],
     },
     {
       title: t.columns.resources,
       links: [
-        { label: docLabel("tools"), href: sectionHref("tools") },
         { label: docLabel("resources/figma-kits"), href: docHref("resources/figma-kits") },
         { label: docLabel("resources/figma-plugins"), href: docHref("resources/figma-plugins") },
         { label: docLabel("resources/changelog"), href: docHref("resources/changelog") },
@@ -42,9 +42,9 @@ function columns(): { title: string; links: FooterLink[] }[] {
     {
       title: t.columns.legal,
       links: [
-        { label: docLabel("resources/license"), href: docHref("resources/license") },
-        { label: docLabel("resources/terms"), href: docHref("resources/terms") },
-        { label: docLabel("resources/privacy"), href: docHref("resources/privacy") },
+        { label: docLabel("legal/license"), href: docHref("legal/license") },
+        { label: docLabel("legal/terms"), href: docHref("legal/terms") },
+        { label: docLabel("legal/privacy"), href: docHref("legal/privacy") },
       ],
     },
   ]

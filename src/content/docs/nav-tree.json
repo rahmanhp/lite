@@ -81,10 +81,23 @@
     { "label": "Figma plugins", "href": "/resources/figma-plugins", "items": [] },
     { "label": "Lite Icons", "href": "/resources/lite-icons", "items": [] },
     { "label": "Lite Logos", "href": "/resources/lite-logos", "items": [] },
-    { "label": "Changelog", "href": "/resources/changelog", "items": [] },
-    { "label": "License", "href": "/resources/license", "items": [] },
-    { "label": "Terms of use", "href": "/resources/terms", "items": [] },
-    { "label": "Privacy & cookies", "href": "/resources/privacy", "items": [] }
+    { "label": "Changelog", "href": "/resources/changelog", "items": [] }
+   ]
+  },
+  {
+   "slug": "support",
+   "label": "Support",
+   "href": "/support",
+   "items": []
+  },
+  {
+   "slug": "legal",
+   "label": "Legal",
+   "href": "/legal",
+   "items": [
+    { "label": "License", "href": "/legal/license", "items": [] },
+    { "label": "Terms of use", "href": "/legal/terms", "items": [] },
+    { "label": "Privacy & cookies", "href": "/legal/privacy", "items": [] }
    ]
   }
  ],

@@ -4,6 +4,7 @@ import { openPage } from "./helpers";
 test("short and old URLs lead to the page", async ({ page }) => {
   for (const [from, to] of [
     ["/resources/overview", "/resources"],
+    ["/resources/privacy", "/legal/privacy"],
     ["/components", "/components/web"],
     ["/ios", "/setup/ios"],
     ["/get-started/overview", "/get-started"],
@@ -36,6 +37,17 @@ test("another platform keeps the page, and the sidebar follows", { tag: "@smoke"
   await page.getByRole("option", { name: "Android" }).click();
   await expect(page).toHaveURL("/foundations/color");
   await expect(sidebar.getByRole("link", { name: /^Components/ })).toHaveAttribute("href", "/components/android");
+});
+
+test("the header has the same sections on every page and marks the current one", async ({ page, isMobile }) => {
+  test.skip(isMobile, "On a phone the sections are in the drawer.");
+  for (const path of ["/", "/foundations/color", "/components/ios/forms/toggle", "/legal/privacy"]) {
+    await openPage(page, path);
+    const nav = page.getByRole("navigation", { name: "Main", exact: true });
+    await expect(nav.getByRole("link")).toHaveText(["Get Started", "Language", "Practices", "Foundations", "Components", "Blocks", "Tools", "Resources"]);
+    const current = { "/foundations/color": "Foundations", "/components/ios/forms/toggle": "Components" }[path];
+    await expect(nav.locator("[aria-current]")).toHaveText(current ? [current] : []);
+  }
 });
 
 test("a breadcrumb leads to the page of the section", async ({ page }) => {

@@ -48,6 +48,21 @@
       "permanent": true
     },
     {
+      "source": "/support/overview",
+      "destination": "/support",
+      "permanent": true
+    },
+    {
+      "source": "/legal/overview",
+      "destination": "/legal",
+      "permanent": true
+    },
+    {
+      "source": "/resources/:page(license|terms|privacy)",
+      "destination": "/legal/:page",
+      "permanent": true
+    },
+    {
       "source": "/setup",
       "destination": "/setup/:platform",
       "permanent": false,

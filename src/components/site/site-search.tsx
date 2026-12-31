@@ -73,19 +73,17 @@ export function findPages(query: string, platform: PlatformId, sections: Record<
     .map(({ result }) => result);
 }
 
-/** The trigger is an icon button that turns into a search field when there is room: above 1024px in the docs, and from
- * 1328px on Home, where the header also holds the section links and the Figma kit button. */
-const FIELD_DOCS =
-  "[&_svg]:size-5 wide:w-64 wide:justify-start wide:gap-2 wide:rounded-lg wide:border wide:border-line wide:bg-surface wide:pr-1.5 wide:pl-3 wide:text-small wide:text-fg-muted wide:hover:border-line-strong wide:hover:bg-surface wide:[&_svg]:size-4";
-const FIELD_HOME =
-  "[&_svg]:size-5 min-[83rem]:w-64 min-[83rem]:justify-start min-[83rem]:gap-2 min-[83rem]:rounded-lg min-[83rem]:border min-[83rem]:border-line min-[83rem]:bg-surface min-[83rem]:pr-1.5 min-[83rem]:pl-3 min-[83rem]:text-small min-[83rem]:text-fg-muted min-[83rem]:hover:border-line-strong min-[83rem]:hover:bg-surface min-[83rem]:[&_svg]:size-4";
+/** The trigger is an icon button that turns into a search field from 1392px, next to the section links and the Figma kit
+ * button of the header. */
+const FIELD =
+  "[&_svg]:size-5 min-[87rem]:w-64 min-[87rem]:justify-start min-[87rem]:gap-2 min-[87rem]:rounded-lg min-[87rem]:border min-[87rem]:border-line min-[87rem]:bg-surface min-[87rem]:pr-1.5 min-[87rem]:pl-3 min-[87rem]:text-small min-[87rem]:text-fg-muted min-[87rem]:hover:border-line-strong min-[87rem]:hover:bg-surface min-[87rem]:[&_svg]:size-4";
 
 /**
- * Figma `Site / Header` Search: a 256px field above 1024px, an icon button up to 1024px. Opens a Command palette over
+ * Figma `Site / Header` Search: a 256px field from 1392px, an icon button below that. Opens a Command palette over
  * every docs page (also with ⌘K or Ctrl+K). Once something is typed it also lists the pages' sections (`## ` headings).
  * The list of pages is in the script; the sections (`/search.json`) load the first time the palette opens.
  */
-export function SiteSearch({ variant = "docs" }: { variant?: "home" | "docs" }) {
+export function SiteSearch() {
   const router = useRouter();
   const platform = usePlatform();
   const [open, setOpen] = useState(false);
@@ -134,14 +132,11 @@ export function SiteSearch({ variant = "docs" }: { variant?: "home" | "docs" }) 
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
       <DialogPrimitive.Trigger
         aria-keyshortcuts="Meta+K Control+K"
-        className={cn(
-          iconButtonVariants({ variant: "ghost", size: "md" }),
-          variant === "home" ? FIELD_HOME : FIELD_DOCS,
-        )}
+        className={cn(iconButtonVariants({ variant: "ghost", size: "md" }), FIELD)}
       >
         <MagnifyingStrokeIcon aria-hidden="true" />
-        <span className={cn("sr-only", variant === "home" ? "min-[83rem]:not-sr-only min-[83rem]:flex-1 min-[83rem]:text-left" : "wide:not-sr-only wide:flex-1 wide:text-left")}>{t.open}</span>
-        <span className={cn("hidden", variant === "home" ? "min-[83rem]:contents" : "wide:contents")}>
+        <span className="sr-only min-[87rem]:not-sr-only min-[87rem]:flex-1 min-[87rem]:text-left">{t.open}</span>
+        <span className="hidden min-[87rem]:contents">
           <Shortcut keys="mod+K" />
         </span>
       </DialogPrimitive.Trigger>
