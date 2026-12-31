@@ -43,6 +43,7 @@ const ICONS = {
 } as const;
 
 const SITE_LINKS = {
+  liteFonts: SITE.ecosystem.liteFonts,
   liteIcons: SITE.ecosystem.liteIcons,
   liteLogos: SITE.ecosystem.liteLogos,
   figmaCommunity: SITE.figmaCommunity,

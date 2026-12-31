@@ -53,7 +53,15 @@ describe("docs registry", () => {
     ]);
     expect(sectionHref("tools")).toBe("/tools");
     expect(sectionHref("components")).toBe("/components/web");
-    expect(sectionHref("resources")).toBe("/resources/figma-kits");
+    expect(sectionHref("resources")).toBe("/resources");
+  });
+
+  it("gives every name in a breadcrumb a page, and every section one that leads to all of its pages", () => {
+    for (const { href, parents } of READY_DOCS) for (const parent of parents) expect(getDocByHref(parent.href), `${parent.label} above ${href}`).not.toBeNull();
+    for (const slug of ["language", "practices", "resources", "foundations", "tools"]) {
+      const text = fs.readFileSync(`src/content/docs/${slug}.mdx`, "utf-8");
+      for (const page of READY_DOCS.filter((one) => one.key.startsWith(`${slug}/`))) expect(text, page.key).toContain(`to="${page.key}"`);
+    }
   });
 
   it("names any page of the tree, ready or not", () => {

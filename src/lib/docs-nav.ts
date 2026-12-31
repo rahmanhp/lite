@@ -31,18 +31,17 @@ export type DocEntry = {
   platform?: PlatformId;
   /** The slug of the category of a component, a block or a category page. */
   category?: string;
-  /** The pages above it, for the breadcrumb. One without a page of its own has no `href`. */
-  parents: { label: string; href: string | null }[];
+  /** The pages above it, for the breadcrumb. */
+  parents: { label: string; href: string }[];
 };
 
 function sectionPages(section: DocSection): DocEntry[] {
   const { slug, label, page } = section;
-  const own: DocEntry[] = page
-    ? [{ key: slug, href: `/${slug}`, kind: "page", section, slug, label, title: page.title ?? label, description: page.description ?? "", figma: page.figma, parents: [] }]
-    : [];
-  const parents = [{ label, href: page ? `/${slug}` : null }];
+  if (!page) return [];
+  const href = `/${slug}`;
+  const parents = [{ label, href }];
   return [
-    ...own,
+    { key: slug, href, kind: "page", section, slug, label, title: page.title ?? label, description: page.description ?? "", figma: page.figma, parents: [] },
     ...section.pages
       .filter((item) => item.ready)
       .map((item): DocEntry => {
@@ -211,7 +210,7 @@ export function docLabel(key: string) {
   return page.label;
 }
 
-/** Where a section link goes: its own page, or the first page inside. Components and Blocks open on the web. */
+/** Where a section link goes: its own page. Components and Blocks open on the web. */
 export function sectionHref(slug: string) {
   return ORDER.web.find((entry) => entry.section.slug === slug)?.href ?? null;
 }
@@ -234,7 +233,7 @@ export function categoriesOf(platform: PlatformId, kind: "components" | "blocks"
 }
 
 /** The pages as a tree of labels and URLs, for the sidebar and search. `npm run nav` writes it to `nav-tree.json`. */
-export type NavItem = { label: string; href: string | null; items: NavItem[] };
+export type NavItem = { label: string; href: string; items: NavItem[] };
 export type NavGroup = NavItem & { slug: string };
 export type NavTree = {
   /** The sections. Components and Blocks are empty here: their categories come from `platforms`. */
@@ -246,8 +245,8 @@ const leaf = ({ label, href }: DocEntry): NavItem => ({ label, href, items: [] }
 
 export function getNavTree(): NavTree {
   const groups = DOCS.map((section): NavGroup => {
-    const pages = section.platform ? [] : sectionPages(section);
-    return { slug: section.slug, label: section.label, href: section.page || section.platform ? sectionHref(section.slug) : null, items: pages.filter((entry) => entry.key !== section.slug).map(leaf) };
+    const pages = sectionPages(section).filter((entry) => entry.key !== section.slug);
+    return { slug: section.slug, label: section.label, href: sectionHref(section.slug)!, items: pages.map(leaf) };
   });
   const branch = (platform: PlatformId, kind: "components" | "blocks"): NavGroup => ({
     slug: kind,
@@ -266,10 +265,7 @@ export function getNavTree(): NavTree {
 export function docsRedirects() {
   const go = (source: string, destination: string, permanent = false) => ({ source, destination, permanent });
   const any = PLATFORMS.map(({ id }) => id).join("|");
-  const sections = DOCS.flatMap((section) => {
-    if (section.page || section.platform) return [go(`/${section.slug}/overview`, `/${section.slug}`, true)];
-    return [go(`/${section.slug}`, sectionHref(section.slug)!)];
-  });
+  const sections = DOCS.map(({ slug }) => go(`/${slug}/overview`, `/${slug}`, true));
   // /components alone opens the platform someone looked at last, else the web.
   const last = [{ type: "cookie", key: PLATFORM_COOKIE, value: `(?<platform>${any})` }];
   const short = PLATFORM_SECTIONS.flatMap((slug) => [{ ...go(`/${slug}`, `/${slug}/:platform`), has: last }, go(`/${slug}`, `/${slug}/web`)]);

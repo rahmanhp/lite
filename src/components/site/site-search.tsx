@@ -27,7 +27,7 @@ let pages: Result[] | undefined;
 function allPages() {
   const flatten = (items: NavItem[], trail: string[], platform?: PlatformId): Result[] =>
     items.flatMap((item) => [
-      ...(item.href ? [{ label: item.label, trail: trail.join(" / "), href: item.href, platform }] : []),
+      { label: item.label, trail: trail.join(" / "), href: item.href, platform },
       ...flatten(item.items, [...trail, item.label], platform),
     ]);
   pages ??= [

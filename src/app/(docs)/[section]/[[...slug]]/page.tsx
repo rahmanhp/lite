@@ -109,13 +109,9 @@ export default async function DocsPage({ params }: { params: Promise<Params> }) 
                 <Fragment key={label}>
                   <BreadcrumbSeparator />
                   <BreadcrumbItem>
-                    {href ? (
-                      <BreadcrumbLink asChild>
-                        <NextLink href={href}>{label}</NextLink>
-                      </BreadcrumbLink>
-                    ) : (
-                      label
-                    )}
+                    <BreadcrumbLink asChild>
+                      <NextLink href={href}>{label}</NextLink>
+                    </BreadcrumbLink>
                   </BreadcrumbItem>
                 </Fragment>
               ))}

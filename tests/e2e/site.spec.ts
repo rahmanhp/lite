@@ -3,7 +3,7 @@ import { openPage } from "./helpers";
 
 test("short and old URLs lead to the page", async ({ page }) => {
   for (const [from, to] of [
-    ["/resources", "/resources/figma-kits"],
+    ["/resources/overview", "/resources"],
     ["/components", "/components/web"],
     ["/ios", "/setup/ios"],
     ["/get-started/overview", "/get-started"],
@@ -36,6 +36,15 @@ test("another platform keeps the page, and the sidebar follows", { tag: "@smoke"
   await page.getByRole("option", { name: "Android" }).click();
   await expect(page).toHaveURL("/foundations/color");
   await expect(sidebar.getByRole("link", { name: /^Components/ })).toHaveAttribute("href", "/components/android");
+});
+
+test("a breadcrumb leads to the page of the section", async ({ page }) => {
+  await openPage(page, "/language/personality");
+  await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Language" }).click();
+  await expect(page).toHaveURL("/language");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Design language");
+  await page.locator("main").getByRole("link", { name: "Personality" }).first().click();
+  await expect(page).toHaveURL("/language/personality");
 });
 
 test("a category opens in place on the Components page", async ({ page }) => {

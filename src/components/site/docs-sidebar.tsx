@@ -55,7 +55,7 @@ function ItemLink({ item, pathname, level }: Omit<RowProps, "forceOpen">) {
   return (
     <li>
       <NextLink
-        href={item.href!}
+        href={item.href}
         prefetch={false}
         aria-current={item.href === pathname ? "page" : undefined}
         className={cn(ROW, "py-2 hover:bg-muted", CURRENT, INSET[level], TEXT[level])}
@@ -68,8 +68,8 @@ function ItemLink({ item, pathname, level }: Omit<RowProps, "forceOpen">) {
 }
 
 /**
- * Figma `Site / Sidebar Group`: a section or a category with its icon. When it has a page of its own the name opens
- * that page and the arrow shows what is inside; otherwise the whole row does.
+ * Figma `Site / Sidebar Group`: a section or a category with its icon. The name opens its page and the arrow shows what
+ * is inside.
  */
 function Group({ item, pathname, level, forceOpen }: RowProps) {
   const id = useId();
@@ -91,40 +91,28 @@ function Group({ item, pathname, level, forceOpen }: RowProps) {
     setMoves(true);
     setOpen(!expanded);
   } } as const;
-  const name = (
-    <>
-      {/* Only the sections have an icon: a second one on every category is hard to scan. */}
-      {level === 0 && <NavIcon slug={item.slug!} className="size-4 shrink-0" />}
-      <span className="flex-1">{label}</span>
-    </>
-  );
   return (
     <li>
-      {href ? (
-        // The 2px between the name and the arrow show that they are two buttons, each with its own hover.
-        <div className="flex items-stretch gap-0.5">
-          <NextLink
-            href={href}
-            prefetch={false}
-            aria-current={active ? "page" : undefined}
-            className={cn(ROW, "min-w-0 flex-1 rounded-r-none py-2 pr-2", INSET[level], active ? "bg-primary-subtle text-link" : cn("hover:bg-muted", TEXT[level]), active && level === 0 && "font-medium")}
-          >
-            {name}
-          </NextLink>
-          <button
-            {...toggle}
-            aria-label={copy.docs.catalog.show(label)}
-            className={cn("inline-flex w-9 shrink-0 cursor-pointer items-center justify-center rounded-r-md transition-colors", active ? "bg-primary-subtle text-link hover:text-fg" : "text-fg-muted hover:bg-muted hover:text-fg")}
-          >
-            <Chevron aria-hidden="true" className="size-4" />
-          </button>
-        </div>
-      ) : (
-        <button {...toggle} className={cn(ROW, "w-full py-2 pr-2.5 text-left hover:bg-muted", INSET[level], TEXT[level])}>
-          {name}
-          <Chevron aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
+      {/* The 2px between the name and the arrow show that they are two buttons, each with its own hover. */}
+      <div className="flex items-stretch gap-0.5">
+        <NextLink
+          href={href}
+          prefetch={false}
+          aria-current={active ? "page" : undefined}
+          className={cn(ROW, "min-w-0 flex-1 rounded-r-none py-2 pr-2", INSET[level], active ? "bg-primary-subtle text-link" : cn("hover:bg-muted", TEXT[level]), active && level === 0 && "font-medium")}
+        >
+          {/* Only the sections have an icon: a second one on every category is hard to scan. */}
+          {level === 0 && <NavIcon slug={item.slug!} className="size-4 shrink-0" />}
+          <span className="flex-1">{label}</span>
+        </NextLink>
+        <button
+          {...toggle}
+          aria-label={copy.docs.catalog.show(label)}
+          className={cn("inline-flex w-9 shrink-0 cursor-pointer items-center justify-center rounded-r-md transition-colors", active ? "bg-primary-subtle text-link hover:text-fg" : "text-fg-muted hover:bg-muted hover:text-fg")}
+        >
+          <Chevron aria-hidden="true" className="size-4" />
         </button>
-      )}
+      </div>
       {/* A closed group holds no links: the tree has over a thousand, too many to repeat in the HTML of every page. */}
       <Collapse id={id} open={expanded} moves={moves && !forceOpen}>
         <ul className="mt-0.5 flex flex-col gap-0.5">

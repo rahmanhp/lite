@@ -13,14 +13,14 @@
       "permanent": true
     },
     {
-      "source": "/language",
-      "destination": "/language/principles",
-      "permanent": false
+      "source": "/language/overview",
+      "destination": "/language",
+      "permanent": true
     },
     {
-      "source": "/practices",
-      "destination": "/practices/accessibility",
-      "permanent": false
+      "source": "/practices/overview",
+      "destination": "/practices",
+      "permanent": true
     },
     {
       "source": "/foundations/overview",
@@ -43,9 +43,9 @@
       "permanent": true
     },
     {
-      "source": "/resources",
-      "destination": "/resources/figma-kits",
-      "permanent": false
+      "source": "/resources/overview",
+      "destination": "/resources",
+      "permanent": true
     },
     {
       "source": "/setup",

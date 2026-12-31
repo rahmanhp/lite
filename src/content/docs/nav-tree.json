@@ -13,7 +13,7 @@
   {
    "slug": "language",
    "label": "Language",
-   "href": null,
+   "href": "/language",
    "items": [
     { "label": "Principles", "href": "/language/principles", "items": [] },
     { "label": "Personality", "href": "/language/personality", "items": [] },
@@ -24,7 +24,7 @@
   {
    "slug": "practices",
    "label": "Practices",
-   "href": null,
+   "href": "/practices",
    "items": [
     { "label": "Accessibility", "href": "/practices/accessibility", "items": [] },
     { "label": "Writing", "href": "/practices/writing", "items": [] },
@@ -75,7 +75,7 @@
   {
    "slug": "resources",
    "label": "Resources",
-   "href": null,
+   "href": "/resources",
    "items": [
     { "label": "Figma kits", "href": "/resources/figma-kits", "items": [] },
     { "label": "Figma plugins", "href": "/resources/figma-plugins", "items": [] },

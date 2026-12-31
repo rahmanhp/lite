@@ -10,7 +10,9 @@ A site takes over what fits its product. Where this page says "component", read 
 
 - The section first, then the platform: `/components/<platform>/<category>/<name>`, `/blocks/<platform>/…`,
   `/setup/<platform>`. Every platform has its own address, so search engines find each one.
-- A section on its own (`/components`) opens the platform picked last, otherwise Web. There are no overview pages.
+- Every section and category has a page of its own (`/language`, `/components/web/actions`): one sentence, then a card or a link
+  for each page inside. Never a redirect to the first page, and never a name in the breadcrumb or sidebar that is not a link.
+- `/components` and `/blocks` open the platform picked last, otherwise Web.
 - An address that changes gets a redirect in `vercel.json`.
 - Platforms in this order: Web, iOS and iPadOS, macOS, Android, Windows, React Native and Expo. Categories are the same on
   every platform.
@@ -21,10 +23,10 @@ In code: `src/content/docs/nav.ts`, `src/lib/platforms.ts`, `npm run nav`.
 
 - **Sidebar.** Icons on the main items, none on the categories of components and blocks. One separate section holds, in this
   order: the platform picker, Setup (a page, no chevron), Components, Blocks.
-- **Category.** The name is a link and the chevron opens the list. Their hover areas have a gap of 1 to 2px.
+- **Section and category.** The name is a link and the chevron opens the list. Their hover areas have a gap of 1 to 2px.
 - **Platform.** The pick is remembered on every page, in the cookie `liteds-platform`, which the privacy page names. Tabs under
   the title show the same page on another platform.
-- **Breadcrumb** without the platform. **Previous and Next** at the bottom of every page.
+- **Breadcrumb** without the platform; every name in it is a link, except the page itself. **Previous and Next** at the bottom of every page.
 - **Search** with ⌘K or Ctrl K, "Find a page" in the sidebar with `/`, and "On this page" for the sections.
 
 In code: `src/components/site/`, `src/components/docs/platform-tabs.tsx`.

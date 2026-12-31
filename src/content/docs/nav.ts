@@ -20,12 +20,19 @@ export type DocPage = {
 export type DocSection = {
   slug: string;
   label: string;
-  /** The page of the section itself (`/foundations`, from `foundations.mdx`). Without one, the section only opens its list. */
-  page?: Omit<DocPage, "slug" | "label" | "ready" | "pages">;
-  /** Components and Blocks: their pages differ by platform and come from `components.ts` and `blocks.ts`. */
-  platform?: true;
   pages: DocPage[];
-};
+} & (
+  | {
+      /** The page of the section itself (`/foundations`, from `foundations.mdx`). Every section has one, so its name always is a link. */
+      page: Omit<DocPage, "slug" | "label" | "ready" | "pages">;
+      platform?: undefined;
+    }
+  | {
+      /** Components and Blocks: their pages differ by platform and come from `components.ts` and `blocks.ts`. */
+      platform: true;
+      page?: undefined;
+    }
+);
 
 export const DOCS: DocSection[] = [
   {
@@ -67,6 +74,10 @@ export const DOCS: DocSection[] = [
   {
     slug: "language",
     label: "Language",
+    page: {
+      title: "Design language",
+      description: "What Lite stands for, how it feels and how it looks. Start here to design something that belongs with the rest of Lite.",
+    },
     pages: [
       {
         slug: "principles",
@@ -102,6 +113,10 @@ export const DOCS: DocSection[] = [
   {
     slug: "practices",
     label: "Practices",
+    page: {
+      title: "Practices",
+      description: "How to work with Lite day to day: screens everyone can use, words people understand, and a clean path from design to code.",
+    },
     pages: [
       {
         slug: "accessibility",
@@ -257,6 +272,10 @@ export const DOCS: DocSection[] = [
   {
     slug: "resources",
     label: "Resources",
+    page: {
+      title: "Resources",
+      description: "Everything around the system: Figma kits and plugins, the rest of the Lite ecosystem, the changelog and the legal pages.",
+    },
     pages: [
       {
         slug: "figma-kits",
