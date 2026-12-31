@@ -27,9 +27,13 @@ const NARROW = 480;
 const DESKTOP = 560;
 /** Room for the explanation on both sides of its middle. */
 const TIP = 136;
+/** Room for its lines, with the space to the part. */
+const TIP_HEIGHT = 100;
+/** The sticky header, which the explanation must not go under. */
+const HEADER = 72;
 
 export type FramePart = Omit<PreviewPart, "page"> & { href?: string };
-type Box = { left: number; top: number; width: number; height: number; radius: string; stage: number };
+type Box = { left: number; top: number; width: number; height: number; radius: string; stage: number; tip: { top: number; above: boolean } };
 
 type PreviewFrameProps = {
   label: string;
@@ -75,6 +79,9 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
     const [own, target] = [stage.current, element.current];
     if (!own || !target?.isConnected) return;
     const [outer, inner] = [own.getBoundingClientRect(), target.getBoundingClientRect()];
+    // Above the part when there is room for it, else below. A part taller than the window gets it at the bottom of the window.
+    const above = inner.top - outer.top > 80 && inner.top - TIP_HEIGHT > HEADER;
+    const lowest = Math.max(window.innerHeight - TIP_HEIGHT, inner.top) - outer.top;
     setBox({
       left: inner.left - outer.left,
       top: inner.top - outer.top,
@@ -83,6 +90,7 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
       // Text without a corner of its own gets a small one.
       radius: getComputedStyle(target).borderRadius.replace(/^0px$/, "var(--radius-sm)"),
       stage: outer.width,
+      tip: { above, top: above ? inner.top - outer.top - 10 : Math.min(Math.min(inner.bottom, outer.bottom) - outer.top + 10, lowest) },
     });
   };
 
@@ -155,10 +163,10 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
   const now = parts[active];
   // "iPhone Landscape": with four of those, one row needs tighter tabs.
   const long = devices.some((one) => one.label.length > 12);
+  const last = note ? undefined : "rounded-b-xl";
   const half = box ? Math.min(TIP, box.stage / 2) : 0;
-  const above = box !== null && box.top > 80;
   return (
-    <section aria-label={label} className="overflow-hidden rounded-xl border border-line">
+    <section aria-label={label} className="rounded-xl border border-line">
       <Tabs value={view} onValueChange={setView}>
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line p-2">
           <TabsList variant="pill" aria-label={t.views} data-slide>
@@ -206,7 +214,9 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
           </button>
         </div>
 
+        {/* The explanation may stick out of the stage, so only the stage clips and the last row has the corners of the box. */}
         <TabsContent value="preview" className="pt-0" data-theme={theme ?? undefined}>
+          <div className="relative">
           <div
             ref={stage}
             role="group"
@@ -217,7 +227,7 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
             onFocus={onPoint}
             onBlur={() => setPointed(false)}
             onClickCapture={onClick}
-            className="relative flex min-h-100 items-center justify-center overflow-hidden bg-surface px-4 py-6 text-fg sm:p-10"
+            className={cn("relative flex min-h-100 items-center justify-center overflow-hidden bg-surface px-4 py-6 text-fg sm:p-10", !now && last)}
           >
             <div
               aria-hidden={picture || undefined}
@@ -236,28 +246,32 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
                   className="absolute outline-2 outline-offset-2 outline-ring transition-[left,top,width,height,border-radius] duration-fast ease-out"
                   style={{ left: box.left, top: box.top, width: box.width, height: box.height, borderRadius: box.radius }}
                 />
-                <span
-                  data-slot="preview-tip"
-                  className="absolute z-10 hidden w-max max-w-64 -translate-x-1/2 flex-col gap-0.5 rounded-md bg-fg px-3 py-2 text-caption text-bg shadow-md wide:pointer-fine:flex"
-                  style={{
-                    left: Math.min(Math.max(box.left + box.width / 2, half), box.stage - half),
-                    top: above ? box.top - 10 : box.top + box.height + 10,
-                    translate: above ? "-50% -100%" : "-50% 0",
-                  }}
-                >
-                  <span className="font-semibold">{now.name}</span>
-                  <span>{now.text}</span>
-                </span>
               </div>
             )}
           </div>
+          {box && now && (
+            <span
+              aria-hidden="true"
+              data-slot="preview-tip"
+              className={cn("pointer-events-none absolute z-10 hidden w-max max-w-64 -translate-x-1/2 flex-col gap-0.5 rounded-md bg-fg px-3 py-2 text-caption text-bg shadow-md", pointed && "wide:pointer-fine:flex")}
+              style={{
+                left: Math.min(Math.max(box.left + box.width / 2, half), box.stage - half),
+                top: box.tip.top,
+                translate: box.tip.above ? "-50% -100%" : "-50% 0",
+              }}
+            >
+              <span className="font-semibold">{now.name}</span>
+              <span>{now.text}</span>
+            </span>
+          )}
+          </div>
           {now && (
           <>
-          <p className="hidden items-center gap-2 border-t border-line bg-bg px-4 py-3 text-small text-fg-muted wide:pointer-fine:flex">
+          <p className={cn("hidden items-center gap-2 border-t border-line bg-bg px-4 py-3 text-small text-fg-muted wide:pointer-fine:flex", last)}>
             <InformationStrokeIcon aria-hidden="true" className="size-4 shrink-0" />
             {hint}
           </p>
-          <div className="flex flex-col gap-3 border-t border-line bg-bg px-4 py-3 wide:pointer-fine:hidden">
+          <div className={cn("flex flex-col gap-3 border-t border-line bg-bg px-4 py-3 wide:pointer-fine:hidden", last)}>
             <div role="group" aria-label={t.legend} className="flex flex-wrap gap-2">
               {parts.map(({ match, name }, index) =>
                 // Two kinds of one component are one entry here.
@@ -292,13 +306,13 @@ export function PreviewFrame({ label, devices, parts, hint, note, code, picture,
           </>
           )}
           {note && (
-            <p className="flex items-start gap-2 border-t border-line bg-bg px-4 py-3 text-small text-fg-muted">
+            <p className="flex items-start gap-2 rounded-b-xl border-t border-line bg-bg px-4 py-3 text-small text-fg-muted">
               <InformationStrokeIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
               {note}
             </p>
           )}
         </TabsContent>
-        <TabsContent value="code" data-theme={theme ?? undefined} className="bg-surface pt-0 text-fg">
+        <TabsContent value="code" data-theme={theme ?? undefined} className="overflow-hidden rounded-b-xl bg-surface pt-0 text-fg">
           {code}
         </TabsContent>
       </Tabs>

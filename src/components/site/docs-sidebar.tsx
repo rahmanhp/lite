@@ -19,9 +19,9 @@ const t = copy.site.findPage;
 
 /** The rest of the Lite ecosystem, last in the sidebar (each opens in a new tab). */
 const ECOSYSTEM = [
+  { label: copy.home.ecosystem.fonts.title, href: SITE.ecosystem.liteFonts },
   { label: copy.home.ecosystem.icons.title, href: SITE.ecosystem.liteIcons },
   { label: copy.home.ecosystem.logos.title, href: SITE.ecosystem.liteLogos },
-  { label: copy.home.ecosystem.fonts.title, href: SITE.ecosystem.liteFonts },
 ];
 
 /** Components and Blocks have no pages of their own here: they stand for the block of the picked platform. */

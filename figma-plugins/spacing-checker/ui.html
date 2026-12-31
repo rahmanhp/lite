@@ -656,6 +656,49 @@ footer {
   gap: 14px;
 }
 
+/* Scroll bars float over the content, as on the Lite site (src/lib/scroll-bars.ts; same rules as src/app/globals.css). */
+[data-scroll-bar] {
+  display: none;
+}
+@media (scripting: enabled) and (pointer: fine) and (forced-colors: none) {
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+  [data-scroll-bar] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    display: block;
+    padding: 2px;
+    background-color: currentColor;
+    background-clip: content-box;
+    border-radius: var(--radius-full);
+    opacity: 0;
+    pointer-events: none;
+    touch-action: none;
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+  [data-scroll-bar="x"] {
+    height: 10px;
+  }
+  [data-scroll-bar="y"] {
+    width: 10px;
+  }
+  [data-scroll-bar][data-on] {
+    opacity: 0.35;
+    pointer-events: auto;
+  }
+  [data-scroll-bar][data-on]:is(:hover, :active) {
+    opacity: 0.6;
+  }
+}
+
 </style>
   </head>
   <body>
@@ -690,6 +733,151 @@ footer {
     <script>
 "use strict";
 (() => {
+  // src/lib/scroll-bars.ts
+  var STAY = 900;
+  var BY_HAND = 1500;
+  var GAP = 2;
+  var SHORTEST = 24;
+  var EDGE = 16;
+  var OWN = '[data-radix-scroll-area-viewport], [class*="scrollbar-width:none"]';
+  var SIDES = {
+    x: { size: "clientWidth", full: "scrollWidth", at: "scrollLeft", overflow: "overflowX" },
+    y: { size: "clientHeight", full: "scrollHeight", at: "scrollTop", overflow: "overflowY" }
+  };
+  function scrolls(element, axis) {
+    const { size, full, overflow } = SIDES[axis];
+    if (element[full] - element[size] <= 1) return false;
+    const value = getComputedStyle(element)[overflow];
+    return element === document.scrollingElement ? value !== "hidden" && value !== "clip" : value === "auto" || value === "scroll";
+  }
+  function floatingScrollBars(bars) {
+    const root = document.scrollingElement;
+    let hovered = null;
+    let scrolled = null;
+    let shown = null;
+    let over = null;
+    let input = 0;
+    let frame = 0;
+    let timer;
+    let drag = null;
+    const place = (axis, on) => {
+      const bar2 = bars[axis];
+      const area = shown;
+      if (!on || !area?.isConnected || !scrolls(area, axis)) return void bar2.removeAttribute("data-on");
+      const { size, full, at } = SIDES[axis];
+      const box = area.getBoundingClientRect();
+      const [left, top] = area === root ? [0, 0] : [box.left + area.clientLeft, box.top + area.clientTop];
+      const track = area[size] - 2 * GAP;
+      const length = Math.max(Math.min(SHORTEST, track), track * area[size] / area[full]);
+      const start = GAP + (track - length) * area[at] / (area[full] - area[size]);
+      const thick = bar2[axis === "y" ? "offsetWidth" : "offsetHeight"];
+      const [barX, barY] = axis === "y" ? [left + area.clientWidth - thick, top + start] : [left + start, top + area.clientHeight - thick];
+      const [midX, midY] = axis === "y" ? [barX + thick / 2, barY + length / 2] : [barX + length / 2, barY + thick / 2];
+      const front = document.elementsFromPoint(midX, midY).find((element) => element !== bars.x && element !== bars.y);
+      if (!drag && area !== root && !(front && area.contains(front))) return void bar2.removeAttribute("data-on");
+      bar2.style[axis === "y" ? "height" : "width"] = `${length}px`;
+      bar2.style.transform = `translate(${barX}px, ${barY}px)`;
+      bar2.style.color = getComputedStyle(area).getPropertyValue("--color-fg");
+      bar2.dataset.on = "";
+    };
+    const draw = () => {
+      frame = 0;
+      const next = drag ? shown : scrolled ?? hovered;
+      if (next) shown = next;
+      place("x", next !== null);
+      place("y", next !== null);
+    };
+    const update = () => {
+      frame || (frame = requestAnimationFrame(draw));
+    };
+    const onInput = () => {
+      input = performance.now();
+      update();
+    };
+    const onScroll = (event) => {
+      const area = event.target === document ? root : event.target;
+      const byHand = drag !== null || performance.now() - input < BY_HAND || scrolled === area;
+      if (byHand && !area.closest(OWN)) {
+        scrolled = area;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          scrolled = null;
+          update();
+        }, STAY);
+      }
+      update();
+    };
+    const onMove = (event) => {
+      if (event.pointerType !== "mouse" || drag) return;
+      if (event.target === bars.x || event.target === bars.y) return;
+      const edge = event.clientX > window.innerWidth - EDGE;
+      if (event.target === over && hovered !== root && !edge) return;
+      over = event.target;
+      let area = event.target instanceof Element ? event.target : null;
+      while (area && area !== root && !scrolls(area, "x") && !scrolls(area, "y")) area = area.parentElement;
+      hovered = area && area !== root && !area.closest(OWN) ? area : edge ? root : null;
+      update();
+    };
+    const onLeave = () => {
+      hovered = over = null;
+      update();
+    };
+    const stops = ["x", "y"].map((axis) => {
+      const bar2 = bars[axis];
+      const point = (event) => axis === "y" ? event.clientY : event.clientX;
+      const down = (event) => {
+        if (!shown || event.button !== 0) return;
+        event.stopPropagation();
+        event.preventDefault();
+        const { size, full, at } = SIDES[axis];
+        const length = bar2[axis === "y" ? "offsetHeight" : "offsetWidth"];
+        drag = { axis, from: point(event), start: shown[at], perPixel: (shown[full] - shown[size]) / Math.max(1, shown[size] - 2 * GAP - length) };
+        bar2.setPointerCapture(event.pointerId);
+      };
+      const move = (event) => {
+        if (drag?.axis !== axis || !shown) return;
+        const to = drag.start + (point(event) - drag.from) * drag.perPixel;
+        shown.scrollTo({ [axis === "y" ? "top" : "left"]: to, behavior: "instant" });
+      };
+      const up = () => {
+        drag = null;
+        update();
+      };
+      const wheel = (event) => {
+        if (shown === root || !shown) return;
+        event.preventDefault();
+        shown.scrollBy({ left: event.deltaX, top: event.deltaY, behavior: "instant" });
+      };
+      bar2.addEventListener("pointerdown", down);
+      bar2.addEventListener("pointermove", move);
+      bar2.addEventListener("lostpointercapture", up);
+      bar2.addEventListener("wheel", wheel, { passive: false });
+      return () => {
+        bar2.removeEventListener("pointerdown", down);
+        bar2.removeEventListener("pointermove", move);
+        bar2.removeEventListener("lostpointercapture", up);
+        bar2.removeEventListener("wheel", wheel);
+      };
+    });
+    const quiet = { capture: true, passive: true };
+    const inputs = ["wheel", "touchmove", "keydown", "pointerdown", "pointerup"];
+    for (const name of inputs) document.addEventListener(name, onInput, quiet);
+    document.addEventListener("scroll", onScroll, quiet);
+    document.addEventListener("pointermove", onMove, quiet);
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      for (const stop of stops) stop();
+      for (const name of inputs) document.removeEventListener(name, onInput, quiet);
+      document.removeEventListener("scroll", onScroll, quiet);
+      document.removeEventListener("pointermove", onMove, quiet);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("resize", update);
+    };
+  }
+
   // figma-plugins/shared/ui.ts
   var $ = (id) => document.getElementById(id);
   var esc = (s) => s.replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]);
@@ -714,6 +902,13 @@ footer {
     }).join("");
   }
   var note = (text, tone = "info") => `<p class="note${tone === "danger" ? " danger" : ""}">${esc(text)}</p>`;
+  var bar = (axis) => {
+    const el = document.createElement("div");
+    el.setAttribute("aria-hidden", "true");
+    el.dataset.scrollBar = axis;
+    return document.body.appendChild(el);
+  };
+  floatingScrollBars({ x: bar("x"), y: bar("y") });
 
   // figma-plugins/spacing-checker/src/ui.ts
   var LABEL = {

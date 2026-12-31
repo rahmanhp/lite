@@ -1,4 +1,5 @@
 /** Helpers for a Lite plugin window (the iframe). The main thread is `main.ts`. */
+import { floatingScrollBars } from "@/lib/scroll-bars";
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -80,3 +81,12 @@ export function segmented(el: HTMLElement, onChange: (value: string) => void) {
     });
   return () => buttons.find((b) => b.getAttribute("aria-pressed") === "true")!.dataset.value!;
 }
+
+const bar = (axis: "x" | "y") => {
+  const el = document.createElement("div");
+  el.setAttribute("aria-hidden", "true");
+  el.dataset.scrollBar = axis;
+  return document.body.appendChild(el);
+};
+// Every window imports this file, so every window has the floating bars.
+floatingScrollBars({ x: bar("x"), y: bar("y") });

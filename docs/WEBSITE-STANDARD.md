@@ -69,7 +69,8 @@ In code: `src/components/site/motion.tsx`.
 - It takes no room, so nothing changes its width. Wheel, touch, keyboard and dragging keep working.
 - This is for the website only. Components that people install keep the scroll bars of the browser.
 
-In code: `src/components/site/scroll-bars.tsx` and `globals.css`.
+In code: `src/lib/scroll-bars.ts`, mounted by `src/components/site/scroll-bars.tsx`, and `globals.css`. The windows of the Figma
+plugins use the same bars (`figma-plugins/shared/ui.ts` and `ui.css`).
 
 ## Look and words
 

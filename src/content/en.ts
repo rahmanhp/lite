@@ -364,8 +364,8 @@ export const en = {
     },
     ecosystem: {
       eyebrow: "The Lite ecosystem",
-      title: "Icons, logos and fonts that fit right in.",
-      lead: "Lite Icons, Lite Logos and Lite Fonts each have their own site, built with the same Lite tokens.",
+      title: "Fonts, icons and logos that fit right in.",
+      lead: "Lite Fonts, Lite Icons and Lite Logos each have their own site, built with the same Lite tokens.",
       icons: { title: "Lite Icons", text: "1,253 icons on a 24px grid in Stroke, Solid and Twotone. Free, with a Figma plugin.", link: "Visit Lite Icons" },
       logos: {
         title: "Lite Logos",

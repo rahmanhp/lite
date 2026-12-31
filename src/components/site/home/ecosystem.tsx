@@ -53,11 +53,21 @@ function Sample({ count, countLabel, tags }: { count: string; countLabel: string
   );
 }
 
-/** Figma `Section / Lite ecosystem`: Lite Icons, Lite Logos and Lite Fonts, each with a sample and a link to its site. */
+/** Figma `Section / Lite ecosystem`: Lite Fonts, Lite Icons and Lite Logos, each with a sample and a link to its site. */
 export function Ecosystem() {
   return (
     <HomeSection id="ecosystem" eyebrow={t.eyebrow} title={t.title} lead={t.lead}>
       <div className="grid gap-6 lg:grid-cols-2">
+        <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 md:p-10 lg:col-span-2 lg:grid lg:grid-cols-2 lg:gap-x-20">
+          <Sample {...t.fonts} />
+          <div className="flex flex-col gap-4">
+            <h3 className="mt-4 text-h2 text-fg lg:mt-0">{t.fonts.title}</h3>
+            <p className="text-body text-fg-muted">{t.fonts.text}</p>
+            <ArrowLink href={SITE.ecosystem.liteFonts} external className="mt-auto pt-6">
+              {t.fonts.link}
+            </ArrowLink>
+          </div>
+        </div>
         <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 md:p-10">
           <div aria-hidden="true" className="grid grid-cols-5 content-center gap-y-6 rounded-xl border border-line bg-bg p-6 text-fg sm:grid-cols-10 lg:min-h-52 [&_svg]:size-5">
             {ICONS.map((Icon, i) => (
@@ -81,16 +91,6 @@ export function Ecosystem() {
           ) : (
             <p className="mt-auto pt-6 text-body font-medium text-fg-muted">{t.logos.soon}</p>
           )}
-        </div>
-        <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 md:p-10 lg:col-span-2 lg:grid lg:grid-cols-2 lg:gap-x-20">
-          <Sample {...t.fonts} />
-          <div className="flex flex-col gap-4">
-            <h3 className="mt-4 text-h2 text-fg lg:mt-0">{t.fonts.title}</h3>
-            <p className="text-body text-fg-muted">{t.fonts.text}</p>
-            <ArrowLink href={SITE.ecosystem.liteFonts} external className="mt-auto pt-6">
-              {t.fonts.link}
-            </ArrowLink>
-          </div>
         </div>
       </div>
     </HomeSection>

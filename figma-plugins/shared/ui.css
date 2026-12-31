@@ -370,3 +370,46 @@ footer {
   flex-direction: column;
   gap: 14px;
 }
+
+/* Scroll bars float over the content, as on the Lite site (src/lib/scroll-bars.ts; same rules as src/app/globals.css). */
+[data-scroll-bar] {
+  display: none;
+}
+@media (scripting: enabled) and (pointer: fine) and (forced-colors: none) {
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+  [data-scroll-bar] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    display: block;
+    padding: 2px;
+    background-color: currentColor;
+    background-clip: content-box;
+    border-radius: var(--radius-full);
+    opacity: 0;
+    pointer-events: none;
+    touch-action: none;
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+  [data-scroll-bar="x"] {
+    height: 10px;
+  }
+  [data-scroll-bar="y"] {
+    width: 10px;
+  }
+  [data-scroll-bar][data-on] {
+    opacity: 0.35;
+    pointer-events: auto;
+  }
+  [data-scroll-bar][data-on]:is(:hover, :active) {
+    opacity: 0.6;
+  }
+}

@@ -16,6 +16,21 @@ test.describe("Component and block pages", () => {
     await expect(tip).toContainText("Secondary");
   });
 
+  test("the explanation of a part that fills the preview is not cut off", async ({ page, isMobile }) => {
+    test.skip(isMobile, "On a touch screen the legend under the preview explains the parts.");
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto("/blocks/web/screen-states/offline");
+    await page.getByText("Changes on this device").hover();
+    const tip = page.locator('[data-slot="preview-tip"]');
+    await expect(tip).toContainText("Card");
+    const whole = await tip.evaluate((node: HTMLElement) => {
+      node.style.pointerEvents = "auto";
+      const { left, bottom } = node.getBoundingClientRect();
+      return node.contains(document.elementFromPoint(left + 8, bottom - 4));
+    });
+    expect(whole).toBe(true);
+  });
+
   test("the theme and the device change the preview only", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.emulateMedia({ colorScheme: "light" });

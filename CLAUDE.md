@@ -102,7 +102,7 @@ are built on `dev` and ship as a re-released 0.0.0 (Reset version in DEVELOPMENT
   `PromptSection`, `MoreComponents` (`src/components/docs/sections.tsx`, `live-preview.tsx`). On native platforms the preview is a picture.
   A new component needs an entry in `src/content/component-pages.ts` (or `native-pages.ts` for a platform's own control), a new
   block one in `block-pages.ts`; a unit test fails without it. Preview and prompt texts live in `src/content/previews.ts`.
-- Scroll bars: `globals.css` hides those of the browser and `src/components/site/scroll-bars.tsx` draws floating ones for every
+- Scroll bars: `globals.css` hides those of the browser and `src/lib/scroll-bars.ts` (mounted by `src/components/site/scroll-bars.tsx`) draws floating ones for every
   area that scrolls (site only, the components stay as they are). A new scroll area needs nothing.
 - Copy: English only, in `src/content/en.ts` (typed as `Copy`); components never hold strings. One exception, like shadcn: blocks
   (`src/components/blocks/`) keep their example text in a `content` object in their own file, so a copied block works
