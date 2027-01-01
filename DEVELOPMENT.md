@@ -159,7 +159,7 @@ esbuild and inlines Lite tokens (Dark on `html.figma-dark`), Lite Sans, Lite Mon
 windows need no network access. Never edit `code.js` or `ui.html` by hand: a unit test fails when they are stale.
 `figma-plugins/tsconfig.json` type-checks the plugins against `@figma/plugin-typings` (part of `npm run typecheck`).
 `assets/` holds the Community listing images: `icon.png` (128, from `icon.svg`), `cover.png` and
-`carousel-01..05.png` (1920 × 1080), exported from `Plugins / <Name> / Carousel`. Plugin IDs stay empty until each
+`carousel-01..05.png` (1920 × 1080), the same images as in `Plugins / <Name> / Carousel`. Plugin IDs stay empty until each
 plugin is first published to Figma Community (only on Rahman's say). See `figma-plugins/README.md`.
 
 ## Release and deploy
