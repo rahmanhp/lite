@@ -85,3 +85,15 @@ test("Token Export has the Lite select, for the pointer and the keyboard", async
   await expect(select).toHaveText("Semantic · Light and Dark");
   await expect(select).toBeFocused();
 });
+
+test("two notes in a row keep a gap between them", async ({ page }) => {
+  await page.goto(pathToFileURL(path.join(dir, "layer-renamer", "ui.html")).href);
+  await page.evaluate(() => {
+    const layer = { id: "1", name: "Frame 51", component: "Card", variant: "", state: "", parent: "", index: 1 };
+    window.postMessage({ pluginMessage: { type: "layers", layers: [layer] } }, "*");
+  });
+  const notes = page.locator("#notes .note");
+  await expect(notes).toHaveCount(2);
+  const [first, second] = [(await notes.nth(0).boundingBox())!, (await notes.nth(1).boundingBox())!];
+  expect(second.y - (first.y + first.height)).toBeCloseTo(8, 0);
+});

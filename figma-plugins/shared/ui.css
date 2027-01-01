@@ -337,6 +337,9 @@ button.row:hover {
 .note.danger {
   background: var(--color-danger-subtle);
 }
+.note + .note {
+  margin-top: 8px;
+}
 
 /* Summary count */
 .summary {
