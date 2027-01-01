@@ -145,7 +145,7 @@ and FAQ for SEO, and link to each other.
 - Community file with cover, getting started, changelog; published once components ship.
 
 ### 6.8 Figma plugins
-Small plugins (each easy to find on Figma Community), sharing logic with the web tools. Eleven in total: nine Lite
+Small plugins (each easy to find on Figma Community), sharing logic with the web tools. Twelve in total: ten Lite
 plugins below, plus the Lite Icons and Lite Logos plugins (built in their own repos).
 - **Theme Designer** — pick a brand color, get a full Light and Dark theme as Figma variables, contrast-checked
   (the Figma side of the Theme editor, 6.4.5; modelled on Fluent 2's Theme Designer).
@@ -157,6 +157,8 @@ plugins below, plus the Lite Icons and Lite Logos plugins (built in their own re
 - **Spacing checker** — flag gaps/paddings off the 4/8 scale.
 - **Content filler (ID)** — realistic Indonesian names, addresses, phone numbers, prices.
 - **State generator** — create hover/pressed/disabled/focus variants from a base component.
+- **Font switcher** — find every font in use, change one or more into another with the weights matched, and redraw text
+  that still shows old letters.
 
 ### 6.9 Site chrome
 - Header: logo, version chip, Docs, Components, Blocks, Tools, Figma (no repo link for now),

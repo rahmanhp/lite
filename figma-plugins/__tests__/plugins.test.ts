@@ -5,6 +5,8 @@ import { buildPlugin, PLUGINS } from "../../scripts/build-figma-plugins";
 import { generate, random } from "../content-filler-id/src/content";
 import { checkText, isLarge } from "../contrast-check/src/contrast";
 import { collect, collectNode } from "../file-cleanup/src/usage";
+import { combine, group, pick } from "../font-switcher/src/list";
+import { byCloseness, matchStyle, parseStyle } from "../font-switcher/src/styles";
 import { applyRule } from "../layer-renamer/src/rename";
 import { nearest, onScale, SCALE } from "../spacing-checker/src/spacing";
 import { existingStates, variantName } from "../state-generator/src/states";
@@ -16,12 +18,13 @@ const dir = path.join(__dirname, "..");
 const read = (file: string) => fs.readFileSync(path.join(dir, file), "utf8");
 
 describe("Lite Figma plugins", () => {
-  it("builds all nine", () => {
+  it("builds all ten", () => {
     expect(PLUGINS).toEqual([
       "content-filler-id",
       "contrast-check",
       "detach-audit",
       "file-cleanup",
+      "font-switcher",
       "layer-renamer",
       "spacing-checker",
       "state-generator",
@@ -156,6 +159,56 @@ describe("File Cleanup", () => {
     collectNode(variant as unknown as BaseNode, used);
     collectNode({ type: "INSTANCE", componentProperties: { Label: { boundVariables: { value: alias("d") } } } } as unknown as BaseNode, used);
     expect([...used]).toEqual(["d"]);
+  });
+});
+
+describe("Font Switcher", () => {
+  const inter = ["Thin", "Extra Light", "Light", "Regular", "Medium", "Semi Bold", "Bold", "Extra Bold", "Black", "Italic", "Semi Bold Italic"];
+  const lite = ["ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Italic", "SemiBold Italic"];
+  it("reads the weight, slant and width of a style name", () => {
+    expect(parseStyle("Semi Bold Italic")).toEqual({ weight: 600, italic: true, rest: "" });
+    expect(parseStyle("Condensed ExtraLight")).toEqual({ weight: 200, italic: false, rest: "condensed" });
+    expect(parseStyle("Italic")).toEqual({ weight: 400, italic: true, rest: "" });
+  });
+  it("matches styles with different names", () => {
+    expect(inter.map((s) => matchStyle(s, lite))).toEqual([null, "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", null, "Italic", "SemiBold Italic"]);
+    expect(matchStyle("Book", ["Bold", "Regular"])).toBe("Regular");
+    expect(matchStyle("Condensed Bold", ["Bold"])).toBeNull();
+    expect(matchStyle("Bold Italic", ["Bold"])).toBeNull();
+  });
+  it("lists the texts of a font by page and frame, after the search and the weights", () => {
+    const frames = [{ name: "Card", page: "Home", pageId: "1" }, { name: "", page: "Home", pageId: "1" }, { name: "Footer", page: "Blog", pageId: "2" }];
+    const text = (id: string, frame: number, words: string, ...styles: string[]) => ({
+      id, frame, text: words, inside: false, uses: styles.map((style) => ({ family: "Inter", style, kind: 1 })),
+    });
+    const rows = [text("1", 0, "Price", "Bold"), text("2", 0, "Total", "Regular", "Bold"), text("3", 1, "Loose", "Regular"), text("4", 2, "Price list", "Regular")];
+    const ids = (weights: string[], query: string) => pick(rows, frames, new Set(["Inter"]), new Set(weights), query).map((r) => r.id);
+    expect(ids([], "")).toEqual(["1", "2", "3", "4"]);
+    expect(ids(["Bold"], "")).toEqual(["1", "2"]);
+    expect(ids([], "price")).toEqual(["1", "4"]);
+    expect(ids([], "footer")).toEqual(["4"]);
+    expect(pick(rows, frames, new Set(["Roboto"]), new Set(), "")).toEqual([]);
+    expect(group(rows, frames).map((p) => [p.name, p.texts.length, p.frames.map((f) => [f.name, f.texts.length])])).toEqual([
+      ["Home", 3, [["Card", 2], ["Not in a frame", 1]]],
+      ["Blog", 1, [["Footer", 1]]],
+    ]);
+  });
+  it("counts a text with two of the picked fonts once", () => {
+    const font = (family: string, name: string, variables: string[]) => ({ family, available: true, texts: {}, instances: 0, styles: [{ name, count: 1 }], textStyles: 1, variables });
+    const row = (id: string, inside: boolean, ...uses: [string, string, number][]) => ({ id, frame: 0, text: id, inside, uses: uses.map(([family, style, kind]) => ({ family, style, kind })) });
+    const rows = [row("1", false, ["Inter", "Bold", 1], ["Roboto", "Bold", 2]), row("2", true, ["Roboto", "Bold", 1]), row("3", false, ["Arial", "Regular", 1])];
+    expect(combine([font("Inter", "Bold", ["v"]), font("Roboto", "Light", ["v", "w"])], rows)).toEqual({
+      families: new Set(["Inter", "Roboto"]),
+      texts: { 3: 1 },
+      instances: 1,
+      styles: [{ name: "Bold", count: 2 }, { name: "Light", count: 0 }],
+      textStyles: 2,
+      variables: ["v", "w"],
+    });
+  });
+  it("offers the nearest styles first when none matches", () => {
+    expect(byCloseness("Black", lite).slice(0, 2)).toEqual(["ExtraBold", "Bold"]);
+    expect(byCloseness("Thin", lite)[0]).toBe("ExtraLight");
   });
 });
 

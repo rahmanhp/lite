@@ -1,6 +1,6 @@
 # Lite Figma plugins
 
-Nine free Figma plugins for Lite, built from the `Plugins / <Name> / Design` frames in the Lite Figma file. Every
+Ten free Figma plugins for Lite, built from the `Plugins / <Name> / Design` frames in the Lite Figma file. Every
 window is 360 × 640, follows Figma's Light or Dark theme and has no network access.
 
 | Folder | Plugin | What it does |
@@ -14,6 +14,7 @@ window is 360 × 640, follows Figma's Light or Dark theme and has no network acc
 | `layer-renamer` | Lite Layer Renamer | Renames layers with a rule such as `{component}/{variant}/{state}`, previewed first |
 | `state-generator` | Lite State Generator | Adds Hover, Pressed, Disabled and Focus variants to a component as a State property |
 | `content-filler-id` | Lite Content Filler (ID) | Indonesian names, addresses, phone numbers and prices, never repeated |
+| `font-switcher` | Lite Font Switcher | Every font in the selection, page or pages; switch one or more to another, all texts or only the ticked ones, with weights matched; redraw text that still shows old letters. Saves a version first |
 
 Layout of a plugin: `manifest.json`, `icon.svg`, `src/` (`code.ts` main thread, `ui.ts` + `ui.html` window, pure
 logic files), generated `code.js` and `ui.html`, and `assets/` (listing icon, cover, carousel). `shared/` holds the

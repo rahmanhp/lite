@@ -1,5 +1,5 @@
 /**
- * Builds the nine Lite Figma plugins in figma-plugins/<plugin>/ from their sources:
+ * Builds the ten Lite Figma plugins in figma-plugins/<plugin>/ from their sources:
  *   src/code.ts → code.js   the main thread (bundled with esbuild; may import from src/lib, like the web tools)
  *   src/ui.html + src/ui.ts → ui.html   the window, one self-contained file: Figma loads it with no network access,
  *                           so the build inlines the Lite tokens (Dark when Figma is dark), Lite Sans and Lite Mono

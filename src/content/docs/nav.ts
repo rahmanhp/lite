@@ -289,7 +289,7 @@ export const DOCS: DocSection[] = [
         slug: "figma-plugins",
         figma: "254:6504",
         label: "Figma plugins",
-        description: "Eleven free plugins bring Lite into Figma: two for the Lite ecosystem, and nine that build themes and keep your files in line with Lite.",
+        description: "Twelve free plugins bring Lite into Figma: two for the Lite ecosystem, and ten that build themes and keep your files in line with Lite.",
         badge: "Free",
         ready: true,
       },

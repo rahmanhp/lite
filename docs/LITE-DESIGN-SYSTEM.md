@@ -305,9 +305,15 @@ value can be copied when the plugin is submitted (category Design tools; tagline
 Lite Logos' plugin ID comes after its first publish).
 
 **Plugins built, 20 Dec 2026.** Lite Icons' and Lite Logos' plugins were rebuilt in their own repos from the new
-window designs. The nine Lite plugins are built in `figma-plugins/` from the `Plugins / <Name> / Design` frames
+window designs. The nine Lite plugins of that time are built in `figma-plugins/` from the `Plugins / <Name> / Design` frames
 (page "Plugins (Lite Plugins)"), with the listing cover and carousel exported to each `assets/`. None is published
 yet: Figma Community submission waits for Rahman's go-ahead (see DEVELOPMENT.md, "Figma plugins").
+
+**Font switcher, 1 Jan 2027.** The tenth Lite plugin, for 0.0.3, so twelve Figma plugins in total. It lists every font in
+a selection, a page or several pages, switches one or more fonts to another (all texts or only the ticked ones, weights
+matched by name), and redraws text that still shows old letters after a font was updated. Samples of the letters are
+drawn by Figma and sent to the window as shapes, so fonts that only Figma has show too. Built in code first; the frames
+in the Lite file follow the code.
 
 **Clip content.** Top-level design and docs frames have clip content off in every file (Lite, the five kits, the
 four Icons and Logos files); only Cover frames keep it on (they are the thumbnails). Nested clipping stays where it

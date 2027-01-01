@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+    <style>
+      main > *,
+      .stack > * {
+        flex-shrink: 0;
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: -8px;
+      }
+      .head .label {
+        flex: 1;
+        margin: 0;
+      }
+      .link {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--color-link);
+        font-weight: 500;
+      }
+      #page-list .title {
+        font-weight: 400;
+      }
+      .row .sub {
+        white-space: normal;
+      }
+      /* A weight: the style in the file, then the one it becomes */
+      .weight .text {
+        flex: 1 1 0;
+      }
+      .weight .title {
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      .weight .select {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 34px;
+      }
+      .field svg {
+        width: 16px;
+        height: 16px;
+      }
+      .select.todo {
+        border-color: var(--color-warning);
+      }
+      .heading {
+        margin: 0;
+        font-size: 20px;
+        line-height: 28px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .under {
+        margin-top: -12px !important;
+      }
+      .muted {
+        margin: 0;
+        color: var(--color-fg-muted);
+      }
+      /* The two jobs, each with a small drawing of what it does */
+      .jobs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .jobs button {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 6px 6px 12px;
+        border: 1px solid var(--color-line);
+        border-radius: 12px;
+        background: var(--color-bg);
+        color: var(--color-fg-muted);
+        text-align: left;
+      }
+      .jobs button:hover {
+        border-color: var(--color-line-strong);
+      }
+      .jobs button[aria-pressed="true"] {
+        border-color: var(--color-primary);
+        box-shadow: inset 0 0 0 1px var(--color-primary);
+      }
+      .jobs strong {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--color-fg);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+      }
+      .jobs button > span {
+        padding: 0 6px;
+      }
+      .art {
+        width: 100%;
+        height: 84px;
+        border-radius: 7px;
+        background: var(--color-muted);
+        color: var(--color-fg);
+      }
+      .art-line {
+        fill: none;
+        stroke: var(--color-link);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      /* What will be checked */
+      .place {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--color-line);
+        border-radius: 8px;
+      }
+      .place .name {
+        min-width: 0;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+      }
+      .place .name > * {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .place small {
+        color: var(--color-fg-muted);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+      }
+      .tile > svg:not([fill="currentColor"]) {
+        width: 20px;
+        height: 20px;
+      }
+      #same-go > svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        color: var(--color-fg-muted);
+      }
+      #same-go > svg:last-child {
+        transform: rotate(-90deg);
+      }
+      .tile.big {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 12px;
+        border-radius: 14px;
+        font-size: 24px;
+      }
+      .empty .tile.big {
+        color: var(--color-fg);
+      }
+      .tile.big > svg {
+        width: 24px;
+        height: 24px;
+      }
+      .tile.good {
+        background: var(--color-success-subtle);
+        color: var(--color-success) !important;
+      }
+      .tile.warn {
+        background: var(--color-warning-subtle);
+        color: var(--color-warning) !important;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .busy {
+          animation: busy 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes busy {
+          from {
+            font-weight: 200;
+          }
+          to {
+            font-weight: 800;
+          }
+        }
+      }
+      progress {
+        appearance: none;
+        width: 200px;
+        height: 4px;
+        margin-top: 16px;
+        border: 0;
+        border-radius: 9999px;
+        overflow: hidden;
+        background: var(--color-muted);
+      }
+      progress::-webkit-progress-bar {
+        background: var(--color-muted);
+      }
+      progress::-webkit-progress-value {
+        border-radius: 9999px;
+        background: var(--color-primary);
+      }
+      progress:indeterminate {
+        background: linear-gradient(90deg, var(--color-muted) 30%, var(--color-primary) 50%, var(--color-muted) 70%) 100% 0 / 300% 100%;
+      }
+      progress:indeterminate::-webkit-progress-bar {
+        background: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        progress:indeterminate {
+          animation: slide 1.4s linear infinite;
+        }
+        @keyframes slide {
+          to {
+            background-position: 0 0;
+          }
+        }
+      }
+      .done {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 12px 0 4px;
+        text-align: center;
+      }
+      /* What is good to know: one quiet list */
+      .facts {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--color-fg-muted);
+      }
+      .facts li {
+        display: flex;
+        gap: 8px;
+      }
+      .facts svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+      }
+      .facts .warn {
+        color: var(--color-warning);
+      }
+      /* Weights to keep: none pressed means all */
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chips button {
+        padding: 4px 10px;
+        border: 1px solid var(--color-line);
+        border-radius: 9999px;
+        background: var(--color-bg);
+      }
+      .chips button[aria-pressed="true"] {
+        border-color: var(--color-fg);
+        background: var(--color-fg);
+        color: var(--color-bg);
+      }
+      /* Page > frame > text. Each line has a checkbox and a button */
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-left: 12px;
+      }
+      .line svg.next {
+        transform: rotate(-90deg);
+      }
+      #font-list li + li > .line,
+      li + li > .line.page {
+        border-top: 1px solid var(--color-line);
+      }
+      /* Pages are bands, frames have an icon, and their texts hang from a thin line */
+      .line.page {
+        background: var(--color-surface);
+      }
+      .line.page .name {
+        font-weight: 600;
+      }
+      .line.frame .name {
+        font-weight: 500;
+      }
+      .line.text-line {
+        margin-left: 19px;
+        padding-left: 16px;
+        border-left: 1px solid var(--color-line);
+      }
+      .line.text-line > button {
+        padding-block: 6px;
+      }
+      li:has(> .text-line):not(:has(+ li > .text-line)) {
+        padding-bottom: 8px;
+      }
+      .line .count {
+        flex: none;
+        color: var(--color-fg-muted);
+      }
+      /* "Aa" in the font of the line */
+      .tile {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: var(--color-muted);
+      }
+      .tile.none {
+        border: 1px dashed var(--color-line-strong);
+        background: none;
+        color: var(--color-fg-muted);
+        font-size: 14px;
+      }
+      .line .tile svg,
+      .sample svg {
+        flex: none;
+        width: auto;
+        height: auto;
+        color: inherit;
+      }
+      .line .tile svg {
+        max-width: 32px;
+      }
+      /* The old font, an arrow and the new one, each with the same words */
+      .swap {
+        border: 1px solid var(--color-line);
+        border-radius: 12px;
+      }
+      .half {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px;
+      }
+      .half:first-child {
+        border-radius: 11px 11px 0 0;
+        background: var(--color-surface);
+      }
+      .half .label {
+        margin: 0;
+      }
+      .half .heading {
+        margin-top: -6px;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .arrow {
+        display: flex;
+        height: 0;
+        align-items: center;
+        justify-content: center;
+        border-top: 1px solid var(--color-line);
+      }
+      .arrow svg {
+        box-sizing: content-box;
+        width: 16px;
+        height: 16px;
+        padding: 5px;
+        border: 1px solid var(--color-line);
+        border-radius: 9999px;
+        background: var(--color-bg);
+      }
+      .sample {
+        display: flex;
+        align-items: center;
+        height: 40px;
+        overflow: hidden;
+        color: var(--color-fg);
+      }
+      .sample p {
+        margin: 0;
+        color: var(--color-fg-muted);
+      }
+      /* The Lite Checkbox, instead of the one of the browser */
+      @media not (forced-colors: active) {
+        input[type="checkbox"] {
+          appearance: none;
+          flex: none;
+          width: 16px;
+          height: 16px;
+          margin: 0;
+          border: 1px solid var(--color-line-strong);
+          border-radius: 4px;
+          background: var(--color-bg);
+          color: var(--color-primary-fg);
+          cursor: pointer;
+        }
+        input[type="checkbox"]:is(:checked, :indeterminate) {
+          border-color: var(--color-primary);
+          background: var(--color-primary);
+        }
+        input[type="checkbox"]:is(:checked, :indeterminate)::before {
+          content: "";
+          display: block;
+          width: 14px;
+          height: 14px;
+          background: currentColor;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+        }
+        input[type="checkbox"]:indeterminate::before {
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+        }
+      }
+      .line > button {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px 8px 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+      }
+      .line > button:focus-visible {
+        outline-offset: -2px;
+      }
+      .line:hover {
+        background: var(--color-surface);
+      }
+      .line .name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .line .name small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--color-fg-muted);
+        font-size: 12px;
+        line-height: 16px;
+      }
+      .line svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        color: var(--color-fg-muted);
+      }
+      .line [aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+      .line .link {
+        flex: none;
+        padding: 10px 0;
+        color: var(--color-link);
+      }
+      .menu .none {
+        color: var(--color-fg-muted);
+        cursor: default;
+      }
+      progress {
+        width: 100%;
+        height: 6px;
+        margin-top: 12px;
+        appearance: none;
+        border: 0;
+        border-radius: 9999px;
+        overflow: hidden;
+        background: var(--color-muted);
+      }
+      progress::-webkit-progress-bar {
+        background: var(--color-muted);
+      }
+      progress::-webkit-progress-value {
+        background: var(--color-primary);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <!-- @icon -->
+      <div>
+        <h1>Font switcher</h1>
+        <p>Switch a font, or redraw old letters</p>
+      </div>
+    </header>
+    <main>
+      <div class="stack" id="start">
+        <p class="label" id="mode-label">What to do</p>
+        <div class="jobs" id="mode" role="group" aria-labelledby="mode-label">
+          <button type="button" data-value="switch" aria-pressed="true">
+            <svg class="art" viewBox="0 0 88 56" aria-hidden="true"><g fill="currentColor"><path transform="translate(5 9.2) scale(0.95)" d="M0.4 28.2V27.1L1.5 26.9Q1.9 26.8 2.1 26.6Q2.4 26.4 2.6 25.6L7.7 11.4H10.2L15.2 25.6Q15.5 26.2 15.6 26.5Q15.8 26.7 16.3 26.8L17.3 27.0V28.2H10.9V27.1L12.3 26.9Q12.7 26.9 12.9 26.6Q13.0 26.3 12.7 25.7L11.7 22.7H5.3L4.2 25.6Q4.1 26.1 4.1 26.5Q4.2 26.8 4.8 26.9L6.2 27.1V28.2ZM5.7 21.3H11.2L8.6 13.4H8.5ZM22.2 28.6Q20.7 28.6 19.8 27.7Q18.9 26.8 18.9 25.3Q18.9 24.0 19.5 23.2Q20.2 22.4 21.7 22.0Q23.2 21.6 25.8 21.4V19.8Q25.8 18.8 25.5 18.2Q25.2 17.6 24.7 17.3Q24.1 17.0 23.2 17.0Q22.5 17.0 21.9 17.2Q21.3 17.4 21.0 17.7Q21.2 18.0 21.3 18.3Q21.5 18.6 21.5 18.7Q21.6 18.9 21.6 19.0Q21.6 19.5 21.2 19.8Q20.9 20.1 20.3 20.1Q19.7 20.1 19.3 19.8Q18.9 19.5 18.9 18.9Q18.9 18.0 19.6 17.3Q20.2 16.6 21.3 16.2Q22.3 15.7 23.5 15.7Q25.0 15.7 26.0 16.2Q27.0 16.7 27.5 17.6Q28.0 18.6 28.0 20.1V25.8Q28.0 26.4 28.3 26.6Q28.6 26.9 29.1 26.9Q29.4 26.9 29.6 26.9Q29.9 26.8 30.2 26.7L30.5 27.6Q30.0 28.0 29.4 28.3Q28.8 28.6 28.2 28.6Q27.2 28.6 26.7 28.0Q26.1 27.5 26.0 26.4Q25.5 27.2 25.0 27.6Q24.4 28.1 23.7 28.3Q23.1 28.6 22.2 28.6ZM23.2 26.9Q23.9 26.9 24.5 26.6Q25.1 26.3 25.4 25.7Q25.8 25.1 25.8 24.4V22.7Q24.2 22.7 23.2 22.9Q22.2 23.2 21.7 23.7Q21.2 24.3 21.2 25.1Q21.2 25.9 21.7 26.4Q22.3 26.9 23.2 26.9Z" opacity=".5"/><path transform="translate(54 11.7) scale(0.95)" d="M0.5 25.6 6.4 8.3H8.8L14.7 25.6H12.9L7.2 9.3H7.9L2.3 25.6ZM3.1 21.4V19.7H12.1V21.4ZM20.6 25.9Q19.1 25.9 18.1 25.4Q17.1 24.9 16.7 24.0Q16.2 23.1 16.2 22.1Q16.2 21.0 16.6 20.3Q17.0 19.5 17.8 19.1Q18.5 18.6 19.5 18.3Q20.4 18.1 21.6 17.9Q22.8 17.7 24.0 17.6Q25.1 17.4 26.0 17.3L25.4 17.7Q25.4 15.8 24.6 14.9Q23.8 13.9 21.9 13.9Q20.6 13.9 19.7 14.5Q18.7 15.1 18.4 16.2H16.6Q17.1 14.2 18.4 13.2Q19.8 12.3 21.9 12.3Q23.7 12.3 25.0 12.9Q26.2 13.6 26.7 14.9Q27.0 15.4 27.0 16.1Q27.1 16.8 27.1 17.5V23.7Q27.1 23.9 27.3 24.1Q27.4 24.2 27.6 24.2H28.8V25.6H27.4Q26.6 25.6 26.1 25.0Q25.5 24.5 25.5 23.7V22.3L26.0 22.5Q25.3 24.2 23.9 25.1Q22.5 25.9 20.6 25.9ZM20.8 24.4Q22.0 24.4 23.0 24.0Q23.9 23.5 24.4 22.8Q25.0 22.0 25.2 21.0Q25.3 20.4 25.3 19.6Q25.3 18.9 25.3 18.5L26.0 18.9Q25.1 19.0 24.1 19.1Q23.0 19.2 22.0 19.4Q21.0 19.5 20.2 19.8Q19.6 19.9 19.1 20.2Q18.6 20.5 18.3 20.9Q17.9 21.4 17.9 22.1Q17.9 22.7 18.2 23.2Q18.5 23.7 19.1 24.1Q19.8 24.4 20.8 24.4Z"/></g><path class="art-line" d="M39 29h9m-3.5-3.5L48 29l-3.5 3.5"/></svg>
+            <span><strong>Switch font</strong>Change one or more fonts into another</span>
+          </button>
+          <button type="button" data-value="redraw" aria-pressed="false">
+            <svg class="art" viewBox="0 0 88 56" aria-hidden="true"><g fill="currentColor"><path transform="translate(31.4 13.3) scale(0.85)" d="M0.5 25.6 6.4 8.3H8.8L14.7 25.6H12.9L7.2 9.3H7.9L2.3 25.6ZM3.1 21.4V19.7H12.1V21.4ZM20.6 25.9Q19.1 25.9 18.1 25.4Q17.1 24.9 16.7 24.0Q16.2 23.1 16.2 22.1Q16.2 21.0 16.6 20.3Q17.0 19.5 17.8 19.1Q18.5 18.6 19.5 18.3Q20.4 18.1 21.6 17.9Q22.8 17.7 24.0 17.6Q25.1 17.4 26.0 17.3L25.4 17.7Q25.4 15.8 24.6 14.9Q23.8 13.9 21.9 13.9Q20.6 13.9 19.7 14.5Q18.7 15.1 18.4 16.2H16.6Q17.1 14.2 18.4 13.2Q19.8 12.3 21.9 12.3Q23.7 12.3 25.0 12.9Q26.2 13.6 26.7 14.9Q27.0 15.4 27.0 16.1Q27.1 16.8 27.1 17.5V23.7Q27.1 23.9 27.3 24.1Q27.4 24.2 27.6 24.2H28.8V25.6H27.4Q26.6 25.6 26.1 25.0Q25.5 24.5 25.5 23.7V22.3L26.0 22.5Q25.3 24.2 23.9 25.1Q22.5 25.9 20.6 25.9ZM20.8 24.4Q22.0 24.4 23.0 24.0Q23.9 23.5 24.4 22.8Q25.0 22.0 25.2 21.0Q25.3 20.4 25.3 19.6Q25.3 18.9 25.3 18.5L26.0 18.9Q25.1 19.0 24.1 19.1Q23.0 19.2 22.0 19.4Q21.0 19.5 20.2 19.8Q19.6 19.9 19.1 20.2Q18.6 20.5 18.3 20.9Q17.9 21.4 17.9 22.1Q17.9 22.7 18.2 23.2Q18.5 23.7 19.1 24.1Q19.8 24.4 20.8 24.4Z"/></g><path class="art-line" d="M24.5 20a21 21 0 0 1 39-.2M63.5 36a21 21 0 0 1-39 .2M64.5 13.5v6.3h-6.3M23.5 42.5v-6.3h6.3"/></svg>
+            <span><strong>Redraw text</strong>Fix text that still shows old letters</span>
+          </button>
+        </div>
+        <p class="label" id="scope-label">Look in</p>
+        <div class="seg" id="scope" role="group" aria-labelledby="scope-label">
+          <button type="button" data-value="selection" aria-pressed="false">Selection</button>
+          <button type="button" data-value="page" aria-pressed="true">This page</button>
+          <button type="button" data-value="pages" aria-pressed="false">Pages</button>
+        </div>
+        <div class="place" id="place" role="status">
+          <span class="tile" id="place-icon" aria-hidden="true"></span>
+          <span class="name"><span id="place-name"></span><small id="place-text"></small></span>
+        </div>
+        <div class="stack" id="pages" hidden>
+          <div class="head">
+            <p class="label" id="page-count" role="status"></p>
+            <button type="button" class="link" id="toggle"></button>
+          </div>
+          <ul class="list" id="page-list" aria-labelledby="page-count"></ul>
+        </div>
+        <ul class="list" id="same" hidden>
+          <li>
+            <button type="button" class="row" id="same-go">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>
+              <span class="text"><span class="title" id="same-title"></span><span class="sub">Start from the text you selected</span></span>
+              <!-- @chevron -->
+            </button>
+          </li>
+        </ul>
+      </div>
+      <div class="stack" id="fonts" hidden>
+        <p class="heading" id="font-total"></p>
+        <p class="muted under" id="font-text" role="status"></p>
+        <div class="field">
+          <input id="find" type="text" aria-label="Search a font, text or frame" placeholder="Search a font, text or frame" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="head">
+          <p class="label" id="font-picked" role="status"></p>
+          <button type="button" class="link" id="font-all"></button>
+        </div>
+        <ul class="list" id="font-list" aria-label="Fonts"></ul>
+        <p class="muted" id="no-font" hidden>Nothing here matches your search.</p>
+      </div>
+      <div class="stack" id="texts" hidden>
+        <p class="heading" id="family"></p>
+        <p class="muted under" id="family-text"></p>
+        <div class="field">
+          <input id="search" type="text" aria-label="Search text or a frame" placeholder="Search text or a frame" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Weights"></div>
+        <div class="head">
+          <p class="label" id="picked" role="status"></p>
+          <button type="button" class="link" id="tick-all"></button>
+        </div>
+        <ul class="list" id="tree" aria-label="Texts"></ul>
+        <p class="muted" id="no-text" hidden>No text here matches your search.</p>
+      </div>
+      <div class="stack" id="switch" hidden>
+        <p class="summary" role="status"><strong id="total"></strong><span id="total-text"></span></p>
+        <div class="swap">
+          <div class="half">
+            <p class="label">From</p>
+            <p class="heading" id="from"></p>
+            <div class="sample" id="old"></div>
+          </div>
+          <div class="arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg>
+          </div>
+          <div class="half">
+            <p class="label" id="to-label">To</p>
+            <div class="field">
+              <input id="to" type="text" aria-labelledby="to-label" placeholder="Search a font" autocomplete="off" spellcheck="false" />
+              <!-- @chevron -->
+            </div>
+            <div class="sample" id="new"></div>
+          </div>
+        </div>
+        <div class="stack" id="weights" hidden>
+          <div class="head">
+            <p class="label">Weights</p>
+            <button type="button" class="link" id="nearest" hidden>Use the nearest</button>
+          </div>
+          <p class="note" id="todo" role="status" hidden></p>
+          <ul class="list" id="weight-list"></ul>
+        </div>
+        <div class="stack" id="also">
+          <p class="label">Also switch</p>
+          <ul class="list" id="also-list"></ul>
+        </div>
+        <ul class="facts" id="facts" aria-label="Good to know"></ul>
+      </div>
+      <div class="stack" id="redraw" hidden>
+        <p class="summary" role="status"><strong id="stale-total"></strong><span id="stale-text"></span></p>
+        <div class="swap" id="stale-swap">
+          <div class="half">
+            <p class="label">Shows now</p>
+            <div class="sample" id="stale-old"></div>
+          </div>
+          <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg></div>
+          <div class="half">
+            <p class="label">After the redraw</p>
+            <div class="sample" id="stale-new"></div>
+          </div>
+        </div>
+        <p class="label">Fonts to redraw</p>
+        <ul class="list" id="stale-list"></ul>
+      </div>
+      <div class="empty" id="loading" hidden>
+        <span class="tile big busy" aria-hidden="true">Aa</span>
+        <strong id="loading-title"></strong>
+        <span id="loading-text"></span>
+        <progress id="bar" aria-labelledby="loading-title"></progress>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <span class="tile big" id="empty-icon" aria-hidden="true"></span>
+        <strong id="empty-title"></strong>
+        <span id="empty-text"></span>
+      </div>
+      <div class="stack" id="result" hidden>
+        <div class="done" role="status">
+          <span class="tile big" id="result-icon" aria-hidden="true"></span>
+          <p class="heading"><span id="result-total"></span> <span id="result-text"></span></p>
+          <p class="muted" id="result-fonts"></p>
+        </div>
+        <div class="swap" id="result-swap">
+          <div class="half"><div class="sample" id="result-old"></div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg></div>
+          <div class="half"><div class="sample" id="result-new"></div></div>
+        </div>
+        <ul class="list" id="numbers"></ul>
+        <div class="stack" id="problems">
+          <p class="label">Not changed. Click one to see it</p>
+          <ul class="list" id="problem-list"></ul>
+        </div>
+        <ul class="facts" id="result-facts" aria-label="Good to know"></ul>
+      </div>
+      <div id="notes" role="alert"></div>
+    </main>
+    <footer>
+      <button type="button" class="btn" id="back" hidden>Back</button>
+      <button type="button" class="btn" id="stop" hidden>Stop</button>
+      <button type="button" class="btn btn-primary" id="go">Check text</button>
+    </footer>
+    <!-- @script -->
+  </body>
+</html>

@@ -38,6 +38,7 @@ All notable changes to this project will be documented in this file. See [standa
 * `data-theme="light"` or `data-theme="dark"` works on any element, so one part of a page can have its own theme
 * Longer durations and springs in the motion tokens
 * The site, the Lite logo and the Figma plugins are set in Lite Sans and Lite Mono, the new fonts of the Lite ecosystem
+* The Figma plugins page shows a plugin on its way, Font switcher (coming soon): find every font in a file, change one or more into another with the weights matched, and redraw text that still shows old letters
 * Links to Lite Fonts in the footer, the docs sidebar and the Lite ecosystem section on Home
 
 ### Bug Fixes

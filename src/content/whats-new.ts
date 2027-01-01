@@ -20,6 +20,7 @@ export const HIGHLIGHTS: Record<string, Highlight> = {
       "A live preview on every component and block page, and a prompt to copy or open in Claude, ChatGPT, Cursor or v0",
       "Docs ordered by platform, with a Support page and a Legal section",
       "Lite Sans and Lite Mono, the new fonts of the Lite ecosystem, across the site and the Figma plugins",
+      "Font switcher, a Figma plugin that changes the fonts of a whole file, is coming soon",
     ],
   },
   "0.0.2": {

@@ -58,7 +58,7 @@ npx playwright install chromium
 | `npm run test:watch` | Unit tests in watch mode |
 | `npm run test:e2e`   | End-to-end tests (Playwright) against the production build — run `npm run build` first |
 | `npm run test:e2e:smoke` | Only the tests tagged `@smoke`, as CI does on `dev` |
-| `npm run plugins:build` | Builds the nine Lite Figma plugins (`figma-plugins/*/code.js` and `ui.html`); `-- --assets` also renders each `assets/icon.png` |
+| `npm run plugins:build` | Builds the ten Lite Figma plugins (`figma-plugins/*/code.js` and `ui.html`); `-- --assets` also renders each `assets/icon.png` |
 
 ## Before pushing
 
@@ -152,8 +152,8 @@ per platform are in `iOS` and `macOS`. A new block also goes in the picture app 
 
 ## Figma plugins
 
-Nine Lite plugins live in `figma-plugins/<plugin>/` (Theme Designer, Token export, Contrast check, Detach audit,
-Spacing checker, File cleanup, Layer renamer, State generator, Content filler (ID)), built from the approved
+Ten Lite plugins live in `figma-plugins/<plugin>/` (Theme Designer, Token export, Contrast check, Detach audit,
+Spacing checker, File cleanup, Layer renamer, State generator, Content filler (ID), Font switcher), built from the approved
 `Plugins / <Name> / Design` frames in the Lite Figma file. Each has `manifest.json`, `icon.svg`, `src/` (`code.ts`
 for the Figma main thread, `ui.ts` and `ui.html` for the window, plus pure logic files) and the generated
 `code.js` and `ui.html`, which are committed because Figma loads them as they are. `figma-plugins/shared/` holds the
