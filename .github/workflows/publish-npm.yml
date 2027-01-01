@@ -5,7 +5,8 @@ name: Publish npm packages
 # makes sure that dist-tag points at the version in package.json (fixing a publish that went out on the wrong tag).
 # Uses npm Trusted Publishing (OIDC), no token: each package lists this repo and this workflow file (publish-npm.yml) as
 # its trusted publisher on npmjs.com (package → Settings → Trusted publishing).
-# A brand-new package can only get a trusted publisher once it exists on npm: see DEVELOPMENT.md for its first publish.
+# A brand-new package can only get a trusted publisher once it exists on npm. Its first version is staged with a stage-only
+# token (secret NPM_TOKEN) and Rahman approves it on npmjs.com with 2FA: see DEVELOPMENT.md.
 # The repository is public, so npm adds a provenance statement.
 on:
   workflow_dispatch:
@@ -70,36 +71,73 @@ jobs:
             /LICENSE
           sparse-checkout-cone-mode: false
       - run: node .release-tools/scripts/stamp-packages.js . .release-tools/LICENSE $PACKAGES
-      # Publishes only what isn't on npm yet, so a run that stopped halfway can simply be run again.
+      # Publishes only what isn't on npm yet, so a run that stopped halfway can simply be run again. A package without a
+      # real version on npm is new (npm shows 0.0.0-stage for one that is staged and not approved yet).
       - name: List the packages to publish
         id: todo
         run: |
           todo=""
+          new=""
           for dir in $PACKAGES; do
             name=$(node -p "require('./packages/$dir/package.json').name")
             version=$(node -p "require('./packages/$dir/package.json').version")
-            if npm view "$name@$version" version >/dev/null 2>&1; then
-              echo "::notice::$name@$version is already on npm, skipping."
-            else
-              todo="$todo $dir"
-            fi
+            status=$(curl -s --retry 3 -o /tmp/package.json -w '%{http_code}' "https://registry.npmjs.org/${name/\//%2f}")
+            if [ "$status" != 200 ] && [ "$status" != 404 ]; then echo "::error::npm answered $status for $name."; exit 1; fi
+            state=$(VERSION="$version" STATUS="$status" node -p '
+              const all = process.env.STATUS === "404" ? [] : Object.keys(JSON.parse(fs.readFileSync("/tmp/package.json", "utf8")).versions ?? {});
+              const real = all.filter((v) => v !== "0.0.0-stage");
+              real.includes(process.env.VERSION) ? "done" : real.length ? "update" : "new"')
+            case "$state" in
+              done) echo "::notice::$name@$version is already on npm, skipping." ;;
+              update) todo="$todo $dir" ;;
+              new) new="$new $dir" ;;
+              *) echo "::error::Could not read the state of $name."; exit 1 ;;
+            esac
           done
-          if [ -z "$todo" ]; then echo "::notice::Every package is already published at this version; only the dist-tags are checked."; fi
+          if [ -z "$todo$new" ]; then echo "::notice::Every package is already published at this version; only the dist-tags are checked."; fi
           echo "Will publish:$todo"
+          echo "Will stage (first version, needs approval on npmjs.com):$new"
           echo "packages=$todo" >> "$GITHUB_OUTPUT"
-      - name: Pack (dry run)
-        if: ${{ inputs.dry_run && steps.todo.outputs.packages != '' }}
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+      # Before anything goes out, so a missing or expired token can't leave half a release. Only a warning in a dry run.
+      - name: Check the token for the new packages
+        if: ${{ steps.todo.outputs.new != '' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --dry-run --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")"); done
+          if [ -n "$NODE_AUTH_TOKEN" ] && npm whoami >/dev/null 2>&1; then echo "::notice::NPM_TOKEN works."; exit 0; fi
+          message="NPM_TOKEN is missing or expired. The new packages need it once: see DEVELOPMENT.md."
+          if [ "$DRY_RUN" = "true" ]; then echo "::warning::$message"; else echo "::error::$message"; exit 1; fi
+      - name: Pack (dry run)
+        if: ${{ inputs.dry_run }}
+        run: |
+          for dir in ${{ steps.todo.outputs.packages }} ${{ steps.todo.outputs.new }}; do (cd packages/$dir && npm publish --dry-run --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")"); done
       - name: Publish
         if: ${{ !inputs.dry_run && steps.todo.outputs.packages != '' }}
         run: |
           for dir in ${{ steps.todo.outputs.packages }}; do (cd packages/$dir && npm publish --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")"); done
+      # Nobody can install these until Rahman approves them: npmjs.com → Staged Packages.
+      - name: Stage the new packages
+        if: ${{ !inputs.dry_run && steps.todo.outputs.new != '' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for dir in ${{ steps.todo.outputs.new }}; do
+            name=$(node -p "require('./packages/$dir/package.json').name")
+            version=$(node -p "require('./packages/$dir/package.json').version")
+            if npm stage list "$name" 2>/dev/null | grep -qF "$version"; then echo "::notice::$name@$version is already staged, skipping."; continue; fi
+            (cd packages/$dir && npm stage publish --access public --tag "$(node -p "require('./package.json').publishConfig.tag || 'latest'")")
+            echo "::notice::$name@$version is staged: approve it on npmjs.com → Staged Packages."
+          done
       # The dist-tag from package.json must point at this version, and no stray tag (such as `undefined`) may remain.
       - name: Check the dist-tags
         if: ${{ !inputs.dry_run }}
+        env:
+          NEW: ${{ steps.todo.outputs.new }}
         run: |
           for dir in $PACKAGES; do
+            case " $NEW " in *" $dir "*) continue ;; esac # staged: its dist-tag comes with the approval
             name=$(node -p "require('./packages/$dir/package.json').name")
             version=$(node -p "require('./packages/$dir/package.json').version")
             tag=$(node -p "require('./packages/$dir/package.json').publishConfig.tag || 'latest'")

@@ -106,11 +106,14 @@ after the deploy. To publish an older release, run it with that release as the s
 branch whose workflow has the `source` input), always oldest first: each publish takes the `latest` dist-tag.
 Publishing uses npm Trusted Publishing (OIDC) only: every package lists GitHub Actions · `rahmanhp/lite` ·
 `publish-npm.yml` as its trusted publisher (publish and dist-tag allowed), and its Publishing access is "disallow
-bypass 2fa tokens". There is no npm token and no `NPM_TOKEN` secret (removed 18 Dec 2026). A brand-new package can
-only get a trusted publisher once it exists on npm: for its first publish, Rahman creates a short-lived granular token
-and saves it as the `NPM_TOKEN` secret, the Publish step gets `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` for that one
-run, then the trusted publisher is added and the token, the secret and the env line are removed. npm may hold a
-brand-new package as staged: Rahman approves it in npmjs.com → Staged Packages (2FA). The repository is
+bypass 2fa tokens". No token is needed for them. A brand-new
+package can only get a trusted publisher once it exists on npm, and npm is ending direct publishing with tokens (January
+2027), so the workflow stages its first version (`npm stage publish`): Rahman creates a short-lived granular token on
+npmjs.com with Packages and scopes "Read and write (stage only)" for the scope `@liteds`, saves it as the repository
+secret `NPM_TOKEN`, the workflow runs, and he approves the packages in npmjs.com → Staged Packages (2FA). A dry run says
+whether the token works. Afterwards each new package gets its trusted publisher, and the token and the secret are
+removed. Until the approval npm shows `0.0.0-stage`; the workflow still counts such a package as new, and skips what is
+already staged. A first version has no provenance statement; later ones do. The repository is
 public, so npm adds a provenance statement and checks that `repository.url` in every `packages/*/package.json` is this
 repo. The workflow stamps the license and those links after the build (`scripts/stamp-packages.js`), so an older
 `source` gets them too.
